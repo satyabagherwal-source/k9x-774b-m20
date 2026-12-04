@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T17:34:49.492Z",
+  "last_updated": "2026-12-04T17:52:26.212Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "5f6c944907f234ae7be084f36d67f4a1ba682731ac3ea9f5cef815a7b7a6287b",
-      "verified_at": "2026-12-03T18:26:44.487Z",
+      "content_hash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
+      "verified_at": "2026-12-04T17:52:13.377Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:26:44.487Z"
+      "last_updated": "2026-12-04T17:52:13.377Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
-      "verified_at": "2026-12-03T17:34:08.597Z",
+      "content_hash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
+      "verified_at": "2026-12-04T17:52:26.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:34:08.597Z"
+      "last_updated": "2026-12-04T17:52:26.212Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "a62211e96879f2752135105f87cd676f1fefe11dc1c31a34a21bb3aeedd72708",
-      "verified_at": "2026-12-02T04:02:40.070Z",
+      "content_hash": "f163dcbcc4be28d64e2b6e12a63f64eaa1fcae786e8bade8a65f42847fb12f0e",
+      "verified_at": "2026-12-04T17:52:21.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:02:40.070Z"
+      "last_updated": "2026-12-04T17:52:21.481Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",
@@ -11346,14 +11346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-react-native-windows",
-      "content_hash": "1cf5fb5a05f0859010b1539b7719c83486481c1e0bffe09ad239721b496efe42",
-      "verified_at": "2026-12-02T06:35:10.505Z",
+      "content_hash": "e5d933f3fa207c81bb77d09615c54c1b70680476f291aa2ba3f3970e3a688d7f",
+      "verified_at": "2026-12-04T17:52:19.525Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:35:10.505Z"
+      "last_updated": "2026-12-04T17:52:19.525Z"
     },
     "paradedb/paradedb": {
       "repository": "paradedb/paradedb",
@@ -19431,14 +19431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-rmbg-3-0",
-      "content_hash": "3b1323226ed7e18930cb4e1d0ddff2135f71767681400c110b741a4c55e0d646",
-      "verified_at": "2026-11-26T16:10:42.386Z",
+      "content_hash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
+      "verified_at": "2026-12-04T17:52:11.351Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:10:42.386Z"
+      "last_updated": "2026-12-04T17:52:11.351Z"
     },
     "HuggingFaceTB/SmolVLM2-256M-Video-Instruct": {
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",

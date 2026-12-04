@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T17:34:57.141Z",
+  "updated_at": "2026-12-04T17:52:34.097Z",
   "stats": {
-    "total_discovered": 14256,
-    "approved_pending_harvest": 13549,
+    "total_discovered": 14268,
+    "approved_pending_harvest": 13561,
     "harvested_count": 0,
     "rejected_count": 707,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13546,
+      "COMMUNITY_AND_EXPERT": 13556,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
-      "SECURITY_ADVISORIES": 91,
+      "SECURITY_ADVISORIES": 93,
       "LEGAL_AND_REGULATORY": 3,
       "RESEARCH_AND_ACADEMIA": 13
     }
@@ -308713,6 +308713,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-090037D346D3": {
+      "id": "SRC-090037D346D3",
+      "url": "https://github.com/kevinWangSheng",
+      "title": "https://github.com/kevinWangSheng",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:30.133Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-4ABFE4ECA718": {
+      "id": "SRC-4ABFE4ECA718",
+      "url": "https://github.com/codewhale-hq/Codewhale/pull/7674",
+      "title": "https://github.com/codewhale-hq/Codewhale/pull/7674",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:30.247Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-5CF25F2C84DF": {
+      "id": "SRC-5CF25F2C84DF",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/7142",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/7142",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:30.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-D7A3337C7AF7": {
+      "id": "SRC-D7A3337C7AF7",
+      "url": "https://searx.local/",
+      "title": "https://searx.local/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:30.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-E7D8110412DF": {
+      "id": "SRC-E7D8110412DF",
+      "url": "https://github.com/expressjs/compression",
+      "title": "https://github.com/expressjs/compression",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.089Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-96D80D2C0306": {
+      "id": "SRC-96D80D2C0306",
+      "url": "https://github.com/NaturalIntelligence/fast-xml-parser",
+      "title": "https://github.com/NaturalIntelligence/fast-xml-parser",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-E64A61F76B72": {
+      "id": "SRC-E64A61F76B72",
+      "url": "https://github.com/KaTeX/KaTeX",
+      "title": "https://github.com/KaTeX/KaTeX",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-CB51D1BEF383": {
+      "id": "SRC-CB51D1BEF383",
+      "url": "https://github.com/expressjs/compression/releases",
+      "title": "https://github.com/expressjs/compression/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-B1EC97D35E22": {
+      "id": "SRC-B1EC97D35E22",
+      "url": "https://github.com/expressjs/compression/blob/master/HISTORY.md",
+      "title": "https://github.com/expressjs/compression/blob/master/HISTORY.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.694Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-56E57EEFCB0A": {
+      "id": "SRC-56E57EEFCB0A",
+      "url": "https://github.com/expressjs/compression/compare/v1.8.1...v1.8.2",
+      "title": "https://github.com/expressjs/compression/compare/v1.8.1...v1.8.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.812Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-F2C9D45BCD8E": {
+      "id": "SRC-F2C9D45BCD8E",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137196",
+      "title": "Vulnerability Advisory CVE-2026-137196",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:33.997Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-9ED322643D78": {
+      "id": "SRC-9ED322643D78",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102277",
+      "title": "Vulnerability Advisory CVE-2026-102277",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T17:52:34.097Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
       }
     }
   }

@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "e6b0e7cd",
+    "sourceVersion": "99201952",
     "license": "Apache-2.0",
-    "contentHash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
-    "lastHarvestedAt": "2026-12-03T17:34:08.589Z",
+    "contentHash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
+    "lastHarvestedAt": "2026-12-04T17:52:26.204Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "7b983f36",
+    "sourceVersion": "85fd9255",
     "license": "Apache-2.0",
-    "contentHash": "a62211e96879f2752135105f87cd676f1fefe11dc1c31a34a21bb3aeedd72708",
-    "lastHarvestedAt": "2026-12-02T04:02:40.060Z",
+    "contentHash": "f163dcbcc4be28d64e2b6e12a63f64eaa1fcae786e8bade8a65f42847fb12f0e",
+    "lastHarvestedAt": "2026-12-04T17:52:21.473Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "cb9a0cbe",
+    "sourceVersion": "a2a56f05",
     "license": "NOASSERTION",
-    "contentHash": "1cf5fb5a05f0859010b1539b7719c83486481c1e0bffe09ad239721b496efe42",
-    "lastHarvestedAt": "2026-12-02T06:35:10.494Z",
+    "contentHash": "e5d933f3fa207c81bb77d09615c54c1b70680476f291aa2ba3f3970e3a688d7f",
+    "lastHarvestedAt": "2026-12-04T17:52:19.517Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "7ade42fc",
+    "sourceVersion": "0c95c032",
     "license": "MIT",
-    "contentHash": "5432ac8a6110ee5f81770c324d3ece67ed6cc87f31bd22142c650b4ad697cab8",
-    "lastHarvestedAt": "2026-12-03T10:59:58.976Z",
+    "contentHash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
+    "lastHarvestedAt": "2026-12-04T17:52:13.368Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
@@ -12895,8 +12895,8 @@
     "sourceUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceVersion": "hf-briaai-rmbg-3.0",
     "license": "Open-Source",
-    "contentHash": "3b1323226ed7e18930cb4e1d0ddff2135f71767681400c110b741a4c55e0d646",
-    "lastHarvestedAt": "2026-11-26T16:10:42.365Z",
+    "contentHash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
+    "lastHarvestedAt": "2026-12-04T17:52:11.342Z",
     "learningId": "learn-huggingface-briaai-rmbg-3-0"
   },
   "hf-huggingfacetb-smolvlm2-256m-video-instruct": {

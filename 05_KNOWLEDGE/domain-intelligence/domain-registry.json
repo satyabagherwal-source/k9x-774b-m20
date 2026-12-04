@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T17:34:57.920Z",
+  "last_updated": "2026-12-04T17:52:34.658Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -11932,8 +11932,8 @@
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "495db9f19cc163a2a8f2aade390abb453245756febcc5cfb52ff2f2f24ee4665",
-      "created_at": "2026-12-02T04:02:40.550Z"
+      "content_hash": "83e3e17f4879545154bb16128388a08a8323dbea9c0cc55dff7ab7ccdbc7e126",
+      "created_at": "2026-12-04T17:52:21.986Z"
     },
     "DOM-D-81EB8074": {
       "record_id": "DOM-D-81EB8074",
@@ -17172,10 +17172,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "1e4fd90c9b56c1ba46027df54b176722da06a147c1fb19e83ca65bd2b76d862b",
-      "created_at": "2026-12-03T18:26:44.947Z"
+      "content_hash": "0a227d845bc0e17e48496f4d4e3cbd1bf7a3dc68955cd3833f40b6542bdb5a63",
+      "created_at": "2026-12-04T17:52:13.898Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17183,8 +17183,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "e1cb9720b2bf1c357ab3ce87aab13f8d6e2784186cb0d9389377bd2f3711caf5",
-      "created_at": "2026-12-03T11:00:10.004Z"
+      "content_hash": "f0210329a605b6116e1ee4a3d3bb9bf0c7f9aa4b3f4b8c4e85b4ec9d04218e4d",
+      "created_at": "2026-12-04T17:52:31.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -17357,8 +17357,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "24244826fefa184b70a6c10ae6ab8322cfbf802b8df1ab79e9e379cdaf486c36",
-      "created_at": "2026-12-03T17:34:09.125Z"
+      "content_hash": "e336397c9ec8b1d6ccbd1bd5737ce41b044da2318c5ba96f67110dc266d405e1",
+      "created_at": "2026-12-04T17:52:26.716Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -20886,8 +20886,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "b31f612ff476a071f588a94c61301b077dd112e9d5f6d3c6dbacb32c4d6f3c0f",
-      "created_at": "2026-12-02T06:35:11.176Z"
+      "content_hash": "674735aad1e0774cc061b7bbe0e5436c1ae81e599c30b7c018227bc958731528",
+      "created_at": "2026-12-04T17:52:20.035Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -20988,8 +20988,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "05c9f6f260723c9d0e0e6b718e110db1f6bb176904031e7ab1674c68c7a3cb96",
-      "created_at": "2026-12-02T06:35:24.051Z"
+      "content_hash": "1b4c8add50e5acc007d40951f2994c4d93190d6e9110e8b75208a17fafbfc59a",
+      "created_at": "2026-12-04T17:52:34.658Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -32795,8 +32795,8 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-research-knowledge-intelligence-briaai-rmbg-3-0-core-invarian.md",
       "repository": "briaai/RMBG-3.0",
-      "content_hash": "a28c9cf645ee1709072d300a368c025b3e1de033210482560931771172b61788",
-      "created_at": "2026-11-26T16:10:42.693Z"
+      "content_hash": "650937aae4f9807a4456469ed766bc831e4e847d344c54f7f0f95b143495c28a",
+      "created_at": "2026-12-04T17:52:11.609Z"
     },
     "DOM-D-EE4276B2": {
       "record_id": "DOM-D-EE4276B2",
@@ -32846,8 +32846,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-learnings-research-knowledge-intelligence-hf-briaai-rmbg-3-0-.md",
       "repository": "hf-briaai-rmbg-3.0-learnings",
-      "content_hash": "091167003598aa81972a9d31632fe64e84d5d3452bc6980e1227b82974041f43",
-      "created_at": "2026-11-26T16:11:02.433Z"
+      "content_hash": "d842e4853a29a09309316e365214648487824e67134412e2168ea1404fbe010e",
+      "created_at": "2026-12-04T17:52:32.367Z"
     },
     "DOM-L-902F756C": {
       "record_id": "DOM-L-902F756C",

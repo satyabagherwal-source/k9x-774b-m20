@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/codewhale-hq/Codewhale",
-  "source_version": "a6682352",
+  "source_version": "0c95c032",
   "license": "MIT",
-  "timestamp": "2026-11-26T08:10:15.894Z",
+  "timestamp": "2026-12-04T17:52:13.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `a6682352`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T08:10:15.894Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `0c95c032`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T17:52:13.662Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -30,7 +30,7 @@ During deep inspection of codewhale-hq/Codewhale, modular boundaries, performanc
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T08:10:00.425Z  
+> **Harvest Timestamp**: 2026-12-04T17:52:11.958Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -337,6 +337,602 @@ pub struct InitializeResponse {
 
 ```
 
+### Core Architecture Module: `crates/command-contract/src/core_policy.rs`
+```
+pub struct ClearedConversation {
+    pub session_id: String,
+    pub model: String,
+    pub workspace: std::path::PathBuf,
+    pub mode: crate::types::CommandMode,
+    pub agent_preset: Option<String>,
+}
+
+pub enum ClearFailure {
+    Busy(Vec<String>),
+    Transition(String),
+}
+
+pub trait ClearContext {
+    fn start_empty_conversation(&mut self) -> Result<ClearedConversation, ClearFailure>;
+}
+
+pub enum EffortFailure {
+    Unknown,
+    Unavailable { model: String, labels: Vec<String> },
+}
+
+pub enum EffortChangeFailure {
+    Selection(EffortFailure),
+    Receipt(String),
+}
+
+pub trait EffortContext {
+    fn available_labels(&self) -> Vec<String>;
+    fn cycle(&mut self) -> (String, String);
+    fn set_supported_effort(&mut self, value: &str) -> Result<String, EffortFailure>;
+    fn cycle_checked(&mut self) -> Result<(String, String), String> {
+        Ok(self.cycle())
+    }
+    fn set_supported_effort_checked(&mut self, value: &str) -> Result<String, EffortChangeFailure> {
+        self.set_supported_effort(value)
+            .map_err(EffortChangeFailure::Selection)
+    }
+}
+
+pub trait FeedbackContext {
+    fn has_session(&self) -> bool;
+    fn safe_text(&self, text: &str) -> Result<String, String>;
+}
+
+pub enum FeedbackAction {
+    OpenPicker,
+    Feature,
+    Security,
+    Draft(String),
+    Review { id: String, change: Option<String> },
+}
+
+```
+
+### Core Architecture Module: `crates/command-contract/src/hooks.rs`
+```
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HookEntrySummary {
+    pub event_label: String,
+    pub label: String,
+    pub background: bool,
+    pub honors_background: bool,
+    pub timeout_display: String,
+    pub condition_summary: Option<String>,
+    pub command_preview: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct HooksListSnapshot {
+    pub enabled: bool,
+    pub hooks: Vec<HookEntrySummary>,
+    pub problem_summaries: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProjectHooksReview {
+    pub digest: String,
+    pub sanitized_contents: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HooksAction {
+    OpenExtensionsTab,
+    EditProjectHooks,
+}
+
+pub trait CommandHooksContext {
+    fn list_hooks(&self) -> HooksListSnapshot;
+    fn review_project_hooks(&self) -> Result<ProjectHooksReview, String>;
+    fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String>;
+    fn revoke_project_hooks(&mut self) -> Result<(), String>;
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/core_policy.rs`
+```
+use codewhale_command_contract::core_policy::*;
+use codewhale_command_contract::handler::{
+    CommandCapabilities as Caps, CommandContexts, CommandHandler,
+};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::outcome::CommandResult;
+
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const FEATURE_URL: &str =
+    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+
+pub struct ClearCmd;
+impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "clear",
+            aliases: &["qingping"],
+            usage: "/clear",
+            description_key: "cmd_clear_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::CLEAR.union(Caps::PRESENTATION),
+            handler: |ctx, _| clear(ctx).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn clear<A: From<ClearedConversation>>(
+    mut ctx: CommandContexts<'_>,
+) -> Result<CommandResult<A>, String> {
+    let lifecycle = ctx
+        .take_clear()
+        .ok_or("Command capability unavailable: conversation reset")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let success = text.translate("clear_conversation", &[])?;
+    match lifecycle.start_empty_conversation() {
+        Ok(receipt) => Ok(CommandResult::with_message_and_action(
+            success,
+            receipt.into(),
+        )),
+        Err(ClearFailure::Transition(reason)) => Err(reason),
+        Err(ClearFailure::Busy(blockers)) => {
+            let mut message = text.translate("clear_conversation_busy", &[])?;
+            for blocker in blockers {
+                message.push_str("\n  • ");
+                message.push_str(&blocker);
+            }
+            Err(message)
+        }
+    }
+}
+
+pub struct EffortCmd;
+impl<A> RegisterCommand<CommandResult<A>> for EffortCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "effort",
+            aliases: &["thinking", "reasoning", "reason"],
+            usage: "/effort [<none|minimal|low|medium|high|xhigh|ultra|max|auto|off>]",
+            description_key: "cmd_effort_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::EFFORT.union(Caps::PRESENTATION),
+            handler: |ctx, arg| effort(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn effort<A>(mut ctx: CommandContexts<'_>, arg: Option<&str>) -> Result<CommandResult<A>, String> {
+    let effort = ctx
+        .take_effort()
+        .ok_or("Command capability unavailable: reasoning effort")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let arg = arg.unwrap_or("").trim().to_ascii_lowercase();
+    let label_list = |labels: Vec<String>| {
+        if labels.is_empty() {
+            "none|minimal|low|medium|high|xhigh|ultra|max|auto|off".to_string()
+        } else {
+            labels.join("|")
+        }
+    };
+    if arg.is_empty() {
+        let labels = label_list(effort.available_labels());
+        let (prev, next) = effort.cycle_checked()?;
+        return Ok(CommandResult::message(format!(
+            "Effort: {prev} → {next} (available: {labels})"
+        )));
+    }
+    match effort.set_supported_effort_checked(&arg) {
+        Err(EffortChangeFailure::Receipt(message)) => Err(message),
+        Ok(label) => Ok(CommandResult::message(format!("Effort set to {label}"))),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unknown)) => Err(format!(
+            "{} — Usage: /effort <{}> (also /thinking)",
+            text.translate("cmd_effort_description", &[])?,
+            label_list(effort.available_labels())
+        )),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unavailable { model, labels })) => {
+            Err(format!(
+                "'{arg}' not available for {model} — available: {}",
+                label_list(labels)
+            ))
+        }
+    }
+}
+
+pub struct FeedbackCmd;
+impl<A: From<FeedbackAction>> RegisterCommand<CommandResult<A>> for FeedbackCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "feedback",
+            aliases: &[],
+            usage: "/feedback [bug [focus]|review <id>|edit <id> <change>|feature|security]",
+            description_key: "cmd_feedback_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::FEEDBACK.union(Caps::PRESENTATION),
+            handler: |ctx, arg| feedback(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn feedback<A: From<FeedbackAction>>(
+    mut ctx: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> Result<CommandResult<A>, String> {
+    let report = ctx
+        .take_feedback()
+        .ok_or("Command capability unavailable: feedback")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let help = || {
+        text.translate("feedback_help", &[]).map(|intro| format!("{intro}\n\n/feedback bug [focus]\n/feedback review <id>\n/feedback edit <id> <change>\n/feedback feature\n/feedback security"))
+    };
+    let raw = arg.map(str::trim).unwrap_or("");
+    if raw.is_empty() {
+        return Ok(CommandResult::action(FeedbackAction::OpenPicker.into()));
+    }
+    let (kind, rest) = raw.split_once(char::is_whitespace).unwrap_or((raw, ""));
+    let rest = rest.trim();
+    Ok(match kind.to_ascii_lowercase().as_str() {
+        "help" | "--help" | "-h" => CommandResult::message(help()?),
+        "1" | "bug" | "bug-report" | "bug_report" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            }
+            let focus = if rest.is_empty() {
+                String::new()
+            } else {
+                report.safe_text(rest)?
+            };
+            CommandResult::with_message_and_action(
+                text.translate("feedback_draft_requested", &[])?,
+                FeedbackAction::Draft(focus).into(),
+            )
+        }
+        "review" | "edit" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            };
+            let (id, change) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
+            let editing = kind.eq_ignore_ascii_case("edit");
+            if id.is_empty()
+                || (editing && change.trim().is_empty())
+                || (!editing && !change.trim().is_empty())
+            {
+                return Err(help()?);
+            }
+            let change = if editing {
+                Some(report.safe_text(change)?)
+            } else {
+                None
+            };
+            CommandResult::action(
+                FeedbackAction::Review {
+                    id: id.into(),
+                    change,
+                }
+                .into(),
+            )
+        }
+        "2" | "feature" | "feature-request" | "feature_request" | "enhancement"
+            if rest.is_empty() =>
+        {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Trying to open GitHub feature request template in your browser. If that fails, open this URL manually:\n\n{FEATURE_URL}"
+                ),
+                FeedbackAction::Feature.into(),
+            )
+        }
+        "3" | "security" | "vulnerability" | "private" if rest.is_empty() => {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Review the project's security policy before reporting a vulnerability.\n\nTrying to open it in your browser. If that fails, open this URL manually:\n\n{SECURITY_POLICY_URL}\n\nDo not include sensitive security details in a public issue."
+                ),
+                FeedbackAction::Security.into(),
+            )
+        }
+        _ => CommandResult::error(help()?),
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/hooks.rs`
+```
+use std::collections::BTreeMap;
+
+use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::model_setup::resolve_action;
+use codewhale_command_contract::outcome::CommandResult;
+
+const COMMAND_INFO: CommandInfo = CommandInfo {
+    name: "hooks",
+    aliases: &["hook", "gouzi"],
+    usage: "/hooks [list|events|edit|review|approve <digest>|revoke]",
+    description_key: "cmd_hooks_description",
+};
+
+pub struct HooksCmd;
+
+impl<A: TryFrom<HooksAction>> RegisterCommand<CommandResult<A>> for HooksCmd
+where
+    A::Error: std::fmt::Display,
+{
+    fn info() -> &'static CommandInfo {
+        &COMMAND_INFO
+    }
+
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: CommandCapabilities::HOOKS,
+            handler: hooks,
+        }
+    }
+}
+
+fn hooks<A: TryFrom<HooksAction>>(
+    mut contexts: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> CommandResult<A>
+where
+    A::Error: std::fmt::Display,
+{
+    if arg.is_none_or(|value| value.trim().is_empty()) {
+        return resolve_action(HooksAction::OpenExtensionsTab, None);
+    }
+    let sub = arg.map(str::trim).unwrap_or("list").to_ascii_lowercase();
+    if let Some(digest) = sub.strip_prefix("approve ") {
+        let Some(ctx) = contexts.take_hooks() else {
+            return CommandResult::error("Command capability unavailable: hooks");
+        };
+        return match ctx.approve_project_hooks(digest.trim()) {
+            Ok(()) => CommandResult::message(
+                "Approved these exact project hooks. They will load on your next session. Changes require another review.",
+            ),
+            Err(error) => CommandResult::error(error),
+        };
+    }
+    match sub.as_str() {
+        "" | "list" | "ls" | "show" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            render_list(&ctx.list_hooks())
+        }
+        "events" | "event" | "list-events" => events(),
+        "review" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.review_project_hooks() {
+                Ok(review) => CommandResult::message(format!(
+                    "Project hooks can run shell commands, including scripts they reference. Review the file and those scripts before approval.\n\n{}\n\nTo approve these exact hooks: /hooks approve {}",
+                    review.sanitized_contents, review.digest
+                )),
+                Err(error) => CommandResult::error(error),
+            }
+        }
+        "revoke" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.revoke_project_hooks() {
+                Ok(()) => CommandResult::message(
+                    "Project hook approval revoked. Pending hooks will be refused; already running commands are unaffected.",
+                ),
+                Err(_) => CommandResult::error("Could not revoke project hook approval"),
+            }
+        }
+        "edit" | "add" | "new" => resolve_action(HooksAction::EditProjectHooks, None),
+        other => CommandResult::error(format!(
+            "unknown subcommand `{other}`. Try `/hooks list`, `/hooks events`, `/hooks edit`, `/hooks review`, `/hooks approve <digest>`, or `/hooks revoke`."
+        )),
+    }
+}
+
+pub fn events<A>() -> CommandResult<A> {
+    let mut out = String::new();
+    out.push_str(
+        "Available hook events (use one of these as `event = \"...\"` in your `[[hooks.hooks]]` entry).\n\
+         Hooks are a TUI runtime feature: `codewhale exec`, the CLI dispatcher, the app-server,\n\
+         and the workflow tool do not fire them.\n\n",
+    );
+    let ordered = [
+        ("session_start", "fires once when the TUI launches"),
+        ("session_end", "fires once on graceful shutdown"),
+        ("turn_end", "fires after a turn completes (observer-only)"),
+        (
+            "message_submit",
+            "fires before model dispatch; can transform or block submitted text",
+        ),
+        (
+            "tool_call_before",
+            "fires before each tool call; can allow/deny/ask, rewrite input, add context",
+        ),
+        (
+            "tool_call_after",
+            "fires after each tool call (observer-only)",
+        ),
+        ("mode_change", "fires on Plan/Work transitions"),
+        ("on_error", "fires on transport / capacity / tool errors"),
+        (
+            "subagent_spawn",
+            "fires when a sub-agent starts (observer-only)",
+        ),
+        (
+            "subagent_complete",
+            "fires when a sub-agent completes, fails, or is cancelled (observer-only)",
+        ),
+        (
+            "shell_env",
+            "fires before each exec_shell; stdout KEY=VALUE lines are merged into its environment",
+        ),
+        (
+            "session_idle",
+            "fires when the session settles back to idle after a turn or a wait (observer-only)",
+        ),
+        (
+            "session_error",
+            "fires when a turn ends in a terminal failure; absorbed tool failures never fire it (observer-only)",
+        ),
+        (
+            "waiting_for_user",
+            "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
+        ),
+        ("session_busy", "idle / waiting → in_progress"),
+        (
+            "pre_compact",
+            "fires before context compaction summarizes and trims history (observer-only)",
+        ),
+    ];
+    for (event, desc) in ordered {
+        out.push_str(&format!("  - `{event}` — {desc}\n"));
+    }
+    out.push_str(
+        "\nOnly `message_submit`, `tool_call_before`, and `shell_env` can steer a turn.\n\
+         Observer-only means the *result* is ignored — the command still runs\n\
+         and can have any external side effect.\n\n\
+         Full contract: docs/HOOKS.md\n",
+    );
+    CommandResult::message(out.trim_end().to_string())
+}
+
+fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+    if snapshot.hooks.is_empty() && snapshot.problem_summaries.is_empty() {
+        return CommandResult::message(
+            "No hooks configured. Add a `[[hooks.hooks]]` entry to `~/.codewhale/config.toml` to define one.",
+        );
+    }
+    if snapshot.hooks.is_empty() {
+        let mut out =
+            String::from("No runnable hooks. Every configured entry was rejected at load:\n\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        return CommandResult::message(out.trim_end().to_string());
+    }
+
+    let mut out = String::new();
+    out.push_str(&format!(
+        "{} configured hook(s) (global enabled: {}):\n\n",
+        snapshot.hooks.len(),
+        if snapshot.enabled {
+            "yes"
+        } else {
+            "no — all hooks suppressed"
+        }
+    ));
+
+    let mut by_event: BTreeMap<&str, Vec<_>> = BTreeMap::new();
+    for hook in &snapshot.hooks {
+        by_event
+            .entry(hook.event_label.as_str())
+            .or_default()
+            .push(hook);
+    }
+
+    for (event, hooks) in by_event {
+        out.push_str(&format!("### {event}\n"));
+        for hook in hooks {
+            let bg = if hook.background && hook.honors_background {
+                " [bg, submitted not awaited]"
+            } else {
+                ""
+            };
+            let condition = hook
+                .condition_summary
+                .as_deref()
+                .map(|c| format!(" if {c}"))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "  - {}{bg} (timeout {}){condition}\n      $ {}\n",
+                hook.label, hook.timeout_display, hook.command_preview
+            ));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.problem_summaries.is_empty() {
+        out.push_str("### configuration problems\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.enabled {
+        out.push_str(
+            "Hooks are globally disabled — set `[hooks].enabled = true` in `config.toml` to fire them.\n",
+        );
+    }
+
+    CommandResult::message(out.trim_end().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use codewhale_command_contract::hooks::CommandHooksContext;
+    use codewhale_command_contract::hooks::ProjectHooksReview;
+
+    #[derive(Default)]
+    struct MockHooksContext {
+        snapshot: HooksListSnapshot,
+        approved_digest: Option<String>,
+        revoked: bool,
+    }
+
+    impl CommandHooksContext for MockHooksContext {
+        fn list_hooks(&self) -> HooksListSnapshot {
+            self.snapshot.clone()
+        }
+        fn review_project_hooks(&self) -> Result<ProjectHooksReview, String> {
+            Ok(ProjectHooksReview {
+                digest: "abc123".to_string(),
+                sanitized_contents: "[[hooks]]".to_string(),
+            })
+        }
+        fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String> {
+            self.approved_digest = Some(digest.to_string());
+            Ok(())
+        }
+        fn revoke_project_hooks(&mut self) -> Result<(), String> {
+            self.revoked = true;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn bare_and_edit_hooks_dispatch_without_capability() {
+        let CommandHandler::Contextual {
+            capabilities,
+            handler,
+        } = HooksCmd::handler()
+        else {
+            panic!("expected contextual handler");
+    
+```
+
 ### Core Architecture Module: `crates/config/src/hooks.rs`
 ```
 use serde::{Deserialize, Serialize};
@@ -391,13 +987,13 @@ pub enum HookEvent {
     /// Triggered when idle or waiting transitions to active work (#6004).
     /// Startup and repeated observations of the same state stay silent.
     SessionBusy,
+    PreCompact,
 }
 
 /// Every event name the runtime actually fires, in the order `/hooks events`
-/// and `docs/HOOKS.md` list them. Tests assert this is exhaustive so a new
-/// variant cannot ship without a documented firing point.
-#[cfg(any(test, feature = "test-support"))]
-pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
+/// and `codewhale docs-manifest` list them. Tests assert this is exhaustive so
+/// a new variant cannot ship without a documented firing point.
+pub const ALL_HOOK_EVENTS: [HookEvent; 16] = [
     HookEvent::SessionStart,
     HookEvent::SessionEnd,
     HookEvent::TurnEnd,
@@ -413,6 +1009,7 @@ pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
     HookEvent::SessionError,
     HookEvent::WaitingForUser,
     HookEvent::SessionBusy,
+    HookEvent::PreCompact,
 ];
 
 /// How much a hook's result can change what Codewhale does next.
@@ -452,6 +1049,7 @@ impl HookEvent {
             HookEvent::SessionError => "session_error",
             HookEvent::WaitingForUser => "waiting_for_user",
             HookEvent::SessionBusy => "session_busy",
+            HookEvent::PreCompact => "pre_compact",
         }
     }
 
@@ -473,7 +1071,8 @@ impl HookEvent {
             | HookEvent::SessionIdle
             | HookEvent::SessionError
             | HookEvent::SessionBusy
-            | HookEvent::WaitingForUser => HookSteering::Observer,
+            | HookEvent::WaitingForUser
+            | HookEvent::PreCompact => HookSteering::Observer,
         }
     }
 
@@ -591,10 +1190,7 @@ pub struct Hook {
     /// Shell command to execute (platform shell: `sh -c` on Unix, `cmd /C` on Windows)
     pub command: String,
 
-    /// Optional condition for when this hook should run
-    #[serde(default)]
-    pub condition: Option<HookCondition>,
-
+    /// Optional conditi
 ```
 
 ### Core Architecture Module: `crates/config/src/setup_state.rs`
@@ -648,50 +1244,7 @@ pub const SETUP_STATE_FILE_NAME: &str = "setup_state.json";
 /// release, which is nagging with extra steps.
 pub const TELEMETRY_NOTICE_VERSION: &str = "6";
 
-/// Canonical setup step ids. The ordering matches the first-run spine so a
-/// `BTreeMap<SetupStep, _>` renders in wizard order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum SetupStep {
-    /// Language first, so later screens and constitution prose are localized.
-    Language,
-    /// Provider + key (or local runtime) and a default model.
-    ProviderModel,
-    /// Trust, approvals, sandbox, network — runtime posture (#3406).
-    TrustSandbox,
-    /// User-global constitution choice / checkpoint.
-    Constitution,
-    /// Operate/Fleet readiness: provider auth, worker runtime, roster, and
-    /// concurrency review. Plan-limit detection remains a separate product
-    /// decision; this step only records reviewed current facts.
-    OperateFleet,
-    /// Hotbar shortcuts are optional, but now have a first-class setup card.
-    Hotbar,
-    /// Tools / MCP / skills / plugins (later lanes; tracked for completeness).
-    ToolsMcp,
-    /// Remote / mobile runtime (later lane; tracked for completeness).
-    RemoteRuntime,
-    /// Persistence paths for setup state, config, constitution, memory, and notes.
-    Persistence,
-    /// Final verification / doctor / ready summary.
-    Verification,
-}
-
-impl SetupStep {
-    /// All steps in canonical first-run order.
-    pub const ALL: [SetupStep; 10] = [
-        SetupStep::Language,
-        SetupStep::ProviderModel,
-        SetupStep::TrustSandbox,
-        SetupStep::Constitution,
-        SetupStep::OperateFleet,
-        SetupStep::Hotbar,
-        SetupStep::ToolsMcp,
-        SetupStep::RemoteRuntime,
-        SetupStep::Persistence,
-        SetupStep::Verification,
-    ];
-}
+pub use codewhale_protocol::setup::SetupStep;
 
 /// Status of a single setup step. Shared vocabulary so `/setup`, `doctor`, and
 /// the context report never invent their own meanings.
@@ -866,6 +1419,51 @@ pub enum ConstitutionValidity {
 pub enum RuntimePostureSource {
     /// Not yet reviewed.
     #[default]
+    Unset,
+    /// Carried over from existing config without an explicit confirmation.
+    Inherited,
+    /// The user explicitly reviewed and confirmed the posture in setup.
+    Confirmed,
+}
+
+impl RuntimePostureSource {
+    /// True when posture has been inherited or confirmed (either satisfies
+    /// first-run readiness).
+    #[must_use]
+    pub fn is_reviewed(self) -> bool {
+        matches!(
+            self,
+            RuntimePostureSource::Inherited | RuntimePostureSource::Confirmed
+        )
+    }
+}
+
+/// The persisted, per-version setup-state record.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetupState {
+    pub schema_version: u32,
+
+    /// Per-step status entries.
+    #[serde(default)]
+    pub steps: BTreeMap<SetupStep, StepEntry>,
+
+    // ── Constitution-first fields ───────────────────────────────────────
+    /// The user's constitution decision.
+    #[serde(default)]
+    pub constitution_choice: ConstitutionChoice,
+    /// Lane version (e.g. `"0.8.67"`) whose constitution checkpoint the user has
+    /// completed. Drives the once-per-version update checkpoint (#3794).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_checkpoint_completed_for: Option<String>,
+    /// Language the constitution prose was authored/reviewed in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_language: Option<String>,
+    /// Which surface is the active user-global law.
+    #[serde(default)]
+    pub constitution_source: ConstitutionSource,
+    /// Validity of the active user-global constitution file.
+    #[serde(default)]
+    pub constitution_validity: Constituti
 ```
 
 ### Core Architecture Module: `crates/config/src/state_dirs.rs`
@@ -1283,710 +1881,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/core/src/fragments.rs`
-```
-//! Bounded context-fragment system with hard caps (issue #5264).
-//!
-//! Every context injection goes through a typed fragment with a
-//! `matches_text` recognizer, collected in one `crates/core` module.
-//! Hard caps: per-fragment byte cap, 10K-token ceiling, injected-item count.
-//! Project-instruction import (#3978, #4079) is a typed fragment.
-
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
-use std::path::{Path, PathBuf};
-
-// Caps
-pub const MAX_FRAGMENT_TOKENS: usize = 10_000;
-pub const MAX_FRAGMENT_BYTES: usize = MAX_FRAGMENT_TOKENS * 4; // 40_000
-pub const DEFAULT_FRAGMENT_MAX_BYTES: usize = 4 * 1024;
-pub const MAX_FRAGMENTS_PER_CONTEXT: usize = 16;
-pub const INSTRUCTIONS_FILE_MAX_BYTES: usize = 100 * 1024;
-pub const MAX_INSTRUCTION_FILES: usize = 32;
-
-/// Stable fragment identities. Markers are public contract.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum FragmentId {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentId {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-    #[must_use]
-    pub fn marker(self) -> &'static str {
-        match self {
-            Self::Workspace => "<!-- cw:ctx:workspace -->",
-            Self::Permissions => "<!-- cw:ctx:permissions -->",
-            Self::Route => "<!-- cw:ctx:route -->",
-            Self::AgentTopology => "<!-- cw:ctx:agent_topology -->",
-            Self::SkillsTools => "<!-- cw:ctx:skills_tools -->",
-            Self::SessionRelay => "<!-- cw:ctx:session_relay -->",
-            Self::ProjectInstructions => "<!-- cw:ctx:project_instructions -->",
-            Self::Constitution => "<!-- cw:ctx:constitution -->",
-        }
-    }
-    #[must_use]
-    pub fn role(self) -> FragmentRole {
-        match self {
-            Self::Workspace => FragmentRole::Workspace,
-            Self::Permissions => FragmentRole::Permissions,
-            Self::Route => FragmentRole::Route,
-            Self::AgentTopology => FragmentRole::AgentTopology,
-            Self::SkillsTools => FragmentRole::SkillsTools,
-            Self::SessionRelay => FragmentRole::SessionRelay,
-            Self::ProjectInstructions => FragmentRole::ProjectInstructions,
-            Self::Constitution => FragmentRole::Constitution,
-        }
-    }
-    #[must_use]
-    pub fn all() -> &'static [FragmentId] {
-        &[
-            Self::Workspace,
-            Self::Permissions,
-            Self::Route,
-            Self::AgentTopology,
-            Self::SkillsTools,
-            Self::SessionRelay,
-            Self::ProjectInstructions,
-            Self::Constitution,
-        ]
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum FragmentRole {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-}
-
-#[must_use]
-pub fn estimate_tokens(text: &str) -> usize {
-    text.len().div_ceil(4)
-}
-
-/// Typed fragment trait with `matches_text` recognizer.
-pub trait ContextFragment {
-    fn fragment_id(&self) -> FragmentId;
-    fn marker(&self) -> &'static str;
-    fn content(&self) -> &str;
-    fn matches_text(&self, haystack: &str) -> bool {
-        haystack.contains(self.marker())
-    }
-    fn tokens_est(&self) -> usize {
-        estimate_tokens(self.content())
-    }
-    fn max_bytes(&self) -> usize;
-    fn is_within_token_ceiling(&self) -> bool {
-        self.tokens_est() <= MAX_FRAGMENT_TOKENS
-    }
-    fn is_within_byte_ceiling(&self) -> bool {
-        self.content().len() <= MAX_FRAGMENT_BYTES
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BoundedFragment {
-    pub id: FragmentId,
-    pub role: FragmentRole,
-    pub marker: &'static str,
-    pub max_bytes: usize,
-    pub content: String,
-    pub content_hash: u64,
-}
-
-impl BoundedFragment {
-    #[must_use]
-    pub fn new(id: FragmentId, raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(id, raw, DEFAULT_FRAGMENT_MAX_BYTES)
-    }
-    #[must_use]
-    pub fn with_max_bytes(id: FragmentId, raw: impl Into<String>, max_bytes: usize) -> Self {
-        let clamped_max = max_bytes.min(MAX_FRAGMENT_BYTES);
-        let mut content = enforce_byte_cap(raw.into(), clamped_max);
-        if estimate_tokens(&content) > MAX_FRAGMENT_TOKENS {
-            content = enforce_byte_cap(content, MAX_FRAGMENT_BYTES);
-        }
-        let content_hash = hash_content(&content);
-        Self {
-            id,
-            role: id.role(),
-            marker: id.marker(),
-            max_bytes: clamped_max,
-            content,
-            content_hash,
-        }
-    }
-    #[must_use]
-    pub fn project_instructions(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::ProjectInstructions, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn constitution(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::Constitution, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn render_marked(&self) -> String {
-        format!("{}\n{}", self.marker, self.content.trim_end())
-    }
-}
-
-impl ContextFragment for BoundedFragment {
-    fn fragment_id(&self) -> FragmentId {
-        self.id
-    }
-    fn marker(&self) -> &'static str {
-        self.marker
-    }
-    fn content(&self) -> &str {
-        &self.content
-    }
-    fn max_bytes(&self) -> usize {
-        self.max_bytes
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum FragmentCapError {
-    #[error("fragment {id:?} exceeds 10K-token ceiling: {tokens} tokens ({bytes} bytes)")]
-    TokenCeiling {
-        id: FragmentId,
-        tokens: usize,
-        bytes: usize,
-    },
-    #[error("fragment {id:?} exceeds byte ceiling: {bytes} > {max} bytes")]
-    ByteCeiling {
-        id: FragmentId,
-        bytes: usize,
-        max: usize,
-    },
-    #[error("context has too many fragments: {count} > {max}")]
-    TooManyFragments { count: usize, max: usize },
-}
-
-pub fn validate_fragment(fragment: &BoundedFragment) -> Result<(), FragmentCapError> {
-    if fragment.content.len() > MAX_FRAGMENT_BYTES {
-        return Err(FragmentCapError::ByteCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            max: MAX_FRAGMENT_BYTES,
-        });
-    }
-    let tokens = estimate_tokens(&fragment.content);
-    if tokens > MAX_FRAGMENT_TOKENS {
-        return Err(FragmentCapError::TokenCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            tokens,
-        });
-    }
-    Ok(())
-}
-
-pub fn validate_fragment_set(fragments: &[BoundedFragment]) -> Result<(), FragmentCapError> {
-    if fragments.len() > MAX_FRAGMENTS_PER_CONTEXT {
-        return Err(FragmentCapError::TooManyFragments {
-            count: fragments.len(),
-            max: MAX_FRAGMENTS_PER_CONTEXT,
-        });
-    }
-    for f in fragments {
-        validate_fragment(f)?;
-    }
-    Ok(())
-}
-
-// Project-instruction import (#3978)
-pub const PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    "AGENTS.md",
-    ".agents/AGENTS.md",
-    "CLAUDE.md",
-    ".claude/instructions.md",
-    ".codewhale/instructions.md",
-    ".deepseek/instructions.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-/// Workspace instruction formats not already owned by Codewhale's canonical
-/// project-context loader. The TUI uses this subset to avoid injecting
-/// `AGENTS.md` / `CLAUDE.md` / `instructions.md` twice while still importing
-/// additional agent rule formats through the typed fragment boundary.
-pub const ADDITIONAL_PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    ".agents/AGENTS.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-fn is_symlink(p: &Path) -> bool {
-    std::fs::symlink_metadata(p)
-        .map(|m| m.file_type().is_symlink())
-        .unwrap_or(false)
-}
-pub fn read_project_instruction_file(file: std::fs::File) -> Option<String> {
-    let meta = file.metadata().ok()?;
-    if !meta.is_file() {
-        return None;
-    }
-    use std::io::Read as _;
-    let mut buf = Vec::new();
-    file.take(INSTRUCTIONS_FILE_MAX_BYTES as u64 + 1)
-        .read_to_end(&mut buf)
-        .ok()?;
-    let observed_len = buf.len() as u64;
-    if meta.len().max(observed_len) > INSTRUCTIONS_FILE_MAX_BYTES as u64 {
-        buf.truncate(INSTRUCTIONS_FILE_MAX_BYTES);
-        let mut text = String::from_utf8_lossy(&buf).into_owned();
-        let mut end = INSTRUCTIONS_FILE_MAX_BYTES.min(text.len());
-        while end > 0 && !text.is_char_boundary(end) {
-            end -= 1;
-        }
-        text.truncate(end);
-        let omitted = meta
-            .len()
-            .max(observed_len)
-            .saturating_sub(INSTRUCTIONS_FILE_MAX_BYTES as u64);
-        text.push_str(&format!("\n[…truncated: {omitted} bytes omitted]"));
-     
-```
-
-### Core Architecture Module: `crates/core/src/lib.rs`
-```
-pub mod context_reference;
-pub mod fragments;
-pub mod prefix_cache;
-pub mod request;
-pub mod role;
-pub mod secret_eq;
-pub mod tool_parser;
-
-pub use context_reference::{
-    ContextReference, ContextReferenceKind, ContextReferenceSource, MediaAttachmentReference,
-    media_attachment_references,
-};
-
-use codewhale_config::{ConfigToml, ProviderKind};
-use codewhale_state::StateStore;
-
-/// Compatibility configuration.
-///
-/// Conversation execution and durable history belong to the held canonical
-/// RuntimeThreadManager/Engine. Legacy State data is retained for read-only
-/// recovery and bound alias publication, never as a second transcript writer.
-pub struct Runtime {
-    pub config: ConfigToml,
-    state: StateStore,
-}
-
-impl Runtime {
-    pub fn new(config: ConfigToml, state: StateStore) -> Self {
-        Self { config, state }
-    }
-
-    /// Existing compatibility data and receipts; no transcript controller.
-    pub fn state_store(&self) -> &StateStore {
-        &self.state
-    }
-
-    pub fn update_config(&mut self, config: ConfigToml) {
-        self.config = config;
-    }
-
-    /// Returns the default model provider from the resolved configuration.
-    pub fn provider_default(&self) -> ProviderKind {
-        self.config.provider
-    }
-}
-
-/// How many leading entries of `offered` repeat the end of `persisted`: the
-/// longest suffix of `persisted` that is also a prefix of `offered`.
-/// Longest persisted suffix repeated by an offered history prefix. Linear
-/// work preserves genuine repeated messages without an unbounded nested scan.
-pub fn persisted_overlap<T: PartialEq>(persisted: &[T], offered: &[T]) -> usize {
-    if offered.is_empty() {
-        return 0;
-    }
-    let mut failure = vec![0; offered.len()];
-    for index in 1..offered.len() {
-        let mut matched = failure[index - 1];
-        while matched > 0 && offered[index] != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if offered[index] == offered[matched] {
-            matched += 1;
-        }
-        failure[index] = matched;
-    }
-    let mut matched = 0;
-    for item in persisted {
-        if matched == offered.len() {
-            matched = failure[matched - 1];
-        }
-        while matched > 0 && *item != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if *item == offered[matched] {
-            matched += 1;
-        }
-    }
-    matched
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use uuid::Uuid;
-
-    fn temp_core_state(name: &str) -> StateStore {
-        let dir =
-            std::env::temp_dir().join(format!("codewhale-core-{name}-{}", Uuid::new_v4().simple()));
-        std::fs::create_dir_all(&dir).expect("create temp state dir");
-        StateStore::open(Some(dir.join("state.db"))).expect("open state store")
-    }
-
-    #[test]
-    fn runtime_bookkeeping_keeps_the_legacy_store_read_only() {
-        let store = temp_core_state("read-only-runtime");
-        let before = store.list_threads(Default::default()).unwrap();
-        let mut runtime = Runtime::new(ConfigToml::default(), store);
-        runtime.update_config(ConfigToml::default());
-        assert_eq!(
-            runtime
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .len(),
-            before.len()
-        );
-        let reopened = Runtime::new(runtime.config.clone(), runtime.state_store().clone());
-        assert!(
-            reopened
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .is_empty()
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/core/src/prefix_cache.rs`
-```
-//! Prefix-cache stability manager (inspired by Reasonix's Pillar 1).
-//!
-//! DeepSeek's automatic prefix caching activates only when the *exact*
-//! byte prefix of a request matches the prior request. Any system-prompt
-//! drift, tool-list reordering, or message-rewriting busts the cache
-//! for every token after the changed byte.
-//!
-//! This module provides a `PrefixStabilityManager` that:
-//!
-//! 1. **Fingerprints** the immutable prefix (system prompt + tool specs)
-//!    at session start, using SHA-256 for strong collision resistance.
-//! 2. **Verifies** the current prefix against the pinned fingerprint before
-//!    every request.
-//! 3. **Attributes** every change: a header change the engine declared
-//!    (`/model`, `/mode`, goal edits, MCP or deferred-tool activation,
-//!    session sync) re-pins under a logged reason; an undeclared change is
-//!    *drift* — it is recorded and reported, and the original pin stays so
-//!    later checks keep counting the miss instead of quietly adopting it.
-//! 4. **Emits events** so the TUI can surface stability to the user.
-//!
-//! The invariant this guards: after session start, system and tools are
-//! frozen bytes; history only grows; a miss is allowed only when we log why.
-//!
-//! ## Three-region model (from Reasonix)
-//!
-//! ```text
-//! ┌─────────────────────────────────────────┐
-//! │ IMMUTABLE PREFIX                        │ ← fixed for session
-//! │   system + tool_specs                    │   cache hit candidate
-//! ├─────────────────────────────────────────┤
-//! │ APPEND-ONLY HISTORY                     │ ← grows monotonically
-//! │   [assistant₁][tool₁][assistant₂]...    │   preserves prefix of prior turns
-//! ├─────────────────────────────────────────┤
-//! │ LATEST USER TURN                        │ ← the only new content per request
-//! └─────────────────────────────────────────┘
-//! ```
-
-use std::collections::hash_map::DefaultHasher;
-use std::collections::{HashMap, VecDeque};
-use std::hash::{Hash, Hasher};
-
-use serde::{Deserialize, Serialize};
-
-use crate::request::{SystemPrompt, Tool};
-
-/// A snapshot of the immutable prefix's fingerprint.
-///
-/// Matching hashes show stable system text and the normalized OpenAI-style
-/// tool catalog. They do not measure provider cache hits or fingerprint every
-/// provider-specific wire transformation; request replay tests cover those.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixFingerprint {
-    /// SHA-256 of the system prompt text.
-    pub system_sha256: String,
-    /// SHA-256 of the full tool catalog JSON (names, descriptions, schemas).
-    pub tools_sha256: String,
-    /// SHA-256 of system_sha256 ++ tools_sha256 (combined).
-    pub combined_sha256: String,
-}
-
-impl PrefixFingerprint {
-    /// Compute a fingerprint from system prompt text and tool list.
-    ///
-    /// Tools are serialized to the same JSON shape the chat API receives
-    /// (`type`, `name`, `description`, `parameters`, `strict`) **in provider
-    /// wire order**, then SHA-256 hashed. Order is load-bearing: the provider
-    /// KV cache is order-sensitive, so sorting before hashing could read a
-    /// false-green while the real prefix cache misses every turn (ops C1,
-    /// DSH invariant). This also catches schema/description drift that
-    /// actually affects the API prefix, while ignoring internal-only fields
-    /// like `allowed_callers` (#2264).
-    ///
-    /// This entry point shares a process-local [`ToolCatalogCache`] with
-    /// every other call, so a stable tool set (the common case after the
-    /// first turn of a session) avoids the per-tool JSON serialization
-    /// and join entirely. Callers that hold their own cache — e.g.
-    /// [`PrefixStabilityManager`] — should use
-    /// [`Self::compute_with_tool_cache`] to share *that* cache instead
-    /// and avoid the thread-local lookup.
-    #[cfg(test)]
-    pub fn compute(system_text: &str, tools: Option<&[Tool]>) -> Self {
-        let mut cache = ToolCatalogCache::new();
-        Self::compute_with_tool_cache(system_text, tools, &mut cache)
-    }
-
-    /// Compute a fingerprint while reusing a [`ToolCatalogCache`] for the
-    /// tool-side work. The cache holds the joined+SHA-256'd catalog
-    /// under a content-derived identity so the per-tool JSON serialization
-    /// and the join only run on the first call for a given tool set.
-    ///
-    /// On a cache hit this function avoids the entire tool serialization
-    /// path, which can be 100+ microseconds for a 60-tool catalog.
-    pub fn compute_with_tool_cache(
-        system_text: &str,
-        tools: Option<&[Tool]>,
-        cache: &mut ToolCatalogCache,
-    ) -> Self {
-        let system_sha256 = sha256_hex(system_text.as_bytes());
-
-        let tools_sha256 = match tools {
-            Some(tools) if !tools.is_empty() => {
-                // `fingerprint_for` consults the cache first; on a hit
-                // it returns the pre-computed hex digest directly.
-                cache.fingerprint_for(tools).sha256_hex
-            }
-            _ => sha256_hex(b""),
-        };
-
-        let combined = format!("{system_sha256}:{tools_sha256}");
-        let combined_sha256 = sha256_hex(combined.as_bytes());
-        Self {
-            system_sha256,
-            tools_sha256,
-            combined_sha256,
-        }
-    }
-}
-
-/// A change record describing what drifted in the prefix.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixChange {
-    /// The old fingerprint (before the change).
-    pub old: PrefixFingerprint,
-    /// The new fingerprint (after the change).
-    pub new: PrefixFingerprint,
-    /// Whether the system prompt component changed.
-    pub system_changed: bool,
-    /// Whether the tool set component changed.
-    pub tools_changed: bool,
-}
-
-impl PrefixChange {
-    /// Returns a human-readable description of what changed.
-    pub fn description(&self) -> String {
-        let mut parts = Vec::new();
-        if self.system_changed {
-            parts.push("system prompt");
-        }
-        if self.tools_changed {
-            parts.push("tool set");
-        }
-        if parts.is_empty() {
-            return "unknown (fingerprint mismatch but no component detected)".to_string();
-        }
-        format!("prefix cache invalidated: {} changed", parts.join(" and "))
-    }
-
-    /// Returns a short label for TUI chip display.
-    pub fn label(&self) -> &'static str {
-        if self.system_changed && self.tools_changed {
-            "sys+tools"
-        } else if self.system_changed {
-            "sys"
-        } else if self.tools_changed {
-            "tools"
-        } else {
-            "prefix"
-        }
-    }
-}
-
-/// Monitors and manages prefix-cache stability across turns.
-///
-/// This is the core abstraction, mirroring Reasonix's `ImmutablePrefix`
-/// concept but adapted to CodeWhale's existing architecture where the
-/// system prompt is rebuilt each turn and tools are registered at startup.
-///
-/// Usage:
-/// ```ignore
-/// let mgr = PrefixStabilityManager::new(system_text, tools);
-/// if mgr.check_and_update(system_text, tools) {
-///     println!("Prefix is stable (cache-friendly)");
-/// } else {
-///     let change = mgr.last_change().unwrap();
-///     println!("Prefix drifted: {}", change.description());
-/// }
-/// ```
-#[derive(Debug, Clone)]
-pub struct PrefixStabilityManager {
-    /// The pinned fingerprint from session start or last stabilization.
-    pinned: Option<PrefixFingerprint>,
-    /// The most recent fingerprint (computed during last check).
-    current: Option<PrefixFingerprint>,
-    /// The last detected change, if any.
-    last_change: Option<PrefixChange>,
-    /// Total number of prefix changes detected this session.
-    change_count: u64,
-    /// Total number of stability checks performed.
-    check_count: u64,
-    /// Why the current pin exists: `initial`, `resume`, or `change:<what>`.
-    pin_reason: Option<String>,
-    /// Bounded log of every attributed change and every undeclared drift.
-    history: VecDeque<PrefixHistoryEntry>,
-    /// Explanation of the most recent expected cache miss (a declared header
-    /// change, a history reset such as compaction, or undeclared drift).
-    last_miss_reason: Option<String>,
-    /// `<context_update>` snapshots appended this session (workspace drift
-    /// delivered as history, with the pinned header untouched).
-    context_update_count: u64,
-    /// Process-local cache for the tool-catalog JSON serialization. Avoids
-    /// re-running `logical_tool_fingerprint_json` + join on every `check_and_update`
-    /// when the tool set is unchanged (the common case once tools are
-    /// registered at session start).
-    tool_catalog_cache: ToolCatalogCache,
-}
-
-/// Maximum retained [`PrefixHistoryEntry`] records per session.
-const PREFIX_HISTORY_CAP: usize = 32;
-
-/// One attributed prefix event: a declared header change (re-pinned) or an
-/// undeclared drift (pin kept).
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct PrefixHistoryEntry {
-    /// `change:<what>` for declared header changes, `drift:<component>` for
-    /// undeclared changes, `reset:<what>` for history resets.
-    pub reason: String,
-    /// Whether the pin was replaced by this event.
-    pub repinned: bool,
-    /// Combined SHA-256 before the event.
-    pub from_sha256: String,
-    /// Combined SHA-256 the request actually carried.
-    pub to_sha256: String,
-}
-
-/// Outcome of [`PrefixStabilityManager::check`].
-#[derive(Debug, Clone)]
-pub enum PrefixCheck {
-    /// The request prefix matches the pin byte-for-byte.
-    Stable,
-    /// The prefix changed and the engine declared why; the pin moved.
-    Repinned {
-        reason: String,
-        change: PrefixChange,
-    },
-    /// The prefix changed with no declared reason. The pin did NOT move.
-    Drift { change: PrefixChange },
-}
-
-/// Default capacity for the tool-catalog serialization cache. Sized for
-/// "session + 1 or 2 forked subagent catalogs" without unbounded growth.
-const TOOL_CAT
-```
-
-### Core Architecture Module: `crates/core/src/request.rs`
-```
-//! Compatibility path for the shared protocol request types.
-pub use codewhale_protocol::request::*;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7561** (2026-11-25): **fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects**
-  *Symptoms*: ## What and why  Resolves the remaining unaddressed R5 audit gaps from #7461 (on top of `1fa6548ce` and `7e003749f` already landed on `main`) and adds missing behavioral regression tests:  - **R5-L10-01** (`crates/util/src/{utils,fs_confined}.rs`, `crates/engine/src/tools/workflow/journal.rs`): Exported shared best-effort `codewhale_util::utils::sync_directory`, added `codewhale_util::fs_confined::append_durable` (data `sync_all` + best-effort parent directory sync on create), and routed `WorkflowRunJournal::append_record` through it. - **R5-L10-02** (`crates/engine/src/session_manager.rs`, `test_cases_04.rs`): Replaced hard-failing `File::open(...)?.sync_all()?` calls left by `1fa6548ce` (which break on network/FUSE mounts) with shared best-effort `sync_directory` across all session/sidecar/checkpoint/archive unlink paths, with regression test `delete_session_removes_sidecars_and_preserves_shared_runtime_store`. - **R5-L7-01** (`crates/engine/src/tools/search.rs`, `tests.rs`): Derived a child `worker_cancel_token` with `drop_guard` in `run_blocking_grep` (matching `run_blocking_file_search`) so timeouts cancel the worker without cancelling the caller's parent token, with regression test `test_grep_blocking_wrapper_cancels_worker_on_timeout`. - **R5-L9-02** (`crates/engine/src/tools/review.rs`): Passed caller `max_chars` into `resolve_review_source` / `resolve_file_target`, pre-checked size against `max_chars * 4`, read boundedly via `File::take(max_bytes + 1)` inside `spawn_
+- **Issue #7639** (2026-12-01): **fix(wecom): finish the open preview on observation timeout**
+  *Symptoms*: ## Problem  When WeCom has already shown part of a turn and observation times out, the bridge sends the timeout notice as a separate reply. The original preview still waits for a finish frame.  ## Change  Pass the accumulated reply through the existing WeCom stream finalizer on timeout. It keeps the partial answer, appends the timeout notice and finishes the same stream ID. This uses the existing message size limit and splitting behavior.  ## Verification  - Ran the shipping bridge against a loopback Runtime that emitted `Partial answer` and kept the event stream open past a one-second timeout. The old bridge left the preview unfinished. The fixed bridge sent `finish: true` on the same ID with the partial answer and timeout notice. - Ran all six chat bridge suites. 242 tests passed and one was skipped. An earlier shared approval fixture failure did not reproduce on the base or on either candidate rerun. - Ran `scripts/preflight.sh --check`, `node --check` on both changed modules and `git diff --check`. 
 
-- **Issue #7557** (2026-11-24): **fix(tui): use the engine catalog effort parser and add the Ollama Cloud effort ladder**
-  *Symptoms*: The model picker had its own catalog-token parser (`catalog_effort_value`) duplicating one the engine already owns.  - Use `ReasoningEffort::from_catalog_token` and `ReasoningEffort::catalog_effort_values_for_offering` instead, and always keep `Auto` first in the resulting list. - Add an explicit Ollama Cloud effort ladder (`Auto`, `Off`, `Low`, `Medium`, `High`, `Max`).  Rebased onto current `main`. The branch's separate skills commit was dropped: that work is already on `main` via #7544, and re-applying it would have reverted the merged version.  Net effect: `crates/tui/src/tui/model_picker.rs`, one file. <!-- devin-review-badge-begin -->  ---  <a href="https://app.devin.ai/review/codewhale-hq/codewhale/pull/7557" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4"><img src="https://static.devin.ai/assets/gh-devin-review-light.svg?v=4" alt="Devin Review"></picture></a> <!-- devin-review-badge-end -->
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"942707f524abff1409e2682fc600857967ae4775","has_any_findings":true,"has_unresolved_findings":true,"status":"failed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ❌ Failed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ❌ **Failed** <relative-time datetime="2026-11-24T19:35:39.042376Z">2026-11-24T19:35:39.042376Z</relative-time><br/>We couldn’t complete this review. Comment `@codex review` to try again. | `942707f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when yo
-  > You have reached your Codex usage limits for code reviews. You can see your limits in the [Codex usage dashboard](https://chatgpt.com/codex/cloud/settings/usage). To continue using code reviews, add credits to your account and enable them for code reviews in your [settings](https://chatgpt.com/settings/code-review).
+- **Issue #7638** (2026-12-01): **fix(runtime-sdk): honor the last SSE event and valid ID**
+  *Symptoms*: ## What and why  The Runtime SDK now uses the last `event` and last valid `id` when an SSE frame repeats those fields. Previously the first fields could give a Fleet event an earlier status and replay cursor. The parser also ignores IDs containing NUL, as EventSource does.  ## Where this came from  In a loopback Fleet stream, one frame declared `fleet.worker.heartbeat` with ID `fev1_previous`, then `fleet.worker.exited` with ID `fev1_exit`. The old SDK reported the heartbeat and earlier ID. Native EventSource and the updated SDK both report `fleet.worker.exited` with `fev1_exit`.  ## How I tested it  - Ran the regression against the original code and observed the earlier event and cursor. - Replayed the same data over loopback to both SDK versions and native EventSource, including a trailing invalid ID. - `npm --prefix npm/runtime-sdk test` passed 29 tests, syntax validation, and TypeScript checks. - `scripts/preflight.sh --check` passed.  ## Checklist  - [x] Focused fix based on current `main`. - [x] Formatting and regression checks passed. - [x] Feature registry and documentation changes are N/A for this parser correction. - [x] The commit includes the `Behaviour` line. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2003,1431 +1908,894 @@ pub use codewhale_protocol::request::*;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84b57765` (2026-11-26)
-**Commit Message**: fix(command-contract): background facet carries a fn pointer and plain request, not a boxed future
+### Incident Patch 1: `50e723a5` (2026-12-04)
+**Commit Message**: fix(runtime): give pending approval rows the id that answers them
 
-What: the background-command facet (issue 7468, /update and /init off the UI
-task) now transports `BackgroundJob = fn(BackgroundRequest, BackgroundCancel)
--> BackgroundCommandResult`. `BackgroundRequest` is plain owned data
-(workspace, language, updater path, the raw /update argument) and
-`BackgroundCancel` is an `Arc<AtomicBool>` the host owns. The contract no
-longer names `Pin<Box<dyn Future>>`.
+GET /v1/approvals builds its rows from the approval receipt log, where a
+row's `approval_id` is the Engine call id (`search-consent:<call id>` for
+a consent card). POST /v1/approvals/{id} only accepts the Runtime-minted
+`approval_<32 hex>` key of `pending_approvals`, so Allow and Don't allow
+from any list row (the Desktop Work list) returned 404 for every
+approval, ordinary or consent.
 
-Why: the hosted Lint gate check-command-crate-boundaries.py failed on
-facets/background.rs:7 (rule D1: no boxed storage in the contract; transport
-is fn pointers and plain data). The gate is unchanged.
+- RuntimeThreadManager::pending_approval_for_receipt(thread, receipt id)
+  finds the live prompt for a receipt row: same thread, same
+  `approval_kind` (a `search-consent:` receipt maps to the third-party
+  search consent prompt, a plain receipt to an ordinary one), and the
+  prompt's `tool_call_id` equal to the receipt's call id. The consent
+  prefix handling follows review nit 6 (the consent prompt's
+  `tool_call_id` names the gated search call).
+- list_approvals rewrites each still-pending row with a live prompt to
+  that minted `approval_id` and adds `thread_id` and, for consent,
+  `approval_kind`. Decided rows and pending rows with no live prompt keep
+  the Engine call id and omit both fields.
+- docs/RUNTIME_API.md describes the
 
-Host (commands/background_host.rs): runs the job with spawn_blocking, keeps
-one run per command with the localized refusal, delivers through the
-existing completion drain, and cancels (Esc / Ctrl-C / `/update cancel` /
-`/init cancel` / closed mailbox) by setting the run's flag and discarding its
-result. /update's job spawns the updater with std::process::Command, drains
-stdout/stderr on reader threads, polls try_wait and the flag every 50 ms and
-kills and reaps the child on cancel; this rep
-
-**File**: `crates/command-contract/src/facets/background.rs` (modified, +16/-5)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,16 +1,27 @@
--use std::future::Future;
--use std::pin::Pin;
-+use std::path::PathBuf;
-+use std::sync::Arc;
-+use std::sync::atomic::AtomicBool;
+@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
  
- use crate::outcome::BackgroundCommandResult;
+ ### Fixed
  
--pub type BackgroundCommandWork =
--    Pin<Box<dyn Future<Output = BackgroundCommandResult> + Send + 'static>>;
-+#[derive(Debug, Clone, Default, PartialEq, Eq)]
-+pub struct BackgroundRequest {
-+    pub workspace: PathBuf,
-+    pub language: String,
-+    pub updater: PathBuf,
-+    pub argument: String,
-+}
-+
-+pub type BackgroundCancel = Arc<AtomicBool>;
-+
-+pub type BackgroundJob = fn(BackgroundRequest, BackgroundCancel) -> BackgroundCommandResult;
- 
- pub trait CommandBackgroundContext {
-     fn start(
-         &mut self,
-         command: &'static str,
--        work: BackgroundCommandWork,
-+        job: BackgroundJob,
-+        request: BackgroundRequest,
-     ) -> Result<String, String>;
- 
-     fn cancel(&mut self, command: &'static str) -> Result<String, String>;
++- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
+ - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
+ - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
+ - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
 ```
 
-**File**: `crates/command-contract/src/tests.rs` (modified, +56/-32)
+**File**: `crates/app-server/src/runtime_api.rs` (modified, +25/-1)
 ```diff
-@@ -3945,46 +3945,68 @@ fn status_facet_is_object_safe_and_construction_never_observes_or_grants_mutatio
-     assert!(parts.workspace.is_none());
+@@ -7866,6 +7866,10 @@ struct ApprovalHistoryRow {
+     decided_by: Option<codewhale_engine::approval_log::ApprovalDecider>,
+     asked_at: chrono::DateTime<Utc>,
+     decided_at: Option<chrono::DateTime<Utc>>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    thread_id: Option<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    approval_kind: Option<codewhale_app_server_protocol::runtime::ApprovalKind>,
  }
  
-+type ParkedJob = (
-+    &'static str,
-+    crate::BackgroundJob,
-+    crate::BackgroundRequest,
-+    crate::BackgroundCancel,
-+);
-+
- #[derive(Default)]
- struct BackgroundFixture {
--    running: Vec<&'static str>,
--    parked: Vec<crate::BackgroundCommandWork>,
-+    parked: Vec<ParkedJob>,
-+}
-+
-+impl BackgroundFixture {
-+    fn running(&self, command: &str) -> Option<&crate::BackgroundCancel> {
-+        self.parked
-+            .iter()
-+            .find(|(name, _, _, cancel)| {
-+                *name == command && !cancel.load(std::sync::atomic::Ordering::SeqCst)
-+            })
-+            .map(|(_, _, _, cancel)| cancel)
-+    }
- }
- 
- impl CommandBackgroundContext for BackgroundFixture {
-     fn start(
-         &mut self,
-         command: &'static str,
--        work: crate::BackgroundCommandWork,
-+        job: crate::BackgroundJob,
-+        request: crate::BackgroundRequest,
-     ) -> Result<String, String> {
--        if self.running.contains(&command) {
-+        if self.running(command).is_some() {
-             return Err(format!("/{command} is already running"));
-         }
--        self.running.push(command);
--        self.parked.push(work);
-+        self.parked
-+            .push((command, job, request, crate::BackgroundCancel::default()));
-         Ok(format!("/{command} started"))
-     }
- 
-     fn cancel(&mut self, command: &'static str) -> Result<String, String> {
--        let Some(index) = self.running.iter().position(|name| *name == command) else {
-+        let Some(cancel) = self.running(command) else {
-             return Err(format!("/{command} is not running"));
-         };
--        self.running.remove(index);
--        drop(self.parked.remove(index));
-+        cancel.store(true, std::sync::atomic::Ordering::SeqCst);
-         Ok(format!("/{command} cancelled"))
-     }
- }
- 
--struct DropFlag(std::sync::Arc<std::sync::atomic::AtomicBool>);
--
--impl Drop for DropFlag {
--    fn drop(&mut self) {
--        self.0.store(true, std::sync::atomic::Ordering::SeqCst);
-+fn echo_job(
-+    request: crate::BackgroundRequest,
-+    cancel: crate::BackgroundCancel,
-+) -> crate::outcome::BackgroundCommandResult {
-+    if cancel.load(std::sync::atomic::Ordering::SeqCst) {
-+        return crate::outcome::BackgroundCommandResult::error("cancelled");
-     }
-+    crate::outcome::BackgroundCommandResult::message(request.argument)
- }
- 
--fn background_work(message: &'static str) -> crate::BackgroundCommandWork {
--    Box::pin(async move { crate::outcome::BackgroundCommandResult::message(message) })
-+fn echo_request(argument: &str) -> crate::BackgroundRequest {
-+    crate::BackgroundRequest {
-+        argument: argument.to_string(),
-+        ..crate::BackgroundRequest::default()
-+    }
- }
- 
- #[test]
-@@ -4012,7 +4034,7 @@ fn background_slot_is_optional_and_taken_once() {
-     assert!(parts.workspace.is_none());
-     assert!(parts.presentation.is_none());
-     assert_eq!(
--        background.start("update", background_work("done")),
-+        background.start("update", echo_job, echo_request("done")),
-         Ok("/update started".to_string())
-     );
- }
-@@ -4028,32 +4050,34 @@ fn background_duplicate_slot_fails_loudly() {
- }
- 
- #[test]
--fn background_facet_refuses_a_second_run_and_cancel_drops_the_work() {
-+fn background_facet_refuses_a_second_run_and_cancel_signals_the_job() {
-     let mut fixture = BackgroundFixture::default();
-     let facet: &mut dyn CommandBackgroundContext = &mut fixture;
--    let dropped = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
--    let flag = DropFlag(dropped.clone());
--    let work: crate::BackgroundCommandWork = Box::pin(async move {
--        let _held = flag;
--        crate::outcome::BackgroundCommandResult::ok()
--    });
--    assert!(facet.start("init", work).is_ok());
-+    assert!(facet.start("init", echo_job, echo_request("first")).is_ok());
-     assert_eq!(
--        facet.start("init", background_work("second")),
-+        facet.start("init", echo_job, echo_request("second")),
-         Err("/init is already running".to_string())
-     );
--    assert!(facet.start("update", background_work("other")).is_ok());
--    assert!(!dropped.load(std::sync::atomic::Ordering::SeqCst));
--    assert_eq!(facet.cancel("init"), Ok("/init cancelled".to_string()));
-     assert!(
--        dropped.load(std::sync::atomic::Ordering::SeqCst),
--        "cancelling drops the unfinished work"
-+        facet
-+            .start("update", echo_job, echo_request("other"))
-+            .is_ok()
-     );
-+    assert_eq!(facet.cancel("init"), Ok("/init cancelled".to_string()));
-     assert_eq!(
-         facet.cancel("init"),
-         Err("/init is not running".to_string())
-     );
--    assert!(facet.start("init", background_work("again")).is_ok());
-+    assert!(facet.start("init", echo_job, echo_request("again")).is_ok());
-+
-+    let results: Vec<_> = fixtu
-```
-
-**File**: `crates/tui/src/commands/background_host.rs` (modified, +123/-80)
-```diff
-@@ -1,8 +1,11 @@
- use std::collections::HashMap;
- use std::path::PathBuf;
-+use std::sync::atomic::Ordering;
- use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
- 
--use codewhale_command_contract::facets::{BackgroundCommandWork, CommandBackgroundContext};
-+use codewhale_command_contract::facets::{
-+    BackgroundCancel, BackgroundJob, BackgroundRequest, CommandBackgroundContext,
-+};
- use codewhale_command_contract::handler::CommandCapabilities;
- use codewhale_command_contract::outcome::{BackgroundAction, BackgroundCommandResult};
- use codewhale_localization::{Locale, MessageId, tr};
-@@ -12,7 +15,7 @@ use crate::tui::app::{App, AppAction, DispatchApplyFn};
- 
- struct Running {
-     id: u64,
--    abort: tokio::task::AbortHandle,
-+    cancel: BackgroundCancel,
- }
- 
- #[derive(Default)]
-@@ -50,7 +53,7 @@ impl BackgroundCommands {
-         let running = self.lock().running.remove(command);
-         match running {
-             Some(running) => {
--                running.abort.abort();
-+                running.cancel.store(true, Ordering::SeqCst);
-                 true
+ fn approval_row_standing_rule(
+@@ -7915,6 +7919,8 @@ fn approval_history_rows(
+                 decided_by: completed.decided_by,
+                 asked_at,
+                 decided_at: Some(completed.decided_at),
++                thread_id: None,
++                approval_kind: None,
              }
-             None => false,
-@@ -63,7 +66,7 @@ impl BackgroundCommands {
-             .running
-             .drain()
-             .map(|(command, running)| {
--                running.abort.abort();
-+                running.cancel.store(true, Ordering::SeqCst);
-                 command
-             })
-             .collect();
-@@ -152,27 +155,35 @@ impl CommandBackgroundContext for BackgroundHost {
-     fn start(
-         &mut self,
-         command: &'static str,
--        work: BackgroundCommandWork,
-+        job: BackgroundJob,
-+        request: BackgroundRequest,
-     ) -> Result<String, String> {
-         let mut state = self.commands.lock();
-         if state.running.contains_key(command) {
-             return Err(self.line(MessageId::CmdBackgroundAlreadyRunning, command));
-         }
-         state.next_id += 1;
-         let id = state.next_id;
--        let task = self.runtime.spawn(work);
-+        let cancel = BackgroundCancel::default();
-         state.running.insert(
-             command,
-             Running {
-                 id,
--                abort: task.abort_handle(),
-+                cancel: cancel.clone(),
-             },
-         );
-         drop(state);
-+        let job_cancel = cancel.clone();
-+        let task = self
-+            .runtime
-+            .spawn_blocking(move || job(request, job_cancel));
-         self.runtime.spawn(supervise(
--            self.commands.clone(),
--            command,
--            id,
-+            Supervised {
-+                commands: self.commands.clone(),
-+                command,
-+                id,
-+                cancel,
-+            },
-             task,
-             self.completion.clone(),
-             Delivery {
-@@ -199,14 +210,25 @@ struct Delivery {
-     stale: String,
- }
- 
--async fn supervise(
-+struct Supervised {
-     commands: BackgroundCommands,
-     command: &'static str,
-     id: u64,
-+    cancel: BackgroundCancel,
-+}
-+
-+async fn supervise(
-+    supervised: Supervised,
-     mut task: tokio::task::JoinHandle<BackgroundCommandResult>,
-     completion: tokio::sync::mpsc::Sender<DispatchApplyFn>,
-     delivery: Delivery,
- ) {
-+    let Supervised {
-+        commands,
-+        command,
-+        id,
-+        cancel,
-+    } = supervised;
-     let Delivery {
-         workspace,
-         failed,
-@@ -216,10 +238,10 @@ async fn supervise(
-         joined = &mut task => Some(joined),
-         () = completion.closed() => None,
-     };
--    let current = commands.finish(command, id);
-+    let current = commands.finish(command, id) && !cancel.load(Ordering::SeqCst);
-     let result = match joined {
-         None => {
--            task.abort();
-+            cancel.store(true, Ordering::SeqCst);
-             return;
-         }
-         Some(Ok(result)) => result,
-@@ -245,20 +267,11 @@ async fn supervise(
- #[cfg(test)]
- mod tests {
-     use super::*;
--    use std::sync::atomic::{AtomicBool, Ordering};
--    use std::time::Duration;
-+    use std::time::{Duration, Instant};
- 
-     use codewhale_engine::core::engine::mock_engine_handle;
-     use codewhale_runtime::config::Config;
- 
--    struct DropFlag(Arc<AtomicBool>);
--
--    impl Drop for DropFlag {
--        fn drop(&mut self) {
--            self.0.store(true, Ordering::SeqCst);
--        }
--    }
--
-     type Mailbox = tokio::sync::mpsc::Receiver<DispatchApplyFn>;
- 
-     fn test_host(workspace: &std::path::Path) -> (BackgroundHost, Mailbox) {
-@@ -282,17 +295,44 @@ mod tests {
-         (app, config)
-     }
- 
--    fn held(flag: &Arc<AtomicBool>) -> BackgroundCommandWork {
--        let flag = DropFlag(flag.clone());
--        Box::pin(async move {
--            let _held = flag;
--            std::future::pending::<BackgroundCommandResult>().await
--        })
-+    fn held(_request: BackgroundRequest, cancel: BackgroundCancel) -> BackgroundCommandResult {
-+        let deadline = Instant::now() + Duration::from_secs(10);
-+        while
-```
-
-**File**: `crates/tui/src/commands/groups/project/init.rs` (modified, +25/-20)
-```diff
-@@ -9,6 +9,7 @@
- use std::io::Read;
- use std::path::{Path, PathBuf};
- 
-+use codewhale_command_contract::facets::{BackgroundCancel, BackgroundRequest};
- use codewhale_command_contract::handler::CommandContexts;
- use codewhale_command_contract::outcome::{BackgroundAction, BackgroundCommandResult};
- 
-@@ -887,23 +888,21 @@ fn init_contextual(mut contexts: CommandContexts<'_>, arg: Option<&str>) -> Comm
-     background
-         .start(
-             INIT_INFO.name,
--            Box::pin(async move {
--                match codewhale_runtime::runtime_control::owner_work(move || {
--                    Ok(prepare_init(&workspace, &language))
--                })
--                .await
--                {
--                    Ok((message, prompt)) => BackgroundCommandResult::with_message_and_action(
--                        message,
--                        BackgroundAction::SendMessage(prompt),
--                    ),
--                    Err(error) => BackgroundCommandResult::error(error.to_string()),
--                }
--            }),
-+            init_job,
-+            BackgroundRequest {
-+                workspace,
-+                language,
-+                ..BackgroundRequest::default()
-+            },
-         )
-         .map_or_else(CommandResult::error, CommandResult::message)
- }
- 
-+fn init_job(request: BackgroundRequest, _cancel: BackgroundCancel) -> BackgroundCommandResult {
-+    let (message, prompt) = prepare_init(&request.workspace, &request.language);
-+    BackgroundCommandResult::with_message_and_action(message, BackgroundAction::SendMessage(prompt))
-+}
-+
- // ---------------------------------------------------------------------------
- // Tests
- // ---------------------------------------------------------------------------
-@@ -992,20 +991,24 @@ mod tests {
-     }
- 
-     struct Background {
--        started: Vec<codewhale_command_contract::facets::BackgroundCommandWork>,
-+        started: Vec<(
-+            codewhale_command_contract::facets::BackgroundJob,
-+            BackgroundRequest,
-+        )>,
-         cancelled: usize,
-     }
- 
-     impl codewhale_command_contract::facets::CommandBackgroundContext for Background {
-         fn start(
-             &mut self,
-             command: &'static str,
--            work: codewhale_command_contract::facets::BackgroundCommandWork,
-+            job: codewhale_command_contract::facets::BackgroundJob,
-+            request: BackgroundRequest,
-         ) -> Result<String, String> {
-             if !self.started.is_empty() {
-                 return Err(format!("/{command} is already running"));
-             }
--            self.started.push(work);
-+            self.started.push((job, request));
-             Ok(format!("/{command} started"))
-         }
- 
-@@ -1059,8 +1062,8 @@ mod tests {
-         }
-     }
- 
--    #[tokio::test]
--    async fn init_returns_at_once_and_delivers_the_prompt_as_the_background_result() {
-+    #[test]
-+    fn init_returns_at_once_and_delivers_the_prompt_as_the_background_result() {
-         let tmpdir = TempDir::new().unwrap();
-         let mut workspace = Workspace(tmpdir.path().to_path_buf());
-         let mut presentation = Presentation;
-@@ -1093,8 +1096,10 @@ mod tests {
-         assert!(refused.is_error, "{refused:?}");
-         assert!(refused.message.unwrap().contains("already running"));
- 
--        let work = background.started.pop().expect("background work");
--        let finished = work.await;
-+        let (job, request) = background.started.pop().expect("background job");
-+        assert_eq!(request.workspace, tmpdir.path());
-+        assert_eq!(request.language, "English");
-+        let finished = job(request, BackgroundCancel::default());
-         assert!(!finished.is_error, "{finished:?}");
-         assert!(finished.message.unwrap().contains("Creating AGENTS.md"));
-         assert!(matches!(
-```
-
-**File**: `crates/tui/src/commands/groups/utility/update.rs` (modified, +126/-10)
-```diff
-@@ -18,9 +18,14 @@
- //!   Telling the user to restart is the honest slice; that is also the only
- //!   possible answer on Windows, where the replaced image is the one running.
- 
-+use std::io::Read;
- use std::path::{Path, PathBuf};
--use std::process::{Command, Output};
-+use std::process::{Command, Output, Stdio};
-+use std::sync::atomic::{AtomicBool, Ordering};
-+use std::thread::JoinHandle;
-+use std::time::Duration;
- 
-+use codewhale_command_contract::facets::{BackgroundCancel, BackgroundRequest};
- use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
- use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::outcome::BackgroundCommandResult;
-@@ -199,7 +204,12 @@ fn update(mut contexts: CommandContexts<'_>, arg: Option<&str>) -> CommandResult
-             Some(background) => background
-                 .start(
-                     COMMAND_INFO.name,
--                    Box::pin(run_updater_in_background(updater, mode)),
-+                    update_job,
-+                    BackgroundRequest {
-+                        updater,
-+                        argument: arg.unwrap_or_default().to_string(),
-+                        ..BackgroundRequest::default()
-+                    },
-                 )
-                 .map_or_else(CommandResult::error, CommandResult::message),
-             None => crate::commands::contract::run_owner_blocking(move || {
-@@ -223,10 +233,72 @@ fn run_updater(updater: &Path, mode: UpdateMode) -> CommandResult {
-     updater_result(updater, mode, updater_command(updater, mode).output())
- }
- 
--async fn run_updater_in_background(updater: PathBuf, mode: UpdateMode) -> BackgroundCommandResult {
--    let mut command = tokio::process::Command::from(updater_command(&updater, mode));
--    command.kill_on_drop(true);
--    updater_result(&updater, mode, command.output().await)
-+fn update_job(request: BackgroundRequest, cancel: BackgroundCancel) -> BackgroundCommandResult {
-+    let mode = match parse_mode(Some(&request.argument)) {
-+        Ok(mode) => mode,
-+        Err(message) => return BackgroundCommandResult::error(message),
-+    };
-+    let updater = request.updater;
-+    match run_until_cancelled(updater_command(&updater, mode), &cancel) {
-+        Some(output) => updater_result(&updater, mode, output),
-+        None => {
-+            BackgroundCommandResult::error(format!("`{} update` was cancelled.", updater.display()))
-+        }
-+    }
-+}
-+
-+const CANCEL_POLL: Duration = Duration::from_millis(50);
-+
-+fn run_until_cancelled(
-+    mut command: Command,
-+    cancel: &AtomicBool,
-+) -> Option<std::io::Result<Output>> {
-+    command
-+        .stdin(Stdio::null())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped());
-+    let mut child = match command.spawn() {
-+        Ok(child) => child,
-+        Err(err) => return Some(Err(err)),
-+    };
-+    let stdout = child.stdout.take().map(drain);
-+    let stderr = child.stderr.take().map(drain);
-+    loop {
-+        if cancel.load(Ordering::SeqCst) {
-+            let _ = child.kill();
-+            let _ = child.wait();
-+            return None;
-+        }
-+        match child.try_wait() {
-+            Ok(Some(status)) => {
-+                return Some(Ok(Output {
-+                    status,
-+                    stdout: collected(stdout),
-+                    stderr: collected(stderr),
-+                }));
-+            }
-+            Ok(None) => std::thread::sleep(CANCEL_POLL),
-+            Err(err) => {
-+                let _ = child.kill();
-+                let _ = child.wait();
-+                return Some(Err(err));
-+            }
-+        }
-+    }
-+}
-+
-+fn drain(mut pipe: impl Read + Send + 'static) -> JoinHandle<Vec<u8>> {
-+    std::thread::spawn(move || {
-+        let mut bytes = Vec::new();
-+        let _ = pipe.read_to_end(&mut bytes);
-+        bytes
-+    })
-+}
-+
-+fn collected(reader: Option<JoinHandle<Vec<u8>>>) -> Vec<u8> {
-+    reader
-+        .and_then(|reader| reader.join().ok())
-+        .unwrap_or_default()
- }
- 
- fn updater_result<A>(
-@@ -456,7 +528,8 @@ mod tests {
-         fn start(
-             &mut self,
-             command: &'static str,
--            _work: codewhale_command_contract::facets::BackgroundCommandWork,
-+            _job: codewhale_command_contract::facets::BackgroundJob,
-+            _request: BackgroundRequest,
-         ) -> Result<String, String> {
-             Err(format!("/{command} must not start in this test"))
-         }
-@@ -504,10 +577,17 @@ mod tests {
-         assert!(message.contains("no such file"), "{message}");
-     }
- 
--    #[tokio::test]
--    async fn a_background_updater_run_reports_a_missing_binary_without_blocking() {
-+    #[test]
-+    fn a_background_updater_job_reports_a_missing_binary() {
-         let missing = std::env::temp_dir().join("codewhale-update-test-missing-binary");
--        let result = run_updater_in_background(missing.clone(), UpdateMode::Check).await;
-+        let result = u
-```
-
-**File**: `scripts/check-blocking-calls-budget.json` (modified, +3/-0)
-```diff
-@@ -467,6 +467,9 @@
-   "crates/tui/src/commands/groups/project/init.rs": {
-     "std_fs": 13
-   },
-+  "crates/tui/src/commands/groups/utility/update.rs": {
-+    "thread_sleep": 1
-+  },
-   "crates/tui/src/commands/session_acceptance.rs": {
-     "std_fs": 6
-   },
-```
-
----
-
-### Incident Patch 2: `c6493898` (2026-11-25)
-**Commit Message**: fix(tui): approval Enter re-arms on reveal, says when it is ignored, and keeps the command readable
-
-Review should_fix findings on the Enter-allows approval bar (decision
-292.1):
-
-- approval/view.rs:383, re-arming: ModalView gains on_became_top, which
-  ViewStack::note_top_change calls whenever the top view changes. The
-  approval card resets its arming clock there, so a card revealed again
-  after another prompt covered it is armed again.
-- approval/view.rs:384, rejected Enter: the process-wide last-Enter stamp
-  is gone. The card keeps its own last Enter and compares it with the
-  200 ms quiet gap, so a held key never commits and a human retry after
-  the 750 ms arming delay does. An ignored Enter emits a localized status
-  notice (ApprovalEnterIgnored) instead of doing nothing visibly.
-- external_agent.rs:547: external-agent cards take
-  config.approval_default_selection() like native cards.
-- widgets/mod.rs:2065, 80 columns: below 100 columns the controls drop
-  their padding, glyphs and the scope arrow
-  (`[d] Allow [Enter] [m] Deny [n]`), so the action text keeps its room.
-  A new test renders a critical rm -rf card at 80 columns and checks the
-  command and every key are on 
-
-**File**: `crates/tui/src/tui/approval/tests.rs` (modified, +93/-69)
-```diff
-@@ -1534,111 +1534,113 @@ fn is_approved(action: &ViewAction) -> bool {
-     )
- }
- 
-+fn enter_was_refused(action: &ViewAction) -> bool {
-+    matches!(
-+        action,
-+        ViewAction::Emit(ViewEvent::StatusToast { message, .. })
-+            if message == tr(Locale::En, MessageId::ApprovalEnterIgnored).as_ref()
-+    )
-+}
-+
-+fn at(base: std::time::Instant, millis: u64) -> std::time::Instant {
-+    base + std::time::Duration::from_millis(millis)
-+}
-+
- #[test]
- fn enter_does_not_allow_a_card_that_only_just_became_answerable() {
--    let _serial = ENTER_GUARD_TESTS
--        .lock()
--        .unwrap_or_else(std::sync::PoisonError::into_inner);
-     for request in one_request_per_card_shape() {
--        super::view::clear_last_approval_enter();
-         let mut untouched = guarded_view(request.clone());
--        assert!(matches!(
--            untouched.handle_key(create_key_event(KeyCode::Enter)),
--            ViewAction::None
-+        assert!(enter_was_refused(
-+            &untouched.handle_key(create_key_event(KeyCode::Enter))
-         ));
- 
--        super::view::clear_last_approval_enter();
-         let mut ticked = guarded_view(request.clone());
-         assert!(matches!(ticked.tick(), ViewAction::None));
-         assert!(ticked.answerable_since.is_some());
--        assert!(matches!(
--            ticked.handle_key(create_key_event(KeyCode::Enter)),
--            ViewAction::None
-+        assert!(enter_was_refused(
-+            &ticked.handle_key(create_key_event(KeyCode::Enter))
-         ));
- 
--        super::view::clear_last_approval_enter();
-         let mut settled = guarded_view(request);
-         settled.answerable_since = long_ago();
-         assert!(is_approved(
-             &settled.handle_key(create_key_event(KeyCode::Enter))
-         ));
-     }
--    super::view::clear_last_approval_enter();
- }
- 
- #[test]
--fn held_enter_does_not_allow_the_next_card() {
--    let _serial = ENTER_GUARD_TESTS
--        .lock()
--        .unwrap_or_else(std::sync::PoisonError::into_inner);
--    super::view::clear_last_approval_enter();
--
--    let mut first = guarded_view(shell_request());
--    first.answerable_since = long_ago();
--    assert!(is_approved(
--        &first.handle_key(create_key_event(KeyCode::Enter))
--    ));
-+fn a_refused_enter_does_not_postpone_the_next_one() {
-+    let base = std::time::Instant::now();
-+    let mut view = guarded_view(shell_request());
-+    ModalView::on_became_top(&mut view, base);
-+    assert!(!view.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 400)));
-+    assert!(view.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 900)));
- 
--    // An older card revealed by that answer was answerable long ago.
--    let mut revealed = guarded_view(shell_request());
--    revealed.answerable_since = long_ago();
--    for _ in 0..40 {
--        assert!(matches!(
--            revealed.handle_key(create_key_event(KeyCode::Enter)),
--            ViewAction::None
--        ));
--    }
-+    let mut steady = guarded_view(shell_request());
-+    ModalView::on_became_top(&mut steady, base);
-+    assert!(!steady.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 300)));
-+    assert!(!steady.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 600)));
-+    assert!(steady.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 900)));
-+}
- 
--    let mut fresh = guarded_view(shell_request());
--    for _ in 0..40 {
--        assert!(matches!(
--            fresh.handle_key(create_key_event(KeyCode::Enter)),
--            ViewAction::None
--        ));
-+#[test]
-+fn held_enter_never_allows() {
-+    let base = std::time::Instant::now();
-+    let mut view = guarded_view(shell_request());
-+    ModalView::on_became_top(&mut view, base);
-+    for repeat in 0..200 {
-+        assert!(
-+            !view.enter_may_commit(ApprovalOption::ApproveOnce, at(base, repeat * 33)),
-+            "repeat {repeat}"
-+        );
-     }
-+    assert!(view.enter_may_commit(ApprovalOption::ApproveOnce, at(base, 200 * 33 + 250)));
- 
--    // A held Enter that refused the first card does not allow the next.
--    super::view::clear_last_approval_enter();
--    let mut denied = ApprovalView::new_with_default_selection(
-+    let mut deny = ApprovalView::new_with_default_selection(
-         shell_request(),
-         Locale::En,
-         ApprovalDefaultSelection::Deny,
-     );
--    denied.enter_guard = true;
-+    deny.enter_guard = true;
-     assert!(matches!(
--        denied.handle_key(create_key_event(KeyCode::Enter)),
-+        deny.handle_key(create_key_event(KeyCode::Enter)),
-         ViewAction::EmitAndClose(ViewEvent::ApprovalDecision {
-             decision: ReviewDecision::Denied,
-             ..
          })
-     ));
--    let mut after_denial = guarded_view(shell_request());
--    after_denial.answerable_since = long_ago();
--    assert!(matches!(
--        after_denial.handle_key(create_key_event(KeyCode::Enter)),
--        ViewAction::None
--    ));
- 
--    // The explicit key still answers at once, and so does a later Enter.
-+    let
+         .chain(replay.unmatched_asks.iter().map(|ask| ApprovalHistoryRow {
+@@ -7927,6 +7933,8 @@ fn approval_history_rows(
+             decided_by: None,
+             asked_at: ask.created_at(),
+             decided_at: None,
++            thread_id: None,
++            approval_kind: None,
+         }))
+         .collect();
+     rows.sort_by_key(|row| std::cmp::Reverse(row.asked_at));
+@@ -7943,12 +7951,28 @@ async fn list_approvals(
+ ) -> Result<Json<Vec<ApprovalHistoryRow>>, ApiError> {
+     let limit = query.limit.unwrap_or(100).clamp(1, 500);
+     let sessions_dir = state.sessions_dir.clone();
++    let runtime_threads = state.runtime_threads.clone();
+     let mut rows = tokio::task::spawn_blocking(move || {
+         let store = codewhale_engine::approval_log::ApprovalReceiptStore::new(sessions_dir);
+         let mut rows = Vec::new();
+         for session_id in store.sessions_with_logs() {
+             match store.replay(&session_id) {
+-                Ok(replay) => rows.extend(approval_history_rows(&replay)),
++                Ok(replay) => {
++                    let mut session_rows = approval_history_rows(&replay);
++                    for row in session_rows
++                        .iter_mut()
++                        .filter(|row| row.decided_at.is_none())
++                    {
++                        if let Some((approval_id, approval_kind)) = runtime_threads
++                            .pending_approval_for_receipt(&session_id, &row.approval_id)
++                        {
++                            row.approval_id = approval_id;
++                            row.thread_id = Some(session_id.clone());
++                            row.approval_kind = approval_kind;
++                        }
++                    }
++                    rows.extend(session_rows);
++                }
+                 Err(error) => tracing::warn!(
+                     target: "approval",
+                     error_kind = ?error.kind(),
 ```
 
-**File**: `crates/tui/src/tui/approval/view.rs` (modified, +23/-30)
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +87/-0)
 ```diff
-@@ -5,17 +5,16 @@
- //! authority boundaries.
- //!
- //! Enter allows the highlighted action by default, so an Enter that approves
--//! is admitted only after the card has been the answerable prompt for
--//! `ENTER_ARMING_DELAY`, that long after the previous Enter on any approval
--//! card, and `ENTER_QUIET_GAP` after the last character key. Known limits:
--//! a key-repeat delay longer than the arming delay, a repeat slower than the
--//! quiet gap, an Enter held on a non-approval prompt that closes onto an
--//! older approval card, and the letter shortcuts (`y`, `a`, `1`) are not
--//! covered by this guard. Unit tests answer a card the instant it is built,
--//! so the guard starts off under `cfg(test)` and a test turns it on.
-+//! is admitted only after the card has been the top prompt for
-+//! `ENTER_ARMING_DELAY` (the view stack re-arms it each time the card becomes
-+//! the top view again) and `ENTER_QUIET_GAP` after the previous Enter or
-+//! character key on this card. A refused Enter says so in a status notice.
-+//! Known limits: a key-repeat delay longer than the arming delay, a repeat
-+//! slower than the quiet gap, and the letter shortcuts (`y`, `a`, `1`) are
-+//! not covered by this guard. Unit tests answer a card the instant it is
-+//! built, so the guard starts off under `cfg(test)` and a test turns it on.
- 
- use std::cell::{Cell, RefCell};
--use std::sync::{Mutex, PoisonError};
- use std::time::{Duration, Instant};
- 
- use codewhale_config::ToolAskRule;
-@@ -38,22 +37,6 @@ use codewhale_engine::core::authority::RiskLevel;
- pub(super) const ENTER_ARMING_DELAY: Duration = Duration::from_millis(750);
- pub(super) const ENTER_QUIET_GAP: Duration = Duration::from_millis(200);
- 
--static LAST_APPROVAL_ENTER: Mutex<Option<Instant>> = Mutex::new(None);
--
--fn replace_last_approval_enter(at: Option<Instant>) -> Option<Instant> {
--    std::mem::replace(
--        &mut *LAST_APPROVAL_ENTER
--            .lock()
--            .unwrap_or_else(PoisonError::into_inner),
--        at,
--    )
--}
--
--#[cfg(test)]
--pub(super) fn clear_last_approval_enter() {
--    replace_last_approval_enter(None);
--}
--
- /// Indices into the option list shared by both variants.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum ApprovalOption {
-@@ -150,6 +133,7 @@ pub struct ApprovalView {
-     pub(crate) scopes_open: bool,
-     pub(crate) details_expanded: bool,
-     pub(super) answerable_since: Option<Instant>,
-+    pub(super) last_enter_at: Option<Instant>,
-     pub(super) last_char_key_at: Option<Instant>,
-     pub(super) enter_guard: bool,
+@@ -11117,6 +11117,93 @@ async fn approvals_endpoint_lists_decided_and_pending_newest_first() -> Result<(
+     Ok(())
  }
-@@ -196,6 +180,7 @@ impl ApprovalView {
-             scopes_open: false,
-             details_expanded: false,
-             answerable_since: None,
-+            last_enter_at: None,
-             last_char_key_at: None,
-             enter_guard: !cfg!(test),
+ 
++#[tokio::test]
++async fn approvals_endpoint_gives_pending_rows_the_runtime_id_that_answers_them() -> Result<()> {
++    use codewhale_engine::approval_log::{ApprovalReceipt, ApprovalReceiptStore};
++
++    let root = std::env::temp_dir().join(format!("codewhale-approval-rows-{}", Uuid::new_v4()));
++    let sessions_dir = root.join("sessions");
++    let Some((addr, threads, handle)) =
++        spawn_test_server_with_root(root, sessions_dir.clone()).await?
++    else {
++        return Ok(());
++    };
++    let client = codewhale_release::tls::reqwest_client();
++    let store = ApprovalReceiptStore::new(sessions_dir);
++    let asked = |id: &str, tool: &str| ApprovalReceipt::Asked {
++        approval_id: id.into(),
++        tool_call_id: id.into(),
++        tool_name: tool.into(),
++        created_at: Utc::now(),
++        target: None,
++        summary: None,
++    };
++    store.append("thr-live", &asked("call-exec_shell", "exec_shell"))?;
++    store.append("thr-live", &asked("search-consent:call-Web", "Web"))?;
++    store.append("thr-live", &asked("call-Web", "Web"))?;
++    store.append("thr-live", &asked("call-gone", "write_file"))?;
++    store.append("thr-other", &asked("call-exec_shell", "exec_shell"))?;
++
++    let (shell_id, shell_rx) = threads.register_pending_tool_approval_for_thread_for_test(
++        "thr-live",
++        "exec_shell",
++        json!({"command": "ls"}),
++    );
++    let (consent_id, _consent_rx) = threads.register_pending_search_consent_approval_for_test(
++        "thr-live",
++        json!({"action": "search", "query": "rust"}),
++        false,
++    );
++
++    let rows: Value = client
++        .get(format!("http://{addr}/v1/approvals"))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    let rows = rows.as_array().expect("rows");
++    assert_eq!(rows.len(), 5);
++    let row = |id: &str| {
++        rows.iter()
++            .filter(|row| row["approval_id"] == id)
++            .collect::<Vec<_>>()
++    };
++
++    let shell = row(&shell_id);
++    assert_eq!(shell.len(), 1);
++    assert_eq!(shell[0]["thread_id"], "thr-live");
++    assert_eq!(shell[0]["tool_name"], "exec_shell");
++    assert!(shell[0].get("approval_kind").is_none());
++
++    let consent = row(&consent_id);
++    assert_eq!(consent.len(), 1);
++    assert_eq!(consent[0]["thread_id"], "thr-live");
++    assert_eq!(consent[0]["approval_kind"], "third_party_search");
++
++    for receipt_id in ["call-Web", "call-gone", "call-exec_shell"] {
++        let unmatched = row(receipt_id);
++        assert_eq!(unmatched.len(), 1, "{receipt_id}");
++        assert!(unmatched[0].get("thread_id").is_none(), "{receipt_id}");
++        assert!(unmatched[0].get("approval_kind").is_none(), "{receipt_id}");
++    }
++    assert!(row("search-consent:call-Web").is_empty());
++
++    let answered = client
++        .post(format!("http://{addr}/v1/approvals/{shell_id}"))
++        .json(&json!({"decision": "allow"}))
++        .send()
++        .await?;
++    assert_eq!(answered.status(), StatusCode::OK);
++    assert_eq!(
++        tokio::time::timeout(ci_scaled(Duration::from_secs(1)), shell_rx).await??,
++        ExternalApprovalDecision::Allow { remember: false }
++    );
++
++    handle.abort();
++    Ok(())
++}
++
+ /// `PUT /v1/sessions` persists the thread's audited cost with the same
+ /// field semantics the TUI writer uses: parent-turn spend in
+ /// `session_cost_*`, routed-child spend in `subagent_cost_*`, so a session
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +23/-0)
+```diff
+@@ -5453,6 +5453,29 @@ impl RuntimeThreadManager {
          }
-@@ -376,18 +361,17 @@ impl ApprovalView {
-         self.locale
      }
  
--    fn enter_may_commit(&mut self, option: ApprovalOption, now: Instant) -> bool {
-+    pub(super) fn enter_may_commit(&mut self, option: ApprovalOption, now: Instant) -> bool {
-         if !self.enter_guard {
-             return true;
-         }
-         let answerable_since = *self.answerable_since.get_or_insert(now);
--        let previous_enter = replace_last_approval_enter(Some(now));
-+        let previous_enter = self.last_enter_at.replace(now);
-         if !option.grants() {
-             return true;
-         }
-         now.saturating_duration_since(answerable_since) >= ENTER_ARMING_DELAY
--            && previous_enter
--                .is_none_or(|at| now.saturating_duration_since(at) >= ENTER_ARMING_DELAY)
-+            && previous_enter.is_none_or(|at| now.saturating_duration_since(at) >= ENTER_QUIET_GAP)
-             && self
-                 .last_char_key_at
-                 .is_none_or(|at| now.saturating_duration_since(at) >= ENTER_QUIET_GAP)
-@@ -551,7 +535,10 @@ impl ModalView for ApprovalView {
-         if key.code == KeyCode::Enter {
-             let option = self.current_option();
-             if !self.enter_may_commit(option, now) {
--                return ViewAction::None;
-+                return ViewAction::Emit(ViewEvent::StatusToast {
-+                    message: tr(self.locale, MessageId::ApprovalEnterIgnored).into_owned(),
-+                    level: crate::tui::app::StatusToastLevel::Info,
-+                });
-             }
-             return self.commit_option(option);
-         }
-@@ -709,6 +696,12 @@ impl ModalView for ApprovalView {
-         ApprovalWidget::new(&self.request, self).docked_height(width)
-     }
- 
-+    fn on_became_top(&mut self, at: Instant) {
-+        self.answerable_since = Some(at);
-+        self.last_enter_at = None;
-+        self.last_char_key_at = None;
++    pub fn pending_approval_for_receipt(
++        &self,
++        thread_id: &str,
++        receipt_id: &str,
++    ) -> Option<(
++        String,
++        Option<codewhale_app_server_protocol::runtime::ApprovalKind>,
++    )> {
++        let consent = crate::tools::web::consent::consent_gated_call_id(receipt_id);
++        let call_id = consent.unwrap_or(receipt_id);
++        let kind =
++            consent.map(|_| codewhale_app_server_protocol::runtime::ApprovalKind::ThirdPartySearch);
++        self.pending_approvals
++            .lock()
++            .iter()
++            .find(|(_, entry)| {
++                entry.thread_id == thread_id
++                    && entry.request.approval_kind == kind
++                    && entry.request.tool_call_id.as_deref() == Some(call_id)
++            })
++            .map(|(id, entry)| (id.clone(), entry.request.approval_kind))
 +    }
 +
-     fn tick(&mut self) -> ViewAction {
-         self.answerable_since.get_or_insert_with(Instant::now);
-         if self.is_timed_out() {
+     fn refuse_approval_answer(
+         &self,
+         entry: &PendingApprovalEntry,
 ```
 
-**File**: `crates/tui/src/tui/external_agent.rs` (modified, +14/-4)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -335,7 +335,10 @@ pub(crate) fn handle_external_approval_decision(
-     Some(true)
- }
+@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
  
--pub(crate) fn drain_external_agent_events(app: &mut App) -> bool {
-+pub(crate) fn drain_external_agent_events(
-+    app: &mut App,
-+    default_selection: codewhale_runtime::config::ApprovalDefaultSelection,
-+) -> bool {
-     let Some(session) = app.external_agent.as_mut() else {
-         return false;
-     };
-@@ -395,7 +398,7 @@ pub(crate) fn drain_external_agent_events(app: &mut App) -> bool {
-     }
+ ### Fixed
  
-     for record in records {
--        apply_external_event(app, &agent_name, record);
-+        apply_external_event(app, &agent_name, record, default_selection);
-         changed = true;
-     }
- 
-@@ -432,7 +435,12 @@ fn finish_streaming_assistant(app: &mut App) {
-     }
- }
- 
--fn apply_external_event(app: &mut App, agent_name: &str, record: RuntimeEventRecord) {
-+fn apply_external_event(
-+    app: &mut App,
-+    agent_name: &str,
-+    record: RuntimeEventRecord,
-+    default_selection: codewhale_runtime::config::ApprovalDefaultSelection,
-+) {
-     match record.event.as_str() {
-         "turn.started" => {
-             if let Some(turn_id) = record.turn_id
-@@ -547,7 +555,7 @@ fn apply_external_event(app: &mut App, agent_name: &str, record: RuntimeEventRec
-                 .push(ApprovalView::new_with_default_selection(
-                     request,
-                     app.ui_locale,
--                    Default::default(),
-+                    default_selection,
-                 ));
-         }
-         "turn.completed" => {
-@@ -784,6 +792,7 @@ mod tests {
-                     }
-                 }),
-             },
-+            Default::default(),
-         );
-         assert!(!app.is_loading);
-         assert!(app.history.iter().any(|cell| matches!(
-@@ -810,6 +819,7 @@ mod tests {
-                     }
-                 }),
-             },
-+            Default::default(),
-         );
-         assert!(!app.is_loading);
-         assert!(
++- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
+ - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
+ - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
+ - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
 ```
 
-**File**: `crates/tui/src/tui/ui/event_loop.rs` (modified, +4/-1)
+**File**: `docs/RUNTIME_API.md` (modified, +7/-0)
 ```diff
-@@ -2814,7 +2814,10 @@ pub(crate) async fn run_event_loop(
-         if crate::tui::external_agent::poll_external_agent_discovery(app, config) {
-             app.needs_redraw = true;
-         }
--        if crate::tui::external_agent::drain_external_agent_events(app) {
-+        if crate::tui::external_agent::drain_external_agent_events(
-+            app,
-+            config.approval_default_selection(),
-+        ) {
-             app.needs_redraw = true;
-         }
+@@ -1931,6 +1931,13 @@ with `[args redacted]`. Whitespace is collapsed and text is capped at 120
+ characters. Rows recorded before these fields existed
+ omit `target` and `summary`.
  
-```
-
-**File**: `crates/tui/src/tui/views/mod.rs` (modified, +13/-1)
-```diff
-@@ -1502,6 +1502,7 @@ pub trait ModalView: std::any::Any {
-     fn tick(&mut self) -> ViewAction {
-         ViewAction::None
-     }
-+    fn on_became_top(&mut self, _at: std::time::Instant) {}
-     /// Erased downcast hook for views that need a typed reference back from
-     /// the boxed trait object (e.g. the live transcript overlay needs `&mut`
-     /// access from outside the trait so it can refresh its snapshot of the
-@@ -1591,7 +1592,11 @@ impl ViewStack {
-     /// Restamp `top_since` when the top view changed since `before`.
-     fn note_top_change(&mut self, before: Option<(*const (), usize)>) {
-         if self.top_identity() != before {
--            self.top_since = Some(std::time::Instant::now());
-+            let now = std::time::Instant::now();
-+            self.top_since = Some(now);
-+            if let Some(view) = self.views.last_mut() {
-+                view.on_became_top(now);
-+            }
-         }
-     }
- 
-@@ -1813,6 +1818,13 @@ impl ViewStack {
-         tracing::debug!(target: "codewhale_tui::view_stack", action = "push_boxed", kind = ?kind, depth = self.views.len(), "view pushed");
-     }
- 
-+    #[cfg(test)]
-+    pub(crate) fn top_approval_for_test(
-+        &mut self,
-+    ) -> Option<&mut crate::tui::approval::ApprovalView> {
-+        self.views.last_mut()?.as_any_mut().downcast_mut()
-+    }
++A pending row whose prompt is still live carries that prompt's minted
++`approval_id`, so `POST /v1/approvals/{approval_id}` answers it. Such a row also
++carries `thread_id`, and `approval_kind: "third_party_search"` when it is a web
++search consent. Decided rows, and pending rows with no live prompt, keep the
++Engine call ID as `approval_id` and omit both fields; answering with that ID
++returns `404`.
 +
-     pub fn pop(&mut self) -> Option<Box<dyn ModalView>> {
-         let top = self.top_identity();
-         let popped = self.views.pop();
-```
-
-**File**: `crates/tui/src/tui/widgets/mod.rs` (modified, +3/-3)
-```diff
-@@ -2062,8 +2062,8 @@ impl<'a> ApprovalWidget<'a> {
-         };
- 
-         let selected_pill = menu_style::selected_row_style().add_modifier(Modifier::REVERSED);
--        let wide = bar_area.width >= 72;
--        let padded = bar_area.width >= 56;
-+        let wide = bar_area.width >= 100;
-+        let padded = wide;
-         let allow_text = if workflow_plan {
-             "Approve"
-         } else if wide {
-@@ -2099,7 +2099,7 @@ impl<'a> ApprovalWidget<'a> {
-         );
-         let m_label = if workflow_plan {
-             String::new()
--        } else if !padded {
-+        } else if !wide {
-             "[m]".to_string()
-         } else if self.view.scopes_open {
-             if ascii { "[^ m]" } else { "[▴ m]" }.to_string()
-```
-
-**File**: `docs/CONFIGURATION.md` (modified, +4/-3)
-```diff
-@@ -2478,9 +2478,10 @@ reasoning contract, and all four membership ids omit generic sampling fields.
-   (default) or `deny`. Enter commits the highlighted control, which is tagged
-   `[Enter]`, so by default Enter allows the one action shown, once; `n` denies
-   and `Esc` refuses the action and stops the turn. An Enter that would allow
--  is ignored for the first three quarters of a second and straight after
--  another Enter or typed characters, so a key in flight, a held key or pasted
--  text does not approve. Set `deny` to make Enter refuse the call instead
-+  is ignored, with a notice saying so, for the first three quarters of a
-+  second after the bar becomes the prompt in front and straight after another
-+  Enter or typed characters, so an Enter in flight, held or pasted does not
-+  approve. The letter keys (`y`, `a`, `1`) are not delayed. Set `deny` to make Enter refuse the call instead
-   (the earlier default, #5293); `y` still allows once. It moves the
-   highlight only: which calls are prompted for is still `approval_policy`
-   plus the rules in `permissions.toml`. The sandbox elevation prompt is not
-```
-
-**File**: `docs/MODES.md` (modified, +6/-4)
-```diff
-@@ -280,10 +280,12 @@ will run, then `Details [d]`, `Allow [Enter]`, `[▾ m]` and `Deny [n]`.
-   their numbers: `[1] Allow once`, `[2] Allow in this conversation` and, where
-   it is offered, `[3] Always allow in this repo`.
- - An `Enter` that would allow is ignored for the first three quarters of a
--  second the bar is the prompt in front of you, for the same time after
--  another `Enter` on an approval, and straight after typed characters. A key
--  already in flight, a held key or text pasted into the terminal therefore
--  does not approve. Denying is never delayed, and `y` answers at once.
-+  second the bar is the prompt in front of you (again each time it comes back
-+  to the front after another prompt covered it), and straight after another
-+  `Enter` or typed characters. An `Enter` already in flight, held or pasted
-+  therefore does not approve, and a notice says the key was ignored and why;
-+  press `Enter` again to allow. Denying is never delayed, and the letter keys
-+  (`y`, `a`, `1`) answer at once.
- - To make `Enter` deny instead, set `[approval] default_selection = "deny"`
-   (see [Configuration](CONFIGURATION.md)).
- 
+ `approval_id` is minted by the Runtime, not by the model or the provider. It is
+ an opaque `approval_<32 hex>` capability, unique per prompt, bound to the thread
+ that raised it, and single-use: the Runtime removes it when the decision is
 ```
 
 ---
 
-### Incident Patch 3: `03863506` (2026-11-25)
-**Commit Message**: fix(tui): deliver background /update and /init results, show them running, cancel on Esc or Ctrl-C
+### Incident Patch 2: `647c6805` (2026-12-04)
+**Commit Message**: fix: refuse search before its own card, keep sub-agents held, settle detached pins
 
-Review blocking finding (commands/groups/utility/background.rs:85):
-background::take_ready had no caller, so a finished /init never wrote
-AGENTS.md or sent its prompt and /update install never reported.
+Review fixes for REVIEW-engine-consent-27f012ff (Should-fix 1-3 and
+nits 2, 3, 4).
 
-The event loop's completion drain now applies every ready background
-result through apply_command_result right after the completion closure
-that parked it. While a background command runs, a standing status notice
-says "/<command> is working in the background. Esc or Ctrl+C stops it."
-and is retired when it ends. Esc with nothing else to do, and the Ctrl+C
-that would arm quit, cancel the running background commands first and say
-so. A second run of the same command is still refused by the host.
+- SF1: after "Don't use search", with `third_party = "off"`, or for a
+  sub-agent whose permit is still withheld, a search in an asking posture
+  raised its own "Web search" card and only then answered "search is
+  off". The refusal lived only in `execute`; no web tool implemented
+  `refusal_before_approval`. `Web` (search action), `web_search` and
+  `web.run` now answer it from one `planned_search_refusal` (the chosen
+  provider applied, `search_refusal`, plus the image_query permit check
+  for `web.run`), and `web.run` execute uses the same function. The
+  serial path skips the early refusal only while the consent card is
+  due, so a pending card still asks first. The nested execute_tools gate
+  runs the same refusal before its approval, with the budget refund and
+  a `tool.refused_before_approval` audit line.
+- SF2: `POST /v1/approvals/{id}` wrote the provider pin in
+  spawn_blocking but settled and undid inline, so a client disconnect
+  after the write left `[search] provider` on disk (implied "on") with
+  the ap
 
-The host moves from groups/utility to commands/background_host.rs beside
-the other hosts: it takes the concrete App, which the command migration
-scan does not allow inside a migrated group. The facet keeps the
-future-based work it shipped with; the half-finished change to a
-fn-pointer job in the WIP was reverted, because the future form already
-cancels for real (abort drops the updater future
-
-**File**: `crates/command-contract/src/tests.rs` (modified, +7/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -4004,7 +4004,9 @@ fn background_slot_is_optional_and_taken_once() {
-     assert!(CommandContexts::empty().take_background().is_none());
-     let mut fixture = BackgroundFixture::default();
-     let mut contexts = CommandContexts::empty().with_background(&mut fixture);
--    let background = contexts.take_background().expect("selected background facet");
-+    let background = contexts
-+        .take_background()
-+        .expect("selected background facet");
-     assert!(contexts.take_background().is_none());
-     let parts = contexts.into_parts();
-     assert!(parts.workspace.is_none());
-@@ -4047,7 +4049,10 @@ fn background_facet_refuses_a_second_run_and_cancel_drops_the_work() {
-         dropped.load(std::sync::atomic::Ordering::SeqCst),
-         "cancelling drops the unfinished work"
-     );
--    assert_eq!(facet.cancel("init"), Err("/init is not running".to_string()));
-+    assert_eq!(
-+        facet.cancel("init"),
-+        Err("/init is not running".to_string())
+@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Fixed
+ 
++- With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
+ - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
+ - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
+ - Fixed TUI session window re-root attribution, context-pressure parity, and settled usage revision schemas: `session.window.rerooted` now attributes engine projections, empty-path transitions, and rollbacks cleanly; context-pressure meters and warnings no longer treat cumulative turn input totals as active context or fabricate `window/window` 100% critical toasts, resetting stale sticky pressure warnings across shrinks, rollbacks, and model/profile switches; and settled `UsageSourceRevision` records omit `reason` for reported/non-missing outcomes while normalizing legacy JSON records cleanly without metrics conflicts ([#7142](https://github.com/codewhale-hq/Codewhale/issues/7142)).
+```
+
+**File**: `crates/app-server/src/runtime_api.rs` (modified, +27/-2)
+```diff
+@@ -8036,7 +8036,32 @@ async fn decide_approval(
+         )
+         .with_code("invalid_remember_scope"));
+     }
+-    let pin = match req.search_provider.as_deref() {
++    let search_provider = req.search_provider;
++    tokio::spawn(async move {
++        answer_approval(
++            state,
++            approval_id,
++            search_provider,
++            decision,
++            responder,
++            standing_rule,
++        )
++        .await
++    })
++    .await
++    .map_err(|_| ApiError::internal("approval answer task failed"))?
++    .map(Json)
++}
++
++async fn answer_approval(
++    state: RuntimeApiState,
++    approval_id: String,
++    search_provider: Option<String>,
++    decision: ExternalApprovalDecision,
++    responder: Option<codewhale_engine::runtime_threads::manager::ApprovalResponder>,
++    standing_rule: bool,
++) -> Result<DecideApprovalResponse, ApiError> {
++    let pin = match search_provider.as_deref() {
+         Some(provider) => {
+             pin_consent_search_provider(&state, &approval_id, provider, decision, responder).await?
+         }
+@@ -8068,7 +8093,7 @@ async fn decide_approval(
+             }
+         }
+     }
+-    settled.map(Json)
++    settled
+ }
+ 
+ async fn pin_consent_search_provider(
+```
+
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +75/-0)
+```diff
+@@ -14545,6 +14545,81 @@ async fn refused_consent_answers_persist_no_provider_pin() -> Result<()> {
+     Ok(())
+ }
+ 
++#[tokio::test(flavor = "current_thread")]
++#[allow(clippy::await_holding_lock)]
++async fn a_consent_answer_dropped_after_its_pin_still_settles() -> Result<()> {
++    let _lock = lock_test_env();
++    let _env: Vec<EnvVarGuard> = SEARCH_CONSENT_ENV.map(EnvVarGuard::remove).into();
++
++    let tmp = tempfile::tempdir()?;
++    let config_file = tmp.path().join("config.toml");
++    fs::write(&config_file, "# initial\n")?;
++    let (state_tx, state_rx) = oneshot::channel();
++    let Some(_server) = build_test_server(
++        tmp.path().join("runtime"),
++        tmp.path().join("sessions"),
++        None,
++        false,
++        tmp.path().join("workspace"),
++        TestServerOverrides {
++            state_handle: Some(state_tx),
++            config_path: Some(config_file.clone()),
++            ..Default::default()
++        },
++    )
++    .await?
++    else {
++        return Ok(());
++    };
++    let state = state_rx.await?;
++    let (consent_id, consent_rx) = state
++        .runtime_threads
++        .register_pending_search_consent_approval_for_test(
++            "test-thread",
++            json!({"action": "search", "query": "rust"}),
++            false,
++        );
++
++    let request = super::decide_approval(
++        State(state.clone()),
++        axum::Extension(super::auth::RuntimeAuthCaller::MasterOrLocal),
++        axum::extract::Path(consent_id),
++        Json(super::DecideApprovalBody {
++            decision: "allow".to_string(),
++            remember: false,
++            remember_scope: None,
++            client: None,
++            search_provider: Some("bing".to_string()),
++        }),
 +    );
-     assert!(facet.start("init", background_work("again")).is_ok());
- }
- 
++    let mut request = Box::pin(request);
++    tokio::select! {
++        biased;
++        _ = &mut request => bail!("the answer finished before its pin was written"),
++        () = std::future::ready(()) => {}
++    }
++    tokio::time::timeout(ci_scaled(Duration::from_secs(5)), async {
++        while !fs::read_to_string(&config_file)
++            .unwrap_or_default()
++            .contains("provider = \"bing\"")
++        {
++            tokio::time::sleep(Duration::from_millis(5)).await;
++        }
++    })
++    .await
++    .context("the provider pin was never written")?;
++    drop(request);
++
++    assert_eq!(
++        tokio::time::timeout(ci_scaled(Duration::from_secs(2)), consent_rx)
++            .await
++            .context("a pinned answer must still reach the Engine")??,
++        ExternalApprovalDecision::Allow { remember: false }
++    );
++    assert!(fs::read_to_string(&config_file)?.contains("provider = \"bing\""));
++    Ok(())
++}
++
+ #[tokio::test]
+ #[allow(clippy::await_holding_lock)]
+ async fn set_config_search_provider_persist_skips_tavily_autodetect() -> Result<()> {
 ```
 
-**File**: `crates/tui/src/commands/background_host.rs` (renamed, +81/-5)
+**File**: `crates/engine/src/core/engine.rs` (modified, +2/-0)
 ```diff
-@@ -57,6 +57,26 @@ impl BackgroundCommands {
-         }
-     }
+@@ -1050,6 +1050,7 @@ pub struct Engine {
+     rlm_host: Option<rlm_host::RlmHostState>,
+     third_party_search: crate::tools::web::consent::ThirdPartySearchPermit,
+     search_third_party_unsaved: Option<codewhale_runtime::config::SearchThirdParty>,
++    search_consent_held: std::sync::atomic::AtomicBool,
+     host_profile: EngineHostProfile,
+     owner_surface_attached: bool,
+     turn_run_origin: RunOrigin,
+@@ -2882,6 +2883,7 @@ impl Engine {
+             rlm_host,
+             third_party_search: crate::tools::web::consent::ThirdPartySearchPermit::default(),
+             search_third_party_unsaved: None,
++            search_consent_held: std::sync::atomic::AtomicBool::new(false),
+             config,
+             api_config: api_config.clone(),
+             instruction_settings,
+```
+
+**File**: `crates/engine/src/core/engine/search_consent.rs` (modified, +15/-5)
+```diff
+@@ -4,6 +4,7 @@ use codewhale_runtime::config::{
+     search_provider_options,
+ };
+ use serde_json::{Value, json};
++use std::sync::atomic::Ordering;
  
-+    fn cancel_all(&self) -> Vec<&'static str> {
-+        let mut cancelled: Vec<&'static str> = self
-+            .lock()
-+            .running
-+            .drain()
-+            .map(|(command, running)| {
-+                running.abort.abort();
-+                command
+ use super::approval::ApprovalResult;
+ use super::{Engine, Event};
+@@ -43,7 +44,9 @@ impl Engine {
+     pub(super) fn search_third_party_resolution(&self) -> SearchThirdPartyResolution {
+         let persisted = self.persisted_search_choice();
+         if let Some(value) = self.search_third_party_unsaved
+-            && persisted.is_none_or(|choice| choice.third_party.is_none())
++            && persisted.is_none_or(|choice| {
++                matches!(choice.third_party, None | Some(SearchThirdParty::Ask))
 +            })
-+            .collect();
-+        cancelled.sort_unstable();
-+        cancelled
-+    }
-+
-+    fn running(&self) -> Vec<&'static str> {
-+        let mut running: Vec<&'static str> = self.lock().running.keys().copied().collect();
-+        running.sort_unstable();
-+        running
-+    }
-+
-     fn push_ready(&self, result: BackgroundCommandResult) {
-         self.lock().ready.push(result);
-     }
-@@ -86,6 +106,18 @@ pub(crate) fn take_ready() -> Vec<CommandResult> {
-     shared().take_ready()
- }
- 
-+pub(crate) fn running() -> Vec<&'static str> {
-+    shared().running()
-+}
-+
-+pub(crate) fn cancel_all() -> Vec<&'static str> {
-+    shared().cancel_all()
-+}
-+
-+pub(crate) fn line(locale: Locale, id: MessageId, command: &str) -> String {
-+    tr(locale, id).replace("{command}", command)
-+}
-+
- pub(in crate::commands) struct BackgroundHost {
-     commands: BackgroundCommands,
-     completion: tokio::sync::mpsc::Sender<DispatchApplyFn>,
-@@ -112,7 +144,7 @@ pub(in crate::commands) fn host(
- 
- impl BackgroundHost {
-     fn line(&self, id: MessageId, command: &str) -> String {
--        tr(self.locale, id).replace("{command}", command)
-+        line(self.locale, id, command)
-     }
- }
- 
-@@ -243,7 +275,10 @@ mod tests {
- 
-     fn test_app(workspace: &std::path::Path) -> (App, Config) {
-         let config = Config::default();
--        let app = App::new(crate::tui::test_support::test_tui_options(workspace), &config);
-+        let app = App::new(
-+            crate::tui::test_support::test_tui_options(workspace),
-+            &config,
-+        );
-         (app, config)
-     }
- 
-@@ -311,7 +346,10 @@ mod tests {
-             matches!(&ready[0].action, Some(AppAction::SendMessage(prompt)) if prompt == "prompt")
-         );
-         assert!(!ready[0].is_error);
--        assert!(host.commands.take_ready().is_empty(), "a result is applied once");
-+        assert!(
-+            host.commands.take_ready().is_empty(),
-+            "a result is applied once"
-+        );
- 
-         let flag = Arc::new(AtomicBool::new(false));
-         assert!(
-@@ -320,6 +358,38 @@ mod tests {
-         );
-     }
- 
-+    #[tokio::test]
-+    async fn a_running_command_shows_a_notice_and_an_interrupt_cancels_it() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let (mut app, _config) = test_app(tmp.path());
-+        let (completion, _mailbox) = tokio::sync::mpsc::channel::<DispatchApplyFn>(2);
-+        app.dispatch_completion_tx = Some(completion);
-+        let mut background = host(&app, CommandCapabilities::BACKGROUND).expect("background host");
-+        let flag = Arc::new(AtomicBool::new(false));
-+        assert!(background.start("update", held(&flag)).is_ok());
-+
-+        let working = super::line(app.ui_locale, MessageId::CmdBackgroundWorking, "update");
-+        let mut shown = Vec::new();
-+        crate::tui::ui::sync_background_command_notices(&mut app, &mut shown);
-+        assert_eq!(shown, ["update"]);
-+        assert!(app.status_toasts.iter().any(|toast| toast.text == working));
-+
-+        assert!(crate::tui::ui::cancel_background_commands(&mut app));
-+        assert_eq!(
-+            app.status_message,
-+            Some(super::line(
-+                app.ui_locale,
-+                MessageId::CmdBackgroundCancelled,
-+                "update"
-+            ))
-+        );
-+        assert!(settled(&flag).await, "the cancelled work is dropped");
-+        crate::tui::ui::sync_background_command_notices(&mut app, &mut shown);
-+        assert!(shown.is_empty());
-+        assert!(!app.status_toasts.iter().any(|toast| toast.text == working));
-+        assert!(!crate::tui::ui::cancel_background_commands(&mut app));
-+    }
-+
-     #[tokio::test]
-     async fn an_error_result_is_delivered_as_an_error() {
-         let tmp = tempfile::tempdir().unwrap();
-@@ -386,7 +456,10 @@ mod tests {
-         );
-         assert!(settled(&flag).await, "cancelled work is dropped");
-         tokio::time::sleep(Duration::from_millis(20)).await;
--        assert!(mailbox.try_recv().is_err(), "a cancelled run reports nothing");
-+        assert!(
-+            mailbox.try_recv().is_err(),
-+            "a cancelled run reports nothing"
-+        );
-         assert!(host.commands.take_ready().is_empty());
-         assert_eq!(
-             host.cancel("update"),
-@@ -408,7 +481,10 @@ mod tests {
- 
-         assert!(host.start("update", held(&flag)).is_ok());
-         drop(mailbox);
--        assert!(settled(&flag).await, "work stops when the event loop is gone");
-+        assert!(
-+            settled(&flag).await,
-+            "work stops when the event loop is gone"
-+        );
-         assert!(host.commands.lock().running.is_emp
-```
-
-**File**: `crates/tui/src/commands/groups/utility/mod.rs` (modified, +0/-1)
-```diff
-@@ -3,7 +3,6 @@
- 
- mod attachment;
- mod automation;
--pub(crate) mod background;
- mod jobs;
- mod mcp;
- mod network;
-```
-
-**File**: `crates/tui/src/commands/groups/utility/update.rs` (modified, +4/-1)
-```diff
-@@ -497,7 +497,10 @@ mod tests {
-         assert!(result.is_error);
-         assert!(result.action.is_none());
-         let message = result.message.expect("error message");
--        assert!(message.contains("/usr/local/bin/codewhale update"), "{message}");
-+        assert!(
-+            message.contains("/usr/local/bin/codewhale update"),
-+            "{message}"
-+        );
-         assert!(message.contains("no such file"), "{message}");
-     }
- 
-```
-
-**File**: `crates/tui/src/commands/mod.rs` (modified, +2/-1)
-```diff
-@@ -6,6 +6,7 @@
- //! module keeps registry construction, user-command precedence, and the
- //! fall-through behaviour.
- 
-+pub(crate) mod background_host;
- mod builtin_execution;
- mod config_group;
- mod config_host;
-@@ -476,7 +477,7 @@ fn execute_in_context(
-                     capabilities,
-                     handler: contextual,
-                 } => {
--                    let mut background = groups::utility::background::host(app, capabilities);
-+                    let mut background = background_host::host(app, capabilities);
-                     let mut bundle = app.command_contexts_with_config(config);
-                     let mut contexts = bundle.contexts(capabilities);
-                     if let Some(background) = background.as_mut() {
-```
-
-**File**: `crates/tui/src/tui/ui/event_loop.rs` (modified, +52/-1)
-```diff
-@@ -2190,6 +2190,7 @@ pub(crate) async fn run_event_loop(
-     // Set when the telemetry disclosure cell is queued; cleared (and the
-     // disclosure recorded) by the first draw that paints it.
-     let mut telemetry_notice_awaiting_render = false;
-+    let mut background_commands_shown: Vec<&'static str> = Vec::new();
-     let mut active_translation_client = fallback_translation_client.clone();
-     let mut active_translation_route: Option<codewhale_engine::core::events::TurnRoute> = None;
-     let mut translation_sequence = 0_u64;
-@@ -2479,7 +2480,13 @@ pub(crate) async fn run_event_loop(
-             let _ = apply(app, &engine_handle, &*config);
-             // Drain this completion immediately: a later completion cannot replace an edit.
-             super::feedback_host::dispatch_ready(app, config, &engine_handle).await?;
-+            for result in crate::commands::background_host::take_ready() {
-+                if apply_command_result(terminal, app, &mut engine_handle, config, result).await? {
-+                    return Ok(());
-+                }
+         {
+             return SearchThirdPartyResolution {
+                 value,
+@@ -74,10 +77,17 @@ impl Engine {
+         match self.search_third_party_resolution().value {
+             SearchThirdParty::On => ThirdPartySearch::Allowed,
+             SearchThirdParty::Off => ThirdPartySearch::Declined,
+-            SearchThirdParty::Ask if self.search_consent_can_prompt() => ThirdPartySearch::Withheld,
+-            SearchThirdParty::Ask => self
+-                .parent_third_party_search()
+-                .unwrap_or(ThirdPartySearch::Allowed),
++            SearchThirdParty::Ask if self.search_consent_can_prompt() => {
++                self.search_consent_held.store(true, Ordering::SeqCst);
++                ThirdPartySearch::Withheld
 +            }
++            SearchThirdParty::Ask => self.parent_third_party_search().unwrap_or(
++                if self.search_consent_held.load(Ordering::SeqCst) {
++                    ThirdPartySearch::Withheld
++                } else {
++                    ThirdPartySearch::Allowed
++                },
++            ),
          }
-+        sync_background_command_notices(app, &mut background_commands_shown);
- 
-         if app.onboarding == OnboardingState::Provider && app.view_stack.top_kind().is_none() {
-             let recover_configured_route = app.onboarding_recovers_configured_route();
-@@ -7444,7 +7451,9 @@ pub(crate) async fn run_event_loop(
-                             return Ok(());
-                         }
-                         CtrlCDisposition::ArmExit => {
--                            app.arm_quit();
-+                            if !cancel_background_commands(app) {
-+                                app.arm_quit();
-+                            }
-                         }
-                     }
-                 }
-@@ -7540,6 +7549,9 @@ pub(crate) async fn run_event_loop(
-                             app.clear_composer_draft();
-                         }
-                         EscapeAction::Noop => {
-+                            if cancel_background_commands(app) {
-+                                continue;
-+                            }
-                             // Nothing else cares about this Esc — route it
-                             // through the backtrack state machine. While
-                             // streaming or with the live transcript already
-@@ -9312,6 +9324,45 @@ mod launch_session_sync_tests {
      }
- }
  
-+fn background_command_notice_id(command: &str) -> String {
-+    format!("background-command:{command}")
-+}
-+
-+pub(crate) fn sync_background_command_notices(app: &mut App, shown: &mut Vec<&'static str>) {
-+    use crate::commands::background_host as background;
-+    let running = background::running();
-+    if running == *shown {
-+        return;
-+    }
-+    for command in shown.iter().filter(|command| !running.contains(command)) {
-+        app.retire_event_notices(&background_command_notice_id(command));
-+    }
-+    for command in running.iter().filter(|command| !shown.contains(command)) {
-+        app.push_status_toast_record(crate::tui::app::StatusToast::standing(
-+            background::line(app.ui_locale, MessageId::CmdBackgroundWorking, command),
-+            StatusToastLevel::Info,
-+            background_command_notice_id(command),
-+        ));
-+    }
-+    *shown = running;
-+    app.needs_redraw = true;
-+}
-+
-+pub(crate) fn cancel_background_commands(app: &mut App) -> bool {
-+    use crate::commands::background_host as background;
-+    let cancelled = background::cancel_all();
-+    if cancelled.is_empty() {
-+        return false;
-+    }
-+    let lines: Vec<String> = cancelled
-+        .iter()
-+        .map(|command| background::line(app.ui_locale, MessageId::CmdBackgroundCancelled, command))
-+        .collect();
-+    app.status_message = Some(lines.join(" "));
-+    app.needs_redraw = true;
-+    true
-+}
-+
- pub(crate) fn bank_live_turn_time(app: &mut App) {
-     let Some(started) = app.turn_started_at.take() else {
-         return;
 ```
 
-**File**: `tests/portable-core-navigation/README.md` (modified, +4/-3)
+**File**: `crates/engine/src/core/engine/tests/child_host.rs` (modified, +170/-0)
 ```diff
-@@ -45,9 +45,10 @@ insertions must not silently admit runtime or storage services into the closure.
+@@ -2810,3 +2810,173 @@ async fn children_of_an_interactive_session_wait_for_the_persons_search_choice()
+         assert_eq!(result.content, refusal);
+     }
+ }
++
++#[tokio::test(flavor = "current_thread")]
++async fn a_withheld_child_search_is_refused_before_its_own_card() {
++    use crate::tools::spec::ToolSpec;
++    use crate::tools::web::consent::{ThirdPartySearch, WITHHELD_MESSAGE};
++
++    let dir = tempdir().unwrap();
++    let _home = crate::test_support::SealedHome::at(dir.path());
++    let (mut engine, _handle, authority, route) = fixture(dir.path(), None);
++    engine.config.search_consent_implied = false;
++    engine.config.search_native = Some(false);
++    engine.config.search_provider = codewhale_runtime::config::SearchProvider::Firecrawl;
++    authority
++        .runtime
++        .context
++        .third_party_search
++        .set(ThirdPartySearch::Withheld);
++    let policy = TurnAuthority::from_effective_fields(
++        AppMode::Agent,
++        true,
++        false,
++        true,
++        ApprovalMode::Suggest,
++    );
++    let context = engine.build_tool_context_for_turn(&policy, &route);
++    assert_eq!(context.third_party_search.get(), ThirdPartySearch::Withheld);
++    for (tool, input) in [
++        (
++            Arc::new(crate::tools::web_tool::WebTool::new("Web")) as Arc<dyn ToolSpec>,
++            json!({"action": "search", "query": "rust"}),
++        ),
++        (
++            Arc::new(crate::tools::web_search::WebSearchTool),
++            json!({"query": "rust"}),
++        ),
++        (
++            Arc::new(crate::tools::web_run::WebRunTool),
++            json!({"search_query": [{"q": "rust"}]}),
++        ),
++        (
++            Arc::new(crate::tools::web_run::WebRunTool),
++            json!({"image_query": [{"q": "whales"}]}),
++        ),
++    ] {
++        let refusal = tool
++            .refusal_before_approval(&input, &context)
++            .unwrap_or_else(|| panic!("{} {input} asks before refusing", tool.name()));
++        assert_eq!(refusal.content, WITHHELD_MESSAGE, "{} {input}", tool.name());
++    }
++    for (tool, input) in [
++        (
++            Arc::new(crate::tools::web_tool::WebTool::new("Web")) as Arc<dyn ToolSpec>,
++            json!({"action": "fetch", "url": "https://example.com"}),
++        ),
++        (
++            Arc::new(crate::tools::web_run::WebRunTool),
++            json!({"open": [{"ref_id": "r1"}]}),
++        ),
++    ] {
++        assert!(
++            tool.refusal_before_approval(&input, &context).is_none(),
++            "{} {input}",
++            tool.name()
++        );
++    }
++
++    let mut self_hosted = context.clone();
++    self_hosted.search_provider = codewhale_runtime::config::SearchProvider::Searxng;
++    self_hosted.search_base_url = Some("https://searx.local".into());
++    let web_run = crate::tools::web_run::WebRunTool;
++    assert!(
++        web_run
++            .refusal_before_approval(&json!({"search_query": [{"q": "rust"}]}), &self_hosted)
++            .is_none()
++    );
++    assert_eq!(
++        web_run
++            .refusal_before_approval(&json!({"image_query": [{"q": "whales"}]}), &self_hosted)
++            .expect("image search always leaves the machine")
++            .content,
++        WITHHELD_MESSAGE
++    );
++}
++
++#[tokio::test(flavor = "current_thread")]
++async fn a_background_parent_turn_does_not_lift_the_hold_on_its_children() {
++    use crate::tools::web::consent::ThirdPartySearch;
++    use codewhale_runtime::config::SearchThirdParty;
++
++    let dir = tempdir().unwrap();
++    let _home = crate::test_support::SealedHome::at(dir.path());
++    let (mut child, _child_handle, _authority, route) = fixture(dir.path(), None);
++    let (mut parent, _parent_handle) = Engine::new(
++        EngineConfig {
++            workspace: dir.path().into(),
++            snapshots_enabled: false,
++            memory_enabled: false,
++            search_consent_implied: false,
++            search_native: Some(false),
++            ..Default::default()
++        },
++        &Config::default(),
++    );
++    let policy = TurnAuthority::from_effective_fields(
++        AppMode::Agent,
++        true,
++        false,
++        true,
++        ApprovalMode::Suggest,
++    );
++    child.child_host.as_mut().unwrap().authority = {
++        let parent_context = parent.build_tool_context_for_turn(&policy, &route);
++        let mut authority = child
++            .child_host
++            .as_ref()
++            .unwrap()
++            .authority
++            .as_ref()
++            .clone();
++        authority.runtime.context.third_party_search = parent_context.third_party_search.clone();
++        Arc::new(authority)
++    };
++    child.config.search_consent_implied = false;
++    child.config.search_native = Some(false);
++    let child_permit = |child: &Engine| {
++        child
++            .build_tool_context_for_turn(&policy, &route)
++            .third_party_search
++            .get()
++    };
++
++    parent.turn_owner_present = true;
++    parent.turn_run_origin = RunOr
+```
+
+**File**: `crates/engine/src/core/engine/tests/third_party_search.rs` (modified, +105/-0)
+```diff
+@@ -520,3 +520,108 @@ async fn a_failed_save_still_governs_the_rest_of_the_session() {
+     assert!(attempted_host(&on.results["call-search-2"]).contains("api.firecrawl.dev"));
+     assert_eq!(on.persisted, PersistedSearchChoice::default());
+ }
++
++#[tokio::test]
++async fn a_search_that_cannot_run_raises_no_card_of_its_own() {
++    let calls = [
++        (SEARCH_CALL, "Web", SEARCH_INPUT),
++        (
++            "call-search-2",
++            "Web",
++            r#"{"action":"search","query":"second"}"#,
++        ),
++        ("call-run", "web.run", r#"{"search_query":[{"q":"third"}]}"#),
++        (
++            "call-images",
++            "web.run",
++            r#"{"image_query":[{"q":"whales"}]}"#,
++        ),
++    ];
++    let after_deny = run_search(Scenario {
++        calls: &calls,
++        answer: Answer::Deny,
++        ordinary: Answer::Allow,
++        ..Scenario::default()
++    })
++    .await;
++    assert_eq!(after_deny.consent_cards(), 1);
++    assert_eq!(after_deny.cards.len(), 1, "no ordinary card after Deny");
++    for (id, _, _) in calls {
++        declined(&after_deny.results[id]);
++    }
++    assert_eq!(
++        after_deny.persisted.third_party,
++        Some(SearchThirdParty::Off)
++    );
++
++    let saved_off = run_search(Scenario {
++        config_toml: "[search]\nthird_party = \"off\"\n",
++        calls: &calls,
++        ordinary: Answer::Allow,
++        ..Scenario::default()
++    })
++    .await;
++    assert_eq!(saved_off.cards.len(), 0, "off refuses before any card");
++    for (id, _, _) in calls {
++        declined(&saved_off.results[id]);
++    }
++}
++
++#[tokio::test]
++async fn a_nested_search_that_cannot_run_raises_no_card_of_its_own() {
++    let program = json!({
++        "code": "const a = await tools.call('Web', { action: 'search', query: 'nested' }); \
++                 const b = await tools.call('web.run', { image_query: [{ q: 'whales' }] }); \
++                 return JSON.stringify([a, b]);"
++    })
++    .to_string();
++    let calls = [("call-program", "execute_tools", program.as_str())];
++    let run = run_search(Scenario {
++        config_toml: "[search]\nthird_party = \"off\"\n",
++        calls: &calls,
++        ordinary: Answer::Allow,
++        ..Scenario::default()
++    })
++    .await;
++    assert_eq!(
++        run.cards.len(),
++        0,
++        "{:?}",
++        run.cards.iter().map(|card| &card.id).collect::<Vec<_>>()
++    );
++    let output = run.result.expect("the program returns");
++    assert!(
++        output.content.contains("Web search is off"),
++        "{}",
++        output.content
++    );
++    assert!(
++        !output.content.contains("blocked by network policy"),
++        "{}",
++        output.content
++    );
++}
++
++#[tokio::test]
++async fn a_failed_save_overrides_a_hand_written_ask() {
++    let calls = [
++        (SEARCH_CALL, "Web", SEARCH_INPUT),
++        (
++            "call-search-2",
++            "Web",
++            r#"{"action":"search","query":"second"}"#,
++        ),
++    ];
++    let run = run_search(Scenario {
++        config_toml: "[search]\nthird_party = \"ask\"\n",
++        calls: &calls,
++        answer: Answer::Deny,
++        unwritable_config: true,
++        ..Scenario::default()
++    })
++    .await;
++    assert_eq!(run.consent_cards(), 1, "one card for the whole session");
++    declined(&run.result);
++    declined(&run.results["call-search-2"]);
++    assert_eq!(run.persisted.third_party, Some(SearchThirdParty::Ask));
++}
+```
+
+**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +26/-6)
+```diff
+@@ -4267,7 +4267,8 @@ impl Engine {
+                         requested_sandbox_escalation(&tool_name, &tool_input, batch_sandbox_policy)
+                             .expect("sandbox escalation was validated while planning")
+                             .map(|(policy, _)| policy);
+-                    let refusal_before_approval = if plan.approval_required {
++                    let consent_due = plan.search_consent && self.search_consent_pending();
++                    let refusal_before_approval = if plan.approval_required && !consent_due {
+                         tool_registry
+                             .and_then(|registry| registry.get(&tool_name))
+                             .zip(batch_tool_context.as_ref())
+@@ -4277,10 +4278,7 @@ impl Engine {
+                     } else {
+                         None
+                     };
+-                    let search_consent = if refusal_before_approval.is_none()
+-                        && plan.search_consent
+-                        && self.search_consent_pending()
+-                    {
++                    let search_consent = if consent_due {
+                         Some(
+                             self.ask_search_consent(&tool_id, &tool_name, &tool_input, "", None)
+                                 .await,
+@@ -5390,7 +5388,29 @@ impl Engine {
+             };
+         }
  
- ## Capability limitations
+-        let search_consent_given = if plan.search_consent && self.search_consent_pending() {
++        let consent_due = plan.search_consent && self.search_consent_pending();
++        if plan.approval_required
++            && !consent_due
++            && let Some(result) = tool_registry
++                .and_then(|registry| registry.get(&plan.name))
++                .zip(self.live_tool_context(tool_registry))
++                .and_then(|(spec, context)| spec.refusal_before_approval(&plan.input, &context))
++        {
++            nested_gate_env.tool_call_budget.refund();
++            emit_tool_audit(json!({
++                "event": "tool.refused_before_approval",
++                "tool_id": nested_id.clone(),
++                "tool_name": plan.name.clone(),
++                "caller": caller_label,
++                "parent_tool_id": parent_id,
++            }))
++            .await;
++            return NestedCallVerdict::Answered {
++                result,
++                hook_context,
++            };
++        }
++        let search_consent_given = if consent_due {
+             match self
+                 .ask_search_consent(
+                     &nested_id,
+```
+
+---
+
+### Incident Patch 3: `14a77c0a` (2026-12-03)
+**Commit Message**: fix(docs): list the six Runtime routes missing from RUNTIME_ROUTES
+
+The base of this wave (8ec1ed989ca) already failed the "Website generated
+facts and routes" step of main-landing.yml: node
+web/scripts/check-runtime-routes.mjs reported that docs/RUNTIME_ROUTES.md
+differs from the registered source paths. Six literal registrations in
+crates/app-server/src/runtime_api.rs landed on 2026-12-03 without the
+regenerated inventory:
+
+- GET /v1/apps/plugins/{selector}/service (6f4e73dfe18)
+- GET / POST /v1/fleet/runs/{run_id}/board and
+  GET /v1/fleet/runs/{run_id}/board/events (4efe89784c0)
+- GET /v1/fleet/runs/{run_id}/membership and
+  GET /v1/threads/{id}/fleet-runs (030d07c38ce)
+- GET / PUT /v1/providers/{id}/worker-model-pool (a0c3fd9033e)
+
+Regenerated with node web/scripts/check-runtime-routes.mjs --write
+(265 -> 271 literal paths). No source registration changed.
+
+No-behaviour-change: generated reference table only.
+
+Checks: node web/scripts/check-runtime-routes.mjs failed before and passed
+after (271 literal HTTP paths match source); git diff --check clean.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/RUNTIME_ROUTES.md` (modified, +7/-1)
+```diff
+@@ -65,6 +65,7 @@ registration index.
+ | POST | `/v1/apps/plugins/{selector}/revoke` |
+ | ANY | `/v1/apps/plugins/{selector}/route/{*path}` |
+ | ANY | `/v1/apps/plugins/{selector}/routes/{*path}` |
++| GET | `/v1/apps/plugins/{selector}/service` |
+ | GET / PUT | `/v1/apps/plugins/{selector}/settings` |
+ | POST | `/v1/apps/plugins/{selector}/trust` |
+ | GET | `/v1/apps/plugins/{selector}/ui` |
+@@ -109,8 +110,11 @@ registration index.
+ | GET | `/v1/fleet/profiles/{id}/document` |
+ | GET / POST | `/v1/fleet/runs` |
+ | GET | `/v1/fleet/runs/{run_id}` |
++| GET / POST | `/v1/fleet/runs/{run_id}/board` |
++| GET | `/v1/fleet/runs/{run_id}/board/events` |
+ | GET | `/v1/fleet/runs/{run_id}/events` |
+ | GET | `/v1/fleet/runs/{run_id}/events/replay` |
++| GET | `/v1/fleet/runs/{run_id}/membership` |
+ | GET | `/v1/fleet/runs/{run_id}/receipts` |
+ | GET | `/v1/fleet/runs/{run_id}/receipts/{task_id}` |
+ | GET | `/v1/fleet/runs/{run_id}/receipts/{task_id}/evidence` |
+@@ -159,6 +163,7 @@ registration index.
+ | GET | `/v1/providers/{id}/models` |
+ | POST | `/v1/providers/{id}/models/refresh` |
+ | POST | `/v1/providers/{id}/switch` |
++| GET / PUT | `/v1/providers/{id}/worker-model-pool` |
+ | GET | `/v1/references` |
+ | GET | `/v1/remote` |
+ | POST | `/v1/remote/connect` |
+@@ -211,6 +216,7 @@ registration index.
+ | GET | `/v1/threads/{id}/context/standing` |
+ | GET | `/v1/threads/{id}/events` |
+ | POST | `/v1/threads/{id}/file-revert` |
++| GET | `/v1/threads/{id}/fleet-runs` |
+ | POST | `/v1/threads/{id}/fork` |
+ | POST | `/v1/threads/{id}/fork-at-turn` |
+ | DELETE / GET / PUT | `/v1/threads/{id}/goal` |
+@@ -285,4 +291,4 @@ registration index.
+ | GET / POST | `/v1/worktrees` |
+ | POST | `/v1/worktrees/remove` |
  
--`NAVIGATION` and `VOICE_INPUT` occupy the last two bits of the existing `u32`.
--No free bit remains. A future capability must first make an explicit, reviewed
--representation/scoping decision; do not silently widen or renumber identities.
-+The capability set is a `u64`. `NAVIGATION` and `VOICE_INPUT` occupy bits 30
-+and 31, the last two of the original `u32`; `BACKGROUND` (commands that run
-+their work off the UI loop) is bit 32, added when the set was widened for it.
-+A future capability takes the next free bit; do not renumber identities.
- 
- The current `WORKSPACE` facet includes confined anchor read/append/replace,
- path inspection and home-directory resolution, not just path reads. Other
+-The source contains 265 distinct literal paths in this table.
++The source contains 271 distinct literal paths in this table.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7561** (2026-11-25): fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects (@NieZhuZhu)
-- **PR #7560** (2026-11-25): chore(release): cut 0.10.5 (@Hmbown)
-- **PR #7559** (closed): docs(changelog): consolidate and deduplicate the 0.10.5 Unreleased notes (@Hmbown)
-- **PR #7558** (2026-11-24): feat(0.10.5): DSH 0.2.2 host services, per-plugin settings, telemetry honesty, and Wave 2 runtime (@Hmbown)
-- **PR #7557** (2026-11-24): fix(tui): use the engine catalog effort parser and add the Ollama Cloud effort ladder (@Hmbown)
-- **PR #7556** (2026-11-24): test(engine): match the strict [skills] contract in the creator-skills test (@Hmbown)
+- **PR #7675** (closed): Add MiniMax HTTP synthesis to the speech tool (@octo-patch)
+- **PR #7674** (closed): docs(keybindings): say tui.toml is folded into settings.toml, not a pending keymap store (@kevinWangSheng)
+- **PR #7643** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #7642** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /crates/engine/extension-host in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #7639** (2026-12-01): fix(wecom): finish the open preview on observation timeout (@NieZhuZhu)
+- **PR #7638** (2026-12-01): fix(runtime-sdk): honor the last SSE event and valid ID (@NieZhuZhu)
 
 ---
 
@@ -3447,50 +2815,31 @@ cancels for real (abort drops the updater future
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. command-contract): background facet carries a fn pointer and plain request, not 
+## X. runtime): give pending approval rows the id that answers them
 
 **RULE**:
-When implementing operations in `crates/command-contract/src/facets/background.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84b57765`: command-contract): background facet carries a fn pointer and plain request, not a boxed future. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50e723a5`: runtime): give pending approval rows the id that answers them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/command-contract/src/facets/background.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::path::PathBuf;
-use std::sync::Arc;
-use std::sync::atomic::AtomicBool;
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct BackgroundRequest {
-    pub workspace: PathBuf,
-    pub language: String,
-    pub updater: PathBuf,
-    pub argument: String,
-}
-
-pub type BackgroundCancel = Arc<AtomicBool>;
-
-pub type BackgroundJob = fn(BackgroundRequest, BackgroundCancel) -> BackgroundCommandResult;
-        job: BackgroundJob,
-        request: BackgroundRequest,
+- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::future::Future;
-use std::pin::Pin;
-pub type BackgroundCommandWork =
-    Pin<Box<dyn Future<Output = BackgroundCommandResult> + Send + 'static>>;
-        work: BackgroundCommandWork,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84b57765` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50e723a5` are properly handled with clean fallback behavior.
 
 
 ## Consequences

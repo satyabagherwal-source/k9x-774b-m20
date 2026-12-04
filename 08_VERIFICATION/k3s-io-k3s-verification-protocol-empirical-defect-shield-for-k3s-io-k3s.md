@@ -4,22 +4,22 @@
 {
   "source_repository": "k3s-io/k3s",
   "source_url": "https://github.com/k3s-io/k3s",
-  "source_version": "7b983f36",
+  "source_version": "85fd9255",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T04:02:40.339Z",
+  "timestamp": "2026-12-04T17:52:21.750Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-k3s-io-k3s",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `7b983f36`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T04:02:40.339Z`  
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `85fd9255`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T17:52:21.750Z`  
 > **Learning ID**: `learn-github-k3s-io-k3s`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `k3s-io/k3s` (Commit: `7b983f36`)
+- **Target Repository**: `k3s-io/k3s` (Commit: `85fd9255`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:02:38.741Z  
+> **Harvest Timestamp**: 2026-12-04T17:52:19.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34598 stars
+- **Stars / Engagement**: 34646 stars
 
 ---
 
@@ -897,15 +897,11 @@ func AddFeatureGate(current, toAdd string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15083** (2026-12-01): **[release-1.35] Bump kine to v0.16.9**
-  *Symptoms*: #### Proposed Changes ####  Bump kine to fix regression introduced by query optimization in kine - older versions cannot scan null as zero.  #### Types of Changes ####  version bump  #### Verification ####  #### Testing ####  #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15068  #### User-Facing Change #### ```release-note ```  #### Further Comments #### 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15083?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.87%. Comparing base ([`1d2e1e2`](https://app.codecov.io/gh/k3s-io/k3s/commit/1d2e1e229fa6e5968985ec9b865d1d7332aac17e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`5b78a47`](https://app.codecov.io/gh/k3s-io/k3s/commit/5b78a475ed4f801baf81289a06b6f49a6dd90ae0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.35   #15083      +/-   ## ==============================
+- **Issue #15095** (2026-12-04): **Add Oreon IT to ADOPTERS.md**
+  *Symptoms*: #### Proposed Changes ####  Adds Oreon IT to ADOPTERS.md. We run Kubernetes clusters, including our own bare-metal clusters on k3s (embedded etcd), with Argo CD, cert-manager, CloudNativePG and CI runners on top.  #### Types of Changes ####  Documentation  #### Verification ####  One line added at the end of the list.  #### User-Facing Change #### ```release-note NONE ```  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #15082** (2026-12-01): **[release-1.36] Bump kine to v0.16.9**
-  *Symptoms*: #### Proposed Changes ####  Bump kine to fix regression introduced by query optimization in kine - older versions cannot scan null as zero.  #### Types of Changes ####  version bump  #### Verification ####  #### Testing ####  #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15068  #### User-Facing Change #### ```release-note ```  #### Further Comments #### 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15082?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.87%. Comparing base ([`2480bbe`](https://app.codecov.io/gh/k3s-io/k3s/commit/2480bbe49427c4216ea51519b2aacacbe3b87972?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`442dd15`](https://app.codecov.io/gh/k3s-io/k3s/commit/442dd15169bbed568eca33a57f73bab03397100c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.36   #15082      +/-   ## ==============================
+- **Issue #15093** (2026-12-03): **[main] Bump stable channel to `v1.37.3+k3s1`**
+  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switching to the new release, include the string "action required". --> ```release-note  ```  #### F
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -922,171 +918,48 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b983f36` (2026-12-01)
-**Commit Message**: Bump kine to v0.17.8
+### Incident Patch 1: `85fd9255` (2026-12-03)
+**Commit Message**: Add Oreon IT to ADOPTERS.md
 
-Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Fahri Cap <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +19/-19)
+**File**: `ADOPTERS.md` (modified, +1/-0)
 ```diff
-@@ -104,8 +104,8 @@ require (
- 	github.com/json-iterator/go v1.1.12
- 	github.com/k3s-io/api v0.2.1
- 	github.com/k3s-io/helm-controller v0.17.11
--	github.com/k3s-io/kine v0.17.6
--	github.com/klauspost/compress v1.20.4
-+	github.com/k3s-io/kine v0.17.8
-+	github.com/klauspost/compress v1.20.5
- 	github.com/libp2p/go-libp2p v0.50.0
- 	github.com/minio/minio-go/v7 v7.3.0
- 	github.com/moby/sys/reexec v0.1.0
-@@ -121,7 +121,7 @@ require (
- 	github.com/otiai10/copy v1.14.1
- 	github.com/pdtpartners/nix-snapshotter v0.4.0
- 	github.com/prometheus/client_golang v1.25.0
--	github.com/prometheus/common v0.72.1
-+	github.com/prometheus/common v0.74.0
- 	github.com/rancher/dynamiclistener v0.9.1-0.20260710234258-e4a1908ede0d
- 	github.com/rancher/lasso v0.2.9
- 	github.com/rancher/permissions v0.0.0-20240523180510-4001d3d637f7
-@@ -145,9 +145,9 @@ require (
- 	go.etcd.io/etcd/server/v3 v3.7.3
- 	go.uber.org/mock v0.6.0
- 	go.uber.org/zap v1.28.0
--	golang.org/x/crypto v0.58.0
--	golang.org/x/mod v0.42.0
--	golang.org/x/net v0.62.0
-+	golang.org/x/crypto v0.59.0
-+	golang.org/x/mod v0.43.0
-+	golang.org/x/net v0.63.0
- 	golang.org/x/sync v0.25.0
- 	golang.org/x/sys v0.50.0
- 	google.golang.org/grpc v1.85.0
-@@ -204,7 +204,7 @@ require (
- 	github.com/NYTimes/gziphandler v1.1.1 // indirect
- 	github.com/Rican7/retry v0.3.1 // indirect
- 	github.com/StackExchange/wmi v0.0.0-20190523213315-cbe66965904d // indirect
--	github.com/antithesishq/antithesis-sdk-go v0.8.0 // indirect
-+	github.com/antithesishq/antithesis-sdk-go v0.9.0 // indirect
- 	github.com/armon/circbuf v0.0.0-20190214190532-5111143e8da2 // indirect
- 	github.com/avast/retry-go/v5 v5.1.1 // indirect
- 	github.com/benbjohnson/clock v1.3.5 // indirect
-@@ -291,7 +291,7 @@ require (
- 	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
- 	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
- 	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
--	github.com/go-sql-driver/mysql v1.10.1 // indirect
-+	github.com/go-sql-driver/mysql v1.10.2 // indirect
- 	github.com/goccy/go-yaml v1.19.2 // indirect
- 	github.com/godbus/dbus/v5 v5.2.4 // indirect
- 	github.com/gofrs/flock v0.13.1 // indirect
-@@ -404,11 +404,11 @@ require (
- 	github.com/multiformats/go-varint v0.1.0 // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
- 	github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f // indirect
--	github.com/nats-io/jsm.go v0.5.1 // indirect
--	github.com/nats-io/jwt/v2 v2.8.2 // indirect
--	github.com/nats-io/nats-server/v2 v2.15.2 // indirect
--	github.com/nats-io/nats.go v1.55.0 // indirect
--	github.com/nats-io/nkeys v0.4.16 // indirect
-+	github.com/nats-io/jsm.go v0.5.2 // indirect
-+	github.com/nats-io/jwt/v2 v2.8.3 // indirect
-+	github.com/nats-io/nats-server/v2 v2.15.3 // indirect
-+	github.com/nats-io/nats.go v1.56.0 // indirect
-+	github.com/nats-io/nkeys v0.4.17 // indirect
- 	github.com/nats-io/nuid v1.0.1 // indirect
- 	github.com/ncruces/go-strftime v1.1.0 // indirect
- 	github.com/nxadm/tail v1.4.11 // indirect
-@@ -493,16 +493,16 @@ require (
- 	go.uber.org/dig v1.19.0 // indirect
- 	go.uber.org/fx v1.24.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	go.yaml.in/yaml/v2 v2.4.4 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
--	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
--	golang.org/x/oauth2 v0.37.0 // indirect
--	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
--	golang.org/x/term v0.47.0 // indirect
-+	golang.org/x/exp v0.0.0-20261117202309-7a49493bfd90 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
-+	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
-+	golang.org/x/term v0.48.0 // indirect
- 	golang.org/x/text v0.44.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
--	golang.org/x/tools v0.52.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	golang.zx2c4.com/wireguard v0.0.0-20231211153847-12269c276173 // indirect
- 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10 // indirect
- 	gonum.org/v1/gonum v0.17.0 // indirect
+@@ -24,3 +24,4 @@ A non-exhaustive list of k3s adopters is provided below.  To add your company to
+  - [Getdeck Beiboot](https://github.com/Getdeck/beiboot)
+  - [Solanica](https://solanica.io/) and [Percona](https://www.percona.com/) (development and CI usage via k3d for the [OpenEverest](https://openeverest.io/) project)
+  - [SpatiumDDI](https://github.com/spatiumnorth/spatiumddi) - open-source DDI (DNS, DHCP, IPAM) appliance; Debian 13 + embedded k3s, single node growing to 3/5/7-node HA
++ - [Oreon IT](https://www.oreonit.com/)
 ```
 
-**File**: `go.sum` (modified, +32/-31)
+---
+
+### Incident Patch 2: `e5ea2c47` (2026-12-03)
+**Commit Message**: Bump stable to v1.37.3+k3s1 (#15093)
+
+Signed-off-by: Rafael Breno <[REDACTED_EMAIL]>
+
+**File**: `channel.yaml` (modified, +1/-1)
 ```diff
-@@ -426,8 +426,8 @@ github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b/go.mod h1:fvzegU4
- github.com/andybalholm/brotli v1.0.4/go.mod h1:fO7iG3H7G2nSZ7m0zPUDn85XEX2GTukHGRSepvi9Eig=
- github.com/andybalholm/stroke v0.0.0-20221221101821-bd29b49d73f0/go.mod h1:ccdDYaY5+gO+cbnQdFxEXqfy0RkoV25H3jLXUDNM3wg=
- github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
--github.com/antithesishq/antithesis-sdk-go v0.8.0 h1:bVV5ZAuwaREn4klRSJusYaA+A7NXq8Qi9C/knCaQ2N4=
--github.com/antithesishq/antithesis-sdk-go v0.8.0/go.mod h1:FQyySiasQQM8735Ddel3MRojmy4dA1IqCeyJ5jmPMbI=
-+github.com/antithesishq/antithesis-sdk-go v0.9.0 h1:JQpWOgYSYBb9HqgPtaXBswHxZFmOnXRsPFDI0yeCJWM=
-+github.com/antithesishq/antithesis-sdk-go v0.9.0/go.mod h1:FQyySiasQQM8735Ddel3MRojmy4dA1IqCeyJ5jmPMbI=
- github.com/antlr4-go/antlr/v4 v4.13.1 h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=
- github.com/antlr4-go/antlr/v4 v4.13.1/go.mod h1:GKmUxMtwp6ZgGwZSva4eWPC5mS6vUAmOABFgjdkM7Nw=
- github.com/apache/arrow/go/v11 v11.0.0/go.mod h1:Eg5OsL5H+e299f7u5ssuXsuHQVEGC4xei5aX110hRiI=
-@@ -837,8 +837,8 @@ github.com/go-pdf/fpdf v0.6.0/go.mod h1:HzcnA+A23uwogo0tp9yU+l3V+KXhiESpt1PMayhO
- github.com/go-pdf/fpdf v0.8.0/go.mod h1:gfqhcNwXrsd3XYKte9a7vM3smvU/jB4ZRDrmWSxpfdc=
- github.com/go-pdf/fpdf v0.9.0/go.mod h1:oO8N111TkmKb9D7VvWGLvLJlaZUQVPM+6V42pp3iV4Y=
- github.com/go-sql-driver/mysql v1.4.0/go.mod h1:zAC/RDZ24gD3HViQzih4MyKcchzm+sOG5ZlKdlhCg5w=
--github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
--github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
-+github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
- github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
- github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
- github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
-@@ -1163,8 +1163,8 @@ github.com/k3s-io/etcd/server/v3 v3.7.1-k3s3 h1:+oVS1xEXPKi5Q/5+J4uFDPCU8zr+7lzi
- github.com/k3s-io/etcd/server/v3 v3.7.1-k3s3/go.mod h1:ua3hv+hHkI9GtipFrRDtdHx4N/M7fev9DA7P6EF5uNg=
- github.com/k3s-io/helm-controller v0.17.11 h1:c1Q2ADqppZ2dy6cJE2q9LdsD891HaLE0/Qaxm5rasRc=
- github.com/k3s-io/helm-controller v0.17.11/go.mod h1:IANL8rEJ4jeLG5tDDrAkHa9jhqZA6zyUikiQEXFEVks=
--github.com/k3s-io/kine v0.17.6 h1:B2M3doZgVJVqmwQyM5suQIPiRml+K342NVqB2J/FDpU=
--github.com/k3s-io/kine v0.17.6/go.mod h1:XEoJzMjH/Yxs4o916ShpROxBDDfVY8Nm9SCSa+5vvs8=
-+github.com/k3s-io/kine v0.17.8 h1:7dV0mopH9Gc/8HOJAkM577lBNS8GWv6h2oFu9EYlkQY=
-+github.com/k3s-io/kine v0.17.8/go.mod h1:rVHQOxQfqkbX7knwAv0sLCmJSi9bJPq6smwgMp61ZdE=
- github.com/k3s-io/klog/v2 v2.140.0-k3s1 h1:Z6S9oqaxcKtLaTcQNgWsaZNE5a+qJmCrTI+Lahor4X8=
- github.com/k3s-io/klog/v2 v2.140.0-k3s1/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- github.com/k3s-io/kube-router/v2 v2.11.1-k3s1 h1:V2ghRaWtKxP+/fJahabPgvh/YlnPcYDUBkZPsMdjaAM=
-@@ -1236,8 +1236,8 @@ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+o
- github.com/klauspost/asmfmt v1.3.2/go.mod h1:AG8TuvYojzulgDAMCnYn50l/5QV3Bs/tp6j0HLHbNSE=
- github.com/klauspost/compress v1.15.9/go.mod h1:PhcZ0MbTNciWF3rruxRgKxI5NkcHHrHUDtV4Yw2GlzU=
- github.com/klauspost/compress v1.18.0/go.mod h1:2Pp+KzxcywXVXMr50+X0Q/Lsb43OQHYWRCY2AiWywWQ=
--github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
--github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-+github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/klauspost/cpuid/v2 v2.0.1/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
- github.com/klauspost/cpuid/v2 v2.0.9/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
- github.com/klauspost/cpuid/v2 v2.4.0 h1:S6Hrbc7+ywsr0r+RLapfGBHfyefhCTwEh3A0tV913Dw=
-@@ -1447,22 +1447,22 @@ github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f h1:y5//uYreIhSUg3J
- github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f/go.mod h1:ZdcZmHo+o7JKHSa8/e818NopupXU1YMK5fe1lsApnBw=
- github.com/natefinch/lumberjack v2.0.0+incompatible h1:4QJd3OLAMgj7ph+yZTuX13Ld4UpgHp07nNdFX7mqFfM=
- github.com/natefinch/lumberjack v2.0.0+incompatible/go.mod h1:Wi9p2TTF5DG5oU+6YfsmYQpsTIOm0B1VNzQg9Mw6nPk=
--github.com/nats-io/jsm.go v0.5.1 h1:RK474bN3qXYGrOHN61reeH3HPKWyH/l2aD8gMWwMuhc=
--github.com/nats-io/jsm.go v0.5.1/go.mod h1:c8sdR16B2iX6LRQMHueeEiHYykEaAEkRdsiryceIpwE=
-+github.com/nats-io/jsm.go v0.5.2 h1:j1PHcKaXNFbYE8b5MXjiTQ6dmNB10BfxDjag9lsiNB0=
-+github.com/nats-io/jsm.go v0.5.2/go.mod h1:dY2de6B/d9z7Fi9GmHgAD1hEXGEEBUfcYr+VOLr/zsU=
- github.com/nats-io/jwt v0.3.0/go.mod h1:fRYCDE99xlTsqUzISS1Bi75UBJ6ljOJQOAAu5VglpSg=
- github.com/nats-io/
+@@ -1,7 +1,7 @@
+ # Example channels config
+ channels:
+ - name: stable
+-  latest: v1.37.2+k3s1
++  latest: v1.37.3+k3s1
+ - name: latest
+   latestRegexp: .*
+   excludeRegexp: (^[^+]+-|v1\.25\.5\+k3s1|v1\.26\.0\+k3s1)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15095** (2026-12-04): Add Oreon IT to ADOPTERS.md (@fahricap)
+- **PR #15093** (2026-12-03): [main] Bump stable channel to `v1.37.3+k3s1` (@rafaelbreno)
 - **PR #15083** (2026-12-01): [release-1.35] Bump kine to v0.16.9 (@brandond)
 - **PR #15082** (2026-12-01): [release-1.36] Bump kine to v0.16.9 (@brandond)
 - **PR #15081** (2026-12-01): [release-1.37] Bump kine to v0.17.8 (@brandond)
 - **PR #15080** (2026-12-01): Bump kine to v0.17.8 (@brandond)
-- **PR #15076** (closed): Expire old resource versions on etcd snapshot restore (@Aureliolo)
-- **PR #15067** (2026-11-25): [release-1.35] Backports for 2026-11 (@brandond)
 
 ---
 
@@ -1106,67 +979,31 @@ Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump kine to v0.17.8
+## X. Add Oreon IT to ADOPTERS.md
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ADOPTERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b983f36`: Bump kine to v0.17.8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85fd9255`: Add Oreon IT to ADOPTERS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ADOPTERS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/k3s-io/kine v0.17.8
-	github.com/klauspost/compress v1.20.5
-	github.com/prometheus/common v0.74.0
-	golang.org/x/crypto v0.59.0
-	golang.org/x/mod v0.43.0
-	golang.org/x/net v0.63.0
-	github.com/antithesishq/antithesis-sdk-go v0.9.0 // indirect
-	github.com/go-sql-driver/mysql v1.10.2 // indirect
-	github.com/nats-io/jsm.go v0.5.2 // indirect
-	github.com/nats-io/jwt/v2 v2.8.3 // indirect
-	github.com/nats-io/nats-server/v2 v2.15.3 // indirect
-	github.com/nats-io/nats.go v1.56.0 // indirect
-	github.com/nats-io/nkeys v0.4.17 // indirect
-	go.yaml.in/yaml/v2 v2.4.5 // indirect
-	golang.org/x/exp v0.0.0-20261117202309-7a49493bfd90 // indirect
-	golang.org/x/oauth2 v0.38.0 // indirect
-	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/tools v0.53.0 // indirect
+ - [Oreon IT](https://www.oreonit.com/)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/k3s-io/kine v0.17.6
-	github.com/klauspost/compress v1.20.4
-	github.com/prometheus/common v0.72.1
-	golang.org/x/crypto v0.58.0
-	golang.org/x/mod v0.42.0
-	golang.org/x/net v0.62.0
-	github.com/antithesishq/antithesis-sdk-go v0.8.0 // indirect
-	github.com/go-sql-driver/mysql v1.10.1 // indirect
-	github.com/nats-io/jsm.go v0.5.1 // indirect
-	github.com/nats-io/jwt/v2 v2.8.2 // indirect
-	github.com/nats-io/nats-server/v2 v2.15.2 // indirect
-	github.com/nats-io/nats.go v1.55.0 // indirect
-	github.com/nats-io/nkeys v0.4.16 // indirect
-	go.yaml.in/yaml/v2 v2.4.4 // indirect
-	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
-	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b983f36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85fd9255` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

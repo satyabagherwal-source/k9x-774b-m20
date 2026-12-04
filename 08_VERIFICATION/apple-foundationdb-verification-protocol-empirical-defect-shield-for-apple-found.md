@@ -4,22 +4,22 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "e6b0e7cd",
+  "source_version": "99201952",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:34:08.872Z",
+  "timestamp": "2026-12-04T17:52:26.479Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `e6b0e7cd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:34:08.872Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `99201952`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T17:52:26.479Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apple/foundationdb` (Commit: `e6b0e7cd`)
+- **Target Repository**: `apple/foundationdb` (Commit: `99201952`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:34:07.215Z  
+> **Harvest Timestamp**: 2026-12-04T17:52:24.825Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16891 stars
+- **Stars / Engagement**: 16895 stars
 
 ---
 
@@ -1961,71 +1961,158 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6b0e7cd` (2026-12-03)
-**Commit Message**: Fix gRPC server stop use-after-free and service deregistration UID mismatch (#14569)
+### Incident Patch 1: `f603214d` (2026-12-03)
+**Commit Message**: Fix Tuple::getInt rejecting complete ints followed by 128+ bytes
 
-GrpcServer::stopServer() posted a [&] lambda to the thread pool that
-called stopServerSyncInternal() on `this`, which dangles if the
-GrpcServer is destroyed while the task is pending. Hold the grpc::Server
-by shared_ptr and capture a copy in the lambda so it no longer touches
-the GrpcServer.
+Tuple::getInt() computed how many of an int's bytes are present with
+std::min<int8_t>(len, data.size() - offsets[index] - 1). The second
+argument is the number of bytes left after the int's type code, which
+includes every later element. Narrowing it to int8_t made any count of
+128 or more wrap negative, so a complete int looked truncated and failed
+ASSERT(len == presentLen || allow_incomplete) with internal_error.
 
-registerWorkerGrpcServices() registered services under UID() while
-deregisterGrpcService() erased them under the worker's UID, so the erase
-never matched and services were never removed. Register under the
-worker's UID.
+A file restore hit this and could not make progress: restore_dispatch
+decodes the restore's file set as RestoreFile tuples (version, fileName,
+isRange, fileSize, blockSize, endVersion, tagId, totalTags), with the
+version first. For tuples more than 128 bytes, every dispatch reading it
+would fail. The solution is to compare as size_t instead.
 
-**File**: `fdbrpc/FlowGrpc.cpp` (modified, +4/-2)
+**File**: `fdbclient/Tuple.cpp` (modified, +47/-2)
 ```diff
-@@ -144,8 +144,10 @@ Future<Void> GrpcServer::stopServer() {
+@@ -375,8 +375,10 @@ int64_t Tuple::getInt(size_t index, bool allow_incomplete) const {
  	}
  
- 	state_ = State::Stopping;
--	co_await pool_.post([&]() {
--		stopServerSyncInternal();
-+	// The task must not touch `this`: the GrpcServer can be destroyed while it is queued or running.
-+	co_await pool_.post([server = server_]() {
-+		server->Shutdown();
-+		server->Wait();
- 		return Void();
- 	});
+ 	memset(&swap, neg ? '\xff' : 0, 8 - len);
+-	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated
+-	int presentLen = std::min<int8_t>(len, data.size() - offsets[index] - 1);
++	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated.
++	// Compare as size_t: the bytes remaining after this element can be more than int8_t holds, e.g. an int followed
++	// by a long string, and narrowing them would make a complete int look truncated.
++	int presentLen = std::min<size_t>(len, data.size() - offsets[index] - 1);
+ 	ASSERT(len == presentLen || allow_incomplete);
+ 	memcpy(((uint8_t*)&swap) + 8 - len, data.begin() + offsets[index] + 1, presentLen);
+ 	if (presentLen < len) {
+@@ -626,3 +628,46 @@ TEST_CASE("/fdbclient/Tuple/versionstampBinaryLayout") {
  
-```
-
-**File**: `fdbrpc/include/fdbrpc/FlowGrpc.h` (modified, +2/-1)
-```diff
-@@ -189,7 +189,8 @@ class GrpcServer {
- 	std::unordered_map<UID, ServiceList> registered_services_;
- 
- 	// Underlying gRPC server. `nullptr` when there server is not running/stopped.
--	std::unique_ptr<grpc::Server> server_;
-+	// Shared so a pool task can keep it alive without referencing this GrpcServer.
-+	std::shared_ptr<grpc::Server> server_;
- 
- 	// Provides credentials that are passed to gRPC. In case of TLS, it is expected
- 	// to be kept updated by its owner.
-```
-
-**File**: `fdbserver/worker/worker.cpp` (modified, +1/-1)
-```diff
-@@ -2034,7 +2034,7 @@ Future<Void> registerWorkerGrpcServices(UID id, Reference<IClusterConnectionReco
- 	auto db = Database::createDatabase(ccr, ApiVersion::LATEST_VERSION);
- 	Reference<IDatabase> idb = co_await safeThreadFutureToFuture(ThreadSafeDatabase::createFromExistingDatabase(db));
- 	auto services = GrpcServer::ServiceList{ std::make_shared<fdbctl::ControlServiceImpl>(idb) };
--	GrpcServer::instance()->registerRoleServices(UID(), services);
-+	GrpcServer::instance()->registerRoleServices(id, services);
- 	TraceEvent("WorkerGrpcServerStart").detail("Address", GrpcServer::instance()->getAddress());
- 	co_await Future<Void>(Never());
+ 	return Void();
  }
++
++TEST_CASE("/fdbclient/Tuple/getIntInLongTuple") {
++	// Ints before and after a string longer than 128 bytes.
++	std::string longString(130, 'x');
++	Tuple longTuple = Tuple::makeTuple(
++	    int64_t(103191934605383), StringRef(longString), int64_t(1), int64_t(20023944), int64_t(-1), int64_t(-1));
++	Standalone<StringRef> packed = longTuple.pack();
++	Tuple decoded = Tuple::unpack(packed);
++	ASSERT_EQ(decoded.getInt(0), 103191934605383);
++	ASSERT(decoded.getString(1) == longTuple.getString(1));
++	ASSERT_EQ(decoded.getInt(3), 20023944);
++	ASSERT_EQ(decoded.getInt(5), -1);
++
++	// An int before and after strings of many lengths, around the counts where int8_t used to wrap (128, 256).
++	for (int paddingLength : { 0, 1, 120, 126, 127, 128, 129, 200, 254, 255, 256, 257, 300, 1000 }) {
++		std::string padding(paddingLength, 'x');
++		for (int64_t value : { int64_t(0),
++		                       int64_t(1),
++		                       int64_t(-1),
++		                       int64_t(103191934605383),
++		                       int64_t(-103191934605383),
++		                       int64_t(INT64_MAX),
++		                       int64_t(-INT64_MAX) }) {
++			Tuple before = Tuple::unpack(Tuple::makeTuple(value, StringRef(padding)).pack());
++			ASSERT_EQ(before.getInt(0), value);
++			Tuple after = Tuple::unpack(Tuple::makeTuple(StringRef(padding), value).pack());
++			ASSERT_EQ(after.getInt(1), value);
++		}
++	}
++
++	// A truncated int is still decoded as truncated when allow_incomplete is set: 0x112233 missing its last byte
++	// reads as 0x112200, both on its own and after a long string.
++	for (int paddingLength : { 0, 200 }) {
++		std::string padding(paddingLength, 'x');
++		Tuple full = paddingLength ? Tuple::makeTuple(StringRef(padding), int64_t(0x112233))
++		                           : Tuple::makeTuple(int64_t(0x112233));
++		Standalone<StringRef> fullPacked = full.pack();
++		Tuple truncated = Tuple::unpack(fullPacked.substr(0, fullPacked.size() - 1));
++		ASSERT_EQ(truncated.getInt(truncated.size() - 1, true), 0x112200);
++	}
++
++	return Void();
++}
+```
+
+---
+
+### Incident Patch 2: `f593cf04` (2026-12-03)
+**Commit Message**: Trace the phases of an SST-ingest bulkload fetch (#14612)
+
+* Trace the phases of an SST-ingest bulkload fetch
+
+Only ingestSSTFiles is timed today. The clear and wait for durability, the
+two forced compactions around the ingest, and sample-file processing are not,
+so there is no way to see where the rest of the per-task time goes.
+
+Emit one SSBulkLoadTaskIngestPhases event per ingest with the duration of
+each step.
+
+* Update fdbserver/storageserver/storageserver.cpp
+
+Co-authored-by: Kostia Nosovskyi <[REDACTED_EMAIL]>
+
+**File**: `fdbserver/storageserver/storageserver.cpp` (modified, +16/-0)
+```diff
+@@ -8094,13 +8094,16 @@ Future<Void> fetchKeys(StorageServer* data, AddingShard* shard) {
+ 					    .detail("FKID", fetchKeysID);
+ 					// Clear the key range before ingestion. This mirrors the replaceRange done in the case were
+ 					// we do not ingest SST files.
++					const double phasesStartTime = g_network->timer();
+ 					data->storage.getKeyValueStore()->clear(keys);
+ 
+ 					// Now wait on the durableVersion to be updated so clear has been committed.
+ 					co_await data->durableVersion.whenAtLeast(data->storageVersion() + 1);
++					const double clearDurableTime = g_network->timer();
+ 
+ 					// Compact the range before ingestion to optimize storage
+ 					co_await data->storage.getKeyValueStore()->compactRange(keys);
++					const double preCompactTime = g_network->timer();
+ 
+ 					// Ingest the SST files.
+ 					// Measure duration at this level so we capture the inter-thread handoff time.
+@@ -8109,12 +8112,25 @@ Future<Void> fetchKeys(StorageServer* data, AddingShard* shard) {
+ 					const double ingestDuration = g_network->timer() - ingestStartTime;
+ 					data->counters.ingestDurationLatencySample->addMeasurement(ingestDuration);
+ 
++					const double ingestEndTime = ingestStartTime + ingestDuration;
+ 					// Compact the range after ingestion to avoid accumulating compaction overtime
+ 					co_await data->storage.getKeyValueStore()->compactRange(keys);
++					const double postCompactTime = g_network->timer();
+ 
+ 					// Process sample files after SST ingestion
+ 					co_await processSampleFiles(data, keys, ownedBulkLoadFileSets, readOptions);
+ 
++					TraceEvent(bulkLoadPerfEventSev(), "SSBulkLoadTaskIngestPhases", data->thisServerID)
++					    .detail("DataMoveId", dataMoveId.toString())
++					    .detail("Range", keys)
++					    .detail("FKID", fetchKeysID)
++					    .detail("FileSets", ownedBulkLoadFileSets->size())
++					    .detail("ClearDurable", clearDurableTime - phasesStartTime)
++					    .detail("PreCompact", preCompactTime - clearDurableTime)
++					    .detail("Ingest", ingestDuration)
++					    .detail("PostCompact", postCompactTime - ingestEndTime)
++					    .detail("SampleFiles", g_network->timer() - postCompactTime);
++
+ 					// NOTICE: We break the 'fetchKeys' loop here if we successfully ingest the SST files.
+ 					// EARLY EXIT FROM 'fetchKeys' LOOP!!!
+ 					break;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14733** (2026-12-04): Fix Tuple::getInt rejecting complete ints followed by 128+ bytes (@kumarnitin15)
 - **PR #14725** (closed): Tuple get int length fix 7.4.9 (@neethuhaneesha)
-- **PR #14693** (2026-12-02): [release-7.4] Backport #14090: Fix CP admission control (@sburkule1)
-- **PR #14687** (2026-12-01): Fix missing read conflicts for crossing range-stream selectors (@Waterpine)
-- **PR #14686** (closed): Fix integer overflow in storage key selectors (@Waterpine)
-- **PR #14680** (2026-12-02): Stop TLog rejoin when the shared TLog terminates (@tclinkenbeard-oai)
-- **PR #14679** (2026-12-01): Fix key selector offset overflow (@Waterpine)
+- **PR #14705** (2026-12-04): [release-7.4] Backup per-URL overwrite_via_delete (ovd) blobstore parameter (#14694) (@kumarnitin15)
+- **PR #14704** (2026-12-04): [release-7.4] Add optional round-robin address choice for blob store connections (#14698) (@kumarnitin15)
+- **PR #14698** (2026-12-04): Add optional round-robin address choice for blob store connections (@kumarnitin15)
+- **PR #14694** (2026-12-03): Backup per-URL overwrite_via_delete (ovd) blobstore parameter (@kumarnitin15)
 
 ---
 
@@ -2045,35 +2132,51 @@ worker's UID.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gRPC server stop use-after-free and service deregistration UID mismatch
+## X. Tuple::getInt rejecting complete ints followed by 128+ bytes
 
 **RULE**:
-When implementing operations in `fdbrpc/FlowGrpc.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbclient/Tuple.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6b0e7cd`: gRPC server stop use-after-free and service deregistration UID mismatch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f603214d`: Tuple::getInt rejecting complete ints followed by 128+ bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbrpc/FlowGrpc.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/Tuple.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	// The task must not touch `this`: the GrpcServer can be destroyed while it is queued or running.
-	co_await pool_.post([server = server_]() {
-		server->Shutdown();
-		server->Wait();
+	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated.
+	// Compare as size_t: the bytes remaining after this element can be more than int8_t holds, e.g. an int followed
+	// by a long string, and narrowing them would make a complete int look truncated.
+	int presentLen = std::min<size_t>(len, data.size() - offsets[index] - 1);
+
+TEST_CASE("/fdbclient/Tuple/getIntInLongTuple") {
+	// Ints before and after a string longer than 128 bytes.
+	std::string longString(130, 'x');
+	Tuple longTuple = Tuple::makeTuple(
+	    int64_t(103191934605383), StringRef(longString), int64_t(1), int64_t(20023944), int64_t(-1), int64_t(-1));
+	Standalone<StringRef> packed = longTuple.pack();
+	Tuple decoded = Tuple::unpack(packed);
+	ASSERT_EQ(decoded.getInt(0), 103191934605383);
+	ASSERT(decoded.getString(1) == longTuple.getString(1));
+	ASSERT_EQ(decoded.getInt(3), 20023944);
+	ASSERT_EQ(decoded.getInt(5), -1);
+
+	// An int before and after strings of many lengths, around the counts where int8_t used to wrap (128, 256).
+	for (int paddingLength : { 0, 1, 120, 126, 127, 128, 129, 200, 254, 255, 256, 257, 300, 1000 }) {
+		std::string padding(paddingLength, 'x'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	co_await pool_.post([&]() {
-		stopServerSyncInternal();
+	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated
+	int presentLen = std::min<int8_t>(len, data.size() - offsets[index] - 1);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6b0e7cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f603214d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

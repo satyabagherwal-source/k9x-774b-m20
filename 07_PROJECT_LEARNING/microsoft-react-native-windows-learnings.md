@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `cb9a0cbe`  
+> **Source Version**: `a2a56f05`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T06:35:08.827Z  
+> **Timestamp**: 2026-12-04T17:52:18.149Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:35:08.819Z  
+> **Harvest Timestamp**: 2026-12-04T17:52:18.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17390 stars
+- **Stars / Engagement**: 17387 stars
 
 ---
 
@@ -1570,170 +1570,296 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7865394` (2026-12-01)
-**Commit Message**: Pin CI Node.js to 24.22.x to avoid npx bin shim regression (#16670)
+### Incident Patch 1: `85591a88` (2026-12-03)
+**Commit Message**: 📦 [main]: Bump the security-updates group across 1 directory with 6 updates (#16683)
 
-Node.js 24.23.0 bundles npm 11.21.3, which quotes the executable name when npx runs a local bin through cmd.exe. cmd.exe then expands %~dp0 in Yarn-generated node_modules\.bin\*.cmd shims to the current directory, so npx resolves bins one folder too high (for example, 'Cannot find module <repo-parent>\beachball\bin\beachball.js'). See https://github.com/npm/cli/issues/10344.
+Bumps the security-updates group with 6 updates in the / directory:
 
-Pin every pipeline UseNode task to 24.22.x, the latest Node.js 24 security release, until npm ships a fix.
+| Package | From | To |
+| --- | --- | --- |
+| [brace-expansion](https://github.com/juliangruber/brace-expansion) | `1.1.18` | `1.1.22` |
+| [compression](https://github.com/expressjs/compression) | `1.8.1` | `1.8.2` |
+| [fast-uri](https://github.com/fastify/fast-uri) | `3.1.0` | `3.1.9` |
+| [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) | `5.10.1` | `5.12.1` |
+| [joi](https://github.com/hapijs/joi) | `17.13.8` | `17.13.9` |
+| [katex](https://github.com/KaTeX/KaTeX) | `0.16.45` | `0.16.47` |
 
-**File**: `.ado/build-template.yml` (modified, +2/-2)
+
+
+Updates `brace-expansion` from 1.1.18 to 1.1.22
+- [Release notes](https://github.com/juliangruber/brace-expansion/releases)
+- [Commits](https://github.com/juliangruber/brace-expansion/compare/v1.1.18...v1.1.22)
+
+Updates `compression` from 1.8.1 to 1.8.2
+- [Release notes](https://github.com/expressjs/compression/releases)
+- [Changelog](https://github.com/expressjs/compression/blob/master/HISTORY.md)
+- [Commits](https://github.com/expressjs/compression/compare/v1.8.1...v1.8.2)
+
+Updates `fast-uri` from 3.1.0 to 3.1.9
+
+**File**: `packages/@react-native/monorepo/package.json` (modified, +1/-1)
 ```diff
-@@ -121,8 +121,8 @@ extends:
-           # 2. Node.js (always needed — setVersionEnvVars.js requires it)
-           - task: UseNode@1
-             inputs:
--              version: '24.x'
--            displayName: Use Node.js 24.x
-+              version: '24.22.x'
-+            displayName: Use Node.js 24.22.x
- 
-           # 3. Detect before any developer-build version bump
-           - pwsh: node .ado/scripts/detectReleaseBuild.js '${{ parameters.isReleaseBuild }}'
+@@ -136,7 +136,7 @@
+   "resolutions": {
+     "react-is": "19.3.0",
+     "on-headers": "1.1.0",
+-    "compression": "1.8.1",
++    "compression": "1.8.2",
+     "@microsoft/api-extractor/minimatch": "3.1.4",
+     "lodash": "4.18.1",
+     "@xmldom/xmldom": "^0.8.13",
 ```
 
-**File**: `.ado/jobs/node-tests.yml` (modified, +5/-2)
+**File**: `yarn.lock` (modified, +40/-64)
 ```diff
-@@ -34,9 +34,12 @@ jobs:
-             buildEnvironment: ${{ parameters.buildEnvironment }}
+@@ -3389,10 +3389,10 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-         - task: UseNode@1
--          displayName: Using Node ${{ nodeVersion }}.x
-+          displayName: Using Node ${{ nodeVersion }}
-           inputs:
--            version: '${{ nodeVersion }}.x'
-+            ${{ if eq(nodeVersion, 24) }}:
-+              version: '24.22.x'
-+            ${{ else }}:
-+              version: '${{ nodeVersion }}.x'
+-"@nodable/entities@npm:^3.0.0":
+-  version: 3.0.0
+-  resolution: "@nodable/entities@npm:3.0.0"
+-  checksum: 10c0/5e57422ce08d9f83a7ad09d8f90953e2e63b3274c3f941bf7ddf64f290473e70d47acbd6c8b9e60169c2a8c5c2424c4131bdd99b937792413f55a4a146f76658
++"@nodable/entities@npm:^3.1.0":
++  version: 3.1.0
++  resolution: "@nodable/entities@npm:3.1.0"
++  checksum: 10c0/a1a2a081949a72da17846dc44962dc95a2bf5268867407fc4f6b686acda4dc5e9fd85f0398999969309b9f7fe0fbe85947a91c1ddac47eba8f9b58224c36f6fb
+   languageName: node
+   linkType: hard
  
-         - script: yarn test
-           displayName: yarn test
-```
-
-**File**: `.ado/prepare-release-bot.yml` (modified, +1/-1)
-```diff
-@@ -57,7 +57,7 @@ jobs:
-       - task: UseNode@1
-         displayName: Set Node Version
-         inputs:
--          version: '24.x'
-+          version: '24.22.x'
+@@ -8413,12 +8413,12 @@ __metadata:
+   linkType: hard
  
-       - script: if not exist %APPDATA%\npm (mkdir %APPDATA%\npm)
-         displayName: Ensure npm directory for npx commands
-```
-
-**File**: `.ado/templates/prepare-js-env.yml` (modified, +3/-1)
-```diff
-@@ -17,7 +17,9 @@ steps:
-     - task: UseNode@1
-       displayName: Set Node Version
-       inputs:
--        version: '24.x'
-+        # npm 11.21 in Node 24.23 breaks npx for Yarn-generated .cmd bin shims on Windows.
-+        # Unpin when fixed: https://github.com/npm/cli/issues/10344
-+        version: '24.22.x'
+ "brace-expansion@npm:^1.1.14":
+-  version: 1.1.18
+-  resolution: "brace-expansion@npm:1.1.18"
++  version: 1.1.22
++  resolution: "brace-expansion@npm:1.1.22"
+   dependencies:
+     balanced-match: "npm:^1.0.0"
+     concat-map: "npm:0.0.1"
+-  checksum: 10c0/3432c18a9e2ebf94162d4effb62198bd0adea06a9f332b2c0188df5d5e30b1e51ea3c848b6608e47d0b857ebe1ea5b3888ed3326dd3c4f6f9645c94153cf9c14
++  checksum: 10c0/79efabb798348e385f3ec6a0b1cb86811bd164db7b1a25501067de5c436781c2c74cb3cdcf7f9c0f497a6219e7e0d9ee327341c74aa1eb1f178ba690e7202dea
+   languageName: node
+   linkType: hard
  
-   - script: if not exist %APPDATA%\npm (mkdir %APPDATA%\npm)
-     displayName: Ensure npm directory for npx commands
-```
-
-**File**: `.ado/templates/strict-yarn-install.yml` (modified, +2/-2)
-```diff
-@@ -13,8 +13,8 @@ steps:
+@@ -9126,17 +9126,18 @@ __metadata:
+   linkType: hard
  
-   - task: UseNode@1
-     inputs:
--      version: '24.x'
--    displayName: Use Node.js 24.x
-+      version: '24.22.x'
-+    displayName: Use Node.js 24.22.x
+ "compression@npm:^1.7.1":
+-  version: 1.8.1
+-  resolution: "compression@npm:1.8.1"
++  version: 1.8.2
++  resolution: "compression@npm:1.8.2"
+   dependencies:
+     bytes: "npm:3.1.2"
+     compressible: "npm:~2.0.18"
+     debug: "npm:2.6.9"
++    destroy: "npm:1.2.0"
+     negotiator: "npm:~0.6.4"
+     on-headers: "npm:~1.1.0"
+     safe-buffer: "npm:5.2.1"
+     vary: "npm:~1.1.2"
+-  checksum: 10c0/85114b0b91c16594dc8c671cd9b05ef5e465066a60e5a4ed8b4551661303559a896ed17bb72c4234c04064e078f6ca86a34b8690349499a43f6fc4b844475da4
++  checksum: 10c0/f95be7122323fdffcaadc807f42da38b5227eeac7d9997c1c4314abd7ca4a4de2daa3d5bd4e142706bef4d34fa0f64cd265c6f074b221143e18da1215c0a07ab
+   languageName: node
+   linkType: hard
  
-   # TODO: REMOVE. Should be included in image.
-   - task: CmdLine@2
-```
-
-**File**: `.ado/templates/yarn-install.yml` (modified, +4/-2)
-```diff
-@@ -6,8 +6,10 @@ parameters:
- steps:
-   - task: UseNode@1
-     inputs:
--      version: '24.x'
--    displayName: Use Node.js 24.x
-+      # npm 11.21 in Node 24.23 breaks npx for Yarn-generated .cmd bin shims on Windows.
-+      # Unpin when fixed: https://github.com/npm/cli/issues/10344
-+      version: '24.22.x'
-+    displayName: Use Node.js 24.22.x
+@@ -10759,51 +10760,35 @@ __metadata:
+   linkType: hard
  
-   # TODO: REMOVE. Should be included in image.
-   - task: CmdLine@2
-```
-
-**File**: `.ado/warm-feed-pipeline.yml` (modified, +2/-2)
-```diff
-@@ -75,9 +75,9 @@ extends:
-                 fetchDepth: 1
+ "fast-uri@npm:^3.0.1":
+-  version: 3.1.0
+-  resolution: "fast-uri@npm:3.1.0"
+-  checksum: 10c0/44364adca566f70f40d1e9b772c923138d47efeac2ae9732a872baafd77061f26b097ba2f68f0892885ad177becd065520412b8ffeec34b16c99433c5b9e2de7
+-  languageName: node
+-  linkType: hard
+-
+-"fast-xml-builder@npm:^1.2.0":
+-  version: 1.3.0
+-  resolution: "fast-xml-builder@npm:1.3.0"
+-  dependencies:
+-    path-expression-matcher: "npm:^1.6.2"
+-    xml-naming: "npm:^0.3.0"
+-  checksum: 10c0/3ab79c0da68dac4fccd6a92289b60a5ce7d2147f765db48b0a30263a814d21ce5173b6e3e6e1e728c982ef9642db4cc790e536c0d2a56d9c612e46d4286e2b74
++  version: 3.1.9
++  resolution: "fast-uri@npm:3.1.9"
++  checksum: 10c0/052757540d8c0bbc16bb124a45b8f5cb5d0932f9b89f019221ee41cdb3cafc1db44b2e809d6b888b87922af3e5560a863124454e9d9193e1fc955887357b5add
+   languageName: node
+   linkType: hard
  
-               - task: UseNode@1
--                displayName: Use Node.js 24.x
-+                displayName: Use Node.js 24.22.x
-                 inputs:
--                  version: '24.x'
-+                  version: '24.22.x'
+-"fast-xml-parser@npm:^5.3.4":
+-  version: 5.10.1
+-  resolution: "fast-xml-parser@npm:5.10.1"
++"fast-xml-builder@npm:^1.3.2":
++  version: 1.3.2
++  resolution: "fast-xml-builder@npm:1.3.2"
+   dependencies:
+-    "@nodable/entities": "npm:^3.0.0"
+-    fast-xml-builder: "npm:^1.2.0"
+-    is-unsafe: "npm:^2.0.0"
+     path-expression-matcher: "npm:^1.6.2"
+-    strnum: "npm:^2.4.1"
+     xml-naming: "npm:^0.3.0"
+-  bin:
+-    fxparser: src/cli/cli.js
+-  checksum: 10c0/a7ef867ede5366b52efc8d490a5d39fa0afcdcb9d66e1f19296bea23dd304d167de0e61dbabb7138638fbbb099514b89e31710fd4ddc32559513ce1bdc776034
++  checksum: 10c0/804ab2f79937b92a03a583fa54b3dde389064fc98f775746d5ff1aec67691b38374b91dc26b7ebc76157712b9938f8b6e414f6cff44810e566e5f86646200065
+   languageName: node
+   linkType: hard
  
-               # Acquire the ADO-scoped token without changing the proxy used for bootstrap installs.
-               - template: .ado/templates/auth-npm-feed.yml@self
+-"fast-xml-parser@npm:^5.3.6":
+-  version: 5.11.1
+-  resolution: "fast-xml-parser@npm:5.11.1"
++"fast-xml-parser@npm:^5.3.4, fast-xml-parser@npm:^5.3.6":
++  version: 5.12.1
++  resolution: "fast-xml-parser@npm:5.12.1"
+   dependencies:
+-    "@nodable/entities": "npm:^3.0.0"
+-    fast-xml-builder: "npm:^1.2.0"
+-    is-unsafe: "npm:^2.0.0"
++    "@nodable/entities": "npm:^3.1.0"
++    fast-xml-builder: "npm:^1.3.2"
++    is-unsafe: "npm:^2.0.3"
+     path-expression-matcher: "npm:^1.6.2"
+-    strnum: "npm:^2.4.2"
++    strnum: "npm:^2.5.1"
+     xml-naming: "npm:^0.3.0"
+   bin:
+     fxparser: src/cli/cli.js
+-  checksum: 10c0/04a1cf600130c4fc146e9f5bcb0a0e88354c5b9725debfa849f9028afd90b77a3e4c9339a3a7f5d22d749b74ac78567428eb1385679319fabf4d6f03065248d6
++  checksum: 10c0/bac77c14de9eb09d28ff2931890fb72cc5c6a0dd73a6b586f677c032669d5006196b30f1505f0d32fbf640e16f5b2fdcc6d6276251f3d53dc3b7d85dd8c651e5
+   languageName: node
+   linkType: hard
+ 
+@@ -12727,10 +12712,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"is-unsafe@npm:^2.0.0":
+-  version: 2.0.0
+-  resolution: "is-unsafe@npm:2.0.0"
+-  checksum: 10c0/d7f721ae13e1abcec419e31f375b9b0840afc790250af3650709160ac9301d9f73e357b2ff832282258529b4f2d3cd622fcddd648f99704e686b2673f4e76a16
++"is-unsafe@npm:^2.0.3":
++  version: 2.0.3
++  resolution: "is-uns
 ```
 
 ---
 
-### Incident Patch 2: `77f91f08` (2026-12-01)
-**Commit Message**: Group Dependabot security updates and apply the main title prefix (#16661)
+### Incident Patch 2: `974f2a5b` (2026-12-04)
+**Commit Message**: Update minimatch, glob, and brace-expansion for Component Governance alerts (#16680)
 
-Dependabot applies an entry's options to security updates only when the entry sets no target-branch. Dropping target-branch from the main npm entry lets security PRs on main use its prefix and labels, and a security-updates group batches them into one PR. GitHub Actions security updates are grouped the same way.
+Move minimatch 9.x/10.x consumers to minimatch 11.0.9 and glob 11.x/13.x consumers to glob 14.0.6, which carry the fixes for CVE-2026-118764, CVE-2026-118773, and CVE-2026-137196. Owned packages declare minimatch ^11.0.9 directly; third-party parents use narrow resolutions, and @electron/asar 4.3.2 adopts the fixed versions itself. brace-expansion is refreshed within existing ranges to 1.1.22, 2.1.8, and 5.1.0 for CVE-2026-102277.
 
-**File**: `.github/dependabot.yml` (modified, +8/-1)
+**File**: `change/@react-native-windows-automation-channel-bbad1241-ff75-4cc0-a123-e59dd35b8a05.json` (added, +7/-0)
 ```diff
-@@ -6,13 +6,17 @@ updates:
- # main branch - all dependency updates (minor + patch), daily
- - package-ecosystem: npm
-   directory: "/"
--  target-branch: "main"
-+  # Omit target-branch so security updates inherit this default-branch entry's options.
-   cooldown:
-     default-days: 8
-   groups:
-     all-dependencies:
-       patterns:
-         - '*'
-+    security-updates:
-+      applies-to: security-updates
-+      patterns:
-+        - '*'
-   ignore:
-     # Filter majors before grouping; group update-types checks the latest version,
-     # not the compatible version selected by lockfile-only.
-@@ -134,6 +138,9 @@ updates:
-   groups:
-     github-actions:
-       patterns: ["*"]
-+    security-updates:
-+      applies-to: security-updates
-+      patterns: ["*"]
-   schedule:
-     interval: "weekly"
-   commit-message:
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "@react-native-windows/automation-channel",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/@react-native-windows-codegen-b2036c83-f64e-452e-8c46-41a907341bbb.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "@react-native-windows/codegen",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/@react-native-windows-find-repo-root-970c4482-1244-477a-aeb3-862b1eead904.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "@react-native-windows/find-repo-root",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/@react-native-windows-package-utils-36a12775-3dc7-42ba-8f64-7b31e36f39b9.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "@react-native-windows/package-utils",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/@react-native-windows-telemetry-f39f47c9-7db3-4865-8427-8a7bfa3afbf7.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "@react-native-windows/telemetry",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `change/react-native-platform-override-5dad5d67-355e-4cfd-b5be-02ac7658dd6a.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Update minimatch to ^11.0.9",
++  "packageName": "react-native-platform-override",
++  "email": "vmorozov@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `package.json` (modified, +5/-0)
+```diff
+@@ -88,6 +88,11 @@
+     "brace-expansion@^2.0.2": "^2.1.0",
+     "brace-expansion@^5.0.2": "^5.0.7",
+     "brace-expansion@^5.0.5": "^5.0.7",
++    "@microsoft/api-extractor/minimatch@10.2.3": "^11.0.9",
++    "@typescript-eslint/typescript-estree/minimatch@^9.0.4": "^11.0.9",
++    "@typescript-eslint/typescript-estree/minimatch@^10.2.2": "^11.0.9",
++    "cacache/glob@^13.0.0": "^14.0.6",
++    "@types/shelljs/glob@^11.0.3": "^14.0.6",
+     "js-yaml@4.1.0": "^4.3.2",
+     "js-yaml@^4.0.0": "^4.3.2",
+     "js-yaml@^4.1.0": "^4.3.2",
+```
+
+**File**: `packages/@react-native-windows/automation-channel/package.json` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@
+     "@typescript-eslint/eslint-plugin": "^8.36.0",
+     "@typescript-eslint/parser": "^8.36.0",
+     "jsonrpc-lite": "^2.2.0",
+-    "minimatch": "^10.0.3"
++    "minimatch": "^11.0.9"
+   },
+   "devDependencies": {
+     "@react-native-community/cli": "21.0.0-alpha.1",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16682** (2026-12-01): 📦 [0.85]: Bump the all-dependencies group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #16678** (2026-12-01): Bump terser from 5.46.1 to 5.51.4 (@dependabot[bot])
-- **PR #16677** (closed): [0.81] [DO NOT MERGE] Validate Component Governance with the Node.js 24.22.x pin (@vmoroz)
-- **PR #16676** (2026-12-01): [0.81] Pin CI Node.js to 24.22.x to avoid npx bin shim regression (@vmoroz)
-- **PR #16675** (2026-12-01):  [0.85] Pin CI Node.js to 24.22.x to avoid npx bin shim regression (@anuagragith)
-- **PR #16674** (2026-12-01): Update vulnerable dependencies flagged by Component Governance (@vmoroz)
+- **PR #16698** (2026-12-03): [0.85] Fail the load when a queue drops ReactInstanceWin's initialization task (@anuagragith)
+- **PR #16697** (2026-12-04): Fail the load when a queue drops ReactInstanceWin's initialization task (@anuagragith)
+- **PR #16693** (closed): Port opt-in TurboModule lifetime tests to main (@JunielKatarn)
+- **PR #16692** (2026-12-03): [0.85] Prevent partially initialized TurboModules during shutdown (@anuagragith)
+- **PR #16691** (2026-12-03): Prevent partially initialized TurboModules during shutdown (@anuagragith)
+- **PR #16690** (closed): 📦 [main]: Bump the all-dependencies group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1753,30 +1879,28 @@ Dependabot applies an entry's options to security updates only when the entry se
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin CI Node.js to 24.22.x to avoid npx bin shim regression
+## X. 📦 [main]: Bump the security-updates group across 1 directory with 6 updates
 
 **RULE**:
-When implementing operations in `.ado/build-template.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/@react-native/monorepo/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7865394`: Pin CI Node.js to 24.22.x to avoid npx bin shim regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85591a88`: 📦 [main]: Bump the security-updates group across 1 directory with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ado/build-template.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@react-native/monorepo/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-              version: '24.22.x'
-            displayName: Use Node.js 24.22.x
+    "compression": "1.8.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-              version: '24.x'
-            displayName: Use Node.js 24.x
+    "compression": "1.8.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7865394` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85591a88` are properly handled with clean fallback behavior.

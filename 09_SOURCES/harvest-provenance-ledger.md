@@ -16128,3 +16128,8 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `1b8e895d` | Multi-dimensional audit evidence | 2026-12-04T17:34:45.178Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `229e7cce` | Multi-dimensional audit evidence | 2026-12-04T17:34:47.701Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `3e5237fa` | Multi-dimensional audit evidence | 2026-12-04T17:34:49.480Z |
+| `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-04T17:52:11.342Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `0c95c032` | Multi-dimensional audit evidence | 2026-12-04T17:52:13.368Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `a2a56f05` | Multi-dimensional audit evidence | 2026-12-04T17:52:19.517Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `85fd9255` | Multi-dimensional audit evidence | 2026-12-04T17:52:21.473Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `99201952` | Multi-dimensional audit evidence | 2026-12-04T17:52:26.204Z |

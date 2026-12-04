@@ -16095,3 +16095,8 @@
 | `CYCLE-20261204-K9TG` | `2026-12-04T17:34:45.172Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12256` | Yes (`00d9b200...`) |
 | `CYCLE-20261204-KBRK` | `2026-12-04T17:34:47.696Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12257` | Yes (`b0ac5a89...`) |
 | `CYCLE-20261204-KD4Y` | `2026-12-04T17:34:49.474Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12258` | Yes (`5ff753bc...`) |
+| `CYCLE-20261204-6P1L` | `2026-12-04T17:52:11.337Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`9eceb7c3...`) |
+| `CYCLE-20261204-6QLV` | `2026-12-04T17:52:13.363Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12259` | Yes (`ab7a09f4...`) |
+| `CYCLE-20261204-6VCN` | `2026-12-04T17:52:19.511Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12260` | Yes (`e5d933f3...`) |
+| `CYCLE-20261204-6WV0` | `2026-12-04T17:52:21.468Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12261` | Yes (`f163dcbc...`) |
+| `CYCLE-20261204-70IE` | `2026-12-04T17:52:26.198Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12262` | Yes (`a661229a...`) |
