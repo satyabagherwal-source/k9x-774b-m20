@@ -16117,3 +16117,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-04T16:57:27.873Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `3c13004c` | Multi-dimensional audit evidence | 2026-12-04T16:57:37.657Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `110253bf` | Multi-dimensional audit evidence | 2026-12-04T16:57:40.897Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-04T17:11:29.234Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `c7015d4c` | Multi-dimensional audit evidence | 2026-12-04T17:11:36.330Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `fdc841b6` | Multi-dimensional audit evidence | 2026-12-04T17:11:38.172Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `ba12fade` | Multi-dimensional audit evidence | 2026-12-04T17:11:43.640Z |

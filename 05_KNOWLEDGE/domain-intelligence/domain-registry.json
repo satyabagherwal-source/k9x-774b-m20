@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T16:57:48.436Z",
+  "last_updated": "2026-12-04T17:11:49.775Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -11644,8 +11644,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "4c89f2d1609125ffca4590d819083e712a5ca3de06d24b073c6ed19c02c26cdd",
-      "created_at": "2026-12-03T18:26:52.215Z"
+      "content_hash": "7e4ea0889a00d55819ad8231716bc3830e14552cc99e87ffc23067748d3f9278",
+      "created_at": "2026-12-04T17:11:38.696Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -23967,8 +23967,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "fa9c4122ddce3787dc8ca3ae98001dd42c91977c3d459a52d094c898e7a0bcfe",
-      "created_at": "2026-12-03T17:01:33.236Z"
+      "content_hash": "b7e28134f0c74830c8f523cc0ef4923a1fb2c9838f827200421f14a28836fbd0",
+      "created_at": "2026-12-04T17:11:44.141Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -29250,8 +29250,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "53bf92be58739a0b85c22c0959815abd8cf38b579d06fcc95323b0606fc9b2a0",
-      "created_at": "2026-12-02T22:57:13.116Z"
+      "content_hash": "3011fa8ff68d9ebf579d938732146e39a07d94e9e9f3a3419e7cae9a6c54b543",
+      "created_at": "2026-12-04T17:11:49.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -30943,8 +30943,8 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-research-knowledge-intelligence-apple-fastframes-l-core-in.md",
       "repository": "apple/FastFrames-L",
-      "content_hash": "8abb99d36800b7ea95c37dfd4df0d29a70c9b7c9abc90991b9b810d9ec1a994a",
-      "created_at": "2026-11-29T21:07:33.396Z"
+      "content_hash": "942dd5aca21191a23fc35c4475e53333ccd7017f3ecf96d6ea8306f6efa0fa85",
+      "created_at": "2026-12-04T17:11:29.488Z"
     },
     "DOM-D-AD9F2297": {
       "record_id": "DOM-D-AD9F2297",
@@ -30994,8 +30994,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-learnings-research-knowledge-intelligence-hf-apple-fastfra.md",
       "repository": "hf-apple-fastframes-l-learnings",
-      "content_hash": "8f37bc48b8f6f0344d5a6718afe063b33ca95219433ac402a250869b093215cf",
-      "created_at": "2026-11-29T21:07:46.514Z"
+      "content_hash": "ab051a5ddb3a5c58741cb13a8c0e3e924929bfb9bcc320b1ec630b80d8b25e83",
+      "created_at": "2026-12-04T17:11:47.491Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants",
@@ -40596,8 +40596,8 @@
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "5175e2614441bc8cc2a7da80f517a3fc5bcc80c745b680ace988906aa95f656d",
-      "created_at": "2026-11-22T12:37:26.123Z"
+      "content_hash": "f1d2e3f895474ff5c1f8a7422ec7553ac68db46ac10df8c9a014ed40aaf47e24",
+      "created_at": "2026-12-04T17:11:36.815Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv",
@@ -40605,8 +40605,8 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-learnings-technical-construction-intelligence-nativesc.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "ab8d9ffce57118703c9f38fa838e2d4cc597e56e6ced4fdcbfbc8d103e451068",
-      "created_at": "2026-11-22T12:37:38.669Z"
+      "content_hash": "b35a368a45191833367528af9c9d9352e5607cdef9f5531770d14170c7ccb08a",
+      "created_at": "2026-12-04T17:11:48.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants",

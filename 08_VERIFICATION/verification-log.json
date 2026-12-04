@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-9889",
-    "timestamp": "2026-12-03T04:34:40.233Z",
-    "repository": "nodejs/undici",
-    "learningId": "learn-github-nodejs-undici",
-    "contentHash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-9DHJ",
-    "timestamp": "2026-12-03T04:34:47.047Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-LJM1",
-    "timestamp": "2026-12-03T04:44:14.857Z",
-    "repository": "yvgude/lean-ctx",
-    "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-LMJ5",
-    "timestamp": "2026-12-03T04:44:18.641Z",
-    "repository": "axios/axios",
-    "learningId": "learn-github-axios-axios",
-    "contentHash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-LOBW",
     "timestamp": "2026-12-03T04:44:20.972Z",
     "repository": "superhighfives/pika",
@@ -7490,6 +7430,66 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QCPA",
+    "timestamp": "2026-12-04T17:11:29.230Z",
+    "repository": "apple/FastFrames-L",
+    "learningId": "learn-huggingface-apple-fastframes-l",
+    "contentHash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QI6E",
+    "timestamp": "2026-12-04T17:11:36.326Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QJLJ",
+    "timestamp": "2026-12-04T17:11:38.167Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QNTF",
+    "timestamp": "2026-12-04T17:11:43.635Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

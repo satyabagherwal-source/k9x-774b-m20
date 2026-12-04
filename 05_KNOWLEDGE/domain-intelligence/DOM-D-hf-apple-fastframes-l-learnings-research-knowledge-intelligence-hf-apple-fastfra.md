@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:07:46.364Z",
+  "timestamp": "2026-12-04T17:11:47.365Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-apple-fastframes-l-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-apple-fastframes-l-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:07:46.364Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T17:11:47.365Z`  
 > **Learning ID**: `LEARN-EVO-hf-apple-fastframes-l-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-apple-fas`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:07:32.172Z  
+> **Timestamp**: 2026-12-04T17:11:28.609Z  
 > **Learning ID**: `learn-huggingface-apple-fastframes-l`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/apple/FastFrames-L](https://huggingface.co/apple/FastFrames-L))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:07:32.056Z  
+> **Harvest Timestamp**: 2026-12-04T17:11:28.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 713 likes
+- **Stars / Engagement**: 0 downloads | 439 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T16:57:40.906Z",
+  "last_updated": "2026-12-04T17:11:43.648Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "42968a1508376f8a9c07575279658758cbe1014e3539930a8ba0b26fe2f23756",
-      "verified_at": "2026-12-03T17:01:32.541Z",
+      "content_hash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
+      "verified_at": "2026-12-04T17:11:43.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:01:32.541Z"
+      "last_updated": "2026-12-04T17:11:43.648Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
-      "verified_at": "2026-12-03T18:26:51.716Z",
+      "content_hash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
+      "verified_at": "2026-12-04T17:11:38.182Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:26:51.716Z"
+      "last_updated": "2026-12-04T17:11:38.182Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
-      "verified_at": "2026-12-02T06:04:33.950Z",
+      "content_hash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
+      "verified_at": "2026-12-04T17:11:36.338Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:04:33.950Z"
+      "last_updated": "2026-12-04T17:11:36.338Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -19341,14 +19341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-fastframes-l",
-      "content_hash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
-      "verified_at": "2026-11-29T21:07:33.039Z",
+      "content_hash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
+      "verified_at": "2026-12-04T17:11:29.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:07:33.039Z"
+      "last_updated": "2026-12-04T17:11:29.243Z"
     },
     "spartan-ng/spartan": {
       "repository": "spartan-ng/spartan",

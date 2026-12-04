@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:57:48.857Z",
+  "last_updated": "2026-12-04T17:11:50.184Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T15:19:09.560Z",
@@ -198,7 +198,7 @@
       "staged_for_review": 1
     },
     "opentofu-opentofu-learnings.md": {
-      "processed_at": "2026-12-02T22:57:11.888Z",
+      "processed_at": "2026-12-04T17:11:49.047Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -408,7 +408,7 @@
       "staged_for_review": 1
     },
     "nativescript-nativescript-learnings.md": {
-      "processed_at": "2026-12-02T06:04:40.957Z",
+      "processed_at": "2026-12-04T17:11:47.760Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3373,7 +3373,7 @@
       "staged_for_review": 1
     },
     "hf-apple-fastframes-l-learnings.md": {
-      "processed_at": "2026-11-29T21:07:46.148Z",
+      "processed_at": "2026-12-04T17:11:47.206Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7686,
+  "total_dossiers_evaluated": 7689,
   "total_canonical_promoted": 725,
-  "total_staged_for_review": 5792
+  "total_staged_for_review": 5794
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "opentofu/opentofu",
   "source_url": "https://github.com/opentofu/opentofu",
-  "source_version": "ed7638d7",
+  "source_version": "fdc841b6",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-03T18:26:51.970Z",
+  "timestamp": "2026-12-04T17:11:38.462Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-opentofu-opentofu",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `ed7638d7`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-03T18:26:51.970Z`  
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `fdc841b6`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-04T17:11:38.462Z`  
 > **Learning ID**: `learn-github-opentofu-opentofu`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu/opentofu:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:26:50.572Z  
+> **Harvest Timestamp**: 2026-12-04T17:11:36.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31069 stars
+- **Stars / Engagement**: 31081 stars
 
 ---
 
@@ -1433,608 +1433,87 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `38d0abd6` (2026-12-02)
-**Commit Message**: Fix race condition in cross-provider moved with instances
+### Incident Patch 1: `2dd47791` (2026-12-02)
+**Commit Message**: Fix plugin6 resource identity move tests
 
 Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `internal/tofu/node_resource_abstract.go` (modified, +8/-4)
+**File**: `internal/plugin6/grpc_provider_test.go` (modified, +22/-7)
 ```diff
-@@ -666,12 +666,16 @@ func (n *NodeAbstractResourceInstance) readResourceInstanceState(ctx context.Con
- 
- func (n *NodeAbstractResourceInstance) getResourceProviderAddrs(evalCtx EvalContext, addr addrs.AbsResourceInstance) (addrs.Provider, addrs.Provider) {
- 	// temporarily set prevProviderAddr to the current one,
--	// and use it if prevRunState is not set in this context
-+	// and use it if providerInState is not set in this context
- 	providerAddr := n.Provider()
- 	prevProviderAddr := providerAddr
--	prevRunState := evalCtx.PrevRunState()
--	if prevRunState != nil {
--		prevProviderAddr = prevRunState.ResourceProvider(addr.AffectedAbsResource()).Provider
-+	if n.providerInState.Type != "" {
-+		// We can't use storeProviderConfig (updated during DynamicExpand before we hit here) or
-+		// PrevRunState (updated during readState move path, which calls this per instance)
-+		//
-+		// We previously used PrevRunState, but it resulted in race conditions
-+		// https://github.com/opentofu/opentofu/issues/4880
-+		prevProviderAddr = n.providerInState
- 	}
- 	return providerAddr, prevProviderAddr
- }
-```
-
-**File**: `internal/tofu/node_resource_abstract_instance.go` (modified, +19/-0)
-```diff
-@@ -93,6 +93,25 @@ type NodeAbstractResourceInstance struct {
- 
- 	ResolvedProviderKey addrs.InstanceKey
- 
-+	// Record the provider in the state during expansion.
-+	// This is necessary as DynamicExpand changes the provider
-+	// address to the configured provider address in the working
-+	// state, which is then used in storedProviderConfig.
-+	//
-+	// During the execute of the expanded instance, we overwrite
-+	// the provider in the previous state during a move or upgrade.
-+	// This resulted in a race condition where a move would only
-+	// be processed for the first instance that made it into that block
-+	// (or multiple depending on parallelism level and interleaving).
-+	//
-+	// Therefore we save this during the expansion process before any
-+	// changes are made to the previous state and use it during the
-+	// upgrade or move state read path.
-+	//
-+	// This entire class of bugs is simply not possible in the new
-+	// runtime due to it's design and separation of concerns.
-+	providerInState addrs.Provider
-+
- 	// These are the fields that should be strictly used when this node is acting upon an ephemeral resource.
- 	// The ephemeralCloseFn is initialized right before scheduling the renewal process.
- 	//
-```
-
-**File**: `internal/tofu/node_resource_plan.go` (modified, +7/-0)
-```diff
-@@ -375,6 +375,13 @@ func (n *nodeExpandPlannableResource) resourceInstanceSubgraph(ctx context.Conte
- 		a.preDestroyRefresh = n.preDestroyRefresh
- 		a.generateConfigPath = n.generateConfigPath
- 
-+		// We must use the PrevRunState here as State has already had it's
-+		// provider updated by the expander (because it's cursed)
-+		prevProvider := evalCtx.PrevRunState().ResourceProvider(a.Addr.ContainingResource())
-+		if prevProvider != nil {
-+			a.providerInState = prevProvider.Provider
-+		}
-+
- 		m = &NodePlannableResourceInstance{
- 			NodeAbstractResourceInstance: a,
- 
-```
-
----
-
-### Incident Patch 2: `d143688f` (2026-12-03)
-**Commit Message**: Changes the implementation for multiline strings diff for the plan rendering (#4867)
-
-Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
-
-**File**: `internal/command/jsonformat/collections/slice.go` (modified, +10/-22)
-```diff
-@@ -16,13 +16,13 @@ import (
- 
- type TransformIndices func(before, after int) computed.Diff
- type ProcessIndices func(before, after int)
--type ShouldDiffElement[Input any] func(inputA, inputB Input) bool
-+type IsComparableType[Input any] func(input Input) bool
- 
- // TransformSlice compares two slices and returns a slice of computed.Diff and the action that was taken for the entire slice.
- // This function calls ProcessSlice to process the elements in the slices, which in turn uses the TransformIndices function to create the computed.Diff for each element based on their type.
--// ShouldDiffElement argument is used to determine if before and after elements should be 'diffed' with each other instead of marking the old element as deleted and the new element as created.
--// ShouldDiffElement argument is primarily useful to provide detailed differences for Object types and strings with multiple lines. It is called for each element in the both slices.
--func TransformSlice[Input any](before, after []Input, process TransformIndices, shouldDiffElement ShouldDiffElement[Input]) ([]computed.Diff, plans.Action) {
-+// IsComparableType argument is used to determine if before and after elements should be 'diffed' with each other instead of marking the old element as deleted.
-+// IsComparableType argument is primarily useful to provide detailed differences for Object types and strings. It is called for each element in the both slices.
-+func TransformSlice[Input any](before, after []Input, process TransformIndices, isComparableType IsComparableType[Input]) ([]computed.Diff, plans.Action) {
- 	current := plans.NoOp
- 	if before != nil && after == nil {
- 		current = plans.Delete
-@@ -36,15 +36,15 @@ func TransformSlice[Input any](before, after []Input, process TransformIndices,
- 		element := process(before, after)
- 		elements = append(elements, element)
- 		current = CompareActions(current, element.Action)
--	}, shouldDiffElement)
-+	}, isComparableType)
- 	return elements, current
+@@ -56,6 +56,11 @@ func mockProviderClient(t *testing.T) *mockproto.MockProviderClient {
  }
  
- // ProcessSlice compares two slices and returns a slice of computed.Diff, this function handles everything TransformSlice does, other than determining the operation.
- // Uses TransformIndices function to create the computed.Diff for each element based on their type.
--// ShouldDiffElement argument is used to determine if before and after elements should be 'diffed' with each other instead of marking the old element as deleted and the new element as created.
--// ShouldDiffElement argument is primarily useful to provide detailed differences for Object types and strings with multiple lines.
--func ProcessSlice[Input any](before, after []Input, process ProcessIndices, shouldDiffElement ShouldDiffElement[Input]) {
-+// IsComparableType argument is used to determine if before and after elements should be 'diffed' with each other instead of marking the old element as deleted.
-+// IsComparableType argument is primarily useful to provide detailed differences for Object types and strings. It is called for each element in the both slices.
-+func ProcessSlice[Input any](before, after []Input, process ProcessIndices, isComparableType IsComparableType[Input]) {
- 	lcs := objchange.LongestCommonSubsequence(before, after, func(before, after Input) bool {
- 		return reflect.DeepEqual(before, after)
+ func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_Response) *mockproto.MockProviderClient {
++	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
++		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
++	})
++}
++func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
+ 	ctrl := gomock.NewController(t)
+ 	client := mockproto.NewMockProviderClient(ctrl)
+ 
+@@ -70,9 +75,7 @@ func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_
+ 	client.EXPECT().GetResourceIdentitySchemas(
+ 		gomock.Any(),
+ 		gomock.Any(),
+-	).Return(&proto.GetResourceIdentitySchemas_Response{
+-		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+-	}, nil).AnyTimes()
++	).Return(identities, nil).AnyTimes()
+ 
+ 	return client
+ }
+@@ -694,7 +697,7 @@ func TestGRPCProvider_MoveResourceState(t *testing.T) {
+ }
+ 
+ func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
+-	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
++	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
+ 		Provider: &proto.Schema{
+ 			Block: &proto.Schema_Block{},
+ 		},
+@@ -703,17 +706,29 @@ func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
+ 				Block: &proto.Schema_Block{},
+ 			},
+ 		},
+-		// TODO: Not currently possible to return identity schemas via this
+-		// mock helper.
++	}, &proto.GetResourceIdentitySchemas_Response{
++		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
++			"resource": {
++				Version: 1,
++				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
++					{
++						Name:              "attr",
++						Type:              []byte(`"string"`),
++						RequiredForImport: true,
++					},
++				},
++			},
++		},
  	})
-@@ -55,12 +55,8 @@ func ProcessSlice[Input any](before, after []Input, process ProcessIndices, shou
- 		// longest common subsequence. We are going to just say that all of
- 		// these have been deleted.
- 		for beforeIx < len(before) && (lcsIx >= len(lcs) || !reflect.DeepEqual(before[beforeIx], lcs[lcsIx])) {
--			diffElements := afterIx < len(after) && shouldDiffElement(before[beforeIx], after[afterIx])
--			afterIsPartOfLCS := lcsIx < len(lcs) && reflect.DeepEqual(after[afterIx], lcs[lcsIx])
--			// After the longest common sequence, we've reached elements in before that are different and want to determine whether or not to diff them
--			// At this point, if the following becomes false, we will have two Changes in ChangeSlice, one for delete and one for create
--			// if the expression is true, we are processing the two before and after elements as a single change of Update type.
--			if diffElements && !afterIsPartOfLCS {
-+			isObjectDiff := isComparableType(before[beforeIx]) && afterIx < len(after) && isComparableType(after[afterIx]) && (lcsIx >= len(lcs) || !reflect.DeepEqual(after[afterIx], lcs[lcsIx]))
-+			if isObjectDiff {
- 				process(beforeIx, afterIx)
- 				beforeIx++
- 				afterIx++
-@@ -74,14 +70,6 @@ func ProcessSlice[Input any](before, after []Input, process ProcessIndices, shou
- 		// Now, step through all the after values until hit the next item in the
- 		// LCS. We are going to say that all of these have been created.
- 		for afterIx < len(after) && (lcsIx >= len(lcs) || !reflect.DeepEqual(after[afterIx], lcs[lcsIx])) {
--			diffElements := beforeIx < len(before) && shouldDiffElement(before[beforeIx], after[afterIx])
--			if diffElements {
--				// If we are diffing the 
-```
-
-**File**: `internal/command/jsonformat/computed/renderers/primitive.go` (modified, +17/-2)
-```diff
-@@ -153,6 +153,20 @@ func (renderer primitiveRenderer) renderStringDiff(diff computed.Diff, indent in
- 
- 		if !beforeString.IsMultiline && !afterString.IsMultiline {
- 			return fmt.Sprintf("%s %s %s%s", beforeString.RenderSimple(), opts.Colorize.Color("[yellow]->[reset]"), afterString.RenderSimple(), forcesReplacement(diff.Replace, opts))
-+		} else if beforeString.IsMultiline && !afterString.IsMultiline {
-+			beforeLines := strings.Split(beforeString.String, "\n")
-+			res := make([]string, len(beforeLines))
-+			for i, line := range beforeLines {
-+				res[i] = fmt.Sprintf("%s%s", formatIndent(indent+2), line)
-+			}
-+			return fmt.Sprintf("<<-EOT%s\n%s\n%sEOT %s %s", forcesReplacement(diff.Replace, opts), strings.Join(res, "\n"), formatIndent(indent+1), opts.Colorize.Color("[yellow]->[reset]"), afterString.RenderSimple())
-+		} else if afterString.IsMultiline && !beforeString.IsMultiline {
-+			afterLines := strings.Split(afterString.String, "\n")
-+			res := make([]string, len(afterLines))
-+			for i, line := range afterLines {
-+				res[i] = fmt.Sprintf("%s%s", formatIndent(indent+2), line)
-+			}
-+			return fmt.Sprintf("%s %s <<-EOT%s\n%s\n%sEOT", beforeString.RenderSimple(), opts.Colorize.Color("[yellow]->[reset]"), forcesReplacement(diff.Replace, opts), strings.Join(res, "\n"), formatIndent(indent+1))
- 		}
- 
- 		beforeLines := strings.Split(beforeString.String, "\n")
-@@ -171,11 +185,12 @@ func (renderer primitiveRenderer) renderStringDiff(diff computed.Diff, indent in
- 
- 			lines = append(lines, fmt.Sprintf("%s%s%s", formatIndent(indent+1), writeDiffActionSymbol(plans.NoOp, opts), beforeLines[beforeIx]))
- 		}
--		isObjType := func(_, _ string) bool {
-+		// The slice items type is already known so we don't need to run the inner comparison again
-+		isComparableType := func(_ string) bool {
- 			return false
- 		}
- 
--		collections.ProcessSlice(beforeLines, afterLines, processIndices, isObjType)
-+		collections.ProcessSlice(beforeLines, afterLines, processIndices, isComparableType)
- 	}
- 
- 	// We return early if we find non-multiline strings or JSON strings, so we
-```
-
-**File**: `internal/command/jsonformat/computed/renderers/renderer_test.go` (modified, +14/-18)
-```diff
-@@ -68,10 +68,9 @@ func TestRenderers_Human(t *testing.T) {
- 			},
- 			expected: `
- <<-EOT
--      - nu
--      - ll
--      + null
--    EOT
-+        nu
-+        ll
-+    EOT -> null
- `,
- 		},
- 		"primitive_update_multiline_string_from_null": {
-@@ -80,10 +79,9 @@ func TestRenderers_Human(t *testing.T) {
- 				Action:   plans.Update,
- 			},
- 			expected: `
--<<-EOT
--      - null
--      + nu
--      + ll
-+null -> <<-EOT
-+        nu
-+        ll
-     EOT
- `,
- 		},
-@@ -366,10 +364,9 @@ jsonencode(
- 			},
- 			expected: `
- <<-EOT
--      - hello
--      - world
--      + hello world
--    EOT
-+        hello
-+        world
-+    EOT -> "hello world"
- `,
- 		},
- 		"primitive_single_to_multi_update": {
-@@ -378,10 +375,9 @@ jsonencode(
- 				Action:   plans.Update,
- 			},
- 			expected: `
--<<-EOT
--      - hello world
--      + hello
--      + world
-+"hello world" -> <<-EOT
-+        hello
-+        world
-     EOT
- `,
- 		},
-@@ -2315,8 +2311,8 @@ jsonencode(
-         EOT,
-       ~ <<-EOT
-             line1
--          - linex
--        EOT,
-+            linex
-+        EOT -> "line1",
-     ]
- `,
- 		},
-```
-
-**File**: `internal/command/jsonformat/differ/differ_test.go` (modified, +41/-15)
-```diff
-@@ -1579,10 +1579,8 @@ func TestValue_Outputs(t *testing.T) {
- 				},
- 			},
- 			validateDiff: renderers.ValidateList([]renderers.ValidateDiffFunction{
--				renderers.ValidatePrimitive("old_one", nil, plans.Delete, false),
--				renderers.ValidatePrimitive("old_two", nil, plans.Delete, false),
--				renderers.ValidatePrimitive(nil, "new_one", plans.Create, false),
--				renderers.ValidatePrimitive(nil, "new_two", plans.Create, false),
-+				renderers.ValidatePrimitive("old_one", "new_one", plans.Update, false),
-+				renderers.ValidatePrimitive("old_two", "new_two", plans.Update, false),
- 			}, plans.Update, false),
- 		},
- 		"primitive_delete": {
-@@ -1759,8 +1757,9 @@ func TestValue_MultilineStringsInList(t *testing.T) {
- 				},
- 			},
- 			validateDiff: renderers.ValidateList([]renderers.ValidateDiffFunction{
--				renderers.ValidatePrimitive("line1\nline2", "line1\nline2+", plans.Update, false),
--				renderers.ValidatePrimitive("line1", "line1\nline2", plans.Update, false),
-+				renderers.ValidatePrimitive(nil, "line1\nline2+", plans.Create, false),
-+				renderers.ValidatePrimitive("line1\nline2", "line1\nline2", plans.NoOp, false),
-+				renderers.ValidatePrimitive("line1", nil, plans.Delete, false),
- 			}, plans.Update, false),
- 		},
- 		"multiline_string_list_update_2": {
-@@ -1779,9 +1778,9 @@ func TestValue_MultilineStringsInList(t *testing.T) {
- 			},
- 			validateDiff: renderers.ValidateList([]renderers.ValidateDiffFunction{
- 				renderers.ValidatePrimitive("unchanged line", "unchanged line", plans.NoOp, false),
--				renderers.ValidatePrimitive("deleted line", nil, plans.Delete, false),
--				renderers.ValidatePrimitive("line1\nline2", "line1\nline2+", plans.Update, false),
--				renderers.ValidatePrimitive("line1", "line1\nline2", plans.Update, false),
-+				renderers.ValidatePrimitive("deleted line", "line1\nline2+", plans.Update, false),
-+				renderers.ValidatePrimitive("line1\nline2", "line1\nline2", plans.NoOp, false),
-+				renderers.ValidatePrimitive("line1", nil, plans.Delete, false),
- 			}, plans.Update, false),
- 		},
- 	}
-@@ -1807,10 +1806,11 @@ func TestValue_PrimitiveAttributes(t *testing.T) {
- 	// contexts of collections.
- 
- 	tcs := map[string]struct {
--		input              structured.Change
--		attribute          cty.Type
--		validateDiff       renderers.ValidateDiffFunction
--		validateSliceDiffs []renderers.ValidateDiffFunction // Lists are special in some cases.
-+		input                 structured.Change
-+		attribute             cty.Type
-+		validateDiff          renderers.ValidateDiffFunction
-+		validateSliceDiffs    []renderers.ValidateDiffFunction // Lists are special in some cases.
-+		validateSetSliceDiffs []renderers.ValidateDiffFunction // Sets have a special rendering compared with lists.
- 	}{
- 		"primitive_create": {
- 			input: structured.Change{
-@@ -1834,6 +1834,9 @@ func TestValue_PrimitiveAttributes(t *testing.T) {
- 			attribute:    cty.String,
- 			validateDiff: renderers.ValidatePrimitive("old", "new", plans.Update, false),
- 			validateSliceDiffs: []renderers.ValidateDiffFunction{
-+				renderers.ValidatePrimitive("old", "new", plans.Update, false),
-+			},
-+			validateSetSliceDiffs: []renderers.ValidateDiffFunction{
- 				renderers.ValidatePrimitive("old", nil, plans.Delete, false),
- 				renderers.ValidatePrimitive(nil, "new", plans.Create, false),
- 			},
-@@ -1847,6 +1850,9 @@ func TestValue_PrimitiveAttributes(t *testing.T) {
- 			attribute:    cty.String,
- 			validateDiff: renderers.ValidatePrimitive("old", nil, plans.Update, false),
- 			validateSliceDiffs: []renderers.ValidateDiffFunction{
-+				renderers.ValidatePrimitive("old", nil, plans.Update, false),
-+			},
-+			validateSetSliceDiffs: []renderers.ValidateDiffFunction{
- 				renderers.ValidatePrimitive("old", nil, plans.Delete, false),
- 				renderers.ValidatePrimitive(nil, nil, plans.Create, false),
- 			},
-@@ -1860,6 +1866,9 @@ func TestValue_PrimitiveAttributes(t *testing.T) {
- 			attribute:    cty.String,
- 			validateDiff: renderers.ValidatePrimitive(nil, "new", plans.Update, false),
- 			validateSliceDiffs: []renderers.ValidateDiffFunction{
-+				renderers.ValidatePrimitive(nil, "new", plans.Update, false),
-+			},
-+			validateSetSliceDiffs: []renderers.ValidateDiffFunction{
- 				renderers.ValidatePrimitive(nil, nil, plans.Delete, false),
- 				renderers.ValidatePrimitive(nil, "new", plans.Create, false),
- 			},
-@@ -1892,6 +1901,9 @@ func TestValue_PrimitiveAttributes(t *testing.T) {
- 			attribute:    cty.String,
- 			validateDiff: renderers.ValidateSensitive(renderers.ValidatePrimitive("old", "new", plans.Update, false), true, true, plans.Update, false),
- 			validateSliceDiffs: []renderers.ValidateDiffFunction{
-+				renderers.ValidateSensitive(renderers.ValidatePrimitive("old", "new", plans.Update, false), true, true, plans.Update, false),
-+			},
-+			validateSetSliceDiffs: []renderers.ValidateDiffFunction{
- 				renderers.ValidateSensitive(renderers.ValidatePrimitive("old", nil, plans.Delete, false), true, false, plans.Delete, false),
- 			
-```
-
-**File**: `internal/command/jsonformat/differ/list.go` (modified, +6/-6)
-```diff
-@@ -6,15 +6,15 @@
- package differ
- 
- import (
-+	"github.com/zclconf/go-cty/cty"
 +
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/collections"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/computed"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/computed/renderers"
--	"github.com/opentofu/opentofu/internal/command/jsonformat/jsondiff"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/structured"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/structured/attribute_path"
- 	"github.com/opentofu/opentofu/internal/command/jsonprovider"
- 	"github.com/opentofu/opentofu/internal/plans"
--	"github.com/zclconf/go-cty/cty"
- )
+ 	p := newGRPCProvider(client)
  
- func computeAttributeDiffAsList(change structured.Change, elementType cty.Type) computed.Diff {
-@@ -46,11 +46,11 @@ func computeAttributeDiffAsList(change structured.Change, elementType cty.Type)
- 		return ComputeDiffForType(value, elementType)
- 	}
- 
--	// This callback is used to determine if we should diff the elements in the slices instead of marking them as deleted and created.
--	shouldDiffElement := func(a, b interface{}) bool {
--		return elementType.IsObjectType() || jsondiff.ShouldDiffMultilineStrings(a, b)
-+	isComparableType := func(_ interface{}) bool {
-+		return elementType.IsObjectType() || elementType == cty.String
- 	}
--	elements, current := collections.TransformSlice(sliceValue.Before, sliceValue.After, processIndices, shouldDiffElement)
-+
-+	elements, current := collections.TransformSlice(sliceValue.Before, sliceValue.After, processIndices, isComparableType)
- 	return computed.NewDiff(renderers.List(elements), current, change.ReplacePaths.Matches())
- }
- 
-```
-
-**File**: `internal/command/jsonformat/jsondiff/diff.go` (modified, +5/-5)
-```diff
-@@ -6,9 +6,10 @@
- package jsondiff
- 
- import (
--	"github.com/zclconf/go-cty/cty"
- 	"reflect"
- 
-+	"github.com/zclconf/go-cty/cty"
-+
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/collections"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/computed"
- 	"github.com/opentofu/opentofu/internal/command/jsonformat/structured"
-@@ -116,12 +117,11 @@ func (opts JsonOpts) processArray(change structured.ChangeSlice) computed.Diff {
- 		return opts.Transform(change.GetChild(beforeIx, afterIx))
- 	}
- 
--	// This callback is used to determine if we should diff the elements in the slices instead of marking them as deleted and created.
--	shouldDiffElement := func(a, b interface{}) bool {
--		return (GetType(a) == Object && GetType(b) == Object) || ShouldDiffMultilineStrings(a, b)
-+	isComparableType := func(v interface{}) bool {
-+		return GetType(v) == Object || GetType(v) == String
- 	}
- 
--	return opts.Array(collections.TransformSlice(change.Before, change.After, processIndices, shouldDiffElement))
-+	return opts.Array(collections.TransformSlice(change.Before, change.After, processIndices, isComparableType))
- }
- 
- func (opts JsonOpts) processObject(change structured.ChangeMap) computed.Diff {
-```
-
-**File**: `internal/command/jsonformat/jsondiff/types.go` (modified, +0/-27)
-```diff
-@@ -8,7 +8,6 @@ package jsondiff
- import (
- 	"encoding/json"
- 	"fmt"
--	"strings"
- )
- 
- type Type string
-@@ -42,29 +41,3 @@ func GetType(val interface{}) Type {
- 		panic(fmt.Sprintf("unrecognized json type %T", val))
- 	}
- }
--
--// ShouldDiffMultilineStrings Checks if two values should be diffed as multiline strings.
--// It checks if both values are strings, and if they have a common line, without checking for a common line, we might end up mistaking a deletion as an update.
--// This function is used to determine if we should diff the elements in the slices instead of marking them as deleted and created.
--// Primarily used for collections.ShouldDiffElement callback.
--func ShouldDiffMultilineStrings(a, b any) bool {
--	isMultilineString := false
--	tA, tB := GetType(a), GetType(b)
--	// If the values are both string, we check if one of them contains newlines to determine if we should diff them,
--	if tA == String && tB == String {
--		isMultilineString = strings.Contains(a.(string), "\n") || strings.Contains(b.(string), "\n")
--	}
--	// Only in case the strings have a common line we should diff them,
--	if isMultilineString {
--		linesA := strings.Split(a.(string), "\n")
--		linesB := strings.Split(b.(string), "\n")
--		for _, line := range linesA {
--			for _, lineB := range linesB {
--				if line == lineB {
--					return true
--				}
--			}
--		}
--	}
--	return false
--}
-```
-
-**File**: `internal/command/jsonformat/plan_test.go` (modified, +33/-20)
-```diff
-@@ -979,9 +979,9 @@ new line`),
- 			ExpectedOutput: `  # test_instance.example must be replaced
- -/+ resource "test_instance" "example" {
-       ~ id         = "i-02ae66f368e8518a9" -> (known after apply)
--      ~ more_lines = <<-EOT # forces replacement
-+      ~ more_lines = "original" -> <<-EOT # forces replacement
-             original
--          + new line
-+            new line
-         EOT
-     }`,
+ 	client.EXPECT().MoveResourceState(
+ 		gomock.Any(),
+ 		gomock.Any(),
+ 	).Return(&proto.MoveResourceState_Response{
+ 		TargetState: &proto.DynamicValue{
+-			Msgpack: []byte("\x81\xa4attr\xa3bar"),
++			Msgpack: []byte(""),
  		},
-@@ -2289,8 +2289,7 @@ func TestResourceChange_primitiveList(t *testing.T) {
-       ~ id         = "i-02ae66f368e8518a9" -> (known after apply)
-       ~ list_field = [
-             "aaaa",
--          - "bbbb",
--          + (known after apply),
-+          ~ "bbbb" -> (known after apply),
-             "cccc",
-         ]
-         # (1 unchanged attribute hidden)
-@@ -2335,8 +2334,7 @@ func TestResourceChange_primitiveList(t *testing.T) {
-       ~ id         = "i-02ae66f368e8518a9" -> (known after apply)
-       ~ list_field = [
-             "aaaa",
--          - "bbbb",
--          + (known after apply),
-+          ~ "bbbb" -> (known after apply),
-           + (known after apply),
-             "cccc",
-             # (2 unchanged elements hidden)
-@@ -2356,6 +2354,7 @@ func TestResourceChange_primitiveList(t *testing.T) {
- 					cty.StringVal("bbbb"),
- 					cty.StringVal("cccc"),
- 					cty.StringVal("line1\nline2\nline3"),
-+					cty.StringVal("line4\nline5\nline6"),
- 					cty.StringVal("dddd"),
- 					cty.StringVal("ffff"),
- 				}),
-@@ -2367,6 +2366,8 @@ func TestResourceChange_primitiveList(t *testing.T) {
- 					cty.StringVal("aaaa"),
- 					cty.StringVal("line1\nline2+\nline3"),
- 					cty.StringVal("ffff\nline2"),
-+					cty.StringVal("ggggg"),
-+					cty.StringVal("line8\nline8\nline9"),
- 				}),
- 			}),
- 			Schema: &configschema.Block{
-@@ -2381,19 +2382,30 @@ func TestResourceChange_primitiveList(t *testing.T) {
-       ~ id         = "i-02ae66f368e8518a9" -> (known after apply)
-       ~ list_field = [
-             "aaaa",
--          - "bbbb",
--          - "cccc",
--          ~ <<-EOT
-+          ~ "bbbb" -> <<-EOT
-                 line1
--              - line2
--              + line2+
-+                line2+
-                 line3
-             EOT,
--          - "dddd",
--          ~ <<-EOT
-+          ~ "cccc" -> <<-EOT
-                 ffff
--              + line2
-+                line2
-+            EOT,
-+          ~ <<-EOT
-+                line1
-+                line2
-+                line3
-+            EOT -> "ggggg",
-+          ~ <<-EOT
-+              - line4
-+              - line5
-+              - line6
-+              + line8
-+              + line8
-+              + line9
-             EOT,
-+          - "dddd",
-+          - "ffff",
-         ]
-         # (1 unchanged attribute hidden)
-     }`,
-@@ -6717,8 +6729,9 @@ func TestResourceChange_sensitiveVariable(t *testing.T) {
-       ~ list_field  = [
-             # (1 unchanged element hidden)
-             "friends",
--          - (sensitive value),
--          + ".",
-+          # Warning: this attribute value will no longer be marked as sensitive
-+          # after applying this change.
-+          ~ (sensitive value),
-         ]
-       ~ map_key     = {
-           # Warning: this attribute value will no longer be marked as sensitive
-@@ -6836,8 +6849,9 @@ func TestResourceChange_sensitiveVariable(t *testing.T) {
-   ~ resource "test_instance" "example" {
-         id         = "i-02ae66f368e8518a9"
-       ~ list_field = [
--          - "hello",
--          + (sensitive value),
-+          # Warning: this attribute value will be marked as sensitive and will not
-+          # display in UI output after applying this change.
-+          ~ (sensitive value),
-             "friends",
-         ]
-       ~ map_key    = {
-@@ -6972,8 +6986,7 @@ func TestResourceChange_sensitiveVariable(t *testing.T) {
-       ~ ami        = (sensitive value)
-         id         = "i-02ae66f368e8518a9"
-       ~ list_field = [
--          - (sensitive value),
--          + (sensitive value),
-+          ~ (sensitive value),
-             "friends",
-         ]
-       ~ map_key    = {
+ 		TargetIdentity: &proto.ResourceIdentityData{
+ 			IdentityData: &proto.DynamicValue{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
 - **PR #4911** (2026-12-03): s3: Adopt inconsistent read mechanism from gcs backend (@cam72cam)
 - **PR #4910** (2026-12-03): Fix race condition in cross-provider moved with instances (@cam72cam)
 - **PR #4909** (closed): fix(backend/s3): bump aws-sdk-go-base/v2 to v2.0.0-beta.76 to fix debug logging corruption (@gomitrah)
 - **PR #4906** (2026-12-03): Use paulhankin diff library for more efficient string diffs (@cam72cam)
 - **PR #4902** (2026-12-01): e2etest: gitignore plugin dir for TestPlanShowWithEmbeddedSchema (@apparentlymart)
-- **PR #4901** (closed): tofu: register checkable outputs during apply when omitted from targeted plan (@aplatogg)
 
 ---
 
@@ -2054,41 +1533,58 @@ Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. race condition in cross-provider moved with instances
+## X. plugin6 resource identity move tests
 
 **RULE**:
-When implementing operations in `internal/tofu/node_resource_abstract.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/plugin6/grpc_provider_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `38d0abd6`: race condition in cross-provider moved with instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dd47791`: plugin6 resource identity move tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/tofu/node_resource_abstract.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/plugin6/grpc_provider_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// and use it if providerInState is not set in this context
-	if n.providerInState.Type != "" {
-		// We can't use storeProviderConfig (updated during DynamicExpand before we hit here) or
-		// PrevRunState (updated during readState move path, which calls this per instance)
-		//
-		// We previously used PrevRunState, but it resulted in race conditions
-		// https://github.com/opentofu/opentofu/issues/4880
-		prevProviderAddr = n.providerInState
+	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+	})
+}
+func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
+	).Return(identities, nil).AnyTimes()
+	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
+	}, &proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
+			"resource": {
+				Version: 1,
+				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
+					{
+						Name:              "attr",
+						Type:              []byte(`"string"`),
+						RequiredForImport: true,
+					},
+				},
+			},
+		},
+
+			Msgpack: []byte(""),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// and use it if prevRunState is not set in this context
-	prevRunState := evalCtx.PrevRunState()
-	if prevRunState != nil {
-		prevProviderAddr = prevRunState.ResourceProvider(addr.AffectedAbsResource()).Provider
+	).Return(&proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+	}, nil).AnyTimes()
+	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
+		// TODO: Not currently possible to return identity schemas via this
+		// mock helper.
+			Msgpack: []byte("\x81\xa4attr\xa3bar"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `38d0abd6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dd47791` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:57:48.186Z",
+  "last_updated": "2026-12-04T17:11:49.554Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106264,6 +106264,57 @@
       "source_repo": "rustls-rustls",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E92DDA-update-crl-validity-period-docs-and-erro.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-QRHG",
+      "directive_title": "webpack,vite): downlevel nested native classes and keep them on their own line",
+      "source_repo": "nativescript-nativescript-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QRHG-webpack-vite-downlevel-nested-native-classes-and-keep-them-on-their-own-line.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QSDT",
+      "directive_title": "plugin6 resource identity move tests",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QSDT-plugin6-resource-identity-move-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QO0R",
+      "directive_title": "Empirical Invariant Guard in server.go",
+      "source_repo": "etcd-io/etcd",
+      "source_commit": "ba12fade",
+      "staged_file": "11_INBOX/candidate-directives/CD-QO0R-empirical-invariant-guard-in-server-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-841764",
+      "directive_title": "webpack,vite): downlevel nested native classes and keep them on their own line",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nativescript-nativescript",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-841764-webpack-vite-downlevel-nested-native-cla.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-C93100",
+      "directive_title": "plugin6 resource identity move tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "opentofu-opentofu",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C93100-plugin6-resource-identity-move-tests.md",
       "staged_date": "2026-12-04"
     }
   ]

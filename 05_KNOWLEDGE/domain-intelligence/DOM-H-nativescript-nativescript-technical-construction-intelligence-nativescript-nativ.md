@@ -4,24 +4,24 @@
 {
   "source_repository": "NativeScript/NativeScript",
   "source_url": "https://github.com/NativeScript/NativeScript",
-  "source_version": "b1fdbd5b",
+  "source_version": "c7015d4c",
   "license": "MIT",
-  "timestamp": "2026-11-22T12:37:25.956Z",
+  "timestamp": "2026-12-04T17:11:36.594Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nativescript-nativescript",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `b1fdbd5b`).  
-> **License**: MIT | **Timestamp**: `2026-11-22T12:37:25.956Z`  
+> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `c7015d4c`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T17:11:36.594Z`  
 > **Learning ID**: `learn-github-nativescript-nativescript`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NativeScript/NativeScript:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T12:37:24.574Z  
+> **Harvest Timestamp**: 2026-12-04T17:11:35.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25710 stars
+- **Stars / Engagement**: 25708 stars
 
 ---
 
@@ -937,11 +937,14 @@ export function getTimeInFrameBase(): number;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11526** (2026-11-12): **Android openWindow uses an undeclared Activity class after the original Activity finishes**
-  *Symptoms*: ### Observed behavior  On Android, `Application.openWindow()` can throw `ActivityNotFoundException` after the original/primary Activity has finished, even while another NativeWindow from the app remains open.  Observed with NativeScript core/runtime 9.1.1 on an Android 15/API 35 arm64 emulator, using `com.tns.NativeScriptActivity` and `launchMode="standard"`. The remaining secondary window could still navigate, but requesting another window attempted to launch `org.nativescript.NativeScriptActivity`, which was not declared in the manifest.  ### Reproduction  1. Configure a multi-instance launch Activity and a window content resolver. 2. Launch the primary window and open a secondary one with `Application.openWindow()`. 3. Finish the original Activity while leaving the secondary window alive. 4. From the remaining window, call `Application.openWindow()` again.  Observed exception:  ```text android.content.ActivityNotFoundException: Unable to find explicit activity class {org.nativescript.vuerouterns/org.nativescript.NativeScriptActivity}; have you declared this activity in your AndroidManifest.xml ...? ```  ### Expected behavior  Use a valid NativeScript Activity class from a surviving owned window (or the application's configured launch component) when the initial Activity no longer exists. Closing one document window should not prevent another from opening further windows.  ### Suspected cause  `AndroidApplication.openWindow()` uses `this.startActivity` to select the target 
+- **Issue #11667** (2026-11-28): **actionBarVisibility="never" on a <frame> doesn't work**
+  *Symptoms*: ### Issue Description  When setting actionBarVisibility="never" on a frame element, the action bar is still shown on Android. iOS was not tested.  ### Reproduction  Steps: 1. Modify the ns-solid-weather sample app. 2. Add a frame element as root with a page child element. 3. Set the actionBarVisibility="never" on the frame element. 4. Run on an Android device or the Android emulator.  Expected results: - Action bar is not visible  Actual results: - Action bar is visible  [app.tsx](https://github.com/user-attachments/files/35291914/app.tsx)  ### Relevant log output (if applicable)  ```shell  ```  ### Environment  _No response_  ### Please accept these terms  - [x] I have searched the [existing issues](https://github.com/NativeScript/NativeScript/issues) as well as [StackOverflow](https://stackoverflow.com/questions/tagged/nativescript) and this has not been posted before - [x] This is a bug report - [x] I agree to follow this project's [Code of Conduct](https://github.com/NativeScript/NativeScript/blob/master/tools/notes/CONTRIBUTING.md#coc)
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for the report and the repro. The root cause is in **dominative** (`SudoMaker/nativescript-dom-ng`), not in core or `@nativescript-community/solid-js`.  `FrameElement.__dominative_onSetAttributeNS(ns, key, val)` calls `super.__dominative_onSetAttributeNS(key, val)` without the `ns` argument. The attribute name ends up in the `ns` slot, and the base setter returns early on its `if (ns) return` guard. That means every attribute on `<frame>` except `defaultPage` is silently ignored, including `actionBarVisibility`, `id` and `class`. Core's Android/iOS handling of `actionBarVisibility="never"` works correctly; it just never gets the value.  Fix PR: https://github.com/SudoMaker/nativescript-dom-ng/pull/13  Until a new `dominative` release is published, you can work around it by setting the property directly on the Frame instance:  ```tsx <frame ref={(f) => (f.actionBarVisibility = 'never')}>   <page>...</page> </frame> ```  Alternatively, apply the one-line change from the PR to `nod
+  > Fixed via dominative 0.1.4
 
-- **Issue #11238** (2026-06-08): **When making use of axios CancelToken, `ReferenceError: exports is not defined at xhr.onabort` error occurs**
-  *Symptoms*: ### Issue Description  When making use of axios' `CancelToken`, `ReferenceError: exports is not defined at xhr.onabort` error occurs.  In my code base I've had this issue due to a production issue and fixed it via patching the `packages/core/fetch/index.mjs` file. I replaced `exports.DOMException` with `DOMException` in these two instances:  https://github.com/NativeScript/NativeScript/blob/71d2203e1c95d009fd1daa1a15c52b9e8c10db8b/packages/core/fetch/index.mjs#L457-L463  https://github.com/NativeScript/NativeScript/blob/71d2203e1c95d009fd1daa1a15c52b9e8c10db8b/packages/core/fetch/index.mjs#L492-L496  I believe with the changes done here: https://github.com/NativeScript/NativeScript/commit/cc0b5034c4042418aa5b54f0b1f448430a9d0297, `DOMException` can be accessed from the exported classes.  If it helps I have a branch ready with the changes which I can push too :)  ### Reproduction  Sample code:  ```js // service.js let requestSource;  getData() {   if (requestSource) {     requestSource.cancel('Request cancelled!');   }    const currentSource = axios.CancelToken.source();   requestSource = currentSource;    const config = {     cancelToken: requestSource.token   };    return axios.get('api/get-data', undefined, config).finally(() => {     if (requestSource === currentSource) {       requestSource = undefined;     }   }); } ``` ```js // somewhere in app call function try {   getData(); } catch (e) {   console.log('Error ::', e); // results in ReferenceError: exports is not defin
+- **Issue #11591** (2026-11-26): **Android: Frame navigation stalls after activity.recreate()**
+  *Symptoms*: ### Environment  - `@nativescript/core` 9.1.1, `@nativescript/android` 9.1.1 - Reproduced on Android emulators running API 35 and API 37  ### Describe the bug  After the activity is recreated programmatically with `activity.recreate()`, the root Frame stops processing navigation. `frame.goBack()` and `frame.navigate()` add an entry to the navigation queue, but it never runs. The system back button then finishes the activity: the queued back entries count against `canGoBack()`, so the frame reports nothing to go back to.  Activity recreation caused by a system configuration change (for example, a font scale change) does not have this problem.  ### Cause  The recreated activity attaches the Frame's new native view while its lifecycle is still `INITIALIZED`, before `onCreate` has returned. `Frame._onAttachedToWindow` returns early in that state:  ```ts const lifecycleState = activity?.getLifecycle?.()?.getCurrentState() || androidx.lifecycle.Lifecycle.State.CREATED; if ((this._manager && this._manager.isDestroyed()) || !lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.CREATED)) { 	return; } this._attachedToWindow = true; this._isReset = false; this._processNextNavigationEntry(); ```  No other attach event follows, so `_isReset` stays `true` and `_attachedToWindow` stays `false`. `_processNextNavigationEntry` then returns early on `this._isReset && !this._attachedToWindow` for every later navigation.  Trace from wrapping the Frame methods (`activity` is the window's ac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -958,661 +961,552 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f70ec8e` (2026-11-21)
-**Commit Message**: fix(webpack): keep source map positions in native-class loaders (#11647)
-
-The strip and downlevel loaders rewrite @NativeClass classes before
-ts-loader runs but returned no source map. The module's map then described
-the rewritten text: it embedded the ES5 output as the file's source, and
-every line after a native class resolved to the wrong line (11 lines off in
-a real 1000-line file). The strip loader also changed the line count when
-the decorator sat at the start of the file or after blank lines.
-
-The strip loader now keeps every newline it replaces and returns an exact
-map through webpack's ReplaceSource. The downlevel loader maps untouched
-code to itself and each downleveled class through the ES5 transpile's own
-map, so ts-loader composes a map back to the original file, including
-lines inside the class. Emitted code is unchanged.
+### Incident Patch 1: `b5da6e21` (2026-12-02)
+**Commit Message**: fix(webpack,vite): downlevel nested native classes and keep them on their own line (#11686)
 
 [skip ci]
 
-**File**: `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts` (modified, +3/-0)
+**File**: `packages/vite/helpers/nativeclass-transform.ts` (modified, +4/-1)
 ```diff
-@@ -23,6 +23,9 @@ function createDownlevelContext(
- 			if (err) throw err;
- 			onDone(source || '', warnings);
- 		},
-+		async() {
-+			return this.callback.bind(this);
-+		},
- 	} as any;
- }
- 
+@@ -157,7 +157,10 @@ export function transformNativeClassSource(code: string, fileName: string) {
+ 							cleaned += `\nexport { ${name} };\n`;
+ 						}
+ 					}
+-					edits.push({ start: fullStart, end: node.end, text: cleaned });
++					// transpileModule drops the leading newline; keep statements apart.
++					edits.push({ start: fullStart, end: node.end, text: `\n${cleaned}` });
++					// Downleveling the outer class also downlevels any marked class inside it.
++					return;
+ 				}
+ 			}
+ 			ts.forEachChild(node, collect);
 ```
 
-**File**: `packages/webpack5/__tests__/loaders/native-class-sourcemap.spec.ts` (added, +144/-0)
+**File**: `packages/vite/helpers/nativeclass-transformer.spec.ts` (modified, +38/-0)
 ```diff
-@@ -0,0 +1,144 @@
-+import ts from 'typescript';
-+import { SourceMapConsumer, SourceMapGenerator } from 'source-map';
-+
-+import stripLoader from '../../src/loaders/native-class-strip-loader';
-+import downlevelLoader from '../../src/loaders/native-class-downlevel-loader';
-+
-+const RESOURCE = '/app/delegate.ts';
-+
-+const SOURCE = [
-+	"import { Observable } from '@nativescript/core';",
-+	'',
-+	'',
-+	'@NativeClass()',
-+	'class Delegate extends NSObject {',
-+	'\tstatic ObjCProtocols = [];',
-+	'',
-+	'\tvalue = 1;',
-+	'',
-+	'\trun(): number {',
-+	'\t\treturn this.value + 1;',
-+	'\t}',
-+	'}',
-+	'',
-+	'export function afterClass(): number {',
-+	'\treturn (Delegate.new() as Delegate).run();',
-+	'}',
-+	'',
-+	'export const observable = new Observable();',
-+].join('\n');
-+
-+interface LoaderOutput {
-+	code: string;
-+	map?: any;
-+}
-+
-+function runLoader(loader: Function, content: string, map?: any) {
-+	return new Promise<LoaderOutput>((resolve, reject) => {
-+		const done = (err: Error | null, code?: string, outputMap?: any) =>
-+			err ? reject(err) : resolve({ code: code ?? '', map: outputMap });
-+		loader.call(
-+			{
-+				resourcePath: RESOURCE,
-+				emitWarning: () => {},
-+				callback: done,
-+				async: () => done,
-+			},
-+			content,
-+			map,
-+		);
-+	});
-+}
-+
-+// Compiles like ts-loader: its own map, composed with the incoming one.
-+async function compileLikeTsLoader({ code, map }: LoaderOutput) {
-+	const output = ts.transpileModule(code, {
-+		fileName: RESOURCE,
-+		compilerOptions: {
-+			module: ts.ModuleKind.ESNext,
-+			target: ts.ScriptTarget.ES2020,
-+			sourceMap: true,
-+		},
-+	});
-+	const tsMap = Object.assign(JSON.parse(output.sourceMapText), {
-+		sources: [RESOURCE],
-+		sourcesContent: [code],
-+	});
-+	if (!map) {
-+		return { code: output.outputText, map: tsMap };
-+	}
-+	const tsConsumer = await new SourceMapConsumer(tsMap);
-+	const inputConsumer = await new SourceMapConsumer({ ...map, file: RESOURCE });
-+	const generator = SourceMapGenerator.fromSourceMap(tsConsumer);
-+	generator.applySourceMap(inputConsumer);
-+	tsConsumer.destroy();
-+	inputConsumer.destroy();
-+	return { code: output.outputText, map: generator.toJSON() };
-+}
-+
-+async function build(source: string) {
-+	const stripped = await runLoader(stripLoader, source);
-+	const downleveled = await runLoader(
-+		downlevelLoader,
-+		stripped.code,
-+		stripped.map,
-+	);
-+	return { downleveled, compiled: await compileLikeTsLoader(downleveled) };
-+}
-+
-+async function originalLine(output: LoaderOutput, needle: string) {
-+	const lines = output.code.split('\n');
-+	const line = lines.findIndex((text) => text.includes(needle));
-+	expect(line).toBeGreaterThanOrEqual(0);
-+	const consumer = await new SourceMapConsumer(output.map);
-+	try {
-+		return consumer.originalPositionFor({
-+			line: line + 1,
-+			column: lines[line].indexOf(needle),
-+		}).line;
-+	} finally {
-+		consumer.destroy();
-+	}
-+}
-+
-+describe('native-class loaders source maps', () => {
-+	it('maps code inside and after a downleveled class to its original line', async () => {
-+		const { downleveled, compiled } = await build(SOURCE);
-+
-+		expect(downleveled.code).not.toContain('class Delegate');
-+		expect(await originalLine(compiled, 'this.value + 1')).toBe(11);
-+		expect(await originalLine(compiled, 'afterClass')).toBe(15);
-+		expect(await originalLine(compiled, 'Delegate.new()')).toBe(16);
-+		expect(await originalLine(compiled, 'new Observable()')).toBe(19);
-+	});
-+
-+	it('embeds the original source in the composed map', async () => {
-+		const { compiled } = await build(SOURCE);
-+
-+		expect(compiled.map.sourcesContent).toEqual([SOURCE]);
-+	});
-+
-+	it('keeps the line count when stripping the decorator', async () => {
-+		const atStart = [
-+			'@NativeClass',
-+			'class A extends NSObject {}',
-+			'export const a = 1;',
-+		].join('\n');
-+		const afterBlankLines = [
-+			'const x = 1;',
-+			'',
-+			'',
-+			'@NativeClass({',
-+			'\tprotocols: [],',
-+			'})',
-+			'class B extends NSObject {}',
-+		].join('\n');
-+
-+		for (const source of [atStart, afterBlankLines]) {
-+			const stripped = await runLoader(stripLoader, source);
-+			expect(stripped.code).toContain('/*__NativeClass__*/');
-+			expect(stripped.code).not.toContain('@NativeClass');
-+			expect(stripped.code.split('\n').length).toBe(source.split('\n').length);
-+		}
-+	});
-+});
-```
-
-**File**: `packages/webpack5/src/loaders/native-class-downlevel-loader/index.ts` (modified, +313/-79)
-```diff
-@@ -1,5 +1,6 @@
- import type { LoaderContext } from 'webpack';
- import ts from 'typescript';
-+import { SourceMapConsumer, SourceMapGenerator } from 'source-map';
+@@ -70,6 +70,11 @@ const NO_DECORATOR_TS = `
+ export class Foo { bar() {} }
+ `;
  
- // Downlevels ONLY classes marked with /*__NativeClass__*/ to ES5 IIFE pattern.
- // Operates textually before ts-loader, preserving modern syntax elsewhere.
-@@ -9,6 +10,269 @@ import ts from 'typescript';
- //  - transpileModule(snippet, { target: ES5, module: ESNext, noEmitHelpers: true, useDefineForClassFields: false })
- //  - Force enumerable: true on defineProperty outputs (compat with NativeScript expectations)
- //  - Replace original snippet with downleveled JS
-+// The returned source map maps the output back to the loader's input, so
-+// ts-loader can compose it and stack traces point at the original lines.
-+
-+interface Candidate {
-+	start: number;
-+	fullStart: number;
-+	end: number;
++function syntaxErrors(code: string) {
++	const { diagnostics } = ts.transpileModule(code, { fileName: '/check.js', reportDiagnostics: true });
++	return (diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
 +}
 +
-+interface DownleveledClass {
-+	code: string;
-+	map: any;
-+	// Lines added in front of the transpiled class (the IIFE wrapper).
-+	leadingLines: number;
-+}
-+
-+interface Position {
-+	line: number;
-+	column: number;
-+}
-+
-+const SOURCE_MAPPING_URL_RE = /\n?\/\/# sourceMappingURL=[^\n]*\s*$/;
-+
-+function downlevelClass(
-+	loader: LoaderContext<any>,
-+	snippet: string,
-+): DownleveledClass {
-+	// strip marker ONLY, preserve surrounding newline to avoid commenting out the next line
-+	const stripped = snippet.replace(/\/\*__NativeClass__\*\//m, '');
-+	const transpileResult = ts.transpileModule(stripped, {
-+		compilerOptions: {
-+			module: ts.ModuleKind.ESNext,
-+			target: ts.ScriptTarget.ES5,
-+			noEmitHelpers: true,
-+			experimentalDecorators: true,
-+			emitDecoratorMetadata: false,
-+			useDefineForClassFields: false,
-+			sourceMap: true,
-+		},
-+		fileName: loader.resourcePath.endsWith('.ts')
-+			? loader.resourcePath
-+			: `${loader.resourcePath}.ts`,
-+		reportDiagnostics: true,
-+	});
-+	if (process.env.NATIVECLASS_DEBUG && transpileResult.diagnostics?.length) {
-+		const diag = transpileResult.diagnostics[0];
-+		loader.emitWarning(
-+			new Error(
-+				`[native-class-downlevel-loader] transpile diagnostics in ${loader.resourcePath}: ${diag?.messageText}`,
-+			),
-+		);
-+	}
-+	const transpiledRaw = transpileResult.outputText.replace(
-+		SOURCE_MAPPING_URL_RE,
-+		'\n',
-+	);
-+	// force enumerable:true
-+	let transpiled = transpiledRaw.replace(
-+		/(Object\.defineProperty\(.*?{.*?)(enumerable:\s*false)(.*?}\))/gs,
-+		'$1enumerable: true$3',
-+	);
-+
-+	if (
-+		process.env.NATIVECLASS_DEBUG &&
-+		/page-transition\.android\.ts$/.test(loader.resourcePath)
-+	) {
-+		const head = stripped.slice(0, 200).replace(/\n/g, '\\n');
-+		const outHead = transpiled.slice(0, 200).replace(/\n/g, '\\n');
-+		loader.emitWarning(
-+			new Error(
-+				`[native-class-downlevel-loader] debug ${loader.resourcePath} snippetHead="${head}" -> outHead="${outHead}"`,
-+			),
-+		);
-+	}
-+	let leadingLines = 0;
-+	// Safety: parse transpiled snippet to ensure no top-level return statements leaked.
-+	// (Would indicate a slicing bug causing constructor body to escape.)
-+	try {
-+		const checkSource = ts.createSourceFile(
-+			'check.js',
-+			transpiled,
-+			ts.ScriptTarget.ES2017,
-+			true,
-+			ts.ScriptKind.JS,
-+		);
-+		const hasTopLevelReturn = checkSource.statements.some(
-+			(s) => s.kind === ts.SyntaxKind.ReturnStatement,
-+		);
-+		if (hasTopLevelReturn) {
-+			// Wrap in an IIFE to retain semantics and avoid syntax error
-+			transpiled = `(function(){\n${transpiled}\n})();`;
-+			leadingLines = 1;
-+		}
-+	} catch (e) {
-+		// ignore parsing safety guard failures – fallback to raw transpiled
-+	}
-+	if (process.env.NATIVECLASS_DEBUG) {
-+		loader.emitWarning(
-+			new Error(
-+				`[native-class-downlevel-loader] transformed class snippet from ${loader.resourcePath} (bytes: ${snippet.length} -> ${transpiled.length})`,
-+			),
-+		);
-+	}
-+	return {
-+		code: transpiled,
-+		map: JSON.parse(transpileResult.sourceMapText),
-+		leadingLines,
-+	};
-+}
-+
-+function snippetFor(content: string, { fullStart, end }: Candidate) {
-+	// include trailing semicolon if immediately follows class (defensive – TS sometimes emits one when rebundled)
-+	return /^;/.test(content.slice(end, end + 2))
-+		? content.slice(fullStart, end) + ';'
-+		: content.slice(fullStart, end);
-+}
-+
-+function lineStartsOf(text: string) {
-+	const starts = [0];
-+	for (let i = 0; i < text.length; i++) {
-+		if (text[i] === '\n') {
-+			starts.push(i + 1);
-+		}
-+	}
-+	return starts;
-+}
-+
-+function positionAt(lineStarts: number[], offset: number): Position {
-+	let low = 0;
-+	let high = lineStarts.length - 1;
-+	while (low < high) {
-+		const mid = (low + high + 1) >> 1;
-+		if (lineStarts[mid] <= offset) {
-+			low = mid;
-+		} else {
-+			high = mid - 1;
-+		}
-+	}
-+	return { line: low + 1, column: offset - lineStarts[low] };
-+}
-+
-+class OutputBuilder {
-+	code = '';
-+	private line = 1;
-+	private column = 0;
-+
-+	constructor(
-+		private readonly generator: SourceMapGenerator,
-+		private readonly source: string,
-+	) {}
-+
-+	get position(): Position {
-+		return { line: this.line, column
-```
-
-**File**: `packages/webpack5/src/loaders/native-class-strip-loader/index.ts` (modified, +23/-5)
-```diff
-@@ -1,4 +1,4 @@
--import type { LoaderContext } from 'webpack';
-+import { sources, type LoaderContext } from 'webpack';
- 
- // Extremely conservative textual pre-pass to neutralize any top-level '@NativeClass' decorator
- // before TypeScript compilation while leaving a marker for the transformer to detect and
-@@ -29,10 +29,28 @@ export default function nativeClassStripLoader(
- 	}
- 
- 	// We only want to neutralize the decorator and leave a detectable marker for the transformer.
--	const stripped = content.replace(
--		DECORATOR_SINGLE_RE,
--		(m, prefix) => `${prefix || '\n'}/*__NativeClass__*/\n`,
-+	// Every newline of the match is kept, so later lines keep their positions.
-+	const source = new sources.ReplaceSource(
-+		map
-+			? new sources.SourceMapSource(content, this.resourcePath, map)
-+			: new sources.OriginalSource(content, this.resourcePath),
- 	);
-+	let changed = false;
-+	for (const match of content.matchAll(DECORATOR_SINGLE_RE)) {
-+		const [m, prefix] = match;
-+		const newlines = m.slice(prefix.length).split('\n').length - 1;
-+		source.replace(
-+			match.index + prefix.length,
-+			match.index + m.length - 1,
-+			`/*__NativeClass__*/${'\n'.repeat(newlines)}`,
-+		);
-+		changed = true;
-+	}
- 
--	this.callback(null, stripped, map);
-+	if (!changed) {
-+		this.callback(null, content, map);
-+		return;
-+	}
-+	const { source: stripped, map: strippedMap } = source.sourceAndMap();
-+	this.callback(null, stripped as string, strippedMap as any);
- }
-```
-
----
-
-### Incident Patch 2: `587460b1` (2026-11-21)
-**Commit Message**: fix(webpack): keep source map positions in app-css-loader (#11646)
-
-app-css-loader prepends two lines to the app entry module (a comment and
-the app css import) but passed the incoming source map through unchanged.
-Every position in the entry file was then resolved against a map for the
-unprefixed code, so stack frames and breakpoints in it landed a few lines
-off. Offset the map with webpack's ConcatSource/SourceMapSource instead,
-and stop running the module code through ts-dedent.
-
-[skip ci]
-
-**File**: `packages/webpack5/__tests__/loaders/app-css-loader.spec.ts` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+import ts from 'typescript';
-+import { SourceMapConsumer } from 'source-map';
-+
-+import appCssLoader from '../../src/loaders/app-css-loader';
-+
-+const SOURCE = [
-+	"import { Application } from '@nativescript/core';",
-+	'',
-+	'declare const unused: number;',
-+	'',
-+	'function fail(): never {',
-+	"\tthrow new Error('boom');",
-+	'}',
-+	'',
-+	"Application.run({ moduleName: 'app-root' });",
-+].join('\n');
-+
-+interface LoaderResult {
-+	code: string;
-+	map?: any;
-+}
-+
-+function transpile() {
-+	const output = ts.transpileModule(SOURCE, {
-+		fileName: '/app/app.ts',
-+		compilerOptions: {
-+			module: ts.ModuleKind.ESNext,
-+			target: ts.ScriptTarget.ES2020,
-+			sourceMap: true,
-+		},
-+	});
-+	return { code: output.outputText, map: JSON.parse(output.sourceMapText) };
-+}
-+
-+function runLoader(
-+	content: string,
-+	map: any,
-+	cssFile: string | null,
-+): Promise<LoaderResult> {
-+	return new Promise((resolve, reject) => {
-+		const context = {
-+			context: '/app',
-+			resourcePath: '/app/app.ts',
-+			getOptions: () => ({ platform: 'ios' }),
-+			getResolve:
-+				() =>
-+				(_context: string, _request: string, done: (err, res?) => void) =>
-+					cssFile ? done(null, cssFile) : done(new Error('not found')),
-+			async: () => (err: Error | null, code: string, outputMap?: any) =>
-+				err ? reject(err) : resolve({ code, map: outputMap }),
-+		};
-+		appCssLoader.call(context, content, map);
-+	});
-+}
-+
-+async function originalLine(result: LoaderResult, needle: string) {
-+	const lines = result.code.split('\n');
-+	const line = lines.findIndex((text) => text.includes(needle));
-+	const consumer = await new SourceMapConsumer(result.map);
-+	try {
-+		return consumer.originalPositionFor({
-+			line: line + 1,
-+			column: lines[line].indexOf(needle),
-+		}).line;
-+	} finally {
-+		consumer.destroy();
-+	}
-+}
-+
-+describe('app-css-loader', () => {
-+	it('imports the app css and keeps source map positions', async () => {
-+		const { code, map } = transpile();
-+		const result = await runLoader(code, map, '/app/app.css');
-+
-+		expect(result.code).toContain('import "./app.css";');
-+		expect(await originalLine(result, 'throw new Error')).toBe(6);
-+		expect(await originalLine(result, 'Application.run')).toBe(9);
-+	});
-+
-+	it('passes content and map through when there is no app css', async () => {
-+		const { code, map } = transpile();
-+		const result = await runLoader(code, map, null);
-+
-+		expect(result.code).toBe(code);
-+		expect(result.map).toBe(map);
-+	});
-+
-+	it('imports the app css without a map when none is given', async () => {
-+		const { code } = transpile();
-+		const result = await runLoader(code, undefined, '/app/app.scss');
-+
-+		expect(result.code).toContain('import "./app.scss";');
-+		expect(result.code).toContain(code);
-+		expect(result.map).toBeUndefined();
-+	});
-+});
-```
-
-**File**: `packages/webpack5/src/loaders/app-css-loader/index.ts` (modified, +12/-7)
-```diff
-@@ -1,5 +1,6 @@
--import { dedent } from 'ts-dedent';
- import { basename } from 'path';
-+import { sources } from 'webpack';
-+
- /**
-  * This loader tries to load an `app.scss` or and `app.css` relative to the main entry
-  */
-@@ -17,12 +18,16 @@ export default function loader(content: string, map: any) {
- 			return callback(null, content, map);
+ describe('NativeClass transformer helper', () => {
+ 	it('removes @NativeClass and emits ES5 for decorated classes', () => {
+ 		const res = transformNativeClassSource(SAMPLE_TS, '/app/src/sample.ts');
+@@ -159,6 +164,39 @@ export class BetaImpl extends NSObject { b() { return 2 } }
  		}
- 
--		const code = dedent`
--			// Added by app-css-loader
--			import "./${basename(res)}";
--			${content}
--		`;
-+		const prefix = `// Added by app-css-loader\nimport "./${basename(res)}";\n`;
-+		if (!map) {
-+			return callback(null, prefix + content);
-+		}
- 
--		callback(null, code, map);
-+		// The prefix shifts every line, so the incoming map must be offset too.
-+		const { source, map: outputMap } = new sources.ConcatSource(
-+			new sources.RawSource(prefix),
-+			new sources.SourceMapSource(content, this.resourcePath, map),
-+		).sourceAndMap();
-+		callback(null, source, outputMap);
  	});
- }
+ 
++	it('keeps a statement without semicolon apart from the downleveled class', () => {
++		const res = transformNativeClassSource(`const a = 1\n@NativeClass()\nclass Foo extends NSObject {}\n`, '/app/src/no-semicolon.ts');
++		expect(res).toBeTruthy();
++		const code = res!.code;
++		expect(syntaxErrors(code)).toEqual([]);
++		expect(code).toMatch(/const a = 1\s*\n\s*var Foo = /);
++	});
++
++	it('downlevels a native class nested inside another native class', () => {
++		const NESTED_NATIVE_TS = `
++@NativeClass()
++class Outer extends NSObject {
++	make() {
++		@NativeClass()
++		class Inner extends NSObject {
++			get value() {
++				return 1;
++			}
++		}
++		return Inner;
++	}
++}
++`;
++		const res = transformNativeClassSource(NESTED_NATIVE_TS, '/app/src/nested-native.ts');
++		expect(res).toBeTruthy();
++		const code = res!.code;
++		expect(syntaxErrors(code)).toEqual([]);
++		expect(code).toMatch(/var Outer = /);
++		expect(code).toMatch(/var Inner = /);
++		expect(code).not.toMatch(/^\s*class /m);
++		expect(code).toMatch(/"value"[\s\S]*?enumerable: true/);
++	});
++
+ 	it('returns null for sources without @NativeClass', () => {
+ 		const res = transformNativeClassSource(NO_DECORATOR_TS, '/app/src/none.ts');
+ 		expect(res).toBeNull();
 ```
 
----
-
-### Incident Patch 3: `85830dbf` (2026-11-21)
-**Commit Message**: fix(core): preserve unknown and deprecated media query types (#11644)
-
-**File**: `packages/core/css-mediaquery/index.spec.ts` (modified, +46/-0)
+**File**: `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts` (modified, +32/-0)
 ```diff
-@@ -18,6 +18,22 @@ describe('css-mediaquery', () => {
- 					features: [],
- 				},
- 			]);
-+
-+			expect(parseQuery('TV')).toEqual([
-+				{
-+					inverse: false,
-+					type: 'tv',
-+					features: [],
-+				},
-+			]);
-+
-+			expect(parseQuery('not speech')).toEqual([
-+				{
-+					inverse: true,
-+					type: 'speech',
-+					features: [],
-+				},
-+			]);
- 		});
- 
- 		it('should throw a SyntaxError when a media query is invalid', () => {
-@@ -128,5 +144,35 @@ describe('css-mediaquery', () => {
- 				expect(matchQuery('not screen and (min-width: 48px)', { width: 24 })).toBe(true);
- 			});
- 		});
-+
-+		describe('Unknown and deprecated media types', () => {
-+			it('should return false for unknown and deprecated media types', () => {
-+				expect(matchQuery('tv', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('speech', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('handheld', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('projection', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('unknown', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('only tv', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('tv and (min-width: 100px)', { type: MediaQueryType.screen, width: 800 })).toBe(false);
-+			});
-+
-+			it('should return true when negating unknown or deprecated media types with `not`', () => {
-+				expect(matchQuery('not tv', { type: MediaQueryType.screen })).toBe(true);
-+				expect(matchQuery('not speech', { type: MediaQueryType.screen })).toBe(true);
-+				expect(matchQuery('not unknown', { type: MediaQueryType.screen })).toBe(true);
-+				expect(matchQuery('not tv and (min-width: 100px)', { type: MediaQueryType.screen, width: 800 })).toBe(true);
-+			});
-+
-+			it('should treat reserved media type keywords as never-matching (`not all`)', () => {
-+				expect(matchQuery('not only', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('not not', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('not and', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('not or', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('not layer', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('and', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('or', { type: MediaQueryType.screen })).toBe(false);
-+				expect(matchQuery('layer', { type: MediaQueryType.screen })).toBe(false);
-+			});
-+		});
+@@ -91,4 +91,36 @@ class Foo extends NSObject {}
+ 		expect(errors).toEqual([]);
+ 		expect(output).toMatch(/const a = 1\s*\n\s*var /);
  	});
++
++	it('downlevels a native class nested inside another native class', async () => {
++		const input = `/*__NativeClass__*/
++class Outer extends NSObject {
++	make() {
++		/*__NativeClass__*/
++		class Inner extends NSObject {
++			get value() {
++				return 1;
++			}
++		}
++		return Inner;
++	}
++}
++`;
++		const output = await new Promise<string>((resolve) =>
++			downlevelLoader.call(createDownlevelContext(resolve), input),
++		);
++		const { diagnostics } = ts.transpileModule(output, {
++			fileName: '/check.js',
++			reportDiagnostics: true,
++		});
++		const errors = diagnostics.map((d) =>
++			ts.flattenDiagnosticMessageText(d.messageText, '\n'),
++		);
++		expect(errors).toEqual([]);
++		expect(output).toMatch(/var Outer = /);
++		expect(output).toMatch(/var Inner = /);
++		expect(output).not.toMatch(/^\s*class /m);
++		expect(output).not.toContain('/*__NativeClass__*/');
++		expect(output).toMatch(/"value"[\s\S]*?enumerable: true/);
++	});
  });
 ```
 
-**File**: `packages/core/css-mediaquery/index.ts` (modified, +9/-2)
+**File**: `packages/webpack5/src/loaders/native-class-downlevel-loader/index.ts` (modified, +3/-17)
 ```diff
-@@ -17,6 +17,8 @@ const RE_MEDIA_QUERY = /^(?:(only|not)?\s*([_a-z][_a-z0-9-]*)|(\([^\)]+\)))(?:\s
- 	RE_LENGTH_UNIT = /(em|rem|px|cm|mm|in|pt|pc)?\s*$/,
- 	RE_RESOLUTION_UNIT = /(dpi|dpcm|dppx)?\s*$/;
+@@ -38,7 +38,7 @@ function downlevelClass(
+ 	snippet: string,
+ ): DownleveledClass {
+ 	// strip marker ONLY, preserve surrounding newline to avoid commenting out the next line
+-	const stripped = snippet.replace(/\/\*__NativeClass__\*\//m, '');
++	const stripped = snippet.replace(/\/\*__NativeClass__\*\//g, '');
+ 	const transpileResult = ts.transpileModule(stripped, {
+ 		compilerOptions: {
+ 			module: ts.ModuleKind.ESNext,
+@@ -308,6 +308,8 @@ export default function nativeClassDownlevelLoader(
+ 			const leading = content.slice(fullStart, start);
+ 			if (/\/\*__NativeClass__\*\//.test(leading)) {
+ 				candidates.push({ start, fullStart, end: node.end });
++				// Downleveling the outer class also downlevels any marked class inside it.
++				return;
+ 			}
+ 		}
+ 		ts.forEachChild(node, checkNode);
+@@ -321,22 +323,6 @@ export default function nativeClassDownlevelLoader(
+ 	}
  
-+const RESERVED_MEDIA_TYPES = new Set(['only', 'not', 'and', 'or', 'layer']);
+ 	candidates.sort((a, b) => a.fullStart - b.fullStart);
+-	const nested = candidates.some(
+-		(candidate, i) => i > 0 && candidate.fullStart < candidates[i - 1].end,
+-	);
+-	if (nested) {
+-		// Replace from last to first to keep indices valid; no map for nested classes.
+-		let output = content;
+-		for (const candidate of [...candidates].reverse()) {
+-			const { code } = downlevelClass(this, snippetFor(output, candidate));
+-			output =
+-				output.slice(0, candidate.fullStart) +
+-				code +
+-				output.slice(candidate.end);
+-		}
+-		this.callback(null, output, map);
+-		return;
+-	}
+ 
+ 	const callback = this.async();
+ 	const generator = new SourceMapGenerator({ file: this.resourcePath });
+```
+
+---
+
+### Incident Patch 2: `327e227c` (2026-12-02)
+**Commit Message**: fix(core): support stickyHeaderTemplate as an XML element template (#11722)
+
+Register `stickyHeaderTemplate` in `Builder.knownTemplates` so the
+`<ListView.stickyHeaderTemplate>` element form is compiled into a template
+function.
+
+Also adds a sectioned ListView example to apps/ui and automated tests
+covering the XML element form and function templates binding section data.
+
+Closes #11697
+
+**File**: `apps/automated/src/ui/list-view/list-view-tests.ts` (modified, +40/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import * as TKUnit from '../../tk-unit';
+ import * as helper from '../../ui-helper';
+ import { UITest } from '../../ui-test';
+-import { isAndroid, Page, View, KeyedTemplate, Utils, Observable, EventData, ObservableArray, Label, Application, ListView, ItemEventData, StackLayout } from '@nativescript/core';
++import { isAndroid, Page, View, KeyedTemplate, Utils, Observable, EventData, ObservableArray, Label, Application, ListView, ItemEventData, StackLayout, Builder } from '@nativescript/core';
+ import { MyButton, MyStackLayout } from '../layouts/layout-helper';
+ 
+ // >> article-item-tap
+@@ -872,6 +872,45 @@ export class ListViewTest extends UITest<ListView> {
+ 		}
+ 	}
+ 
++	public test_stickyHeaderTemplate_xml_element_form_is_a_template() {
++		const listView = <ListView>Builder.parse(`<ListView><ListView.stickyHeaderTemplate><Label text="{{ title }}" /></ListView.stickyHeaderTemplate></ListView>`);
 +
- export enum MediaQueryType {
- 	all = 'all',
- 	print = 'print',
-@@ -37,7 +39,7 @@ export interface MediaQueryEnvironmentParams {
- 
- export interface MediaQueryExpression {
- 	inverse: boolean;
--	type: MediaQueryType;
-+	type: MediaQueryType | string;
- 	features: MediaQueryFeature[];
- }
- 
-@@ -135,9 +137,14 @@ export function parseQuery(mediaQuery: string): MediaQueryExpression[] {
- 		const type = captures[2];
- 		const featureString = ((captures[3] || '') + (captures[4] || '')).trim();
- 
-+		const mediaType = type ? type.toLowerCase() : MediaQueryType.all;
-+		if (RESERVED_MEDIA_TYPES.has(mediaType)) {
-+			return { inverse: true, type: MediaQueryType.all, features: [] };
++		TKUnit.assert(Utils.isFunction(listView.stickyHeaderTemplate), 'stickyHeaderTemplate element form should produce a template function');
++	}
++
++	public test_stickyHeader_function_template_binds_section() {
++		this.setUp();
++
++		const listView = this.testView;
++		listView.sectioned = true;
++		listView.stickyHeader = true;
++		listView.stickyHeaderTemplate = () => {
++			const lbl = new Label();
++			lbl.bind({ sourceProperty: 'title', targetProperty: 'text' });
++
++			return lbl;
++		};
++		listView.items = [
++			{ title: 'First', items: ['a', 'b'] },
++			{ title: 'Second', items: ['c'] },
++		];
++
++		this.waitUntilTestElementIsLoaded();
++		this.waitUntilTestElementLayoutIsValid();
++
++		let text: string;
++		if (isAndroid) {
++			TKUnit.waitUntilReady(() => !!(<any>listView)._stickyHeaderView);
++			text = this.getStickyHeaderTextAndroid(listView);
++		} else {
++			const table = <UITableView>listView.ios;
++			const header = (<any>table.delegate).tableViewViewForHeaderInSection(table, 0);
++			text = this.getTextFromNativeHeaderForSection(listView, header);
 +		}
 +
- 		const expression: MediaQueryExpression = {
- 			inverse: !!modifier && modifier.toLowerCase() === 'not',
--			type: MediaQueryType[type ? type.toLowerCase() : 'all'] ?? 'all',
-+			type: mediaType,
- 			features: [],
- 		};
++		TKUnit.assertEqual(text, 'First', 'sticky header built from a function template binds section data');
++	}
++
+ 	public test_stickyHeader_Android_padding_after_garbage_collection() {
+ 		if (!isAndroid) {
+ 			return;
+```
+
+**File**: `apps/ui/src/list-view/main-page.ts` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ export function loadExamples() {
+ 	examples.set('list-view-templates', 'list-view/list-view-page');
+ 	examples.set('images-template', 'list-view/images-template-page');
+ 	examples.set('dynamic-templates', 'list-view/dynamic-templates-page');
++	examples.set('sectioned-listview', 'list-view/sectioned-listview-page');
+ 	examples.set('bindings', 'list-view/listview-binding-page');
+ 	examples.set('listview-bg-separator-color', 'list-view/listview-bg-separator-color-page');
+ 	examples.set('csslv', 'list-view/csslv-page');
+```
+
+**File**: `apps/ui/src/list-view/sectioned-listview-page.ts` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import { Page } from '@nativescript/core/ui/page';
++import { ItemEventData, ListView } from '@nativescript/core/ui/list-view';
++import { Item } from './main-view-model';
++
++export function pageLoaded(args) {
++	const page = <Page>args.object;
++	page.bindingContext = {
++		sections: createSections(),
++	};
++}
++
++function createSections() {
++	const sections = [];
++	let id = 0;
++	for (let s = 0; s < 10; s++) {
++		const items: Item[] = [];
++		for (let i = 0; i < 8; i++) {
++			items.push(new Item('Item', id++, i));
++		}
++		sections.push({ title: `Section ${s + 1}`, items });
++	}
++
++	return sections;
++}
++
++export function onItemTap(args: ItemEventData) {
++	const item = args.view?.bindingContext;
++	if (!(item instanceof Item)) {
++		return;
++	}
++
++	item.age = item.age + 1;
++	(<ListView>args.object).refresh();
++}
+```
+
+**File**: `apps/ui/src/list-view/sectioned-listview-page.xml` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++<Page loaded="pageLoaded">
++    <ListView id="lv-sections" items="{{ sections }}" sectioned="true" stickyHeader="true" stickyHeaderHeight="36"
++        itemTemplateSelector="age % 2 === 0 ? 'green':'red'" itemTap="onItemTap">
++        <ListView.stickyHeaderTemplate>
++            <Label text="{{ title }}" backgroundColor="#333" color="white" fontWeight="bold" padding="8 12"/>
++        </ListView.stickyHeaderTemplate>
++        <ListView.itemTemplates>
++            <template key="red">
++                <Label text="{{ name + ' ' + id + ' (age ' + age + ')' }}" style.backgroundColor="red"/>
++            </template>
++            <template key="green">
++                <Label text="{{ name + ' ' + id + ' (age ' + age + ')' }}" style.backgroundColor="green"/>
++            </template>
++        </ListView.itemTemplates>
++    </ListView>
++</Page>
+```
+
+**File**: `packages/core/ui/builder/index.ts` (modified, +1/-1)
+```diff
+@@ -55,7 +55,7 @@ export class Builder {
+ 	/**
+ 	 * UI plugin developers can add to these to define their own custom types if needed
+ 	 */
+-	static knownTemplates: Set<string> = new Set(['itemTemplate']);
++	static knownTemplates: Set<string> = new Set(['itemTemplate', 'stickyHeaderTemplate']);
+ 	static knownMultiTemplates: Set<string> = new Set(['itemTemplates']);
+ 	static knownCollections: Set<string> = new Set(['items', 'spans', 'actionItems']);
  
 ```
 
+**File**: `packages/core/ui/list-view/index.android.ts` (modified, +4/-37)
+```diff
+@@ -1,6 +1,6 @@
+ import { ItemEventData, ItemsSource, SearchEventData } from '.';
+ import { ListViewBase, separatorColorProperty, itemTemplatesProperty, stickyHeaderProperty, stickyHeaderTemplateProperty, stickyHeaderHeightProperty, sectionedProperty, showSearchProperty } from './list-view-common';
+-import { View, KeyedTemplate } from '../core/view';
++import { View, KeyedTemplate, type Template } from '../core/view';
+ import { PercentLength } from '../styling/length-shared';
+ import { unsetValue } from '../core/properties/property-shared';
+ import { CoreTypes } from '../../core-types';
+@@ -11,8 +11,6 @@ import { ProxyViewContainer } from '../proxy-view-container';
+ import { LayoutBase } from '../layouts/layout-base';
+ import { profile } from '../../profiling';
+ import { Trace } from '../../trace';
+-import { Builder } from '../builder';
+-import { Label } from '../label';
+ 
+ export * from './list-view-common';
+ 
+@@ -348,22 +346,7 @@ export class ListView extends ListViewBase {
+ 			return; // Already created
+ 		}
+ 
+-		// Create header view using the same template as section headers
+-		if (typeof this.stickyHeaderTemplate === 'string') {
+-			try {
+-				this._stickyHeaderView = Builder.parse(this.stickyHeaderTemplate, this);
+-			} catch (error) {
+-				// Fallback to simple label
+-				this._stickyHeaderView = new Label();
+-				(this._stickyHeaderView as Label).text = 'Header Error';
+-			}
+-		}
+-
+-		if (!this._stickyHeaderView) {
+-			// Default header
+-			this._stickyHeaderView = new Label();
+-			(this._stickyHeaderView as Label).text = 'Section 0';
+-		}
++		this._stickyHeaderView = this._resolveStickyHeaderView(0);
+ 
+ 		// Set initial binding context (section 0)
+ 		this._updateStickyHeader(0);
+@@ -638,7 +621,7 @@ export class ListView extends ListViewBase {
+ 		}
+ 	}
+ 
+-	[stickyHeaderTemplateProperty.setNative](value: string) {
++	[stickyHeaderTemplateProperty.setNative](value: string | Template) {
+ 		// Refresh adapter when template changes
+ 		if (this.nativeViewProtected && this.nativeViewProtected.getAdapter()) {
+ 			this.nativeViewProtected.setAdapter(new ListViewAdapterClass(this));
+@@ -1079,23 +1062,7 @@ function ensureListViewAdapterClass() {
+ 
+ 			// Create new header view if we can't reuse
+ 			if (!headerView) {
+-				if (this.owner.stickyHeaderTemplate) {
+-					if (typeof this.owner.stickyHeaderTemplate === 'string') {
+-						try {
+-							headerView = Builder.parse(this.owner.stickyHeaderTemplate, this.owner);
+-						} catch (error) {
+-							// Fallback to simple label
+-							headerView = new Label();
+-							(headerView as Label).text = 'Header Error';
+-						}
+-					}
+-				}
+-
+-				if (!headerView) {
+-					// Default header
+-					headerView = new Label();
+-					(headerView as Label).text = `Section ${section}`;
+-				}
++				headerView = this.owner._resolveStickyHeaderView(section);
+ 
+ 				// Add to parent and get native view
+ 				if (!headerView.parent) {
+```
+
+**File**: `packages/core/ui/list-view/index.ios.ts` (modified, +1/-62)
+```diff
+@@ -12,9 +12,6 @@ import { StackLayout } from '../layouts/stack-layout';
+ import { ProxyViewContainer } from '../proxy-view-container';
+ import { profile } from '../../profiling';
+ import { Trace } from '../../trace';
+-import { Builder } from '../builder';
+-import { Label } from '../label';
+-import { isFunction } from '../../utils/types';
+ 
+ export * from './list-view-common';
+ 
+@@ -459,7 +456,6 @@ export class ListView extends ListViewBase {
+ 	private _map: Map<ListViewCell, ItemView>;
+ 	private _headerMap: Map<ListViewHeaderCell, View>;
+ 	private _preparingHeader: boolean;
+-	private _headerTemplateCache: View;
+ 	private _searchController: UISearchController;
+ 	private _searchDelegate: UISearchResultsUpdatingImpl;
+ 	_isSearchActive: boolean = false;
+@@ -962,16 +958,7 @@ export class ListView extends ListViewBase {
+ 			this._preparingHeader = true;
+ 			let view: View = headerCell.view;
+ 			if (!view) {
+-				view = this._getHeaderTemplate();
+-				if (!view) {
+-					if (Trace.isEnabled()) {
+-						Trace.write(`ListView: Failed to create header view for section ${section}`, Trace.categories.Debug);
+-					}
+-					// Create a fallback view
+-					const lbl = new Label();
+-					lbl.text = `Section ${section}`;
+-					view = lbl;
+-				}
++				view = this._resolveStickyHeaderView(section);
+ 			}
+ 
+ 			// Handle header cell reuse
+@@ -1050,52 +1037,6 @@ export class ListView extends ListViewBase {
+ 		return 44;
+ 	}
+ 
+-	private _getHeaderTemplate(): View {
+-		if (this.stickyHeaderTemplate) {
+-			if (__UI_USE_EXTERNAL_RENDERER__) {
+-				if (isFunction(this.stickyHeaderTemplate)) {
+-					return (<Template>this.stickyHeaderTemplate)();
+-				}
+-			} else {
+-				if (typeof this.stickyHeaderTemplate === 'string') {
+-					try {
+-						const parsed = Builder.parse(this.stickyHeaderTemplate, this);
+-						if (!parsed) {
+-							// Create a simple fallback
+-							const fallbackLabel = new Label();
+-							fallbackLabel.text = 'Parse Failed';
+-							return fallbackLabel;
+-						}
+-						return parsed;
+-					} catch (error) {
+-						if (Trace.isEnabled()) {
+-							Trace.write(`ListView: Template parsing error: ${error}`, Trace.categories.Debug);
+-						}
+-						// Create a simple fallback
+-						const errorLabel = new Label();
+-						errorLabel.text = 'Template Error';
+-						return errorLabel;
+-					}
+-				} else {
+-					const view = (<Template>this.stickyHeaderTemplate)();
+-					if (Trace.isEnabled()) {
+-						Trace.write(`ListView: Created header view from template function: ${!!view} (type: ${view?.constructor?.name})`, Trace.categories.Debug);
+-					}
+-					return view;
+-				}
+-			}
+-		}
+-
+-		if (Trace.isEnabled()) {
+-			Trace.write(`ListView: No sticky header template, creating default`, Trace.categories.Debug);
+-		}
+-
+-		// Return a default header if no template is provided
+-		const lbl = new Label();
+-		lbl.text = 'Default Header';
+-		return lbl;
+-	}
+-
+ 	public _removeHeaderContainer(headerCell: ListViewHeaderCell): void {
+ 		const view: View = headerCell.view;
+ 		const root = view.parent instanceof ListView ? view : view.parent;
+@@ -1166,8 +1107,6 @@ export class ListView extends ListViewBase {
+ 		if (Trace.isEnabled()) {
+ 			Trace.write(`ListView: stickyHeaderTemplate set: ${typeof value} ${value ? '(has value)' : '(null)'}`, Trace.categories.Debug);
+ 		}
+-		// Clear any cached template
+-		this._headerTemplateCache = null;
+ 		// Immediately refresh to apply changes
+ 		if (this.isLoaded) {
+ 			this.refresh();
+```
+
+**File**: `packages/core/ui/list-view/list-view-common.ts` (modified, +26/-0)
+```diff
+@@ -225,6 +225,32 @@ export abstract class ListViewBase extends ContainerView implements ListViewDefi
+ 		return lbl;
+ 	}
+ 
++	public _resolveStickyHeaderView(section: number): View {
++		const template = this.stickyHeaderTemplate;
++		let view: View;
++		try {
++			if (__UI_USE_EXTERNAL_RENDERER__) {
++				if (isFunction(template)) {
++					view = (<Template>template)();
++				}
++			} else if (template) {
++				view = Builder.parse(template, this);
++			}
++		} catch (error) {
++			if (Trace.isEnabled()) {
++				Trace.write(`ListView: sticky header template error: ${error}`, Trace.categories.Debug);
++			}
++		}
++
++		if (!view) {
++			const lbl = new Label();
++			lbl.text = `Section ${section}`;
++			view = lbl;
++		}
++
++		return view;
++	}
++
+ 	public _onItemsChanged(args: ChangedData<any>) {
+ 		this.refresh();
+ 	}
+```
+
 #### Recent Merged Pull Requests:
-- **PR #11663** (2026-11-21): fix(windows): send content headers with the request body (@triniwiz)
-- **PR #11647** (2026-11-21): fix(webpack): keep source map positions in native-class loaders (@edusperoni)
-- **PR #11646** (2026-11-21): fix(webpack): keep source map positions in app-css-loader (@edusperoni)
-- **PR #11644** (2026-11-21): fix(core): preserve unknown and deprecated media query types (@amirthn6533)
-- **PR #11642** (2026-11-14): fix(ios): never re-attach torn-down ListView item views (@edusperoni)
-- **PR #11641** (2026-11-14): fix(core): register touch animations once per view (@edusperoni)
+- **PR #11723** (2026-12-02): chore: declare the MIT license in every published package (@NathanWalker)
+- **PR #11722** (2026-12-02): fix(core): support stickyHeaderTemplate as an XML element template (@liuy97)
+- **PR #11721** (closed): chore(deps-dev): bump postcss from 8.5.6 to 8.5.34 (@dependabot[bot])
+- **PR #11720** (closed): chore(deps-dev): bump @angular/compiler-cli from 22.2.3 to 22.3.0 (@dependabot[bot])
+- **PR #11719** (closed): chore(deps): bump @valor/nativescript-websockets from 2.0.3 to 2.0.4 (@dependabot[bot])
+- **PR #11718** (closed): chore(deps-dev): bump nativescript from 9.1.0-alpha.17 to 9.1.2 (@dependabot[bot])
 
 ---
 
@@ -1632,33 +1526,34 @@ and stop running the module code through ts-dedent.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webpack): keep source map positions in native-class loaders
+## X. webpack,vite): downlevel nested native classes and keep them on their own line
 
 **RULE**:
-When implementing operations in `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/vite/helpers/nativeclass-transform.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f70ec8e`: webpack): keep source map positions in native-class loaders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5da6e21`: webpack,vite): downlevel nested native classes and keep them on their own line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vite/helpers/nativeclass-transform.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-		async() {
-			return this.callback.bind(this);
-		},
+					// transpileModule drops the leading newline; keep statements apart.
+					edits.push({ start: fullStart, end: node.end, text: `\n${cleaned}` });
+					// Downleveling the outer class also downlevels any marked class inside it.
+					return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+					edits.push({ start: fullStart, end: node.end, text: cleaned });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f70ec8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5da6e21` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

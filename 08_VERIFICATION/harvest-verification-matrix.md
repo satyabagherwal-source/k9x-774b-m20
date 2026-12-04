@@ -16084,3 +16084,7 @@
 | `CYCLE-20261204-8BI4` | `2026-12-04T16:57:27.868Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`80aa2ca0...`) |
 | `CYCLE-20261204-8J1W` | `2026-12-04T16:57:37.652Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12249` | Yes (`63f63a5b...`) |
 | `CYCLE-20261204-8LJX` | `2026-12-04T16:57:40.893Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12250` | Yes (`6c1e49d6...`) |
+| `CYCLE-20261204-QCPA` | `2026-12-04T17:11:29.230Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`d0512709...`) |
+| `CYCLE-20261204-QI6E` | `2026-12-04T17:11:36.326Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12251` | Yes (`35fac0c7...`) |
+| `CYCLE-20261204-QJLJ` | `2026-12-04T17:11:38.167Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12252` | Yes (`0b9c7cda...`) |
+| `CYCLE-20261204-QNTF` | `2026-12-04T17:11:43.635Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12253` | Yes (`b5c3b96a...`) |

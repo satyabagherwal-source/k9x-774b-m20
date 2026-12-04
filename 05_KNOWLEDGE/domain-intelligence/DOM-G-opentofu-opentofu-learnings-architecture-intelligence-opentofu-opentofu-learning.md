@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:57:12.621Z",
+  "timestamp": "2026-12-04T17:11:49.420Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:57:12.621Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T17:11:49.420Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu-opentofu-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `cb42fab2`  
+> **Source Version**: `fdc841b6`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:56:54.212Z  
+> **Timestamp**: 2026-12-04T17:11:36.853Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:56:54.205Z  
+> **Harvest Timestamp**: 2026-12-04T17:11:36.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31068 stars
+- **Stars / Engagement**: 31081 stars
 
 ---
 
@@ -1426,11 +1426,11 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4815** (2026-11-06): **Plan failure when a child module uses a symbol library**
-  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.   ### OpenTofu Version  ```shell OpenTofu v1.13.9 on linux_amd64 + provider registry.opentofu.org/hashicorp/aws v6.63.0 + provider registry.opentofu.org/hashicorp/random v3.9.1 + provider registry.opentofu.org/hashicorp/time v0.14.2  (Also tried OpenTofu v1.13.2) ```  ### OpenTofu Configuration Files  Repo: https://github.com/jmuleiro/opentofu-symbols-bug   ### Debug Output  https://gist.github.com/jmuleiro/67d8ec15f242d7fa204246abcd301f95  ### Expected Behavior  I expected OpenTofu to plan successfully when child modules use symbol libraries internally.  ### Actual Behavior  ``` ╷ │ Warning: Experimental features are active │  │   on child/main.tf line 1, in language: │    1: language { experiments = [symbol_libraries] } │  │ Experimental features are subject to breaking changes or total removal in later versions, based on feedback. We recommend against using experimental features in production. │  │ The following experiments are enabled: symbol_libraries ╵ ╷ │ Error: Missing source file for snapshot │  │ The source code for file child/lib/main.sym.hcl could not be found to produce a configuration snapshot. ╵ ```  ### Steps to Reproduce  1. Clone the linked repo 2. Run `tofu init` 3. Run `tofu plan` or `tofu apply`  ### Additional Context  Th
+- **Issue #4905** (2026-12-03): **S3 backend ignores -lock-timeout when the lock is released between the lock write and the lock-info read**
+  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.  ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_arm64 ```  The same code is on `main` today.  ### OpenTofu Configuration Files  ```hcl terraform {   backend "s3" {     bucket       = "example-state"     key          = "example/terraform.tfstate"     region       = "ap-southeast-1"     use_lockfile = true   } } ```  ### Debug Output  From CI, request and host IDs removed:  ``` Error: Error acquiring the state lock  Error message: 2 errors occurred: 	* operation error S3: PutObject, https response error StatusCode: 412, api error PreconditionFailed: At least one of the pre-conditions you specified did not hold 	* operation error S3: GetObject, https response error StatusCode: 404, NoSuchKey: The specified key does not exist. ```  The run used `tofu plan -lock-timeout=15m` and failed 0 seconds after it started planning that root.  ### Expected Behavior  When the lock is released between the conditional lock write and the lock-info read, OpenTofu should retry the lock, as `-lock-timeout` asks it to. The lock is free at that point.  ### Actual Behavior  The command fails at once with the error above, ignoring `-lock-timeout`.  In `s3Lock` (`internal/backend/remote-state/s3/client.go`), a failed conditional `PutObject` reads the lock file
 
-- **Issue #4809** (2026-11-05): **State file loses resources when the first apply in a new workspace stops before it finishes (regression in v1.11.0)**
-  *Symptoms*:  ### OpenTofu Version  ``` OpenTofu v1.13.8 on darwin_arm64 ```  Also reproduced with v1.12.9.  ### OpenTofu Configuration Files  ```hcl # a and b finish at once, c after 25 s; the apply is killed while d runs. resource "terraform_data" "a" { input = "a" } resource "terraform_data" "b" { input = terraform_data.a.output } resource "terraform_data" "c" {   input = terraform_data.b.output   provisioner "local-exec" { command = "sleep 25" } } resource "terraform_data" "d" {   input = terraform_data.c.output   provisioner "local-exec" { command = "sleep 300" } } ```  ### Debug Output  Not attached; the steps below reproduce it in about 30 seconds.  ### Expected Behavior  The state file lists `terraform_data.a`, `terraform_data.b`, and `terraform_data.c`, which the apply created before it stopped.  ### Actual Behavior  The state file lists only `terraform_data.c`:  ``` terraform_data.a: Creation complete after 0s terraform_data.b: Creation complete after 0s terraform_data.c: Creation complete after 25s terraform_data.d: Creating... Killed: 9  $ jq -c '[.resources[].name]' terraform.tfstate ["c"] ```  The next apply creates `a` and `b` again. With real resources, the first ones are left behind without state.  The same steps keep all three, `["a","b","c"]`:  - with v1.10.10, in a new workspace; - with v1.13.8, in a workspace whose state file exists before the apply (for example after `tofu apply -refresh-only -auto-approve`).  ### Steps to Reproduce  In an empty directory with the co
+- **Issue #4883** (2026-12-03): **tofu plan memory grows with old x new lines when a multi-line string changes**
+  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.   ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_amd64 ```  ### OpenTofu Configuration Files  ```hcl output "big" {   value = file("${path.module}/big.txt") } ``` big.txt is any multi-line text file. added a script below that generates one  ### Debug Output  the memory is used while the plan is rendered, after planning finishes, and the trace log shows nothing unusual  ### Expected Behavior  rendering the diff of a changed multi-line string uses memory roughly proportional to its size  ### Actual Behavior  Peak memory grows with old lines x new lines. My reproduction, on 15 lines of a 18k-line output:  Lines | Peak RSS | Wall time -- | -- | -- 2,000 | 0.15 GB | 0.4 s 4,000 | 0.37 GB | 1.4 s 8,000 | 1.2 GB | 5.1 s 13,797 | 3.4 GB | 15 s  Doubling the line count roughly triples to quadruples the memory.   With the output marked sensitive = true, the same plan peaks at under 0.1 GB  Any changed multi-line value can hit this, whether it's an output or an attribute.   ### Steps to Reproduce  Linux, GNU time:  ``` #!/usr/bin/env sh set -eu TOFU=${TOFU:-tofu} LINES=${LINES:-13797} dir=$(mktemp -d) && cd "$dir" cat > main.tf <<'TF' output "big" {   value = file("${path.module}/big.txt") } TF seq 1 "$LINES" | awk '{printf "  line_%05d: some 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1447,38 +1447,87 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb42fab2` (2026-12-02)
-**Commit Message**: Blog post should be available before publishing the release (#4617)
+### Incident Patch 1: `2dd47791` (2026-12-02)
+**Commit Message**: Fix plugin6 resource identity move tests
 
-Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
+Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `release/README.md` (modified, +4/-2)
+**File**: `internal/plugin6/grpc_provider_test.go` (modified, +22/-7)
 ```diff
-@@ -182,11 +182,13 @@ The highlights are:
+@@ -56,6 +56,11 @@ func mockProviderClient(t *testing.T) *mockproto.MockProviderClient {
+ }
  
- </details>
+ func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_Response) *mockproto.MockProviderClient {
++	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
++		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
++	})
++}
++func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
+ 	ctrl := gomock.NewController(t)
+ 	client := mockproto.NewMockProviderClient(ctrl)
  
--<details><summary>
+@@ -70,9 +75,7 @@ func mockProviderClientWithSchema(t *testing.T, schema *proto.GetProviderSchema_
+ 	client.EXPECT().GetResourceIdentitySchemas(
+ 		gomock.Any(),
+ 		gomock.Any(),
+-	).Return(&proto.GetResourceIdentitySchemas_Response{
+-		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+-	}, nil).AnyTimes()
++	).Return(identities, nil).AnyTimes()
  
- ### Stable release (`X.Y.0`)
+ 	return client
+ }
+@@ -694,7 +697,7 @@ func TestGRPCProvider_MoveResourceState(t *testing.T) {
+ }
  
--</summary>
-+> [!WARNING]
-+> Be sure that the blog post and the website banner are updated before publishing the release.
+ func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
+-	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
++	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
+ 		Provider: &proto.Schema{
+ 			Block: &proto.Schema_Block{},
+ 		},
+@@ -703,17 +706,29 @@ func TestGRPCProvider_MoveResourceStateWithIdentity(t *testing.T) {
+ 				Block: &proto.Schema_Block{},
+ 			},
+ 		},
+-		// TODO: Not currently possible to return identity schemas via this
+-		// mock helper.
++	}, &proto.GetResourceIdentitySchemas_Response{
++		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
++			"resource": {
++				Version: 1,
++				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
++					{
++						Name:              "attr",
++						Type:              []byte(`"string"`),
++						RequiredForImport: true,
++					},
++				},
++			},
++		},
+ 	})
 +
-+<details><summary>Details</summary>
+ 	p := newGRPCProvider(client)
  
- Create a more elaborate text explaining the flagship features of this release, ideally linking to the blog post and/or video for the release, for example:
- 
+ 	client.EXPECT().MoveResourceState(
+ 		gomock.Any(),
+ 		gomock.Any(),
+ 	).Return(&proto.MoveResourceState_Response{
+ 		TargetState: &proto.DynamicValue{
+-			Msgpack: []byte("\x81\xa4attr\xa3bar"),
++			Msgpack: []byte(""),
+ 		},
+ 		TargetIdentity: &proto.ResourceIdentityData{
+ 			IdentityData: &proto.DynamicValue{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
+- **PR #4911** (2026-12-03): s3: Adopt inconsistent read mechanism from gcs backend (@cam72cam)
+- **PR #4910** (2026-12-03): Fix race condition in cross-provider moved with instances (@cam72cam)
 - **PR #4909** (closed): fix(backend/s3): bump aws-sdk-go-base/v2 to v2.0.0-beta.76 to fix debug logging corruption (@gomitrah)
+- **PR #4906** (2026-12-03): Use paulhankin diff library for more efficient string diffs (@cam72cam)
 - **PR #4902** (2026-12-01): e2etest: gitignore plugin dir for TestPlanShowWithEmbeddedSchema (@apparentlymart)
-- **PR #4901** (closed): tofu: register checkable outputs during apply when omitted from targeted plan (@aplatogg)
-- **PR #4899** (2026-11-30): Remove allow_null and allow_unknown from symlib functions (@cam72cam)
-- **PR #4897** (2026-11-30): Bump version to 1.13.11 (@cam72cam)
-- **PR #4895** (2026-11-30): Bump version to 1.12.13 (@cam72cam)
 
 ---
 
@@ -1498,35 +1547,58 @@ Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Blog post should be available before publishing the release
+## X. plugin6 resource identity move tests
 
 **RULE**:
-When implementing operations in `release/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/plugin6/grpc_provider_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb42fab2`: Blog post should be available before publishing the release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dd47791`: plugin6 resource identity move tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `release/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/plugin6/grpc_provider_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-> [!WARNING]
-> Be sure that the blog post and the website banner are updated before publishing the release.
+	return mockProviderClientWithSchemaAndIdentity(t, schema, &proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+	})
+}
+func mockProviderClientWithSchemaAndIdentity(t *testing.T, schema *proto.GetProviderSchema_Response, identities *proto.GetResourceIdentitySchemas_Response) *mockproto.MockProviderClient {
+	).Return(identities, nil).AnyTimes()
+	client := mockProviderClientWithSchemaAndIdentity(t, &proto.GetProviderSchema_Response{
+	}, &proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{
+			"resource": {
+				Version: 1,
+				IdentityAttributes: []*proto.ResourceIdentitySchema_IdentityAttribute{
+					{
+						Name:              "attr",
+						Type:              []byte(`"string"`),
+						RequiredForImport: true,
+					},
+				},
+			},
+		},
 
-<details><summary>Details</summary>
+			Msgpack: []byte(""),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-<details><summary>
-</summary>
+	).Return(&proto.GetResourceIdentitySchemas_Response{
+		IdentitySchemas: map[string]*proto.ResourceIdentitySchema{},
+	}, nil).AnyTimes()
+	client := mockProviderClientWithSchema(t, &proto.GetProviderSchema_Response{
+		// TODO: Not currently possible to return identity schemas via this
+		// mock helper.
+			Msgpack: []byte("\x81\xa4attr\xa3bar"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb42fab2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dd47791` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

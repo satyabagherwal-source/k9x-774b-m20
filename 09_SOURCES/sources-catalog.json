@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "d53e2e0e",
+    "sourceVersion": "ba12fade",
     "license": "Apache-2.0",
-    "contentHash": "42968a1508376f8a9c07575279658758cbe1014e3539930a8ba0b26fe2f23756",
-    "lastHarvestedAt": "2026-12-03T17:01:32.529Z",
+    "contentHash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
+    "lastHarvestedAt": "2026-12-04T17:11:43.640Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "ed7638d7",
+    "sourceVersion": "fdc841b6",
     "license": "MPL-2.0",
-    "contentHash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
-    "lastHarvestedAt": "2026-12-03T18:26:51.709Z",
+    "contentHash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
+    "lastHarvestedAt": "2026-12-04T17:11:38.172Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "1a79ba86",
+    "sourceVersion": "c7015d4c",
     "license": "MIT",
-    "contentHash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
-    "lastHarvestedAt": "2026-12-02T06:04:33.941Z",
+    "contentHash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
+    "lastHarvestedAt": "2026-12-04T17:11:36.330Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
-    "lastHarvestedAt": "2026-11-29T21:07:33.026Z",
+    "contentHash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
+    "lastHarvestedAt": "2026-12-04T17:11:29.234Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {

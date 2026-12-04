@@ -4,22 +4,22 @@
 {
   "source_repository": "NativeScript/NativeScript",
   "source_url": "https://github.com/NativeScript/NativeScript",
-  "source_version": "1a79ba86",
+  "source_version": "c7015d4c",
   "license": "MIT",
-  "timestamp": "2026-12-02T06:04:34.254Z",
+  "timestamp": "2026-12-04T17:11:36.594Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nativescript-nativescript",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `1a79ba86`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T06:04:34.254Z`  
+> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `c7015d4c`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T17:11:36.594Z`  
 > **Learning ID**: `learn-github-nativescript-nativescript`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NativeScript/NativeScript` (Commit: `1a79ba86`)
+- **Target Repository**: `NativeScript/NativeScript` (Commit: `c7015d4c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:04:32.508Z  
+> **Harvest Timestamp**: 2026-12-04T17:11:35.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25710 stars
+- **Stars / Engagement**: 25708 stars
 
 ---
 
@@ -958,485 +958,552 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `debc1665` (2026-12-01)
-**Commit Message**: chore(deps): bump step-security/harden-runner from 2.22.3 to 2.23.0 (#11694)
-
-Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.22.3 to 2.23.0.
-- [Release notes](https://github.com/step-security/harden-runner/releases)
-- [Commits](https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c)
-
----
-updated-dependencies:
-- dependency-name: step-security/harden-runner
-  dependency-version: 2.23.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-[skip ci]
-
-**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
----
-
-### Incident Patch 2: `1a79ba86` (2026-12-01)
-**Commit Message**: fix(ios): resolve computed weights for variable fonts (#11619)
-
-Apply the computed CSS font-weight to the wght axis of a variable font the app requested by family name, so bundled variable fonts no longer render at their default instance. The system font keeps Apple's own weight mapping.
-
-Match font-variation-settings to axes by exact, case-sensitive tag first, then by axis name for unmatched settings, each claiming at most one axis. A partial list on a multi-axis font no longer throws.
-
-Share getNumericFontWeight between iOS and Android in font-common.
-
-Fixes #11618
+### Incident Patch 1: `b5da6e21` (2026-12-02)
+**Commit Message**: fix(webpack,vite): downlevel nested native classes and keep them on their own line (#11686)
 
 [skip ci]
 
-**File**: `apps/automated/src/fonts/SNPro-OFL.txt` (added, +92/-0)
+**File**: `packages/vite/helpers/nativeclass-transform.ts` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,92 @@
-+Copyright 2024 The SN Pro Project Authors (https://github.com/supernotes/sn-pro)
-+
-+This Font Software is licensed under the SIL Open Font License, Version 1.1.
-+This license is copied below, and is also available with a FAQ at:
-+https://openfontlicense.org
-+
-+-----------------------------------------------------------
-+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-+-----------------------------------------------------------
-+
-+PREAMBLE
-+The goals of the Open Font License (OFL) are to stimulate worldwide
-+development of collaborative font projects, to support the font creation
-+efforts of academic and linguistic communities, and to provide a free and
-+open framework in which fonts may be shared and improved in partnership
-+with others.
-+
-+The OFL allows the licensed fonts to be used, studied, modified and
-+redistributed freely as long as they are not sold by themselves. The
-+fonts, including any derivative works, can be bundled, embedded,
-+redistributed and/or sold with any software provided that any reserved
-+names are not used by derivative works. The fonts and derivatives,
-+however, cannot be released under any other type of license. The
-+requirement for fonts to remain under this license does not apply
-+to any document created using the fonts or their derivatives.
-+
-+DEFINITIONS
-+"Font Software" refers to the set of files released by the Copyright
-+Holder(s) under this license and clearly marked as such. This may
-+include source files, build scripts and documentation.
-+
-+"Reserved Font Name" refers to any names specified as such after the
-+copyright statement(s).
-+
-+"Original Version" refers to the collection of Font Software components as
-+distributed by the Copyright Holder(s).
-+
-+"Modified Version" refers to any derivative made by adding to, deleting,
-+or substituting -- in part or in whole -- any of the components of the
-+Original Version, by changing formats or by porting the Font Software to a
-+new environment.
-+
-+"Author" refers to any designer, engineer, programmer, technical
-+writer or other person who contributed to the Font Software.
-+
-+PERMISSION & CONDITIONS
-+Permission is hereby granted, free of charge, to any person obtaining
-+a copy of the Font Software, to use, study, copy, merge, embed, modify,
-+redistribute, and sell modified and unmodified copies of the Font
-+Software, subject to the following conditions:
-+
-+1) Neither the Font Software nor any of its individual components,
-+in Original or Modified Versions, may be sold by itself.
-+
-+2) Original or Modified Versions of the Font Software may be bundled,
-+redistributed and/or sold with any software, provided that each copy
-+contains the above copyright notice and this license. These can be
-+included either as stand-alone text files, human-readable headers or
-+in the appropriate machine-readable metadata fields within text or
-+binary files as long as those fields can be easily viewed by the user.
-+
-+3) No Modified Version of the Font Software may use the Reserved Font
-+Name(s) unless explicit written permission is granted by the corresponding
-+Copyright Holder. This restriction only applies to the primary font name as
-+presented to the users.
-+
-+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-+Software shall not be used to promote, endorse or advertise any
-+Modified Version, except to acknowledge the contribution(s) of the
-+Copyright Holder(s) and the Author(s) or with their explicit written
-+permission.
-+
-+5) The Font Software, modified or unmodified, in part or in whole,
-+must be distributed entirely under this license, and must not be
-+distributed under any other license. The requirement for fonts to
-+remain under this license does not apply to any document created
-+using the Font Software.
-+
-+TERMINATION
-+This license becomes null and void if any of the above conditions are
-+not met.
-+
-+DISCLAIMER
-+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-+OTHER DEALINGS IN THE FONT SOFTWARE.
+@@ -157,7 +157,10 @@ export function transformNativeClassSource(code: string, fileName: string) {
+ 							cleaned += `\nexport { ${name} };\n`;
+ 						}
+ 					}
+-					edits.push({ start: fullStart, end: node.end, text: cleaned });
++					// transpileModule drops the leading newline; keep statements apart.
++					edits.push({ start: fullStart, end: node.end, text: `\n${cleaned}` });
++					// Downleveling the outer class also downlevels any marked class inside it.
++					return;
+ 				}
+ 			}
+ 			ts.forEachChild(node, collect);
 ```
 
-**File**: `apps/automated/src/fonts/SNPro.md` (added, +3/-0)
+**File**: `packages/vite/helpers/nativeclass-transformer.spec.ts` (modified, +38/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+SN Pro's upright variable font has a `wght` range of 200–900 and a default of 200. The variable-font tests use it to distinguish normal CSS weight 400 from the font's default instance.
-+
-+Source: https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable (`SNPro[wght].ttf`). License: `SNPro-OFL.txt`. SHA-256: `63abf11c85df08dde6cec421c133c723408ee1e5744bb280b660dfd8be3fe061`.
-```
-
-**File**: `apps/automated/src/test-runner.ts` (modified, +5/-0)
-```diff
-@@ -173,6 +173,11 @@ allTests['VIEW-LAYOUT-EVENT'] = viewLayoutChangedEventTests;
- import * as styleTests from './ui/styling/style-tests';
- allTests['STYLE'] = styleTests;
+@@ -70,6 +70,11 @@ const NO_DECORATOR_TS = `
+ export class Foo { bar() {} }
+ `;
  
-+import * as variableFontTests from './ui/styling/variable-font-tests';
-+if (__APPLE__) {
-+	allTests['VARIABLE-FONT'] = variableFontTests;
++function syntaxErrors(code: string) {
++	const { diagnostics } = ts.transpileModule(code, { fileName: '/check.js', reportDiagnostics: true });
++	return (diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
 +}
 +
- import * as visualStateTests from './ui/styling/visual-state-tests';
- allTests['VISUAL-STATE'] = visualStateTests;
- 
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.android.ts` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+export {};
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.d.ts` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+export function test_variable_font_default_and_computed_weights(): void;
-+export function test_variable_font_inheritance_and_retained_updates(): void;
-+export function test_variable_font_explicit_axis_precedence_and_removal(): void;
-+export function test_variable_font_partial_settings_on_multi_axis_font(): void;
-+export function test_variable_font_system_font_keeps_native_weights(): void;
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.ios.ts` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+import { Label, TextField, TextView, StackLayout } from '@nativescript/core';
-+import { Font } from '@nativescript/core/ui/styling/font';
-+import * as TKUnit from '../../tk-unit';
-+import * as helper from '../../ui-helper';
-+
-+type TextControl = Label | TextField | TextView;
-+
-+const css = `
-+Label, TextField, TextView { font-family: 'SN Pro'; font-size: 24; }
-+.medium { font-weight: 500; }
-+.semibold { font-weight: 600; }
-+.bold { font-weight: 700; }
-+`;
-+
-+const WGHT = 0x77676874;
-+
-+function tagOf(identifier: number): string {
-+	return String.fromCharCode(identifier >>> 24, (identifier >>> 16) & 255, (identifier >>> 8) & 255, identifier & 255);
-+}
-+
-+function coordinates(font: UIFont): Map<string, number> {
-+	const result = new Map<string, number>();
-+	const axes = CTFontCopyVariationAxes(font);
-+	const variation = CTFontCopyVariation(font);
-+	for (let index = 0; index < (axes?.count ?? 0); index++) {
-+		const axis: NSDictionary<string, unknown> = axes.objectAtIndex(index);
-+		const identifier = Number(axis.objectForKey(kCTFontVariationAxisIdentifierKey));
-+		result.set(tagOf(identifier), Number(variation?.objectForKey(identifier) ?? axis.objectForKey(kCTFontVariationAxisDefaultValueKey)));
-+	}
-+	return result;
-+}
-+
-+function coordinate(font: UIFont, tag = tagOf(WGHT)): number | undefined {
-+	return coordinates(font).get(tag);
-+}
-+
-+function nativeFont(control: TextControl): UIFont {
-+	const native: UILabel | UITextField | UITextView = control.ios;
-+	return native.font;
-+}
-+
-+function assertWeight(controls: TextControl[], expected: number) {
-+	for (const control of controls) {
-+		const font = nativeFont(control);
-+		TKUnit.assertEqual(font.familyName, 'SN Pro');
-+		TKUnit.assertAreClose(coordinate(font), expected, 0.5, control.typeName + ' weight');
-+		TKUnit.assertAreClose(font.pointSize, 24, 0.5);
-+	}
-+}
-+
-+function withControls(test: (controls: TextControl[], parent: StackLayout) => void) {
-+	const parent = new StackLayout();
-+	const controls: TextControl[] = [new Label(), new TextField(), new TextView()];
-+	for (const control of controls) {
-+		control.text = 'Variable font weight';
-+		parent.addChild(control);
-+	}
-+	helper.buildUIAndRunTest(parent, () => test(controls, parent), { pageCss: css });
-+}
-+
-+export function test_variable_font_default_and_computed_weights() {
-+	withControls((controls) => {
-+		// SN Pro defaults to 200; normal CSS must still select 400.
-+		assertWeight(controls, 400);
-+		for (const [className, expected] of [
-+			['medium', 500],
-+			['semibold', 600],
-+			['bold', 700],
-+		] as const) {
-+			for (const control of controls) {
-+				control.className = className;
-+			}
-+			assertWeight(controls, expected);
-+		}
-+		for (const control of controls) {
-+			control.fontWeight = '100';
-+		}
-+		assertWeight(controls, 200);
-+	});
-+}
-+
-+export function test_variable_font_inheritance_and_retained_updates() {
-+	withControls((controls, parent) => {
-+		const natives = controls.map((control) => control.ios);
-+		parent.className = 'bold';
-+		for (const control of controls) {
-+			control.className = 'semibold';
-+		}
-+		assertWeight(controls, 600);
-+		for (const control of controls) {
-+			control.className = 'medium';
-+		}
-+		assertWeight(controls, 500);
-+		for (const control of controls) {
-+			control.className = '';
-+		}
-+		assertWeight(controls, 700);
-+		parent.className = '';
-+		assertWeight(controls, 400);
-+		for (const control of controls) {
-+			control.fontFamily = 'Courier';
-+			TKUnit.assertEqual(nativeFont(control).familyName, 'Courier');
-+			TKUnit.assertEqual(coordinate(nativeFont(control)), undefined);
-+			control.fontFamily = 'SN Pro';
-+		}
-+		assertWeight(controls, 400);
-+		controls.forEach((control, index) => TKUnit.assertEqual(control.ios, natives[index]));
-+	});
-+}
-+
-+export function test_variable_font_explicit_axis_precedence_and_removal() {
-+	withControls((controls) => {
-+		for (const control of controls) {
-+			control.className = 'bold';
-+			control.style.fontVariationSettings = [{ axis: 'wght', value: 550 }];
-+		}
-+		assertWeight(controls, 550);
-+		for (const control of controls) {
-+			control.className = 'medium';
-+		}
-+		assertWeight(controls, 550);
-+		for (const control of controls) {
-+			control.style.fontVariationSettings = null;
-+		}
-+		assertWeight(controls, 500);
-+	});
-+
-+	const font = new Font('SN Pro', 24, 'normal', '700', 1.5, [{ axis: 'wght', value: 550 }]);
-+	const resolved = font.getUIFont(UIFont.systemFontOfSize(17));
-+	TKUnit.assertAreClose(coordinate(resolved), 550, 0.5);
-+	TKUnit.assertAreClose(resolved.pointSize, 36, 0.5);
-+	TKUnit.assertEqual(font.fontVariationSettings.length, 1);
-+	const derived = font.withFontVariationSettings(null);
-+	TKUnit.assertAreClose(coordinate(derived.getUIFont(UIFont.systemFontOfSize(17))), 700, 0.5);
-+	TKUnit.assertNull(derived.fontVariationSettings);
-+}
-+
-+export function test_variable_font_partial_settings_on_multi_axis_font() {
-+	const plain = new Font(undefined, 17).getUIFont(UIFont.systemFontOfSize(17))
-```
-
-**File**: `packages/core/ui/styling/font-common.spec.ts` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+import { getNumericFontWeight } from './font-common';
-+
-+describe('getNumericFontWeight', () => {
-+	it.each([
-+		[undefined, 400],
-+		[null, 400],
-+		['normal', 400],
-+		['bold', 700],
-+		['600', 600],
-+		[300, 300],
-+		['heavy', 400],
-+		[Number.NaN, 400],
-+	])('maps %j to %d', (weight, expected) => {
-+		expect(getNumericFontWeight(weight as any)).toBe(expected);
-+	});
-+});
-```
-
-**File**: `packages/core/ui/styling/font-common.ts` (modified, +11/-0)
-```diff
-@@ -143,6 +143,17 @@ export function isFontWeightBold(fontWeight: FontWeightType): boolean {
- 	return fontWeight === FontWeight.SEMI_BOLD || fontWeight === FontWeight.BOLD || fontWeight === '700' || fontWeight === FontWeight.EXTRA_BOLD || fontWeight === FontWeight.BLACK;
- }
- 
-+export function getNumericFontWeight(fontWeight: FontWeightType): number {
-+	if (fontWeight == null || fontWeight === FontWeight.NORMAL) {
-+		return 400;
-+	}
-+	if (fontWeight === FontWeight.BOLD) {
-+		return 700;
-+	}
-+	const value = typeof fontWeight === 'number' ? fontWeight : parseInt(fontWeight);
-+	return Number.isFinite(value) ? value : 400;
-+}
-+
- export namespace genericFontFamilies {
- 	export const serif = 'serif';
- 	export const sansSerif = 'sans-serif';
-```
-
----
-
-### Incident Patch 3: `833c0a86` (2026-12-01)
-**Commit Message**: fix(core): reset border-color on an empty value (#11688)
-
-An empty or whitespace-only border-color value resets the four side colors like unsetValue instead of throwing.
-
-[skip ci]
-
-**File**: `packages/core/ui/styling/style-properties.spec.ts` (modified, +13/-0)
-```diff
-@@ -27,6 +27,19 @@ describe('border-color shorthand', () => {
- 		expect(label.style.borderLeftColor).toEqual(new Color('color-mix(in srgb, red 35%, blue)'));
+ describe('NativeClass transformer helper', () => {
+ 	it('removes @NativeClass and emits ES5 for decorated classes', () => {
+ 		const res = transformNativeClassSource(SAMPLE_TS, '/app/src/sample.ts');
+@@ -159,6 +164,39 @@ export class BetaImpl extends NSObject { b() { return 2 } }
+ 		}
  	});
  
-+	it.each(['', '   '])('resets the colors on %j', (value) => {
-+		const label = new Label();
-+		label.style.borderColor = 'red' as any;
-+
-+		expect(() => {
-+			label.style.borderColor = value as any;
-+		}).not.toThrow();
-+		expect(label.style.borderTopColor).toBeUndefined();
-+		expect(label.style.borderRightColor).toBeUndefined();
-+		expect(label.style.borderBottomColor).toBeUndefined();
-+		expect(label.style.borderLeftColor).toBeUndefined();
++	it('keeps a statement without semicolon apart from the downleveled class', () => {
++		const res = transformNativeClassSource(`const a = 1\n@NativeClass()\nclass Foo extends NSObject {}\n`, '/app/src/no-semicolon.ts');
++		expect(res).toBeTruthy();
++		const code = res!.code;
++		expect(syntaxErrors(code)).toEqual([]);
++		expect(code).toMatch(/const a = 1\s*\n\s*var Foo = /);
 +	});
 +
- 	it('still accepts comma-separated colors', () => {
- 		const label = new Label();
- 		label.style.borderColor = 'red,blue' as any;
++	it('downlevels a native class nested inside another native class', () => {
++		const NESTED_NATIVE_TS = `
++@NativeClass()
++class Outer extends NSObject {
++	make() {
++		@NativeClass()
++		class Inner extends NSObject {
++			get value() {
++				return 1;
++			}
++		}
++		return Inner;
++	}
++}
++`;
++		const res = transformNativeClassSource(NESTED_NATIVE_TS, '/app/src/nested-native.ts');
++		expect(res).toBeTruthy();
++		const code = res!.code;
++		expect(syntaxErrors(code)).toEqual([]);
++		expect(code).toMatch(/var Outer = /);
++		expect(code).toMatch(/var Inner = /);
++		expect(code).not.toMatch(/^\s*class /m);
++		expect(code).toMatch(/"value"[\s\S]*?enumerable: true/);
++	});
++
+ 	it('returns null for sources without @NativeClass', () => {
+ 		const res = transformNativeClassSource(NO_DECORATOR_TS, '/app/src/none.ts');
+ 		expect(res).toBeNull();
 ```
 
-**File**: `packages/core/ui/styling/style-properties.ts` (modified, +5/-0)
+**File**: `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts` (modified, +32/-0)
 ```diff
-@@ -764,6 +764,11 @@ const borderColorProperty = new ShorthandProperty<Style, string | Color>({
+@@ -91,4 +91,36 @@ class Foo extends NSObject {}
+ 		expect(errors).toEqual([]);
+ 		expect(output).toMatch(/const a = 1\s*\n\s*var /);
+ 	});
++
++	it('downlevels a native class nested inside another native class', async () => {
++		const input = `/*__NativeClass__*/
++class Outer extends NSObject {
++	make() {
++		/*__NativeClass__*/
++		class Inner extends NSObject {
++			get value() {
++				return 1;
++			}
++		}
++		return Inner;
++	}
++}
++`;
++		const output = await new Promise<string>((resolve) =>
++			downlevelLoader.call(createDownlevelContext(resolve), input),
++		);
++		const { diagnostics } = ts.transpileModule(output, {
++			fileName: '/check.js',
++			reportDiagnostics: true,
++		});
++		const errors = diagnostics.map((d) =>
++			ts.flattenDiagnosticMessageText(d.messageText, '\n'),
++		);
++		expect(errors).toEqual([]);
++		expect(output).toMatch(/var Outer = /);
++		expect(output).toMatch(/var Inner = /);
++		expect(output).not.toMatch(/^\s*class /m);
++		expect(output).not.toContain('/*__NativeClass__*/');
++		expect(output).toMatch(/"value"[\s\S]*?enumerable: true/);
++	});
+ });
+```
+
+**File**: `packages/webpack5/src/loaders/native-class-downlevel-loader/index.ts` (modified, +3/-17)
+```diff
+@@ -38,7 +38,7 @@ function downlevelClass(
+ 	snippet: string,
+ ): DownleveledClass {
+ 	// strip marker ONLY, preserve surrounding newline to avoid commenting out the next line
+-	const stripped = snippet.replace(/\/\*__NativeClass__\*\//m, '');
++	const stripped = snippet.replace(/\/\*__NativeClass__\*\//g, '');
+ 	const transpileResult = ts.transpileModule(stripped, {
+ 		compilerOptions: {
+ 			module: ts.ModuleKind.ESNext,
+@@ -308,6 +308,8 @@ export default function nativeClassDownlevelLoader(
+ 			const leading = content.slice(fullStart, start);
+ 			if (/\/\*__NativeClass__\*\//.test(leading)) {
+ 				candidates.push({ start, fullStart, end: node.end });
++				// Downleveling the outer class also downlevels any marked class inside it.
++				return;
+ 			}
  		}
- 	},
- 	converter: function (value) {
-+		// unresolved bindings arrive as empty or blank strings
-+		if (typeof value === 'string' && value.trim() === '') {
-+			value = unsetValue;
+ 		ts.forEachChild(node, checkNode);
+@@ -321,22 +323,6 @@ export default function nativeClassDownlevelLoader(
+ 	}
+ 
+ 	candidates.sort((a, b) => a.fullStart - b.fullStart);
+-	const nested = candidates.some(
+-		(candidate, i) => i > 0 && candidate.fullStart < candidates[i - 1].end,
+-	);
+-	if (nested) {
+-		// Replace from last to first to keep indices valid; no map for nested classes.
+-		let output = content;
+-		for (const candidate of [...candidates].reverse()) {
+-			const { code } = downlevelClass(this, snippetFor(output, candidate));
+-			output =
+-				output.slice(0, candidate.fullStart) +
+-				code +
+-				output.slice(candidate.end);
+-		}
+-		this.callback(null, output, map);
+-		return;
+-	}
+ 
+ 	const callback = this.async();
+ 	const generator = new SourceMapGenerator({ file: this.resourcePath });
+```
+
+---
+
+### Incident Patch 2: `327e227c` (2026-12-02)
+**Commit Message**: fix(core): support stickyHeaderTemplate as an XML element template (#11722)
+
+Register `stickyHeaderTemplate` in `Builder.knownTemplates` so the
+`<ListView.stickyHeaderTemplate>` element form is compiled into a template
+function.
+
+Also adds a sectioned ListView example to apps/ui and automated tests
+covering the XML element form and function templates binding section data.
+
+Closes #11697
+
+**File**: `apps/automated/src/ui/list-view/list-view-tests.ts` (modified, +40/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import * as TKUnit from '../../tk-unit';
+ import * as helper from '../../ui-helper';
+ import { UITest } from '../../ui-test';
+-import { isAndroid, Page, View, KeyedTemplate, Utils, Observable, EventData, ObservableArray, Label, Application, ListView, ItemEventData, StackLayout } from '@nativescript/core';
++import { isAndroid, Page, View, KeyedTemplate, Utils, Observable, EventData, ObservableArray, Label, Application, ListView, ItemEventData, StackLayout, Builder } from '@nativescript/core';
+ import { MyButton, MyStackLayout } from '../layouts/layout-helper';
+ 
+ // >> article-item-tap
+@@ -872,6 +872,45 @@ export class ListViewTest extends UITest<ListView> {
+ 		}
+ 	}
+ 
++	public test_stickyHeaderTemplate_xml_element_form_is_a_template() {
++		const listView = <ListView>Builder.parse(`<ListView><ListView.stickyHeaderTemplate><Label text="{{ title }}" /></ListView.stickyHeaderTemplate></ListView>`);
++
++		TKUnit.assert(Utils.isFunction(listView.stickyHeaderTemplate), 'stickyHeaderTemplate element form should produce a template function');
++	}
++
++	public test_stickyHeader_function_template_binds_section() {
++		this.setUp();
++
++		const listView = this.testView;
++		listView.sectioned = true;
++		listView.stickyHeader = true;
++		listView.stickyHeaderTemplate = () => {
++			const lbl = new Label();
++			lbl.bind({ sourceProperty: 'title', targetProperty: 'text' });
++
++			return lbl;
++		};
++		listView.items = [
++			{ title: 'First', items: ['a', 'b'] },
++			{ title: 'Second', items: ['c'] },
++		];
++
++		this.waitUntilTestElementIsLoaded();
++		this.waitUntilTestElementLayoutIsValid();
++
++		let text: string;
++		if (isAndroid) {
++			TKUnit.waitUntilReady(() => !!(<any>listView)._stickyHeaderView);
++			text = this.getStickyHeaderTextAndroid(listView);
++		} else {
++			const table = <UITableView>listView.ios;
++			const header = (<any>table.delegate).tableViewViewForHeaderInSection(table, 0);
++			text = this.getTextFromNativeHeaderForSection(listView, header);
 +		}
 +
- 		if (typeof value === 'string') {
- 			const colors = parseBorderColorPositioning(value);
++		TKUnit.assertEqual(text, 'First', 'sticky header built from a function template binds section data');
++	}
++
+ 	public test_stickyHeader_Android_padding_after_garbage_collection() {
+ 		if (!isAndroid) {
+ 			return;
+```
+
+**File**: `apps/ui/src/list-view/main-page.ts` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ export function loadExamples() {
+ 	examples.set('list-view-templates', 'list-view/list-view-page');
+ 	examples.set('images-template', 'list-view/images-template-page');
+ 	examples.set('dynamic-templates', 'list-view/dynamic-templates-page');
++	examples.set('sectioned-listview', 'list-view/sectioned-listview-page');
+ 	examples.set('bindings', 'list-view/listview-binding-page');
+ 	examples.set('listview-bg-separator-color', 'list-view/listview-bg-separator-color-page');
+ 	examples.set('csslv', 'list-view/csslv-page');
+```
+
+**File**: `apps/ui/src/list-view/sectioned-listview-page.ts` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import { Page } from '@nativescript/core/ui/page';
++import { ItemEventData, ListView } from '@nativescript/core/ui/list-view';
++import { Item } from './main-view-model';
++
++export function pageLoaded(args) {
++	const page = <Page>args.object;
++	page.bindingContext = {
++		sections: createSections(),
++	};
++}
++
++function createSections() {
++	const sections = [];
++	let id = 0;
++	for (let s = 0; s < 10; s++) {
++		const items: Item[] = [];
++		for (let i = 0; i < 8; i++) {
++			items.push(new Item('Item', id++, i));
++		}
++		sections.push({ title: `Section ${s + 1}`, items });
++	}
++
++	return sections;
++}
++
++export function onItemTap(args: ItemEventData) {
++	const item = args.view?.bindingContext;
++	if (!(item instanceof Item)) {
++		return;
++	}
++
++	item.age = item.age + 1;
++	(<ListView>args.object).refresh();
++}
+```
+
+**File**: `apps/ui/src/list-view/sectioned-listview-page.xml` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++<Page loaded="pageLoaded">
++    <ListView id="lv-sections" items="{{ sections }}" sectioned="true" stickyHeader="true" stickyHeaderHeight="36"
++        itemTemplateSelector="age % 2 === 0 ? 'green':'red'" itemTap="onItemTap">
++        <ListView.stickyHeaderTemplate>
++            <Label text="{{ title }}" backgroundColor="#333" color="white" fontWeight="bold" padding="8 12"/>
++        </ListView.stickyHeaderTemplate>
++        <ListView.itemTemplates>
++            <template key="red">
++                <Label text="{{ name + ' ' + id + ' (age ' + age + ')' }}" style.backgroundColor="red"/>
++            </template>
++            <template key="green">
++                <Label text="{{ name + ' ' + id + ' (age ' + age + ')' }}" style.backgroundColor="green"/>
++            </template>
++        </ListView.itemTemplates>
++    </ListView>
++</Page>
+```
+
+**File**: `packages/core/ui/builder/index.ts` (modified, +1/-1)
+```diff
+@@ -55,7 +55,7 @@ export class Builder {
+ 	/**
+ 	 * UI plugin developers can add to these to define their own custom types if needed
+ 	 */
+-	static knownTemplates: Set<string> = new Set(['itemTemplate']);
++	static knownTemplates: Set<string> = new Set(['itemTemplate', 'stickyHeaderTemplate']);
+ 	static knownMultiTemplates: Set<string> = new Set(['itemTemplates']);
+ 	static knownCollections: Set<string> = new Set(['items', 'spans', 'actionItems']);
  
+```
+
+**File**: `packages/core/ui/list-view/index.android.ts` (modified, +4/-37)
+```diff
+@@ -1,6 +1,6 @@
+ import { ItemEventData, ItemsSource, SearchEventData } from '.';
+ import { ListViewBase, separatorColorProperty, itemTemplatesProperty, stickyHeaderProperty, stickyHeaderTemplateProperty, stickyHeaderHeightProperty, sectionedProperty, showSearchProperty } from './list-view-common';
+-import { View, KeyedTemplate } from '../core/view';
++import { View, KeyedTemplate, type Template } from '../core/view';
+ import { PercentLength } from '../styling/length-shared';
+ import { unsetValue } from '../core/properties/property-shared';
+ import { CoreTypes } from '../../core-types';
+@@ -11,8 +11,6 @@ import { ProxyViewContainer } from '../proxy-view-container';
+ import { LayoutBase } from '../layouts/layout-base';
+ import { profile } from '../../profiling';
+ import { Trace } from '../../trace';
+-import { Builder } from '../builder';
+-import { Label } from '../label';
+ 
+ export * from './list-view-common';
+ 
+@@ -348,22 +346,7 @@ export class ListView extends ListViewBase {
+ 			return; // Already created
+ 		}
+ 
+-		// Create header view using the same template as section headers
+-		if (typeof this.stickyHeaderTemplate === 'string') {
+-			try {
+-				this._stickyHeaderView = Builder.parse(this.stickyHeaderTemplate, this);
+-			} catch (error) {
+-				// Fallback to simple label
+-				this._stickyHeaderView = new Label();
+-				(this._stickyHeaderView as Label).text = 'Header Error';
+-			}
+-		}
+-
+-		if (!this._stickyHeaderView) {
+-			// Default header
+-			this._stickyHeaderView = new Label();
+-			(this._stickyHeaderView as Label).text = 'Section 0';
+-		}
++		this._stickyHeaderView = this._resolveStickyHeaderView(0);
+ 
+ 		// Set initial binding context (section 0)
+ 		this._updateStickyHeader(0);
+@@ -638,7 +621,7 @@ export class ListView extends ListViewBase {
+ 		}
+ 	}
+ 
+-	[stickyHeaderTemplateProperty.setNative](value: string) {
++	[stickyHeaderTemplateProperty.setNative](value: string | Template) {
+ 		// Refresh adapter when template changes
+ 		if (this.nativeViewProtected && this.nativeViewProtected.getAdapter()) {
+ 			this.nativeViewProtected.setAdapter(new ListViewAdapterClass(this));
+@@ -1079,23 +1062,7 @@ function ensureListViewAdapterClass() {
+ 
+ 			// Create new header view if we can't reuse
+ 			if (!headerView) {
+-				if (this.owner.stickyHeaderTemplate) {
+-					if (typeof this.owner.stickyHeaderTemplate === 'string') {
+-						try {
+-							headerView = Builder.parse(this.owner.stickyHeaderTemplate, this.owner);
+-						} catch (error) {
+-							// Fallback to simple label
+-							headerView = new Label();
+-							(headerView as Label).text = 'Header Error';
+-						}
+-					}
+-				}
+-
+-				if (!headerView) {
+-					// Default header
+-					headerView = new Label();
+-					(headerView as Label).text = `Section ${section}`;
+-				}
++				headerView = this.owner._resolveStickyHeaderView(section);
+ 
+ 				// Add to parent and get native view
+ 				if (!headerView.parent) {
+```
+
+**File**: `packages/core/ui/list-view/index.ios.ts` (modified, +1/-62)
+```diff
+@@ -12,9 +12,6 @@ import { StackLayout } from '../layouts/stack-layout';
+ import { ProxyViewContainer } from '../proxy-view-container';
+ import { profile } from '../../profiling';
+ import { Trace } from '../../trace';
+-import { Builder } from '../builder';
+-import { Label } from '../label';
+-import { isFunction } from '../../utils/types';
+ 
+ export * from './list-view-common';
+ 
+@@ -459,7 +456,6 @@ export class ListView extends ListViewBase {
+ 	private _map: Map<ListViewCell, ItemView>;
+ 	private _headerMap: Map<ListViewHeaderCell, View>;
+ 	private _preparingHeader: boolean;
+-	private _headerTemplateCache: View;
+ 	private _searchController: UISearchController;
+ 	private _searchDelegate: UISearchResultsUpdatingImpl;
+ 	_isSearchActive: boolean = false;
+@@ -962,16 +958,7 @@ export class ListView extends ListViewBase {
+ 			this._preparingHeader = true;
+ 			let view: View = headerCell.view;
+ 			if (!view) {
+-				view = this._getHeaderTemplate();
+-				if (!view) {
+-					if (Trace.isEnabled()) {
+-						Trace.write(`ListView: Failed to create header view for section ${section}`, Trace.categories.Debug);
+-					}
+-					// Create a fallback view
+-					const lbl = new Label();
+-					lbl.text = `Section ${section}`;
+-					view = lbl;
+-				}
++				view = this._resolveStickyHeaderView(section);
+ 			}
+ 
+ 			// Handle header cell reuse
+@@ -1050,52 +1037,6 @@ export class ListView extends ListViewBase {
+ 		return 44;
+ 	}
+ 
+-	private _getHeaderTemplate(): View {
+-		if (this.stickyHeaderTemplate) {
+-			if (__UI_USE_EXTERNAL_RENDERER__) {
+-				if (isFunction(this.stickyHeaderTemplate)) {
+-					return (<Template>this.stickyHeaderTemplate)();
+-				}
+-			} else {
+-				if (typeof this.stickyHeaderTemplate === 'string') {
+-					try {
+-						const parsed = Builder.parse(this.stickyHeaderTemplate, this);
+-						if (!parsed) {
+-							// Create a simple fallback
+-							const fallbackLabel = new Label();
+-							fallbackLabel.text = 'Parse Failed';
+-							return fallbackLabel;
+-						}
+-						return parsed;
+-					} catch (error) {
+-						if (Trace.isEnabled()) {
+-							Trace.write(`ListView: Template parsing error: ${error}`, Trace.categories.Debug);
+-						}
+-						// Create a simple fallback
+-						const errorLabel = new Label();
+-						errorLabel.text = 'Template Error';
+-						return errorLabel;
+-					}
+-				} else {
+-					const view = (<Template>this.stickyHeaderTemplate)();
+-					if (Trace.isEnabled()) {
+-						Trace.write(`ListView: Created header view from template function: ${!!view} (type: ${view?.constructor?.name})`, Trace.categories.Debug);
+-					}
+-					return view;
+-				}
+-			}
+-		}
+-
+-		if (Trace.isEnabled()) {
+-			Trace.write(`ListView: No sticky header template, creating default`, Trace.categories.Debug);
+-		}
+-
+-		// Return a default header if no template is provided
+-		const lbl = new Label();
+-		lbl.text = 'Default Header';
+-		return lbl;
+-	}
+-
+ 	public _removeHeaderContainer(headerCell: ListViewHeaderCell): void {
+ 		const view: View = headerCell.view;
+ 		const root = view.parent instanceof ListView ? view : view.parent;
+@@ -1166,8 +1107,6 @@ export class ListView extends ListViewBase {
+ 		if (Trace.isEnabled()) {
+ 			Trace.write(`ListView: stickyHeaderTemplate set: ${typeof value} ${value ? '(has value)' : '(null)'}`, Trace.categories.Debug);
+ 		}
+-		// Clear any cached template
+-		this._headerTemplateCache = null;
+ 		// Immediately refresh to apply changes
+ 		if (this.isLoaded) {
+ 			this.refresh();
+```
+
+**File**: `packages/core/ui/list-view/list-view-common.ts` (modified, +26/-0)
+```diff
+@@ -225,6 +225,32 @@ export abstract class ListViewBase extends ContainerView implements ListViewDefi
+ 		return lbl;
+ 	}
+ 
++	public _resolveStickyHeaderView(section: number): View {
++		const template = this.stickyHeaderTemplate;
++		let view: View;
++		try {
++			if (__UI_USE_EXTERNAL_RENDERER__) {
++				if (isFunction(template)) {
++					view = (<Template>template)();
++				}
++			} else if (template) {
++				view = Builder.parse(template, this);
++			}
++		} catch (error) {
++			if (Trace.isEnabled()) {
++				Trace.write(`ListView: sticky header template error: ${error}`, Trace.categories.Debug);
++			}
++		}
++
++		if (!view) {
++			const lbl = new Label();
++			lbl.text = `Section ${section}`;
++			view = lbl;
++		}
++
++		return view;
++	}
++
+ 	public _onItemsChanged(args: ChangedData<any>) {
+ 		this.refresh();
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11723** (2026-12-02): chore: declare the MIT license in every published package (@NathanWalker)
+- **PR #11722** (2026-12-02): fix(core): support stickyHeaderTemplate as an XML element template (@liuy97)
 - **PR #11721** (closed): chore(deps-dev): bump postcss from 8.5.6 to 8.5.34 (@dependabot[bot])
 - **PR #11720** (closed): chore(deps-dev): bump @angular/compiler-cli from 22.2.3 to 22.3.0 (@dependabot[bot])
 - **PR #11719** (closed): chore(deps): bump @valor/nativescript-websockets from 2.0.3 to 2.0.4 (@dependabot[bot])
 - **PR #11718** (closed): chore(deps-dev): bump nativescript from 9.1.0-alpha.17 to 9.1.2 (@dependabot[bot])
-- **PR #11717** (closed): chore(deps-dev): bump @nx/node from 24.0.7 to 24.1.0 (@dependabot[bot])
-- **PR #11716** (closed): chore(deps-dev): bump @nativescript/visionos from 9.0.1 to 9.1.1 in /apps/toolbox (@dependabot[bot])
 
 ---
 
@@ -1456,31 +1523,34 @@ An empty or whitespace-only border-color value resets the four side colors like 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump step-security/harden-runner from 2.22.3 to 2.23.0
+## X. webpack,vite): downlevel nested native classes and keep them on their own line
 
 **RULE**:
-When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/vite/helpers/nativeclass-transform.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `debc1665`: deps): bump step-security/harden-runner from 2.22.3 to 2.23.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5da6e21`: webpack,vite): downlevel nested native classes and keep them on their own line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vite/helpers/nativeclass-transform.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+					// transpileModule drops the leading newline; keep statements apart.
+					edits.push({ start: fullStart, end: node.end, text: `\n${cleaned}` });
+					// Downleveling the outer class also downlevels any marked class inside it.
+					return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+					edits.push({ start: fullStart, end: node.end, text: cleaned });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `debc1665` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5da6e21` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
