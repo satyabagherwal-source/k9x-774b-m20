@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T01:18:36.232Z",
+  "last_updated": "2026-12-04T01:28:28.120Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -10011,8 +10011,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "77985b65f0c86f1ea22cce7b6776bd6b441214d6880f1b5275ad3d9d5c286be4",
-      "created_at": "2026-12-04T00:18:07.129Z"
+      "content_hash": "716049f0dee755e494fa15047b40166a30c69dbe8430b29d5eb4fae6f708d80b",
+      "created_at": "2026-12-04T01:28:28.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14649,8 +14649,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "8e6a8fcbb49cb47479068143ea88166ba7a3648d360551e6a3450f6f3602b380",
-      "created_at": "2026-12-01T18:52:45.687Z"
+      "content_hash": "ebb97fa87211a937c6804e5342abcb7eb575906f92a50a337b4e5ed9a6e0fd6c",
+      "created_at": "2026-12-04T01:28:22.849Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -14709,8 +14709,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "1d77d2b95998baeda8b1efb9c20dae9e9b27a2b7ac44613ea23534daff7ade15",
-      "created_at": "2026-12-01T18:53:28.058Z"
+      "content_hash": "7ee54cf19f8ae67bcc7f55b737258a56e071e463cfcd0e9dfc3ffb39f3a98150",
+      "created_at": "2026-12-04T01:28:27.097Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -21860,8 +21860,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "a1705c9c721056e7890853076a2f0fbd18aa070fecb6bcb35beaa3d0ce0f6b60",
-      "created_at": "2026-11-29T04:43:28.085Z"
+      "content_hash": "489416586048cb765f5db5dfd0e3ffdf049599cdb163c135e8390aa2eb159937",
+      "created_at": "2026-12-04T01:28:14.436Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -21911,8 +21911,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "ce959228b17bdea0a86f1d1cfd60efd31a67e7eb9bfc53e68ec9a47b41e0e4b5",
-      "created_at": "2026-11-29T04:43:48.236Z"
+      "content_hash": "b86224ae91db62bf80d3f2dd867e756a367ff4af1d6136e1938bf8c732571208",
+      "created_at": "2026-12-04T01:28:26.227Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",

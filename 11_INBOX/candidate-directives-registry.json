@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:18:35.974Z",
+  "last_updated": "2026-12-04T01:28:27.905Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-J599",
+      "id": "CD-1M9Q",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-J599-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1M9Q-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -103818,6 +103818,35 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7BA030-ssh-tailssh-add-pure-ml-dsa-44-host-key-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-1LGP",
+      "directive_title": "android-share test: wait for what each check expects instead of a fixed number o",
+      "source_repo": "keybase-client-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1LGP-android-share-test-wait-for-what-each-check-expects-instead-of-a-fixed-number-o.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-763F83",
+      "directive_title": "android-share test: wait for what each check expects instead of a fixed number o",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keybase-client",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-763F83-android-share-test-wait-for-what-each-ch.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-F9E3E6",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F9E3E6-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-04"
     }
   ]

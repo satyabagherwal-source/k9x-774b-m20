@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:18:30.220Z",
-  "total_cycles_completed": 15070,
-  "total_learnings_persisted": 15070,
-  "total_rules_promoted": 13164,
+  "last_updated": "2026-12-04T01:28:22.315Z",
+  "total_cycles_completed": 15072,
+  "total_learnings_persisted": 15072,
+  "total_rules_promoted": 13165,
   "history": [
-    {
-      "timestamp": "2026-12-03T14:29:30.878Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T14:29:33.262Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T14:40:52.532Z",
       "repository": "tuist/tuist",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T01:28:14.178Z",
+      "repository": "LiquidAI/d1-2B",
+      "learningId": "learn-huggingface-liquidai-d1-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T01:28:22.315Z",
+      "repository": "keybase/client",
+      "learningId": "learn-github-keybase-client",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

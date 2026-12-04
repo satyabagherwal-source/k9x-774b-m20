@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T01:18:36.463Z",
+  "last_updated": "2026-12-04T01:28:28.335Z",
   "total_verified_learnings": 9208,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30109,
+  "total_items": 30111,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "77985b65f0c86f1ea22cce7b6776bd6b441214d6880f1b5275ad3d9d5c286be4",
+      "content_hash": "716049f0dee755e494fa15047b40166a30c69dbe8430b29d5eb4fae6f708d80b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:18:07.129Z"
+      "persisted_at": "2026-12-04T01:28:28.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8761fe686b99438f16644010d73bb641bc22ec49860f933dc21ff5f127fc5b82",
+      "content_hash": "87c034dba48ce0e77b52c2e09a67b89ab1010ec5ed87b174bb1664c396cfa12e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:18:07.402Z"
+      "persisted_at": "2026-12-04T01:28:28.335Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -227975,8 +227975,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "1f1cf0a1",
-      "content_hash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
+      "source_version": "a3ae8c3c",
+      "content_hash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -228009,6 +228009,11 @@
           "number": 11623,
           "title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12147,
+          "title": "android-share test: wait for what each check expects instead of a fixed number o",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228016,7 +228021,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:52:44.925Z",
+      "verified_at": "2026-12-04T01:28:22.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228058,10 +228063,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "1f1cf0a1",
-      "content_hash": "8e6a8fcbb49cb47479068143ea88166ba7a3648d360551e6a3450f6f3602b380",
+      "source_version": "a3ae8c3c",
+      "content_hash": "ebb97fa87211a937c6804e5342abcb7eb575906f92a50a337b4e5ed9a6e0fd6c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:52:45.687Z"
+      "persisted_at": "2026-12-04T01:28:22.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -228070,10 +228075,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "1f1cf0a1",
-      "content_hash": "acec697dbc77ecc0f2fecdfb38b0b4d37a8569aeafa79edc5d0b53f54ff88246",
+      "source_version": "a3ae8c3c",
+      "content_hash": "6ec95ffb5798795227f6d03b13c6cfcf21f5f2fa21875aa80769c7c074e848f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:52:45.899Z"
+      "persisted_at": "2026-12-04T01:28:23.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -228095,9 +228100,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d77d2b95998baeda8b1efb9c20dae9e9b27a2b7ac44613ea23534daff7ade15",
+      "content_hash": "7ee54cf19f8ae67bcc7f55b737258a56e071e463cfcd0e9dfc3ffb39f3a98150",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:53:28.058Z"
+      "persisted_at": "2026-12-04T01:28:27.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -228107,9 +228112,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fbda006bcd7fc1187f38f6a5cf2fa8e978f967d5aed3536e56610d72d83d05c",
+      "content_hash": "f277e22d268d540d3eaa1f451e8c40b52eb9c27c12f25131cd273fa2a7c05f36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:53:28.307Z"
+      "persisted_at": "2026-12-04T01:28:27.306Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -253956,7 +253961,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "27d569f9693427835331386af3f34ab881a4f86d7f497e13fd0249d4a1ee730b",
+      "content_hash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "promoted_rules": [],
@@ -253965,7 +253970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:43:27.557Z",
+      "verified_at": "2026-12-04T01:28:13.866Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253982,9 +253987,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "repository": "LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "a1705c9c721056e7890853076a2f0fbd18aa070fecb6bcb35beaa3d0ce0f6b60",
+      "content_hash": "489416586048cb765f5db5dfd0e3ffdf049599cdb163c135e8390aa2eb159937",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:43:28.085Z"
+      "persisted_at": "2026-12-04T01:28:14.436Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants",
@@ -253994,9 +253999,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce959228b17bdea0a86f1d1cfd60efd31a67e7eb9bfc53e68ec9a47b41e0e4b5",
+      "content_hash": "b86224ae91db62bf80d3f2dd867e756a367ff4af1d6136e1938bf8c732571208",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:43:48.236Z"
+      "persisted_at": "2026-12-04T01:28:26.227Z"
     },
     "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on": {
       "item_id": "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on",
@@ -367218,13 +367223,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J599-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1M9Q-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "085ca54055bb680f042daa20ea157f053cac52b1bd07667554d8b5304d649eae",
+      "content_hash": "aa70bc3041632249f63b95fe52277622d202be7d454de3e8e83321c988ed57b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:18:06.819Z"
+      "persisted_at": "2026-12-04T01:28:27.905Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -416965,6 +416970,32 @@
       "content_hash": "8b9d6e3b160a2abbec34ae3a4d471a0823d67f1dc95a73bc3472834a2ea243b1",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T01:18:30.519Z"
+    },
+    "rule-12147": {
+      "learning_id": "rule-12147",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12147,
+      "title": "android-share test: wait for what each check expects instead of a fixed number o",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "a3ae8c3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T01:28:22.017Z"
+    },
+    "candidate_directive-android-share-test-wait-for-what-each-check-expects-instead-of-a-fixed-number-o": {
+      "item_id": "candidate_directive-android-share-test-wait-for-what-each-check-expects-instead-of-a-fixed-number-o",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1LGP-android-share-test-wait-for-what-each-check-expects-instead-of-a-fixed-number-o.md",
+      "title": "android-share test: wait for what each check expects instead of a fixed number o",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "32eec12bf04f394c5b5f485ea77221523ea347b4fac9945fca0ea4e09489e490",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T01:28:26.857Z"
     }
   },
   "ai-builder-brain": {

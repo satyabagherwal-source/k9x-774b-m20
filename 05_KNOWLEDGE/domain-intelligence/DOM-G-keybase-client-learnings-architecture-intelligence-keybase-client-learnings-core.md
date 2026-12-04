@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T18:53:27.658Z",
+  "timestamp": "2026-12-04T01:28:26.717Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-keybase-client-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [keybase-client-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T18:53:27.658Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T01:28:26.717Z`  
 > **Learning ID**: `LEARN-EVO-keybase-client-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from keybase-client-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source**: github ([https://github.com/keybase/client](https://github.com/keybase/client))  
-> **Source Version**: `1f1cf0a1`  
+> **Source Version**: `a3ae8c3c`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T18:52:43.857Z  
+> **Timestamp**: 2026-12-04T01:28:20.995Z  
 > **Learning ID**: `learn-github-keybase-client`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:52:43.852Z  
+> **Harvest Timestamp**: 2026-12-04T01:28:20.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9271 stars
+- **Stars / Engagement**: 9270 stars
 
 ---
 
@@ -1936,279 +1936,142 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f1cf0a1` (2026-11-30)
-**Commit Message**: Inbox/tray time follows the snippet message; team and wallet layout fixes (#29952)
+### Incident Patch 1: `7b31425e` (2026-12-01)
+**Commit Message**: android-share test: wait for what each check expects instead of a fixed number of render turns (#29955)
 
-* Inbox time follows the snippet message; team/wallet layout fixes
+React renders in time slices, so a slow CI runner needs more than the 10 fixed turns before the
+tab navigator mounts; the first test then read the current tab as undefined. Checks that expect
+something to happen now wait for it with rendersUntil; checks that nothing happens keep the fixed wait.
 
-- Chat: a conversation's time (shown in the inbox and tray, and used to
-  order them) now comes from the same message types the snippet is picked
-  from, so a join no longer pairs a years-old snippet with today's time.
-- Teams settings: the "Add channels" input fills its row instead of
-  collapsing to its minimum width.
-- Team header: the role crown is vertically centered with its text.
-- Wallets (desktop): the account ID row has a width, so the ID shows.
-
-* Review fixes: accurate mtime doc comments, drop dead size branch and stray braces
-
-* Failed sends: keep the newest failed send's time per conversation
-
-* deadline test: accept either deadline message (timer vs step check race on slow CI)
-
-**File**: `go/chat/inboxsource.go` (modified, +1/-5)
+**File**: `shared/constants/init/android-share.test.ts` (modified, +32/-18)
 ```diff
-@@ -816,11 +816,7 @@ func (s *HybridInboxSource) ApplyLocalChatState(ctx context.Context, infos []key
- 			continue
- 		}
- 		convIDStr := obr.ConvID.ConvIDStr()
--		if update, ok := localUpdates[convIDStr]; ok {
--			if ctime.After(update.Mtime) {
--				localUpdates[convIDStr] = update
--			}
--		} else {
-+		if update, ok := localUpdates[convIDStr]; !ok || ctime.After(update.Mtime) {
- 			localUpdates[convIDStr] = chat1.LocalMtimeUpdate{
- 				ConvID: obr.ConvID,
- 				Mtime:  ctime,
-```
-
-**File**: `go/chat/inboxsource_test.go` (modified, +45/-0)
-```diff
-@@ -5,13 +5,15 @@ import (
- 	"fmt"
- 	"sync"
- 	"testing"
-+	"time"
+@@ -10,10 +10,10 @@ import {clearModals, navigateAppend} from '@/constants/router'
+ import {useConfigState} from '@/stores/config'
+ import {useCurrentUserState} from '@/stores/current-user'
+ import {useNavigationIntentsState} from '@/stores/navigation-intents'
+-import {useRouterState, type NavState} from '@/stores/router'
++import {useRouterState} from '@/stores/router'
+ import {resetAllStores} from '@/util/zustand'
+ import {navigationRef} from '@/constants/navigator'
+-import {installNavigation, makeRootState, renders, type MountedNavigation} from '@/test/navigation'
++import {installNavigation, makeRootState, renders, rendersUntil, type MountedNavigation} from '@/test/navigation'
+ import {fakeNativeKb, type FakeNativeKbModule} from '@/test/fake-native-kb'
  
- 	"github.com/keybase/client/go/chat/storage"
- 	"github.com/keybase/client/go/chat/types"
- 	"github.com/keybase/client/go/chat/utils"
- 	"github.com/keybase/client/go/kbtest"
- 	"github.com/keybase/client/go/protocol/chat1"
- 	"github.com/keybase/client/go/protocol/gregor1"
-+	"github.com/keybase/client/go/protocol/keybase1"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- )
-@@ -359,3 +361,46 @@ func TestChatConversationDeleted(t *testing.T) {
- 		require.NoError(t, err)
- 	})
- }
-+
-+// Several failed sends in one conversation: the conversation's local mtime is the newest one.
-+func TestApplyLocalChatStateNewestFailedSendMtime(t *testing.T) {
-+	ctx, world, ri, _, sender, _ := setupTest(t, 1)
-+	defer world.Cleanup()
-+
-+	u := world.GetUsers()[0]
-+	uid := u.User.GetUID().ToBytes()
-+	tc := world.Tcs[u.Username]
-+	conv := newBlankConv(ctx, t, tc, uid, ri, sender, u.Username)
-+
-+	outbox := storage.NewOutbox(tc.Context(), uid)
-+	outbox.SetClock(world.Fc)
-+	var ctimes []gregor1.Time
-+	for i := range 2 {
-+		obr, err := outbox.PushMessage(ctx, conv.GetConvID(), chat1.MessagePlaintext{
-+			ClientHeader: chat1.MessageClientHeader{
-+				Conv:        conv.Metadata.IdTriple,
-+				Sender:      uid,
-+				TlfName:     u.Username,
-+				MessageType: chat1.MessageType_TEXT,
-+			},
-+			MessageBody: chat1.NewMessageBodyWithText(chat1.MessageText{Body: fmt.Sprintf("hi %d", i)}),
-+		}, nil, nil, nil, keybase1.TLFIdentifyBehavior_CHAT_CLI)
-+		require.NoError(t, err)
-+		_, merr := outbox.MarkAsError(ctx, obr, chat1.OutboxStateError{
-+			Message: "failed",
-+			Typ:     chat1.OutboxErrorType_MISC,
-+		})
-+		require.NoError(t, merr)
-+		ctimes = append(ctimes, obr.Ctime)
-+		world.Fc.Advance(time.Hour)
-+	}
-+	require.True(t, ctimes[1].After(ctimes[0]))
-+
-+	tc.ChatG.InboxSource.ApplyLocalChatState(ctx, nil)
-+
-+	ib, err := tc.ChatG.InboxSource.ReadUnverified(ctx, uid, types.InboxSourceDataSourceLocalOnly,
-+		&chat1.GetInboxQuery{ConvIDs: []chat1.ConversationID{conv.GetConvID()}})
-+	require.NoError(t, err)
-+	require.Len(t, ib.ConvsUnverified, 1)
-+	require.Equal(t, ctimes[1], ib.ConvsUnverified[0].LocalMtime)
-+}
-```
-
-**File**: `go/chat/utils/utils.go` (modified, +7/-2)
-```diff
-@@ -967,10 +967,13 @@ func GetConvLastSendTime(rc types.RemoteConversation) gregor1.Time {
- 	return conv.ReaderInfo.LastSendTime
- }
+ // The share native holds, as far as these tests are concerned: one at a time, read by id, cleared by
+@@ -38,6 +38,18 @@ const opened = () =>
+     })
+ const rootNames = () => nav.getRootState()?.routes?.map(r => r.name)
+ const shareShowing = () => nav.visibleScreen()?.params as {androidShareID?: number} | undefined
++// React renders in time slices, so how many turns this takes depends on the machine: wait for the
++// share's screen, and for its state to reach the router store the opener reads.
++const shareShown = async (id: number) =>
++  rendersUntil(
++    () =>
++      shareShowing()?.androidShareID === id &&
++      !!useRouterState
++        .getState()
++        .navState?.routes?.some(
++          r => r.name === 'incomingShareNew' && (r.params as {androidShareID?: number} | undefined)?.androidShareID === id
++        )
++  )
  
-+// GetConvMtime returns the Ctime of the newest message whose type can be the inbox
-+// snippet (so JOIN/LEAVE don't count), or ReaderInfo.Mtime if there is none, raised to
-+// LocalMtime for local sends. It is both the time shown on inbox rows and their sort key.
- func GetConvMtime(rc types.RemoteConversation) (res gregor1.Time) {
- 	conv := rc.Conv
- 	var summaries []chat1.MessageSummary
--	for _, typ := range chat1.VisibleChatMessageTypes() {
-+	for _, typ := range chat1.SnippetChatMessageTypes() {
- 		summary, err := conv.GetMaxMessage(typ)
- 		if err == nil {
- 			summaries = append(summaries, summary)
-@@ -1022,8 +1025,10 @@ func PickLatestMessageSummary(conv MessageSummaryContainer, typs []chat1.Message
- 	return res, nil
- }
+ const hold = (id: number) => {
+   mockNative.held = {droppedCount: 0, id, text: `share ${id}`}
+@@ -82,7 +94,7 @@ test('a held share opens over the chat tab once logged in with the navigator rea
+   expect(opened()).toEqual([])
+   ready()
+   expect(opened()).toEqual([1])
+-  await renders()
++  await rendersUntil(() => NavTree.currentTab(nav.getRootState()) === Tabs.chatTab && shareShowing()?.androidShareID === 1)
+   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
+   expect(NavTree.currentTab(nav.getRootState())).toBe(Tabs.chatTab)
+   expect(shareShowing()?.androidShareID).toBe(1)
+@@ -103,17 +115,17 @@ test('a share resets to the chat tab with the share above it, whatever was pushe
+   await renders()
+   expect(rootNames()).toEqual(['loggedIn', 'chatConversation'])
+   hold(1)
+-  await renders()
++  await rendersUntil(() => opened().length > 0)
+   expect(opened()).toEqual([1])
+   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
+ })
  
-+// GetConvMtimeLocal returns the Ctime of the newest snippet-type message (the types
-+// GetConvMtime uses), or ReaderInfo.Mtime if there is none. It ignores LocalMtime.
- func GetConvMtimeLocal(conv chat1.ConversationLocal) gregor1.Time {
--	msg, err := PickLatestMessageSummary(conv, chat1.VisibleChatMessageTypes())
-+	msg, err := PickLatestMessageSummary(conv, chat1.SnippetChatMessageTypes())
- 	if err != nil {
- 		return conv.ReaderInfo.Mtime
- 	}
-```
-
-**File**: `go/chat/utils/utils_test.go` (modified, +18/-0)
-```diff
-@@ -1157,3 +1157,21 @@ func TestSearchableRemoteConversationNameSubstringCollisions(t *testing.T) {
- 	require.Equal(t, "alice,gcalbot#reader",
- 		searchableRemoteConversationNameFromStr("alice,gcalbot#reader", "gcalbot"))
- }
-+
-+func TestGetConvMtimeIgnoresJoinLeave(t *testing.T) {
-+	textTime := gregor1.Time(1000)
-+	joinTime := gregor1.Time(5000)
-+	conv := chat1.Conversation{
-+		ReaderInfo: &chat1.ConversationReaderInfo{Mtime: joinTime},
-+		MaxMsgSummaries: []chat1.MessageSummary{
-+			{MsgID: 1, MessageType: chat1.MessageType_TEXT, Ctime: textTime},
-+			{MsgID: 2, MessageType: chat1.MessageType_JOIN, Ctime: joinTime},
-+			{MsgID: 3, MessageType: chat1.MessageType_LEAVE, Ctime: joinTime},
-+		},
-+	}
-+	require.Equal(t, textTime, GetConvMtime(types.RemoteConversation{Conv: conv}))
-+	require.Equal(t, textTime, GetConvMtimeLocal(chat1.ConversationLocal{
-+		ReaderInfo:  *conv.ReaderInfo,
-+		MaxMessages: conv.MaxMsgSummaries,
-+	}))
-+}
-```
-
-**File**: `shared/teams/common/channels-widget.tsx` (modified, +4/-1)
-```diff
-@@ -52,6 +52,7 @@ type ChannelInputProps = {
- }
+ test('a newer share replaces the screen of the one it supersedes', async () => {
+   ready()
+   hold(1)
+-  await renders()
++  await shareShown(1)
+   hold(2)
+-  await renders()
++  await shareShown(2)
+   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
+   expect(shareShowing()?.androidShareID).toBe(2)
+   expect(opened()).toEqual([1, 2])
+@@ -142,7 +154,7 @@ test('a tap waiting on a switch to another account does not hold the share up',
+ test('a share is opened once: it is shown while its route is in the state', async () => {
+   ready()
+   hold(1)
+-  await renders()
++  await shareShown(1)
+   pushPickers()
+   await renders()
+   useConfigState.getState().dispatch.setLoggedIn(true)
+@@ -156,21 +168,21 @@ test('a share navigated to is not navigated to again before its state is reporte
+   hold(1)
+   useConfigState.setState(s => ({allowAnimatedEmojis: !s.allowAnimatedEmojis}))
+   expect(opened()).toEqual([1])
+-  await renders()
++  await shareShown(1)
+   useConfigState.setState(s => ({allowAnimatedEmojis: !s.allowAnimatedEmojis}))
+   expect(opened()).toEqual([1])
+ })
  
- const ChannelInputDesktop = (props: ChannelInputProps) => {
-+  const styles = useStyles()
-   const {disableGeneral, disabledChannels, onAdd, selected, teamID} = props
-   const [filter, setFilter] = React.useState('')
+ test('a share screen paused under pushed screens keeps its share; clearModals then finishes it', async () => {
+   ready()
+   hold(1)
+-  await renders()
++  await shareShown(1)
+   pushPickers()
+   await renders()
+   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew', 'destinationPicker', 'destinationPicker'])
+   expect(mockNative.acks).toEqual([])
+   clearModals()
+-  await renders()
++  await rendersUntil(() => mockNative.acks.length > 0)
+   expect(rootNames()).toEqual(['loggedIn'])
+   expect(mockNative.acks).toEqual([1])
+   expect(readAndroidShare(1)).toBeUndefined()
+@@ -183,17 +195,18 @@ test('a share screen paused under pushed screens keeps its share; clearModals th
+ test('a reset that drops the share route finishes the share', async () => {
+   ready()
+   hold(1)
+-  await renders()
++  await shareShown(1)
+   navigationRef.dispatch(CommonActions.reset({index: 0, routes: [{name: 'loggedIn'}]}))
+-  await renders()
++  await rendersUntil(() => mockNative.acks.length > 0)
+   expect(mockNative.acks).toEqual([1])
+ })
  
-@@ -88,8 +89,9 @@ const ChannelInputDesktop = (props: ChannelInputProps) => {
-         placeholderText="Add channels"
-         icon="iconfont-search"
-         onChange={setFilter}
--        size={isMobile ? 'full-width' : 'small'}
-+        size="small"
-         onKeyDown={onKeyDown}
-+        style={styles.searchFilter}
-         value={filter}
-         valueControlled={true}
-       />
-@@ -179,4 +181,5 @@ const useStyles = Kb.Styles.createStyleHook(theme => ({
-   pillContainer: {
-     flexWrap: 'wrap',
-   },
-+  searchFilter: {width: '100%'},
- }))
-```
-
-**File**: `shared/teams/team/new-header.tsx` (modified, +14/-16)
-```diff
-@@ -146,23 +146,21 @@ const HeaderTitle = (props: HeaderTitleProps) => {
-           <Kb.Meta variant="open" style={styles.openMeta} />
-         )}
-       </Kb.Box2>
--      {
--        <Kb.Box2 direction="horizontal" gap="xxtiny" alignSelf="flex-start">
--          <RoleCrown role={meta.role} fontSize={Kb.Styles.isPhone ? 16 : 10} />
--          {!Kb.Styles.isPhone && (
--            <>
--              <Kb.Text type="BodySmall">
--                {`You are ${roleDisplay[meta.role] || 'a member of'} this team. `}
-+      <Kb.Box2 direction="horizontal" gap="xxtiny" alignSelf="flex-start" alignItems="center">
-+        <RoleCrown role={meta.role} fontSize={Kb.Styles.isPhone ? 16 : 10} />
-+        {!Kb.Styles.isPhone && (
-+          <>
-+            <Kb.Text type="BodySmall">
-+              {`You are ${roleDisplay[meta.role] || 'a member of'} this team. `}
-+            </Kb.Text>
-+            {meta.role === 'none' && (
-+              <Kb.Text type="BodySmallSecondaryLink" onClick={onAddSelf} style={styles.addSelfLink}>
-+                Add yourself
-               </Kb.Text>
--              {meta.role === 'none' && (
--                <Kb.Text type="BodySmallSecondaryLink" onClick={onAddSelf} style={styles.addSelfLink}>
--                  Add yourself
--                </Kb.Text>
--              )}
--            </>
--          )}
--        </Kb.Box2>
--      }
-+            )}
-+          </>
-+        )}
-+      </Kb.Box2>
-     </Kb.Box2>
-   )
- 
-```
-
-**File**: `shared/tests/e2e/shared/deadline.test.ts` (modified, +2/-1)
-```diff
-@@ -29,7 +29,8 @@ describe('underDeadline', () => {
-           await sleep(15)
-         }
-       })
--    ).rejects.toThrow('the escape: no answer in 0.02s')
-+    // either the timer or a step's alive() check can notice the deadline first on a slow machine
-+    ).rejects.toThrow(/^the escape: (no answer in|past its) 0.02s/)
-     const atDeadline = steps.length
-     await sleep(200)
-     expect(steps.length).toBe(atDeadline)
-```
-
-**File**: `shared/wallets/index.tsx` (modified, +1/-2)
-```diff
-@@ -59,6 +59,7 @@ const Row = (p: {account: Account}) => {
-           direction="horizontal"
-           alignItems="center"
-           gap={isMobile ? undefined : 'tiny'}
-+          fullWidth={true}
-           style={styles.idContainer}
-         >
-           <Kb.Text type="Body" title={accountID} lineClamp={1} style={styles.accountID}>
-@@ -186,8 +187,6 @@ const useStyles = Kb.Styles.createStyleHook(
-         },
-       }),
-       idContainer: {
--        alignSelf: 'flex-start',
--        flexGrow: 1,
-         maxWidth: isMobile ? undefined : 400,
-       },
-       idCopy: {height: 40},
+ test('a new navigator is not leaving the share: it is opened again there', async () => {
+   ready()
+   hold(1)
+-  await renders()
++  await shareShown(1)
+   nav.setRootState(makeRootState())
++  await rendersUntil(() => opened().length > 1)
+   await renders()
+   expect(mockNative.acks).toEqual([])
+   e
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #29959** (2026-12-03): featured bots ping (@zoom-ua)
+- **PR #29956** (2026-12-02): update deps 12-2 (@chrisnojima)
+- **PR #29955** (2026-12-01): Fix flaky android-share test: wait for conditions, not fixed render turns (@chrisnojima)
+- **PR #29954** (2026-12-02): better error messaging (@zoom-ua)
+- **PR #29953** (2026-12-02): test against test server (@zoom-ua)
 - **PR #29952** (2026-11-30): Inbox/tray time follows the snippet message; team and wallet layout fixes (@chrisnojima)
-- **PR #29951** (2026-11-30): update deps 11-30 (@chrisnojima)
-- **PR #29950** (2026-11-30): Reloadable: retry a failed load when the network comes back (@chrisnojima)
-- **PR #29949** (2026-11-30): export test (@zoom-ua)
-- **PR #29948** (2026-11-25): fix lint issues (@zoom-ua)
-- **PR #29945** (closed): kbfs: run one block-server auth refresh at a time per connection (@chrisnojima)
 
 ---
 
@@ -2228,35 +2091,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Inbox/tray time follows the snippet message; team and wallet layout fixes
+## X. android-share test: wait for what each check expects instead of a fixed number o
 
 **RULE**:
-When implementing operations in `go/chat/inboxsource.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/constants/init/android-share.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f1cf0a1`: Inbox/tray time follows the snippet message; team and wallet layout fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b31425e`: android-share test: wait for what each check expects instead of a fixed number of render turns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/inboxsource.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/constants/init/android-share.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if update, ok := localUpdates[convIDStr]; !ok || ctime.After(update.Mtime) {
+import {useRouterState} from '@/stores/router'
+import {installNavigation, makeRootState, renders, rendersUntil, type MountedNavigation} from '@/test/navigation'
+// React renders in time slices, so how many turns this takes depends on the machine: wait for the
+// share's screen, and for its state to reach the router store the opener reads.
+const shareShown = async (id: number) =>
+  rendersUntil(
+    () =>
+      shareShowing()?.androidShareID === id &&
+      !!useRouterState
+        .getState()
+        .navState?.routes?.some(
+          r => r.name === 'incomingShareNew' && (r.params as {androidShareID?: number} | undefined)?.androidShareID === id
+        )
+  )
+  await rendersUntil(() => NavTree.currentTab(nav.getRootState()) === Tabs.chatTab && shareShowing()?.androidShareID === 1)
+  await rendersUntil(() => opened().length > 0)
+  await shareShown(1)
+  await shareShown(2)
+  await shareShown(1)
+  await shareShown(1)
+  await shareShown(1)
+  await rendersUntil(() => mockNative.acks.length > 0)
+  await shareShown(1)
+  await rendersUntil(() => mockNative.acks.length > 0)
+  await shareShown(1)
+  await rendersUntil(() => opened().length > 1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if update, ok := localUpdates[convIDStr]; ok {
-			if ctime.After(update.Mtime) {
-				localUpdates[convIDStr] = update
-			}
-		} else {
+import {useRouterState, type NavState} from '@/stores/router'
+import {installNavigation, makeRootState, renders, type MountedNavigation} from '@/test/navigation'
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f1cf0a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b31425e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

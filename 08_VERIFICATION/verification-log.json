@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-X2Y8",
-    "timestamp": "2026-12-02T13:01:26.192Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "df9b5f3b6f345b93402e1761459a92e1f9d8e375e7c02b959360157b2c6dd18f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-EA8I",
-    "timestamp": "2026-12-02T13:14:48.786Z",
-    "repository": "EL4CTEO/fast-anything",
-    "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-QKS0",
     "timestamp": "2026-12-02T13:24:22.320Z",
     "repository": "indexable-inc/blaze",
@@ -7492,6 +7462,36 @@
     "contentHash": "243118cac3b111e82b71f3f6c8c5e0d9a239b4c7a04607aadaf7cd3c2876b0ea",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-1BO6",
+    "timestamp": "2026-12-04T01:28:14.166Z",
+    "repository": "LiquidAI/d1-2B",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-1HY8",
+    "timestamp": "2026-12-04T01:28:22.304Z",
+    "repository": "keybase/client",
+    "learningId": "learn-github-keybase-client",
+    "contentHash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

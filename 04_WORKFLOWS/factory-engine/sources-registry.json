@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T01:18:33.732Z",
-    "lastVerified": "2026-12-04T01:18:33.732Z",
+    "lastChecked": "2026-12-04T01:28:25.774Z",
+    "lastVerified": "2026-12-04T01:28:25.774Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -210,9 +210,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T00:44:09.491Z",
+    "lastChecked": "2026-12-04T01:28:25.665Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T00:44:09.491Z"
+    "lastVerified": "2026-12-04T01:28:25.665Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -726,9 +726,9 @@
   "topoteretes-cognee": {
     "name": "cognee",
     "officialUrl": "https://github.com/topoteretes/cognee",
-    "lastChecked": "2026-12-03T04:25:11.522Z",
+    "lastChecked": "2026-12-04T01:28:23.422Z",
     "revisionIdentifier": "f63e43e4",
-    "lastVerified": "2026-12-03T04:25:11.522Z"
+    "lastVerified": "2026-12-04T01:28:23.422Z"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -2165,8 +2165,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T20:36:40.570Z",
-    "lastVerified": "2026-12-03T20:36:40.570Z",
+    "lastChecked": "2026-12-04T01:28:20.646Z",
+    "lastVerified": "2026-12-04T01:28:20.646Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2602,9 +2602,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-03T05:44:46.049Z",
+    "lastChecked": "2026-12-04T01:28:18.119Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-03T05:44:46.049Z"
+    "lastVerified": "2026-12-04T01:28:18.119Z"
   },
   "ontos-ai-knowhere": {
     "name": "knowhere",
@@ -3508,12 +3508,12 @@
     "officialUrl": "https://github.com/keybase/client",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T18:52:43.852Z",
-    "lastVerified": "2026-12-01T18:52:43.852Z",
+    "lastChecked": "2026-12-04T01:28:20.991Z",
+    "lastVerified": "2026-12-04T01:28:20.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-keybase-client",
-    "contentHash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
+    "contentHash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -3877,12 +3877,12 @@
     "lastVerified": "2026-12-03T12:57:22.675Z"
   },
   "svenstaro-miniserve": {
-    "name": "svenstaro/miniserve",
+    "name": "miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T22:26:14.793Z",
-    "lastVerified": "2026-12-02T22:26:14.793Z",
+    "lastChecked": "2026-12-04T01:28:10.587Z",
+    "lastVerified": "2026-12-04T01:28:10.587Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-svenstaro-miniserve",
@@ -3891,7 +3891,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e62a928e"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
     "name": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -13175,6 +13176,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
     "contentHash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-d1-2b": {
+    "name": "LiquidAI/d1-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T01:28:13.405Z",
+    "lastVerified": "2026-12-04T01:28:13.405Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

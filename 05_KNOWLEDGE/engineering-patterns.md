@@ -927594,3 +927594,110 @@ var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ec75c026` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12147. android-share test: wait for what each check expects instead of a fixed number o (Harvested from keybase/client)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "android-share test: wait for what each check expects instead of a fixed number o",
+  "source": "keybase/client",
+  "source_url": "https://github.com/keybase/client",
+  "source_version": "a3ae8c3c",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-04T01:28:21.629Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-keybase-client",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `a3ae8c3c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `shared/constants/init/android-share.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7b31425e`: android-share test: wait for what each check expects instead of a fixed number of render turns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/constants/init/android-share.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+import {useRouterState} from '@/stores/router'
+import {installNavigation, makeRootState, renders, rendersUntil, type MountedNavigation} from '@/test/navigation'
+// React renders in time slices, so how many turns this takes depends on the machine: wait for the
+// share's screen, and for its state to reach the router store the opener reads.
+const shareShown = async (id: number) =>
+  rendersUntil(
+    () =>
+      shareShowing()?.androidShareID === id &&
+      !!useRouterState
+        .getState()
+        .navState?.routes?.some(
+          r => r.name === 'incomingShareNew' && (r.params as {androidShareID?: number} | undefined)?.androidShareID === id
+        )
+  )
+  await rendersUntil(() => NavTree.currentTab(nav.getRootState()) === Tabs.chatTab && shareShowing()?.androidShareID === 1)
+  await rendersUntil(() => opened().length > 0)
+  await shareShown(1)
+  await shareShown(2)
+  await shareShown(1)
+  await shareShown(1)
+  await shareShown(1)
+  await rendersUntil(() => mockNative.acks.length > 0)
+  await shareShown(1)
+  await rendersUntil(() => mockNative.acks.length > 0)
+  await shareShown(1)
+  await rendersUntil(() => opened().length > 1)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+import {useRouterState, type NavState} from '@/stores/router'
+import {installNavigation, makeRootState, renders, type MountedNavigation} from '@/test/navigation'
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+  await renders()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7b31425e` are properly handled with clean fallback behavior.

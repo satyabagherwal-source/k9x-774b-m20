@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:18:36.668Z",
+  "last_updated": "2026-12-04T01:28:28.513Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T00:18:06.334Z",
+      "processed_at": "2026-12-04T01:28:27.521Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2413,7 +2413,7 @@
       "staged_for_review": 0
     },
     "keybase-client-learnings.md": {
-      "processed_at": "2026-12-01T18:53:27.387Z",
+      "processed_at": "2026-12-04T01:28:26.475Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2933,7 +2933,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-d1-2b-learnings.md": {
-      "processed_at": "2026-11-29T04:43:47.961Z",
+      "processed_at": "2026-12-04T01:28:25.927Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7485,
+  "total_dossiers_evaluated": 7488,
   "total_canonical_promoted": 704,
-  "total_staged_for_review": 5658
+  "total_staged_for_review": 5660
 }

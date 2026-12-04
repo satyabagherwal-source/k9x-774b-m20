@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T01:18:30.224Z",
+  "last_updated": "2026-12-04T01:28:22.318Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
-      "verified_at": "2026-12-01T18:52:45.214Z",
+      "content_hash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
+      "verified_at": "2026-12-04T01:28:22.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:52:45.214Z"
+      "last_updated": "2026-12-04T01:28:22.317Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",
@@ -17661,14 +17661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-2b",
-      "content_hash": "27d569f9693427835331386af3f34ab881a4f86d7f497e13fd0249d4a1ee730b",
-      "verified_at": "2026-11-29T04:43:27.850Z",
+      "content_hash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
+      "verified_at": "2026-12-04T01:28:14.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:43:27.850Z"
+      "last_updated": "2026-12-04T01:28:14.180Z"
     },
     "sensenova/SenseNova-Loop-9B-Preview": {
       "repository": "sensenova/SenseNova-Loop-9B-Preview",

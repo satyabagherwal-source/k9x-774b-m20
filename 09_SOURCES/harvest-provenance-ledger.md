@@ -15933,3 +15933,5 @@ Every entry in this ledger must capture:
 | `learn-github-permify-permify` | `https://github.com/Permify/permify` | `27b5f792` | Multi-dimensional audit evidence | 2026-12-04T01:18:23.535Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ec75c026` | Multi-dimensional audit evidence | 2026-12-04T01:18:26.041Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c1e6fc95` | Multi-dimensional audit evidence | 2026-12-04T01:18:30.165Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-04T01:28:14.172Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `a3ae8c3c` | Multi-dimensional audit evidence | 2026-12-04T01:28:22.309Z |

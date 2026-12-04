@@ -15900,3 +15900,5 @@
 | `CYCLE-20261204-ONXL` | `2026-12-04T01:18:23.529Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12145` | Yes (`16129d41...`) |
 | `CYCLE-20261204-OPV8` | `2026-12-04T01:18:26.036Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12146` | Yes (`024d147b...`) |
 | `CYCLE-20261204-OT1S` | `2026-12-04T01:18:30.160Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`243118ca...`) |
+| `CYCLE-20261204-1BO6` | `2026-12-04T01:28:14.166Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`772f86ba...`) |
+| `CYCLE-20261204-1HY8` | `2026-12-04T01:28:22.304Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12147` | Yes (`63d6b52d...`) |
