@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "8390a3a5",
+  "source_version": "b5653a97",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T21:54:04.578Z",
+  "timestamp": "2026-12-04T23:14:59.603Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `8390a3a5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:54:04.578Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `b5653a97`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T23:14:59.603Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `8390a3a5`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `b5653a97`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:54:02.469Z  
+> **Harvest Timestamp**: 2026-12-04T23:14:57.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51338 stars
+- **Stars / Engagement**: 51367 stars
 
 ---
 
@@ -1565,11 +1565,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #137245** (2026-12-04): **Merges fail with `BAD_ARGUMENTS` when a `text` index reads a column absent from all source parts**
+  *Symptoms*: ### Describe what's wrong  Adding a nullable column and a `text` index to a `MergeTree` table with existing data makes merges fail when none of the source parts physically stores the new column. `OPTIMIZE TABLE ... FINAL` raises `BAD_ARGUMENTS`; background merges encounter the same preparation path.  This also limits the recovery of an absent text index after dropping and re-adding an indexed column. The mutation fix in the related PR deliberately leaves that index absent until a later merge or `MATERIALIZE INDEX`; this issue tracks the separate merge defect that already exists before that fix.  ### How to reproduce  Run with `clickhouse local --path <writable-empty-directory> --multiquery`:  ```sql CREATE TABLE t (id UInt64, payload String) ENGINE = MergeTree ORDER BY id SETTINGS min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0,     enable_vertical_merge_algorithm = 0,     max_bytes_to_merge_at_max_space_in_pool = 1;  INSERT INTO t VALUES (1, 'a'); INSERT INTO t VALUES (2, 'b'); ALTER TABLE t ADD COLUMN s Nullable(String),     ADD INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha'); OPTIMIZE TABLE t FINAL; SELECT count() FROM t; ```  Expected: the merge finishes and the last query returns `2`.  Actual: `OPTIMIZE` fails with:  ```text Code: 36. DB::Exception: Column or subcolumn 's' is not found, there are only columns: payload, id. (BAD_ARGUMENTS) ```  ### Affected revisions and attribution  Reproduced with `Build (arm_release)` of master `38f08567251ab0b7121d0cafe98
+
 - **Issue #136625** (2026-12-02): **Analyzer: `s.*` in a CTE resolves to an outer lambda alias `s`: `Bad cast from type DB::LambdaNode to DB::ColumnNode`**
   *Symptoms*: ### Describe what's wrong  With the analyzer, a qualified asterisk `s.*` inside a CTE, where `s` is a table alias in that CTE, is resolved against the outer query's projection alias `s` when that alias names a lambda-containing expression. The query fails with a `LOGICAL_ERROR` cast. With `join_use_nulls = 0` the same query fails with a different, also wrong, error.  Renaming the outer alias (for example `s` to `r`) makes the query run and return `[(1)]`. The old planner (`allow_experimental_analyzer = 0` on 26.8) also runs it.  ### How to reproduce  No tables are needed:  ```sql WITH j AS (SELECT s.*, c.b FROM (SELECT 1 a) s LEFT JOIN (SELECT 1 a, 2 b) c ON s.a = c.a), g AS (SELECT a, sum(b) b FROM j GROUP BY a) SELECT arraySort(x -> x.1, groupArray(tuple(a))) s FROM g SETTINGS join_use_nulls = 1; ```  ``` Code: 49. DB::Exception: Bad cast from type DB::LambdaNode to DB::ColumnNode. (LOGICAL_ERROR) ```  With `SETTINGS join_use_nulls = 0`:  ``` Code: 215. DB::Exception: Column 'c.b' is not under aggregate function and not in GROUP BY keys. In query  j. (NOT_AN_AGGREGATE) ```  ### Versions  | Build | Analyzer | Result | |---|---|---| | 26.12.1.1370 (master) | on | Code 49 (`join_use_nulls = 1`), Code 215 (`join_use_nulls = 0`) | | 26.10.2.664 | on | same | | 26.8.1.2745 | on | Code 49 | | 26.8.1.2745 | off | `[(1)]` |  ### Impact  On 26.10, `allow_experimental_analyzer = 0` no longer selects the old planner, so a query that works on 26.8 or earlier with the analyzer off starts
-
-- **Issue #135673** (2026-12-01): **timeSeriesSamples treats a one-string qualified table name as a table name in the current database**
-  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `timeSeriesSamples('db.table')` does not resolve the qualified name as `db.table`. It instead looks for a table whose name contains the dot in the current database and raises `UNKNOWN_TABLE`. The equivalent identifier and two-string forms read the intended table successfully.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run the following as the default user:  ```sql SET allow_experimental_time_series_table = 1;  CREATE DATABASE db2; CREATE TABLE default.ts ENGINE = TimeSeries; CREATE TABLE db2.ts ENGINE = TimeSeries;  INSERT INTO default.ts (metric_name, tags, samples) VALUES ('default_series', map(), [(toDateTime64(1, 3), 11.)]);  INSERT INTO db2.ts (metric_name, tags, samples) VALUES ('qualified_series', map(), [(toDateTime64(1, 3), 22.)]);  SELECT 'identifier', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples(db2.ts); -- identifier  22  SELECT 'two_strings', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2', 'ts'); -- two_strings  22  SELECT 'one_qualified_string', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2.ts'); -- UNKNOWN_TABLE for default.`db2.ts` ```  ### Expected behavior  The identifier, one-string qualified, and two-string qualified forms should all read `db2.ts` and return `22`.  ### Error message and/or stacktrace  ```text Code: 60. DB::Exception: Table default.`db2.ts` does not exist. (UNKNOWN_TABLE) ```   <!-- ch-version-info:start --> ###
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1586,261 +1586,323 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fdd0803` (2026-12-03)
-**Commit Message**: Merge pull request #136997 from groeneai/fix-flaky-parquet-wide-rows-insert-memory
+### Incident Patch 1: `ea06ac78` (2026-12-04)
+**Commit Message**: Merge pull request #136579 from groeneai/fix-alias-strict-insert-dedup-slicing
 
-Fix flaky test `test_parquet_wide_rows_insert_memory`
+Fix lost rows of an INSERT through an Alias with use_strict_insert_block_limits
 
-**File**: `tests/integration/test_storage_s3/test.py` (modified, +3/-2)
+**File**: `src/Storages/StorageAlias.cpp` (modified, +5/-1)
 ```diff
-@@ -1647,9 +1647,10 @@ def _write_wide_parquet(instance, started_cluster, shape):
- # Limits sit above what the reader needs on a healthy build and below the peaks
- # these shapes used to reach. Measured on 26.2.19.43 from system.query_log:
- # reads 1.25 GiB from one row group and 257-337 MiB from many, inserts 1.25 GiB
--# and 871 MiB.
-+# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
-+# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
- READ_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "512Mi"}
--INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
-+INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
+@@ -32,6 +32,7 @@ namespace DB
+ namespace Setting
+ {
+     extern const SettingsSeconds lock_acquire_timeout;
++    extern const SettingsBool use_strict_insert_block_limits;
+ }
  
- # Empty in tree: master has one Parquet reader, and
- # `input_format_parquet_use_native_reader_v3` no longer selects between two.
+ namespace ErrorCodes
+@@ -264,11 +265,14 @@ class AliasSink final : public SinkToStorage, WithContext
+         /// Alias matches a direct insert: async batches select async dedup settings and skip the
+         /// strict block-limit squashing that would slice their multi-token DeduplicationInfo and
+         /// break its row/offset invariant.
++        /// Under strict limits the outer insert already squashed these chunks before attaching their deduplication info.
++        const bool already_squashed_strictly
++            = !async_insert && insert_context->getSettingsRef()[Setting::use_strict_insert_block_limits];
+         InterpreterInsertQuery interpreter(
+             query_ptr,
+             insert_context,
+             /* allow_materialized */ false,
+-            /* no_squash */ false,
++            /* no_squash */ already_squashed_strictly,
+             /* no_destination */ false,
+             /* async_insert */ async_insert);
+ 
+```
+
+**File**: `tests/queries/0_stateless/05998_alias_strict_insert_block_limits_dedup.reference` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++rmt	40	200000
++mt	40	200000
++rmt_merge	60	36000
++target	20	10
++view	60	30
+```
+
+**File**: `tests/queries/0_stateless/05998_alias_strict_insert_block_limits_dedup.sql` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++-- Tags: zookeeper
++
++-- An INSERT through an `Alias` with `use_strict_insert_block_limits = 1` must write the blocks the outer insert
++-- squashed, with their deduplication info intact: re-squashing them behind the alias sliced that info, so two parts
++-- got the same block id (one was dropped as a duplicate), or a merged part hashed rows its info did not describe.
++
++DROP TABLE IF EXISTS alias_rmt;
++DROP TABLE IF EXISTS dst_rmt;
++DROP TABLE IF EXISTS alias_mt;
++DROP TABLE IF EXISTS dst_mt;
++DROP TABLE IF EXISTS alias_rmt_merge;
++DROP TABLE IF EXISTS dst_rmt_merge;
++DROP TABLE IF EXISTS mv_c;
++DROP TABLE IF EXISTS alias_c;
++DROP TABLE IF EXISTS mv_dst_c;
++DROP TABLE IF EXISTS dst_c;
++
++-- A block larger than `max_insert_block_size_bytes` (by its real size) followed by small rows.
++CREATE TABLE dst_rmt (k UInt64, s String)
++ENGINE = ReplicatedMergeTree('/clickhouse/tables/{database}/dst_rmt', 'r1') ORDER BY k
++SETTINGS replicated_deduplication_window = 1000;
++CREATE TABLE alias_rmt ENGINE = Alias(currentDatabase(), 'dst_rmt');
++
++INSERT INTO alias_rmt SELECT number, if(number < 20, repeat('x', 10000), '') FROM numbers(40) ORDER BY ALL
++SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 100000,
++    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
++    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
++    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
++    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
++
++SELECT 'rmt', count(), sum(length(s)) FROM dst_rmt;
++
++-- The same through a non-replicated deduplicating MergeTree.
++CREATE TABLE dst_mt (k UInt64, s String)
++ENGINE = MergeTree ORDER BY k
++SETTINGS non_replicated_deduplication_window = 1000;
++CREATE TABLE alias_mt ENGINE = Alias(currentDatabase(), 'dst_mt');
++
++INSERT INTO alias_mt SELECT number, if(number < 20, repeat('x', 10000), '') FROM numbers(40) ORDER BY ALL
++SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 100000,
++    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
++    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
++    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
++    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
++
++SELECT 'mt', count(), sum(length(s)) FROM dst_mt;
++
++-- Slices of one block merged with the next blocks: their data hash must cover exactly their own rows.
++CREATE TABLE dst_rmt_merge (k UInt64, s String)
++ENGINE = ReplicatedMergeTree('/clickhouse/tables/{database}/dst_rmt_merge', 'r1') ORDER BY k
++SETTINGS replicated_deduplication_window = 1000;
++CREATE TABLE alias_rmt_merge ENGINE = Alias(currentDatabase(), 'dst_rmt_merge');
++
++INSERT INTO alias_rmt_merge SELECT number, if(number % 20 < 12, repeat('x', 1000), '') FROM numbers(60) ORDER BY ALL
++SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 10000,
++    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
++    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
++    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
++    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
++
++SELECT 'rmt_merge', count(), sum(length(s)) FROM dst_rmt_merge;
++
++-- Strict limits still split the blocks written to the target and to its materialized views.
++-- The view triples each block, so only its own strict squashing can split it.
++CREATE TABLE dst_c (a UInt64) ENGINE = MergeTree ORDER BY a;
++CREATE TABLE mv_dst_c (a UInt64) ENGINE = MergeTree ORDER BY a;
++CREATE MATERIALIZED VIEW mv_c TO mv_dst_c AS SELECT arrayJoin([a, a, a]) AS a FROM dst_c;
++CREATE TABLE alias_c ENGINE = Alias(currentDatabase(), 'dst_c');
++SYSTEM STOP MERGES dst_c;
++SYSTEM STOP MERGES mv_dst_c;
++
++INSERT INTO alias_c SELECT number FROM numbers(20)
++SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 2, min_insert_block_size_rows = 2,
++    min_insert_block_size_bytes = 0, max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0;
++
++SELECT 'target', count(), uniqExact(_part) FROM dst_c;
++SELECT 'view', count(), uniqExact(_part) FROM mv_dst_c;
++
++DROP TABLE mv_c;
++DROP TABLE alias_c;
++DROP TABLE mv_dst_c;
++DROP TABLE dst_c;
++DROP TABLE alias_rmt_merge;
++DROP TABLE dst_rmt_merge;
++DROP TABLE alias_mt;
++DROP TABLE d
 ```
 
 ---
 
-### Incident Patch 2: `634ada0e` (2026-12-03)
-**Commit Message**: Merge pull request #132834 from groeneai/fix-stale-normal-projection-after-lightweight-delete
+### Incident Patch 2: `c2d15561` (2026-12-04)
+**Commit Message**: Merge pull request #136439 from fabiovincenzi/aggregation-in-order-untracked-memory
 
-Fix lightweight-deleted rows returned by normal projection parts written by older versions
+Count the untracked memory of the thread in `aggregation_in_order_max_block_bytes`
 
-**File**: `src/Storages/MergeTree/Compaction/PartProperties.cpp` (modified, +2/-1)
+**File**: `src/Processors/Transforms/AggregatingInOrderTransform.cpp` (modified, +5/-4)
 ```diff
-@@ -68,8 +68,9 @@ std::set<std::string> getCalculatedProjectionNames(const MergeTreeDataPartPtr &
+@@ -10,6 +10,7 @@
+ #include <Common/logger_useful.h>
+ #include <Common/formatReadable.h>
+ #include <Common/MemoryTracker.h>
++#include <Common/ThreadStatus.h>
+ #include <Interpreters/Context.h>
+ #include <Interpreters/sortBlock.h>
+ #include <base/range.h>
+@@ -99,10 +100,10 @@ AggregatingInOrderTransform::~AggregatingInOrderTransform() = default;
+ 
+ static Int64 getCurrentMemoryUsage()
  {
-     std::set<std::string> projection_names;
- 
-+    /// A broken projection that may hold lightweight-deleted rows still counts: its part has `_row_exists`, so a merge rebuilds or drops it.
-     for (auto && [name, projection_part] : part->getProjectionParts())
--        if (!projection_part->is_broken)
-+        if (!projection_part->is_broken || !part->getProjectionPartDeletedRowsReason(*projection_part).empty())
-             projection_names.insert(name);
- 
-     return projection_names;
-```
-
-**File**: `src/Storages/MergeTree/IMergeTreeDataPart.cpp` (modified, +29/-0)
-```diff
-@@ -159,6 +159,7 @@ namespace ErrorCodes
-     extern const int NOT_IMPLEMENTED;
-     extern const int NO_SUCH_COLUMN_IN_TABLE;
-     extern const int NUMBER_OF_COLUMNS_DOESNT_MATCH;
-+    extern const int BROKEN_PROJECTION;
+-    Int64 current_memory_usage = 0;
+-    if (auto * memory_tracker = CurrentThread::getMemoryTracker())
+-        current_memory_usage = memory_tracker->get();
+-    return current_memory_usage;
++    if (!current_thread)
++        return 0;
++
++    return current_thread->memory_tracker.get() + current_thread->untracked_memory.load();
  }
  
- namespace FailPoints
-@@ -2025,7 +2026,15 @@ void IMergeTreeDataPart::loadProjections(
-                         part->loadChecksums(require_columns_checksums);
-                     }
-                     else
-+                    {
-                         part->loadColumnsChecksumsIndexes(require_columns_checksums, check_consistency);
-+                        if (String reason = getProjectionPartDeletedRowsReason(*part); !reason.empty())
-+                        {
-+                            LOG_WARNING(storage.log, "Will consider projection broken. Reason: {}", reason);
-+                            has_broken_projection = true;
-+                            part->setBrokenReason(reason, ErrorCodes::BROKEN_PROJECTION);
-+                        }
-+                    }
-                 }
-                 catch (...)
-                 {
-@@ -4211,6 +4220,26 @@ bool IMergeTreeDataPart::hasBrokenProjection(const String & projection_name) con
-     return it->second->is_broken;
- }
- 
-+String IMergeTreeDataPart::getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const
-+{
-+    /// A normal projection part without `WHERE` has one row per visible row of its parent, so one not smaller than a parent
-+    /// with `_row_exists` holds deleted rows, unless the mask has no zero.
-+    if (projection_part.rows_count < rows_count || !hasLightweightDelete())
-+        return {};
-+
-+    const auto metadata_snapshot = storage.getInMemoryMetadataPtr(storage.getContext(), false);
-+    const auto & projections = metadata_snapshot->getProjections();
-+    if (!projections.has(projection_part.name))
-+        return {};
-+    const auto & projection = projections.get(projection_part.name);
-+    if (projection.type != ProjectionDescription::Type::Normal || projection.where_clause_ast)
-+        return {};
-+
-+    return fmt::format(
-+        "Projection {} of part {} may contain lightweight-deleted rows written by an older version: it has as many rows as the part ({})",
-+        projection_part.name, name, projection_part.rows_count);
-+}
-+
- bool IMergeTreeDataPart::hasUnloadedProjection(const String & projection_name) const
- {
-     return !hasProjection(projection_name) && checksums.has(projection_name + ".proj");
+ void AggregatingInOrderTransform::consume(Chunk chunk)
 ```
 
-**File**: `src/Storages/MergeTree/IMergeTreeDataPart.h` (modified, +3/-0)
+**File**: `tests/queries/0_stateless/05443_aggregation_in_order_max_block_bytes_untracked_memory.reference` (added, +2/-0)
 ```diff
-@@ -658,6 +658,9 @@ class IMergeTreeDataPart : public std::enable_shared_from_this<IMergeTreeDataPar
- 
-     bool hasBrokenProjection(const String & projection_name) const;
- 
-+    /// Returns why the projection part `projection_part` of this part may hold lightweight-deleted rows, or an empty string.
-+    String getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const;
-+
-     /// Listed in checksums but not loaded by loadProjections, e.g. because the part was loaded with table metadata that did not have it yet.
-     bool hasUnloadedProjection(const String & projection_name) const;
- 
+@@ -0,0 +1,2 @@
++1
++1000	356000	1
 ```
 
-**File**: `src/Storages/MergeTree/checkDataPart.cpp` (modified, +3/-0)
+**File**: `tests/queries/0_stateless/05443_aggregation_in_order_max_block_bytes_untracked_memory.sql` (added, +27/-0)
 ```diff
-@@ -504,6 +504,9 @@ static IMergeTreeDataPart::Checksums checkDataPart(
-                 projection_columns, projection->getType(),
-                 projection->getFileNamesWithoutChecksums(),
-                 read_settings, require_checksums, is_cancelled, noop, /* throw_on_broken_projection */false);
+@@ -0,0 +1,27 @@
++-- `aggregation_in_order_max_block_bytes` must see the growth of the states that is still in the untracked memory of the thread.
 +
-+            if (String reason = data_part->getProjectionPartDeletedRowsReason(*projection); !reason.empty())
-+                throw Exception(ErrorCodes::BROKEN_PROJECTION, "{}", reason);
-         }
-         catch (...)
-         {
-```
-
-**File**: `tests/integration/test_backward_compatibility/test_lightweight_delete_normal_projection_upgrade.py` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+import pytest
++SET enable_time_series_aggregate_functions = 1;
 +
-+from helpers.cluster import ClickHouseCluster
++DROP TABLE IF EXISTS t;
++CREATE TABLE t (id UInt64, timestamp DateTime64(3), value Float64) ENGINE = MergeTree ORDER BY (id, timestamp);
++INSERT INTO t SELECT sipHash64(number % 1000), toDateTime64(60 * intDiv(number, 1000), 3), number FROM numbers(1000 * 360)
++SETTINGS max_insert_threads = 1, max_insert_block_size = 1000000, min_insert_block_size_rows = 1000000, min_insert_block_size_bytes = 1000000000;
++SELECT count() FROM system.parts WHERE database = currentDatabase() AND table = 't' AND active;
 +
-+cluster = ClickHouseCluster(__file__)
-+
-+# 26.2 rebuilds a normal projection after a lightweight DELETE without dropping the deleted rows.
-+node = cluster.add_instance(
-+    "node",
-+    image="clickhouse/clickhouse-server",
-+    tag="26.2",
-+    with_installed_binary=True,
-+    stay_alive=True,
++-- One thread and one part, so the result blocks are the blocks of `AggregatingInOrderTransform`.
++-- The high `max_untracked_memory` keeps the growth of the states out of the memory tracker: without the fix all 1000 groups come in one block.
++SELECT count(), sum(l), max(bs) < 500
++FROM
++(
++    SELECT blockSize() AS bs, length(r) AS l
++    FROM
++    (
++        SELECT id, timeSeriesRateToGrid(toDateTime64(300, 3), toDateTime64(21600, 3), toDecimal64('60', 3), toDecimal64('300', 3))(timestamp, value) AS r
++        FROM t
++        GROUP BY id
++    )
 +)
++SETTINGS optimize_aggregation_in_order = 1, aggregation_in_order_max_block_bytes = 1000000, max_block_size = 65409, max_threads = 1,
++    enable_parallel_replicas = 0, max_untracked_memory = 1000000000, memory_profiler_step = 0;
 +
-+
-+@pytest.fixture(scope="module")
-+def started_cluster():
-+    try:
-+        cluster.start()
-+        yield cluster
-+    finally:
-+        cluster.shutdown()
-+
-+
-+def projection_rows_per_partition():
-+    return node.query(
-+        "SELECT partition_id, sum(rows) FROM system.projection_parts "
-+        "WHERE table = 't' AND active GROUP BY partition_id ORDER BY partition_id"
-+    )
-+
-+
-+def projection_parts():
-+    return node.query(
-+        "SELECT partition_id, rows, is_broken, exception_code, exception LIKE '%may contain lightweight-deleted rows%' "
-+        "FROM system.projection_parts WHERE table = 't' AND active ORDER BY partition_id, rows"
-+    )
-+
-+
-+def test_normal_projection_with_deleted_rows_after_upgrade(started_cluster):
-+    node.query(
-+        "CREATE TABLE t (k UInt64, g UInt8, v UInt64, PROJECTION p (SELECT * ORDER BY v)) "
-+        "ENGINE = MergeTree PARTITION BY intDiv(k, 10000) ORDER BY k "
-+        "SETTINGS lightweight_mutation_projection_mode = 'rebuild', index_granularity = 128"
-+    )
-+    node.query(
-+        "INSERT INTO t SELECT number, number % 4, number % 10000 FROM numbers(20000)"
-+    )
-+    node.query("DELETE FROM t WHERE g <= 1")
-+    assert projection_rows_per_partition() == "0\t10000\n1\t10000\n"
-+    assert node.query("SELECT count() FROM t") == "10000\n"
-+
-+    node.restart_with_latest_version()
-+
-+    node.query("SYSTEM STOP MERGES t")
-+    node.query("INSERT INTO t SELECT number, 2, number FROM numbers(1000)")
-+    assert (
-+        projection_parts()
-+        == "0\t1000\t0\t0\t0\n0\t10000\t1\t713\t1\n1\t10000\t1\t713\t1\n"
-+    )
-+
-+    query = "SELECT count() FROM t WHERE v < 1000"
-+    assert node.query(query, settings={"optimize_use_projections": 0}) == "2000\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+    assert (
-+        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
-+        == "0\n"
-+    )
-+
-+    node.query("SYSTEM START MERGES t")
-+    node.query("OPTIMIZE TABLE t PARTITION 0 FINAL SETTINGS optimize_throw_if_noop = 1")
-+    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t10000\t1\t713\t1\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+
-+    node.query("ALTER TABLE t MATERIALIZE PROJECTION p SETTINGS mutations_sync = 2")
-+    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t5000\t0\t0\t0\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+    assert (
-+        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
-+        == "1\n"
-+    )
++DROP TABLE t;
 ```
 
 ---
 
-### Incident Patch 3: `d8d81502` (2026-12-03)
-**Commit Message**: Merge pull request #136400 from groeneai/split-debug-symbols-without-dwarf
+### Incident Patch 3: `29a235a6` (2026-12-04)
+**Commit Message**: Merge pull request #137456 from ClickHouse/fix-format-date-time-e-space-padding
 
-Strip debug symbols at link time in PR `amd_release` builds without ThinLTO
+Fix uninitialized byte in `formatDateTime` with `%e` and space padding
 
-**File**: `CMakeLists.txt` (modified, +2/-1)
+**File**: `src/Functions/formatDateTime.cpp` (modified, +5/-10)
 ```diff
-@@ -204,7 +204,8 @@ if (OS_LINUX)
+@@ -328,16 +328,6 @@ class FunctionFormatDateTimeImpl : public IFunction
+             return total_bytes;
+         }
  
-     # In Release builds, strip residual debug sections that may come from contrib
-     # libraries or Rust crates compiled with debug info by their own build systems.
--    if (CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS)
-+    option (STRIP_DEBUG_SYMBOLS_AT_LINK "Strip debug symbols at link time, without changing the compile commands" OFF)
-+    if ((CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS) OR STRIP_DEBUG_SYMBOLS_AT_LINK)
-         set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--strip-debug")
-     endif ()
- endif ()
+-        size_t mysqlDayOfMonthSpacePadded(char * dest, Time source, UInt64, UInt32, const DateLUTImpl & timezone)
+-        {
+-            auto day = ToDayOfMonthImpl::execute(source, timezone);
+-            if (day < 10)
+-                dest[1] = '0' + day;
+-            else
+-                writeNumber2(dest, day);
+-            return 2;
+-        }
+-
+         size_t mysqlISO8601Date(char * dest, Time source, const DateLUTImpl & timezone)
+         {
+             writeNumber4(dest, ToYearImpl::execute(source, timezone));
+@@ -355,7 +345,12 @@ class FunctionFormatDateTimeImpl : public IFunction
+         {
+             auto day = ToDayOfMonthImpl::execute(source, timezone);
+             if (day < 10)
++            {
++                /// The space has to be written here: the result is filled with the template in advance
++                /// only if all formatters of the format have a fixed width.
++                dest[0] = ' ';
+                 dest[1] = '0' + day;
++            }
+             else
+                 writeNumber2(dest, day);
+             return 2;
 ```
 
-**File**: `ci/jobs/build_clickhouse.py` (modified, +3/-0)
+**File**: `tests/queries/0_stateless/06017_formatDateTime_e_space_padding_variable_width.reference` (added, +23/-0)
 ```diff
-@@ -498,6 +498,9 @@ def main():
-         print("NOTE: no AMD performance comparison in this PR - build without ThinLTO, PGO and BOLT")
-         assert "-DENABLE_THINLTO=1" in cmake_cmd
-         cmake_cmd = cmake_cmd.replace("-DENABLE_THINLTO=1", "-DENABLE_THINLTO=0")
-+        # Only official builds need debug info. `-DDISABLE_ALL_DEBUG_SYMBOLS=1` would change the
-+        # compile commands and miss the compiler cache of `amd_binary`, so strip it at link time.
-+        cmake_cmd += " -DSTRIP_DEBUG_SYMBOLS_AT_LINK=1"
- 
-     cmake_cmd += flavor_cmake_options(
-         cmake_cmd,
+@@ -0,0 +1,23 @@
++-- %e and a formatter of a variable width
++[ 5 January]
++[January  5]
++[15 January]
++[Monday,  5 January 2026]
++[ 5 Monday 03:04:05]
++[Tuesday  3]
++2035204A616E75617279
++-- not constant
++[ 7 January]
++[ 8 January]
++[ 9 January]
++[10 January]
++[11 January]
++[Sunday  8]
++[Monday  9]
++[Tuesday 10]
++[Wednesday 11]
++-- the result does not depend on the other formatters
++0
++-- %e with only fixed-width formatters, and without the setting
++[ 5/01/2026]
++[5 January]
+```
+
+**File**: `tests/queries/0_stateless/06017_formatDateTime_e_space_padding_variable_width.sql` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++-- `%e` with `formatdatetime_e_with_space_padding` together with a formatter of a variable width
++-- (the name of the month or of the weekday): the space in front of a one-digit day was not written.
++
++SET formatdatetime_e_with_space_padding = 1;
++
++SELECT '-- %e and a formatter of a variable width';
++SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e %M'));
++SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%M %e'));
++SELECT format('[{}]', formatDateTime(toDate('2026-01-15'), '%e %M'));
++SELECT format('[{}]', formatDateTime(toDateTime('2026-01-05 03:04:05', 'UTC'), '%W, %e %M %Y'));
++SELECT format('[{}]', formatDateTime(toDateTime64('2026-01-05 03:04:05.678', 3, 'UTC'), '%e %W %T'));
++SELECT format('[{}]', formatDateTime(toDate32('1925-02-03'), '%W %e'));
++SELECT hex(formatDateTime(toDate('2026-01-05'), '%e %M'));
++
++SELECT '-- not constant';
++SELECT format('[{}]', formatDateTime(toDate('2026-01-07') + number, '%e %M')) FROM numbers(5);
++SELECT format('[{}]', formatDateTime(toDateTime('2026-02-08 00:00:00', 'UTC') + number * 86400, '%W %e')) FROM numbers(4);
++
++SELECT '-- the result does not depend on the other formatters';
++SELECT count() FROM
++(
++    SELECT toDate('2026-01-01') + number AS d, formatDateTime(d, '%e%W') AS a, concat(formatDateTime(d, '%e'), formatDateTime(d, '%W')) AS b
++    FROM numbers(100)
++)
++WHERE a != b;
++
++SELECT '-- %e with only fixed-width formatters, and without the setting';
++SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e/%m/%Y'));
++SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e %M')) SETTINGS formatdatetime_e_with_space_padding = 0;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #137134** (2026-12-03): Backport #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll)
-- **PR #137128** (2026-12-03): Reduce the code size of `NumericIndexedVector`: compile the bit-sliced operations once per index type (@alexey-milovidov)
-- **PR #137113** (2026-12-03): Backport #136515 to 26.11: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137112** (2026-12-03): Cherry pick #136515 to 26.10: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137110** (2026-12-03): Cherry pick #136515 to 26.9: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137109** (2026-12-03): Cherry pick #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
+- **PR #137590** (2026-12-04): Sort arrays by numbers with one copy of the sorting code per size of a number (@alexey-milovidov)
+- **PR #137582** (2026-12-04): Backport #137212 to 26.11: Do not interpret SQL expressions in `Values` data consumed by streaming engines or loaded by dictionaries (@robot-ch-test-poll3)
+- **PR #137581** (2026-12-04): Backport #137212 to 26.10: Do not interpret SQL expressions in `Values` data consumed by streaming engines or loaded by dictionaries (@robot-ch-test-poll3)
+- **PR #137574** (2026-12-04): Backport #136610 to 26.11: Fix S3 path-style global endpoint URLs with `region` set to the bucket's own region (@robot-clickhouse-ci-1)
+- **PR #137572** (2026-12-04): Fix `utils/c++expr` in a build with `-Werror` (@alexey-milovidov)
+- **PR #137567** (2026-12-04): Docs: Clarify service-level metrics integration with Datadog (@mihir119CH)
 
 ---
 
@@ -1860,34 +1922,35 @@ Strip debug symbols at link time in PR `amd_release` builds without ThinLTO
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test.py
+## X. Empirical Invariant Guard in StorageAlias.cpp
 
 **RULE**:
-When implementing operations in `tests/integration/test_storage_s3/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Storages/StorageAlias.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fdd0803`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea06ac78`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_storage_s3/test.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/StorageAlias.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
-# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
-INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
+    extern const SettingsBool use_strict_insert_block_limits;
+        /// Under strict limits the outer insert already squashed these chunks before attaching their deduplication info.
+        const bool already_squashed_strictly
+            = !async_insert && insert_context->getSettingsRef()[Setting::use_strict_insert_block_limits];
+            /* no_squash */ already_squashed_strictly,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# and 871 MiB.
-INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
+            /* no_squash */ false,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fdd0803` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea06ac78` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

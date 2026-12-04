@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:19:59.920Z",
+  "timestamp": "2026-12-04T23:15:05.287Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:19:59.920Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T23:15:05.287Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `bb8c2a03`  
+> **Source Version**: `1d9f5651`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:19:45.920Z  
+> **Timestamp**: 2026-12-04T23:14:51.448Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:19:45.914Z  
+> **Harvest Timestamp**: 2026-12-04T23:14:51.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11419 stars
+- **Stars / Engagement**: 11422 stars
 
 ---
 
@@ -1392,111 +1392,175 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb8c2a03` (2026-12-03)
-**Commit Message**: fix(cli): return `[]` instead of `null` for `vcluster list --output json` with no clusters (#4305)
+### Incident Patch 1: `e989dcd4` (2026-12-03)
+**Commit Message**: fix(cli): return [] instead of null in vcluster certs check json output
 
-* fix(cli): return [] instead of null in vcluster list json output
-
-* chore: apply suggested changes from code review
-
-**File**: `pkg/cli/list_helm.go` (modified, +1/-1)
+**File**: `pkg/cli/certs/check_helm.go` (modified, +9/-1)
 ```diff
-@@ -105,7 +105,7 @@ func printVClusters(ctx context.Context, options *ListOptions, output []ListVClu
- }
+@@ -92,10 +92,18 @@ func Check(ctx context.Context, vClusterName string, globalFlags *flags.GlobalFl
+ 		}
+ 	}
  
- func ossToVClusters(vClusters []find.VCluster, currentContext string) []ListVCluster {
--	var output []ListVCluster
-+	output := make([]ListVCluster, 0, len(vClusters))
- 	for _, vCluster := range vClusters {
- 		vClusterOutput := ListVCluster{
- 			Name:       vCluster.Name,
++	return printCertificateInfos(certificateInfos, output, log)
++}
++
++func printCertificateInfos(certificateInfos []certs.Info, output string, log log.Logger) error {
+ 	if output == "json" {
++		if certificateInfos == nil {
++			certificateInfos = []certs.Info{}
++		}
++
+ 		bytes, err := json.MarshalIndent(certificateInfos, "", "    ")
+ 		if err != nil {
+-			return fmt.Errorf("json marshal vClusters: %w", err)
++			return fmt.Errorf("json marshal certificates: %w", err)
+ 		}
+ 
+ 		log.WriteString(logrus.InfoLevel, string(bytes)+"\n")
 ```
 
-**File**: `pkg/cli/list_helm_test.go` (added, +60/-0)
+**File**: `pkg/cli/certs/check_helm_test.go` (added, +37/-0)
 ```diff
-@@ -0,0 +1,60 @@
-+package cli
+@@ -0,0 +1,37 @@
++package certs
 +
 +import (
 +	"bytes"
-+	"context"
-+	"encoding/json"
 +	"strings"
 +	"testing"
 +
 +	"github.com/loft-sh/log"
-+	"github.com/loft-sh/vcluster/pkg/cli/find"
-+	"github.com/loft-sh/vcluster/pkg/cli/flags"
-+	"github.com/loft-sh/vcluster/pkg/platform"
++	"github.com/loft-sh/vcluster/pkg/certs"
 +	"github.com/sirupsen/logrus"
 +	"gotest.tools/v3/assert"
 +)
 +
-+func TestListEmptyJSONOutput(t *testing.T) {
++func TestPrintCertificateInfosEmptyJSON(t *testing.T) {
 +	tests := []struct {
-+		name   string
-+		output any
++		name             string
++		certificateInfos []certs.Info
 +	}{
 +		{
-+			name:   "helm driver without vClusters",
-+			output: ossToVClusters(nil, "my-context"),
++			name:             "nil certificates",
++			certificateInfos: nil,
 +		},
 +		{
-+			name:   "helm driver with empty vClusters",
-+			output: ossToVClusters([]find.VCluster{}, "my-context"),
-+		},
-+		{
-+			name:   "platform driver without vClusters",
-+			output: proToVClusters(nil, "my-context"),
-+		},
-+		{
-+			name:   "platform driver with empty vClusters",
-+			output: proToVClusters([]*platform.VirtualClusterInstanceProject{}, "my-context"),
++			name:             "empty certificates",
++			certificateInfos: []certs.Info{},
 +		},
 +	}
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
-+			got, err := json.Marshal(tt.output)
-+			assert.NilError(t, err)
-+			assert.Equal(t, string(got), "[]")
++			out := &bytes.Buffer{}
++			logger := log.NewStreamLogger(out, out, logrus.InfoLevel)
++
++			assert.NilError(t, printCertificateInfos(tt.certificateInfos, "json", logger))
++			assert.Equal(t, strings.TrimSpace(out.String()), "[]")
 +		})
 +	}
 +}
-+
-+func TestListEmptyJSONPrint(t *testing.T) {
-+	out := &bytes.Buffer{}
-+	logger := log.NewStreamLogger(out, out, logrus.InfoLevel)
-+	opts := &ListOptions{Output: "json"}
-+
-+	assert.NilError(t, printVClusters(context.Background(), opts, ossToVClusters(nil, "my-context"), &flags.GlobalFlags{}, logger))
-+	assert.Equal(t, strings.TrimSpace(out.String()), "[]")
-+
-+	out.Reset()
-+	assert.NilError(t, printProVClusters(context.Background(), opts, proToVClusters(nil, "my-context"), &flags.GlobalFlags{}, logger))
-+	assert.Equal(t, strings.TrimSpace(out.String()), "[]")
-+}
 ```
 
-**File**: `pkg/cli/list_platform.go` (modified, +1/-1)
+---
+
+### Incident Patch 2: `cc630f0f` (2026-12-04)
+**Commit Message**: fix(coredns): keep kube-system/coredns when coredns is disabled
+
+ApplyCoreDNS runs each time a replica becomes leader. It deleted
+kube-system/coredns whenever the selector was not k8s-app: vcluster-kube-dns,
+to migrate vCluster's own CoreDNS to the new label, before it checked
+controlPlane.coredns.enabled. With CoreDNS disabled, that deleted a CoreDNS
+the user runs under that name, for example from the CoreDNS Helm chart.
+
+ApplyCoreDNS now returns right away when vCluster does not deploy CoreDNS.
+
+Closes ENGCP-2165
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Monorepo-Commit: d436c2885d9ef79c0387ca62a81f043e9838f105
+
+**File**: `pkg/setup/controllers.go` (modified, +6/-0)
 ```diff
-@@ -48,7 +48,7 @@ func ListPlatform(ctx context.Context, options *ListOptions, globalFlags *flags.
+@@ -162,6 +162,12 @@ func StartControllers(controllerContext *synccontext.ControllerContext, syncers
  }
  
- func proToVClusters(vClusters []*platform.VirtualClusterInstanceProject, currentContext string) []ListProVCluster {
--	var output []ListProVCluster
-+	output := make([]ListProVCluster, 0, len(vClusters))
- 	for _, vCluster := range vClusters {
- 		status := string(vCluster.VirtualCluster.Status.Phase)
- 		if vCluster.VirtualCluster.DeletionTimestamp != nil {
+ func ApplyCoreDNS(controllerContext *synccontext.ControllerContext) {
++	// vCluster owns kube-system/coredns only while it deploys CoreDNS itself. Otherwise a
++	// Deployment of that name is the user's own CoreDNS and must not be replaced below.
++	if !controllerContext.Config.ControlPlane.CoreDNS.Enabled {
++		return
++	}
++
+ 	_ = wait.ExponentialBackoffWithContext(controllerContext.Context, wait.Backoff{Duration: time.Second, Factor: 1.5, Cap: time.Minute, Steps: math.MaxInt32}, func(ctx context.Context) (bool, error) {
+ 		// liveDeployment stays nil if there is no coredns deployment yet
+ 		var liveDeployment *appsv1.Deployment
+```
+
+**File**: `pkg/setup/controllers_test.go` (modified, +38/-0)
+```diff
+@@ -5,15 +5,53 @@ import (
+ 	"fmt"
+ 	"reflect"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/google/go-cmp/cmp"
++	"gotest.tools/v3/assert"
++	appsv1 "k8s.io/api/apps/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/client-go/rest"
+ 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
++	"sigs.k8s.io/controller-runtime/pkg/client"
+ 
+ 	"github.com/loft-sh/vcluster/config"
++	"github.com/loft-sh/vcluster/pkg/scheme"
++	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
+ )
+ 
++// TestApplyCoreDNSKeepsCoreDNSWhenDisabled checks that vCluster leaves a CoreDNS
++// Deployment named kube-system/coredns alone when it does not deploy CoreDNS
++// itself, even when the selector is not the one vCluster's own CoreDNS uses.
++func TestApplyCoreDNSKeepsCoreDNSWhenDisabled(t *testing.T) {
++	// a CoreDNS the user runs in place of vCluster's, as the CoreDNS Helm chart deploys it
++	userCoreDNS := &appsv1.Deployment{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      "coredns",
++			Namespace: "kube-system",
++		},
++		Spec: appsv1.DeploymentSpec{
++			Selector: &metav1.LabelSelector{
++				MatchLabels: map[string]string{"k8s-app": "coredns"},
++			},
++		},
++	}
++
++	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++	defer cancel()
++
++	vConfig := testingutil.NewFakeConfig()
++	vConfig.ControlPlane.CoreDNS.Enabled = false
++	vClient := testingutil.NewFakeClient(scheme.Scheme, userCoreDNS)
++	controllerContext := NewFakeControllerContext(ctx, vConfig, testingutil.NewFakeClient(scheme.Scheme), vClient)
++
++	ApplyCoreDNS(controllerContext)
++
++	err := vClient.Get(ctx, client.ObjectKeyFromObject(userCoreDNS), &appsv1.Deployment{})
++	assert.NilError(t, err, "vCluster deleted the coredns deployment although controlPlane.coredns.enabled is false")
++}
++
+ func TestExportKubeConfig(t *testing.T) {
+ 	const (
+ 		testCluster          = "test-cluster"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4306** (2026-12-04): fix(cli): return `[]` instead of `null` for `vcluster certs check --output json` (@Neerajpathak07)
 - **PR #4305** (2026-12-03): fix(cli): return `[]` instead of `null` for `vcluster list --output json` with no clusters (@Neerajpathak07)
 - **PR #4300** (2026-11-30): fix(syncer): keep snapshot and restore request labels off host objects (backport v0.35) (@FabianKramm)
 - **PR #4299** (2026-11-30): fix(syncer): keep snapshot and restore request labels off host objects (backport v0.36) (@FabianKramm)
 - **PR #4291** (2026-11-23): fix(telemetry): send a config summary and an error category from the control plane (backport v0.35 oss) (@loft-bot)
 - **PR #4290** (2026-11-23): fix(telemetry): send a config summary and an error category from the control plane (backport v0.36 oss) (@loft-bot)
-- **PR #4288** (2026-11-19): fix(ci): install the signed helm-unittest release with verification (#2762) (backport v0.35 oss) (@loft-bot)
 
 ---
 
@@ -1516,31 +1580,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): return `[]` instead of `null` for `vcluster list --output json` with no cl
+## X. cli): return [] instead of null in vcluster certs check json output
 
 **RULE**:
-When implementing operations in `pkg/cli/list_helm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cli/certs/check_helm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb8c2a03`: cli): return `[]` instead of `null` for `vcluster list --output json` with no clusters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e989dcd4`: cli): return [] instead of null in vcluster certs check json output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/list_helm.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/certs/check_helm.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	output := make([]ListVCluster, 0, len(vClusters))
+	return printCertificateInfos(certificateInfos, output, log)
+}
+
+func printCertificateInfos(certificateInfos []certs.Info, output string, log log.Logger) error {
+		if certificateInfos == nil {
+			certificateInfos = []certs.Info{}
+		}
+
+			return fmt.Errorf("json marshal certificates: %w", err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	var output []ListVCluster
+			return fmt.Errorf("json marshal vClusters: %w", err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb8c2a03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e989dcd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T15:00:52.760Z",
+  "timestamp": "2026-12-04T23:15:03.379Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T15:00:52.760Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T23:15:03.379Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `5d5d3fe5`  
-> **License**: Apache-2.0  
+> **Source Version**: `f5cf6b30`  
+> **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T15:00:41.035Z  
+> **Timestamp**: 2026-12-04T23:14:43.724Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:00:40.921Z  
+> **Harvest Timestamp**: 2026-12-04T23:14:43.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13373 stars
+- **Stars / Engagement**: 13999 stars
 
 ---
 
@@ -1944,11 +1944,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1120** (2026-12-02): **Drain: a reader blocked on a silent pipe never sees the stop flag**
-  *Symptoms*: `Drain` reads a child's stdout or stderr on a thread ([process.rs#L291-L320](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/process.rs#L291-L320)). Since #1110, taking or dropping a `Drain` sets a stop flag, so a reader stops at its next read and releases the pipe. But if a descendant leaves the process group and keeps the pipe open **without writing**, the reader stays blocked inside `read()` and never sees the flag. In the MCP server each such call can leave one thread and one pipe behind for as long as that descendant lives.  Found by CodeRabbit on #1110.  ### What to do - Make the blocked read wake up on shutdown. On unix, for example: set the pipe non-blocking and `poll` it together with a self-pipe or eventfd that shutdown writes to. On Windows, `CancelIoEx` on the pipe handle, or read with overlapped I/O. - Keep complete capture on a normal end of stream, and a bounded return when a descendant escaped.  ### Done when - [ ] A test with a descendant that holds the pipe open and never writes shows the reader thread exiting soon after the `Drain` is dropped - [ ] `a_taken_drain_lets_go_of_a_stream_that_never_ends` and the app timeout tests still pass 
+- **Issue #1477** (2026-12-04): **Python CLI migration blockers**
+  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
 
-- **Issue #1119** (2026-12-01): **record --from-tests: concurrent captures of one crate share test-calls.raw.jsonl**
-  *Symptoms*: `record --from-tests` writes the captured calls to a fixed path, `<crate>/test-calls.raw.jsonl`, and removes it before starting ([from_tests.rs#L48-L49](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/from_tests.rs#L49-L50)). Two captures of one crate at the same time (CLI and MCP, or two MCP calls) share that file: one can delete the other's calls, or both append into one file and each records the other's cases.  Found by CodeRabbit on #1110.  ### What to do - Make the raw path unique per run (pid + a sequence number), pass it through `RUST_ANYTHING_CAPTURE` as today (the JS and Python hooks already read it), and remove it after it is read. - Keep the `src/main.rs` and `src/mcp.rs` callers using the path of their own run.  ### Done when - [ ] Two concurrent captures of one crate each record only their own calls - [ ] No raw file is left behind after a capture 
+- **Issue #1476** (2026-12-04): **Python CLI migration blockers**
+  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1965,515 +1965,352 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51cf8a46` (2026-12-02)
-**Commit Message**: fix(fuzz): fail an empty generator with command and seed (#1204) (#1218)
+### Incident Patch 1: `e0a04b5e` (2026-12-04)
+**Commit Message**: Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a clock read (#1479)
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -2,6 +2,10 @@
+@@ -2,6 +2,9 @@
  
  ## Unreleased
  
-+- `fuzz --generator` fails, naming the command and the seed, when the generator prints no input
-+  in a round. Before, a generator that exited 0 with no output was reported as "No fresh cases:
-+  every case it generated is already in the recording" and the run passed; with `--time` it ran
-+  the empty generator again every round (#1218 by @P-r-e-m-i-u-m).
- - The site's CLI reference is regenerated for 5.1.0: it was missing 13 options (`gate`'s
-   `--held-out-cases`, `--held-out-seed`, `--accept-known-diffs`, `--accept-smaller-recording`,
-   `--accept-dropped` and `--json-events`, `record`'s `--allow-dropped`, `--allow-large-tolerance`
++- Go: `os.Getpid()`, `os.Getppid()`, `os.Getuid()` and `os.Getgid()` count as reading the
++  environment, and `time.Until()` as reading the clock, the mirror of `time.Since()`, so `bridge`
++  keeps a function that calls one in Go and `analyze` counts it (#1455).
+ - npm: `rust-anything` no longer bundles the binaries of all five platforms (210 MB unpacked). Each
+   platform's binary is its own package (`rust-anything-darwin-arm64`, `-darwin-x64`, `-linux-arm64`,
+   `-linux-x64`, `-win32-x64`), listed as an optional dependency, so `npm install` and `npx` fetch only
 ```
 
-**File**: `src/fuzz.rs` (modified, +6/-2)
+**File**: `src/lang/effects.rs` (modified, +17/-1)
 ```diff
-@@ -678,9 +678,13 @@ fn from_generator(
-     }
-     let text = std::fs::read_to_string(&out_path)
-         .with_context(|| format!("the generator `{command}` printed text that is not UTF-8"))?;
--    harness::parse_inputs(record_opts, manifest, &text, |n| {
-+    let inputs = harness::parse_inputs(record_opts, manifest, &text, |n| {
-         format!("line {n} of the generator `{command}` (seed {seed})")
--    })
-+    })?;
-+    if inputs.is_empty() {
-+        bail!("the generator `{command}` printed no inputs with seed {seed}");
-+    }
-+    Ok(inputs)
- }
- 
- /// Why `gate` does not run the held-out check for this unit, `None` when it does. `fuzz` drives
-```
-
-**File**: `tests/fuzz.rs` (modified, +37/-0)
-```diff
-@@ -1305,3 +1305,40 @@ fn a_bad_generator_line_or_exit_fails_fuzz_with_the_line_and_leaves_the_recordin
- 
-     std::fs::remove_dir_all(&repo).unwrap();
- }
-+
-+#[test]
-+fn a_generator_that_prints_nothing_fails_with_the_command_and_seed() {
-+    if !common::have("node") {
-+        return;
-+    }
-+    let (repo, dir) = bridged(
-+        "fuzz-generator-empty",
-+        "tag.ts",
-+        TAG_SOURCE,
-+        "pub fn tag(s: String) -> Result<f64, String> {\n    \
-+         Ok(s.encode_utf16().count() as f64)\n}\n",
-+    );
-+    record(&dir, 2);
-+    harness::build(&dir).unwrap();
-+    let before = std::fs::read_to_string(dir.join(harness::CASES)).unwrap();
-+    let path = repo.join("gen.mjs");
-+    std::fs::write(&path, "// prints nothing\n").unwrap();
-+    let command = format!("node '{}'", path.display());
-+    let out = common::cli()
-+        .args(["fuzz", "--seed", "1", "--generator"])
-+        .arg(&command)
-+        .arg(&dir)
-+        .output()
-+        .unwrap();
-+    let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
-+    assert_eq!(out.status.code(), Some(2), "an error, not a pass: {stderr}");
-+    assert!(stderr.contains("printed no inputs"), "{stderr}");
-+    assert!(stderr.contains(&command), "{stderr}");
-+    assert!(stderr.contains("seed 1"), "{stderr}");
-+    assert_eq!(
-+        std::fs::read_to_string(dir.join(harness::CASES)).unwrap(),
-+        before
-+    );
-+
-+    std::fs::remove_dir_all(&repo).unwrap();
-+}
-```
-
----
-
-### Incident Patch 2: `5d5d3fe5` (2026-12-02)
-**Commit Message**: fix(directory): ship the Claude directory skill without the local MCP server
-
-The directory refuses a plugin whose text tells Claude to add a local MCP
-server unless it comes from a Verified organization. The directory copy of
-the skill now uses the CLI only, and tests/plugin.rs keeps it equal to the
-main skill apart from that paragraph.
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -2,6 +2,10 @@
- 
- ## Unreleased
- 
-+- The Claude directory copy of the plugin (`directory/`) no longer tells Claude to add the local MCP
-+  server (`rust-anything mcp`, `rust-anything setup`), which the directory refuses for plugins
-+  that are not from a Verified organization. It uses the CLI only; the plugin in `plugin/` keeps
-+  the MCP server. A test keeps the two skills the same apart from that paragraph.
- - `book/`: *Rust for Everyone*, a free beginner Rust book, as Markdown in 15 languages (English and 14 draft
-   translations), licensed CC BY 4.0. It is not part of the crate or the npm package (`exclude` in `Cargo.toml`).
- - `app record --normalize name=regex` refuses, before it runs the app, a pattern that matches the
-```
-
-**File**: `directory/.claude-plugin/plugin.json` (modified, +0/-1)
-```diff
-@@ -14,7 +14,6 @@
-     "rust",
-     "performance",
-     "migration",
--    "mcp",
-     "ffi"
-   ],
-   "documentationUrl": "https://github.com/erkamyaman/rust-anything#readme",
-```
-
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +7/-12)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: rust-anything
--description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
-+description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
- ---
- 
- # Migration to Rust with rust-anything
-@@ -30,17 +30,12 @@ Rust, and the traps that made recorded cases differ.
- [csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
- [swift.md](languages/swift.md).
- 
--Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
--`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
--`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
--`obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
--none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
--[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.
--If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
--to install it (`cargo install rust-anything`) and run
--`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
--setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
--and prints the command that fixes it.
-+Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
-+`obligations attest` and rust/obligations-bindings.toml hold the user's decisions: do not run or
-+write them yourself, see "Rules" in [whole-app.md](whole-app.md). If `rust-anything` is not
-+installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a
-+runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
-+command that fixes it.
- 
- ## Only the slow part: `go`
- 
-```
-
-**File**: `tests/plugin.rs` (modified, +50/-1)
-```diff
-@@ -21,16 +21,65 @@ fn the_plugin_ships_the_same_skill_and_mcp_server() {
-     }
-     for dir in ["plugin", "directory"] {
-         for file in &files {
-+            let source = read(&format!("skills/rust-anything/{file}"));
-+            let expected = if dir == "directory" && file == "SKILL.md" {
-+                directory_skill(&source)
-+            } else {
-+                source
-+            };
-             assert_eq!(
-                 read(&format!("{dir}/skills/rust-anything/{file}")),
--                read(&format!("skills/rust-anything/{file}")),
-+                expected,
-                 "{dir}/skills/rust-anything/{file} differs from skills/rust-anything/{file}"
+@@ -177,6 +177,10 @@ fn environment(lang: Lang) -> &'static [&'static str] {
+             "os.UserConfigDir(",
+             "os.UserCacheDir(",
+             "os.Executable(",
++            "os.Getpid(",
++            "os.Getppid(",
++            "os.Getuid(",
++            "os.Getgid(",
+         ],
+         Lang::Java | Lang::Kotlin => &[
+             "System.getenv(",
+@@ -269,7 +273,7 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
+             "uuid.uuid",
+             "secrets.",
+         ],
+-        Lang::Go => &["time.Now(", "rand.", "time.Since("],
++        Lang::Go => &["time.Now(", "rand.", "time.Since(", "time.Until("],
+         Lang::Java | Lang::Kotlin => &[
+             "System.currentTimeMillis(",
+             "System.nanoTime(",
+@@ -1719,6 +1723,10 @@ mod tests {
+                 Lang::Go,
+                 "func F(x string) string { return os.TempDir() + x }",
+             ),
++            (
++                Lang::Go,
++                "func F(x string) string { return strconv.Itoa(os.Getpid()) + x }",
++            ),
+             (
+                 Lang::Java,
+                 "String f(String x){ return System.getenv(\"HOME\") + x; }",
+@@ -1749,6 +1757,14 @@ mod tests {
              );
          }
-     }
-     assert_eq!(read("plugin/.mcp.json"), read(".mcp.json"));
- }
- 
-+const DIRECTORY_TOOLS: &str = "Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
-+`obligations attest` and rust/obligations-bindings.toml hold the user's decisions: do not run or
-+write them yourself, see \"Rules\" in [whole-app.md](whole-app.md). If `rust-anything` is not
-+installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a
-+runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
-+command that fixes it.";
-+
-+fn directory_skill(source: &str) -> String {
-+    let start = source
-+        .find("Tools: the `rust-anything` CLI, or")
-+        .expect("the skill's Tools paragraph moved: update directory_skill");
-+    let end_marker = "prints the command that fixes it.";
-+    let end = start
-+        + source[start..]
-+            .find(end_marker)
-+            .expect("the skill's Tools paragraph moved: update directory_skill")
-+        + end_marker.len();
-+    let skill = format!("{}{DIRECTORY_TOOLS}{}", &source[..start], &source[end..]);
-+    assert!(
-+        skill.contains("rust-anything CLI or MCP tools,"),
-+        "the skill description moved: update directory_skill"
-+    );
-+    skill.replacen("rust-anything CLI or MCP tools,", "rust-anything CLI,", 1)
-+}
-+
-+#[test]
-+fn the_directory_skill_never_asks_for_the_mcp_server() {
-+    let skill = read("directory/skills/rust-anything/SKILL.md");
-+    for needle in [
-+        "rust-anything mcp",
-+        "rust-anything setup",
-+        "MCP tools",
-+        "MCP server",
-+    ] {
-+        assert!(!skill.contains(needle), "directory skill mentions {needle}");
-+    }
-+    let plugin = read("directory/.claude-plugin/plugin.json");
-+    assert!(
-+        !plugin.contains("mcp"),
-+        "directory plugin.json mentions mcp"
-+    );
-+}
-+
- /// The help of a command of the binary, as a person reads it; `None` if it does not exist.
- fn help(args: &[&str]) -> Option<String> {
-     let out = std::process::Command::new(env!("CARGO_BIN_EXE_rust-anything"))
+         // The clock matters when nothing is passed: one recorded case is one moment.
++        assert!(
++            reason(
++                Lang::Go,
++                &[],
++                "func Left() int64 {\n\treturn int64(time.Until(deadline).Seconds())\n}\n"
++            )
++            .is_some()
++        );
+         assert!(reason(Lang::Python, &[], "def f():\n    return time.time()").is_some());
+         for body in ["time.strftime('%Y')", "datetime.today()"] {
+             let code = format!("def f():\n    return {body}");
 ```
 
 ---
 
-### Incident Patch 3: `5e354510` (2026-12-02)
-**Commit Message**: fix(gate): let a size decision with an ADR allow one unit a larger port (#1231)
+### Incident Patch 2: `e5221215` (2026-12-04)
+**Commit Message**: fix: obligations source file, Python code points and whole-command wiring (#1504)
 
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +20/-0)
 ```diff
-@@ -27,6 +27,13 @@
-   Windows. Before, they said no CI job installed them (#1209, #1219 by @Alkhanizi-hashem).
- - The contributor guide lists every integration suite. A test checks the list for missing entries
-   (#1193, #1224 by @Plastic-time).
-+- `gate`'s `size` check can allow one unit more than 3x the original's lines, with a reason a
-+  reviewer reads: a `[[size]]` entry in `rust/obligations-decisions.toml` names the unit, a `max`
-+  and an ADR in `rust/DECISIONS.md`. `gate` passes the port up to `max` times the original's
-+  lines plus 50 and prints the ADR and the reason in the detail and a note; over that it still
-+  fails. Before, a Python unit built on `BeautifulSoup(html, "html.parser")`, which no crate
-+  reproduces, could only meet the cap by dropping behavior. The skill and TASK.md tell the agent
-+  to ask the user instead of writing one (#1189 by @sungkilhan221).
+@@ -2,6 +2,26 @@
  
- ## 5.1.1 (2026-12-02)
+ ## Unreleased
  
++- `app wire` and `app lift` say that a CLI unit is reached through whole commands: `app wire`
++  refuses a `rust/app/src/main.rs` that never calls `units::dispatch` (a command answered in Rust
++  before it would never reach the unit), its "name the commands" error and lift's "no unit is
++  wired" blocker explain that a unit's helpers are called from the glue of a wired command, and
++  `docs/whole-apps.md` describes moving that Rust code into the glue (#1477, reported by
++  @alfa-reza).
++- Python: a `str` where a high surrogate code point comes right before a low one
++  (`chr(0xDC00) + chr(0xD800) + chr(0xDC00)`) now crosses the PyO3 bindings and the recordings as
++  `{"$codepoints": [...]}`, so it no longer becomes the same `{"$utf16": [...]}` as
++  `"\udc00\U00010000"` and a replay that confuses the two fails. Other strings with lone
++  surrogates keep `$utf16`, so existing recordings stay valid. A `record --inputs` line that fails
++  to parse (a JSON escape of a lone surrogate) names both markers (#1477, reported by @alfa-reza).
++- `obligations` reads `rust/obligations-source.toml` when the repository does not show the
++  original: `lang` forces the language, `entry` names its executables (read even when ignored or
++  without an extension, so the app counts as a CLI and its error paths count, but not its
++  functions as exports), and `commands` and `flags` list what no detector can see (a dispatch
++  table, `getattr`). `obligations --check` and `app lift` read the same file; `--check --lang`
++  is accepted when it matches the file and otherwise says to write it there, instead of being
++  refused. An entry where no command or flag was detected is reported as a site on that family,
++  never as a library (#1477, reported by @alfa-reza).
+ - C: `putc`, `fputc`, `dprintf`, `vprintf` and `vfprintf` count as printing, as `printf` does,
+   so `bridge` keeps a function that calls one in C with the reason ``prints (`putc`)``. Before, a
+   port that dropped the output passed `diff`. A member call such as `ops->putc(c)` is still not a
 ```
 
-**File**: `DECISIONS.md` (modified, +1/-0)
+**File**: `directory/skills/rust-anything/languages/python.md` (modified, +3/-1)
 ```diff
-@@ -52,6 +52,7 @@ Choices made so far, with reasons. Each one can be revisited.
- | L18 | `selftest` plants wrong ports against a small built-in original (TS/JS and Python) and requires the check meant to refuse each to do so. Behavior that is documented as not caught is a `known-gap` row: listed with its reason, with the mitigation the docs name checked (`fuzz` finds the difference, `gate` says a recording marked `legacy_recording` was not verified), and it fails the run only under `--strict`. A catch by a different check than the expected one is `unexpected`, which fails. | A catch is only worth something at the level where the refusal is claimed: a table of recorded results has to fail `literals`, not a build. Failing the default run on every limit the docs already name would make CI red for ever and teach people to ignore it; a gap that closes or a catch that is lost must still be noticed, which is what `unexpected` and `tests/selftest.rs` do. Rows that were open holes, not limits, were fixed in `gate` instead. |
- | L19 | `gate`'s `spawns` check fails a port whose own Rust starts another program, unless the line is marked `// SPAWNS: <why>` and the original's source starts processes too. It matches patterns in the port's code (comments, strings and `#[cfg(test)]` left out), not what a dependency does. | The cheapest cheat that passes every recorded case is to run the original for each answer, and `diff` cannot see it. Ports of code that really runs programs exist, so the check has a way out, but a mark next to an original that starts nothing would be a free pass, so it is ignored there. A crate that starts the process for the port, or a library loaded by name, stays unseen: pattern matching is a guard against the lazy cheat, not a sandbox. |
- | L20 | Child stdout/stderr capture is shutdown-aware on Unix: the pipe is put in non-blocking mode and polled with a self-pipe written on shutdown, through `rustix`. Windows keeps the blocking read loop, so a reader blocked there is let go only at its next read. The crate keeps `forbid(unsafe_code)`. | A blocking `read` cannot observe an atomic stop flag while a silent descendant holds the pipe open, so every cancelled MCP call could leak its reader thread and pipe. Waking it on Windows takes overlapped I/O through Win32, which needs `unsafe`; a reader left blocked there costs a thread, not a wrong verdict, since the command deadline still bounds the run. |
-+| L21 | `gate`'s `size` check (3x the original's lines plus 50) can be raised for one unit by a `[[size]]` entry in `rust/obligations-decisions.toml` (`adr`, `date`, `reason`, `unit`, `max`), read with the same strict reader as `waive`: its ADR must be titled once in `rust/DECISIONS.md` and name the unit between backticks, and `max` must be above 3. A pass on it puts the ADR and the reason in the detail and a note above the checks; a port over `max` times the original's lines plus 50 still fails. No command writes it, and the skill and TASK.md forbid the porting agent to. | Some originals lean on a library no crate reproduces (`BeautifulSoup(html, "html.parser")` needs `html.parser` and bs4's tree builder rebuilt to give the same tree on malformed HTML), and TASK.md allows no new dependency, so the cap could only be met by dropping behavior (#1189). A lasting property of the unit belongs in a reviewed decision with its reason, not in a flag `go` would have to repeat, and `max` keeps it bounded. |
+@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
+   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
+   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
+   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
+-  Python back the same string.
++  Python back the same string. A string where a high surrogate code point comes right before a
++  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
++  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
+ - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
+   digits and more. Match the original's rule by general category.
+ - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
+```
+
+**File**: `directory/skills/rust-anything/whole-app.md` (modified, +10/-2)
+```diff
+@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
+ `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
+ candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
+ `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
+-proven complete: the detectors list what they recognise, and the user attests the rest.
++proven complete: the detectors list what they recognise, and the user attests the rest. When
++the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
++its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
++`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
++flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
++`commands` and `flags` in the same file, read from the original's source.
  
- ## Learned from porting x18n's core
+ ## 4. Build the front door
  
+@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
+    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
+    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
+    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
+-   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
++   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
++   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
++   commands that call them and write those commands' Rust code in the glue; never answer a
++   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
+    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
+    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
+    shadow in place of the unit, so its callers reach the Rust.
 ```
 
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +4/-2)
+**File**: `docs/whole-apps.md` (modified, +7/-0)
 ```diff
-@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
- reached by a recorded failing case (add one with `record --inputs` when gate names it), no
- `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
- state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
--3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
-+3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
-+matching the original needs more, such as a parser no crate reproduces, tell the user instead of
-+dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
- module builds, every export present, every recorded case matches. A Rust panic never matches a
- recorded error: return `Err` where the original throws. Gate also fails a port that writes
- recorded results into its code, has fewer tests or assertions than at its last passing gate, or
-@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
- `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
- (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
- `enable --force`. Do not
--add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
-+write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
- `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
- it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
- dropped inputs is a weaker pass: say so.
-```
-
-**File**: `docs/STATUS.md` (modified, +1/-0)
-```diff
-@@ -64,6 +64,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
- | Shared build cache, `clean` | Tested | one owner per package name and per-crate copies in `src/cache.rs`; two crates named alike built into one shared folder keep their own library in `tests/switch.rs`. Front doors keep their own `target/` |
- | `map` | Tested | ports, upstream changes and `--crates` in `tests/port_map.rs` |
- | `gate`'s cheat guard (`literals`, `tests`, edited `cases.jsonl`, `spawns`) | Tested; no real port has passed it (every real run predates 5.0.0) | a TS/JS stand-in crate in `tests/loop.rs` (three recorded outputs written into the port fail, `// recorded-literal:` lets them pass, a removed case fails while an appended one passes, a removed assertion fails) and literal scanning in `src/gate.rs`; `spawns` (a port starting a process, with and without a `// SPAWNS:` mark) by unit tests in `src/gate.rs` and by `selftest` on TS/JS and Python; not yet run on a real port |
-+| `gate`'s `size` decisions (`[[size]]` in `rust/obligations-decisions.toml`) | Tested (unit tests only; no real port has used one) | `src/gate.rs`: a Python port at 12x fails without a decision, passes on one that allows 15x with the ADR and reason in the detail and a note naming the ADR, fails on one that allows 5.5x, and fails with the fault when the file is invalid; `src/obligations/standing/decisions.rs`: the last entry for a unit counts, and a missing unit, a `max` of 3 or less, or an ADR that does not name the unit is a fault |
- | `selftest`: planted wrong ports and recording tampering against `diff` and `gate` | Tested (TS/JS, Python) | `tests/selftest.rs`, 2026-11-29, Linux x86_64 (4 cores): 28 rows across TS/JS and Python; after the recording, error-class, known-differences and `runtime` checks came in, 2026-11-29, macOS arm64 (Apple M4): 34 rows, 26 caught by the check meant to refuse them (`diff`, the wrong error type included; `gate`'s `literals` for a hard-coded table, marked or not, and for a port that includes `cases.jsonl`; `gate`'s `recording` for deleted cases, deleted `recorded-from.json` and a raised float tolerance; `gate`'s `accepted diffs` for added `known-diffs.jsonl` entries; `gate`'s `runtime` and `spawns` for a port that runs the original, marked or not), 6 documented gaps, both correct ports pass; with `gate`'s `held-out` check (fixed seed in `selftest`) running for Python PyO3 as well, 30 caught and 2 gaps, since it refuses the port that differs only outside the recording and the wrong port behind a legacy-marked recording in both languages; `--strict`, `--only`, an unknown id, a language without an original and a missing toolchain are tested too. The two recording rows and the shell-out row failed on the first run and are fixed in `gate`. Open gaps, named in `docs/how-it-works.md`: a port that prints passes `diff` and `gate`; a recording marked `"legacy_recording": true` is used unverified, with a note, though `gate`'s `held-out` still refuses a port that differs only outside it. Other languages have no built-in original and are listed as not run. Not run on Windows (CI runs it on Ubuntu and macOS, not on the Windows job) |
- | Audit log (rust/audit.jsonl), `log` | Tested | `tests/audit.rs`: `enable` (`--force`, `--only`) and `disable` append one entry each and keep earlier lines byte for byte, a torn line is skipped and the next entry starts on its own line, `log` on a repository without a log writes nothing, `map` shows the last switch, the MCP `log` tool reads the same entries; gate entries (pass, then fail with the failed checks and case counts) in `tests/fuzz.rs`; `app wire` and `app lift` entries (refused lifts left out) in `tests/app.rs`'s lift runs. Not yet kept on a real port |
- | JSON for tools: `schema`, `at`, `port` on every output; saved last gate and diff; `report.json`; `map` on/off; errors as JSON; `--version --json`; `gate --json-events` | Tested | `tests/json_output.rs`: `--version --json` lists every schema, `map` reports `enabled` before and after `enable --force` and `disable`, a new `port` after `port.rs` changes, and `gate`/`diff` failures under `--json` print the error JSON on stdout with code `not_bridged` while plain runs keep stdout empty; `tests/fuzz.rs`: the saved `last-gate.json` of a failing gate (failed checks, behavior numbers, the port version now, no absolute repository path); `tests/card.rs`: `report.json` with `language_id` and the port version; unit tests for the port version and macOS `/private` paths. `--json-events` and the saved `last-diff.json` checked by hand on a three-unit sample |
-```
-
-**File**: `docs/how-it-works.md` (modified, +28/-1)
-```diff
-@@ -39,7 +39,7 @@ analyze --whole-app ──> app record ──> app front-door ──> per unit:
- | 3. Fuzz | `rust-anything fuzz <crate>` | Fresh inputs from a new seed (`--seed`, `--cases`, `--time`) through the original and Rust, including recorded JSON and base64 JSON string arguments with random inner values; reports what the recording missed, and `--keep` adds those cases to it; `--generator <command>` takes each round's inputs from your own program instead ([Fuzz with your own inputs](#fuzz-with-your-own-inputs)) |
- | 3. Bench | `rust-anything bench <crate>` | Times the recorded cases on the original and on Rust, bridge included |
- | 4. Shadow | `rust-anything shadow <crate>` | Drop-in that runs both, returns the original's result, reports mismatches; `RUST_ANYTHING_MODE=old\|shadow\|new`. Not for PHP, C#, PowerShell and Swift: `shadow` refuses them and says what to do instead |
--| 5. Gate | `rust-anything gate <crate>` | fmt, clippy `-D warnings`, tests, `unsafe` audit, nothing unported, a recorded failing case for every error path of the original, no `unwrap`/`expect`/`panic!` where the original returns an error (unless marked `// INFALLIBLE: <why>`), build, API, behavior (no `known-diffs.jsonl` entry that no longer differs), held-out inputs (fresh ones from a new seed and recorded arguments with one change each, `--held-out-cases N`, `0` turns it off; see [What gate refuses to count](#what-gate-refuses-to-count)), a recording that is neither stale (the original or a file it imports changed since `record`) nor altered (a recorded case edited or removed; cases `fuzz --keep` appended are fine), nor missing its `recorded-from.json` (that fails closed), nor smaller than at the last passing gate, nor short of inputs `record` could not record, `accepted diffs` (known differences added since the last pass, or more than a tenth of the cases), `runtime` (the port runs, loads or links something outside itself), `spawns` (the port's own Rust starts another program), size (no more than 3x the original's lines plus 50), and the [cheat guard](#what-gate-refuses-to-count). It also reports coverage (how many of the original's lines the recorded cases ran, for TS/JS and Python), and only warns, without failing, about a missing or out-of-date `Cargo.lock` and about advisories from `cargo deny` or `cargo audit` when one is installed |
-+| 5. Gate | `rust-anything gate <crate>` | fmt, clippy `-D warnings`, tests, `unsafe` audit, nothing unported, a recorded failing case for every error path of the original, no `unwrap`/`expect`/`panic!` where the original returns an error (unless marked `// INFALLIBLE: <why>`), build, API, behavior (no `known-diffs.jsonl` entry that no longer differs), held-out inputs (fresh ones from a new seed and recorded arguments with one change each, `--held-out-cases N`, `0` turns it off; see [What gate refuses to count](#what-gate-refuses-to-count)), a recording that is neither stale (the original or a file it imports changed since `record`) nor altered (a recorded case edited or removed; cases `fuzz --keep` appended are fine), nor missing its `recorded-from.json` (that fails closed), nor smaller than at the last passing gate, nor short of inputs `record` could not record, `accepted diffs` (known differences added since the last pass, or more than a tenth of the cases), `runtime` (the port runs, loads or links something outside itself), `spawns` (the port's own Rust starts another program), size (no more than 3x the original's lines plus 50, or the `max` a [size decision](#a-larger-port-by-decision) allows the unit), and the [cheat guard](#what-gate-refuses-to-count). It also reports coverage (how many of the original's lines the recorded cases ran, for TS/JS and Python), and only warns, without failing, about a missing or out-of-date `Cargo.lock` and about advisories from `cargo deny` or `cargo audit` when one is installed |
- | Selftest | `rust-anything selftest` | Checks the checking: plants wrong ports and tampers with a recording of a tiny built-in original in a scratch folder, and requires `diff` or `gate` to refuse each one and to pass a correct port; prints each planted bug and whether it was caught ([Does the checking work?](#does-the-checking-work)) |
- | 6. Switch | `rust-anything enable <crate>` / `disable <crate>` | Turns a gated TS/JS, Python or PowerShell port on for every caller, and off again byte for byte ([Switch a port on and off](#switch-a-port-on-and-off)) |
- | 7. Report | `rust-anything report <crate>` | `report/REPORT.md` and `report/card.svg` for a pull request: recorded cases matched, speedup from `bench`, fallback rate, on or off, the machine and its cores |
-@@ -423,6 +423,33 @@ error is compared as its `Type: message` text.
- | Past `enable`'s checks | `enable --force` | Printed and written to `rust/audit.jsonl` with each check it skipped |
- | Few recorded cases | `go --min-cases N` (default 20 cases where the original did not throw) | A thin recording proves little |
- | No held-o
-```
-
-**File**: `plugin/skills/rust-anything/SKILL.md` (modified, +4/-2)
-```diff
-@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
- reached by a recorded failing case (add one with `record --inputs` when gate names it), no
- `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
- state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
--3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
-+3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
-+matching the original needs more, such as a parser no crate reproduces, tell the user instead of
-+dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
- module builds, every export present, every recorded case matches. A Rust panic never matches a
- recorded error: return `Err` where the original throws. Gate also fails a port that writes
- recorded results into its code, has fewer tests or assertions than at its last passing gate, or
-@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
- `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
- (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
- `enable --force`. Do not
--add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
-+write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
- `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
- it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
- dropped inputs is a weaker pass: say so.
-```
-
-**File**: `skills/rust-anything/SKILL.md` (modified, +4/-2)
-```diff
-@@ -252,7 +252,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
- reached by a recorded failing case (add one with `record --inputs` when gate names it), no
- `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
- state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
--3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
-+3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
-+matching the original needs more, such as a parser no crate reproduces, tell the user instead of
-+dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
- module builds, every export present, every recorded case matches. A Rust panic never matches a
- recorded error: return `Err` where the original throws. Gate also fails a port that writes
- recorded results into its code, has fewer tests or assertions than at its last passing gate, or
-@@ -263,7 +265,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
- `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
- (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
- `enable --force`. Do not
--add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
-+write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
- `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
- it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
- dropped inputs is a weaker pass: say so.
-```
-
-**File**: `src/gate.rs` (modified, +157/-22)
-```diff
-@@ -324,7 +324,7 @@ fn source_rs(crate_dir: &Path) -> Vec<PathBuf> {
-     files
- }
+@@ -187,6 +187,13 @@ rust-anything app wire . textkit                          # 100% again, lower fa
+ Wire the app's own name as a command (`--command mytool`) for argv that names no command: no
+ arguments, unknown commands, usage errors.
  
--fn size_check(crate_dir: &Path, manifest: &Manifest) -> Option<Check> {
-+fn size_check(crate_dir: &Path, manifest: &Manifest, notes: &mut Vec<String>) -> Option<Check> {
-     let source: usize = source_files(manifest)
-         .iter()
-         .filter_map(|p| std::fs::read_to_string(p).ok())
-@@ -339,26 +339,60 @@ fn size_check(crate_dir: &Path, manifest: &Manifest) -> Option<Check> {
-         .map(|t| crate::lang::syntax::code_lines(&t, &["//"]))
-         .sum();
-     let growth = rust as f64 / source as f64;
--    let passed = rust as f64 <= MAX_GROWTH * source as f64 + ALLOWANCE;
--    Some(Check {
--        fix: None,
--        name: "size",
--        passed,
--        detail: format!(
--            "{} of Rust for {} of {} ({growth:.1}x){}",
--            crate::report::count(rust, "line"),
--            crate::report::count(source, "line"),
--            manifest.language.name(),
--            if passed {
--                String::new()
--            } else {
-+    let fits = |max: f64| rust as f64 <= max * source as f64 + ALLOWANCE;
-+    let head = format!(
-+        "{} of Rust for {} of {} ({growth:.1}x)",
-+        crate::report::count(rust, "line"),
-+        crate::report::count(source, "line"),
-+        manifest.language.name(),
-+    );
-+    let check = |passed: bool, detail: String| {
-+        Some(Check {
-+            fix: None,
-+            name: "size",
-+            passed,
-+            detail,
-+        })
-+    };
-+    if fits(MAX_GROWTH) {
-+        return check(true, head);
-+    }
-+    match crate::obligations::standing::size_allowance(&manifest.root, &manifest.unit) {
-+        Err(e) => check(
-+            false,
-+            format!("{head}; the size decisions could not be read: {e:#}"),
-+        ),
-+        Ok(Some(allowed)) if fits(allowed.max) => {
-+            notes.push(format!(
-+                "`size` passed at {growth:.1}x on {} of {}, which allows up to {}x: {}",
-+                allowed.adr,
-+                crate::obligations::standing::ADR_FILE,
-+                allowed.max,
-+                allowed.reason
-+            ));
-+            check(
-+                true,
-                 format!(
--                    "; over {MAX_GROWTH}x usually means code a crate already provides, or a case \
--                     handled one by one"
--                )
--            }
-+                    "{head}; allowed up to {}x by {}: {}",
-+                    allowed.max, allowed.adr, allowed.reason
-+                ),
++`app wire` routes whole commands, never single call sites. A unit can hold only helpers (an
++escaping function, a parser) that several commands call: wire those commands to it, and write each
++command's Rust code in the unit's glue, which calls as many `<crate>::port` functions as it needs.
++Rust code that answers a command in `rust/app/src/main.rs` before `units::dispatch` never reaches
++a wired unit, so `app wire` refuses a `main.rs` that does not call `units::dispatch`, and `app
++lift` counts a helper as ported only through a wired command.
++
+ When replay passes with fallback rate 0 and every unit passes gate, make it a pure Rust app:
+ 
+ ```sh
+```
+
+**File**: `plugin/skills/rust-anything/languages/python.md` (modified, +3/-1)
+```diff
+@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
+   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
+   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
+   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
+-  Python back the same string.
++  Python back the same string. A string where a high surrogate code point comes right before a
++  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
++  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
+ - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
+   digits and more. Match the original's rule by general category.
+ - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
+```
+
+**File**: `plugin/skills/rust-anything/whole-app.md` (modified, +10/-2)
+```diff
+@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
+ `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
+ candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
+ `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
+-proven complete: the detectors list what they recognise, and the user attests the rest.
++proven complete: the detectors list what they recognise, and the user attests the rest. When
++the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
++its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
++`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
++flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
++`commands` and `flags` in the same file, read from the original's source.
+ 
+ ## 4. Build the front door
+ 
+@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
+    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
+    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
+    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
+-   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
++   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
++   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
++   commands that call them and write those commands' Rust code in the glue; never answer a
++   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
+    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
+    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
+    shadow in place of the unit, so its callers reach the Rust.
+```
+
+**File**: `skills/rust-anything/languages/python.md` (modified, +3/-1)
+```diff
+@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in
+   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
+   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
+   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
+-  Python back the same string.
++  Python back the same string. A string where a high surrogate code point comes right before a
++  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
++  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
+ - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
+   digits and more. Match the original's rule by general category.
+ - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the
+```
+
+**File**: `skills/rust-anything/whole-app.md` (modified, +10/-2)
+```diff
+@@ -139,7 +139,12 @@ Then list what the original offers and what no case exercises yet:
+ `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
+ candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
+ `enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
+-proven complete: the detectors list what they recognise, and the user attests the rest.
++proven complete: the detectors list what they recognise, and the user attests the rest. When
++the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
++its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
++`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
++flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
++`commands` and `flags` in the same file, read from the original's source.
+ 
+ ## 4. Build the front door
+ 
+@@ -177,7 +182,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
+    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
+    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
+    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
+-   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
++   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
++   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
++   commands that call them and write those commands' Rust code in the glue; never answer a
++   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
+    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
+    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
+    shadow in place of the unit, so its callers reach the Rust.
+```
+
+---
+
+### Incident Patch 3: `4dc21b86` (2026-12-04)
+**Commit Message**: fix(effects): detect putc, fputc, dprintf, vprintf, and vfprintf in C (#1500) (#1501)
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -2,6 +2,10 @@
+ 
+ ## Unreleased
+ 
++- C: `putc`, `fputc`, `dprintf`, `vprintf` and `vfprintf` count as printing, as `printf` does,
++  so `bridge` keeps a function that calls one in C with the reason ``prints (`putc`)``. Before, a
++  port that dropped the output passed `diff`. A member call such as `ops->putc(c)` is still not a
++  print (#1500, #1501 by @iyazici00).
+ - C#: `Environment.ProcessId`, `Environment.ProcessorCount`, `Environment.OSVersion`,
+   `Environment.UserDomainName`, `Environment.GetCommandLineArgs` and `AppContext.BaseDirectory`
+   count as reading the environment, as `Environment.CurrentDirectory` does, so `bridge` keeps a
+```
+
+**File**: `src/lang/effects.rs` (modified, +44/-1)
+```diff
+@@ -92,7 +92,18 @@ fn prints(lang: Lang) -> &'static [&'static str] {
+         ],
+         Lang::Python => &["print(", "sys.stdout.write(", "sys.stderr.write("],
+         Lang::C => &[
+-            "printf(", "puts(", "putchar(", "fputs(", "fprintf(", "fwrite(", "perror(",
++            "printf(",
++            "puts(",
++            "putchar(",
++            "putc(",
++            "fputc(",
++            "fputs(",
++            "fprintf(",
++            "dprintf(",
++            "vprintf(",
++            "vfprintf(",
++            "fwrite(",
++            "perror(",
+         ],
+         Lang::Go => &[
+             "fmt.Print",
+@@ -1720,6 +1731,38 @@ mod tests {
+         assert!(reason(Lang::Ruby, &[], "def f\n  puts 1\n  2\nend").is_some());
+         assert!(reason(Lang::Php, &[], "function f() { echo 1; return 2; }").is_some());
+         assert!(reason(Lang::Powershell, &[], "function F { Write-Host 1; 2 }").is_some());
++        assert!(
++            reason(
++                Lang::C,
++                &[],
++                "int f(int d) { putc('0' + d, stdout); return d; }"
 +            )
-+        }
-+        Ok(Some(allowed)) => check(
-+            false,
-+            format!(
-+                "{head}; over the {}x that {} allows",
-+                allowed.max, allowed.adr
-+            ),
-         ),
--    })
-+        Ok(None) => check(
-+            false,
-+            format!(
-+                "{head}; over {MAX_GROWTH}x usually means code a crate already provides, or a \
-+                 case handled one by one"
-+            ),
-+        ),
-+    }
- }
- 
- /// Files a port must never read: what it is checked against.
-@@ -1705,7 +1739,7 @@ fn static_checks(
-     checks: &mut Vec<Check>,
-     notes: &mut Vec<String>,
- ) {
--    checks.extend(size_check(crate_dir, manifest));
-+    checks.extend(size_check(crate_dir, manifest, notes));
-     checks.extend(literals_check(crate_dir, manifest));
-     checks.push(runtime_check(crate_dir, manifest));
-     checks.push(spawns_check(crate_dir, manifest));
-@@ -3242,6 +3276,7 @@ mod tests {
-         lifted_into, spawn_fix, spawn_sites, stubs, unexcused_spawns, unsafe_blocks,
-         unsafe_pass_detail,
-     };
-+    use std::path::{Path, PathBuf};
- 
-     #[test]
-     fn a_unit_lifted_into_the_app_is_known_by_its_crate_name() {
-@@ -3796,7 +3831,7 @@ mod tests {
-             "exports": [],
-         }))
-         .unwrap();
--        let check = super::size_check(&dir, &manifest).unwrap();
-+        let check = super::size_check(&dir, &manifest, &mut Vec::new()).unwrap();
-         std::fs::remove_dir_all(dir).unwrap();
-         assert!(
-             check
-@@ -3850,7 +3885,7 @@ mod tests {
-             "exports": [],
-         }))
-         .unwrap();
--        let mut check = super::size_check(&dir, &manifest).unwrap();
-+        let mut check = super::size_check(&dir, &manifest, &mut Vec::new()).unwrap();
-         check.fix = super::fix_for(&check, &dir);
-         std::fs::remove_dir_all(dir).unwrap();
-         assert!(!check.passed, "{check:?}");
-@@ -3875,6 +3910,106 @@ mod tests {
-         );
++            .is_some()
++        );
++        assert!(
++            reason(
++                Lang::C,
++                &[],
++                "int f(int d) { fputc('*', stdout); return d; }"
++            )
++            .is_some()
++        );
++        assert!(
++            reason(
++                Lang::C,
++                &[],
++                "int f(int d) { dprintf(2, \"%d\\n\", d); return d; }"
++            )
++            .is_some()
++        );
++        assert!(
++            reason(
++                Lang::C,
++                &[],
++                "int f(struct ops *ops, int c) { ops->putc(c); return c; }"
++            )
++            .is_none()
++        );
      }
  
-+    fn oversized_python_port(name: &str) -> (PathBuf, crate::bridge::Manifest) {
-+        let dir = crate::app::temp_dir(name).unwrap();
-+        std::fs::create_dir_all(dir.join("src")).unwrap();
-+        std::fs::create_dir_all(dir.join("rust")).unwrap();
-+        let python: String = (0..10).map(|i| format!("x{i} = {i}\n")).collect();
-+        std::fs::write(dir.join("src/scrape.py"), python).unwrap();
-+        let rust: String = (0..120)
-+            .m
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1244** (2026-12-02): Add Rust for Everyone, a free beginner book in 15 languages (@erkamyaman)
-- **PR #1231** (2026-12-02): fix(gate): let a size decision with an ADR allow one unit a larger port (@erkamyaman)
-- **PR #1225** (2026-12-02): fix(rules): read a rule written by hand whole (@ifaizk5)
-- **PR #1224** (2026-12-02): docs(tests): keep the contributor guide test list current (@Plastic-time)
-- **PR #1223** (2026-12-02): docs(bridge): describe bindings and accepted unit inputs (@Plastic-time)
-- **PR #1222** (2026-12-02): fix(app): explain when front-door finds no library exports (@Plastic-time)
+- **PR #1531** (2026-12-04): README: centered logo header; refresh cli-help.json (@erkamyaman)
+- **PR #1515** (2026-12-04): README: context-mode layout, results table, MIT only, book removed (@erkamyaman)
+- **PR #1504** (2026-12-04): fix: obligations source file, Python code points and whole-command wiring (#1477) (@erkamyaman)
+- **PR #1501** (2026-12-04): fix(effects): detect putc, fputc, dprintf, vprintf, and vfprintf in C (#1500) (@iyazici00)
+- **PR #1494** (2026-12-04): docs(status): clarify that package CLI front doors cover Node CLIs only (#1472) (@iyazici00)
+- **PR #1493** (2026-12-04): fix(json): name missing arguments in usage errors (#1459) (@P-r-e-m-i-u-m)
 
 ---
 
@@ -2493,13 +2330,13 @@ main skill apart from that paragraph.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fuzz): fail an empty generator with command and seed
+## X. Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a cloc
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51cf8a46`: fuzz): fail an empty generator with command and seed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0a04b5e`: Go: count os.Getpid and os.Getuid as environment reads, and time.Until as a clock read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2507,10 +2344,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `fuzz --generator` fails, naming the command and the seed, when the generator prints no input
-  in a round. Before, a generator that exited 0 with no output was reported as "No fresh cases:
-  every case it generated is already in the recording" and the run passed; with `--time` it ran
-  the empty generator again every round (#1218 by @P-r-e-m-i-u-m).
+- Go: `os.Getpid()`, `os.Getppid()`, `os.Getuid()` and `os.Getgid()` count as reading the
+  environment, and `time.Until()` as reading the clock, the mirror of `time.Since()`, so `bridge`
+  keeps a function that calls one in Go and `analyze` counts it (#1455).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2520,7 +2356,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51cf8a46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0a04b5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

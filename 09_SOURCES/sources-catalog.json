@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "8390a3a5",
+    "sourceVersion": "b5653a97",
     "license": "Apache-2.0",
-    "contentHash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
-    "lastHarvestedAt": "2026-12-03T21:54:04.188Z",
+    "contentHash": "4cd46f0ac89b17e11ce0f375b1df0e50331aa4f55e97965e026cdeb7b1170e5c",
+    "lastHarvestedAt": "2026-12-04T23:14:59.315Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "bb8c2a03",
+    "sourceVersion": "1d9f5651",
     "license": "Apache-2.0",
-    "contentHash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
-    "lastHarvestedAt": "2026-12-03T23:19:47.632Z",
+    "contentHash": "e11e2df5dfc85213e35b2dd8247fe5ec210724bb4ccd416bcfd0dfbd8d153c2c",
+    "lastHarvestedAt": "2026-12-04T23:14:52.856Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "5d5d3fe5",
-    "license": "Apache-2.0",
-    "contentHash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
-    "lastHarvestedAt": "2026-12-03T15:00:42.444Z",
+    "sourceVersion": "f5cf6b30",
+    "license": "MIT",
+    "contentHash": "086dd70de46884e9291d905543954c2e8775fe9174ece0b9aa53f22b55263e26",
+    "lastHarvestedAt": "2026-12-04T23:14:45.205Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {
@@ -13255,8 +13255,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-flash",
     "license": "Open-Source",
-    "contentHash": "3579a4cc7563f2897b59000e47ed9a589e03a7c3f8459143a479357778a2b45a",
-    "lastHarvestedAt": "2026-11-26T22:30:12.201Z",
+    "contentHash": "84bfb1d24f1106fbc14660f5b5cf94f88198d25fe68b079cba3074a7fc24936d",
+    "lastHarvestedAt": "2026-12-04T23:14:43.747Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash"
   },
   "fei-craft-ds-bot": {

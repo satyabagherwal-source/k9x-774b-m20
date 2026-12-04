@@ -16187,3 +16187,7 @@
 | `CYCLE-20261204-CB40` | `2026-12-04T23:04:28.992Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12311` | Yes (`0e349bae...`) |
 | `CYCLE-20261204-CJ1A` | `2026-12-04T23:04:39.262Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12312` | Yes (`a948a509...`) |
 | `CYCLE-20261204-CLM5` | `2026-12-04T23:04:42.605Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12313` | Yes (`eba01274...`) |
+| `CYCLE-20261204-PHGD` | `2026-12-04T23:14:43.741Z` | `inclusionAI/LingSante-3.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md` | Yes (`84bfb1d2...`) |
+| `CYCLE-20261204-PIKV` | `2026-12-04T23:14:45.199Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12314` | Yes (`086dd70d...`) |
+| `CYCLE-20261204-POHF` | `2026-12-04T23:14:52.851Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12315` | Yes (`e11e2df5...`) |
+| `CYCLE-20261204-PTGU` | `2026-12-04T23:14:59.310Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12316` | Yes (`4cd46f0a...`) |

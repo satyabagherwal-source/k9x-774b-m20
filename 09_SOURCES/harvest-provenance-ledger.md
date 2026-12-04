@@ -16220,3 +16220,7 @@ Every entry in this ledger must capture:
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `9a3aed47` | Multi-dimensional audit evidence | 2026-12-04T23:04:28.998Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `1a35084b` | Multi-dimensional audit evidence | 2026-12-04T23:04:39.267Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `68f07121` | Multi-dimensional audit evidence | 2026-12-04T23:04:42.610Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-flash` | `https://huggingface.co/inclusionAI/LingSante-3.1-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-04T23:14:43.747Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `f5cf6b30` | Multi-dimensional audit evidence | 2026-12-04T23:14:45.205Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `1d9f5651` | Multi-dimensional audit evidence | 2026-12-04T23:14:52.856Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b5653a97` | Multi-dimensional audit evidence | 2026-12-04T23:14:59.315Z |

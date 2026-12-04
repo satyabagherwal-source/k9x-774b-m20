@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
   "source_version": "hf-inclusionai-lingsante-3.1-flash",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T22:30:12.433Z",
+  "timestamp": "2026-12-04T23:14:44.052Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-flash",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inclusionAI/LingSante-3.1-flash](https://huggingface.co/inclusionAI/LingSante-3.1-flash) (Revision: `hf-inclusi`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T22:30:12.433Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T23:14:44.052Z`  
 > **Learning ID**: `learn-huggingface-inclusionai-lingsante-3-1-flash`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/LingSante-3.1-flash](https://huggingface.co/inclusionAI/LingSante-3.1-flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T22:30:11.510Z  
+> **Harvest Timestamp**: 2026-12-04T23:14:42.936Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1487 downloads | 227 likes
+- **Stars / Engagement**: 3924 downloads | 202 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T23:04:42.619Z",
+  "last_updated": "2026-12-04T23:14:59.325Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
-      "verified_at": "2026-12-03T21:54:04.199Z",
+      "content_hash": "4cd46f0ac89b17e11ce0f375b1df0e50331aa4f55e97965e026cdeb7b1170e5c",
+      "verified_at": "2026-12-04T23:14:59.324Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:54:04.199Z"
+      "last_updated": "2026-12-04T23:14:59.324Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
-      "verified_at": "2026-12-03T23:19:47.642Z",
+      "content_hash": "e11e2df5dfc85213e35b2dd8247fe5ec210724bb4ccd416bcfd0dfbd8d153c2c",
+      "verified_at": "2026-12-04T23:14:52.865Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:19:47.642Z"
+      "last_updated": "2026-12-04T23:14:52.865Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
-      "verified_at": "2026-12-03T15:00:42.453Z",
+      "content_hash": "086dd70de46884e9291d905543954c2e8775fe9174ece0b9aa53f22b55263e26",
+      "verified_at": "2026-12-04T23:14:45.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:00:42.453Z"
+      "last_updated": "2026-12-04T23:14:45.214Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -20001,14 +20001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-      "content_hash": "3579a4cc7563f2897b59000e47ed9a589e03a7c3f8459143a479357778a2b45a",
-      "verified_at": "2026-11-26T22:30:12.216Z",
+      "content_hash": "84bfb1d24f1106fbc14660f5b5cf94f88198d25fe68b079cba3074a7fc24936d",
+      "verified_at": "2026-12-04T23:14:43.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:30:12.216Z"
+      "last_updated": "2026-12-04T23:14:43.756Z"
     },
     "Fei-Craft/DS-Bot": {
       "repository": "Fei-Craft/DS-Bot",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T23:04:51.255Z",
+  "last_updated": "2026-12-04T23:15:05.710Z",
   "total_records": 3363,
   "domains": {
     "A": {
@@ -9364,8 +9364,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "5229d3240aa360bf3b0024a926831d08ff18efec2cc958e4e82e28544316b509",
-      "created_at": "2026-12-03T21:54:04.898Z"
+      "content_hash": "f8bf9e932da367fde79d43f7d791f2d696fb52191d7817921018ad6117fbf1c4",
+      "created_at": "2026-12-04T23:14:59.853Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -13972,8 +13972,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "f62bca38d5f58c10a2fe8270037f81ab9410c37083fac191762aaac8c04b9652",
-      "created_at": "2026-12-03T23:19:48.374Z"
+      "content_hash": "322f95e474135c99c3f6544a9892d622ceab635a8aeb80db02b9438b3f71954f",
+      "created_at": "2026-12-04T23:14:53.423Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14041,8 +14041,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "e228de7e4cdfe125d591953fef3b7e754651eef4723fd6ebdedfe5a7dd1e400d",
-      "created_at": "2026-12-03T23:20:00.402Z"
+      "content_hash": "0bf8e6335c37dd65d6823f75d14159b5f61001d099468426639ec40de0acc01f",
+      "created_at": "2026-12-04T23:15:05.710Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -41481,8 +41481,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-research-knowledge-intelligence-inclusionai-l.md",
       "repository": "inclusionAI/LingSante-3.1-flash",
-      "content_hash": "601041ff997cb0074c17b97d1b9c06bd6dfc5fe48d9438d8d69af69edfe048e5",
-      "created_at": "2026-11-26T22:30:12.434Z"
+      "content_hash": "566c15de971235f3196c1c94fd0edabf02705754fdc8846f1a4c8e21131ab0c6",
+      "created_at": "2026-12-04T23:14:44.053Z"
     },
     "DOM-D-ED1762B4": {
       "record_id": "DOM-D-ED1762B4",
@@ -41532,8 +41532,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
-      "content_hash": "4cd1a51988832fbe7975f45dd88d4b4d409e8b9a97c9e04a92c30eba2602cbf1",
-      "created_at": "2026-11-26T22:30:26.648Z"
+      "content_hash": "e7855033c59e5e3d3e6b46f221792df00c7c1132f759f20808128594c18301fa",
+      "created_at": "2026-12-04T23:15:04.597Z"
     },
     "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants",
@@ -47457,8 +47457,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-quality-verification-intelligence-erkamyaman-rust-anyth.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "dbcf533105588c046ad5db2acdb49ccf7ea354f4d433fc59130ddcf6bc711e8f",
-      "created_at": "2026-12-03T15:00:43.005Z"
+      "content_hash": "77f72aede21db42674bfc1e42fe66e0779ff038d147a188f47d8fefb382b4e86",
+      "created_at": "2026-12-04T23:14:45.773Z"
     },
     "DOM-F-1B31BB0E": {
       "record_id": "DOM-F-1B31BB0E",
@@ -47508,8 +47508,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-learnings-quality-verification-intelligence-erkamyaman-.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "93c20483838745691c01c63c253c0787eeb85570fed66502a9590bbd38681557",
-      "created_at": "2026-12-03T15:00:53.181Z"
+      "content_hash": "92519f74a6aaef75c1a0e64a12d024be3ce50155c480faa84956d1197b815a87",
+      "created_at": "2026-12-04T23:15:03.793Z"
     },
     "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants",
