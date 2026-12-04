@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "9f14d94d",
+    "sourceVersion": "97115d9b",
     "license": "Apache-2.0",
-    "contentHash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
-    "lastHarvestedAt": "2026-12-03T21:11:55.210Z",
+    "contentHash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
+    "lastHarvestedAt": "2026-12-04T22:34:27.375Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -13145,8 +13145,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "c6c79cfccd7f7fcb5abe9db2fdd8ddb604a69e8d3175f184a63e9b6e274d31f9",
-    "lastHarvestedAt": "2026-11-28T23:38:05.682Z",
+    "contentHash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
+    "lastHarvestedAt": "2026-12-04T22:34:12.561Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf"
   },
   "hf-sulphurai-sulphur-3": {

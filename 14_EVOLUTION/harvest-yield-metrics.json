@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:22:37.885Z",
-  "total_cycles_completed": 15318,
-  "total_learnings_persisted": 15318,
-  "total_rules_promoted": 13331,
+  "last_updated": "2026-12-04T22:34:27.383Z",
+  "total_cycles_completed": 15320,
+  "total_learnings_persisted": 15320,
+  "total_rules_promoted": 13332,
   "history": [
-    {
-      "timestamp": "2026-12-04T04:34:22.218Z",
-      "repository": "microsoft/Florence-2-base",
-      "learningId": "learn-huggingface-microsoft-florence-2-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T04:34:37.530Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T04:44:17.134Z",
       "repository": "webAI-Official/TwIL-8B",
@@ -1403,6 +1389,20 @@
       "repository": "openai/clip-vit-large-patch14",
       "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:34:12.569Z",
+      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:34:27.383Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

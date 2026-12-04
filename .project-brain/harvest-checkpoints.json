@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T22:22:37.888Z",
+  "last_updated": "2026-12-04T22:34:27.387Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
-      "verified_at": "2026-12-03T21:11:55.218Z",
+      "content_hash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
+      "verified_at": "2026-12-04T22:34:27.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:11:55.218Z"
+      "last_updated": "2026-12-04T22:34:27.387Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -19806,14 +19806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "c6c79cfccd7f7fcb5abe9db2fdd8ddb604a69e8d3175f184a63e9b6e274d31f9",
-      "verified_at": "2026-11-28T23:38:05.691Z",
+      "content_hash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
+      "verified_at": "2026-12-04T22:34:12.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:38:05.691Z"
+      "last_updated": "2026-12-04T22:34:12.573Z"
     },
     "SulphurAI/Sulphur-3": {
       "repository": "SulphurAI/Sulphur-3",

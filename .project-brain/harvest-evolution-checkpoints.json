@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:22:53.951Z",
+  "last_updated": "2026-12-04T22:34:36.434Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-04T09:15:15.008Z",
+      "processed_at": "2026-12-04T22:34:34.772Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -953,7 +953,7 @@
       "staged_for_review": 1
     },
     "genkit-ai-genkit-learnings.md": {
-      "processed_at": "2026-12-03T00:09:10.261Z",
+      "processed_at": "2026-12-04T22:34:32.487Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3668,7 +3668,7 @@
       "staged_for_review": 1
     },
     "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-11-28T23:38:25.023Z",
+      "processed_at": "2026-12-04T22:34:31.626Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4408,7 +4408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7755,
+  "total_dossiers_evaluated": 7758,
   "total_canonical_promoted": 732,
-  "total_staged_for_review": 5832
+  "total_staged_for_review": 5834
 }

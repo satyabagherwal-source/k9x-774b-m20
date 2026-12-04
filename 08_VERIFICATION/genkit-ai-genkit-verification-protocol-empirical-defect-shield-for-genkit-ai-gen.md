@@ -4,22 +4,22 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "9f14d94d",
+  "source_version": "97115d9b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T21:11:55.499Z",
+  "timestamp": "2026-12-04T22:34:27.762Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `9f14d94d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:11:55.499Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `97115d9b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T22:34:27.762Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `genkit-ai/genkit` (Commit: `9f14d94d`)
+- **Target Repository**: `genkit-ai/genkit` (Commit: `97115d9b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:11:53.835Z  
+> **Harvest Timestamp**: 2026-12-04T22:34:25.531Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6684 stars
+- **Stars / Engagement**: 6692 stars
 
 ---
 
@@ -1995,671 +1995,660 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9dab6e40` (2026-12-03)
-**Commit Message**: build(genkit-tools): refresh lockfile and resolve audit advisories (#7410)
+### Incident Patch 1: `97115d9b` (2026-12-03)
+**Commit Message**: feat(genkit-tools): add cross-trace HITL interrupt and resume pairing (#7379)
 
-**File**: `genkit-tools/common/package.json` (modified, +2/-2)
+**File**: `genkit-tools/common/src/utils/trajectory/interrupts.ts` (modified, +17/-4)
 ```diff
-@@ -17,14 +17,14 @@
-   "dependencies": {
-     "@asteasolutions/zod-to-openapi": "^7.3.4",
-     "@inquirer/prompts": "^8.7.5",
--    "@trpc/server": "^11.24.0",
-+    "@trpc/server": "^11.28.0",
-     "adm-zip": "^0.6.1",
-     "ajv": "^8.20.0",
-     "ajv-formats": "^3.0.1",
-     "axios": "catalog:",
-     "chokidar": "^5.0.0",
-     "colorette": "catalog:",
--    "configstore": "^7.0.0",
-+    "configstore": "^7.1.0",
-     "cors": "catalog:",
-     "express": "catalog:",
-     "get-port": "catalog:",
-```
-
-**File**: `genkit-tools/package.json` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@
-     "json-schema": "catalog:",
-     "only-allow": "^1.2.2",
-     "tsx": "^4.23.15",
--    "typescript-eslint": "^8.72.1",
-+    "typescript-eslint": "^8.72.2",
-     "zod": "catalog:",
-     "zod-to-json-schema": "catalog:"
-   },
-```
-
-**File**: `genkit-tools/pnpm-lock.yaml` (modified, +347/-351)
-```diff
-@@ -16,8 +16,8 @@ catalogs:
-       specifier: ^20.19.43
-       version: 20.19.43
-     axios:
--      specifier: ^1.21.0
--      version: 1.21.0
-+      specifier: ^1.21.1
-+      version: 1.21.1
-     colorette:
-       specifier: ^2.0.20
-       version: 2.0.20
-@@ -69,7 +69,7 @@ importers:
-         version: 10.0.1(eslint@10.14.0)
-       '@vitest/eslint-plugin':
-         specifier: ^1.6.28
--        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.1(@typescript-eslint/parser@8.72.1(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-+        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-       eslint:
-         specifier: ^10.14.0
-         version: 10.14.0
-@@ -86,8 +86,8 @@ importers:
-         specifier: ^4.23.15
-         version: 4.23.15
-       typescript-eslint:
--        specifier: ^8.72.1
--        version: 8.72.1(eslint@10.14.0)(typescript@5.9.3)
-+        specifier: ^8.72.2
-+        version: 8.72.2(eslint@10.14.0)(typescript@5.9.3)
-       zod:
-         specifier: 'catalog:'
-         version: 3.25.76
-@@ -108,7 +108,7 @@ importers:
-         version: 1.32.2(zod@3.25.76)
-       axios:
-         specifier: 'catalog:'
--        version: 1.21.0
-+        version: 1.21.1
-       colorette:
-         specifier: 'catalog:'
-         version: 2.0.20
-@@ -157,10 +157,10 @@ importers:
-         version: 7.3.4(zod@3.25.76)
-       '@inquirer/prompts':
-         specifier: ^8.7.5
--        version: 8.7.5(@types/node@20.19.43)
-+        version: 8.8.0(@types/node@20.19.43)
-       '@trpc/server':
--        specifier: ^11.24.0
--        version: 11.24.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
-+        specifier: ^11.28.0
-+        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
-       adm-zip:
-         specifier: ^0.6.1
-         version: 0.6.1
-@@ -172,15 +172,15 @@ importers:
-         version: 3.0.1(ajv@8.20.0)
-       axios:
-         specifier: 'catalog:'
--        version: 1.21.0
-+        version: 1.21.1
-       chokidar:
-         specifier: ^5.0.0
-         version: 5.0.0
-       colorette:
-         specifier: 'catalog:'
-         version: 2.0.20
-       configstore:
--        specifier: ^7.0.0
-+        specifier: ^7.1.0
-         version: 7.1.0
-       cors:
-         specifier: 'catalog:'
-@@ -489,8 +489,8 @@ packages:
-     peerDependencies:
-       eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+@@ -304,17 +304,23 @@ export function resolveToolInterrupt(params: {
+     : { isInterrupted: false };
+ }
  
--  '@eslint-community/regexpp@4.12.2':
--    resolution: {integrity: sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==}
-+  '@eslint-community/regexpp@4.12.3':
-+    resolution: {integrity: sha512-R76UKbvsqI68DJJVTVyqFKqU98CN4+B+acxNfEA2IFarSzP0SjtKf/3+fFiXzTyv5Fj3PxLkGHe2wnVWWMxobQ==}
-     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
+-function claimRestartedToolSpan(
++/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
++export function claimRestartedToolSpan(
+   reqShortName: string,
+   toolSpans: NestedSpanData[],
+-  claimedToolSpanIds: Set<string>
++  claimedToolSpanIds: Set<string>,
++  afterTimestamp?: number
+ ): NestedSpanData | undefined {
+-  const restartedSpan = toolSpans.find(
++  const candidates = toolSpans.filter(
+     (ts) =>
+       !claimedToolSpanIds.has(ts.spanId) &&
+       ts.attributes?.['genkit:metadata:resumed'] !== undefined &&
+       shortToolName(getSpanName(ts)) === reqShortName
+   );
++  const restartedSpan =
++    (afterTimestamp !== undefined
++      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
++      : undefined) ?? candidates[0];
+   if (restartedSpan) {
+     claimedToolSpanIds.add(restartedSpan.spanId);
+   }
+@@ -330,6 +336,7 @@ export function resolveInTraceInterruptResume(params: {
+   claimedToolSpanIds: Set<string>;
+   actionOutput: unknown;
+   actionContent: Part[] | undefined;
++  afterTimestamp?: number;
+ }): {
+   resumeInfo?: TrajectoryAction['resume'];
+   resolvedOutput: unknown;
+@@ -342,6 +349,7 @@ export function resolveInTraceInterruptResume(params: {
+     resumeDecisions,
+     toolSpans,
+     claimedToolSpanIds,
++    afterTimestamp,
+   } = params;
+   let resolvedOutput = params.actionOutput;
+   let resolvedContent = params.actionContent;
+@@ -359,7 +367,12 @@ export function resolveInTraceInterruptResume(params: {
+   resolvedContent ??= decision.content;
+   const restartedSpan =
+     decision.strategy === 'restart'
+-      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
++      ? claimRestartedToolSpan(
++          reqShortName,
++          toolSpans,
++          claimedToolSpanIds,
++          afterTimestamp
++        )
+       : undefined;
  
-   '@eslint/config-array@0.23.5':
-@@ -522,8 +522,8 @@ packages:
-     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
-     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
- 
--  '@hono/node-server@2.1.5':
--    resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
-+  '@hono/node-server@2.1.8':
-+    resolution: {integrity: sha512-jdf7FHh6A1lzjpHHQUgxsg2GeER2vMetnAOfeActzcoli6jamlK+NAwL6Dsr5Fl3BS3tYUQzCdtZjU8Qxv7bEA==}
-     engines: {node: '>=20'}
-     peerDependencies:
-       hono: ^4 || ^5.0.0-0
-@@ -548,142 +548,142 @@ packages:
-     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
-     engines: {node: '>=18.18'}
- 
--  '@inquirer/ansi@2.0.10':
--    resolution: {integrity: sha512-dwrc+1aqVZpHNkNDswXGtn1typ+Pxpo5FHZRyBw1le7onEJUkPUkYOY1FIFC1LvFMYUqqLuWBwElhAmencL7MQ==}
--    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-+  '@inquirer/ansi@2.1.0':
-+    resolution: {integrity: sha512-63GU5AD9KhNbWM0jlhHoMJTEFck2upFOPxHlnCKf3xYTV3rjTUUQfodihmTnfYQzMLS29oy8lK/gA1eJgu4bhA==}
-+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
- 
--  '@inquirer/checkbox@5.2.8':
--    resolution: {integrity: sha512-NY/S1EalQhlonqhwwsarrcnkH7s9ByQuvjWYdk1jB2Gb9EPQJjKkhCTWjM3yQ0UpHaLm1XbIL89b+32G8rhO5w==}
--    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-+  '@inquirer/checkbox@5.3.0':
-+    resolution: {integrity: sha512-3QQSO87A+JoRtOtjtsgX2enwTL+3+VBVrkUpdqrIxMOgn5+W5sE57PcCPAiNUIESHxV4Q6mNEGxq2xLmRa0/yw==}
-+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-     peerDependencies:
-       '@types/node': '>=18'
-     peerDependenciesMeta:
-       '@types/node':
-         optional: true
- 
--  '
+   return {
 ```
 
-**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +1/-1)
+**File**: `genkit-tools/common/src/utils/trajectory/session.ts` (modified, +304/-21)
 ```diff
-@@ -31,7 +31,7 @@ catalog:
-   '@types/cors': ^2.8.19
-   '@types/express': ^5.0.6
-   '@types/node': ^20.19.43
--  axios: ^1.21.0
-+  axios: ^1.21.1
-   colorette: ^2.0.20
-   cors: ^2.8.6
-   express: ^5.3.0
-```
-
----
-
-### Incident Patch 2: `449ef371` (2026-12-03)
-**Commit Message**: chore(genkit-tools)!: require Node.js 22.22+ and update CI to Node 22 (#7413)
-
-**File**: `.github/workflows/build-cli-binaries.yml` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ jobs:
-       - name: Setup Node.js
-         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
--          node-version: '20'
-+          node-version: '22'
-           cache: 'pnpm'
-       
-       - name: Install root dependencies
-```
-
-**File**: `.github/workflows/bump-cli-version.yml` (modified, +2/-2)
-```diff
-@@ -52,10 +52,10 @@ jobs:
- 
-       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
- 
--      - name: Set up node v20
-+      - name: Set up Node.js
-         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
--          node-version: 20.x
-+          node-version: 22.x
-           cache: 'pnpm'
- 
-       - name: Setup
-```
-
-**File**: `.github/workflows/e2e-tests.yml` (modified, +2/-2)
-```diff
-@@ -33,10 +33,10 @@ jobs:
-         with:
-           persist-credentials: false
-       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
--      - name: Set up node v20
-+      - name: Set up Node.js
-         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-         with:
--          node-version: 20.x
-+          node-version: 22.x
-           cache: pnpm
-       - name: Install dependencies
-         run: pnpm install && pnpm pnpm-install-workspaces
-```
-
-**File**: `.github/workflows/release_js_main.yml` (modified, +4/-4)
-```diff
-@@ -37,10 +37,10 @@ jobs:
-     steps:
-     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
--    - name: Set up node v20
-+    - name: Set up Node.js
-       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-       with:
--        node-version: 20.x
-+        node-version: 22.x
-         cache: 'pnpm'
-     - name: Extract branch name
-       shell: bash
-@@ -54,10 +54,10 @@ jobs:
-       run: pnpm test:js
-     - name: Validate working directory is clean
-       run: .github/workflows/scripts/ensure-clean-working-tree.sh
--    - name: Set up node v20
-+    - name: Set up Node.js
-       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-       with:
--        node-version: 20.x
-+        node-version: 22.x
-         cache: 'pnpm'
-         registry-url: 'https://wombat-dressing-room.appspot.com/'
-     - name: release script
-```
-
-**File**: `.github/workflows/release_js_package.yml` (modified, +4/-4)
-```diff
-@@ -41,10 +41,10 @@ jobs:
-     steps:
-     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
--    - name: Set up node v20
-+    - name: Set up Node.js
-       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-       with:
--        node-version: 20.x
-+        node-version: 22.x
-         cache: 'pnpm'
-     - name: Extract branch name
-       shell: bash
-@@ -56,10 +56,10 @@ jobs:
-       run: pnpm build
-     - name: Validate working directory is clean
-       run: .github/workflows/scripts/ensure-clean-working-tree.sh
--    - name: Set up node v20
-+    - name: Set up Node.js
-       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-       with:
--        node-version: 20.x
-+        node-version: 22.x
-         cache: 'pnpm'
-         registry-url: 'https://wombat-dressing-room.appspot.com/'
-     - name: release script
-```
-
-**File**: `.github/workflows/tests.yml` (modified, +2/-2)
-```diff
-@@ -47,10 +47,10 @@ jobs:
-       with:
-         persist-credentials: false
-     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
--    - name: Set up node v20
-+    - name: Set up Node.js
-       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-       with:
--        node-version: 20.x
-+        node-version: 22.x
-         cache: pnpm
-     - name: Install dependencies and build
-       run: cd genkit-tools && pnpm install && pnpm build
-```
-
-**File**: `genkit-tools/cli/package.json` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
-   "version": "1.46.0",
-   "type": "module",
-   "engines": {
--    "node": ">=20.19.0"
-+    "node": ">=22.22.0"
-   },
-   "description": "CLI for interacting with the Google Genkit AI framework",
-   "license": "Apache-2.0",
-```
-
-**File**: `genkit-tools/common/package.json` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
-   "version": "1.46.0",
-   "type": "module",
-   "engines": {
--    "node": ">=20.19.0"
-+    "node": ">=22.22.0"
-   },
-   "scripts": {
-     "compile": "pnpm genversion && tsc",
-```
-
----
-
-### Incident Patch 3: `39af3af9` (2026-12-03)
-**Commit Message**: build(genkit-tools): upgrade TypeScript to 6.0.x and modernize tsconfig (#7412)
-
-**File**: `genkit-tools/cli/package.json` (modified, +0/-1)
-```diff
-@@ -50,7 +50,6 @@
-   "devDependencies": {
-     "@types/node": "catalog:",
-     "@types/semver": "^7.8.0",
--    "bun-types": "^1.4.4",
-     "genversion": "catalog:",
-     "typescript": "catalog:",
-     "vitest": "catalog:"
-```
-
-**File**: `genkit-tools/cli/tsconfig.json` (modified, +2/-1)
-```diff
-@@ -2,7 +2,8 @@
-   "extends": "../tsconfig.base.json",
-   "compilerOptions": {
-     "outDir": "dist",
--    "types": ["bun-types"],
-+    "rootDir": "src",
-+    "types": ["node"],
-     "resolveJsonModule": true
-   },
-   "include": ["src"]
-```
-
-**File**: `genkit-tools/common/tsconfig.json` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
-   "compilerOptions": {
-     "outDir": "lib",
-     "typeRoots": ["./node_modules/@types"],
-+    "types": ["node"],
-     "rootDir": "src"
-   },
-   "include": ["src"]
-```
-
-**File**: `genkit-tools/pnpm-lock.yaml` (modified, +52/-68)
-```diff
-@@ -40,8 +40,8 @@ catalogs:
-       specifier: ^6.1.4
-       version: 6.1.4
-     typescript:
--      specifier: ^5.9.3
--      version: 5.9.3
-+      specifier: ~6.0.3
-+      version: 6.0.3
-     vitest:
-       specifier: ^4.1.12
-       version: 4.1.12
-@@ -69,7 +69,7 @@ importers:
-         version: 10.0.1(eslint@10.14.0)
-       '@vitest/eslint-plugin':
-         specifier: ^1.6.28
--        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3))(eslint@10.14.0)(typescript@5.9.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-+        version: 1.6.28(@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0)(typescript@6.0.3))(eslint@10.14.0)(typescript@6.0.3))(eslint@10.14.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-       eslint:
-         specifier: ^10.14.0
-         version: 10.14.0
-@@ -87,7 +87,7 @@ importers:
-         version: 4.23.15
-       typescript-eslint:
-         specifier: ^8.72.2
--        version: 8.72.2(eslint@10.14.0)(typescript@5.9.3)
-+        version: 8.72.2(eslint@10.14.0)(typescript@6.0.3)
-       zod:
-         specifier: 'catalog:'
-         version: 3.25.76
-@@ -137,15 +137,12 @@ importers:
-       '@types/semver':
-         specifier: ^7.8.0
-         version: 7.8.0
--      bun-types:
--        specifier: ^1.4.4
--        version: 1.4.4
-       genversion:
-         specifier: 'catalog:'
-         version: 3.2.0
-       typescript:
-         specifier: 'catalog:'
--        version: 5.9.3
-+        version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
-         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-@@ -160,7 +157,7 @@ importers:
-         version: 8.8.0(@types/node@20.19.43)
-       '@trpc/server':
-         specifier: ^11.28.0
--        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)
-+        version: 11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
-       adm-zip:
-         specifier: ^0.6.1
-         version: 0.6.1
-@@ -236,7 +233,7 @@ importers:
-         version: 6.1.4
-       typescript:
-         specifier: 'catalog:'
--        version: 5.9.3
-+        version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
-         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-@@ -300,7 +297,7 @@ importers:
-         version: 6.1.4
-       typescript:
-         specifier: 'catalog:'
--        version: 5.9.3
-+        version: 6.0.3
-       vitest:
-         specifier: 'catalog:'
-         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(vite@8.3.4(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-@@ -1154,9 +1151,6 @@ packages:
-     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
-     engines: {node: 20 || >=22}
- 
--  bun-types@1.4.4:
--    resolution: {integrity: sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ==}
--
-   bundle-name@4.1.1:
-     resolution: {integrity: sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA==}
-     engines: {node: '>=18'}
-@@ -2122,17 +2116,14 @@ packages:
-       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-       typescript: '>=4.8.4 <6.1.0'
- 
--  typescript@5.9.3:
--    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-+  typescript@6.0.3:
-+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-     engines: {node: '>=14.17'}
-     hasBin: true
- 
-   undici-types@6.21.0:
-     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
- 
--  undici-types@8.12.4:
--    resolution: {integrity: sha512-GNCQH3MbVGB8OAVAoTiLH8pu4wx5Ni3DWKpnBzGj3WDsi8EwmK0aOVBooNEt+g5YL1eHPxcS9XUTouwFU6j1kQ==}
--
-   unpipe@1.0.0:
-     resolution: {integrity: sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==}
-     engines: {node: '>= 0.8'}
-@@ -2748,9 +2739,9 @@ snapshots:
- 
-   '@standard-schema/spec@1.1.0': {}
- 
--  '@trpc/server@11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@5.9.3)':
-+  '@trpc/server@11.28.0(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)':
-     dependencies:
--      typescript: 5.9.3
-+      typescript: 6.0.3
-     optionalDependencies:
-       '@types/express': 5.0.6
-       '@types/ws': 8.18.2
-@@ -2826,40 +2817,40 @@ snapshots:
-     dependencies:
-       '@types/node': 20.19.43
- 
--  '@typescript-eslint/esli
-```
-
-**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ catalog:
-   get-port: ^7.2.0
-   json-schema: ^0.4.0
-   rimraf: ^6.1.4
--  typescript: ^5.9.3
-+  typescript: ~6.0.3
-   vitest: ^4.1.12
-   yaml: ^2.9.1
-   zod: 3.25.76
-```
-
-**File**: `genkit-tools/telemetry-server/tests/file-store.test.ts` (modified, +22/-17)
-```diff
-@@ -14,7 +14,11 @@
-  * limitations under the License.
+@@ -15,14 +15,35 @@
   */
  
--import type { TraceData, TraceQueryFilter } from '@genkit-ai/tools-common';
-+import type {
-+  LogQueryResponse,
-+  TraceData,
-+  TraceQueryFilter,
-+} from '@genkit-ai/tools-common';
- import { logger } from '@genkit-ai/tools-common/utils';
- import { SpanKind, SpanStatusCode, context, trace } from '@opentelemetry/api';
- import { SeverityNumber } from '@opentelemetry/api-logs';
-@@ -45,6 +49,7 @@ import {
-   startTelemetryServer,
-   stopTelemetryApi,
- } from '../src/index.js';
-+import type { TraceQueryResponse } from '../src/types.js';
- import { sleep, span } from './utils.js';
+ import type {
++  NestedSpanData,
+   ToolDefinition,
+   TraceData,
+   Trajectory,
++  TrajectoryAction,
+   TrajectoryBundle,
+   TrajectoryStep,
+ } from '../../types/index.js';
++import {
++  isToolSpan,
++  shortToolName,
++  sortSpansChronologically,
++  stackTraceSpans,
++} from '../trace.js';
+ import { extractTrajectoryFromTrace } from './extract.js';
+-import { aggregateUsage } from './span-parser.js';
++import {
++  claimRestartedToolSpan,
++  collectScopeResumeDecisions,
++  resolveInTraceInterruptResume,
++  type ResumeDecision,
++} from './interrupts.js';
++import {
++  aggregateUsage,
++  hasCompatibleRef,
++  isExcludedFromTrajectory,
++  parseSpanObject,
++  type ParsedSpanInput,
++} from './span-parser.js';
++import { isSyntheticActionId, parseToolSpanResult } from './tool-pairing.js';
  
- const TRACE_ID = '1234';
-@@ -240,7 +245,7 @@ describe('local-file-store', () => {
- 
-     const getResp = await fetch(`${url}/api/traces`);
-     expect(getResp.status).toBe(200);
--    const tracesResponse = await getResp.json();
-+    const tracesResponse = (await getResp.json()) as TraceQueryResponse;
-     expect(tracesResponse.traces).toEqual(wantTraces.reverse());
-   });
- 
-@@ -276,7 +281,7 @@ describe('local-file-store', () => {
-       `${url}/api/traces?filter=${encodeURI(JSON.stringify(filter))}`
-     );
-     expect(getResp.status).toBe(200);
--    const tracesResponse = await getResp.json();
-+    const tracesResponse = (await getResp.json()) as TraceQueryResponse;
-     expect(tracesResponse.traces).toEqual(wantTraces.reverse());
-   });
- 
-@@ -305,7 +310,7 @@ describe('local-file-store', () => {
- 
-     const respP1 = await fetch(`${url}/api/traces?limit=${pageSize}`);
-     expect(respP1.status).toBe(200);
--    const tracesResponseP1 = await respP1.json();
-+    const tracesResponseP1 = (await respP1.json()) as TraceQueryResponse;
-     expect(tracesResponseP1.traces).toEqual(
-       wantTraces.slice(wantTraces.length - pageSize).reverse()
-     );
-@@ -315,7 +320,7 @@ describe('local-file-store', () => {
-       `${url}/api/traces?limit=${pageSize}&continuationToken=${tracesResponseP1.continuationToken}`
-     );
-     expect(respP2.status).toBe(200);
--    const tracesResponseP2 = await respP2.json();
-+    const tracesResponseP2 = (await respP2.json()) as TraceQueryResponse;
-     expect(tracesResponseP2.traces).toEqual(
-       wantTraces
-         .slice(wantTraces.length - pageSize * 2, wantTraces.length - pageSize)
-@@ -1259,7 +1264,7 @@ describe('otlp-endpoint', () => {
- 
-     const getResp = await fetch(`${url}/api/traces/${traceId}`);
-     expect(getResp.status).toBe(200);
--    const trace = await getResp.json();
-+    const trace = (await getResp.json()) as TraceData;
-     expect(trace.traceId).toBe(traceId);
-     expect(Object.keys(trace.spans)).toHaveLength(1);
-     const span = Object.values(trace.spans)[0] as any;
-@@ -1315,7 +1320,7 @@ describe('otlp-endpoint', () => {
- 
-     const getResp = await fetch(`${url}/api/traces/${traceId}`);
-     expect(getResp.status).toBe(200);
--    const trace = await getResp.json();
-+    const trace = (await getResp.json()) as TraceData;
-     expect(trace.traceId).toBe(traceId);
-     expect(Object.keys(trace.spans)).toHaveLength(2);
-     const span1 = trace.spans['childSpanId1'];
-@@ -1386,7 +1391,7 @@ describe('otlp-endpoint', () => {
- 
-     const getResp = await fetch(`${url}/api/traces/${traceIdHex}`);
-     expect(getResp.status).toBe(200);
--    const trace = await getResp.json();
-+    const trace = (await getResp.json()) as TraceData;
-     expect(trace.traceId).toBe(traceIdHex);
-     expect(trace.spans[spanIdHex].spanId).toBe(spanIdHex);
-     expect(trace.spans[spanIdHex].displayName).toBe('span1');
-@@ -1449,7 +1454,7 @@ describe('otlp-endpoint', () => {
- 
-     const getResp = await fetch(`${url}/api/traces/${traceIdHex}/logs`);
-     expect(getResp.status).toBe(200);
--    const { logs } = await getResp.json();
-+    const { logs } = (await getResp.json()) as LogQueryResponse;
-     expect(logs).toHaveLength(1);
-     expect(logs[0].traceId).toBe(traceIdHex);
-     expect(logs[0].spanId).toBe(spanIdHex);
-@@ -1491,7 +1496,7 @@ describe('otlp-endpoint', () => {
-     }
- 
-     const tracesResp = await fetch(`${url}/api/traces`);
--    const { traces } = await tracesResp.json();
-+    const { traces } = (await tracesResp.json()) as TraceQueryResponse;
-     expect(traces).toEqual([]);
- 
-     const jsonRes = await fetch(`${url}/api/otlp/v1/metrics`, {
-@@ -1686,7 +1691,7 @@ describe('otlp-endpoint', () => {
-       `${url}/api/traces/${rootSpanContext.traceId}`
-     );
-     expect(getTraceRes.status).toBe(200);
--    const savedTrace = await getTraceRes.json();
-+    const savedTrace = (await getTraceRes.json()) as TraceData;
-     expect(savedTrace.traceId).toBe(rootSpanContext.traceId);
- 
-     const savedRoot = savedTrace.spans[rootSpanContext.spanId];
-@@ -1722,15 +1727,15 @@ describe('otlp-endpoint', () => {
-       `${url}/api/traces/${rootSpanContext.traceId}/logs`
-     );
-     expect(getLogsRes.status).toBe(200);
--    const { logs } = await getLogsRes.json();
-+    const { logs } = (await getLogsRes.json()) as LogQueryResponse;
-     expect(logs).toHaveL
-```
-
-**File**: `genkit-tools/telemetry-server/tsconfig.json` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
-   "compilerOptions": {
-     "outDir": "lib",
-     "typeRoots": ["./node_modules/@types"],
-+    "types": ["node"],
-     "rootDir": "src"
-   },
-   "include": ["src"]
-```
-
-**File**: `genkit-tools/tsconfig.base.json` (modified, +2/-2)
-```diff
-@@ -9,10 +9,10 @@
-     "strictNullChecks": true,
-     "removeComments": true,
-     "target": "ES2022",
-+    "lib": ["ES2022"],
-     "sourceMap": true,
-     "noImplicitOverride": true,
-     "noPropertyAccessFromIndexSignature": false,
-     "skipLibCheck": true
--  },
--  "lib": ["ES2022"]
-+  }
+ function deduplicateTools(roots: Trajectory[]): ToolDefinition[] {
+   const toolsByName = new Map<string, ToolDefinition>();
+@@ -173,26 +194,13 @@ function collectChildTrajectories(
+   return { childTrajectories, remapsByBundle };
  }
+ 
+-/**
+- * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
+- * the same session into a single unified `TrajectoryBundle`.
+- */
+-export function mergeTrajectoryBundles(
+-  bundles: TrajectoryBundle[]
+-): TrajectoryBundle {
+-  if (bundles.length === 0) {
+-    return { rootTrajectoryId: '', trajectories: {} };
+-  }
+-  if (bundles.length === 1) {
+-    return bundles[0];
+-  }
+-
+-  const sortedBundles = [...bundles].sort((a, b) => {
+-    const aStart = a.trajectories[a.rootTrajectoryId]?.startTime ?? 0;
+-    const bStart = b.trajectories[b.rootTrajectoryId]?.startTime ?? 0;
+-    return aStart - bStart;
+-  });
++function bundleStartTime(bundle: TrajectoryBundle): number {
++  return bundle.trajectories[bundle.rootTrajectoryId]?.startTime ?? 0;
++}
+ 
++function mergeSortedTrajectoryBundles(
++  sortedBundles: TrajectoryBundle[]
++): TrajectoryBundle {
+   const validEntries = sortedBundles.flatMap((bundle) => {
+     const root = bundle.trajectories[bundle.rootTrajectoryId];
+     return root ? [{ bundle, root }] : [];
+@@ -257,6 +265,271 @@ export function mergeTrajectoryBundles(
+   };
+ }
+ 
++/**
++ * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
++ * the same session into a single unified `TrajectoryBundle`.
++ */
++export function mergeTrajectoryBundles(
++  bundles: TrajectoryBundle[]
++): TrajectoryBundle {
++  if (bundles.length === 0) {
++    return { rootTrajectoryId: '', trajectories: {} };
++  }
++  if (bundles.length === 1) {
++    return bundles[0];
++  }
++  const sortedBundles = [...bundles].sort(
++    (a, b) => bundleStartTime(a) - bundleStartTime(b)
++  );
++  return mergeSortedTrajectoryBundles(sortedBundles);
++}
++
++interface TraceResumeContext {
++  resumeDecisions: ResumeDecision[];
++  restartedToolSpans: NestedSpanData[];
++  claimedToolSpanIds: Set<string>;
++}
++
++function collectPrunedTraceSpans(trace: TraceData): NestedSpanData[] {
++  const prunedRoot = stackTraceSpans(trace, {
++    exclude: isExcludedFromTrajectory,
++  });
++  if (!prunedRoot) return [];
++  const spans: NestedSpanData[] = [];
++  const walk = (node: NestedSpanData) => {
++    spans.push(node);
++    for (const child of node.spans ?? []) {
++      walk(child);
++    }
++  };
++  walk(prunedRoot);
++  sortSpansChronologically(spans);
++  return spans;
++}
++
++function extractTraceResumeContext(
++  trace: TraceData
++): TraceResumeContext | undefined {
++  const spans = collectPrunedTraceSpans(trace);
++  const inputs = spans
++    .filter((s) => !isToolSpan(s))
++    .map((s) =>
++      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
++    )
++    .filter((i): i is ParsedSpanInput => i !== undefined);
++  const resumeDecisions = collectScopeResumeDecisions(inputs);
++  if (resumeDecisions.length === 0) return undefined;
++
++  const restartedToolSpans = spans.filter(
++    (s) =>
++      isToolSpan(s) && s.attributes?.['genkit:metadata:resumed'] !== undefined
++  );
++  return {
++    resumeDecisions,
++    restartedToolSpans,
++    claimedToolSpanIds: new Set<string>(),
++  };
++}
++
++function getActionRef(
++  action: TrajectoryAction,
++  step: TrajectoryStep
++): string | undefined {
++  return isSyntheticActionId(action.actionId, step.spanId)
++    ? undefined
++    : action.actionId;
++}
++
++function serializePayload(payload: unknown): string | undefined {
++  return payload !== undefined ? JSON.stringify(payload) : undefined;
++}
++
++function consumeResolvedResumes(
++  traceId: string,
++  traceIdx: number,
++  traceOrder: ReadonlyMap<string, number>,
++  trajectories: Record<string, Trajectory>,
++  ctx: TraceResumeContext
++): void {
++  // First remove stale historical decisions carried in cumulative message history
++  // whose explicit `ref` was already resumed in an earlier trace.
++  for (const traj of Object.values(trajectories)) {
++    for (const step of traj.steps) {
++      const stepOrder = step.traceId
++        ? (traceOrder.get(step.traceId) ?? -1)
++        : -1;
++      if (s
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/tool-pairing.ts` (modified, +17/-2)
+```diff
+@@ -110,7 +110,21 @@ function isToolV2Span(span: NestedSpanData): boolean {
+   );
+ }
+ 
+-function parseToolSpanResult(span?: NestedSpanData): {
++/** Formats a fallback `actionId` when a `toolRequest` omits `ref`. */
++function formatSyntheticActionId(spanId: string, index: number): string {
++  return `${spanId}-action-${index + 1}`;
++}
++
++/** Returns true if `actionId` was synthesized by {@link formatSyntheticActionId} for `spanId`. */
++export function isSyntheticActionId(
++  actionId: string,
++  spanId?: string
++): boolean {
++  return Boolean(spanId && actionId.startsWith(`${spanId}-action-`));
++}
++
++/** Parses `output` and optional `content` parts from a tool execution span. */
++export function parseToolSpanResult(span?: NestedSpanData): {
+   output?: unknown;
+   content?: Part[];
+ } {
+@@ -313,6 +327,7 @@ function buildSingleToolAction(
+       claimedToolSpanIds: ctx.claimedToolSpanIds,
+       actionOutput: output,
+       actionContent: content,
++      afterTimestamp: modelSpan.startTime,
+     });
+     resume = resolved.resumeInfo;
+     output = resolved.resolvedOutput;
+@@ -328,7 +343,7 @@ function buildSingleToolAction(
+   const endTime = matchedSpan?.endTime || undefined;
+ 
+   return {
+-    actionId: req.ref || `${modelSpan.spanId}-action-${reqIdx + 1}`,
++    actionId: req.ref || formatSyntheticActionId(modelSpan.spanId, reqIdx),
+     ...(matchedSpan ? { spanId: matchedSpan.spanId } : {}),
+     name: req.name,
+     type,
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/mock_data.ts` (modified, +484/-0)
+```diff
+@@ -854,3 +854,487 @@ export const MOCK_SESSION_SUBAGENT_TRACE_2: TraceData = makeTrace(
+   ],
+   { traceId: 'trace-2', startTime: 300, endTime: 600 }
+ );
++
++/** Interrupt trace for cross-trace HITL `respond` pairing tests (`trace-int`). */
++export const MOCK_CROSS_TRACE_RESPOND_INT: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-1',
++      name: 'bankingAgent',
++      sessionId: 'sess-hitl-cross',
++      startTime: 100,
++      endTime: 300,
++      output: { finishReason: 'interrupted' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1',
++      parentSpanId: 'agent-1',
++      turn: 1,
++      startTime: 105,
++      endTime: 295,
++    }),
++    makeSpan({
++      spanId: 'gen-1',
++      parentSpanId: 'turn-1',
++      displayName: 'generate',
++      startTime: 108,
++      endTime: 290,
++      attributes: {
++        'genkit:type': 'util',
++        'genkit:name': 'generate',
++        'genkit:output': JSON.stringify({
++          finishReason: 'interrupted',
++          message: {
++            role: 'model',
++            content: [
++              {
++                toolRequest: {
++                  name: 'userApproval',
++                  ref: 'call_373433',
++                  input: { action: 'Transfer Money' },
++                },
++                metadata: { interrupt: true },
++              },
++            ],
++          },
++        }),
++      },
++    }),
++    makeModelSpan({
++      spanId: 'm1',
++      parentSpanId: 'gen-1',
++      startTime: 110,
++      endTime: 250,
++      messages: [{ role: 'user', content: [{ text: 'Transfer $10,000' }] }],
++      outputMessage: {
++        role: 'model',
++        content: [
++          {
++            toolRequest: {
++              name: 'userApproval',
++              ref: 'call_373433',
++              input: { action: 'Transfer Money' },
++            },
++          },
++        ],
++      },
++    }),
++    makeToolSpan({
++      spanId: 'tool-1',
++      parentSpanId: 'gen-1',
++      name: 'userApproval',
++      startTime: 255,
++      endTime: 260,
++      input: { action: 'Transfer Money' },
++      status: { code: 2, message: '' },
++      attributes: {
++        'genkit:state': 'error',
++        'genkit:isFailureSource': true,
++      },
++    }),
++  ],
++  { traceId: 'trace-int', startTime: 100, endTime: 300 }
++);
++
++/** Resume trace (`respond` with multipart content and `finishReason: 'length'`). */
++export const MOCK_CROSS_TRACE_RESPOND_RES: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-2',
++      name: 'bankingAgent',
++      sessionId: 'sess-hitl-cross',
++      startTime: 500,
++      endTime: 700,
++      input: {
++        resume: {
++          respond: [
++            {
++              toolResponse: {
++                name: 'userApproval',
++                ref: 'call_373433',
++                output: { approved: false },
++                content: [{ text: 'Denied by approver' }],
++              },
++            },
++          ],
++        },
++      },
++      output: { finishReason: 'length' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1-r',
++      parentSpanId: 'agent-2',
++      turn: 1,
++      startTime: 505,
++      endTime: 695,
++    }),
++    makeModelSpan({
++      spanId: 'm2',
++      parentSpanId: 'turn-1-r',
++      startTime: 510,
++      endTime: 680,
++      messages: [
++        { role: 'user', content: [{ text: 'Transfer $10,000' }] },
++        {
++          role: 'tool',
++          content: [
++            {
++              toolResponse: {
++                name: 'userApproval',
++                ref: 'call_373433',
++                output: { approved: false },
++              },
++            },
++          ],
++          metadata: { resumed: true },
++        },
++      ],
++      outputMessage: {
++        role: 'model',
++        content: [{ text: 'Transfer cancelled.' }],
++      },
++      finishReason: 'length',
++    }),
++  ],
++  { traceId: 'trace-res', startTime: 500, endTime: 700 }
++);
++
++/** Interrupt trace for cross-trace HITL `restart` pairing tests (`trace-int-r`). */
++export const MOCK_CROSS_TRACE_RESTART_INT: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-1',
++      name: 'travelAgent',
++      sessionId: 'sess-restart',
++      startTime: 100,
++      endTime: 300,
++      output: { finishReason: 'interrupted' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1',
++      parentSpanId: 'agent-1',
++      turn: 1,
++      startTime: 105,
++      endTime: 295,
++    }),
++    makeModelSpan({
++      spanId: 'm1',
++      parentSpanId: 'turn-1',
++      startTime: 110,
++      endTime: 200,
++      messages: [{ role: 'user', content: [{ text: 'Book flight' }] }],
++      outputMessage: {
++        role: 'model',
++        content: [
++          {
++            toolRequest: {
++              ref: 'flt-1',
++              name: 'bookFlight',
++              input: { dest: 'SEA' },
++            },
++          },
++        ],
++      },
++    }),
++    makeToolSpan({
++      spanId: 'flt-span-1',
++      parentSpanId: 'turn-1',
++    
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/session.test.ts` (modified, +1279/-0)
+```diff
+@@ -24,6 +24,12 @@ import {
+   mergeTrajectoryBundles,
+ } from '../../../src/utils/index.js';
+ import {
++  MOCK_CROSS_TRACE_RESPOND_INT,
++  MOCK_CROSS_TRACE_RESPOND_RES,
++  MOCK_CROSS_TRACE_RESTART_INT,
++  MOCK_CROSS_TRACE_RESTART_RES,
++  MOCK_CROSS_TRACE_SUBAGENT_INT,
++  MOCK_CROSS_TRACE_SUBAGENT_RES,
+   MOCK_SESSION_SUBAGENT_TRACE_1,
+   MOCK_SESSION_SUBAGENT_TRACE_2,
+   MOCK_SESSION_TURN_1_TRACE,
+@@ -32,7 +38,11 @@ import {
+   makeBundle,
+   makeInterruptedBundle,
+   makeModelSpan,
++  makeSimpleInterruptTrace,
++  makeSimpleResumeTrace,
++  makeSpan,
+   makeStep,
++  makeToolSpan,
+   makeTrace,
+ } from './mock_data.js';
+ 
+@@ -711,3 +721,1272 @@ describe('mergeTrajectoryBundles', () => {
+     expect(merged.trajectories['t2-err']).toBeUndefined();
+   });
+ });
++
++describe('cross-trace HITL interrupt and resume pairing', () => {
++  it('pairs cross-trace respond decisions (including multipart content) and preserves latest finishReason', () => {
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([
++        MOCK_CROSS_TRACE_RESPOND_INT,
++        MOCK_CROSS_TRACE_RESPOND_RES,
++      ])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-int',
++      sessionId: 'sess-hitl-cross',
++      trajectories: {
++        'trace-int': {
++          status: 'success',
++          finishReason: 'length',
++          steps: [
++            { traceId: 'trace-int', source: 'user' },
++            {
++              traceId: 'trace-int',
++              finishReason: 'interrupted',
++              actions: [
++                {
++                  actionId: 'call_373433',
++                  name: 'userApproval',
++                  status: 'interrupted',
++                  interrupt: true,
++                  output: { approved: false },
++                  content: [{ text: 'Denied by approver' }],
++                  resume: {
++                    strategy: 'respond',
++                    payload: { approved: false },
++                  },
++                },
++              ],
++            },
++            {
++              traceId: 'trace-res',
++              finishReason: 'length',
++              content: [{ text: 'Transfer cancelled.' }],
++            },
++          ],
++        },
++      },
++    });
++    expect(bundle.trajectories['trace-res']).toBeUndefined();
++  });
++
++  it('pairs cross-trace restart decisions and restarted tool.v2 outputs and content', () => {
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([
++        MOCK_CROSS_TRACE_RESTART_INT,
++        MOCK_CROSS_TRACE_RESTART_RES,
++      ])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-int-r',
++      trajectories: {
++        'trace-int-r': {
++          status: 'success',
++          finishReason: 'stop',
++          steps: [
++            {},
++            {
++              actions: [
++                {
++                  actionId: 'flt-1',
++                  name: 'bookFlight',
++                  status: 'interrupted',
++                  interrupt: { seatNeeded: true },
++                  output: { pnr: 'ABC123', seat: '14C' },
++                  content: [{ text: 'Boarding pass issued' }],
++                  resume: { strategy: 'restart', payload: { seat: '14C' } },
++                },
++              ],
++            },
++            {
++              traceId: 'trace-res-r',
++              content: [{ text: 'Booked seat 14C.' }],
++            },
++          ],
++        },
++      },
++    });
++    expect(bundle.trajectories['trace-res-r']).toBeUndefined();
++  });
++
++  it('pairs ref-less interrupted actions via resumed tool message fallback', () => {
++    const interruptTrace = makeSimpleInterruptTrace({
++      traceId: 'trace-noref-int',
++      agentSpanId: 'agent-1',
++      modelSpanId: 'm1',
++      toolName: 'confirm',
++      input: { item: 'order-1' },
++      startTime: 100,
++      endTime: 250,
++    });
++    const resumeTrace = makeSimpleResumeTrace({
++      traceId: 'trace-noref-res',
++      agentSpanId: 'agent-2',
++      modelSpanId: 'm2',
++      messages: [
++        {
++          role: 'tool',
++          content: [
++            {
++              toolResponse: {
++                name: 'confirm',
++                ref: 'resumed-ref',
++                output: { ok: true },
++              },
++            },
++          ],
++          metadata: { resumed: true },
++        },
++      ],
++      outputText: 'Confirmed.',
++      startTime: 400,
++      endTime: 600,
++    });
++
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([interruptTrace, resumeTrace])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-noref-int',
++      trajectories: {
++        'trace-noref-int': {
++          status: 'success',
++          finishReason: 'stop',
++          steps: [
++            { traceId: 'trace-noref-int', source: 'user' },
++            {
++              traceId: 'trace-noref-int',
++              actions: [
++                {
++     
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7477** (closed): fix(js/plugins/google-genai): read GOOGLE_CLOUD_LOCATION for Vertex AI (@AndresDvst)
+- **PR #7463** (closed): refactor(go)!: remove signal handling from genkit.Init and add Close/Shutdown (@apascal07)
 - **PR #7448** (2026-12-03): chore(scripts): sync bin/add_license ignores with bin/check_license (@MichaelDoyle)
 - **PR #7446** (closed): build(deps): bump ws from 8.19.0 to 8.23.0 in /js (@dependabot[bot])
 - **PR #7445** (2026-12-03): build(deps): bump ws from 8.22.1 to 8.23.0 in /genkit-tools (@dependabot[bot])
 - **PR #7444** (closed): build(deps): bump the go-dependencies group across 1 directory with 29 updates (@dependabot[bot])
-- **PR #7436** (2026-12-02): fix(js): forward plugin hooks in genkitPlugin() so class-based plugins work (@pavelgj)
-- **PR #7434** (2026-12-02): docs(global): document issue-first pull request policy (@ssbushi)
 
 ---
 
@@ -2679,33 +2668,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(genkit-tools): refresh lockfile and resolve audit advisories
+## X. genkit-tools): add cross-trace HITL interrupt and resume pairing
 
 **RULE**:
-When implementing operations in `genkit-tools/common/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/src/utils/trajectory/interrupts.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9dab6e40`: build(genkit-tools): refresh lockfile and resolve audit advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97115d9b`: genkit-tools): add cross-trace HITL interrupt and resume pairing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/utils/trajectory/interrupts.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@trpc/server": "^11.28.0",
-    "configstore": "^7.1.0",
+/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
+export function claimRestartedToolSpan(
+  claimedToolSpanIds: Set<string>,
+  afterTimestamp?: number
+  const candidates = toolSpans.filter(
+  const restartedSpan =
+    (afterTimestamp !== undefined
+      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
+      : undefined) ?? candidates[0];
+  afterTimestamp?: number;
+    afterTimestamp,
+      ? claimRestartedToolSpan(
+          reqShortName,
+          toolSpans,
+          claimedToolSpanIds,
+          afterTimestamp
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@trpc/server": "^11.24.0",
-    "configstore": "^7.0.0",
+function claimRestartedToolSpan(
+  claimedToolSpanIds: Set<string>
+  const restartedSpan = toolSpans.find(
+      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9dab6e40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97115d9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

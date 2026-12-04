@@ -16176,3 +16176,5 @@
 | `CYCLE-20261204-I0U5` | `2026-12-04T22:12:56.381Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12305` | Yes (`f79e3ce3...`) |
 | `CYCLE-20261204-UEP4` | `2026-12-04T22:22:34.216Z` | `outsourc-e/hermes-workspace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12306` | Yes (`8e2216f2...`) |
 | `CYCLE-20261204-UHIP` | `2026-12-04T22:22:37.873Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`4cae65e2...`) |
+| `CYCLE-20261204-9DJF` | `2026-12-04T22:34:12.555Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`1b30340a...`) |
+| `CYCLE-20261204-9OYX` | `2026-12-04T22:34:27.369Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12307` | Yes (`8be2227f...`) |

@@ -16209,3 +16209,5 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `05025183` | Multi-dimensional audit evidence | 2026-12-04T22:12:56.387Z |
 | `learn-github-outsourc-e-hermes-workspace` | `https://github.com/outsourc-e/hermes-workspace` | `f7f64a96` | Multi-dimensional audit evidence | 2026-12-04T22:22:34.222Z |
 | `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-04T22:22:37.879Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T22:34:12.561Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `97115d9b` | Multi-dimensional audit evidence | 2026-12-04T22:34:27.375Z |

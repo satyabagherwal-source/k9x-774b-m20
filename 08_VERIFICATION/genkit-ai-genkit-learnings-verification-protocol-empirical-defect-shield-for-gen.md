@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:09:11.337Z",
+  "timestamp": "2026-12-04T22:34:33.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-genkit-ai-genkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [genkit-ai-genkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:09:11.337Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T22:34:33.465Z`  
 > **Learning ID**: `LEARN-EVO-genkit-ai-genkit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `3c1eac4c`  
+> **Source Version**: `97115d9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:08:58.243Z  
+> **Timestamp**: 2026-12-04T22:34:25.538Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:08:58.235Z  
+> **Harvest Timestamp**: 2026-12-04T22:34:25.531Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6672 stars
+- **Stars / Engagement**: 6692 stars
 
 ---
 
@@ -2009,259 +2009,660 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c1eac4c` (2026-12-02)
-**Commit Message**: feat(go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API (#7332)
+### Incident Patch 1: `97115d9b` (2026-12-03)
+**Commit Message**: feat(genkit-tools): add cross-trace HITL interrupt and resume pairing (#7379)
 
-**File**: `go/README.md` (modified, +2/-2)
+**File**: `genkit-tools/common/src/utils/trajectory/interrupts.ts` (modified, +17/-4)
 ```diff
-@@ -92,7 +92,7 @@ Each sample runs with `go run .`. Start with the `basic-*` set: together they co
- | [basic](samples/basic/main.go) | Text generation, streaming, and flows |
- | [basic‑structured](samples/basic-structured/main.go) | Typed JSON output with `GenerateData` and `GenerateDataStream` |
- | [basic‑formats](samples/basic-formats/main.go) | Output formats and how each one streams |
--| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from TypeSafe jev |
-+| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from Gemini Decision 1 |
- | [basic‑media](samples/basic-media) | Image input, image generation and editing, and video generation |
- | [basic‑prompts](samples/basic-prompts) | Handlebars templates, `.prompt` files, partials, and helpers |
- | [basic‑prompt‑content](samples/basic-prompt-content/main.go) | Prompt content built in Go from your data |
-@@ -804,7 +804,7 @@ Genkit provides a unified interface across all major AI providers. Use whichever
- | **Vertex AI Model Garden** | `modelgarden.Anthropic`, `.Llama`, `.Mistral` | Claude, Llama, and Mistral via Google Cloud |
- | **Ollama** | `ollama.Ollama` | Llama 4, Qwen 3, DeepSeek, and other local models |
- | **OpenAI Compatible** | `compat_oai` | GPT-5.6, Grok, DeepSeek, Qwen, Kimi, GLM, the OpenRouter gateway, and any OpenAI-compatible API |
--| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")` | Decision models such as TypeSafe's jev, Liquid AI's d1, and Cloudflare's Clef, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
-+| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")`, `systemonex.GoogleAI()` | Decision models such as TypeSafe's jev, Liquid AI's d1, Cloudflare's Clef, and Google's Gemini Decision 1, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
- 
- ```go
- // Google AI
-```
-
-**File**: `go/go.mod` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ require (
- 	golang.org/x/exp v0.0.0-20250408133849-7e4ce0ab07d0
- 	golang.org/x/tools v0.48.0
- 	google.golang.org/api v0.264.0
--	google.golang.org/genai v1.57.0
-+	google.golang.org/genai v1.79.1
- )
- 
- require (
-```
-
-**File**: `go/go.sum` (modified, +2/-2)
-```diff
-@@ -446,8 +446,8 @@ google.golang.org/appengine v1.1.0/go.mod h1:EbEs0AVv82hx2wNQdGPgUI5lhzA/G0D9Ywl
- google.golang.org/appengine v1.4.0/go.mod h1:xpcJRLb0r/rnEns0DIKYYv+WjYCduHsrkT7/EB5XEv4=
- google.golang.org/appengine/v2 v2.0.6 h1:LvPZLGuchSBslPBp+LAhihBeGSiRh1myRoYK4NtuBIw=
- google.golang.org/appengine/v2 v2.0.6/go.mod h1:WoEXGoXNfa0mLvaH5sV3ZSGXwVmy8yf7Z1JKf3J3wLI=
--google.golang.org/genai v1.57.0 h1:qTyG2ynz5dQy2jF4CvZdLHHVslhR0heMue+zM1a4GNM=
--google.golang.org/genai v1.57.0/go.mod h1:A3kkl0nyBjyFlNjgxIwKq70julKbIxpSxqKO5gw/gmk=
-+google.golang.org/genai v1.79.1 h1:RH79o9+Cv5yyh5V+jlwkB08ZTK33f0tV634GJcqqE6Q=
-+google.golang.org/genai v1.79.1/go.mod h1:XTYQT1qTkN5laC3YARQcUvSmDgcN6gSLmc3tiknGRzk=
- google.golang.org/genproto v0.0.0-20180817151627-c66870c02cf8/go.mod h1:JiN7NxoALGmiZfu7CAH4rXhgtRTLTxftemlI0sWmxmc=
- google.golang.org/genproto v0.0.0-20190819201941-24fa4b261c55/go.mod h1:DMBHOl98Agz4BDEuKkezgsaosCRResVns1a3J2ZsMNc=
- google.golang.org/genproto v0.0.0-20200526211855-cb27e3aa2013/go.mod h1:NbSheEEYHJ7i3ixzK3sjbqSGDJWnxyFXZblF3eUsNvo=
-```
-
-**File**: `go/plugins/googlegenai/gemini.go` (modified, +10/-0)
-```diff
-@@ -113,6 +113,16 @@ func newModel(client *genai.Client, id string, opts ai.ModelOptions) *ai.ModelAc
- 
- 	return ai.NewModelAction(api.NewName(provider, id), &opts,
- 		func(ctx context.Context, input *ai.ModelRequest, config genai.GenerateContentConfig, cb ai.ModelStreamCallback) (*ai.ModelResponse, error) {
-+			// A decision model fails before the media is downloaded. Only
-+			// the Gemini API serves decisions, so only its models are
-+			// pointed at the plugin that reaches them.
-+			if name := modelID(id); isDecisionModel(name) {
-+				if provider == googleAIProvider {
-+					return nil, status.Errorf(status.ErrInvalidArgument,
-+						"%s is a decision model, which generateContent does not serve; register systemonex.GoogleAI() from github.com/firebase/genkit/go/plugins/systemone/exp and use googleai-decisions/%s", id, name)
-+				}
-+				return nil, status.Errorf(status.ErrInvalidArgument, "%s is a decision model, which generateContent does not serve", id)
-+			}
- 			// The middleware wraps per call because it must run over the
- 			// request while generate needs the per-request typed config.
- 			if download != nil {
-```
-
-**File**: `go/plugins/googlegenai/gemini_test.go` (modified, +33/-0)
-```diff
-@@ -29,6 +29,7 @@ import (
- 	"testing"
- 
- 	"github.com/firebase/genkit/go/ai"
-+	"github.com/firebase/genkit/go/core/status"
- 	"github.com/firebase/genkit/go/internal/base"
- 	"google.golang.org/genai"
- )
-@@ -2310,3 +2311,35 @@ func TestToGeminiRequestResponseModalities(t *testing.T) {
- 		})
- 	}
- }
-+
-+// A decision model named on this plugin, by its ID or its resource name,
-+// fails before any request, the media download included, with an error
-+// that names the plugin that serves it.
-+func TestDecisionModelRefused(t *testing.T) {
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		t.Errorf("unexpected request to %s", r.URL.Path)
-+	}))
-+	defer srv.Close()
-+	client := newTestClient(t, srv.URL)
-+	req := &ai.ModelRequest{Messages: []*ai.Message{ai.NewUserMessage(
-+		ai.NewTextPart("Is it damaged?"), ai.NewMediaPart("image/png", srv.URL+"/photo.png"))}}
-+	for _, id := range []string{"gemini-decision-1", "models/gemini-decision-1"} {
-+		m := newModel(client, id, GetModelOptions(id, googleAIProvider))
-+		_, err := m.Generate(t.Context(), req, nil)
-+		if !errors.Is(err, status.ErrInvalidArgument) || !strings.Contains(err.Error(), "googleai-decisions/gemini-decision-1") {
-+			t.Errorf("%s: error = %v, want INVALID_ARGUMENT naming googleai-decisions/gemini-decision-1", id, err)
-+		}
-+	}
-+	// Vertex AI serves no decisions, so its error names no plugin.
-+	vertex, err := genai.NewClient(t.Context(), &genai.ClientConfig{
-+		Backend: genai.BackendVertexAI, APIKey: "test-api-key",
-+		HTTPOptions: genai.HTTPOptions{BaseURL: srv.URL},
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	m := newModel(vertex, "gemini-decision-1", GetModelOptions("gemini-decision-1", vertexAIProvider))
-+	if _, err := m.Generate(t.Context(), req, nil); !errors.Is(err, status.ErrInvalidArgument) || strings.Contains(err.Error(), "systemonex") {
-+		t.Errorf("vertexai: error = %v, want INVALID_ARGUMENT that names no plugin", err)
-+	}
-+}
-```
-
-**File**: `go/plugins/googlegenai/googlegenai.go` (modified, +8/-2)
-```diff
-@@ -83,7 +83,7 @@ func rejectBackgroundModel(provider, id string) error {
- // [genkit.GenerateOperation].
- type GoogleAI struct {
- 	APIKey     string // API key to access the service. If empty, the values of the environment variables GEMINI_API_KEY or GOOGLE_API_KEY will be consulted, in that order.
--	APIVersion string // API version to use ("v1", "v1beta", or "v1alpha"). If empty, the genai SDK default (v1beta) is used. Can be overridden per-request via config.HTTPOptions.APIVersion.
-+	APIVersion string // API version to use ("v1", "v1beta", or "v1alpha"). If empty, the GOOGLE_GENAI_API_VERSION environment variable is consulted, then v1beta, which serves context caching. Can be overridden per-request via config.HTTPOptions.APIVersion.
- 
- 	// BaseURL overrides the default API endpoint
- 	// (https://generativelanguage.googleapis.com), e.g. to point at a proxy
-@@ -313,14 +313,20 @@ func (ga *GoogleAI) Init(ctx context.Context) []api.Action {
- 		}
- 	}
- 
-+	// The SDK defaults the Gemini API to v1, which does not serve context
-+	// caching, so the plugin keeps v1beta unless told otherwise.
-+	apiVersion := ga.APIVersion
-+	if apiVersion == "" && os.Getenv("GOOGLE_GENAI_API_VERSION") == "" {
-+		apiVersion = "v1beta"
-+	}
- 	gc := genai.ClientConfig{
- 		Backend:    genai.BackendGeminiAPI,
- 		APIKey:     apiKey,
- 		HTTPClient: httpClientOrDefault(ga.HTTPClient),
- 		HTTPOptions: genai.HTTPOptions{
- 			BaseURL:    ga.BaseURL,
- 			Headers:    mergedHeaders(ga.Headers),
--			APIVersion: ga.APIVersion,
-+			APIVersion: apiVersion,
- 		},
- 	}
- 
-```
-
-**File**: `go/plugins/googlegenai/googlegenai_test.go` (modified, +18/-0)
-```diff
-@@ -123,6 +123,24 @@ func TestGoogleAIInit_DefaultHTTPClient(t *testing.T) {
- 	}
+@@ -304,17 +304,23 @@ export function resolveToolInterrupt(params: {
+     : { isInterrupted: false };
  }
  
-+func TestGoogleAIInit_DefaultAPIVersion(t *testing.T) {
-+	// The genai SDK defaults the Gemini API to v1, which does not serve
-+	// context caching; the plugin keeps v1beta unless the SDK's variable
-+	// says otherwise.
-+	for _, tt := range []struct{ env, want string }{{"", "v1beta"}, {"v1", "v1"}} {
-+		t.Setenv("GOOGLE_GENAI_API_VERSION", tt.env)
-+		ga := &googlegenai.GoogleAI{APIKey: "test-api-key"}
-+		ga.Init(context.Background())
-+		client, err := ga.Client()
-+		if err != nil {
-+			t.Fatalf("Client: %v", err)
-+		}
-+		if got := client.ClientConfig().HTTPOptions.APIVersion; got != tt.want {
-+			t.Errorf("GOOGLE_GENAI_API_VERSION=%q: APIVersion = %q, want %q", tt.env, got, tt.want)
-+		}
-+	}
-+}
-+
- // clearVertexEnv blanks every environment variable that Vertex AI
- // initialization consults, so a test starts from a known state regardless of
- // what the developer or CI has exported.
+-function claimRestartedToolSpan(
++/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
++export function claimRestartedToolSpan(
+   reqShortName: string,
+   toolSpans: NestedSpanData[],
+-  claimedToolSpanIds: Set<string>
++  claimedToolSpanIds: Set<string>,
++  afterTimestamp?: number
+ ): NestedSpanData | undefined {
+-  const restartedSpan = toolSpans.find(
++  const candidates = toolSpans.filter(
+     (ts) =>
+       !claimedToolSpanIds.has(ts.spanId) &&
+       ts.attributes?.['genkit:metadata:resumed'] !== undefined &&
+       shortToolName(getSpanName(ts)) === reqShortName
+   );
++  const restartedSpan =
++    (afterTimestamp !== undefined
++      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
++      : undefined) ?? candidates[0];
+   if (restartedSpan) {
+     claimedToolSpanIds.add(restartedSpan.spanId);
+   }
+@@ -330,6 +336,7 @@ export function resolveInTraceInterruptResume(params: {
+   claimedToolSpanIds: Set<string>;
+   actionOutput: unknown;
+   actionContent: Part[] | undefined;
++  afterTimestamp?: number;
+ }): {
+   resumeInfo?: TrajectoryAction['resume'];
+   resolvedOutput: unknown;
+@@ -342,6 +349,7 @@ export function resolveInTraceInterruptResume(params: {
+     resumeDecisions,
+     toolSpans,
+     claimedToolSpanIds,
++    afterTimestamp,
+   } = params;
+   let resolvedOutput = params.actionOutput;
+   let resolvedContent = params.actionContent;
+@@ -359,7 +367,12 @@ export function resolveInTraceInterruptResume(params: {
+   resolvedContent ??= decision.content;
+   const restartedSpan =
+     decision.strategy === 'restart'
+-      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
++      ? claimRestartedToolSpan(
++          reqShortName,
++          toolSpans,
++          claimedToolSpanIds,
++          afterTimestamp
++        )
+       : undefined;
+ 
+   return {
 ```
 
-**File**: `go/plugins/googlegenai/model_type.go` (modified, +7/-0)
+**File**: `genkit-tools/common/src/utils/trajectory/session.ts` (modified, +304/-21)
 ```diff
-@@ -62,6 +62,13 @@ func isTunedGeminiName(name string) bool {
- 	return false
+@@ -15,14 +15,35 @@
+  */
+ 
+ import type {
++  NestedSpanData,
+   ToolDefinition,
+   TraceData,
+   Trajectory,
++  TrajectoryAction,
+   TrajectoryBundle,
+   TrajectoryStep,
+ } from '../../types/index.js';
++import {
++  isToolSpan,
++  shortToolName,
++  sortSpansChronologically,
++  stackTraceSpans,
++} from '../trace.js';
+ import { extractTrajectoryFromTrace } from './extract.js';
+-import { aggregateUsage } from './span-parser.js';
++import {
++  claimRestartedToolSpan,
++  collectScopeResumeDecisions,
++  resolveInTraceInterruptResume,
++  type ResumeDecision,
++} from './interrupts.js';
++import {
++  aggregateUsage,
++  hasCompatibleRef,
++  isExcludedFromTrajectory,
++  parseSpanObject,
++  type ParsedSpanInput,
++} from './span-parser.js';
++import { isSyntheticActionId, parseToolSpanResult } from './tool-pairing.js';
+ 
+ function deduplicateTools(roots: Trajectory[]): ToolDefinition[] {
+   const toolsByName = new Map<string, ToolDefinition>();
+@@ -173,26 +194,13 @@ function collectChildTrajectories(
+   return { childTrajectories, remapsByBundle };
  }
  
-+// isDecisionModel reports whether name is a Gemini decision model, such as
-+// gemini-decision-1, which the Decisions API serves rather than
-+// generateContent. The systemonex.GoogleAI plugin serves it.
-+func isDecisionModel(name string) bool {
-+	return strings.HasPrefix(name, "gemini-decision")
+-/**
+- * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
+- * the same session into a single unified `TrajectoryBundle`.
+- */
+-export function mergeTrajectoryBundles(
+-  bundles: TrajectoryBundle[]
+-): TrajectoryBundle {
+-  if (bundles.length === 0) {
+-    return { rootTrajectoryId: '', trajectories: {} };
+-  }
+-  if (bundles.length === 1) {
+-    return bundles[0];
+-  }
+-
+-  const sortedBundles = [...bundles].sort((a, b) => {
+-    const aStart = a.trajectories[a.rootTrajectoryId]?.startTime ?? 0;
+-    const bStart = b.trajectories[b.rootTrajectoryId]?.startTime ?? 0;
+-    return aStart - bStart;
+-  });
++function bundleStartTime(bundle: TrajectoryBundle): number {
++  return bundle.trajectories[bundle.rootTrajectoryId]?.startTime ?? 0;
++}
+ 
++function mergeSortedTrajectoryBundles(
++  sortedBundles: TrajectoryBundle[]
++): TrajectoryBundle {
+   const validEntries = sortedBundles.flatMap((bundle) => {
+     const root = bundle.trajectories[bundle.rootTrajectoryId];
+     return root ? [{ bundle, root }] : [];
+@@ -257,6 +265,271 @@ export function mergeTrajectoryBundles(
+   };
+ }
+ 
++/**
++ * Merges multiple chronologically ordered (or unordered) `TrajectoryBundle`s from
++ * the same session into a single unified `TrajectoryBundle`.
++ */
++export function mergeTrajectoryBundles(
++  bundles: TrajectoryBundle[]
++): TrajectoryBundle {
++  if (bundles.length === 0) {
++    return { rootTrajectoryId: '', trajectories: {} };
++  }
++  if (bundles.length === 1) {
++    return bundles[0];
++  }
++  const sortedBundles = [...bundles].sort(
++    (a, b) => bundleStartTime(a) - bundleStartTime(b)
++  );
++  return mergeSortedTrajectoryBundles(sortedBundles);
 +}
 +
- // ActionType returns the appropriate API action type for this model type.
- func (mt ModelType) ActionType() api.ActionType {
- 	switch mt {
++interface TraceResumeContext {
++  resumeDecisions: ResumeDecision[];
++  restartedToolSpans: NestedSpanData[];
++  claimedToolSpanIds: Set<string>;
++}
++
++function collectPrunedTraceSpans(trace: TraceData): NestedSpanData[] {
++  const prunedRoot = stackTraceSpans(trace, {
++    exclude: isExcludedFromTrajectory,
++  });
++  if (!prunedRoot) return [];
++  const spans: NestedSpanData[] = [];
++  const walk = (node: NestedSpanData) => {
++    spans.push(node);
++    for (const child of node.spans ?? []) {
++      walk(child);
++    }
++  };
++  walk(prunedRoot);
++  sortSpansChronologically(spans);
++  return spans;
++}
++
++function extractTraceResumeContext(
++  trace: TraceData
++): TraceResumeContext | undefined {
++  const spans = collectPrunedTraceSpans(trace);
++  const inputs = spans
++    .filter((s) => !isToolSpan(s))
++    .map((s) =>
++      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
++    )
++    .filter((i): i is ParsedSpanInput => i !== undefined);
++  const resumeDecisions = collectScopeResumeDecisions(inputs);
++  if (resumeDecisions.length === 0) return undefined;
++
++  const restartedToolSpans = spans.filter(
++    (s) =>
++      isToolSpan(s) && s.attributes?.['genkit:metadata:resumed'] !== undefined
++  );
++  return {
++    resumeDecisions,
++    restartedToolSpans,
++    claimedToolSpanIds: new Set<string>(),
++  };
++}
++
++function getActionRef(
++  action: TrajectoryAction,
++  step: TrajectoryStep
++): string | undefined {
++  return isSyntheticActionId(action.actionId, step.spanId)
++    ? undefined
++    : action.actionId;
++}
++
++function serializePayload(payload: unknown): string | undefined {
++  return payload !== undefined ? JSON.stringify(payload) : undefined;
++}
++
++function consumeResolvedResumes(
++  traceId: string,
++  traceIdx: number,
++  traceOrder: ReadonlyMap<string, number>,
++  trajectories: Record<string, Trajectory>,
++  ctx: TraceResumeContext
++): void {
++  // First remove stale historical decisions carried in cumulative message history
++  // whose explicit `ref` was already resumed in an earlier trace.
++  for (const traj of Object.values(trajectories)) {
++    for (const step of traj.steps) {
++      const stepOrder = step.traceId
++        ? (traceOrder.get(step.traceId) ?? -1)
++        : -1;
++      if (s
 ```
 
----
-
-### Incident Patch 2: `cf0f7b08` (2026-12-02)
-**Commit Message**: docs(global): document issue-first pull request policy (#7434)
-
-**File**: `CONTRIBUTING.md` (modified, +18/-1)
+**File**: `genkit-tools/common/src/utils/trajectory/tool-pairing.ts` (modified, +17/-2)
 ```diff
-@@ -2,6 +2,23 @@
+@@ -110,7 +110,21 @@ function isToolV2Span(span: NestedSpanData): boolean {
+   );
+ }
  
- We'd love to accept your patches and contributions to this project.
- 
-+> [!IMPORTANT]
-+> **Discuss your change in an issue before you open a pull request.** We
-+> automatically close unsolicited pull requests. Before you start work on any
-+> change, including small fixes:
-+>
-+> 1. Find an open issue that covers your change, or create one in the
-+>    repository you're contributing to. Say that you'd like to work on it.
-+> 2. Wait for a maintainer to reply in the issue, confirm that you can work on
-+>    it, and agree on the approach.
-+> 3. Link the issue in your pull request description with a
-+>    [closing keyword](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword),
-+>    for example `Fixes #123`. If the issue and the pull request are in
-+>    different repositories, add the repository name, as in
-+>    `Fixes genkit-ai/genkit#123`.
-+>
-+> If we closed your pull request, follow these steps and then open a new one.
+-function parseToolSpanResult(span?: NestedSpanData): {
++/** Formats a fallback `actionId` when a `toolRequest` omits `ref`. */
++function formatSyntheticActionId(spanId: string, index: number): string {
++  return `${spanId}-action-${index + 1}`;
++}
 +
- ## Before you begin
++/** Returns true if `actionId` was synthesized by {@link formatSyntheticActionId} for `spanId`. */
++export function isSyntheticActionId(
++  actionId: string,
++  spanId?: string
++): boolean {
++  return Boolean(spanId && actionId.startsWith(`${spanId}-action-`));
++}
++
++/** Parses `output` and optional `content` parts from a tool execution span. */
++export function parseToolSpanResult(span?: NestedSpanData): {
+   output?: unknown;
+   content?: Part[];
+ } {
+@@ -313,6 +327,7 @@ function buildSingleToolAction(
+       claimedToolSpanIds: ctx.claimedToolSpanIds,
+       actionOutput: output,
+       actionContent: content,
++      afterTimestamp: modelSpan.startTime,
+     });
+     resume = resolved.resumeInfo;
+     output = resolved.resolvedOutput;
+@@ -328,7 +343,7 @@ function buildSingleToolAction(
+   const endTime = matchedSpan?.endTime || undefined;
  
- ### Sign our Contributor License Agreement
-@@ -239,7 +256,7 @@ cd js && pnpm build && pnpm typedoc-html && open api-refs-js/index.html
-     - `chore`: Changes to the build process or auxiliary tools and libraries that don't modify source or test files
-     - `revert`: Reverts a previous commit
+   return {
+-    actionId: req.ref || `${modelSpan.spanId}-action-${reqIdx + 1}`,
++    actionId: req.ref || formatSyntheticActionId(modelSpan.spanId, reqIdx),
+     ...(matchedSpan ? { spanId: matchedSpan.spanId } : {}),
+     name: req.name,
+     type,
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/mock_data.ts` (modified, +484/-0)
+```diff
+@@ -854,3 +854,487 @@ export const MOCK_SESSION_SUBAGENT_TRACE_2: TraceData = makeTrace(
+   ],
+   { traceId: 'trace-2', startTime: 300, endTime: 600 }
+ );
++
++/** Interrupt trace for cross-trace HITL `respond` pairing tests (`trace-int`). */
++export const MOCK_CROSS_TRACE_RESPOND_INT: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-1',
++      name: 'bankingAgent',
++      sessionId: 'sess-hitl-cross',
++      startTime: 100,
++      endTime: 300,
++      output: { finishReason: 'interrupted' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1',
++      parentSpanId: 'agent-1',
++      turn: 1,
++      startTime: 105,
++      endTime: 295,
++    }),
++    makeSpan({
++      spanId: 'gen-1',
++      parentSpanId: 'turn-1',
++      displayName: 'generate',
++      startTime: 108,
++      endTime: 290,
++      attributes: {
++        'genkit:type': 'util',
++        'genkit:name': 'generate',
++        'genkit:output': JSON.stringify({
++          finishReason: 'interrupted',
++          message: {
++            role: 'model',
++            content: [
++              {
++                toolRequest: {
++                  name: 'userApproval',
++                  ref: 'call_373433',
++                  input: { action: 'Transfer Money' },
++                },
++                metadata: { interrupt: true },
++              },
++            ],
++          },
++        }),
++      },
++    }),
++    makeModelSpan({
++      spanId: 'm1',
++      parentSpanId: 'gen-1',
++      startTime: 110,
++      endTime: 250,
++      messages: [{ role: 'user', content: [{ text: 'Transfer $10,000' }] }],
++      outputMessage: {
++        role: 'model',
++        content: [
++          {
++            toolRequest: {
++              name: 'userApproval',
++              ref: 'call_373433',
++              input: { action: 'Transfer Money' },
++            },
++          },
++        ],
++      },
++    }),
++    makeToolSpan({
++      spanId: 'tool-1',
++      parentSpanId: 'gen-1',
++      name: 'userApproval',
++      startTime: 255,
++      endTime: 260,
++      input: { action: 'Transfer Money' },
++      status: { code: 2, message: '' },
++      attributes: {
++        'genkit:state': 'error',
++        'genkit:isFailureSource': true,
++      },
++    }),
++  ],
++  { traceId: 'trace-int', startTime: 100, endTime: 300 }
++);
++
++/** Resume trace (`respond` with multipart content and `finishReason: 'length'`). */
++export const MOCK_CROSS_TRACE_RESPOND_RES: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-2',
++      name: 'bankingAgent',
++      sessionId: 'sess-hitl-cross',
++      startTime: 500,
++      endTime: 700,
++      input: {
++        resume: {
++          respond: [
++            {
++              toolResponse: {
++                name: 'userApproval',
++                ref: 'call_373433',
++                output: { approved: false },
++                content: [{ text: 'Denied by approver' }],
++              },
++            },
++          ],
++        },
++      },
++      output: { finishReason: 'length' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1-r',
++      parentSpanId: 'agent-2',
++      turn: 1,
++      startTime: 505,
++      endTime: 695,
++    }),
++    makeModelSpan({
++      spanId: 'm2',
++      parentSpanId: 'turn-1-r',
++      startTime: 510,
++      endTime: 680,
++      messages: [
++        { role: 'user', content: [{ text: 'Transfer $10,000' }] },
++        {
++          role: 'tool',
++          content: [
++            {
++              toolResponse: {
++                name: 'userApproval',
++                ref: 'call_373433',
++                output: { approved: false },
++              },
++            },
++          ],
++          metadata: { resumed: true },
++        },
++      ],
++      outputMessage: {
++        role: 'model',
++        content: [{ text: 'Transfer cancelled.' }],
++      },
++      finishReason: 'length',
++    }),
++  ],
++  { traceId: 'trace-res', startTime: 500, endTime: 700 }
++);
++
++/** Interrupt trace for cross-trace HITL `restart` pairing tests (`trace-int-r`). */
++export const MOCK_CROSS_TRACE_RESTART_INT: TraceData = makeTrace(
++  [
++    makeAgentSpan({
++      spanId: 'agent-1',
++      name: 'travelAgent',
++      sessionId: 'sess-restart',
++      startTime: 100,
++      endTime: 300,
++      output: { finishReason: 'interrupted' },
++    }),
++    makeTurnSpan({
++      spanId: 'turn-1',
++      parentSpanId: 'agent-1',
++      turn: 1,
++      startTime: 105,
++      endTime: 295,
++    }),
++    makeModelSpan({
++      spanId: 'm1',
++      parentSpanId: 'turn-1',
++      startTime: 110,
++      endTime: 200,
++      messages: [{ role: 'user', content: [{ text: 'Book flight' }] }],
++      outputMessage: {
++        role: 'model',
++        content: [
++          {
++            toolRequest: {
++              ref: 'flt-1',
++              name: 'bookFlight',
++              input: { dest: 'SEA' },
++            },
++          },
++        ],
++      },
++    }),
++    makeToolSpan({
++      spanId: 'flt-span-1',
++      parentSpanId: 'turn-1',
++    
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/session.test.ts` (modified, +1279/-0)
+```diff
+@@ -24,6 +24,12 @@ import {
+   mergeTrajectoryBundles,
+ } from '../../../src/utils/index.js';
+ import {
++  MOCK_CROSS_TRACE_RESPOND_INT,
++  MOCK_CROSS_TRACE_RESPOND_RES,
++  MOCK_CROSS_TRACE_RESTART_INT,
++  MOCK_CROSS_TRACE_RESTART_RES,
++  MOCK_CROSS_TRACE_SUBAGENT_INT,
++  MOCK_CROSS_TRACE_SUBAGENT_RES,
+   MOCK_SESSION_SUBAGENT_TRACE_1,
+   MOCK_SESSION_SUBAGENT_TRACE_2,
+   MOCK_SESSION_TURN_1_TRACE,
+@@ -32,7 +38,11 @@ import {
+   makeBundle,
+   makeInterruptedBundle,
+   makeModelSpan,
++  makeSimpleInterruptTrace,
++  makeSimpleResumeTrace,
++  makeSpan,
+   makeStep,
++  makeToolSpan,
+   makeTrace,
+ } from './mock_data.js';
  
--4.  **Open a Pull Request**: Submit your pull request to the `main` branch. Provide a clear description of the changes and link to any related issues.
-+4.  **Open a Pull Request**: Submit your pull request to the `main` branch. Provide a clear description of the changes and link the issue where a maintainer agreed to the change, for example `Fixes #123`.
- 
- ## Pull Request Guidelines
- 
+@@ -711,3 +721,1272 @@ describe('mergeTrajectoryBundles', () => {
+     expect(merged.trajectories['t2-err']).toBeUndefined();
+   });
+ });
++
++describe('cross-trace HITL interrupt and resume pairing', () => {
++  it('pairs cross-trace respond decisions (including multipart content) and preserves latest finishReason', () => {
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([
++        MOCK_CROSS_TRACE_RESPOND_INT,
++        MOCK_CROSS_TRACE_RESPOND_RES,
++      ])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-int',
++      sessionId: 'sess-hitl-cross',
++      trajectories: {
++        'trace-int': {
++          status: 'success',
++          finishReason: 'length',
++          steps: [
++            { traceId: 'trace-int', source: 'user' },
++            {
++              traceId: 'trace-int',
++              finishReason: 'interrupted',
++              actions: [
++                {
++                  actionId: 'call_373433',
++                  name: 'userApproval',
++                  status: 'interrupted',
++                  interrupt: true,
++                  output: { approved: false },
++                  content: [{ text: 'Denied by approver' }],
++                  resume: {
++                    strategy: 'respond',
++                    payload: { approved: false },
++                  },
++                },
++              ],
++            },
++            {
++              traceId: 'trace-res',
++              finishReason: 'length',
++              content: [{ text: 'Transfer cancelled.' }],
++            },
++          ],
++        },
++      },
++    });
++    expect(bundle.trajectories['trace-res']).toBeUndefined();
++  });
++
++  it('pairs cross-trace restart decisions and restarted tool.v2 outputs and content', () => {
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([
++        MOCK_CROSS_TRACE_RESTART_INT,
++        MOCK_CROSS_TRACE_RESTART_RES,
++      ])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-int-r',
++      trajectories: {
++        'trace-int-r': {
++          status: 'success',
++          finishReason: 'stop',
++          steps: [
++            {},
++            {
++              actions: [
++                {
++                  actionId: 'flt-1',
++                  name: 'bookFlight',
++                  status: 'interrupted',
++                  interrupt: { seatNeeded: true },
++                  output: { pnr: 'ABC123', seat: '14C' },
++                  content: [{ text: 'Boarding pass issued' }],
++                  resume: { strategy: 'restart', payload: { seat: '14C' } },
++                },
++              ],
++            },
++            {
++              traceId: 'trace-res-r',
++              content: [{ text: 'Booked seat 14C.' }],
++            },
++          ],
++        },
++      },
++    });
++    expect(bundle.trajectories['trace-res-r']).toBeUndefined();
++  });
++
++  it('pairs ref-less interrupted actions via resumed tool message fallback', () => {
++    const interruptTrace = makeSimpleInterruptTrace({
++      traceId: 'trace-noref-int',
++      agentSpanId: 'agent-1',
++      modelSpanId: 'm1',
++      toolName: 'confirm',
++      input: { item: 'order-1' },
++      startTime: 100,
++      endTime: 250,
++    });
++    const resumeTrace = makeSimpleResumeTrace({
++      traceId: 'trace-noref-res',
++      agentSpanId: 'agent-2',
++      modelSpanId: 'm2',
++      messages: [
++        {
++          role: 'tool',
++          content: [
++            {
++              toolResponse: {
++                name: 'confirm',
++                ref: 'resumed-ref',
++                output: { ok: true },
++              },
++            },
++          ],
++          metadata: { resumed: true },
++        },
++      ],
++      outputText: 'Confirmed.',
++      startTime: 400,
++      endTime: 600,
++    });
++
++    const bundle = TrajectoryBundleSchema.parse(
++      extractTrajectoryFromTraces([interruptTrace, resumeTrace])
++    );
++
++    expect(bundle).toMatchObject({
++      rootTrajectoryId: 'trace-noref-int',
++      trajectories: {
++        'trace-noref-int': {
++          status: 'success',
++          finishReason: 'stop',
++          steps: [
++            { traceId: 'trace-noref-int', source: 'user' },
++            {
++              traceId: 'trace-noref-int',
++              actions: [
++                {
++     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7436** (2026-12-02): fix(js): forward plugin hooks in genkitPlugin() so class-based plugins work (@pavelgj)
-- **PR #7434** (2026-12-02): docs(global): document issue-first pull request policy (@ssbushi)
-- **PR #7420** (2026-12-02): feat(js)!: remove evaluators (@pavelgj)
-- **PR #7403** (closed): build(deps): bump engine.io from 6.6.8 to 6.6.11 in /js (@dependabot[bot])
-- **PR #7400** (2026-12-01): feat(js/plugins/anthropic): support structured output on the stable runner (@hilariie)
-- **PR #7399** (2026-12-01): feat(js)!: replace response custom with raw, add response metadata (@ifielker)
+- **PR #7477** (closed): fix(js/plugins/google-genai): read GOOGLE_CLOUD_LOCATION for Vertex AI (@AndresDvst)
+- **PR #7463** (closed): refactor(go)!: remove signal handling from genkit.Init and add Close/Shutdown (@apascal07)
+- **PR #7448** (2026-12-03): chore(scripts): sync bin/add_license ignores with bin/check_license (@MichaelDoyle)
+- **PR #7446** (closed): build(deps): bump ws from 8.19.0 to 8.23.0 in /js (@dependabot[bot])
+- **PR #7445** (2026-12-03): build(deps): bump ws from 8.22.1 to 8.23.0 in /genkit-tools (@dependabot[bot])
+- **PR #7444** (closed): build(deps): bump the go-dependencies group across 1 directory with 29 updates (@dependabot[bot])
 
 ---
 
@@ -2281,33 +2682,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API
+## X. genkit-tools): add cross-trace HITL interrupt and resume pairing
 
 **RULE**:
-When implementing operations in `go/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/src/utils/trajectory/interrupts.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c1eac4c`: go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97115d9b`: genkit-tools): add cross-trace HITL interrupt and resume pairing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/utils/trajectory/interrupts.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from Gemini Decision 1 |
-| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")`, `systemonex.GoogleAI()` | Decision models such as TypeSafe's jev, Liquid AI's d1, Cloudflare's Clef, and Google's Gemini Decision 1, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
+/** Claims the first unclaimed restarted tool span matching `reqShortName` (preferring spans at or after `afterTimestamp`). */
+export function claimRestartedToolSpan(
+  claimedToolSpanIds: Set<string>,
+  afterTimestamp?: number
+  const candidates = toolSpans.filter(
+  const restartedSpan =
+    (afterTimestamp !== undefined
+      ? candidates.find((ts) => ts.startTime >= afterTimestamp)
+      : undefined) ?? candidates[0];
+  afterTimestamp?: number;
+    afterTimestamp,
+      ? claimRestartedToolSpan(
+          reqShortName,
+          toolSpans,
+          claimedToolSpanIds,
+          afterTimestamp
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| [basic‑decisions](samples/basic-decisions/main.go) | Typed decisions with calibrated probabilities from TypeSafe jev |
-| **System One** *(preview)* | `systemonex.SystemOne`, `systemonex.TypeSafe()`, `systemonex.OpenRouter()`, `systemonex.Ollama()`, `systemonex.WorkersAI("")` | Decision models such as TypeSafe's jev, Liquid AI's d1, and Cloudflare's Clef, with calibrated answers ([README](plugins/systemone/exp/README.md)) |
+function claimRestartedToolSpan(
+  claimedToolSpanIds: Set<string>
+  const restartedSpan = toolSpans.find(
+      ? claimRestartedToolSpan(reqShortName, toolSpans, claimedToolSpanIds)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c1eac4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97115d9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

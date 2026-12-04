@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T21:50:02.264Z",
+    "lastChecked": "2026-12-04T22:34:23.745Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T21:50:02.264Z"
+    "lastVerified": "2026-12-04T22:34:23.745Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T22:22:49.498Z",
-    "lastVerified": "2026-12-04T22:22:49.498Z",
+    "lastChecked": "2026-12-04T22:34:31.379Z",
+    "lastVerified": "2026-12-04T22:34:31.379Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -730,12 +730,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T16:28:40.444Z",
-    "lastVerified": "2026-12-04T16:28:40.444Z",
+    "lastChecked": "2026-12-04T22:34:18.817Z",
+    "lastVerified": "2026-12-04T22:34:18.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -744,7 +744,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "eb8bbd61"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -1375,8 +1376,8 @@
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T22:37:47.293Z",
-    "lastVerified": "2026-12-03T22:37:47.293Z",
+    "lastChecked": "2026-12-04T22:34:16.359Z",
+    "lastVerified": "2026-12-04T22:34:16.359Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
@@ -6697,14 +6698,14 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T21:11:53.835Z",
-    "lastVerified": "2026-12-03T21:11:53.835Z",
+    "lastChecked": "2026-12-04T22:34:25.531Z",
+    "lastVerified": "2026-12-04T22:34:25.531Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
+    "contentHash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8546,9 +8547,9 @@
   "sindresorhus-gifski": {
     "name": "Gifski",
     "officialUrl": "https://github.com/sindresorhus/Gifski",
-    "lastChecked": "2026-12-02T10:18:12.862Z",
+    "lastChecked": "2026-12-04T22:34:13.917Z",
     "revisionIdentifier": "e184b284",
-    "lastVerified": "2026-12-02T10:18:12.862Z"
+    "lastVerified": "2026-12-04T22:34:13.917Z"
   },
   "google-tcmalloc": {
     "name": "google/tcmalloc",
@@ -8736,12 +8737,12 @@
     "lastVerified": "2026-12-02T11:19:04.998Z"
   },
   "matthart1983-netwatch": {
-    "name": "matthart1983/netwatch",
+    "name": "netwatch",
     "officialUrl": "https://github.com/matthart1983/netwatch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T14:19:17.867Z",
-    "lastVerified": "2026-12-03T14:19:17.867Z",
+    "lastChecked": "2026-12-04T22:34:08.732Z",
+    "lastVerified": "2026-12-04T22:34:08.732Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matthart1983-netwatch",
@@ -8750,7 +8751,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "87740a86"
   },
   "hf-openmoss-team-moss-image-base": {
     "name": "OpenMOSS-Team/MOSS-Image-Base",
@@ -14973,6 +14975,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
     "contentHash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-inkling-2-mini-uncensored-gguf": {
+    "name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T22:34:11.456Z",
+    "lastVerified": "2026-12-04T22:34:11.456Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+    "contentHash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
