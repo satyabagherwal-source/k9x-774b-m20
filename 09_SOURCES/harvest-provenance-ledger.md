@@ -15915,3 +15915,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T00:32:40.592Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `fff1b4bb` | Multi-dimensional audit evidence | 2026-12-04T00:32:53.863Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9863be1b` | Multi-dimensional audit evidence | 2026-12-04T00:32:58.245Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-04T00:44:02.346Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `7ae0cd2a` | Multi-dimensional audit evidence | 2026-12-04T00:44:09.891Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3ba2d513` | Multi-dimensional audit evidence | 2026-12-04T00:44:14.195Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `daa4c18b` | Multi-dimensional audit evidence | 2026-12-04T00:44:16.613Z |

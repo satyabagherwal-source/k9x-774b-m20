@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T00:33:01.759Z",
-    "lastVerified": "2026-12-04T00:33:01.759Z",
+    "lastChecked": "2026-12-04T00:44:20.029Z",
+    "lastVerified": "2026-12-04T00:44:20.029Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -210,9 +210,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T23:58:18.334Z",
+    "lastChecked": "2026-12-04T00:44:09.491Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T23:58:18.334Z"
+    "lastVerified": "2026-12-04T00:44:09.491Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -459,14 +459,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T03:44:14.365Z",
-    "lastVerified": "2026-12-03T03:44:14.365Z",
+    "lastChecked": "2026-12-04T00:44:15.293Z",
+    "lastVerified": "2026-12-04T00:44:15.293Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
+    "contentHash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1848,14 +1848,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T19:52:16.192Z",
-    "lastVerified": "2026-12-03T19:52:16.192Z",
+    "lastChecked": "2026-12-04T00:44:12.890Z",
+    "lastVerified": "2026-12-04T00:44:12.890Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "4a8a7858d7db0f13189ddbf06756e7766f7a3346636b909ccc704b57abf81210",
+    "contentHash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2326,14 +2326,14 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T05:03:48.174Z",
-    "lastVerified": "2026-12-03T05:03:48.174Z",
+    "lastChecked": "2026-12-04T00:44:08.568Z",
+    "lastVerified": "2026-12-04T00:44:08.568Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 3,
+    "contentHash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3235,9 +3235,9 @@
   "oblador-react-native-animatable": {
     "name": "react-native-animatable",
     "officialUrl": "https://github.com/oblador/react-native-animatable",
-    "lastChecked": "2026-12-01T18:11:06.586Z",
+    "lastChecked": "2026-12-04T00:43:59.415Z",
     "revisionIdentifier": "dfd74137",
-    "lastVerified": "2026-12-01T18:11:06.586Z"
+    "lastVerified": "2026-12-04T00:43:59.415Z"
   },
   "skyhook-io-radar": {
     "name": "skyhook-io/radar",
@@ -3715,9 +3715,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-02T21:49:51.071Z",
+    "lastChecked": "2026-12-04T00:43:54.454Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-02T21:49:51.071Z"
+    "lastVerified": "2026-12-04T00:43:54.454Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -13092,6 +13092,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
     "contentHash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-edge0-audio8-tts-realistic-0.6b": {
+    "name": "Edge0/Audio8-TTS-Realistic-Air",
+    "officialUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T00:43:57.863Z",
+    "lastVerified": "2026-12-04T00:43:57.863Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
+    "contentHash": "f6fbe91955b2f6629cc2e23d4258f73588dddf8a931376ff44043e47bce717db",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

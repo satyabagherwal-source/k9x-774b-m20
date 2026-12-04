@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T00:33:04.946Z",
+  "last_updated": "2026-12-04T00:44:22.750Z",
   "total_records": 3273,
   "domains": {
     "A": {
@@ -9016,8 +9016,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "5ae5b9feb1c73db83e571777651bf2c964824e9ef523de3b7a3d737e8bb02fbc",
-      "created_at": "2026-12-03T19:52:18.190Z"
+      "content_hash": "60474ffd516ab1e2b0a294a74478ef211cc337c87c7154ca3120cfd42c7fc822",
+      "created_at": "2026-12-04T00:44:14.701Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9034,8 +9034,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "6ad53bbd98f7aa987ae7ce967da9f6ab177cf7425cfaceb601a35298af2d557d",
-      "created_at": "2026-12-03T19:52:28.516Z"
+      "content_hash": "a1c5fee227631ec04a666bf20c78666d43f2f9928eee30ef77c8f2b896d8f7b1",
+      "created_at": "2026-12-04T00:44:22.750Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10300,8 +10300,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "d9626201cbb51e4387517034f876c019f80997afaedd1638d91f23394ddf2c08",
-      "created_at": "2026-12-03T03:44:16.845Z"
+      "content_hash": "46839ec5ab843714d1fed8cfdd2ed512e6be4387fa7cb4313ff7c6caa4c1241f",
+      "created_at": "2026-12-04T00:44:17.119Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -21511,10 +21511,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "6fd5ef03572ba372cc57f69bcaa3a2aa4162d884aaa4524e58a569bb0cbe3a26",
-      "created_at": "2026-11-29T04:25:46.210Z"
+      "content_hash": "91c2ae50e9e58f16d7f4d09eab6eeb0e17f09aeca5c98106fc3468250687a526",
+      "created_at": "2026-12-04T00:44:02.611Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -37585,8 +37585,8 @@
       "title": "Content & Information Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-content-information-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "6016023a25a2e1fbc34aa8234e1efa0f43626a50d8928eea5c2f74ead2c9851a",
-      "created_at": "2026-12-03T05:03:49.120Z"
+      "content_hash": "dbd4f4568b3432d65f8147f1798e031023668baa4ffba06dbe43c79327884503",
+      "created_at": "2026-12-04T00:44:10.387Z"
     },
     "DOM-I-9FB3B7EB": {
       "record_id": "DOM-I-9FB3B7EB",
@@ -37636,8 +37636,8 @@
       "title": "Content & Information Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-learnings-content-information-intelligence-authzed-spicedb-learn.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "c3f8ec25daebe92f4417c6ed9aaf62e67d0093d85f1562b4d4352bd5f9c3c735",
-      "created_at": "2026-12-03T05:04:23.644Z"
+      "content_hash": "bc6f495411e157766ef15a4ae89c885eb9fdcd0eb7a714a246d53664455d8214",
+      "created_at": "2026-12-04T00:44:21.821Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -39540,8 +39540,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "99404b8c019c3249929bbc3c2cc18b39e1ef2d41d8c9cfd5fc7c876bc3ca5c41",
-      "created_at": "2026-11-29T04:02:17.330Z"
+      "content_hash": "d9c9c0e203e75f3baf3dc278d42310fc60cdeeb1140c59dfdc3cf6ec046d699e",
+      "created_at": "2026-12-04T00:44:20.508Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",

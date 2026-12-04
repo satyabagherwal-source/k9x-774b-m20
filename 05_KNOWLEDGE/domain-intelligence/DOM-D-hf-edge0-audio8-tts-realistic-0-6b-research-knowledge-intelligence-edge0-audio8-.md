@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
   "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T04:02:06.764Z",
+  "timestamp": "2026-12-04T00:44:02.610Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Edge0/Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b) (Revision: `hf-edge0-a`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T04:02:06.764Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T00:44:02.610Z`  
 > **Learning ID**: `learn-huggingface-edge0-audio8-tts-realistic-0-6b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:02:05.459Z  
+> **Harvest Timestamp**: 2026-12-04T00:43:57.863Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 31257 downloads | 493 likes
+- **Stars / Engagement**: 26933 downloads | 425 likes
 
 ---
 

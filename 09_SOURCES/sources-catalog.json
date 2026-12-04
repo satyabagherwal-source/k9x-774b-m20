@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "69c91998",
+    "sourceVersion": "7ae0cd2a",
     "license": "Apache-2.0",
-    "contentHash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
-    "lastHarvestedAt": "2026-12-03T05:03:48.842Z",
+    "contentHash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
+    "lastHarvestedAt": "2026-12-04T00:44:09.891Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "a09c39a1",
+    "sourceVersion": "3ba2d513",
     "license": "Apache-2.0",
-    "contentHash": "4a8a7858d7db0f13189ddbf06756e7766f7a3346636b909ccc704b57abf81210",
-    "lastHarvestedAt": "2026-12-03T19:52:17.633Z",
+    "contentHash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
+    "lastHarvestedAt": "2026-12-04T00:44:14.195Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "d936ee9f",
+    "sourceVersion": "daa4c18b",
     "license": "Apache-2.0",
-    "contentHash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
-    "lastHarvestedAt": "2026-12-03T03:44:16.123Z",
+    "contentHash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
+    "lastHarvestedAt": "2026-12-04T00:44:16.613Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
-    "lastHarvestedAt": "2026-11-29T04:02:06.391Z",
+    "contentHash": "f6fbe91955b2f6629cc2e23d4258f73588dddf8a931376ff44043e47bce717db",
+    "lastHarvestedAt": "2026-12-04T00:44:02.346Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {

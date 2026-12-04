@@ -15882,3 +15882,7 @@
 | `CYCLE-20261204-1VGR` | `2026-12-04T00:32:40.587Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`bedef127...`) |
 | `CYCLE-20261204-25PE` | `2026-12-04T00:32:53.858Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12135` | Yes (`3456db0f...`) |
 | `CYCLE-20261204-2934` | `2026-12-04T00:32:58.240Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12136` | Yes (`5c0c9d3c...`) |
+| `CYCLE-20261204-GHIC` | `2026-12-04T00:44:02.340Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`f6fbe919...`) |
+| `CYCLE-20261204-GNBY` | `2026-12-04T00:44:09.886Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12137` | Yes (`0027044f...`) |
+| `CYCLE-20261204-GQNI` | `2026-12-04T00:44:14.190Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12138` | Yes (`1838a23a...`) |
+| `CYCLE-20261204-GSIO` | `2026-12-04T00:44:16.608Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12139` | Yes (`d6bff305...`) |

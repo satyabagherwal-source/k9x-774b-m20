@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T00:33:05.170Z",
+  "last_updated": "2026-12-04T00:44:22.958Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30082,
+  "total_items": 30088,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "a09c39a1",
-      "content_hash": "5ae5b9feb1c73db83e571777651bf2c964824e9ef523de3b7a3d737e8bb02fbc",
+      "source_version": "3ba2d513",
+      "content_hash": "60474ffd516ab1e2b0a294a74478ef211cc337c87c7154ca3120cfd42c7fc822",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T19:52:18.190Z"
+      "persisted_at": "2026-12-04T00:44:14.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "a09c39a1",
-      "content_hash": "37c779194778c603f20f50fc9e7ccff6a8e0230c217d36e95137625cd567a8e8",
+      "source_version": "3ba2d513",
+      "content_hash": "39c34af90e5a0461d15326028f3902d0ed1a964e4a2623f79dca20ea70d536b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:52:18.427Z"
+      "persisted_at": "2026-12-04T00:44:14.906Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ad53bbd98f7aa987ae7ce967da9f6ab177cf7425cfaceb601a35298af2d557d",
+      "content_hash": "a1c5fee227631ec04a666bf20c78666d43f2f9928eee30ef77c8f2b896d8f7b1",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T19:52:28.516Z"
+      "persisted_at": "2026-12-04T00:44:22.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6a0267285e1bcfa3a4db5e8b040149cab023d12585694ddba6c098b0a1df2de",
+      "content_hash": "23587f58241ccd63a38b6fa4d89a2041ac36a174e267a23cda2e094bfd65dcff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:52:28.777Z"
+      "persisted_at": "2026-12-04T00:44:22.958Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -114177,10 +114177,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "d936ee9f",
-      "content_hash": "d9626201cbb51e4387517034f876c019f80997afaedd1638d91f23394ddf2c08",
+      "source_version": "daa4c18b",
+      "content_hash": "46839ec5ab843714d1fed8cfdd2ed512e6be4387fa7cb4313ff7c6caa4c1241f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:44:16.845Z"
+      "persisted_at": "2026-12-04T00:44:17.119Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114189,10 +114189,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "d936ee9f",
-      "content_hash": "ceb9e240a5102a85c8922cfcdf4b2dd3fa49276b1efbc3de254d34984fcad3f1",
+      "source_version": "daa4c18b",
+      "content_hash": "59a838f1fe6795d3722da907cfadd1e867a1b573ba7b0c086625b246fe54a6a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:44:17.152Z"
+      "persisted_at": "2026-12-04T00:44:17.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -214732,8 +214732,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "a09c39a1",
-      "content_hash": "4a8a7858d7db0f13189ddbf06756e7766f7a3346636b909ccc704b57abf81210",
+      "source_version": "3ba2d513",
+      "content_hash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214961,6 +214961,11 @@
           "number": 12088,
           "title": "nodeport: fix trace aggregation bypass in NAT fwd tail call",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12138,
+          "title": "loadbalancer/healthserver: bound HealthCheckNodePort server timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214968,7 +214973,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:52:17.327Z",
+      "verified_at": "2026-12-04T00:44:13.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228110,7 +228115,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
       "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
+      "content_hash": "f6fbe91955b2f6629cc2e23d4258f73588dddf8a931376ff44043e47bce717db",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "promoted_rules": [
@@ -228135,7 +228140,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:02:06.031Z",
+      "verified_at": "2026-12-04T00:44:02.049Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228230,8 +228235,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "69c91998",
-      "content_hash": "95b112b852d663e5bcf89d92a8d6f36dbb518454eaf64ac2b36f3b264bbd972e",
+      "source_version": "7ae0cd2a",
+      "content_hash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -228304,6 +228309,11 @@
           "number": 11752,
           "title": "treat a stop before Serve as a clean gRPC shutdown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12137,
+          "title": "carry the schema hash in ZedTokens returned by relationship writes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228311,7 +228321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:03:48.580Z",
+      "verified_at": "2026-12-04T00:44:09.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228429,10 +228439,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "7ff826b7",
-      "content_hash": "2cbf0c1456f1899afd46c79b31373153015c1e771edf34eb6d998d630b0040ee",
+      "source_version": "7ae0cd2a",
+      "content_hash": "b595ad46d84903ce7e2937fbea6ca1c542f6f74cffd8aaacbc1aee0d069214ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:05:58.160Z"
+      "persisted_at": "2026-12-04T00:44:10.598Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -248605,8 +248615,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "d936ee9f",
-      "content_hash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
+      "source_version": "daa4c18b",
+      "content_hash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -248709,6 +248719,11 @@
           "number": 11905,
           "title": "reject import commit after the collection is dropped",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12139,
+          "title": "Retry deleting snapshot cleanup after storage errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248716,7 +248731,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:44:15.756Z",
+      "verified_at": "2026-12-04T00:44:16.349Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252102,13 +252117,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "6fd5ef03572ba372cc57f69bcaa3a2aa4162d884aaa4524e58a569bb0cbe3a26",
+      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
+      "content_hash": "91c2ae50e9e58f16d7f4d09eab6eeb0e17f09aeca5c98106fc3468250687a526",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:25:46.210Z"
+      "persisted_at": "2026-12-04T00:44:02.611Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -273368,9 +273383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce2d152fa8957b1e21f4d599f658c54ca0fe1446a000492dfa8e5eaa2616a73b",
+      "content_hash": "a29f4861988d9854f39d8824bcb15558b16d72d1f943cd5f7edb0cebb85cf9db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:06:08.526Z"
+      "persisted_at": "2026-12-04T00:44:22.027Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -318368,10 +318383,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-content-information-intelligence-authzed-spicedb-core-invariants.md",
       "title": "Content & Information Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "69c91998",
-      "content_hash": "6016023a25a2e1fbc34aa8234e1efa0f43626a50d8928eea5c2f74ead2c9851a",
+      "source_version": "7ae0cd2a",
+      "content_hash": "dbd4f4568b3432d65f8147f1798e031023668baa4ffba06dbe43c79327884503",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T05:03:49.120Z"
+      "persisted_at": "2026-12-04T00:44:10.387Z"
     },
     "rule-9630": {
       "learning_id": "rule-9630",
@@ -318457,9 +318472,9 @@
       "title": "Content & Information Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3f8ec25daebe92f4417c6ed9aaf62e67d0093d85f1562b4d4352bd5f9c3c735",
+      "content_hash": "bc6f495411e157766ef15a4ae89c885eb9fdcd0eb7a714a246d53664455d8214",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T05:04:23.644Z"
+      "persisted_at": "2026-12-04T00:44:21.821Z"
     },
     "candidate_directive-http-keep-the-scan-context-of-requests-with-timeout": {
       "item_id": "candidate_directive-http-keep-the-scan-context-of-requests-with-timeout",
@@ -327862,9 +327877,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "99404b8c019c3249929bbc3c2cc18b39e1ef2d41d8c9cfd5fc7c876bc3ca5c41",
+      "content_hash": "d9c9c0e203e75f3baf3dc278d42310fc60cdeeb1140c59dfdc3cf6ec046d699e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:02:17.330Z"
+      "persisted_at": "2026-12-04T00:44:20.508Z"
     },
     "candidate_directive-utils-add-repository-field-for-npm-provenance-publish": {
       "item_id": "candidate_directive-utils-add-repository-field-for-npm-provenance-publish",
@@ -416556,6 +416571,84 @@
       "content_hash": "a4d07ffed494a84ef905f897b5dde1c49e8a7096b8a2a269b84bdbc72cddce44",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T00:33:04.706Z"
+    },
+    "rule-12137": {
+      "learning_id": "rule-12137",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12137,
+      "title": "carry the schema hash in ZedTokens returned by relationship writes",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "7ae0cd2a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:44:09.622Z"
+    },
+    "candidate_directive-carry-the-schema-hash-in-zedtokens-returned-by-relationship-writes": {
+      "item_id": "candidate_directive-carry-the-schema-hash-in-zedtokens-returned-by-relationship-writes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GWCS-carry-the-schema-hash-in-zedtokens-returned-by-relationship-writes.md",
+      "title": "carry the schema hash in ZedTokens returned by relationship writes",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fddb287300ca0c1d6e0cde8848136ef708c1cb8434f75a6dbad7a7355fc9877c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T00:44:21.583Z"
+    },
+    "rule-12138": {
+      "learning_id": "rule-12138",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12138,
+      "title": "loadbalancer/healthserver: bound HealthCheckNodePort server timeouts",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "3ba2d513",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:44:13.932Z"
+    },
+    "candidate_directive-loadbalancer-healthserver-bound-healthchecknodeport-server-timeouts": {
+      "item_id": "candidate_directive-loadbalancer-healthserver-bound-healthchecknodeport-server-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GX2U-loadbalancer-healthserver-bound-healthchecknodeport-server-timeouts.md",
+      "title": "loadbalancer/healthserver: bound HealthCheckNodePort server timeouts",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1ad24f036134c4e00a50fe53fe150dd49c3ffc91aa00f4f8d67c64ce5a5eb5d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T00:44:22.519Z"
+    },
+    "rule-12139": {
+      "learning_id": "rule-12139",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12139,
+      "title": "Retry deleting snapshot cleanup after storage errors",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "daa4c18b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:44:16.349Z"
+    },
+    "candidate_directive-retry-deleting-snapshot-cleanup-after-storage-errors": {
+      "item_id": "candidate_directive-retry-deleting-snapshot-cleanup-after-storage-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GSQ3-retry-deleting-snapshot-cleanup-after-storage-errors.md",
+      "title": "Retry deleting snapshot cleanup after storage errors",
+      "repository": "milvus-io/milvus",
+      "source_version": "daa4c18b",
+      "content_hash": "1d772dc62cf9a0ebabde6ede0859fc6b21558cf1f1fba2a8d878c1a50deca7ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T00:44:16.879Z"
     }
   },
   "ai-builder-brain": {
