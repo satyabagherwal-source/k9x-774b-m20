@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T08:54:15.147Z",
-  "total_cycles_completed": 15172,
-  "total_learnings_persisted": 15172,
+  "last_updated": "2026-12-04T09:15:11.161Z",
+  "total_cycles_completed": 15173,
+  "total_learnings_persisted": 15173,
   "total_rules_promoted": 13220,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:52:17.639Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:52:22.183Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-04T08:54:15.147Z",
       "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
       "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T09:15:11.161Z",
+      "repository": "facebook/sam-3d-body-dinov3",
+      "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

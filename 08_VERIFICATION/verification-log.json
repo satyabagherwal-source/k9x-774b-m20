@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-NECG",
-    "timestamp": "2026-12-02T23:37:45.568Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-NFOV",
     "timestamp": "2026-12-02T23:37:47.311Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7490,6 +7475,21 @@
     "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-PTPO",
+    "timestamp": "2026-12-04T09:15:11.148Z",
+    "repository": "facebook/sam-3d-body-dinov3",
+    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+    "contentHash": "7f9c646befd83de22b4d737407fc29de4fdadbe52ecb5f0b267e3e064a4fb702",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T08:54:15.151Z",
+  "last_updated": "2026-12-04T09:15:11.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18681,14 +18681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "content_hash": "84f613938f954c107f53b8025ac520fd3cea12c50f6cb5ce744c9e0d567e9f93",
-      "verified_at": "2026-11-29T15:50:46.128Z",
+      "content_hash": "7f9c646befd83de22b4d737407fc29de4fdadbe52ecb5f0b267e3e064a4fb702",
+      "verified_at": "2026-12-04T09:15:11.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T15:50:46.128Z"
+      "last_updated": "2026-12-04T09:15:11.163Z"
     },
     "agentes-chat/agentes-chat": {
       "repository": "agentes-chat/agentes-chat",

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T08:54:18.370Z",
-    "lastVerified": "2026-12-04T08:54:18.370Z",
+    "lastChecked": "2026-12-04T09:15:14.206Z",
+    "lastVerified": "2026-12-04T09:15:14.206Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -304,8 +304,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T07:50:07.737Z",
-    "lastVerified": "2026-12-04T07:50:07.737Z",
+    "lastChecked": "2026-12-04T09:10:15.157Z",
+    "lastVerified": "2026-12-04T09:10:15.157Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1071,12 +1071,12 @@
     "lastVerified": "2026-12-03T22:08:01.314Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T03:55:07.947Z",
-    "lastVerified": "2026-12-04T03:55:07.947Z",
+    "lastChecked": "2026-12-04T09:10:10.210Z",
+    "lastVerified": "2026-12-04T09:10:10.210Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1085,7 +1085,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "59332d73"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -3677,9 +3678,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-03T12:09:33.553Z",
+    "lastChecked": "2026-12-04T09:10:12.640Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-03T12:09:33.553Z"
+    "lastVerified": "2026-12-04T09:10:12.640Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -5076,12 +5077,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crossplane-crossplane": {
-    "name": "crossplane/crossplane",
+    "name": "crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T13:38:16.580Z",
-    "lastVerified": "2026-12-03T13:38:16.580Z",
+    "lastChecked": "2026-12-04T09:10:07.660Z",
+    "lastVerified": "2026-12-04T09:10:07.660Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
@@ -5090,7 +5091,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a8526600"
   },
   "sfu-db-connector-x": {
     "name": "connector-x",
@@ -6042,9 +6044,9 @@
   "brianegan-flutter_architecture_samples": {
     "name": "flutter_architecture_samples",
     "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
-    "lastChecked": "2026-12-02T01:50:37.514Z",
+    "lastChecked": "2026-12-04T09:10:05.173Z",
     "revisionIdentifier": "d898d132",
-    "lastVerified": "2026-12-02T01:50:37.514Z"
+    "lastVerified": "2026-12-04T09:10:05.173Z"
   },
   "kcl-lang-kcl": {
     "name": "kcl",
@@ -6413,9 +6415,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-03T05:15:06.822Z",
+    "lastChecked": "2026-12-04T09:10:00.158Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-03T05:15:06.822Z"
+    "lastVerified": "2026-12-04T09:10:00.158Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -13960,6 +13962,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-sam-3d-body-dinov3": {
+    "name": "facebook/sam-3d-body-dinov3",
+    "officialUrl": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T09:10:02.629Z",
+    "lastVerified": "2026-12-04T09:10:02.629Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+    "contentHash": "7f9c646befd83de22b4d737407fc29de4fdadbe52ecb5f0b267e3e064a4fb702",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
