@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T18:25:33.533Z",
+  "last_updated": "2026-12-04T18:40:18.914Z",
   "total_records": 3339,
   "domains": {
     "A": {
@@ -24510,8 +24510,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "878d71291ab9d4a67c6062277e939b64a40aefd3e70be3f4d06be3be6950979d",
-      "created_at": "2026-12-04T14:50:56.065Z"
+      "content_hash": "96ef38fe221438fceb944187f5be26e550265f251c44d3f084b3b04bb61c723d",
+      "created_at": "2026-12-04T18:40:18.914Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -25020,8 +25020,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "47beea38c43ae96e689e580574d32cd7c02758321e8cf970a6bab9f41261a83f",
-      "created_at": "2026-12-03T11:34:09.862Z"
+      "content_hash": "96faa05476905f35caf4fc5f81e597bf4b6f4fcafea51727723084f11690a100",
+      "created_at": "2026-12-04T18:40:10.082Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25029,8 +25029,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "ba7328a2d9e4ee7db93702b8bef8b3bdb316b2ce410ea5bd92becbf38085ddc8",
-      "created_at": "2026-12-03T11:34:20.503Z"
+      "content_hash": "b217218ddec75aa61eed5da442996d507590424705471c715df12eaa12e0b2cf",
+      "created_at": "2026-12-04T18:40:16.103Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -33902,8 +33902,8 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-research-knowledge-intelligence-inworld-voice-isolator.md",
       "repository": "inworld/voice-isolator",
-      "content_hash": "ec7dea1836624066ab82ae2d18f32c23f0b4dfc3ec435c2529390839e2315ffe",
-      "created_at": "2026-11-27T01:25:20.210Z"
+      "content_hash": "f6598787e10545e5d313ed0fd829446f813f5fd8b6208dba3b8931dedbfcdd5f",
+      "created_at": "2026-12-04T18:40:03.361Z"
     },
     "DOM-E-DB6AB3E1": {
       "record_id": "DOM-E-DB6AB3E1",
@@ -33959,8 +33959,8 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-learnings-research-knowledge-intelligence-hf-inworld-v.md",
       "repository": "hf-inworld-voice-isolator-learnings",
-      "content_hash": "b15bf1753200921f49dfc4778c7c6bbba6c67efa054fa89a682bcc2eec63bccb",
-      "created_at": "2026-11-27T01:25:35.533Z"
+      "content_hash": "1316f5790c3f24e70dddf9a52e7a94b15007c1809f7c0c57d390935624c2ee13",
+      "created_at": "2026-12-04T18:40:17.065Z"
     },
     "DOM-D-7AF79394": {
       "record_id": "DOM-D-7AF79394",

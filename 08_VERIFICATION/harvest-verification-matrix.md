@@ -16110,3 +16110,5 @@
 | `CYCLE-20261204-D9HF` | `2026-12-04T18:25:17.379Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12268` | Yes (`37ed6f63...`) |
 | `CYCLE-20261204-DBAE` | `2026-12-04T18:25:19.718Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`accfaff0...`) |
 | `CYCLE-20261204-DGI7` | `2026-12-04T18:25:26.479Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12269` | Yes (`8b0f5c39...`) |
+| `CYCLE-20261204-W8UY` | `2026-12-04T18:40:03.034Z` | `inworld/voice-isolator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md` | Yes (`7f8fbc38...`) |
+| `CYCLE-20261204-WDR0` | `2026-12-04T18:40:09.372Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12270` | Yes (`fe69be43...`) |

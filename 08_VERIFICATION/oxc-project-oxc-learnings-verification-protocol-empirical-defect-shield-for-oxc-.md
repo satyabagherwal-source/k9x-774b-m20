@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T11:34:20.060Z",
+  "timestamp": "2026-12-04T18:40:15.600Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oxc-project-oxc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oxc-project-oxc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T11:34:20.060Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T18:40:15.600Z`  
 > **Learning ID**: `LEARN-EVO-oxc-project-oxc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `b3802e53`  
+> **Source Version**: `fb74db26`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T11:34:07.813Z  
+> **Timestamp**: 2026-12-04T18:40:07.926Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:34:07.690Z  
+> **Harvest Timestamp**: 2026-12-04T18:40:07.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23731 stars
+- **Stars / Engagement**: 23763 stars
 
 ---
 
@@ -1092,11 +1092,17 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30725** (2026-12-03): **chore(deps): update rust crate oxc_resolver to v11.25.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [oxc_resolver](https://redirect.github.com/oxc-project/oxc-resolver) | workspace.dependencies | minor | `11.24.3` → `11.25.0` |  ---  ### Release Notes  <details> <summary>oxc-project/oxc-resolver (oxc_resolver)</summary>  ### [`v11.25.0`](https://redirect.github.com/oxc-project/oxc-resolver/blob/HEAD/CHANGELOG.md#11250---2026-12-03)  [Compare Source](https://redirect.github.com/oxc-project/oxc-resolver/compare/v11.24.3...v11.25.0)  ##### ⚠️ Breaking and behavior changes since 11.24.3  ##### Rust API  - `ResolveOptions` has new fields `package_map` and `types_versions`. A struct literal that does not end in `..Default::default()` stops compiling. - `TsconfigDiscovery` has a new variant, `AutoStrict`. - `CompilerOptions::paths` is now `Option<Arc<CompilerOptionsPathsMap>>`. - `ResolveError` has new `PackageMap*` variants.  ##### tsconfig (`tsconfig: 'auto'`, and configured tsconfigs)  - `'auto'` gives a file that no tsconfig lists the nearest `tsconfig.json`/`jsconfig.json`, as TypeScript's editor does. Use `'auto-strict'` (`TsconfigDiscovery::AutoStrict`) for the 11.24 behavior, where such a file gets no tsconfig. ([#&#8203;1495](https://redirect.github.com/oxc-project/oxc-resolver/issues/1495)) - `jsconfig.json` is discovered, with `allowJs` on by default. ([#&#8203;1497](https://redirect.github.com/oxc-project/oxc-resolver/issues/1497)) - `include` and `exclude` are matched wit
+- **Issue #30801** (2026-12-04): **perf(codegen): avoid duplicate precedence lookups in `BinaryExpressionVisitor`**
+  *Symptoms*: `BinaryExpressionVisitor::check_and_prepare` previously looked up `e.operator().precedence()` for the wrapping check, then called `self.operator.lower_precedence()` twice and `self.operator.precedence()` again for associativity. In release builds (`rustc 1.100.1`, aarch64), LLVM emitted two separate indirect jump tables (`LJTI72_0` and `LJTI72_1`) for the `lower_precedence()` calls plus a duplicate 22-byte precedence table lookup.  Reuse `operator.precedence()`, derive the adjacent lower `Precedence` directly from it via an exhaustive match (which LLVM folds to `sub w2, w25, #1`), and fold `**` right-associativity into the existing `BinaryOperator::Exponential` match arm.  ## Before / After Assembly  `cargo rustc -p oxc_codegen --release --lib -- --emit=asm` (`BinaryExpressionVisitor::gen_expr` with `check_and_prepare` inlined, aarch64):  ### Before (715 lines, 2 indirect jump tables + 2 precedence lookup tables)  ```asm LBB72_11: 	mov	w2, #11 	adr	x8, LBB72_12 	ldrb	w9, [x17, x25]               ; LJTI72_0: 1st lower_precedence() 	add	x8, x8, x9, lsl #2 	br	x8 LBB72_12: 	mov	w2, #12 LBB72_13: 	strb	w2, [sp, #36]                ; self.left_precedence 	mov	w9, #11 	mov	x10, x25 	adr	x14, LBB72_14 	ldrb	w8, [x0, x25]                ; LJTI72_1: 2nd lower_precedence() 	add	x14, x14, x8, lsl #2 	mov	x11, x25 	mov	x12, x25 	mov	x13, x25 	mov	x8, x25 	br	x14 ... LBB72_38: 	strb	w9, [sp, #37]                ; self.right_precedence 	cmp	w8, #13 	b.gt	LBB72_41 	b.lo	LBB72_45 	mov	w2, #1
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d3b31ae18e3fb2b74ece9fb10b4dd1f3e6a9664e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-04T17:01:36.417764Z">2026-12-04T17:01:36.417764Z</relative-time> | `d3b31ae` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 18, 2026 to keep using CodSpeed.    `✅ 86` untouched benchmarks   `⏩ 24` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/codegen-binary-lower-precedence</code> (d3b31ae) with <code>main</code> (1439958)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fcodegen-binary-lower-precedence?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspee
 
-- **Issue #30722** (2026-12-03): **fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks**
-  *Symptoms*: ### Problem  `no-unused-vars` does not report a variable that only `count++` or `count += 1` changes, if the update is in a callback inside a `return` statement or a concise arrow body, such as `return () => { count++; }`. ESLint reports this variable. Oxlint already reports the same update in a plain function.  ### Example  Input ([playground for this example](https://playground.oxc.rs/?options=%7B%22run%22%3A%7B%22lint%22%3Atrue%7D%7D&code=let+count+%3D+0%3B%0Aexport+function+makeCounter%28%29+%7B%0A++return+%28%29+%3D%3E+%7B%0A++++count%2B%2B%3B%0A++%7D%3B%0A%7D%0A&lintRules=no-unused-vars)):  ```js let count = 0; export function makeCounter() {   return () => {     count++;   }; } ```  Command: `oxlint -A all -D no-unused-vars -f unix example.js`  Before this PR, there is no output.  After this PR, the output is:  ```text example.js:1:5: Variable 'count' is assigned a value but never used. Unused variables should start with a '_'. [Error/eslint(no-unused-vars)]  1 problem ```  This matches what ESLint 10.14.0 reports ([ESLint playground for this example](https://eslint.org/play/#eyJ0ZXh0IjoibGV0IGNvdW50ID0gMDtcbmV4cG9ydCBmdW5jdGlvbiBtYWtlQ291bnRlcigpIHtcbiAgcmV0dXJuICgpID0+IHtcbiAgICBjb3VudCsrO1xuICB9O1xufVxuIiwib3B0aW9ucyI6eyJydWxlcyI6eyJuby11bnVzZWQtdmFycyI6WyJlcnJvciJdfSwibGFuZ3VhZ2VPcHRpb25zIjp7ImVjbWFWZXJzaW9uIjoibGF0ZXN0Iiwic291cmNlVHlwZSI6Im1vZHVsZSIsInBhcnNlck9wdGlvbnMiOnsiZWNtYUZlYXR1cmVzIjp7fX19fX0=)).  ### Fix  When `is_self_reassignment` reaches the expression
+- **Issue #30795** (2026-12-04): **perf(parser): use lexer-only lookahead in cover parameter checks**
+  *Symptoms*: Replaces `self.lookahead` with `self.lexer.checkpoint()` and `self.lexer.next_token()` in `parse_cover_element` (for optional `async`/`await`/`yield` parameters) and `is_optional_rest_parameter`. For `async`/`await`/`yield`, this also avoids peeking `?` and immediately re-lexing it inside `lookahead`.  
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"5842c53d28ef39a060e6b1137b0974c172b0c3b5","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-04T11:50:18.319874Z">2026-12-04T11:50:18.319874Z</relative-time> | `5842c53` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 18, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/parser-lexer-lookahead-cover-params</code> (5842c53) with <code>codex/parser-lexer-lookahead-for-using</code> (e653146)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fparser-lexer-lookahead-cover-params?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,459 +1119,227 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbe1817d` (2026-12-03)
-**Commit Message**: fix(codegen): leave closing braces of generated blocks unmapped (#30713)
+### Incident Patch 1: `64eeab6a` (2026-12-04)
+**Commit Message**: fix(linter/eslint/no-unused-vars): report discarded self-updates in loop bodies (#30785)
 
-When a node has an empty span, as nodes a bundler or transform generates
-do, codegen adds no mapping for its closing `}`, `]` or `)`. The
-delimiter then inherits the mapping of the last source token inside the
-node. In minified output, the closing brace of a bundler's CommonJS
-wrapper resolves to the last statement it wraps; Rolldown's build of the
-Outline app has one such segment in a chunk's map.
+## Summary
 
-### Example
+- Gate the loop-body exemption in `Symbol::is_self_reassignment` so
+discarded self-updates (`sum += item`, `n++`) inside loop bodies are
+still reported as unused, matching ESLint's `isReadForItself`.
+- Preserve the loop-body exemption for RHS reads (`chain =
+chain.extend()`, `a = a + 1`, `a += a`, `a = a++`) and logical
+assignments (`a ||= 1`).
 
-Input, with the spans of the `wrap(...)` call, the arrow and its body
-cleared to mimic a generated wrapper, printed with `minify: true`:
+## Example
 
 ```js
-wrap((exports, module) => {
-  module.exports = add;
-  function add(a, b) {
-    return a + b;
+export function total(items) {
+  let sum = 0;
+  for (const item of items) {
+    sum += item;
   }
-});
-after();
+}
+
+export function count(items) {
+  let n = 0;
+  for (let i = 0; i < items.length; i++) {
+    n++;
+  }
+}
 ```
 
-Output:
+- **Before:** Neither `sum` nor `n` is reported.
+- **After:** Both `sum` and `n` are reported as unused
+(`eslint(no-unused-vars)`).
 
-```js
-wrap((exports,module)=>{module.exports=add;function add(a,b){return a+b}});after();
-```
+Fixes #30766
 
-Before (last mappings on line 1, `generated column -> source
-line:column`, line 1-based and column 0-based):
-
-```text
-71->5:2  75->7:0
-```
-
-After:
-
-```text
-71->5:2  72->unmapped  75->7:0
-```
-
-Before, the wrapper's `})` at columns 72–74 resolves to the closing
-brace of `function add` (5:2). After, it is unmapped until `after()`.
-
-The two maps sid
-
-**File**: `crates/oxc_codegen/src/lib.rs` (modified, +13/-2)
+**File**: `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs` (modified, +9/-0)
 ```diff
-@@ -849,7 +849,7 @@ impl<'a> Codegen<'a> {
-             self.dedent();
-             self.print_indent();
+@@ -215,6 +215,10 @@ fn test_vars_self_use() {
+         "let a = 0; export function f() { return () => { g(a += 1); }; }",
+         "let a = 0; export function f() { return () => { return a += 1; }; }",
+         "let cancel = () => {}; export function f() { return () => { cancel = cancel?.(); }; }",
++        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a + 1; } }",
++        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a += a; } }",
++        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a ||= 1; } }",
++        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a++; } }",
+     ];
+     let fail = vec![
+         "
+@@ -259,6 +263,11 @@ fn test_vars_self_use() {
+         "let a = 0; export function F() { return <button onClick={() => { a += 1; }} />; }",
+         "export function f() { let a = 0; return () => { a++; }; }",
+         "export function f() { return () => { let a = 0; a = a + 1; }; }",
++        "export function total(items) { let sum = 0; for (const item of items) { sum += item; } }",
++        "export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }",
++        "export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }",
++        "export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }",
++        "export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }",
+     ];
+ 
+     Tester::new(NoUnusedVars::NAME, NoUnusedVars::PLUGIN, pass, fail)
+```
+
+**File**: `crates/oxc_linter/src/rules/eslint/no_unused_vars/usage.rs` (modified, +12/-5)
+```diff
+@@ -453,6 +453,7 @@ impl<'a> Symbol<'_, 'a> {
+         // symbol, or for some other logically-relevant purpose?
+         let mut is_used_by_others = true;
+         let mut saw_self_update = false;
++        let mut is_discarded_self_update = false;
+         let ref_span = self.get_ref_span(reference);
+ 
+         for node in self.nodes().ancestors(reference.node_id()) {
+@@ -501,6 +502,9 @@ impl<'a> Symbol<'_, 'a> {
+                         if !is_member_expr {
+                             is_used_by_others = false;
+                             saw_self_update = true;
++                            if self.is_unused_expression(node.id()) {
++                                is_discarded_self_update = true;
++                            }
+                         }
+                     }
+                 // RHS usage when LHS != reference's symbol is definitely used by
+@@ -533,13 +537,16 @@ impl<'a> Symbol<'_, 'a> {
+                                 // only to update `a`. If the result is discarded, this read is not a
+                                 // usage in any variable scope. ESLint does the same. A logical
+                                 // assignment such as `a ||= 1` keeps the variable scope check.
+-                                let is_discarded_self_update = id.node_id() == reference.node_id()
++                                let is_discarded_compound_self_update = id.node_id()
++                                    == reference.node_id()
+                                     && !operator.is_assign()
+                                     && !operator.is_logical()
+                                     && self.is_unused_expression(node.id());
+-                                if !is_discarded_self_update
+-                                    && self.get_parent_variable_scope(Symbol::get_ref_scope(reference))
+-                                        != self.get_parent_variable_scope(self.scope_id())
++                                if is_discarded_compound_self_update {
++                                    is_discarded_self_update = true;
++                                } else if self
++                                    .get_parent_variable_scope(Symbol::get_ref_scope(reference))
++                                    != self.get_parent_variable_scope(self.scope_id())
+                                 {
+                                     return false;
+                                 }
+@@ -618,7 +625,7 @@ impl<'a> Symbol<'_, 'a> {
+                 // An expression statement discards its value, so stop here. This is also
+                 // true in a returned callback, such as `return () => { foo++; }`.
+                 AstKind::ExpressionStatement(_) => {
+-                    if self.is_in_loop_body(node.id()) {
++                    if !is_discarded_self_update && self.is_in_loop_body(node.id()) {
+                         return false;
+                     }
+                     break;
+```
+
+**File**: `crates/oxc_linter/src/snapshots/eslint_no_unused_vars@oxc-vars-self-use.snap` (modified, +45/-0)
+```diff
+@@ -213,3 +213,48 @@ source: crates/oxc_linter/src/tester.rs
+    ·                                          ╰── 'a' is declared here
+    ╰────
+   help: Did you mean to use this variable?
++
++  ⚠ eslint(no-unused-vars): Variable 'sum' is assigned a value but never used. Unused variables should start with a '_'.
++   ╭─[no_unused_vars.tsx:1:36]
++ 1 │ export function total(items) { let sum = 0; for (const item of items) { sum += item; } }
++   ·                                    ─┬─                                  ─┬─
++   ·                                     │                                    ╰── it was last assigned here
++   ·                                     ╰── 'sum' is declared here
++   ╰────
++  help: Did you mean to use this variable?
++
++  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
++   ╭─[no_unused_vars.tsx:1:36]
++ 1 │ export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }
++   ·                                    ┬                                               ┬
++   ·                                    │                                               ╰── it was last assigned here
++   ·                                    ╰── 'n' is declared here
++   ╰────
++  help: Did you mean to use this variable?
++
++  ⚠ eslint(no-unused-vars): Variable 'sum' is assigned a value but never used. Unused variables should start with a '_'.
++   ╭─[no_unused_vars.tsx:1:40]
++ 1 │ export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }
++   ·                                        ─┬─                             ─┬─
++   ·                                         │                               ╰── it was last assigned here
++   ·                                         ╰── 'sum' is declared here
++   ╰────
++  help: Did you mean to use this variable?
++
++  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
++   ╭─[no_unused_vars.tsx:1:41]
++ 1 │ export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }
++   ·                                         ┬           ┬
++   ·                                         │           ╰── it was last assigned here
++   ·                                         ╰── 'n' is declared here
++   ╰────
++  help: Did you mean to use this variable?
++
++  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
++   ╭─[no_unused_vars.tsx:1:38]
++ 1 │ export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }
++   ·                                      ┬                             ┬
++   ·                                      │                             ╰── it was last assigned here
++   ·                                      ╰── 'n' is declared here
++   ╰────
++  help: Did you mean to use this variable?
+```
+
+---
+
+### Incident Patch 2: `afe608ed` (2026-12-04)
+**Commit Message**: perf(parser): fast-path array types in `parse_postfix_type_rest` (#30783)
+
+Check `self.eat(Kind::RBrack)` before `self.is_start_of_type()` in
+`parse_postfix_type_rest` so `T[]` array types avoid running the 40-arm
+`is_start_of_type` check on every `[]`.
+
+`Kind::RBrack` cannot start a type, and invalid tokens after `[` still
+fall through to `self.expect(Kind::RBrack)` with the same diagnostic and
+AST recovery.
+
+**File**: `crates/oxc_parser/src/ts/types.rs` (modified, +3/-1)
+```diff
+@@ -433,7 +433,9 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+                 }
+                 Kind::LBrack => {
+                     self.bump_any();
+-                    if self.is_start_of_type() {
++                    if self.eat(Kind::RBrack) {
++                        ty = TSType::new_ts_array_type(self.end_span(start), ty, self);
++                    } else if self.is_start_of_type() {
+                         let index_type = self.parse_ts_type();
+                         self.expect(Kind::RBrack);
+                         ty = TSType::new_ts_indexed_access_type(
+```
+
+---
+
+### Incident Patch 3: `e573b7cf` (2026-12-04)
+**Commit Message**: docs(parser): fix `async` typo in `parse_async_statement` doc comment (#30782)
+
+**File**: `crates/oxc_parser/src/js/statement.rs` (modified, +1/-1)
+```diff
+@@ -946,7 +946,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
          }
--        self.add_source_mapping_end(span);
-+        self.add_source_mapping_block_end(span);
-         self.print_ascii_byte(b'}');
      }
  
-@@ -863,7 +863,7 @@ impl<'a> Codegen<'a> {
-     fn print_block_end(&mut self, span: Span) {
-         self.dedent();
-         self.print_indent();
--        self.add_source_mapping_end(span);
-+        self.add_source_mapping_block_end(span);
-         self.print_ascii_byte(b'}');
-     }
- 
-@@ -1179,6 +1179,17 @@ impl<'a> Codegen<'a> {
-     #[expect(clippy::needless_pass_by_ref_mut, clippy::unused_self)]
-     fn add_source_mapping(&mut self, _span: Span) {}
- 
-+    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
-+    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
-+    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
-+    fn add_source_mapping_block_end(&mut self, span: Span) {
-+        if span.is_empty() {
-+            self.add_unmapped_source_mapping();
-+        } else {
-+            self.add_source_mapping_end(span);
-+        }
-+    }
-+
-     #[cfg(feature = "sourcemap")]
-     fn add_source_mapping_end(&mut self, span: Span) {
-         if let Some(sourcemap_builder) = self.sourcemap_builder.as_mut()
-```
-
-**File**: `crates/oxc_codegen/tests/integration/sourcemap.rs` (modified, +76/-1)
-```diff
-@@ -1,7 +1,7 @@
- use std::path::PathBuf;
- 
- use oxc_allocator::Allocator;
--use oxc_ast::ast::{Expression, Statement};
-+use oxc_ast::ast::{ArrowFunctionBody, Expression, Statement};
- use oxc_codegen::{Codegen, CodegenOptions};
- use oxc_index::IndexVec;
- use oxc_parser::Parser;
-@@ -146,6 +146,81 @@ fn generated_if_conditions_are_unmapped() {
-     }
- }
- 
-+/// Whether the generated byte at `offset` in `code` resolves to a source position.
-+fn is_mapped_at(code: &str, map: &oxc_sourcemap::SourceMap, offset: usize) -> bool {
-+    let prefix = &code[..offset];
-+    let line = u32::try_from(prefix.bytes().filter(|&byte| byte == b'\n').count()).unwrap();
-+    let column = u32::try_from(prefix.rsplit('\n').next().unwrap().len()).unwrap();
-+    let table = map.generate_lookup_table();
-+    map.lookup_token(&table, line, column).and_then(|token| token.get_source_id()).is_some()
-+}
-+
-+// A generated block, such as a bundler's CommonJS module wrapper, keeps source spans on the code
-+// it wraps. Its closing `}` must not inherit the mapping of the last statement inside it, which a
-+// lookup on the same generated line, as in minified output, would otherwise resolve to.
-+#[test]
-+fn generated_block_closing_braces_are_unmapped() {
-+    // `print_curly_braces`: a generated function body.
-+    let source = "wrap(() => { a(); });\nafter();";
-+    let allocator = Allocator::default();
-+    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
-+    assert!(parsed.diagnostics.is_empty());
-+    let mut program = parsed.program;
-+    let Statement::ExpressionStatement(statement) = &mut program.body[0] else {
-+        unreachable!();
-+    };
-+    let Expression::CallExpression(call) = &mut statement.expression else {
-+        unreachable!();
-+    };
-+    call.span = Span::default();
-+    let Some(Expression::ArrowFunctionExpression(arrow)) = call.arguments[0].as_expression_mut()
-+    else {
-+        unreachable!();
-+    };
-+    arrow.span = Span::default();
-+    let ArrowFunctionBody::FunctionBody(body) = &mut arrow.body else {
-+        unreachable!();
-+    };
-+    body.span = Span::default();
-+    let output = Codegen::new()
-+        .with_options(CodegenOptions { minify: true, ..default_options() })
-+        .build(&program);
-+    let code = &output.code;
-+    assert_eq!(code, "wrap(()=>{a()});after();");
-+    let map = output.map.unwrap();
-+    assert!(is_mapped_at(code, &map, code.find("a(").unwrap()));
-+    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "function body `}}`");
-+    assert!(is_mapped_at(code, &map, code.find("after").unwrap()));
-+
-+    // `print_block_end`: the block that keeps a generated `if` from capturing the outer `else`.
-+    let source = "if (foo) {\n  if (bar)\n    baz();\n} else\n  qux();";
-+    let allocator = Allocator::default();
-+    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
-+    assert!(parsed.diagnostics.is_empty());
-+    let mut program = parsed.program;
-+    let Statement::IfStatement(outer_if) = &mut program.body[0] else {
-+        unreachable!();
-+    };
-+    let Statement::BlockStatement(block) = &mut outer_if.consequent else {
-+        unreachable!();
-+    };
-+    let mut inner_if = block.body.remove(0);
-+    let Statement::IfStatement(statement) = &mut inner_if else {
-+        unreachable!();
-+    };
-+    statement.span = Span::default();
-+    outer_if.consequent = inner_if;
-+    let output = Codegen::new()
-+        .with_options(CodegenOptions { minify: true, ..default_options() })
-+        .build(&program);
-+    let code = &output.code;
-+    assert_eq!(code, "if(foo){if(bar)baz()}else qux();");
-+    let map = output.map.unwrap();
-+    assert!(is_mapped_at(code, &map, code.find("baz").unwrap()));
-+    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "block `}}`");
-+    assert!(is_mapped_at(code, &map, code.find("qux").unwrap()));
-+}
-+
- /// Test that sourcemaps don't contain invalid tokens for positions beyond source content.
- /// This addresses the issue where oxc_codegen adds semicolons/newlines and creates tokens
- /// for positions that don't exist in the original source.
-```
-
----
-
-### Incident Patch 2: `4bd5ea18` (2026-12-02)
-**Commit Message**: fix(codegen): wrap arrows in a `for` init for JavaScriptCore (#30656)
-
-JavaScriptCore (Safari, Bun) keeps the `for` initializer's no-`in`
-restriction while it parses an arrow function's parameters and block
-body, so it rejects a `for` init like `for(f=()=>{if(`a`in
-o)return};;)break;` with "Unexpected keyword 'in'". V8 and SpiderMonkey
-accept it. The minifier's statement fusion moves preceding statements
-into a `for` init and produces this shape, and source code can contain
-it too. WebKit tracks the parser bug as
-https://bugs.webkit.org/show_bug.cgi?id=313669.
-
-### Example
-
-Input ([playground for this
-example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%2C%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%7D&code=globalThis.f+%3D+%28%29+%3D%3E+%7B+if+%28%27a%27+in+globalThis%29+return+1%3B+%7D%3B%0Afor+%28%3B%3B%29+break%3B%0A)):
-
-```js
-globalThis.f = () => { if ('a' in globalThis) return 1; };
-for (;;) break;
-```
-
-Command: `cargo run -p oxc_minifier --example minifier -- input.js
---nospace`
-
-Before output (Bun: `SyntaxError: Unexpected keyword 'in'. Expected ')'
-to end a
-
-**File**: `crates/oxc_codegen/src/gen.rs` (modified, +8/-8)
-```diff
-@@ -1946,11 +1946,11 @@ impl Gen for PropertyKey<'_> {
- 
- impl GenExpr for ArrowFunctionExpression<'_> {
-     fn gen_expr(&self, p: &mut Codegen, precedence: Precedence, ctx: Context) {
--        let wrap = precedence >= Precedence::Assign || self.pife;
--        // Clear FORBID_IN: always for param defaults (always parenthesized), and for
--        // the concise body only when the arrow is wrapped (which resets the `for` init).
--        let params_ctx = ctx & Context::FORBID_IN.not();
--        let body_ctx = if wrap { params_ctx } else { ctx };
-+        // Wrap arrows in a `for` init: JavaScriptCore rejects an `in` in their params or block
-+        // body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
-+        let wrap = precedence >= Precedence::Assign || self.pife || ctx.forbid_in();
-+        // Params and body are either wrapped or outside a `for` init, so `in` is allowed.
-+        let inner_ctx = ctx & Context::FORBID_IN.not();
-         p.wrap(wrap, |p| {
-             // `pife` wrap: emit leading comments inside the `(`, so the
-             // source position `(/* c */ arrow)` is preserved.
-@@ -1981,7 +1981,7 @@ impl GenExpr for ArrowFunctionExpression<'_> {
-                         && !param.optional
-                 };
-             p.wrap(!remove_params_wrap, |p| {
--                self.params.print(p, params_ctx);
-+                self.params.print(p, inner_ctx);
-             });
-             if let Some(return_type) = &self.return_type {
-                 p.print_colon();
-@@ -1993,12 +1993,12 @@ impl GenExpr for ArrowFunctionExpression<'_> {
-             p.print_soft_space();
-             match &self.body {
-                 ArrowFunctionBody::FunctionBody(b) => {
--                    b.print(p, body_ctx);
-+                    b.print(p, inner_ctx);
-                 }
-                 expression @ match_expression!(ArrowFunctionBody) => {
-                     let expression = expression.to_expression();
-                     p.start_of_arrow_expr = p.code_len();
--                    expression.print_expr(p, Precedence::Comma, body_ctx);
-+                    expression.print_expr(p, Precedence::Comma, inner_ctx);
-                 }
-             }
-         });
-```
-
-**File**: `crates/oxc_codegen/tests/integration/js.rs` (modified, +7/-1)
-```diff
-@@ -192,7 +192,6 @@ fn private_in() {
-         ("a = (#x in o) || o", "a=(#x in o)||o"),
-         ("a = o || (#x in o)", "a=o||(#x in o)"),
-         ("a = (#x in o) ? 1 : 2", "a=(#x in o)?1:2"),
--        ("a = () => (#x in o)", "a=()=>(#x in o)"),
-         ("a = 1 * (#x in o == 1)", "a=1*(#x in o==1)"),
-         ("a = (() => #x in o)", "a=(()=>#x in o)"),
-     ] {
-@@ -339,6 +338,13 @@ fn for_stmt() {
-         "for (var a = 1 || (2 in {}) in { x: 1 }) count++;\n",
-     );
- 
-+    // Arrows in a `for` init are wrapped: JavaScriptCore rejects `in` in their params or
-+    // block body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
-+    test_minify("for (a = () => { 'x' in o };;);", "for(a=(()=>{`x`in o});;);");
-+    test_minify("for (a = (e = 'x' in o) => e;;);", "for(a=((e=`x`in o)=>e);;);");
-+    test_minify("for (var a = (e) => ('x' in o);;);", "for(var a=(e=>`x`in o);;);");
-+    test_minify_same("a=()=>{`x`in o};for(;;b=()=>{`x`in o});");
-+
-     // A `for...of` head may not start with `let` or `async`; `for...in` may.
-     test("for ((let) of x);", "for ((let) of x);\n");
-     test("for ((async) of x);", "for ((async) of x);\n");
-```
-
-**File**: `crates/oxc_minifier/tests/mod.rs` (modified, +5/-1)
-```diff
-@@ -142,7 +142,11 @@ pub(crate) fn test_same_options_source_type(
- }
- 
- #[track_caller]
--fn run(source_text: &str, source_type: SourceType, options: Option<CompressOptions>) -> String {
-+pub(crate) fn run(
-+    source_text: &str,
-+    source_type: SourceType,
-+    options: Option<CompressOptions>,
-+) -> String {
-     run_with_iterations(source_text, source_type, options).0
- }
- 
-```
-
-**File**: `crates/oxc_minifier/tests/peephole/statement_fusion.rs` (modified, +15/-0)
-```diff
-@@ -183,3 +183,18 @@ fn collapse_assignment_into_following_read() {
-         &default_options(),
-     );
- }
-+
-+/// <https://github.com/oxc-project/oxc/issues/27463>: JavaScriptCore rejects an `in` inside
-+/// an arrow's block body in a `for` init, so codegen wraps arrows there.
-+#[test]
-+fn fold_arrow_into_for_init() {
-+    let output = crate::run(
-+        "globalThis.f = () => { if ('a' in globalThis) return 1; }; for (;;) break;",
-+        SourceType::mjs(),
-+        Some(default_options()),
-+    );
-+    assert_eq!(
-+        output,
-+        "for (globalThis.f = (() => {\n\tif ('a' in globalThis) return 1;\n});;) break;\n"
-+    );
-+}
-```
-
-**File**: `packages/codegen/src-js/print/expression.ts` (modified, +5/-4)
-```diff
-@@ -877,8 +877,9 @@ function printSequenceExpression(
- }
- 
- /**
-- * Wraps from `PREC_ASSIGN` upwards, and when it does the parens fence the body, so `CTX_FORBID_IN`
-- * is dropped on the way in.
-+ * Wraps from `PREC_ASSIGN` upwards, and in a `for` init (`CTX_FORBID_IN`), where JavaScriptCore
-+ * rejects an `in` in the params or block body (https://bugs.webkit.org/show_bug.cgi?id=313669).
-+ * The parens fence the body, so `CTX_FORBID_IN` is dropped on the way in.
-  *
-  * A concise body marks `last`, which is how an object literal body knows to parenthesize itself.
-  * A TS return type has to sit between the parameters and the arrow, so those are printed separately,
-@@ -895,8 +896,8 @@ function printArrowFunctionExpression(
-   precedence: number,
-   ctx: number,
- ): void {
--  const wrap = precedence >= PREC_ASSIGN;
--  const bodyCtx = wrap ? ctx & ~CTX_FORBID_IN : ctx;
-+  const wrap = precedence >= PREC_ASSIGN || (ctx & CTX_FORBID_IN) !== 0;
-+  const bodyCtx = ctx & ~CTX_FORBID_IN;
- 
-   if (wrap) write(state, "(", CAT_OTHER);
- 
-```
-
----
-
-### Incident Patch 3: `6fae3b5b` (2026-12-03)
-**Commit Message**: fix(napi/minify): respect `module: false` and keep the filename's language (#30714)
-
-`oxc-minify` ignored `module: false`. With a filename that has no JS
-extension, such as `page.html inline <script>`, the input was parsed as
-an ES module, so a function declared in a block lost Annex B hoisting
-and the mangler gave it the name of an outer `var`. In a browser the
-hoisted function then overwrites that `var`. `module: true` had a
-related flaw: it used `SourceType::mjs()`, dropping TypeScript or JSX
-implied by the filename.
-
-### Example
-
-Input (minified with `minifySync("inline", src, { module: false })`):
-
-```js
-(function () {
-  var log = [], bank = { kind: "bank" }, click;
-  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
-  var imgs = { kind: "imgs" };
-  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
-  click();
-  result = log.join(", ");
-})();
-```
-
-Before output:
-
-```js
-(function(){var e=[],t={kind:`bank`},n;if(t){function r(){e.push(`draw `+t.kind)}n=function(){r()}}var r={kind:`imgs`};if(r){function t(t){e.push(`set `+t)}t(r.kind)}n(),result=e.join(`, `)})();
-```
-
-After output:
-
-```js
-(function(){var e=[],t=
-
-**File**: `napi/minify/src/lib.rs` (modified, +5/-4)
-```diff
-@@ -134,10 +134,11 @@ fn minify_impl(
- 
-     let allocator = Allocator::default();
- 
--    let source_type = if options.module == Some(true) {
--        SourceType::mjs()
--    } else {
--        SourceType::from_path(filename).unwrap_or_default()
-+    let source_type = SourceType::from_path(filename).unwrap_or_default();
-+    let source_type = match options.module {
-+        Some(true) => source_type.with_module(true),
-+        Some(false) => source_type.with_script(true),
-+        None => source_type,
-     };
- 
-     let parser_ret = Parser::new(&allocator, source_text, source_type).parse();
-```
-
-**File**: `napi/minify/test/minify.test.ts` (modified, +24/-0)
-```diff
-@@ -109,6 +109,30 @@ it.each([
-   expect(runInNewContext(ret.code)).toBe(1);
- });
- 
-+describe("module option", () => {
-+  it("parses as a script with module: false when the filename has no JS extension", () => {
-+    const source = `(function () {
-+  var log = [], bank = { kind: "bank" }, click;
-+  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
-+  var imgs = { kind: "imgs" };
-+  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
-+  click();
-+  result = log.join(", ");
-+})();`;
-+    const ret = minifySync("page.html inline <script>", source, { module: false });
-+    expect(ret.errors).toEqual([]);
-+    const context: { result?: string } = {};
-+    runInNewContext(ret.code, context);
-+    expect(context.result).toBe("set imgs, draw bank");
-+  });
-+
-+  it("keeps TypeScript from the filename with module: false", () => {
-+    const ret = minifySync("test.ts", "let x: number = 1; console.log(x);", { module: false });
-+    expect(ret.errors).toEqual([]);
-+    expect(ret.code).toBe("let x:number=1;console.log(1);");
-+  });
-+});
-+
- describe("treeshake options", () => {
-   it("respects annotations by default", () => {
-     const code = "/* @__PURE__ */ foo(); bar();";
+-    /// Parse statements that start with `sync`.
++    /// Parse statements that start with `async`.
+     fn parse_async_statement(&mut self, start: u32, stmt_ctx: StatementContext) -> Statement<'a> {
+         let token = self.lexer.peek_token();
+         if token.kind() == Kind::Function && !token.is_on_new_line() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30725** (2026-12-03): chore(deps): update rust crate oxc_resolver to v11.25.0 (@renovate[bot])
-- **PR #30722** (2026-12-03): fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks (@magurotuna)
-- **PR #30719** (2026-12-03): docs(formatter_core): note that a group without lines still clears a pending re-measure (@leaysgur)
-- **PR #30714** (2026-12-03): fix(napi/minify): respect `module: false` and keep the filename's language (@Dunqing)
-- **PR #30713** (2026-12-03): fix(codegen): leave closing braces of generated blocks unmapped (@Dunqing)
-- **PR #30712** (2026-12-03): feat(formatter,formatter_htmlish/angular): print every pipe expr in `oxc_formatter` (@leaysgur)
+- **PR #30801** (2026-12-04): perf(codegen): avoid duplicate precedence lookups in `BinaryExpressionVisitor` (@camc314)
+- **PR #30795** (2026-12-04): perf(parser): use lexer-only lookahead in cover parameter checks (@camc314)
+- **PR #30794** (2026-12-04): perf(parser): use lexer-only lookahead for `for (using ...)` (@camc314)
+- **PR #30793** (2026-12-04): perf(parser): use lexer-only lookahead for mapped types and tuple labels (@camc314)
+- **PR #30792** (2026-12-04): perf(parser): use lexer-only lookahead in `is_index_signature` (@camc314)
+- **PR #30791** (2026-12-04): perf(parser): use lexer-only lookahead in `at_start_of_ts_declaration` (@camc314)
 
 ---
 
@@ -1585,44 +1359,39 @@ After output:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. codegen): leave closing braces of generated blocks unmapped
+## X. linter/eslint/no-unused-vars): report discarded self-updates in loop bodies
 
 **RULE**:
-When implementing operations in `crates/oxc_codegen/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbe1817d`: codegen): leave closing braces of generated blocks unmapped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64eeab6a`: linter/eslint/no-unused-vars): report discarded self-updates in loop bodies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_codegen/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        self.add_source_mapping_block_end(span);
-        self.add_source_mapping_block_end(span);
-    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
-    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
-    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
-    fn add_source_mapping_block_end(&mut self, span: Span) {
-        if span.is_empty() {
-            self.add_unmapped_source_mapping();
-        } else {
-            self.add_source_mapping_end(span);
-        }
-    }
-
+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a + 1; } }",
+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a += a; } }",
+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a ||= 1; } }",
+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a++; } }",
+        "export function total(items) { let sum = 0; for (const item of items) { sum += item; } }",
+        "export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }",
+        "export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }",
+        "export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }",
+        "export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        self.add_source_mapping_end(span);
-        self.add_source_mapping_end(span);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbe1817d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64eeab6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

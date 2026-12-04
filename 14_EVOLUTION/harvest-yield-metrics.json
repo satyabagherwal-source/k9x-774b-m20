@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T18:25:26.491Z",
-  "total_cycles_completed": 15259,
-  "total_learnings_persisted": 15259,
-  "total_rules_promoted": 13293,
+  "last_updated": "2026-12-04T18:40:09.384Z",
+  "total_cycles_completed": 15261,
+  "total_learnings_persisted": 15261,
+  "total_rules_promoted": 13294,
   "history": [
-    {
-      "timestamp": "2026-12-04T00:55:14.345Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T00:55:15.816Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T00:55:17.527Z",
       "repository": "VectifyAI/PageIndex",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T18:25:26.491Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T18:40:03.045Z",
+      "repository": "inworld/voice-isolator",
+      "learningId": "learn-huggingface-inworld-voice-isolator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T18:40:09.384Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

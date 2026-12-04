@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T18:25:33.789Z",
+  "last_updated": "2026-12-04T18:40:19.452Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30470,
+  "total_items": 30472,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4931b549648b9b4a5131fca06786797e8b5777853f522eb416d0f250930f59ae",
+      "content_hash": "2435c042033b3392a1664050b81789c854ab09db4ebe8eb7401eb0aa91072e45",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:50:56.303Z"
+      "persisted_at": "2026-12-04T18:40:19.216Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "13e711d0c73ca7812aefb036e4c049291fe9b49023bc0be5ac272177ddc602ca",
+      "content_hash": "c2ecf1900409e84ef9c244bb1da3e5ae5aef345062e7e8659a3d261a5337da52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:50:56.494Z"
+      "persisted_at": "2026-12-04T18:40:19.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237903,8 +237903,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "b3802e53",
-      "content_hash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
+      "source_version": "fb74db26",
+      "content_hash": "fe69be43aa4d951301283b8792fd1fc2ef09eef445e508c5548416462e54a737",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -237982,6 +237982,11 @@
           "number": 11980,
           "title": "leave closing braces of generated blocks unmapped",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12270,
+          "title": "linter/eslint/no-unused-vars): report discarded self-updates in loop bodies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237989,7 +237994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:34:08.965Z",
+      "verified_at": "2026-12-04T18:40:09.055Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238043,10 +238048,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "b3802e53",
-      "content_hash": "5d5fe2be26e10e6cde4062740db039ad0df888a2be14d35c4df8ad59f638f014",
+      "source_version": "fb74db26",
+      "content_hash": "0465382dcc855d81e06806537bf78c08b8cfb96d5fc11e29daeb3276706737f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:34:10.116Z"
+      "persisted_at": "2026-12-04T18:40:10.375Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -238401,9 +238406,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "25420da4898bfb330e373abe59bf41f1b2ca6a7b76104a8fa09c2382437a017d",
+      "content_hash": "11f1c0f502901e517de89c9625b58f30e507064415a980ad73139a50713a4a03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:34:20.751Z"
+      "persisted_at": "2026-12-04T18:40:16.366Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -263306,9 +263311,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "878d71291ab9d4a67c6062277e939b64a40aefd3e70be3f4d06be3be6950979d",
+      "content_hash": "96ef38fe221438fceb944187f5be26e550265f251c44d3f084b3b04bb61c723d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:50:56.065Z"
+      "persisted_at": "2026-12-04T18:40:18.914Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -265914,10 +265919,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "b3802e53",
-      "content_hash": "47beea38c43ae96e689e580574d32cd7c02758321e8cf970a6bab9f41261a83f",
+      "source_version": "fb74db26",
+      "content_hash": "96faa05476905f35caf4fc5f81e597bf4b6f4fcafea51727723084f11690a100",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:34:09.862Z"
+      "persisted_at": "2026-12-04T18:40:10.082Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -265927,9 +265932,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba7328a2d9e4ee7db93702b8bef8b3bdb316b2ce410ea5bd92becbf38085ddc8",
+      "content_hash": "b217218ddec75aa61eed5da442996d507590424705471c715df12eaa12e0b2cf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:34:20.503Z"
+      "persisted_at": "2026-12-04T18:40:16.103Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -305384,7 +305389,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "e36190d68a52278a82385ad823ccc7c4cedced56e9ffe3d714f1230ed3588d74",
+      "content_hash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
       "dossier_path": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "promoted_rules": [],
@@ -305393,7 +305398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T01:25:19.669Z",
+      "verified_at": "2026-12-04T18:40:02.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305410,9 +305415,9 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "repository": "inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "ec7dea1836624066ab82ae2d18f32c23f0b4dfc3ec435c2529390839e2315ffe",
+      "content_hash": "f6598787e10545e5d313ed0fd829446f813f5fd8b6208dba3b8931dedbfcdd5f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T01:25:20.210Z"
+      "persisted_at": "2026-12-04T18:40:03.361Z"
     },
     "rule-9327": {
       "learning_id": "rule-9327",
@@ -305474,9 +305479,9 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "repository": "hf-inworld-voice-isolator-learnings",
       "source_version": "HEAD",
-      "content_hash": "b15bf1753200921f49dfc4778c7c6bbba6c67efa054fa89a682bcc2eec63bccb",
+      "content_hash": "1316f5790c3f24e70dddf9a52e7a94b15007c1809f7c0c57d390935624c2ee13",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T01:25:35.533Z"
+      "persisted_at": "2026-12-04T18:40:17.065Z"
     },
     "candidate_directive-fix-typos": {
       "item_id": "candidate_directive-fix-typos",
@@ -420961,13 +420966,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PLGA-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WKUP-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e55228c8fcd9edb6c440cf679da4498105553161616171c5dc30c5488f3aff4",
+      "content_hash": "8e56d0f6a5c554555dc952d5b39ac0985af13a7daa74a55bd51629c7676296f4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:50:55.838Z"
+      "persisted_at": "2026-12-04T18:40:18.583Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -422261,6 +422266,32 @@
       "content_hash": "8069bd7b0573c933670fbbc584e0245fbec0ee1cd24ab9b38b717d25588c8fb5",
       "domain_letter": "K",
       "persisted_at": "2026-12-04T18:25:33.533Z"
+    },
+    "rule-12270": {
+      "learning_id": "rule-12270",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12270,
+      "title": "linter/eslint/no-unused-vars): report discarded self-updates in loop bodies",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "fb74db26",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:40:09.055Z"
+    },
+    "candidate_directive-linter-eslint-no-unused-vars-report-discarded-self-updates-in-loop-bodies": {
+      "item_id": "candidate_directive-linter-eslint-no-unused-vars-report-discarded-self-updates-in-loop-bodies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WIO4-linter-eslint-no-unused-vars-report-discarded-self-updates-in-loop-bodies.md",
+      "title": "linter/eslint/no-unused-vars): report discarded self-updates in loop bodies",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5f040e50ac744f53a8164c63e2314d10791ff94a5369ca3c3c161ec135c157d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:40:15.749Z"
     }
   },
   "ai-builder-brain": {

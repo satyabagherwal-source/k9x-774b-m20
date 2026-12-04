@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T18:25:33.256Z",
+  "last_updated": "2026-12-04T18:40:18.583Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105879,11 +105879,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-PLGA",
+      "id": "CD-WKUP",
       "directive_title": "bench): drive embedding load with independent clients",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PLGA-bench-drive-embedding-load-with-independent-clients.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WKUP-bench-drive-embedding-load-with-independent-clients.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -106590,6 +106590,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-WIO4",
+      "directive_title": "linter/eslint/no-unused-vars): report discarded self-updates in loop bodies",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WIO4-linter-eslint-no-unused-vars-report-discarded-self-updates-in-loop-bodies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2D8C30",
+      "directive_title": "linter/eslint/no-unused-vars): report discarded self-updates in loop bodies",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oxc-project-oxc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2D8C30-linter-eslint-no-unused-vars-report-disc.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-A8CD86",
+      "directive_title": "bench): drive embedding load with independent clients",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A8CD86-bench-drive-embedding-load-with-independ.md",
+      "staged_date": "2026-12-04"
     }
   ]
 }

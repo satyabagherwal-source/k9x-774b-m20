@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "b3802e53",
+    "sourceVersion": "fb74db26",
     "license": "MIT",
-    "contentHash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
-    "lastHarvestedAt": "2026-12-03T11:34:09.297Z",
+    "contentHash": "fe69be43aa4d951301283b8792fd1fc2ef09eef445e508c5548416462e54a737",
+    "lastHarvestedAt": "2026-12-04T18:40:09.377Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -12935,8 +12935,8 @@
     "sourceUrl": "https://huggingface.co/inworld/voice-isolator",
     "sourceVersion": "hf-inworld-voice-isolator",
     "license": "Open-Source",
-    "contentHash": "e36190d68a52278a82385ad823ccc7c4cedced56e9ffe3d714f1230ed3588d74",
-    "lastHarvestedAt": "2026-11-27T01:25:19.959Z",
+    "contentHash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
+    "lastHarvestedAt": "2026-12-04T18:40:03.039Z",
     "learningId": "learn-huggingface-inworld-voice-isolator"
   },
   "hf-reson8-rumble-2-flash": {

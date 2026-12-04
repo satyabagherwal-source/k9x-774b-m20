@@ -16143,3 +16143,5 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `8d86d9b6` | Multi-dimensional audit evidence | 2026-12-04T18:25:17.385Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `dfb8fd6a` | Multi-dimensional audit evidence | 2026-12-04T18:25:19.724Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `849b588b` | Multi-dimensional audit evidence | 2026-12-04T18:25:26.485Z |
+| `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-04T18:40:03.039Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `fb74db26` | Multi-dimensional audit evidence | 2026-12-04T18:40:09.377Z |
