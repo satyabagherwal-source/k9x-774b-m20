@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:27:40.259Z",
-  "total_cycles_completed": 15161,
-  "total_learnings_persisted": 15161,
-  "total_rules_promoted": 13215,
+  "last_updated": "2026-12-04T07:40:05.683Z",
+  "total_cycles_completed": 15164,
+  "total_learnings_persisted": 15164,
+  "total_rules_promoted": 13216,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:16:42.776Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:16:50.262Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:26:26.784Z",
-      "repository": "ornith-ai/Ornith-1.5-122B",
-      "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:26:33.434Z",
       "repository": "karakeep-app/karakeep",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T07:27:40.259Z",
       "repository": "aquasecurity/trivy",
       "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:39:54.341Z",
+      "repository": "LoyalAI/Underdog-Woof",
+      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:39:56.153Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:40:05.683Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

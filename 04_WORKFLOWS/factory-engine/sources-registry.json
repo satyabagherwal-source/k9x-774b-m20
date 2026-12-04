@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T07:27:43.801Z",
-    "lastVerified": "2026-12-04T07:27:43.801Z",
+    "lastChecked": "2026-12-04T07:40:09.527Z",
+    "lastVerified": "2026-12-04T07:40:09.527Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T06:57:27.520Z",
+    "lastChecked": "2026-12-04T07:40:04.714Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T06:57:27.520Z"
+    "lastVerified": "2026-12-04T07:40:04.714Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -722,9 +722,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-04T03:03:03.620Z",
+    "lastChecked": "2026-12-04T07:39:59.923Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-04T03:03:03.620Z"
+    "lastVerified": "2026-12-04T07:39:59.923Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -3351,8 +3351,8 @@
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-03T11:12:23.000Z",
-    "lastVerified": "2026-12-03T11:12:23.000Z",
+    "lastChecked": "2026-12-04T07:40:02.274Z",
+    "lastVerified": "2026-12-04T07:40:02.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
@@ -4773,12 +4773,12 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T12:43:16.108Z",
-    "lastVerified": "2026-12-03T12:43:16.108Z",
+    "lastChecked": "2026-12-04T07:40:03.781Z",
+    "lastVerified": "2026-12-04T07:40:03.781Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "24020578d9d93609f1cb889701ea7cc47efe7246e575c1f5445bf05ffa63250e",
+    "contentHash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
@@ -5725,9 +5725,9 @@
   "xinthink-react-native-material-kit": {
     "name": "react-native-material-kit",
     "officialUrl": "https://github.com/xinthink/react-native-material-kit",
-    "lastChecked": "2026-12-02T00:56:29.561Z",
+    "lastChecked": "2026-12-04T07:39:54.932Z",
     "revisionIdentifier": "3a1c7a7e",
-    "lastVerified": "2026-12-02T00:56:29.561Z"
+    "lastVerified": "2026-12-04T07:39:54.932Z"
   },
   "octodns-octodns": {
     "name": "octodns",
@@ -6119,14 +6119,14 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T04:25:02.737Z",
-    "lastVerified": "2026-12-03T04:25:02.737Z",
+    "lastChecked": "2026-12-04T07:39:55.087Z",
+    "lastVerified": "2026-12-04T07:39:55.087Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "6e18c7ea799beae9ed94d2412e9b675811c761f386332d53bbcb936d63bc3713",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "contentHash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13874,6 +13874,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "contentHash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-conwayresearch-underdog-woof": {
+    "name": "LoyalAI/Underdog-Woof",
+    "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T07:39:53.196Z",
+    "lastVerified": "2026-12-04T07:39:53.196Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+    "contentHash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

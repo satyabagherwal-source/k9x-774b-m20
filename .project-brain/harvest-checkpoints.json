@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T07:27:40.263Z",
+  "last_updated": "2026-12-04T07:40:05.688Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "24020578d9d93609f1cb889701ea7cc47efe7246e575c1f5445bf05ffa63250e",
-      "verified_at": "2026-12-03T12:43:17.450Z",
+      "content_hash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
+      "verified_at": "2026-12-04T07:40:05.687Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:43:17.450Z"
+      "last_updated": "2026-12-04T07:40:05.687Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "6e18c7ea799beae9ed94d2412e9b675811c761f386332d53bbcb936d63bc3713",
-      "verified_at": "2026-12-03T04:25:04.216Z",
+      "content_hash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
+      "verified_at": "2026-12-04T07:39:56.157Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:25:04.216Z"
+      "last_updated": "2026-12-04T07:39:56.157Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -20646,14 +20646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
-      "content_hash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
-      "verified_at": "2026-11-29T14:37:08.537Z",
+      "content_hash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
+      "verified_at": "2026-12-04T07:39:54.346Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T14:37:08.537Z"
+      "last_updated": "2026-12-04T07:39:54.346Z"
     },
     "GeoPortApp/geoport-desktop": {
       "repository": "GeoPortApp/geoport-desktop",

@@ -15997,3 +15997,6 @@
 | `CYCLE-20261204-VEAG` | `2026-12-04T07:27:32.632Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12191` | Yes (`33f21522...`) |
 | `CYCLE-20261204-VIXE` | `2026-12-04T07:27:38.642Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12192` | Yes (`c922109c...`) |
 | `CYCLE-20261204-VK5Z` | `2026-12-04T07:27:40.247Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12193` | Yes (`0a9e99ab...`) |
+| `CYCLE-20261204-BAKY` | `2026-12-04T07:39:54.322Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`00762550...`) |
+| `CYCLE-20261204-BBX9` | `2026-12-04T07:39:56.061Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | Yes (`aed0d609...`) |
+| `CYCLE-20261204-BJC5` | `2026-12-04T07:40:05.669Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12194` | Yes (`eda73e4b...`) |

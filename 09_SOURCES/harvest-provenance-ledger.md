@@ -16030,3 +16030,6 @@ Every entry in this ledger must capture:
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `de250404` | Multi-dimensional audit evidence | 2026-12-04T07:27:32.639Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `2529018f` | Multi-dimensional audit evidence | 2026-12-04T07:27:38.647Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `4670659f` | Multi-dimensional audit evidence | 2026-12-04T07:27:40.253Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-04T07:39:54.332Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `7c042d71` | Multi-dimensional audit evidence | 2026-12-04T07:39:56.066Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e430bee8` | Multi-dimensional audit evidence | 2026-12-04T07:40:05.675Z |

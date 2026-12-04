@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T07:27:47.217Z",
+  "last_updated": "2026-12-04T07:40:14.621Z",
   "total_records": 3302,
   "domains": {
     "A": {
@@ -18709,8 +18709,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "31eda53aadd7f2c790c6ac8f070bbac63d070346594c68a6cd9e027dcc6c022c",
-      "created_at": "2026-12-03T12:43:17.945Z"
+      "content_hash": "8f00caa3291e8a9d882ed35206338c9e21454c42525d1dc78e179c5b35fbecb4",
+      "created_at": "2026-12-04T07:40:06.394Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -18778,8 +18778,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "36cb6b89ce2d1d0cffe9c7a35632117f7e7e868b8d2ac2b23287a51ceba00515",
-      "created_at": "2026-12-03T12:43:59.935Z"
+      "content_hash": "eaf26ee63ba34fc2eb8539fdef43e318b29fc8513cb89d2d113a40c114a11a06",
+      "created_at": "2026-12-04T07:40:13.109Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -23697,8 +23697,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-learnings-research-knowledge-intelligence-hf-con.md",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
-      "content_hash": "3516ec7d0c24215a7749005172e07040bdd9ae8ccfa90fbb29c7aa2127107853",
-      "created_at": "2026-11-29T14:38:07.859Z"
+      "content_hash": "164b013936f11c98968837373775b64ddedb7d6ea57ccc094b98f84f278b731f",
+      "created_at": "2026-12-04T07:40:10.214Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -23733,8 +23733,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "e2387cda4362a886007fd48e122ab84bb7a3aadd02a079e48128f1f5453c47e2",
-      "created_at": "2026-12-03T04:25:04.727Z"
+      "content_hash": "510c55f428c78405c8dd102f289b8107d9fdc0b068fb7abfb4ee43c72b52e84c",
+      "created_at": "2026-12-04T07:39:56.897Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -23751,8 +23751,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "37a780991719546608193968b88a2018f321d6498d0653840b1b1782eedb0403",
-      "created_at": "2026-12-03T04:25:15.587Z"
+      "content_hash": "23773796d7960555e0b15b59d03750cb6659df410a8cafd1f203f1c939284241",
+      "created_at": "2026-12-04T07:40:14.621Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -50829,8 +50829,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
       "repository": "LoyalAI/Underdog-Woof",
-      "content_hash": "caab504b15770741cad7a4b6d1615dce9d346d24375cfcf1b27fcdf5559a8858",
-      "created_at": "2026-11-29T14:37:08.856Z"
+      "content_hash": "52192144f0d1ee392adfff3820041d75457fb223d30532a9e6471d514c057da3",
+      "created_at": "2026-12-04T07:39:54.723Z"
     },
     "DOM-D-54846C0D": {
       "record_id": "DOM-D-54846C0D",

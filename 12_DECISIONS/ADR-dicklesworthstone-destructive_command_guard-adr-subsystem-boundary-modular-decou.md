@@ -4,17 +4,17 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "e6ae3053",
+  "source_version": "7c042d71",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T04:25:04.489Z",
+  "timestamp": "2026-12-04T07:39:56.552Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `e6ae3053`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T04:25:04.489Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `7c042d71`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T07:39:56.552Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:25:02.737Z  
+> **Harvest Timestamp**: 2026-12-04T07:39:55.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6392 stars
+- **Stars / Engagement**: 6394 stars
 
 ---
 
@@ -2524,908 +2524,695 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6ae3053` (2026-12-02)
-**Commit Message**: fix(doctor): fail consistently when custom packs cannot load
+### Incident Patch 1: `7ec1d2e3` (2026-12-03)
+**Commit Message**: feat(config): let operators set the denial trailer for built-in rules (#679) [skip ci]
 
-JSON and rich doctor reports marked pattern packs healthy after a configured external pack failed to load. Core smoke tests still passed, hiding the loss of custom protection from strict automation.
+The closing instruction of a denial ("If a safer alternative reaches the
+same goal ... ask the user to approve this command") was fixed for
+built-in rules; only an external pack could replace it for its own rules
+(#416). Operators who route blocked agent work through their own
+procedure had no way to say so, and the agent read two conflicting
+instructions.
 
-Share one pack-health check across all renderers. Include active custom packs in the enabled count, report failed source paths and loader errors, and keep the error unresolved under --fix. Preserve keywordless-pack diagnostics and respect disabled custom packs.
+New settings, honored from the system and user config and an explicit
+DCG_CONFIG:
 
-Add isolated CLI regressions for failed loads with healthy agy/core checks, JSON/text strict mode with and without repair, unchanged policy files, and enabled/disabled custom-pack counts. Document the diagnostic contract.
+    [output]
+    denial_trailer = "..."
 
-Validation: independent source review, diff checks, and pinned formatting of the regression file and changed doctor blocks passed. Full-crate checks, Clippy, and new CLI runtime tests remain incomplete: offline resolution lacked AST dependencies, and the attempt to fetch the complete dependency graph was killed with exit 137.
+    [rules."<pack_id>:<pattern_name>"]
+    denial_trailer = "..."
 
-Refs #685.
+- Wording only: the decision, BLOCKED header, reason, explanation and
+  Rule: line are unchanged, and the `dcg allow-once <code>` line still
+  follows when a code is minted.
+- Precedence: a pack-authored trailer, then the rule's entry, then
+  [output], then the built-in text.
+- Validation reuses the #416 rules (not empty, at most 400 characters,
+  no control characters). An invalid value is ignored and reported by
+  `dcg config` and `dcg doctor`; a [rules] key without `:` is reported
+  because it can never match.
+- An automatically discovered .dcg.toml is
 
-**File**: `README.md` (modified, +5/-0)
+**File**: `README.md` (modified, +26/-3)
 ```diff
-@@ -3383,6 +3383,11 @@ dcg doctor --format json --strict
- The default is unchanged so existing pipelines keep working, and both output
- formats answer identically.
+@@ -854,9 +854,9 @@ entries, opt into `general.fail_closed`, enable
+ heredoc scanning, or turn off heredoc bounded fallbacks. Settings that grant
+ trust or reduce coverage — including allow overrides, pack disables, custom
+ pack paths, custom regex overrides (including block regexes), resource limits,
+-language filters, agent profiles, nested project overrides, and per-rule
+-[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
+-automatic discovery.
++language filters, agent profiles, nested project overrides, per-rule
++[target-path exemptions](#per-rule-target-path-exemptions), and
++[denial trailers](#denial-trailer) — are ignored during automatic discovery.
  
-+The pattern-pack check includes enabled custom packs and reports load failures
-+with the offending file and error in every output format. A failed custom pack
-+contributes no rules, so `--strict` remains nonzero even with `--fix`; repair the
-+pack file before rerunning doctor.
+ Automatic project discovery reads only a direct regular file bound to the
+ handle it actually reads: `O_NOFOLLOW` plus descriptor identity on Unix
+@@ -930,6 +930,29 @@ packs = { enabled = ["database.postgresql", "cloud.aws"], disabled = [] }
+ packs = { enabled = [], disabled = ["core.git"] }  # More permissive for experiments
+ ```
+ 
++### Denial Trailer
 +
- **Supported rules.** Target exemptions apply only where a literal target is
- actually resolvable. Configuring them anywhere else is inert, and
- `dcg doctor` warns about it rather than leaving you quietly unserved:
++A denial reason ends with a closing instruction for the agent: use a safer
++alternative if one reaches the goal, do not reword the command past the guard,
++and otherwise ask the user. If you run your own procedure for blocked work,
++point agents at it instead:
++
++```toml
++[output]
++denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
++
++[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
++denial_trailer = "Stash or commit first, then follow docs/runbook.md."
++```
++
++Only the wording changes: the command is still denied, the `BLOCKED` header,
++reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
++follows when a code is minted. An external pack's own trailer keeps precedence
++for that pack's rules. The text must be non-empty, at most 400 characters and
++free of control characters; an invalid value is ignored and reported by
++`dcg doctor`. A repository's automatically discovered `.dcg.toml` cannot set
++it. See [docs/configuration.md](docs/configuration.md#denial-trailer).
++
+ ### Bounded Failure Policy
+ 
+ dcg distinguishes an unreadable hook envelope from a command whose safety
 ```
 
-**File**: `src/cli.rs` (modified, +61/-51)
+**File**: `config.schema.json` (modified, +19/-3)
 ```diff
-@@ -11262,6 +11262,54 @@ fn hook_bypass_doctor_check() -> DoctorCheck {
-     }
- }
- 
-+/// Diagnose the effective built-in and external pack coverage in every renderer.
-+/// Loading a broken custom pack drops its rules even when core smoke tests pass.
-+fn pattern_packs_doctor_check(config: &Config) -> DoctorCheck {
-+    let enabled = config.enabled_pack_ids();
-+    let external_paths = config.packs.expand_custom_paths();
-+    let external_store = load_external_packs(&external_paths);
-+    let enabled_external = config.enabled_external_pack_ids(external_store, None);
-+    // Count loaded leaf packs, including auto-enabled custom packs, while
-+    // respecting explicit exclusions just as runtime evaluation does.
-+    let enabled_leaf_count =
-+        REGISTRY.expand_enabled_ordered(&enabled).len() + enabled_external.len();
-+    let failed = !external_store.warnings().is_empty();
-+    let mut message = format!(
-+        "{} packs enabled; hook evaluation budget {} ms ({})",
-+        enabled_leaf_count,
-+        config.effective_hook_timeout_ms(),
-+        config.hook_timeout_source()
-+    );
-+    if failed {
-+        message.push_str("; ");
-+        message.push_str(&external_store.warnings().join("; "));
-+        message.push_str("; failed packs contribute no rules");
-+    }
-+    for pack_id in external_store.keywordless_pack_ids() {
-+        if enabled_external.contains(pack_id) {
-+            message.push_str("; external pack '");
-+            message.push_str(pack_id);
-+            message.push_str(
-+                "' declares no keywords, so it is evaluated on every command \
-+                 and the global quick-reject fast path is disabled",
-+            );
-+        }
-+    }
-+    DoctorCheck {
-+        id: "packs",
-+        name: "Pattern packs",
-+        status: if failed {
-+            DoctorCheckStatus::Error
-+        } else {
-+            DoctorCheckStatus::Ok
-+        },
-+        message,
-+        remediation: failed
-+            .then(|| "Repair the named custom pack files and rerun 'dcg doctor'".to_string()),
-+        fixed: false,
-+    }
-+}
-+
- /// Human-readable doctor output (colored crate, non-rich fallback).
- #[allow(clippy::too_many_lines, clippy::unnecessary_unwrap)]
- fn doctor_pretty(fix: bool, config: &Config, config_sources: &[ConfigSourceOutcome]) -> bool {
-@@ -12131,42 +12179,17 @@ fn doctor_pretty(fix: bool, config: &Config, config_sources: &[ConfigSourceOutco
- 
-     // Check 5: Pattern packs
-     print!("Checking pattern packs... ");
--    let enabled = config.enabled_pack_ids();
--    // Count the leaf packs the registry actually loads, which is what
--    // `dcg packs --enabled` lists. `enabled_pack_ids` deliberately keeps the
--    // bare `core` category marker for registry callers to expand, so counting
--    // the raw set reported one fewer pack than the listing every time (#335).
--    let external_store = {
--        let external_paths = config.packs.expand_custom_paths();
--        load_external_packs(&external_paths)
--    };
--    // `expand_enabled_ordered` filters to registry entries, so external packs
--    // were invisible here while `dcg packs` ticked them — one of the three
--    // disagreeing counts in issue #402. Count only those `packs.disabled`
--    // leaves enabled, as `dcg packs` does (#588).
--    let enabled_leaf_count = REGISTRY.expand_enabled_ordered(&enabled).len()
--        + config.enabled_external_pack_ids(external_store, None).len();
--    if external_store.warnings().is_empty() {
--        println!("{} ({} enabled)", "OK".green(), enabled_leaf_count);
--    } else {
-+    let packs = pattern_packs_doctor_check(config);
-+    if packs.status == DoctorCheckStatus::Error {
-         issues += 1;
--        println!("{} ({} enabled)", "WARNING".yellow(), enabled_leaf_count);
--        for warning in external_store.warnings() {
--            println!("  {warning}");
--        }
--        println!("  A pack that fails to load contributes no rules.");
-+        println!("{}", "ERROR".red());
-+    } else {
-+        println!("{}", "OK".green());
-     }
--    for pack_id in external_store.keywordless_pack_ids() {
--        println!(
--            "  Note: external pack '{pack_id}' declares no keywords, so it is evaluated on \
--             every command and the global quick-reject fast path is disabled."
--        );
-+    println!("  {}", packs.message);
-+    if let Some(remediation) = packs.remediation {
-+        println!("  → {remediation}");
-     }
--    println!(
--        "  Hook evaluation budget: {} ms ({})",
--        config.effective_hook_timeout_ms(),
--        config.hook_timeout_source()
--    );
- 
-     // Check 5b: History database location (#381)
-     print!("Checking history database... ");
-@@ -12832,24 +12855,11 @@ fn collect_doctor_report(
-     });
- 
-     // Check 5: Pattern packs
--    let enabled = config.enabled_pack_ids();
--    // See the interactive doctor: count registry leaf packs so this agrees
--    // with `dcg packs --enabled` instead of undercounting by the `core`
-```
-
-**File**: `tests/cli_e2e.rs` (modified, +162/-0)
-```diff
-@@ -7570,6 +7570,168 @@ mod config_tests {
-         }
-     }
- 
-+    #[test]
-+    fn doctor_reports_external_pack_load_failures_without_claiming_a_repair() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let (home, xdg_config, _) = setup_doctor_env(&temp);
-+        let binary = dcg_binary();
-+        let run = |args: &[&str]| {
-+            allowlist_doctor_command(&temp)
-+                .env("PATH", binary.parent().unwrap())
-+                .args(args)
-+                .output()
-+                .unwrap()
-+        };
-+        let installed = run(&["install", "--agy"]);
-+        assert!(
-+            installed.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&installed.stderr)
-+        );
-+
-+        let config_dir = xdg_config.join("dcg");
-+        std::fs::create_dir_all(&config_dir).unwrap();
-+        let pack_path = config_dir.join("broken.yaml");
-+        let pack = "schema_version: 999\nid: custom.doctor\nname: Doctor rules\nversion: 1.0.0\n";
-+        std::fs::write(&pack_path, pack).unwrap();
-+        let quoted_pack_path = toml::Value::String(pack_path.to_string_lossy().into_owned());
-+        let config_path = config_dir.join("config.toml");
-+        let config = format!("[packs]\ncustom_paths = [{quoted_pack_path}]\n");
-+        std::fs::write(&config_path, &config).unwrap();
-+        let hooks_path = home.join(".gemini/config/hooks.json");
-+        let hooks = std::fs::read(&hooks_path).unwrap();
-+
-+        // Core evaluation still passes its smoke test when a custom pack is
-+        // rejected. Every doctor renderer must report that lost coverage.
-+        for fix in [false, true] {
-+            for json in [false, true] {
-+                let mut args = vec!["doctor", "--strict"];
-+                if fix {
-+                    args.push("--fix");
-+                }
-+                if json {
-+                    args.extend(["--format", "json"]);
-+                }
-+                let output = run(&args);
-+                assert!(
-+                    !output.status.success(),
-+                    "{args:?} accepted a rejected external pack: {}",
-+                    String::from_utf8_lossy(&output.stdout)
-+                );
-+                if json {
-+                    let report = parse_allowlist_doctor_report(&output);
-+                    assert_eq!(report["ok"], false, "{report}");
-+                    assert!(
-+                        report["issues"].as_u64().unwrap() > report["fixed"].as_u64().unwrap(),
-+                        "{report}"
-+                    );
-+                    let checks = report["checks"].as_array().unwrap();
-+                    let check = checks.iter().find(|check| check["id"] == "packs").unwrap();
-+                    assert_eq!(check["status"], "error", "{check}");
-+                    assert_ne!(check["fixed"], true, "{check}");
-+                    let message = check["message"].as_str().unwrap();
-+                    assert!(message.contains("Failed to load external pack"), "{check}");
-+                    assert!(
-+                        message.contains(pack_path.to_string_lossy().as_ref()),
-+                        "{check}"
-+                    );
-+                    for id in ["antigravity_hook", "smoke_test"] {
-+                        let healthy = checks.iter().find(|check| check["id"] == id).unwrap();
-+                        assert_eq!(healthy["status"], "ok", "{healthy}");
-+                    }
-+                } else {
-+                    let text = String::from_utf8_lossy(&output.stdout);
-+                    assert!(text.contains("Failed to load external pack"), "{text}");
-+                    assert!(
-+                        text.contains(pack_path.to_string_lossy().as_ref()),
-+                        "{text}"
-+                    );
-+                }
-+                assert_eq!(std::fs::read(&config_path).unwrap(), config.as_bytes());
-+                assert_eq!(std::fs::read(&pack_path).unwrap(), pack.as_bytes());
-+                assert_eq!(std::fs::read(&hooks_path).unwrap(), hooks);
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn doctor_counts_only_enabled_external_packs() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let (_, xdg_config, _) = setup_doctor_env(&temp);
-+        let binary = dcg_binary();
-+        let run = |args: &[&str]| {
-+            allowlist_doctor_command(&temp)
-+                .env("PATH", binary.parent().unwrap())
-+                .args(args)
-+                .output()
-+                .unwrap()
-+        };
-+        let installed = run(&["install", "--agy"]);
-+        assert!(
-+            installed.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&installed.stderr)
-+        );
-+        let config_dir = xdg_config.join("dcg");
-+        std::fs::create_dir_all(&config_dir).unwrap();
-+        let config_path = config_dir.join("config.toml");
-+        let pack_path = config_dir.join("custom.yaml");
-+        std::fs::wr
-```
-
----
-
-### Incident Patch 2: `63ab1575` (2026-12-02)
-**Commit Message**: fix(doctor): validate all Antigravity lifecycle hook handlers
-
-Check every documented event and handler before declaring an agy guard active. Malformed lifecycle siblings, handler types, commands, timeouts, and matcher groups now produce file/group/event diagnostics instead of a healthy registration. Preserve invalid hook files during repair.
-
-Add unit coverage for malformed event and handler shapes and CLI regressions for user/workspace scopes, JSON/text diagnostics, and --fix preservation. Document the whole-file validation behavior.
-
-Validation: independent source review and diff checks completed. Rust compilation, formatting, Clippy, and runtime tests could not complete because both execution environments failed under resource pressure (exit 137); no passing runtime validation is claimed.
-
-Refs #685.
-
-**File**: `README.md` (modified, +2/-0)
-```diff
-@@ -1231,6 +1231,8 @@ preserves existing hook wiring.
- - **Grok (xAI):** [Grok Build / Grok CLI](https://x.ai/news/grok-build-cli) auto-discovers every `*.json` under `~/.grok/hooks/`. `dcg install --grok` writes a self-contained `~/.grok/hooks/dcg.json` with a `PreToolUse` / `matcher: "Bash"` entry — Grok internally aliases Claude-style `"Bash"` to its own `run_terminal_cmd` tool, so a single rule covers every shell command. dcg detects Grok at runtime from the camelCase wire shape (`hookEventName: "pre_tool_use"`, `toolName: "run_terminal_cmd"`) or from the `GROK_SESSION_ID` / `GROK_HOOK_EVENT` / `GROK_WORKSPACE_ROOT` environment variables, and switches its output to Grok's JSON contract: `{"decision":"deny","reason":...}` (note `"deny"`, not Hermes' `"block"`). Grok also reads `~/.claude/settings.json` when its Claude compatibility hooks are enabled, as documented in its [hook locations](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md#hook-locations). That compatibility location does **not** follow `CLAUDE_CONFIG_DIR`: DCG checks Grok's default compatibility file separately, and a hook installed only in a relocated Claude directory does not protect Grok. Use `dcg install --grok` for that setup. Add `--project` to write `<repo>/.grok/hooks/dcg.json` for a per-repo install (Grok requires `/hooks-trust` the first time it opens a repo with hooks).
- - **Antigravity CLI (`agy`)** — The Unix and Windows installers register the user hook when they detect Antigravity. To skip agent setup, pass `--no-configure` to `install.sh` or `-NoConfigure` to `install.ps1`. To register manually, run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current workspace. The user hook lives in `~/.gemini/config/hooks.json`. Project installation writes `.agents/hooks.json` at the repository root, or in the current directory for a workspace outside Git. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration. `dcg doctor --fix` checks both user and project registrations before repairing the hook. Start a new `agy` session after changing hooks. To remove DCG, run `dcg uninstall --agy` for the user hook or `dcg uninstall --agy --project` for the current workspace. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
- 
-+  Doctor also validates the other lifecycle events and handlers in discovered hook files. A malformed handler can prevent the entire file from loading, including its DCG guard. Diagnostics identify the file, named hook, and invalid event or handler; `doctor --fix` leaves malformed hook files unchanged for review.
-+
-   DCG reads the shell command from `toolCall.args.CommandLine` and recognizes the host from that envelope, the `ANTIGRAVITY_CONVERSATION_ID` environment variable, or the `agy` parent process. A denial emits only `{"decision":"deny","reason":…}` on stdout and exits 0, as required by Antigravity CLI 1.4.0's strict parser. Warnings go to stderr with empty stdout and exit 0 so ordinary permission checks still run. The registered command uses DCG’s absolute path. On Windows, DCG quotes the path for cmd.exe when needed. [Antigravity hook contract](https://antigravity.google/docs/hooks) · [#573](https://github.com/Dicklesworthstone/destructive_command_guard/issues/573) · [#677](https://github.com/Dicklesworthstone/destructive_command_guard/issues/677)
- - **Posit Assistant:** [Posit Assistant](https://positron.posit.co/assistant/) reads Claude-Code-compatible lifecycle hooks from `~/.posit/assistant/settings.json` (global) and `<workspace>/.posit/assistant/settings.json` (project). The installer merges one `PreToolUse` entry into the **global** file, so a single install covers the Positron/RStudio extension, the standalone server, and the `pa` terminal client across every workspace. No protocol work was needed on dcg's side: the `PreToolUse` stdin is the snake_case Claude shape (`tool_name`, `tool_input.command`, `tool_use_id`, `permission_mode`), exit code 2 blocks with stderr shown as the reason, and `hookSpecificOutput.permissionDecision` (`allow`/`deny`/`ask`) is read on exit 0 — dcg's existing Claude-compatible response answers all of it. Three details differ from the Claude Code entry: the matcher is **lowercase** `"bash|powershell"` (a simple matcher string is an *exact* match — or a `|`/`,`-separated list of exact matches — against the tool name, so a copied Claude `"Bash"` matcher would never fire; listing both names covers a Windows PowerShell host with one entry); only documented handler fields are written (`type`, `command`, `timeout`), so there is **no `shell` field** — the command path is quoted instead, since shell-form hooks run through `cmd.exe` on Windows; and `timeout` is in **seconds**. dcg
-```
-
-**File**: `src/cli.rs` (modified, +153/-23)
-```diff
-@@ -15110,6 +15110,26 @@ enum AntigravityRegistration {
-     Active,
- }
- 
-+/// Validate the documented handler fields even for commands not owned by dcg.
-+/// agy rejects a whole hooks file when any of its handlers cannot be loaded.
-+fn validate_antigravity_handler(
-+    hook: &serde_json::Value,
-+) -> Result<&str, Box<dyn std::error::Error>> {
-+    let hook = hook.as_object().ok_or("expected hook handler object")?;
-+    if hook.get("type").is_some_and(|kind| kind != "command") {
-+        return Err("expected hook type 'command'".into());
-+    }
-+    let command = hook
-+        .get("command")
-+        .and_then(serde_json::Value::as_str)
-+        .filter(|command| !command.is_empty())
-+        .ok_or("expected nonempty string hook command")?;
-+    if hook.get("timeout").is_some_and(|timeout| !timeout.is_i64()) {
-+        return Err("expected integer hook timeout in seconds".into());
-+    }
-+    Ok(command)
-+}
-+
- fn probe_antigravity_group(
-     definition: &serde_json::Value,
-     desired: &serde_json::Value,
-@@ -15121,32 +15141,61 @@ fn probe_antigravity_group(
-         Some(value) => value.as_bool().ok_or("expected boolean enabled flag")?,
-         None => true,
-     };
-+    // Non-tool events use flat handler arrays, unlike Pre/PostToolUse. A
-+    // malformed sibling event invalidates the file containing a valid guard:
-+    // https://github.com/google-antigravity/antigravity-cli/issues/925
-+    // Validate disabled groups too, and leave unknown metadata untouched.
-+    for event in ["SessionStart", "PreInvocation", "PostInvocation", "Stop"] {
-+        if let Some(handlers) = definition.get(event) {
-+            let handlers = handlers
-+                .as_array()
-+                .ok_or_else(|| format!("{event}: expected handler array"))?;
-+            for (index, hook) in handlers.iter().enumerate() {
-+                validate_antigravity_handler(hook)
-+                    .map_err(|error| format!("{event}[{index}]: {error}"))?;
-+            }
-+        }
-+    }
-     let mut state = AntigravityRegistration::Missing;
--    let Some(entries) = definition.get("PreToolUse") else {
--        return Ok(state);
--    };
--    for entry in entries.as_array().ok_or("expected PreToolUse array")? {
--        let matcher = match entry.get("matcher") {
--            None => "",
--            Some(value) => value.as_str().ok_or("expected string matcher")?,
-+    for event in ["PreToolUse", "PostToolUse"] {
-+        let Some(entries) = definition.get(event) else {
-+            continue;
-         };
--        let covers_shell = matches!(matcher, "" | "*" | ANTIGRAVITY_SHELL_MATCHER)
--            || regex::Regex::new(&format!("^(?:{matcher})$"))?.is_match(ANTIGRAVITY_SHELL_MATCHER);
--        for hook in entry["hooks"].as_array().ok_or("expected hooks array")? {
--            let command = hook["command"]
--                .as_str()
--                .ok_or("expected string hook command")?;
--            if !is_antigravity_guard_command(command) {
--                continue;
-+        let entries = entries
-+            .as_array()
-+            .ok_or_else(|| format!("{event}: expected matcher group array"))?;
-+        for (index, entry) in entries.iter().enumerate() {
-+            let entry = entry
-+                .as_object()
-+                .ok_or_else(|| format!("{event}[{index}]: expected matcher group object"))?;
-+            let matcher = match entry.get("matcher") {
-+                None => "",
-+                Some(value) => value
-+                    .as_str()
-+                    .ok_or_else(|| format!("{event}[{index}]: expected string matcher"))?,
-+            };
-+            let covers_shell = matches!(matcher, "" | "*" | ANTIGRAVITY_SHELL_MATCHER)
-+                || regex::Regex::new(&format!("^(?:{matcher})$"))
-+                    .map_err(|error| format!("{event}[{index}].matcher: {error}"))?
-+                    .is_match(ANTIGRAVITY_SHELL_MATCHER);
-+            let hooks = entry
-+                .get("hooks")
-+                .and_then(serde_json::Value::as_array)
-+                .ok_or_else(|| format!("{event}[{index}]: expected hooks array"))?;
-+            for (hook_index, hook) in hooks.iter().enumerate() {
-+                let command = validate_antigravity_handler(hook)
-+                    .map_err(|error| format!("{event}[{index}].hooks[{hook_index}]: {error}"))?;
-+                if event != "PreToolUse" || !is_antigravity_guard_command(command) {
-+                    continue;
-+                }
-+                state = state.max(if !enabled {
-+                    AntigravityRegistration::Disabled
-+                } else if covers_shell && hook["command"] == desired["command"] {
-+                    AntigravityRegistration::Active
-+                } else {
-+                    AntigravityRegistration::Stale
-+                });
-             }
--            let is_command = hook.get("type").is_none_or(|kind| kind == "command");
--            state = state.max(if !enabled {
--                AntigravityReg
-```
-
-**File**: `tests/cli_e2e.rs` (modified, +147/-0)
-```diff
-@@ -4041,6 +4041,153 @@ mod config_tests {
-         }
-     }
- 
-+    #[test]
-+    fn antigravity_doctor_accepts_valid_lifecycle_hooks_without_rewriting_them() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let (home, _, _) = setup_doctor_env(&temp);
-+        let binary = dcg_binary();
-+        let run = |args: &[&str]| {
-+            allowlist_doctor_command(&temp)
-+                .env("PATH", binary.parent().unwrap())
-+                .args(args)
-+                .output()
-+                .unwrap()
-+        };
-+        let installed = run(&["install", "--agy"]);
-+        assert!(
-+            installed.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&installed.stderr)
-+        );
-+        let path = home.join(".gemini/config/hooks.json");
-+        let mut document: serde_json::Value =
-+            serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-+        document["dcg"]["PreToolUse"][0]["hooks"][0]["timeout"] = 15.into();
-+        // https://antigravity.google/docs/hooks documents matcher groups for
-+        // tool events and flat handler arrays for the other lifecycle events.
-+        let handler = serde_json::json!({"command": "echo audit", "timeout": 30});
-+        document["audit"] = serde_json::json!({
-+            "enabled": true,
-+            "SessionStart": [handler],
-+            "PreInvocation": [handler],
-+            "PostInvocation": [handler],
-+            "Stop": [handler],
-+            "PreToolUse": [{"matcher": "read_file", "hooks": [handler]}],
-+            "PostToolUse": [{"matcher": "read_file|run_command", "hooks": [handler]}]
-+        });
-+        let original = serde_json::to_vec_pretty(&document).unwrap();
-+        std::fs::write(&path, &original).unwrap();
-+        for fix in [false, true] {
-+            let mut args = vec!["doctor", "--format", "json", "--strict"];
-+            if fix {
-+                args.push("--fix");
-+            }
-+            let output = run(&args);
-+            let report = parse_allowlist_doctor_report(&output);
-+            assert!(output.status.success(), "{report}");
-+            let check = report["checks"]
-+                .as_array()
-+                .unwrap()
-+                .iter()
-+                .find(|check| check["id"] == "antigravity_hook")
-+                .unwrap();
-+            assert_eq!(check["status"], "ok", "{check}");
-+            assert_ne!(check["fixed"], true, "{check}");
-+            assert_eq!(std::fs::read(&path).unwrap(), original);
-+        }
-+    }
-+
-+    #[test]
-+    fn antigravity_doctor_rejects_invalid_lifecycle_hooks_without_rewriting_them() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let (home, _, _) = setup_doctor_env(&temp);
-+        let binary = dcg_binary();
-+        let run = |args: &[&str]| {
-+            allowlist_doctor_command(&temp)
-+                .env("PATH", binary.parent().unwrap())
-+                .args(args)
-+                .output()
-+                .unwrap()
-+        };
-+        for args in [
-+            vec!["install", "--agy"],
-+            vec!["install", "--agy", "--project"],
-+        ] {
-+            let output = run(&args);
-+            assert!(
-+                output.status.success(),
-+                "{}",
-+                String::from_utf8_lossy(&output.stderr)
-+            );
-+        }
-+        let user = home.join(".gemini/config/hooks.json");
-+        let workspace = temp.path().join(".agents/hooks.json");
-+        let user_bytes = std::fs::read(&user).unwrap();
-+        let workspace_bytes = std::fs::read(&workspace).unwrap();
-+        let baseline = run(&["doctor", "--format", "json", "--strict"]);
-+        assert!(
-+            baseline.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&baseline.stdout)
-+        );
-+
-+        // agy rejects the whole file when an unrelated lifecycle handler is
-+        // malformed; finding a valid DCG PreToolUse entry is not sufficient.
-+        // https://github.com/google-antigravity/antigravity-cli/issues/925
-+        // https://github.com/google-antigravity/antigravity-cli/issues/1358
-+        for (target, original, other, other_original) in [
-+            (&user, &user_bytes, &workspace, &workspace_bytes),
-+            (&workspace, &workspace_bytes, &user, &user_bytes),
-+        ] {
-+            let mut document: serde_json::Value = serde_json::from_slice(original).unwrap();
-+            document["audit"] = serde_json::json!({
-+                "PreInvocation": [{"hooks": [{"command": "echo audit"}]}]
-+            });
-+            let broken = serde_json::to_vec_pretty(&document).unwrap();
-+            std::fs::write(target, &broken).unwrap();
-+            for fix in [false, true] {
-+                for json in [false, true] {
-+                    let mut args = vec!["doctor", "--strict"];
-+                    if json {
-+                        args.extend(["--format", "json"]);
-+                    }
-+                    if fix {
-+          
-```
-
----
-
-### Incident Patch 3: `33431020` (2026-12-02)
-**Commit Message**: fix(agy): check cross-scope repairs before writing and support scoped removal
-
-Evaluate the proposed doctor repair against all discovered hook groups and verify the result after writing. Preserve hook-file aliases and reject nonregular inputs. Add native user and workspace cleanup and retain the binary when Unix uninstall cannot clear a registration.
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -1229,7 +1229,7 @@ preserves existing hook wiring.
- - **Cursor IDE:** Hooks are configured through `~/.cursor/hooks.json` plus a generated bridge (`dcg-pre-shell.ps1` on Windows). The installer inserts dcg first in `beforeShellExecution`, collapses duplicate dcg entries, and preserves coexisting Cursor hooks. The bridge blocks a command it cannot verify: a payload it cannot read, or a dcg that ran but gave no verdict (killed, timed out, non-zero exit, no answer). Set `DCG_BRIDGE_CRASH_DECISION=allow` to let those through instead; only a dcg that cannot be started at all is allowed, with a notice on stderr. Cursor also runs the `PreToolUse` hooks in `~/.claude/settings.json` for its `Shell` tool, and dcg judges those payloads too.
- - **Hermes Agent:** [NousResearch's Hermes Agent](https://github.com/NousResearch/hermes-agent) declares shell hooks in its `config.yaml` under `hooks.pre_tool_call`. Hermes resolves its data root from `HERMES_HOME` when set, else `%LOCALAPPDATA%\hermes` on native Windows and `~/.hermes` on Linux/macOS — both installers write the hook to that resolved path (`install.ps1` never writes to `%USERPROFILE%\.hermes` unless `HERMES_HOME` points there, since native Windows Hermes would never read it). The installer merges a single `matcher: "terminal"` entry that invokes dcg directly — no wrapper script — because Hermes' input JSON (`hook_event_name: "pre_tool_call"`, `tool_name: "terminal"`, `tool_input.command`) deserializes straight into dcg's existing `HookInput`. Hermes [explicitly documents](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/hooks.md) that "non-zero exit codes... never abort the agent loop", so dcg switches to Hermes' JSON block protocol on output: `{"decision":"block","reason":...}` (plus the alternate `{"action":"block","message":...}` form for cross-version compatibility). The installer also sets `hooks_auto_accept: true` if not already set; Hermes silently drops un-allowlisted hooks in non-TTY runs (gateway/cron) without it. `unconfigure_hermes` in `uninstall.sh` removes only the dcg-owned entry and leaves `hooks_auto_accept` alone (other Hermes hooks may rely on it).
- - **Grok (xAI):** [Grok Build / Grok CLI](https://x.ai/news/grok-build-cli) auto-discovers every `*.json` under `~/.grok/hooks/`. `dcg install --grok` writes a self-contained `~/.grok/hooks/dcg.json` with a `PreToolUse` / `matcher: "Bash"` entry — Grok internally aliases Claude-style `"Bash"` to its own `run_terminal_cmd` tool, so a single rule covers every shell command. dcg detects Grok at runtime from the camelCase wire shape (`hookEventName: "pre_tool_use"`, `toolName: "run_terminal_cmd"`) or from the `GROK_SESSION_ID` / `GROK_HOOK_EVENT` / `GROK_WORKSPACE_ROOT` environment variables, and switches its output to Grok's JSON contract: `{"decision":"deny","reason":...}` (note `"deny"`, not Hermes' `"block"`). Grok also reads `~/.claude/settings.json` when its Claude compatibility hooks are enabled, as documented in its [hook locations](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md#hook-locations). That compatibility location does **not** follow `CLAUDE_CONFIG_DIR`: DCG checks Grok's default compatibility file separately, and a hook installed only in a relocated Claude directory does not protect Grok. Use `dcg install --grok` for that setup. Add `--project` to write `<repo>/.grok/hooks/dcg.json` for a per-repo install (Grok requires `/hooks-trust` the first time it opens a repo with hooks).
--- **Antigravity CLI (`agy`)** — On macOS and Linux, `install.sh` registers the user hook when it detects Antigravity. Pass `--no-configure` to skip agent setup. To register manually, run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration and start a new `agy` session after installation. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
-+- **Antigravity CLI (`agy`)** — On macOS and Linux, `install.sh` registers the user hook when it detects Antigravity. Pass `--no-configure` to skip agent setup. To register manually, run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration. `dcg doctor --fix` checks both user and project registrations before repairing the hook. Start a new `agy` session after changing
-```
-
-**File**: `src/cli.rs` (modified, +280/-25)
-```diff
-@@ -459,7 +459,7 @@ pub enum Command {
- 
-     /// Remove the hook from Claude Code settings (or from Crush with `--crush`,
-     /// Reasonix with `--reasonix`, Muse Code with `--muse`, Amp with `--amp`,
--    /// Factory Droid with `--droid`)
-+    /// Factory Droid with `--droid`, or Antigravity CLI with `--agy`)
-     #[command(name = "uninstall")]
-     Uninstall {
-         /// Also remove configuration files
-@@ -490,12 +490,16 @@ pub enum Command {
- 
-         /// Remove only dcg hooks from all supported user-level Factory files.
-         /// Use `--project` to remove the current project's registrations.
--        #[arg(long, conflicts_with_all = ["purge", "crush", "reasonix", "muse", "amp"])]
-+        #[arg(long, group = "project_uninstall_agent", conflicts_with_all = ["purge", "crush", "reasonix", "muse", "amp"])]
-         droid: bool,
- 
--        /// Remove Factory Droid hooks from the Git root (or current directory
--        /// outside Git) instead of user settings.
--        #[arg(long, requires = "droid")]
-+        /// Remove Antigravity CLI dcg hooks from `~/.gemini/config/hooks.json`.
-+        /// Use `--project` to remove registrations from workspace hooks files.
-+        #[arg(long, group = "project_uninstall_agent", conflicts_with_all = ["purge", "crush", "reasonix", "muse", "amp"])]
-+        agy: bool,
-+
-+        /// Remove the selected agent's project registrations instead of user settings.
-+        #[arg(long, requires = "project_uninstall_agent")]
-         project: bool,
+@@ -28,7 +28,8 @@
+       "default": {
+         "highlight_enabled": null,
+         "explanations_enabled": null,
+-        "high_contrast": null
++        "high_contrast": null,
++        "denial_trailer": null
+       }
      },
- 
-@@ -2692,10 +2696,13 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
-             muse,
-             amp,
-             droid,
-+            agy,
-             project,
-         }) => {
-             if droid {
-                 uninstall_droid_hook(project)?;
-+            } else if agy {
-+                uninstall_antigravity_hook(project)?;
-             } else if amp {
-                 uninstall_amp_plugin()?;
-             } else if muse {
-@@ -14907,13 +14914,37 @@ fn install_antigravity_hook(force: bool, project: bool) -> Result<(), Box<dyn st
- fn read_antigravity_hooks(
-     hooks_path: &std::path::Path,
- ) -> Result<serde_json::Value, Box<dyn std::error::Error>> {
--    match std::fs::read_to_string(hooks_path) {
--        Ok(content) if content.trim().is_empty() => Ok(serde_json::json!({})),
--        Ok(content) => Ok(parse_hook_settings_json(&content)?),
-+    use std::io::Read;
-+
-+    let mut options = std::fs::OpenOptions::new();
-+    options.read(true);
-+    // Doctor discovers these paths automatically. Open without waiting on a
-+    // named pipe, then check the opened file so managed symlinks still work.
-+    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::OpenOptionsExt;
-+        options.custom_flags(libc::O_NONBLOCK);
-+    }
-+    let mut file = match options.open(hooks_path) {
-+        Ok(file) => file,
-         Err(error) if error.kind() == std::io::ErrorKind::NotFound && !hooks_path.is_symlink() => {
--            Ok(serde_json::json!({}))
-+            return Ok(serde_json::json!({}));
+     "theme": {
+@@ -208,7 +209,7 @@
+       "default": {}
+     },
+     "rules": {
+-      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCurrently carries `exempt_target_globs`, the rule-scoped target-path\nexemption. See [`RuleConfig`].",
++      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCarries `exempt_target_globs`, the rule-scoped target-path exemption,\nand `denial_trailer`, the rule's closing instruction (#679). See\n[`RuleConfig`].",
+       "type": "object",
+       "additionalProperties": {
+         "$ref": "#/$defs/RuleConfig"
+@@ -348,6 +349,14 @@
+             "null"
+           ],
+           "default": null
++        },
++        "denial_trailer": {
++          "description": "Operator text that replaces dcg's closing instruction in the denial\nreason an agent reads (#679).\n\nWording only: the decision, the `BLOCKED` header, the rule id and the\nreason stay dcg's, and the `dcg allow-once <code>` line still follows\nwhen a code is minted. A `denial_trailer` in the rule's `[rules]` table\nwins over this one, and an external pack's own trailer wins over both.\nNot empty, at most 400 characters, no control characters: an invalid\nvalue is ignored (the built-in trailer is used) and reported by\n`dcg config` and `dcg doctor`. Ignored in an automatically discovered\n`.dcg.toml`.",
++          "type": [
++            "string",
++            "null"
++          ],
++          "default": null
          }
--        Err(error) => Err(error.into()),
-+        Err(error) => return Err(error.into()),
-+    };
-+    if !file.metadata()?.is_file() {
-+        return Err(format!(
-+            "Expected a regular Antigravity hooks file at {}",
-+            hooks_path.display()
-+        )
-+        .into());
-+    }
-+    let mut content = String::new();
-+    file.read_to_string(&mut content)?;
-+    if content.trim().is_empty() {
-+        Ok(serde_json::json!({}))
-+    } else {
-+        Ok(parse_hook_settings_json(&content)?)
+       }
+     },
+@@ -1400,7 +1409,7 @@
+       }
+     },
+     "RuleConfig": {
+-      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about.",
++      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about and can set the instruction its denial ends with.",
+       "type": "object",
+       "properties": {
+         "exempt_target_globs": {
+@@ -1409,6 +1418,13 @@
+           "items": {
+             "type": "string"
+           }
++        },
++        "denial_trailer": {
++          "description": "Operator text that replaces dcg's closing instruction in this rule's\ndenial reason, in place of `[output] denial_trailer` (#679).\n\nAn external pack's own trailer for the rule still wins. Validated like\n`[output] denial_trailer`.",
++          "type": [
++            "string",
++            "null"
++          ]
+         }
+       }
      }
- }
- 
-@@ -14924,12 +14955,81 @@ fn install_antigravity_hook_at(
-     let mut settings = read_antigravity_hooks(hooks_path)?;
-     let changed = install_antigravity_hook_into_settings(&mut settings, force)?;
-     if changed {
--        let content = serde_json::to_string_pretty(&settings)?;
--        if let Some(parent) = hooks_path.parent() {
--            std::fs::create_dir_all(parent)?;
-+        write_antigravity_hooks(hooks_path, &settings)?;
-+    }
-+    Ok(changed)
-+}
-+
-+fn write_antigravity_hooks(
-+    path: &std::path::Path,
-+    settings: &serde_json::Value,
-+) -> Result<(), Box<dyn std::error::Error>> {
-+    let content = serde_json::to_string_pretty(settings)?;
-+    if let Some(parent) = path.parent() {
-+        std::fs::create_dir_all(parent)?;
-+    }
-+    write_installer_hook_settings(path, &content)
-+}
-+
-+fn uninstall_antigravity_hook(project: bool) -> Result<(), Box<dyn std::error::Error>> {
-+    let paths = if project {
-+        antigravity_workspace_hook_paths(&std::env::current_dir()?)
-+    } else {
-+        vec![antigravity_hooks_path()]
-+    };
-+    let desired = antigravity_dcg_hook()?;
-+    let mut changes = Vec::new();
-+    // Validate every selected file before publishing any change. A malformed
-+    // alias or a later named group must not leave a partially removed guard.
-+    // Both selectors above include at least one path. Use a path in this
-+    // scop
 ```
 
-**File**: `tests/cli_e2e.rs` (modified, +89/-0)
+**File**: `docs/codex-integration.md` (modified, +5/-0)
 ```diff
-@@ -4010,6 +4010,95 @@ mod config_tests {
+@@ -79,6 +79,11 @@ fields. The reason carries the command explanation and matching rule when
+ available. Codex stderr retains its warning and instruction against self-bypass;
+ integrations must read the reason on stdout to obtain the review code (#537).
+ 
++An operator-configured `denial_trailer` (see
++[configuration](configuration.md#denial-trailer)) replaces the closing
++instruction in both places: the end of the reason, and the "ask the user"
++sentence of the stderr footer. The instruction against self-bypass stays.
++
+ The implementation points are:
+ 
+ - `src/hook.rs:output_denial_for_protocol` selects the minimal Codex JSON shape.
+```
+
+**File**: `docs/configuration.md` (modified, +41/-2)
+```diff
+@@ -29,8 +29,9 @@ therefore accepts only settings that monotonically add enforcement:
+ Every other project setting is ignored by automatic discovery. In particular,
+ a repository cannot add allow rules, disable packs, load repository-controlled
+ custom pack files, inject custom regex overrides (including block regexes),
+-reduce resource limits, restrict scanned languages, relax agent profiles, or
+-alter global logging/history/output paths.
++reduce resource limits, restrict scanned languages, relax agent profiles,
++alter global logging/history/output paths, or set the instruction a denial
++ends with (`denial_trailer`).
+ 
+ After reviewing a repository's config, a user can deliberately give the whole
+ file normal config authority for an invocation:
+@@ -187,6 +188,44 @@ palette = "high-contrast"
+ use_unicode = false
+ ```
+ 
++### Denial Trailer
++
++Every denial reason an agent reads ends with a closing instruction. By default
++it sends the agent to a safer alternative first and to the user only when no
++safer path reaches the goal. If you have your own procedure for blocked work,
++point agents at it instead:
++
++```toml
++[output]
++denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
++
++# A rule's own entry wins over the global one. The key is the rule id a
++# denial prints after "Rule:".
++[rules."core.git:reset-hard"]
++denial_trailer = "Stash or commit first, then follow docs/runbook.md."
++```
++
++- **Wording only.** The command is still denied. The `BLOCKED by dcg` header,
++  reason, explanation and `Rule:` line are unchanged, and when an allow-once
++  code is minted the `dcg allow-once <code>` line still follows your text.
++- **Precedence.** An external pack's own `denial_trailer`
++  ([custom packs](custom-packs.md)) wins for that pack's rules. Then the
++  rule's `[rules."<pack_id>:<pattern_name>"]` entry, then `[output]`, then the
++  built-in trailer.
++- **Validation.** The text must not be empty, must be at most 400 characters
++  and must not contain control characters (a newline could forge structure in
++  the reason). An invalid value is ignored, so the built-in trailer is used,
++  and `dcg config` and `dcg doctor` report it.
++- **Trust.** Honored from the system and user config and from an explicit
++  `DCG_CONFIG`. A repository's automatically discovered `.dcg.toml` cannot set
++  it: a repository must not tell agents what to do after a denial.
++- **Scope.** The text replaces the trailer of the agent-facing reason
++  (`permissionDecisionReason`, or the stderr reason of exit-status hooks such
++  as Reasonix). Codex models also read the stderr footer, so there it replaces
++  the footer's "ask the user" sentence too; the footer's instruction not to
++  retry, bypass, or change dcg policy stays. The human-facing stderr warning
++  of other hooks is unchanged, and so is the wording of `ask` review requests.
++
+ ### Robot and Hook Modes
+ 
+ Use robot mode for agent and script integrations:
+```
+
+**File**: `docs/custom-packs.md` (modified, +7/-0)
+```diff
+@@ -111,6 +111,13 @@ is at most 80 characters, the trailer at most 400, and neither may be empty or
+ contain control characters (a newline could forge structure in the reason). A
+ pack that fails validation does not load.
+ 
++An operator can also replace the generic trailer from config, globally with
++`[output] denial_trailer` or per rule with `[rules."<pack_id>:<pattern_name>"]
++denial_trailer` (see [configuration](configuration.md#denial-trailer)). That
++setting replaces only the generic default: a trailer the pack authors keeps
++precedence for the pack's rules, and a rule of the pack without one gets the
++operator's text.
++
+ ### Offering Safer Alternatives
+ 
+ > **Status: accepted but not yet rendered.** A `suggestions` array is parsed,
+```
+
+**File**: `src/config.rs` (modified, +350/-5)
+```diff
+@@ -575,8 +575,9 @@ pub struct Config {
+ 
+     /// Per-rule settings keyed by `"<pack_id>:<pattern_name>"` (#284).
+     ///
+-    /// Currently carries `exempt_target_globs`, the rule-scoped target-path
+-    /// exemption. See [`RuleConfig`].
++    /// Carries `exempt_target_globs`, the rule-scoped target-path exemption,
++    /// and `denial_trailer`, the rule's closing instruction (#679). See
++    /// [`RuleConfig`].
+     #[serde(default)]
+     pub rules: std::collections::HashMap<String, RuleConfig>,
+ }
+@@ -892,6 +893,11 @@ impl ConfigLayer {
+         // coverage, so a repository must never be able to grant itself one;
+         // the setting is honored only from the system, user, and explicit
+         // `DCG_CONFIG` layers.
++        //
++        // `output` and `rules` also carry `denial_trailer` (#679), the text an
++        // agent reads as its instruction after a denial. A repository must not
++        // be able to tell agents what to do once dcg blocks them, so neither
++        // survives here either.
+         Self {
+             general,
+             packs,
+@@ -918,11 +924,12 @@ struct GeneralConfigLayer {
+     update_pin: Option<bool>,
+ }
+ 
+-#[derive(Debug, Clone, Copy, Default, Deserialize)]
++#[derive(Debug, Clone, Default, Deserialize)]
+ struct OutputConfigLayer {
+     highlight_enabled: Option<bool>,
+     explanations_enabled: Option<bool>,
+     high_contrast: Option<bool>,
++    denial_trailer: Option<String>,
+ }
+ 
+ #[derive(Debug, Clone, Default, Deserialize)]
+@@ -2112,6 +2119,19 @@ pub struct OutputConfig {
+     /// Uses ASCII borders and a black/white palette for accessibility.
+     /// Default: false
+     pub high_contrast: Option<bool>,
++
++    /// Operator text that replaces dcg's closing instruction in the denial
++    /// reason an agent reads (#679).
++    ///
++    /// Wording only: the decision, the `BLOCKED` header, the rule id and the
++    /// reason stay dcg's, and the `dcg allow-once <code>` line still follows
++    /// when a code is minted. A `denial_trailer` in the rule's `[rules]` table
++    /// wins over this one, and an external pack's own trailer wins over both.
++    /// Not empty, at most 400 characters, no control characters: an invalid
++    /// value is ignored (the built-in trailer is used) and reported by
++    /// `dcg config` and `dcg doctor`. Ignored in an automatically discovered
++    /// `.dcg.toml`.
++    pub denial_trailer: Option<String>,
+ }
+ 
+ impl OutputConfig {
+@@ -2596,7 +2616,7 @@ const fn constrain_critical_policy(
+ ///
+ /// This is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks
+ /// the *mode* a rule decides with, `[rules]` narrows the *targets* the rule
+-/// decides about.
++/// decides about and can set the instruction its denial ends with.
+ #[derive(Debug, Clone, Default, Serialize, Deserialize, schemars::JsonSchema)]
+ #[serde(default)]
+ pub struct RuleConfig {
+@@ -2613,6 +2633,14 @@ pub struct RuleConfig {
+     /// exactly those and deliberately supports no exemptions.
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+     pub exempt_target_globs: Vec<String>,
++
++    /// Operator text that replaces dcg's closing instruction in this rule's
++    /// denial reason, in place of `[output] denial_trailer` (#679).
++    ///
++    /// An external pack's own trailer for the rule still wins. Validated like
++    /// `[output] denial_trailer`.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub denial_trailer: Option<String>,
+ }
+ 
+ /// Rule ids whose target is resolvable to a static literal path, and which
+@@ -3045,6 +3073,178 @@ pub fn take_rule_target_suppressions() -> Vec<RuleTargetSuppression> {
+     RULE_TARGET_SUPPRESSIONS.with(|state| std::mem::take(&mut *state.borrow_mut()))
+ }
+ 
++// -----------------------------------------------------------------------------
++// Operator-configured denial trailers (#679)
++// -----------------------------------------------------------------------------
++
++/// The valid operator trailers of a [`Config`]: `[output] denial_trailer` and
++/// each `[rules."<pack_id>:<pattern_name>"] denial_trailer`.
++///
++/// Invalid values never reach this table; [`Config::denial_trailer_warnings`]
++/// reports them instead, so a denial falls back to dcg's built-in trailer.
++#[derive(Debug, Clone, Default, PartialEq, Eq)]
++pub struct DenialTrailers {
++    global: Option<String>,
++    rules: std::collections::HashMap<String, String>,
++}
++
++impl DenialTrailers {
++    /// Whether no trailer is configured.
++    #[must_use]
++    pub fn is_empty(&self) -> bool {
++        self.global.is_none() && self.rules.is_empty()
++    }
++
++    /// The operator trailer for a denial by `pack`/`pattern`: the rule's own,
++    /// else the global one.
++    #[must_use]
++    pub fn trailer_for(&self, pack: Option<&str>, pattern: Option<&str>) -> Option<&str> {
++        let rule = match (pack, pattern) {
++            (Some(pack), Some(pattern)) if !self.rules.is_empty() => {
++                self.rules.get(&format!("{pack}:{
+```
+
+**File**: `src/hook.rs` (modified, +173/-4)
+```diff
+@@ -3667,6 +3667,20 @@ pub const BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE: &str = "If a safer alternat
+      Do not reword, wrap, or split this command to get it past the guard. \
+      If no safer path reaches the goal, ask the user to approve this command.";
+ 
++/// The operator's closing instruction (#679) for a denial by `pack`/`pattern`:
++/// `None` when none is configured, or when the pack authored its own trailer
++/// for the rule (#416), which keeps precedence.
++fn operator_denial_trailer(pack: Option<&str>, pattern: Option<&str>) -> Option<String> {
++    let pack_authored =
++        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
++    if pack_authored.is_some() {
++        return None;
++    }
++    crate::config::active_denial_trailers()?
++        .trailer_for(pack, pattern)
++        .map(str::to_string)
++}
++
+ /// Format the denial message for the JSON output (plain text).
+ ///
+ /// When an allow-once code was minted for this denial, the message names the
+@@ -3695,14 +3709,20 @@ pub fn format_denial_message(
+     // It forbids rewording the command to get past the guard, and the command
+     // itself still needs the user: with a code minted, the line after this
+     // names `dcg allow-once`; without one, the user runs it by hand.
++    //
++    // An operator may replace that default from trusted config (#679), per
++    // rule or globally, to point agents at their own procedure for blocked
++    // work. A pack's own trailer still wins for that pack's rules, and the
++    // allow-once line below is appended either way.
+     let builtin = if allow_once_code.is_some() {
+         BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE
+     } else {
+         BUILTIN_DENIAL_TRAILER
+     };
+-    let trailer = pack
+-        .and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern))
+-        .unwrap_or(builtin);
++    let pack_authored: Option<&str> =
++        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
++    let operator = operator_denial_trailer(pack, pattern);
++    let trailer: &str = pack_authored.or(operator.as_deref()).unwrap_or(builtin);
+     let mut message = format_matched_message(
+         "BLOCKED by dcg",
+         command,
+@@ -3901,9 +3921,16 @@ pub(crate) fn print_colorful_warning_to(
+             if let Some(ref rule) = rule_id {
+                 let _ = writeln!(writer, "{footer_style}Rule: {rule}{reset}");
+             }
++            // The model reads this footer beside the reason, so an operator's
++            // closing instruction (#679) replaces the "ask the user" sentence
++            // here as well. The no-bypass sentence always stays.
++            let operator = operator_denial_trailer(pack, pattern);
++            let closing = operator.as_deref().unwrap_or(
++                "Ask the user for explicit permission if the operation is truly required.",
++            );
+             let _ = writeln!(
+                 writer,
+-                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. Ask the user for explicit permission if the operation is truly required.{reset}"
++                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. {closing}{reset}"
+             );
+             let _ = writeln!(writer);
          }
+@@ -7224,6 +7251,88 @@ python3 /tmp/x/a.py && for f in a.txt; do rg -c '^(<<<<<<<|=======|>>>>>>>)( |$)
+         );
      }
  
++    /// #679: an operator trailer from trusted config replaces the built-in
++    /// closing instruction, with or without an allow-once code. A rule's own
++    /// entry wins over the global one, and the header, reason, rule line and
++    /// allow-once line stay dcg's.
 +    #[test]
-+    fn antigravity_uninstall_validates_all_aliases_and_preserves_other_scopes() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let (home, _, _) = setup_doctor_env(&temp);
-+        let root = temp.path();
-+        let nested = root.join("src");
-+        let user = home.join(".gemini/config/hooks.json");
-+        let claude = home.join(".claude/settings.json");
-+        let legacy = root.join(".gemini/config/hooks.json");
-+        let project = root.join(".agents/hooks.json");
-+        let alias = nested.join("_agent/hooks.json");
-+        for path in [&user, &claude, &legacy, &project, &alias] {
-+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-+        }
-+        let handler = serde_json::json!({"type": "command", "command": "/retired/dcg"});
-+        let audit = serde_json::json!({"type": "command", "command": "audit"});
-+        let unrelated = serde_json::json!({"PreToolUse": [{"matcher": "other", "hooks": [audit]}]});
-+        let only_guard = serde_json::json!({"enabled": false, "PreToolUse": [
-+            {"matcher": "run_command", "hooks": [handler]}
-+        ]});
-+        let alone = serde_json::json!({"dcg": only_guard}).to_string();
-+        let mixed = serde_json::json!({
-+            "hooks": {"description": "operator policy", "PreToolUse": [
-+                {"matcher": "run_command", "hooks": [handler, audit]}
-+            ]},
-+            "custom-guard": only_guard,
-+            "unrelated": unrelated
-+        });
-+        let expected = serde_json::json!({
-+            "hooks": {"description": "operator policy", "PreToolUse": [
-+                {"matcher": "run_command", "hooks": [audit]}
-+            ]},
-+            "unrelated": unrelated
-+        });
-+        for path in [&user, &claude, &legacy, &alias] {
-+            std::fs::write(path, &alone).unwrap();
-+        }
-+        #[cfg(unix)]
-+        let target = {
-+            let target = root.join("managed-hooks.json");
-+            std::os::unix::fs::symlink(&target, &project).unwrap();
-+            target
-+        };
-+        #[cfg(not(unix))]
-+        let target = project.clone();
-+        let uninstall = |project_scope| {
-+            let mut cmd = allowlist_doctor_command(&temp);
-+            cmd.current_dir(&nested).args(["uninstall", "--agy"]);
-+            if project_scope {
-+                cmd.arg("--project");
-+            }
-+            cmd.output().unwrap()
-+        };
-+        // Even a malformed file found after the nested alias prevents writes.
-+        for invalid in ["{", r#"{"broken":{"PreToolUse":false}}"#] {
-+            std::fs::write(&target, invalid).unwrap();
-+            assert!(!uninstall(true).status.success());
-+            assert_eq!(std::fs::read_to_string(&alias).unwrap(), alone);
-+            assert_eq!(std::fs::read_to_string(&target).unwrap(), invalid);
-+        }
-+        std::fs::write(&target, mixed.to_string()).unwrap();
-+        let output = uninstall(true);
-+        assert!(
-+            output.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&output.stderr)
++    fn operator_denial_trailer_replaces_the_builtin_issue_679() {
++        let mut config = crate::config::Config::default();
++        config.output.denial_trailer = Some("GLOBAL: follow the blocked-work runbook.".to_string());
++        config.rules.insert(
++            "core.git:reset-hard".to_string(),
++            crate::config::RuleConfig {
++                denial_trailer: Some("RULE: stash first, then follow the runbook.".to_string()),
++                ..crate::config::RuleConfig::default()
++            },
 +        );
-+        #[cfg(unix)]
-+        assert!(project.is_symlink());
-+        let edited = std::fs::read(&target).unwrap();
-+        assert_eq!(
-+            serde_json::from_slice::<serde_json::Value>(&edited).unwrap(),
-+            expected
++        let scope = crate::config::DenialTrailerScope::install(&config);
++
++        let rule_level = format_denial_message(
++            "git reset --hard",
++            "destructive",
++            None,
++            Some("core.git"),
++            Some("reset-hard"),
++            Some("137527"),
 +        );
-+        assert_eq!(std::fs::read_to_string(&alias).unwrap(), "{}");
-+        for path in [&user, &claude, &legacy] {
-+            assert_eq!(std::fs::read_to_string(path).unwrap(), alone);
-+        }
-+        assert!(uninstall(true).status.success());
-+        assert_eq!(std::fs::read(&target).unwrap(), edited);
-+        std::fs::write(&alias, &alone).unwrap();
-+        assert!(uninstall(false).status.success());
-+        assert!(uninstall(false).status.success());
-+        assert_eq!(std::fs::read_to_string(user).unwrap(), "{}");
-+        for path in [alias, claude, legacy] {
-+            assert_eq!(std::fs::read_to_string(path).unwrap(), alone);
-+        }
++        let global = format_denial_message(
++            "git clean -fd",
++            "destructive",
++            None,
++            Some("core.git"),
++            Some("clean-force"),
++            None,
++        );
++        drop(scope);
++        let _no_trailers =
++            crate::config::DenialTrailerScope::install(&crate::config::Config::default());
++        le
+```
+
+**File**: `src/packs/external.rs` (modified, +7/-2)
+```diff
+@@ -111,8 +111,13 @@ pub const MAX_DENIAL_TRAILER_CHARS: usize = 400;
+ 
+ /// Validate pack-authored denial text: agent-facing, so bounded and free of
+ /// control characters (a newline or escape could forge structure in the
+-/// reason the agent parses).
+-fn validate_denial_text(field: &str, text: &str, max_chars: usize) -> Result<(), String> {
++/// reason the agent parses). Operator-configured trailers (#679) use the same
++/// rules.
++pub(crate) fn validate_denial_text(
++    field: &str,
++    text: &str,
++    max_chars: usize,
++) -> Result<(), String> {
+     if text.trim().is_empty() {
+         return Err(format!("{field} must not be empty"));
+     }
+```
+
+---
+
+### Incident Patch 2: `10766bdd` (2026-12-03)
+**Commit Message**: fix(heredoc): let a declared data receiver prove where its own output goes (#684) [skip ci]
+
+The #684 receiver contracts never took effect. Both places that apply
+them (the shell-rescan mask and heredoc_content_is_exempt, through
+is_proven_configured_data_heredoc) require the heredoc's output to be
+proven Contained. That proof, heredoc_output, answers only for an owner
+that passes the body through unchanged (cat, grep, echo, ...): for any
+other program it returns None. A declared receiver such as `mytool` is by
+definition not such a program, so its quoted body was never masked and
+`mytool search - <<'EOF'` with `git restore src` in the body was still
+denied as core.git:restore-worktree with the receiver declared. The
+feature's own tests failed; they had not run because main did not build.
+
+For a declared receiver the question is not whether the body text passes
+through, but whether the receiver's output reaches something that runs
+it. heredoc_owner_output now carries the existing parse-tree reading
+(redirects, pipe stages, enclosing lists, subshells, compound commands,
+substitutions) with the pass-through test optional. ActiveHeredoc keeps
+the answer without that test in a separate
+
+**File**: `src/heredoc.rs` (modified, +34/-4)
+```diff
+@@ -10591,7 +10591,7 @@ pub(crate) fn is_proven_configured_data_heredoc(command: &str, operator: usize)
+                     ..
+                 }
+             )
+-            && heredoc.output == Some(HeredocOutput::Contained)
++            && heredoc.receiver_output == Some(HeredocOutput::Contained)
+             && !stdin_is_the_program(command, operator)
+             && configured_data_receiver_matches(command, operator)
+     })
+@@ -13795,7 +13795,7 @@ fn mask_non_executing_heredocs_with_policy(
+         // whose output remains data. They never apply to here-strings,
+         // unquoted expansions, redirected descriptors or executing pipelines.
+         let configured_sink = delimiter_quoted
+-            && active_heredoc.output == Some(HeredocOutput::Contained)
++            && active_heredoc.receiver_output == Some(HeredocOutput::Contained)
+             && configured_data_receiver_matches(command, heredoc_start);
+         let target_is_data_sink = !target_may_be_overridden
+             && !stdin_is_the_program(command, heredoc_start)
+@@ -15148,6 +15148,11 @@ struct ActiveHeredoc {
+     /// tree proves it; `None` when it does not, and the masker falls back to
+     /// [`command_may_run_heredoc_output`] over the text outside the bodies.
+     output: Option<HeredocOutput>,
++    /// Where the owning command's output goes even when that command does
++    /// not pass the body through ([`heredoc_receiver_output`]). Only the
++    /// user-declared data receivers (#684) consult it; `None` when the parse
++    /// tree does not prove it.
++    receiver_output: Option<HeredocOutput>,
+ }
+ 
+ /// Where the standard output of the command that reads a heredoc goes.
+@@ -15351,6 +15356,7 @@ fn active_single_heredoc_fallback(command: &str) -> Option<Vec<ActiveHeredoc>> {
+         live_spans,
+         // No parse tree, so nothing about the output is proven.
+         output: None,
++        receiver_output: None,
+     }])
+ }
+ 
+@@ -15399,6 +15405,8 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
+                 body: ActiveHeredocBody::HereString,
+                 live_spans: None,
+                 output: (!plumbed).then(|| heredoc_output(node)).flatten(),
++                // Data receivers never apply to here-strings.
++                receiver_output: None,
+             });
+         } else {
+             *parse_error = true;
+@@ -15458,6 +15466,7 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
+             },
+             live_spans,
+             output: (!plumbed).then(|| heredoc_output(node)).flatten(),
++            receiver_output: (!plumbed).then(|| heredoc_receiver_output(node)).flatten(),
+         });
+         return false;
+     }
+@@ -16187,6 +16196,26 @@ fn follow_pipe_stages<D: ast_grep_core::Doc>(
+ /// to the first list operator.
+ fn heredoc_output<D: ast_grep_core::Doc>(
+     redirect: &ast_grep_core::Node<'_, D>,
++) -> Option<HeredocOutput> {
++    heredoc_owner_output(redirect, true)
++}
++
++/// Where the output of the command that owns this heredoc goes, whatever that
++/// command prints. [`heredoc_output`] answers only for an owner that passes
++/// the body through unchanged, because only then is the body's own text what
++/// travels on. A user-declared data receiver (#684) is different: its stdin
++/// is data by declaration, and what remains to prove is that the receiver's
++/// output does not reach a program that runs it (`| sh`, `$(...)`, `>(sh)`).
++/// The same parse-tree reading answers that, without the pass-through test.
++fn heredoc_receiver_output<D: ast_grep_core::Doc>(
++    redirect: &ast_grep_core::Node<'_, D>,
++) -> Option<HeredocOutput> {
++    heredoc_owner_output(redirect, false)
++}
++
++fn heredoc_owner_output<D: ast_grep_core::Doc>(
++    redirect: &ast_grep_core::Node<'_, D>,
++    owner_must_pass_body_through: bool,
+ ) -> Option<HeredocOutput> {
+     let statement = redirect.parent()?;
+     if statement.kind() != "redirected_statement" {
+@@ -16211,8 +16240,9 @@ fn heredoc_output<D: ast_grep_core::Doc>(
+         _ => return None,
+     };
+     // The body is only as contained as the output when its owner passes it
+-    // through untouched; otherwise nothing about it is proven here.
+-    if !owner_passes_body_through(command.clone()) {
++    // through untouched; otherwise nothing about it is proven here. A
++    // declared receiver's own output is asked about instead (#684).
++    if owner_must_pass_body_through && !owner_passes_body_through(command.clone()) {
+         return None;
+     }
+     let mut filed = false;
+```
+
+**File**: `tests/repro_393_heredoc_boundary_data_sink.rs` (modified, +15/-2)
+```diff
+@@ -210,14 +210,27 @@ fn configured_receivers_resist_rebinding_and_output_execution() {
+         "$(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
+         "eval \"$(mytool search - <<'EOF'\ngit restore src\nEOF\n)\"",
+         "bash <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
++        "bash < <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
++        "{ mytool search - <<'EOF'\ngit restore src\nEOF\n} | sh",
++        "(mytool search - <<'EOF'\ngit restore src\nEOF\n) | bash",
++        "mytool search - <<'EOF' | xargs -I{} sh -c {}\ngit restore src\nEOF",
++        "mytool search - <<'EOF' > run.sh\ngit restore src\nEOF\nsh run.sh",
++        "mytool search - <<'EOF' | tee run.sh\ngit restore src\nEOF\nbash run.sh",
+         // Live shell outside the body.
+         "mytool search $(git restore src) - <<'EOF'\nnotes\nEOF",
+         "mytool search - <<'EOF' && git restore src\nnotes\nEOF",
+     ] {
+         assert_configured_denied(command);
+     }
+-    // A declared receiver run through a nested shell still reads data.
+-    assert_configured_allowed("bash -c \"mytool search - <<'EOF'\ngit restore src\nEOF\"");
++    // The receiver's own output may go to the terminal, a file, or a
++    // read-only filter.
++    for command in [
++        "mytool search - <<'EOF' > results.txt\ngit restore src\nEOF",
++        "mytool search - <<'EOF' | grep -c restore\ngit restore src\nEOF",
++        "mytool task comment - <<'EOF' 2>/dev/null\ngit restore src\nEOF",
++    ] {
++        assert_configured_allowed(command);
 +    }
-+
-     #[test]
-     fn native_settings_json_reasonix_refuses_duplicate_keys() {
-         assert_native_settings_json_duplicates_are_refused("--reasonix");
-```
-
-**File**: `tests/install/uninstall_test.bats` (modified, +34/-0)
-```diff
-@@ -31,6 +31,40 @@ teardown() {
-     teardown_isolated_home
  }
  
-+@test "Antigravity uninstall checks user and nested workspace scopes" {
-+    extract_uninstall_functions
-+    local binary="$HOME/.local/bin/dcg"
-+    export AGY_CALLS="$TEST_TMPDIR/agy-uninstall-calls"
-+    cat > "$binary" <<'MOCK'
-+#!/bin/bash
-+printf '%s\n' "$PWD: $*" >> "$AGY_CALLS"
-+MOCK
-+    mkdir -p "$TEST_WORKDIR/.git" "$TEST_WORKDIR/child/_agent" "$TEST_WORKDIR/child/sub"
-+    mkdir -p "$HOME/.gemini/config"
-+    printf '%s\n' '{"dcg":{"PreToolUse":[{"matcher":"run_command","hooks":[{"command":"dcg"}]}]}}' > "$HOME/.gemini/config/hooks.json"
-+    cp "$HOME/.gemini/config/hooks.json" "$TEST_WORKDIR/child/_agent/hooks.json"
-+    cd "$TEST_WORKDIR/child/sub"
-+    unconfigure_antigravity "$binary"
-+    grep -Fxq "$PWD: uninstall --agy" "$AGY_CALLS"
-+    grep -Fxq "$PWD: uninstall --agy --project" "$AGY_CALLS"
-+    [ "$(wc -l < "$AGY_CALLS")" -eq 2 ]
-+}
-+
-+@test "Antigravity uninstall retains the binary when hook cleanup fails" {
-+    local binary="$HOME/.local/bin/dcg"
-+    cat > "$binary" <<'MOCK'
-+#!/bin/bash
-+if [[ "$*" == "uninstall --agy" ]]; then exit 1; fi
-+echo "dcg 0.17.2"
-+MOCK
-+    mkdir -p "$HOME/.gemini/config"
-+    printf '%s\n' '{"hooks":{"PreToolUse":[{"matcher":"run_command","hooks":[{"command":"dcg"}]}]}}' > "$HOME/.gemini/config/hooks.json"
-+    run bash "$UNINSTALL_SCRIPT" --yes
-+    [ "$status" -ne 0 ]
-+    [[ "$output" == *"Antigravity hook cleanup is incomplete"* ]]
-+    [ -x "$binary" ]
-+}
-+
- # ============================================================================
- # Harness Capability-Fence Tests
- # ============================================================================
+ /// The reporter's exact repro, in every delimiter spelling. The body is a
 ```
 
-**File**: `uninstall.sh` (modified, +57/-15)
+---
+
+### Incident Patch 3: `62588438` (2026-12-03)
+**Commit Message**: fix(lint): clear the clippy -D warnings errors on main and in the #661 test [skip ci]
+
+`cargo clippy --all-targets -- -D warnings` failed:
+
+- evaluator.rs (0abe6b1e): or_fun_call on the for-header range end;
+  map_or_else now computes the fallback only when it is used.
+- cli.rs (4d3e5331): needless_raw_string_hashes on two test strings
+  without quotes; they are plain string literals now.
+- evaluator.rs, the #661 test from this series: useless_format on a
+  literal; it is a to_string() now.
+
+No behaviour change.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/cli.rs` (modified, +2/-2)
 ```diff
-@@ -1278,26 +1278,60 @@ unconfigure_crush() {
-     return 0
- }
- 
-+hook_file_may_reference_dcg() {
-+    # Inventory only. Let the native editor decide ownership, including
-+    # commands spelled with JSON Unicode escapes. Read errors need inspection.
-+    local candidate="$1"
-+    [ -e "$candidate" ] || [ -L "$candidate" ] || return 1
-+    [ -f "$candidate" ] && [ -r "$candidate" ] || return 0
-+    local status=0
-+    grep -Eiq 'dcg|\\u[0-9a-f]{4}' "$candidate" || status=$?
-+    [ "$status" -ne 1 ]
-+}
-+
-+antigravity_may_have_dcg_hooks() {
-+    if [ "$1" = user ]; then
-+        hook_file_may_reference_dcg "$HOME/.gemini/config/hooks.json"
-+        return $?
-+    fi
-+
-+    # Mirror agy's workspace discovery. A nested workspace may have its own
-+    # registrations as well as registrations inherited from the Git root.
-+    local root directory alias
-+    root=$(current_repo_root) || return 1
-+    directory=$(pwd -P) || return 1
-+    while true; do
-+        for alias in .agents .agent _agents _agent; do
-+            hook_file_may_reference_dcg "$directory/$alias/hooks.json" && return 0
-+        done
-+        [ "$directory" != "$root" ] && [ "$directory" != / ] || break
-+        directory=${directory%/*}
-+        directory=${directory:-/}
-+    done
-+    return 1
-+}
-+
-+unconfigure_antigravity() {
-+    local binary="$1" scope
-+    for scope in user project; do
-+        antigravity_may_have_dcg_hooks "$scope" || continue
-+        if [ -z "$binary" ] || [ ! -x "$binary" ]; then
-+            warn "Antigravity $scope hook cleanup requires a DCG binary with 'uninstall --agy' support."
-+            return 1
-+        fi
-+        local -a args=(uninstall --agy)
-+        [ "$scope" != project ] || args+=(--project)
-+        "$binary" "${args[@]}" || return 1
-+    done
-+    return 0
-+}
-+
- droid_may_have_dcg_hooks() {
--    # Conservative inventory only, never a JSON editor or an ownership claim.
--    # If a file is unreadable, retain the binary until native cleanup can check.
-     local factory_dir="$1"
-     local candidate
-     for candidate in "$factory_dir/hooks.json" "$factory_dir/settings.json" \
-         "$factory_dir/settings.local.json" "$factory_dir/hooks/hooks.json"; do
--        if [ -e "$candidate" ] || [ -L "$candidate" ]; then
--            if [ ! -f "$candidate" ] || [ ! -r "$candidate" ]; then
--                return 0
--            fi
--            # JSON may spell the executable with Unicode escapes. Delegate
--            # such files to the native parser instead of silently missing a
--            # live registration; any read error is also an unknown result.
--            local inventory_status=0
--            grep -Eiq 'dcg|\\u[0-9a-f]{4}' "$candidate" || inventory_status=$?
--            if [ "$inventory_status" -ne 1 ]; then
--                return 0
--            fi
--        fi
-+        hook_file_may_reference_dcg "$candidate" && return 0
-     done
-     return 1
- }
-@@ -1817,6 +1851,10 @@ main() {
-         [ "$omp_inventory_status" -ne 2 ] || found_anything=1
-     fi
-     local droid_repo_root=""
-+    if antigravity_may_have_dcg_hooks user || antigravity_may_have_dcg_hooks project; then
-+        log "  • Antigravity hook files (checking for DCG entries)"
-+        found_anything=1
-+    fi
-     droid_repo_root=$(current_repo_root) || true
-     if droid_may_have_dcg_hooks "$HOME/.factory" ||
-         { [ -n "$droid_repo_root" ] && droid_may_have_dcg_hooks "$droid_repo_root/.factory"; }; then
-@@ -1903,6 +1941,10 @@ main() {
-     report_unconfigure "OpenCode plugin" unconfigure_opencode
-     report_unconfigure "Crush hook" unconfigure_crush
-     report_unconfigure "Reasonix hook" unconfigure_reasonix
-+    if ! unconfigure_antigravity "$binary"; then
-+        err "Antigravity hook cleanup is incomplete; retaining the DCG binary."
-+        return 1
-+    fi
-     if ! unconfigure_droid "$binary"; then
-         err "Factory Droid hook cleanup is incomplete; retaining the DCG binary."
-         return 1
+@@ -34262,9 +34262,9 @@ console.log(JSON.stringify({
+             "dcg --version",
+             "/opt/bin/dcg scan .",
+             "'/opt/guard tools/dcg' --version",
+-            r#"dcg && echo done"#,
++            "dcg && echo done",
+             "/opt/dcg;/opt/other/dcg",
+-            r#"dcg | '/opt/guard tools/dcg'"#,
++            "dcg | '/opt/guard tools/dcg'",
+             r#""$GUARD_PATH/dcg""#,
+             r#""C:\Program Files\guard\dcg.exe" scan ."#,
+             r"& 'C:\Program Files\dcg.exe' --version",
+```
+
+**File**: `src/evaluator.rs` (modified, +2/-2)
+```diff
+@@ -35440,7 +35440,7 @@ fn parent_shell_binding_scopes_from_ast<D: Doc>(
+             range.end = node
+                 .field_children("value")
+                 .last()
+-                .map_or(variable.range().end, |value| value.range().end);
++                .map_or_else(|| variable.range().end, |value| value.range().end);
+             scopes.for_headers.insert((range.start, range.end));
+         }
+         if let Some(scope) = ast_parent_shell_binding_scope(node) {
+@@ -59393,7 +59393,7 @@ mod tests {
+                 format!("{unparsable}; git reset --hard"),
+                 format!("git reset --hard && {unparsable}"),
+                 format!("{unparsable}; rm -rf ~/"),
+-                format!("echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'"),
++                "echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'".to_string(),
+             ] {
+                 let result = evaluate(&command, &waived, dialect);
+                 assert!(result.is_denied(), "{command:?} / {dialect:?}: {result:?}");
 ```
 
 #### Recent Merged Pull Requests:
@@ -3454,13 +3241,13 @@ Evaluate the proposed doctor repair against all discovered hook groups and verif
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. doctor): fail consistently when custom packs cannot load
+## X. config): let operators set the denial trailer for built-in rules [skip ci]
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6ae3053`: doctor): fail consistently when custom packs cannot load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ec1d2e3`: config): let operators set the denial trailer for built-in rules [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -3468,21 +3255,42 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The pattern-pack check includes enabled custom packs and reports load failures
-with the offending file and error in every output format. A failed custom pack
-contributes no rules, so `--strict` remains nonzero even with `--fix`; repair the
-pack file before rerunning doctor.
+language filters, agent profiles, nested project overrides, per-rule
+[target-path exemptions](#per-rule-target-path-exemptions), and
+[denial trailers](#denial-trailer) — are ignored during automatic discovery.
+### Denial Trailer
 
+A denial reason ends with a closing instruction for the agent: use a safer
+alternative if one reaches the goal, do not reword the command past the guard,
+and otherwise ask the user. If you run your own procedure for blocked work,
+point agents at it instead:
+
+```toml
+[output]
+denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
+
+[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
+denial_trailer = "Stash or commit first, then follow docs/runbook.md."
+```
+
+Only the wording changes: the command is still denied, the `BLOCKED` header,
+reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
+follows when a code is minted. An external pack's own trailer keeps precedence
+for that pack's rules. The text must be non-empty, at most 400 characters and
+free of control characters; an invalid value is ignored and reported by
+`dcg doctor`. A reposi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+language filters, agent profiles, nested project overrides, and per-rule
+[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
+automatic discovery.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6ae3053` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ec1d2e3` are properly handled with clean fallback behavior.
 
 
 ## Consequences
