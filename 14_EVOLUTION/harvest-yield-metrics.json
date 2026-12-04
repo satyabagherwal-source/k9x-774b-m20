@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T11:49:44.420Z",
-  "total_cycles_completed": 15186,
-  "total_learnings_persisted": 15186,
-  "total_rules_promoted": 13236,
+  "last_updated": "2026-12-04T12:13:02.764Z",
+  "total_cycles_completed": 15188,
+  "total_learnings_persisted": 15188,
+  "total_rules_promoted": 13237,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:36:34.202Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:36:51.431Z",
-      "repository": "MariaDB/server",
-      "learningId": "learn-github-mariadb-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:36:51.801Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T12:12:51.202Z",
+      "repository": "laion/clap-htsat-fused",
+      "learningId": "learn-huggingface-laion-clap-htsat-fused",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T12:13:02.764Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

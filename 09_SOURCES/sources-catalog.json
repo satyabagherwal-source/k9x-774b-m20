@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "180ac4ef",
+    "sourceVersion": "90d96641",
     "license": "NOASSERTION",
-    "contentHash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
-    "lastHarvestedAt": "2026-12-03T19:26:39.036Z",
+    "contentHash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
+    "lastHarvestedAt": "2026-12-04T12:13:02.758Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -12535,8 +12535,8 @@
     "sourceUrl": "https://huggingface.co/laion/clap-htsat-fused",
     "sourceVersion": "hf-laion-clap-htsat-fused",
     "license": "Open-Source",
-    "contentHash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
-    "lastHarvestedAt": "2026-11-29T17:42:37.596Z",
+    "contentHash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
+    "lastHarvestedAt": "2026-12-04T12:12:51.195Z",
     "learningId": "learn-huggingface-laion-clap-htsat-fused"
   },
   "onehumanbeing-esp32-iphone-agent": {

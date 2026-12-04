@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T11:53:11.004Z",
+  "last_updated": "2026-12-04T12:13:10.492Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30309,
+  "total_items": 30312,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fa8cf3cbe393c6f799e0325379ba2a157bcb701469e7c2bfa710365f5f89790",
+      "content_hash": "d09c24f0dd2a70602cad7737e78aeabbcd63d2cf9658eb62c3813ae298250a2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T11:17:56.746Z"
+      "persisted_at": "2026-12-04T12:13:09.942Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "158394b877290610b2cdb18fa775fd9f3561b7e88383d05466490106f074a106",
+      "content_hash": "2e95c44975f90ec7c8c1e5e4912cae94b6455d86df6896d7746dcb4607cf074a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T11:17:57.012Z"
+      "persisted_at": "2026-12-04T12:13:10.196Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "372d101463d21019c45dbc58b4104fab5848e3147b6023e4ef21f543450773a7",
+      "content_hash": "f6b7f5ab37b893f68252d1de9d8789e92458fa77e821fcb0cadb2a3e3b25c27b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T11:17:57.251Z"
+      "persisted_at": "2026-12-04T12:13:10.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -213771,8 +213771,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "180ac4ef",
-      "content_hash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
+      "source_version": "90d96641",
+      "content_hash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213930,6 +213930,11 @@
           "number": 12084,
           "title": "improve metadata setting and updating",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12214,
+          "title": "BooleanBlock::from_expanded_blocks sets degree",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213937,7 +213942,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:26:38.746Z",
+      "verified_at": "2026-12-04T12:13:02.345Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213979,10 +213984,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "180ac4ef",
-      "content_hash": "6480eb0371a2e3d5d5fc853a1907d0446469a73381f87780b07a8457529b5003",
+      "source_version": "90d96641",
+      "content_hash": "57e15a3f75be38ad4e987b04e12b045a4e37caedf97b5260bdd44538d35be709",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T19:26:39.574Z"
+      "persisted_at": "2026-12-04T12:13:03.455Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213991,10 +213996,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "180ac4ef",
-      "content_hash": "11cd924e0934ed052664a64d2b08a3a4dde1a2c612032a48c7bbd6fe5f7e8dd2",
+      "source_version": "90d96641",
+      "content_hash": "6851f8b91bb4e36e1f2de03a41d0b4e2288e4e3ac8f461158f9dd8afbc195e11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:26:39.802Z"
+      "persisted_at": "2026-12-04T12:13:03.780Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -232382,7 +232387,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
+      "content_hash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "promoted_rules": [],
@@ -232391,7 +232396,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T17:42:37.316Z",
+      "verified_at": "2026-12-04T12:12:50.790Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232408,9 +232413,9 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "repository": "laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "f63ca8156fd4b6015d125a86c7d2f85a6b1b871af713bea7cb3104bf4f64a923",
+      "content_hash": "ec4bba44d14489e3de8268454a4e243cf9b5d9a9213a0d48623375c18abfb0de",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:42:37.848Z"
+      "persisted_at": "2026-12-04T12:12:51.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria",
@@ -232420,9 +232425,9 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "source_version": "HEAD",
-      "content_hash": "67024050e239597f6763ccc08925d1f1031da20b5b25c55c38b0dc42363d73cc",
+      "content_hash": "eb6af63b66372b46ce02b3b281dbc529cdb51ad859f46f9299d9d6f97433c5de",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:42:50.690Z"
+      "persisted_at": "2026-12-04T12:13:07.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -283385,9 +283390,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "91a8aec8f989d8b55c74679e8d297902b85b16485c07008a9409218ed7c0962e",
+      "content_hash": "9022da9ba5aa86fc6ea994481a21b9660ef2c7f924e03473cfd2b876240a86c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T19:26:45.054Z"
+      "persisted_at": "2026-12-04T12:13:08.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -283397,9 +283402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ce3a4b5b728d63cbd296e74bfe3f1c672c694e7cddc1e4e7b691872301d0186",
+      "content_hash": "abc88ec4d23fbf76e02c0e532dff56c34ea0cd402259f3815dce8b50b837178e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:26:45.283Z"
+      "persisted_at": "2026-12-04T12:13:08.587Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -410069,13 +410074,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3OU0-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2PAN-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cab6f4cf77aa7c985d1b9b679baf6eae80bf8a9e39ce1bd23ee61718db628f64",
+      "content_hash": "5176fa11addf395b3907ac317950ba899aa85edae0f5e68e760dbfd9e6b075c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T11:17:56.487Z"
+      "persisted_at": "2026-12-04T12:13:09.653Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -419918,6 +419923,44 @@
       "content_hash": "4d9c986a054b373e266ef0c76b866e11f630f1d11537a1eeb4ec90178018fe9a",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T11:51:00.573Z"
+    },
+    "rule-12214": {
+      "learning_id": "rule-12214",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12214,
+      "title": "BooleanBlock::from_expanded_blocks sets degree",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "90d96641",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T12:13:02.345Z"
+    },
+    "candidate_directive-booleanblock-from_expanded_blocks-sets-degree": {
+      "item_id": "candidate_directive-booleanblock-from_expanded_blocks-sets-degree",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2K8I-booleanblock-from_expanded_blocks-sets-degree.md",
+      "title": "BooleanBlock::from_expanded_blocks sets degree",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "90d96641",
+      "content_hash": "3608186e842c5cef9f667fd44a1fc1b0b80a20fb95456a0f948c82c809764d3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T12:13:03.097Z"
+    },
+    "candidate_directive-integer-booleanblock-from_expanded_blocks-sets-degree": {
+      "item_id": "candidate_directive-integer-booleanblock-from_expanded_blocks-sets-degree",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2NYE-integer-booleanblock-from_expanded_blocks-sets-degree.md",
+      "title": "integer): BooleanBlock::from_expanded_blocks sets degree",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06689443904f61ff1c47697faa6dda6e89bc3a3db65b1f6d17fc018971f977c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T12:13:07.916Z"
     }
   },
   "ai-builder-brain": {

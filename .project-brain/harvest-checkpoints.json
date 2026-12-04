@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T11:49:44.423Z",
+  "last_updated": "2026-12-04T12:13:02.768Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "de6953672a5abe745ca9fecfcb79979a040b1af4d1a4c773a92bbe1a08293f8f",
-      "verified_at": "2026-12-03T19:26:39.044Z",
+      "content_hash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
+      "verified_at": "2026-12-04T12:13:02.768Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:26:39.044Z"
+      "last_updated": "2026-12-04T12:13:02.768Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -18861,14 +18861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
-      "content_hash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
-      "verified_at": "2026-11-29T17:42:37.605Z",
+      "content_hash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
+      "verified_at": "2026-12-04T12:12:51.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T17:42:37.605Z"
+      "last_updated": "2026-12-04T12:12:51.205Z"
     },
     "onehumanbeing/esp32-iphone-agent": {
       "repository": "onehumanbeing/esp32-iphone-agent",

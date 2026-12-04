@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/laion/clap-htsat-fused",
   "source_version": "hf-laion-clap-htsat-fused",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T17:42:37.847Z",
+  "timestamp": "2026-12-04T12:12:51.516Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [laion/clap-htsat-fused](https://huggingface.co/laion/clap-htsat-fused) (Revision: `hf-laion-c`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T17:42:37.847Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T12:12:51.516Z`  
 > **Learning ID**: `learn-huggingface-laion-clap-htsat-fused`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/laion/clap-htsat-fused](https://huggingface.co/laion/clap-htsat-fused))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T17:42:36.870Z  
+> **Harvest Timestamp**: 2026-12-04T12:12:50.264Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: audio-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 7745515 downloads | 183 likes
+- **Stars / Engagement**: 8465146 downloads | 108 likes
 
 ---
 

@@ -4,22 +4,22 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "180ac4ef",
+  "source_version": "90d96641",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T19:26:39.319Z",
+  "timestamp": "2026-12-04T12:13:03.096Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `180ac4ef`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T19:26:39.319Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `90d96641`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T12:13:03.096Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `180ac4ef`)
+- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `90d96641`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:26:37.638Z  
+> **Harvest Timestamp**: 2026-12-04T12:13:01.181Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1962,1020 +1962,158 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `180ac4ef` (2026-12-03)
-**Commit Message**: fix(gpu): improve metadata setting and updating (#4211)
+### Incident Patch 1: `0b670d6c` (2026-12-04)
+**Commit Message**: fix(integer): BooleanBlock::from_expanded_blocks sets degree (#4222)
 
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/bitwise_ops.h` (modified, +2/-5)
+FheBool::from_expanded_blocks did set the degree after taking a block
+to = 1 as it should be for a bool
+but the BooleanBlock type did not have this, so as FheBool depends on
+BooleanBlock, we move the degree = 1 to the BooleanBlock code
+
+**File**: `tfhe/src/high_level_api/utils.rs` (modified, +1/-10)
 ```diff
-@@ -189,15 +189,12 @@ template <typename Torus> struct boolean_bitnot_buffer {
-     unchecked = is_unchecked;
-     this->params = params;
- 
--    auto message_modulus = params.message_modulus;
+@@ -183,16 +183,7 @@ impl Expandable for FheBool {
+                 ))
+             }
+             DataKind::Boolean => {
+-                let [block] = <[Ciphertext; 1]>::try_from(blocks).map_err(|blocks| {
+-                    crate::error!(
+-                        "Tried to expand a FheBool while {} blocks are stored in this slot",
+-                        blocks.len(),
+-                    )
+-                })?;
 -
-     if (!unchecked) {
-       message_extract_lut =
-           new int_radix_lut<Torus>(streams, params, 1, lwe_ciphertext_count,
-                                    gpu_memory_allocated, size_tracker);
--      auto lut_f_message_extract = [message_modulus](Torus x) -> Torus {
--        return x % message_modulus;
--      };
-+      // Boolean value: extract the bit modulo 2
-+      auto lut_f_message_extract = [](Torus x) -> Torus { return x % 2; };
+-                let mut boolean_block = BooleanBlock::new_unchecked(block);
+-                // We know the value is a boolean one (via the data kind)
+-                boolean_block.0.degree = crate::shortint::ciphertext::Degree::new(1);
++                let boolean_block = BooleanBlock::from_expanded_blocks(blocks, kind)?;
  
-       auto active_streams =
-           streams.active_gpu_subset(lwe_ciphertext_count, params.pbs_type());
+                 // The expander will be responsible for setting the correct tag and metadata
+                 Ok(Self::new(
 ```
 
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/bitwise_ops.cuh` (modified, +3/-1)
+**File**: `tfhe/src/integer/ciphertext/compressed_ciphertext_list.rs` (modified, +2/-0)
 ```diff
-@@ -209,9 +209,11 @@ __host__ void host_boolean_bitnot(CudaStreams streams,
-                                   CudaRadixCiphertextFFI *lwe_array,
-                                   boolean_bitnot_buffer<Torus> *mem_ptr,
-                                   void *const *bsks, KSTorus *const *ksks) {
-+  // A boolean block encodes its value modulo 2: like the CPU, clean it as soon
-+  // as its degree reaches 2 (not the parameters' message modulus)
-   bool carries_empty = true;
-   for (size_t i = 0; i < lwe_array->num_radix_blocks; ++i) {
--    if (lwe_array->degrees[i] >= mem_ptr->params.message_modulus) {
-+    if (lwe_array->degrees[i] >= 2) {
-       carries_empty = false;
-       break;
+@@ -261,6 +261,7 @@ mod tests {
+     use crate::core_crypto::entities::compressed_modulus_switched_glwe_ciphertext::CompressedModulusSwitchedGlweCiphertext;
+     use crate::core_crypto::prelude::{CiphertextModulusLog, NonZeroLweCiphertextCount};
+     use crate::integer::gen_keys;
++    use crate::shortint::ciphertext::Degree;
+     use crate::shortint::parameters::test_params::{
+         TEST_COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+         TEST_COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+@@ -527,6 +528,7 @@ mod tests {
+                         let decompressed = compressed.get(i, &decompression_key).unwrap().unwrap();
+                         let decrypted = cks.decrypt_bool(&decompressed);
+                         assert_eq!(decrypted, *message);
++                        assert_eq!(decompressed.0.degree, Degree::new(1));
+                     }
+                 }
+ 
+```
+
+**File**: `tfhe/src/integer/ciphertext/utils.rs` (modified, +14/-1)
+```diff
+@@ -1,5 +1,6 @@
+ use super::{BooleanBlock, IntegerRadixCiphertext};
+ use crate::integer::backward_compatibility::ciphertext::DataKindVersions;
++use crate::shortint::ciphertext::Degree;
+ use crate::shortint::{Ciphertext, MessageModulus};
+ use serde::{Deserialize, Serialize};
+ use std::num::NonZeroUsize;
+@@ -203,7 +204,19 @@ impl Expandable for BooleanBlock {
+             DataKind::Signed(_) => Err(crate::Error::new(
+                 "Tried to expand a boolean block while a signed radix was stored".to_string(),
+             )),
+-            DataKind::Boolean => Ok(Self::new_unchecked(blocks[0].clone())),
++            DataKind::Boolean => {
++                let [block] = <[Ciphertext; 1]>::try_from(blocks).map_err(|blocks| {
++                    crate::error!(
++                        "Tried to expand a boolean block while {} blocks are stored in this slot",
++                        blocks.len(),
++                    )
++                })?;
++
++                let mut boolean_block = Self::new_unchecked(block);
++                // We know the value is a boolean one (via the data kind)
++                boolean_block.0.degree = Degree::new(1);
++                Ok(boolean_block)
++            }
+             DataKind::String { .. } => Err(crate::Error::new(
+                 "Tried to expand a boolean block while a string is stored".to_string(),
+             )),
+```
+
+**File**: `tfhe/src/integer/noise_squashing/tests.rs` (modified, +3/-3)
+```diff
+@@ -206,8 +206,7 @@ fn test_noise_squashing_rejects_unpackable_inputs() {
+         let squashed = nsk.squash_boolean_block_noise(&sks, &b).unwrap();
+         assert!(nspk.decrypt_bool(&squashed).unwrap());
      }
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +10/-17)
-```diff
-@@ -147,29 +147,22 @@ __host__ void host_unchecked_sub_with_correcting_term(
-   dim3 grid(num_blocks, 1, 1);
-   dim3 thds(num_threads, 1, 1);
- 
-+  // The kernel adds the same correcting term z to every block and borrows
-+  // nothing from the next one, like the CPU's per-block unchecked_sub (block
-+  // < message_modulus means the block borrows). z is computed from a fixed
-+  // rhs degree, so the output degree is the lhs degree plus that same z.
-+  const uint32_t rhs_degree_for_z = message_modulus - 1;
-+  const uint64_t z =
-+      std::max<uint64_t>(CEIL_DIV(rhs_degree_for_z, message_modulus), 1) *
-+      message_modulus;
-   unchecked_sub_with_correcting_term<T><<<grid, thds, 0, stream>>>(
-       (T *)output->ptr, (T *)input_1->ptr, (T *)input_2->ptr, num_entries,
--      lwe_size, message_modulus, carry_modulus, message_modulus - 1);
-+      lwe_size, message_modulus, carry_modulus, rhs_degree_for_z);
-   check_cuda_error(cudaGetLastError());
--  uint8_t zb = 0;
-   for (uint i = 0; i < num_radix_blocks; i++) {
--    auto input_2_degree = input_2->degrees[i];
--
--    // input_2_degree contains the input burrow degree + current degree
--    if (zb != 0) {
--      input_2_degree += static_cast<uint64_t>(zb);
--    }
--    // If input_2_degree is 7, and message_modulus = 4
--    // Then z, the correcting term: ceil(7 / 4) * 4 = 2 * 4 = 8
--    T z = std::max(static_cast<T>(1),
--                   static_cast<T>(CEIL_DIV(input_2_degree, message_modulus))) *
--          message_modulus;
--
--    // The correcting term is applied here
--    output->degrees[i] = input_1->degrees[i] + z - static_cast<uint64_t>(zb);
-+    output->degrees[i] = input_1->degrees[i] + z;
-     output->noise_levels[i] =
-         input_1->noise_levels[i] + input_2->noise_levels[i];
--    zb = z / message_modulus;
-     CHECK_NOISE_LEVEL(output->noise_levels[i], message_modulus, carry_modulus);
-   }
- }
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/negation.cuh` (modified, +22/-21)
-```diff
-@@ -17,30 +17,30 @@
- #include <string>
- #include <vector>
- 
--/** @brief Negates the blocks of a radix-ciphertext, adding a correcting term
-- * to each block so that the result stays positive.
-+/** @brief Negates consecutive blocks of a radix-ciphertext that share the
-+ * correcting term z, added to each block so that the result stays positive.
-  * @param output destination blocks
-  * @param input input blocks
-  * @param num_blocks number of blocks to negate
-  * @param lwe_dimension LWE dimension of the blocks
-  * @param message_modulus message modulus of the blocks
-  * @param delta encoding scaling factor
-+ * @param z correcting term (z = ceil(degree / 2^p) * 2^p, computed on the host)
-+ * @param first_zb z/B of the block before the first one (0 for the first block
-+ * of the radix)
-  */
- template <typename Torus>
- static __global__ void
- device_negation(Torus *output, Torus const *input, int32_t num_blocks,
-                 uint64_t lwe_dimension, uint64_t message_modulus,
--                uint64_t delta) {
-+                uint64_t delta, uint64_t z, uint64_t first_zb) {
-   int tid = blockIdx.x * blockDim.x + threadIdx.x;
-   if (tid < lwe_dimension + 1) {
-     bool is_body = (tid == lwe_dimension);
- 
--    // z = ceil( degree / 2^p ) * 2^p
--    uint64_t z = (2 * message_modulus - 1) / message_modulus;
--    z *= message_modulus;
--
-     // (0,Delta*z) - ct
--    output[tid] = (is_body ? z * delta - input[tid] : -input[tid]);
-+    output[tid] =
-+        (is_body ? z * delta - (input[tid] + first_zb * delta) : -input[tid]);
- 
-     for (int radix_block_id = 1; radix_block_id < num_blocks;
-          radix_block_id++) {
-@@ -139,25 +139,26 @@ __host__ void host_negation_with_correcting_term(
-   // this
-   uint64_t delta = ((uint64_t)1 << 63) / (message_modulus * carry_modulus);
- 
-+  // All the blocks share a single z so they are negated in one launch: the
-+  // smallest multiple of B such that z >= degree_0 and z >= degree_i + z/B
-+  // for the other blocks
-+  uint64_t first_degree = lwe_array_in->degrees[0];
-+  uint64_t max_degree = 0;
-+  for (uint32_t i = 1; i < num_radix_blocks; i++)
-+    max_degree = std::max(max_degree, lwe_array_in->degrees[i]);
-+  uint64_t z = message_modulus;
-+  while (z < first_degree || z < max_degree + z / message_modulus)
-+    z += message_modulus;
-+
-   device_negation<Torus><<<grid, thds, 0, streams.stream(0)>>>(
-       static_cast<Torus *>(lwe_array_out->ptr),
-       static_cast<Torus *>(lwe_array_in->ptr), num_radix_blocks, lwe_dimension,
--      message_modulus, delta);
-+      message_modulus, delta, z, 0);
-   check_cuda_error(cudaGetLastError());
- 
--  uint8_t zb = 0;
-+  uint64_t zb = 0;
-   for (uint i = 0; i < lwe_array_out->num_radix_blocks; i++) {
--    auto input_degree = lwe_array_in->degrees[i];
--
--    if (zb != 0) {
--      input_degree += static_cast<uint64_t>(zb);
--    }
--    Torus z =
--        std::max(static_cast<Torus>(1),
--                 static_cast<Torus>(ceil(input_degree / message_modulus))) *
--        message_modulus;
--
--    lwe_array_out->degrees[i] = z - static_cast<uint64_t>(zb);
-+    lwe_array_out->degrees[i] = z - zb;
-     lwe_array_out->noise_levels[i] = lwe_array_in->noise_levels[i];
-     CHECK_NOISE_LEVEL(lwe_array_out->noise_levels[i], message_modulus,
-                       carry_modulus);
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/scalar_addition.cuh` (modified, +6/-0)
-```diff
-@@ -134,5 +134,11 @@ __host__ void host_scalar_subtraction_inplace(
-           (Torus *)lwe_array->ptr, scalar_input, input_lwe_ciphertext_count,
-           lwe_dimension, delta);
-   check_cuda_error(cudaGetLastError());
-+  // Raw subtraction without correcting term: the result may wrap into the
-+  // padding bit, so set the worst case degree as host_subtraction does. The
-+  // scalar is a plaintext, so the noise level is unchanged.
-+  for (uint32_t i = 0; i < input_lwe_ciphertext_count; i++) {
-+    lwe_array->degrees[i] = carry_modulus * message_modulus * 2 - 1;
-+  }
- }
- #endif
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/bitwise_op.rs` (modified, +12/-0)
-```diff
-@@ -33,6 +33,12 @@ impl CudaServerKey {
-         ct: &mut T,
-         streams: &CudaStreams,
-     ) {
-+        // The backend computes (message_modulus - 1) - x and labels every block with degree
-+        // message_modulus - 1: a block with carries would wrap into the padding bit
-+        assert!(
-+            ct.block_carries_are_empty(),
-+            "unchecked_bitnot needs blocks without carries (degree < message modulus)"
-+        );
-         unsafe {
-             cuda_backend_unchecked_bitnot_assign(
-                 streams,
-@@ -326,6 +332,12 @@ impl CudaServerKey {
-         ct: &mut CudaBooleanBlock,
-         streams: &CudaStreams,
-     ) {
-+        // The backend computes 1 - x and labels the block with degree 1: a block of degree 2 or
-+        // more would wrap into the padding bit
-+        assert!(
-+            ct.0.ciphertext.info.blocks[0].degree.get() <= 1,
-+            "unchecked_boolean_bitnot needs a boolean block of degree <= 1"
-+        );
-         self.cuda_boolean_bitnot_assign(ct, true, streams);
-     }
- 
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_bitwise_op.rs` (modified, +27/-0)
-```diff
-@@ -89,3 +89,30 @@ where
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitxor);
-     legacy_default_bitxor_test(param, executor);
- }
-+
-+/// A boolean block of degree 2 or 3 (e.g. the sum of two booleans) must be cleaned (bit
-+/// extracted modulo 2) before the NOT, like on the CPU; it used to keep the padding bit set.
-+#[test]
-+fn test_gpu_integer_boolean_bitnot_degree_2() {
-+    use crate::core_crypto::gpu::vec::GpuIndex;
-+    use crate::core_crypto::gpu::CudaStreams;
-+    use crate::integer::gpu::ciphertext::boolean_value::CudaBooleanBlock;
-+    use crate::integer::gpu::gen_keys_gpu;
-+
-+    let streams = CudaStreams::new_single_gpu(GpuIndex::new(0));
-+    let (cks, sks) = gen_keys_gpu(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128, &streams);
-+    for (a, b) in [(true, true), (true, false), (false, false)] {
-+        let d_a = CudaBooleanBlock::from_boolean_block(&cks.encrypt_bool(a), &streams);
-+        let d_b = CudaBooleanBlock::from_boolean_block(&cks.encrypt_bool(b), &streams);
-+        let sum = sks.unchecked_add(&d_a.0, &d_b.0, &streams);
-+        // Degree 2: built directly, `from_cuda_radix_ciphertext` asserts degree <= 1
-+        let dirty = CudaBooleanBlock(sum);
-+        let result = sks
-+            .boolean_bitnot(&dirty, &streams)
-+            .to_boolean_block(&streams)
-+            .0;
-+        let expected = u64::from((u8::from(a) + u8::from(b)) % 2 == 0);
-+        assert_eq!(cks.key.decrypt_message_and_carry(&result), expected);
-+        assert_eq!(result.degree.get(), 1);
-+    }
-+}
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_neg.rs` (modified, +51/-0)
-```diff
-@@ -37,3 +37,54 @@ fn integer_overflowing_neg(param: impl Into<TestParameters>) {
-     executor.setup_with_client_key(ctx.client_key());
-     default_overflowing_neg_test(&ctx, executor);
- }
-+
-+/// GPU negation of blocks whose degree exceeds the message modulus (the CPU's correcting term z
-+/// grows to ceil(degree / B) * B there) gives the CPU's value and degrees.
-+#[test]
-+fn test_gpu_integer_unchecked_neg_high_degree() {
-+    use crate::core_crypto::gpu::vec::GpuIndex;
-+    use crate::core_crypto::gpu::CudaStreams;
-+    use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
-+    use crate::integer::gpu::gen_keys_gpu;
-+    use crate::integer::{RadixCiphertext, ServerKey};
-+
-+    const NUM_BLOCKS: usize = 4;
-+    let streams = CudaStreams::new_single_gpu(GpuIndex::new(0));
-+    let (cks, sks) = gen_keys_gpu(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128, &streams);
-+    let cpu_sks = ServerKey::new_radix_server_key(&cks);
-+    let modulus = 1u64 << (2 * NUM_BLOCKS);
-+    // Value of the radix including the carries
-+    let value = |c: &RadixCiphertext| {
-+        c.blocks.iter().rev().fold(0u64, |acc, b| {
-+            (acc * 4 + cks.key.decrypt_message_and_carry(b)) % modulus
-+        })
-+    };
-+    for values in [
-+        vec![255u64, 255],
-+        vec![200, 77, 13],
-+        vec![255, 255, 255],
-+        vec![0, 0, 0],
-+    ] {
-+        // Unchecked sums: block degrees 6 and 9
-+        let cts: Vec<RadixCiphertext> = values
-+            .iter()
-+            .map(|&v| cks.encrypt_radix(v, NUM_BLOCKS))
-+            .collect();
-+        let mut input = cts[0].clone();
-+        for ct in &cts[1..] {
-+            cpu_sks.unchecked_add_assign(&mut input, ct);
-+        }
-+        assert!(input.blocks.iter().all(|b| b.degree.get() >= 6));
-+        let expected = (modulus - values.iter().sum::<u64>() % modulus) % modulus;
-+
-+        let cpu = cpu_sks.unchecked_neg(&input);
-+        let d_input = CudaUnsignedRadixCiphertext::from_radix_ciphertext(&input, &streams);
-+        let gpu = sks
-+            .unchecked_neg(&d_input, &streams)
-+            .to_radix_ciphertext(&streams);
-+        assert_eq!(value(&cpu), expected, "CPU {values:?}");
-+        assert_eq!(value(&gpu), expected, "GPU {values:?}");
-+        let degrees = |c: &RadixCiphertext| c.blocks.iter().map(|b| b.degree).collect::<Vec<_>>();
-+        assert_eq!(degrees(&gpu), degrees(&cpu), "degrees {values:?}");
-+    }
-+}
+-    // BooleanBlock from a list expanded without key keeps the degree of the list blocks
+-    // (message_modulus - 1) while holding a value in {0, 1}, it must be accepted
++    // BooleanBlock from a list expanded without key has degree 1 and must be accepted
+     {
+         use crate::integer::ciphertext::CompactCiphertextList;
+         use crate::integer::{BooleanBlock, CompactPublicKey};
+@@ -220,7 +219,8 @@ fn test_noise_squashing_rejects_unpackable_inputs() {
+         let expander = list.expand_without_key().unwrap();
+         for (i, expected) in [false, true].into_iter().enumerate() {
+             let b: BooleanBlock = expander.get(i).unwrap().unwrap();
+-            assert!(b.0.degree.get() > 1 && b.0.carry_is_empty());
++            assert_eq!(b.0.degree.get(), 1);
++            assert!(b.0.carry_is_empty());
+             let squashed = nsk.squash_boolean_block_noise(&sks, &b).unwrap();
+             assert_eq!(nspk.decrypt_bool(&squashed).unwrap(), expected);
+         }
 ```
 
 ---
 
-### Incident Patch 2: `3b059b0a` (2026-12-03)
-**Commit Message**: fix(gpu): clean noisy inputs in default comparisons (#4308)
+### Incident Patch 2: `e86e8292` (2026-12-04)
+**Commit Message**: fix(gpu): remove the shifts by the full torus width in 128-bit list compression (#4226)
 
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/comparison.h` (modified, +3/-1)
+**File**: `backends/tfhe-cuda-backend/cuda/src/crypto/torus.cuh` (modified, +7/-0)
 ```diff
-@@ -645,7 +645,9 @@ template <typename Torus> struct int_comparison_buffer {
-         // group (at the simulator position for the last group). The comparison
-         // only applies this LUT to the first n_groups blocks, the other
-         // indexes are set to 0: the LUT can no longer be used for the generic
--        // borrow propagation.
-+        // borrow propagation. When the last block starts a group, the last
-+        // slot is not used: the simulator of the last block is a trivial 1 (see
-+        // host_compute_reduced_pgns_and_carries_for_comparison).
-         auto group_pos = [=](uint32_t g) -> uint32_t {
-           return (g + 1 < n_groups) ? (g + 1) * group_size - 1
-                                     : num_radix_blocks - 2;
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/comparison.cuh` (modified, +48/-18)
-```diff
-@@ -726,6 +726,18 @@ __host__ void host_difference_check(
- /// cumulative-sum blocks, bootstrap them in a single batch, and reuse the
- /// existing group-carry resolvers. This matches the CPU implementation.
- ///
-+/// When the last block starts a group (no block of its group lies below it),
-+/// its simulator is a trivial 1, as in the full path
-+/// (device_radix_split_simulators_and_grouping_pgns), and only the
-+/// `num_groups - 1` group totals are bootstrapped:
-+///
-+///   n = 13, group_size = 4:  [0 1 2 3] [4 5 6 7] [8 9 10 11] [12]
-+///                                  ^         ^          ^      ^
-+///                            group totals (bootstrapped)      trivial 1
-+///
-+/// Block n-2 then is the previous group's total, encoded for the group-carry
-+/// resolver (shifted by its sequential inner index), not a simulator.
-+///
- /// @param block_states each block has a previously computed state (borrow,
- /// carry, etc.)
- /// @param mem borrow-propagation memory (cumulative sums, group PGNs,
-@@ -751,39 +763,57 @@ __host__ void host_compute_reduced_pgns_and_carries_for_comparison(
-       streams.stream(0), streams.gpu_index(0), propagation_cum_sums,
-       block_states, num_radix_blocks, group_size);
- 
--  // Gather the G cumulative-sum blocks the comparison actually needs into
-+  // The simulator of the last block comes from block num_radix_blocks-2 only
-+  // when that block is in the same group (see the function header).
-+  bool last_block_starts_group = (num_radix_blocks - 1) % group_size == 0;
-+  uint32_t num_slots = last_block_starts_group ? num_groups - 1 : num_groups;
-+
-+  // Gather the cumulative-sum blocks the comparison actually needs into
-   // grouping_pgns: slots [0, num_groups-1) are the group totals (last block of
--  // each propagating group); the final slot is the source of the last
--  // simulator (block num_radix_blocks-2). The gather order must match the
-+  // each propagating group); the final slot, when used, is the source of the
-+  // last simulator (block num_radix_blocks-2). The gather order must match the
-   // reduced LUT-index / corrector maps installed at scratch time.
-   for (uint32_t g = 0; g + 1 < num_groups; g++) {
-     uint32_t src = (g + 1) * group_size - 1;
-     copy_radix_ciphertext_slice_async<Torus>(
-         streams.stream(0), streams.gpu_index(0), grouping_pgns, g, g + 1,
-         propagation_cum_sums, src, src + 1);
-   }
--  copy_radix_ciphertext_slice_async<Torus>(
--      streams.stream(0), streams.gpu_index(0), grouping_pgns, num_groups - 1,
--      num_groups, propagation_cum_sums, num_radix_blocks - 2,
--      num_radix_blocks - 1);
-+  if (!last_block_starts_group) {
-+    copy_radix_ciphertext_slice_async<Torus>(
-+        streams.stream(0), streams.gpu_index(0), grouping_pgns, num_groups - 1,
-+        num_groups, propagation_cum_sums, num_radix_blocks - 2,
-+        num_radix_blocks - 1);
+@@ -133,6 +133,13 @@ template <typename T>
+ __device__ __forceinline__ void modulus_switch(const T input, T &output,
+                                                uint32_t log_modulus) {
+   constexpr uint32_t BITS = sizeof(T) * 8;
++  // When log_modulus == BITS, the output is the input, as in the CPU
++  // implementation. The shifts below are defined in C++ only when
++  // log_modulus < BITS.
++  if (log_modulus == BITS) {
++    output = input;
++    return;
 +  }
- 
--  // Single G-block bootstrap. The reduced LUT-index map (installed at scratch)
--  // selects, per slot, the same LUT the full path applies at that position.
-+  // Single bootstrap of the slots. The reduced LUT-index map (installed at
-+  // scratch) selects, per slot, the same LUT the full path applies at that
-+  // position.
-   integer_radix_apply_univariate_lookup_table<Torus>(
-       streams, grouping_pgns, grouping_pgns, bsks, ksks,
--      mem->luts_array_second_step, num_groups);
-+      mem->luts_array_second_step, num_slots);
- 
-   // Reduced negacyclic corrector map (installed at scratch).
-   host_scalar_addition_inplace<Torus>(
-       streams, grouping_pgns, mem->scalar_array_cum_sum,
--      mem->h_scalar_array_cum_sum, num_groups, message_modulus, carry_modulus);
--
--  // Move the last simulator into simulators[n-1] for the overflow combine;
--  // grouping_pgns[0 .. num_groups-2] stay in place for the resolvers (which
--  // never read the final slot).
--  copy_radix_ciphertext_slice_async<Torus>(
--      streams.stream(0), streams.gpu_index(0), simulators, num_radix_blocks - 1,
--      num_radix_blocks, grouping_pgns, num_groups - 1, num_groups);
-+      mem->h_scalar_array_cum_sum, num_slots, message_modulus, carry_modulus);
-+
-+  // Set simulators[n-1] for the overflow combine; grouping_pgns[0 ..
-+  // num_groups-2] stay in place for the resolvers (which never read the final
-+  // slot).
-+  if (last_block_starts_group) {
-+    CudaRadixCiphertextFFI last_simulator;
-+    as_radix_ciphertext_slice<Torus>(&last_simulator, simulators,
-+                                     num_radix_blocks - 1, num_radix_blocks);
-+    set_single_scalar_trivial_radix_ciphertext_async<Torus>(
-+        streams.stream(0), streams.gpu_index(0), &last_simulator, 1,
-+        message_modulus, carry_modulus);
-+  } else {
-+    copy_radix_ciphertext_slice_async<Torus>(
-+        streams.stream(0), streams.gpu_index(0), simulators,
-+        num_radix_blocks - 1, num_radix_blocks, grouping_pgns, num_groups - 1,
-+        num_groups);
-+  }
- 
-   // Group-carry resolution: reused verbatim from the full p
+   output = input + (((T)1) << (BITS - log_modulus - 1));
+   output >>= (BITS - log_modulus);
+ }
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/comparison.rs` (modified, +10/-34)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/compression/compression.cuh` (modified, +4/-1)
 ```diff
-@@ -150,10 +150,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
+@@ -298,7 +298,10 @@ __global__ void extract(Torus *glwe_array_out, Torus const *array_in,
+   auto i = threadIdx.x + blockIdx.x * blockDim.x;
+   if (i < initial_out_len) {
+     // Unpack
+-    Torus mask = ((Torus)1 << log_modulus) - 1;
++    // The mask has log_modulus low bits set. This form has a shift amount of
++    // 0 when log_modulus == nbits. A left shift of 1 by nbits is not defined
++    // in C++.
++    Torus mask = ~static_cast<Torus>(0) >> (nbits - log_modulus);
+     auto start = i * log_modulus;
+     auto end = (i + 1) * log_modulus;
  
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -206,12 +203,12 @@ impl CudaServerKey {
-             self.carry_modulus,
-         );
-         // Dirty operands are duplicated then propagated; the copies stay alive until the end
--        let lhs_copy = if ct_left.block_carries_are_empty() {
-+        let lhs_copy = if ct_left.is_clean() {
-             0
-         } else {
-             self.get_ciphertext_size_on_gpu(ct_left)
-         };
--        let rhs_copy = if ct_right.block_carries_are_empty() {
-+        let rhs_copy = if ct_right.is_clean() {
-             0
-         } else {
-             self.get_ciphertext_size_on_gpu(ct_right)
-@@ -303,10 +300,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -401,10 +395,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -477,10 +468,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -565,10 +553,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -653,10 +638,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -836,10 +818,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -870,10 +849,7 @@ impl CudaServerKey {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +2/-183)
-```diff
-@@ -2,7 +2,7 @@
- //!
- //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
- //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
--//! `test_shift`, `test_rotate`, `test_comparison`, `test_bitwise_op` and
-+//! `test_shift`, `test_rotate`, `test_bitwise_op` and
- //! `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise level.
- //!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
-@@ -12,8 +12,6 @@
- //!
- //! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
- //! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
--use crate::core_crypto::prelude::SignedNumeric;
--use crate::integer::block_decomposition::{DecomposableInto, RecomposableSignedInteger};
- use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_signed::{
-@@ -24,11 +22,9 @@ use crate::integer::server_key::radix_parallel::tests_unsigned::{
-     nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
-     NB_CTXT,
- };
--use crate::integer::{BooleanBlock, RadixCiphertext, RadixClientKey, SignedRadixCiphertext};
-+use crate::integer::{RadixCiphertext, RadixClientKey, SignedRadixCiphertext};
- use crate::shortint::parameters::*;
--use rand::distributions::Standard;
- use rand::prelude::*;
--use rand_distr::num_traits::WrappingAdd;
- use std::sync::Arc;
- 
- pub(crate) fn legacy_signed_default_scalar_left_shift_test<P, T>(param: P, mut executor: T)
-@@ -297,183 +293,6 @@ where
-     }
- }
- 
--/// Function to test a "default" comparison server_key function for signed inputs.
--///
--/// This calls the `server_key_method` with non-fresh ciphertexts,
--/// that is ciphertexts that have non-zero carries, and compares that the result is
--/// the same as the one of`clear_fn`.
--pub(crate) fn legacy_signed_default_comparison_test<P, T, ClearF, Scalar>(
--    param: P,
--    num_test: usize,
--    mut executor: T,
--    clear_fn: ClearF,
--) where
--    P: Into<TestParameters>,
--    Scalar: SignedNumeric
--        + RecomposableSignedInteger
--        + DecomposableInto<u64>
--        + WrappingAdd
--        + From<bool>,
--    T: for<'a> FunctionExecutor<
--        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
--        BooleanBlock,
--    >,
--    ClearF: Fn(Scalar, Scalar) -> Scalar,
--    Standard: Distribution<Scalar>,
--{
--    let (cks, sks) = KEY_CACHE.get_from_params(param);
--    let num_block = Scalar::BITS.div_ceil(cks.parameters().message_modulus().0.ilog2() as usize);
--    assert_eq!(
--        Scalar::BITS as u32 % cks.parameters().message_modulus().0.ilog2(),
--        0,
--        "bit width must be a multiple of number of bit in a block"
--    );
--    let sks = Arc::new(sks);
--    let cks = RadixClientKey::from((cks, num_block));
--
--    let mut rng = rand::thread_rng();
--
--    executor.setup(&cks, sks.clone());
--
--    for _ in 0..num_test {
--        let mut clear_0 = rng.gen::<Scalar>();
--        let mut clear_1 = rng.gen::<Scalar>();
--        let mut ct_0 = cks.encrypt_signed(clear_0);
--        let mut ct_1 = cks.encrypt_signed(clear_1);
--
--        // Raise the degree, so as to ensure worst case path in operations
--        while ct_0.block_carries_are_empty() {
--            let clear_2 = rng.gen::<Scalar>();
--            let ct_2 = cks.encrypt_signed(clear_2);
--            sks.unchecked_add_assign(&mut ct_0, &ct_2);
--            clear_0 = clear_0.wrapping_add(&clear_2);
--        }
--
--        while ct_1.block_carries_are_empty() {
--            let clear_2 = rng.gen::<Scalar>();
--            let ct_2 = cks.encrypt_signed(clear_2);
--            sks.unchecked_add_assign(&mut ct_1, &ct_2);
--            clear_1 = clear_1.wrapping_add(&clear_2);
--        }
--
--        // Sanity decryption checks
--        {
--            let a: Scalar = cks.decrypt_signed(&ct_0);
--            assert_eq!(a, clear_0);
--
--            let b: Scalar = cks.decrypt_signed(&ct_1);
--            assert_eq!(b, clear_1);
--        }
--
--        assert!(!ct_0.block_carries_are_empty());
--        assert!(!ct_1.block_carries_are_empty());
--        let encrypted_result = executor.execute((&ct_0, &ct_1));
--
--        // Sanity decryption checks
--        {
--            let a: Scalar = cks.decrypt_signed(&ct_0);
--            assert_eq!(a, clear_0);
--
--            let b: Scalar = cks.decrypt_signed(&ct_1);
--            assert_eq!(b, clear_1);
--        }
--
--        let decrypted_result: Scalar = cks.decrypt_bool(&encrypted_result).into();
--
--        let expected_result = clear_fn(clear_0, clear_1);
--        assert_eq!(decrypted_result, expected_result);
--    }
--}
--
--/// Function to test a "default" `min`/`max` server_key function for signed inputs.
--///
--/// This calls the `server_key_method` with non-fresh ciphertexts,
--/// that is ciphertexts that h
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_comparison.rs` (modified, +23/-23)
-```diff
-@@ -1,12 +1,11 @@
--use super::legacy_default_tests::{
--    legacy_signed_default_comparison_test, legacy_signed_default_minmax_test,
--};
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_signed::test_comparison::{
--    test_signed_unchecked_function, test_signed_unchecked_minmax,
-+    signed_default_max_test, signed_default_min_test, test_signed_unchecked_function,
-+    test_signed_unchecked_minmax,
- };
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -18,7 +17,8 @@ use crate::shortint::parameters::*;
- /// - $comparison_name
- ///
- /// So, for example, for the `gt` comparison fn, this macro will generate the tests for
--/// the 2 variants described above
-+/// the 2 variants described above. The unchecked variant is tested on `$clear_type`, the
-+/// default one on the radix test harness, which picks the widths.
- macro_rules! define_gpu_signed_comparison_test_functions {
-     ($comparison_name:ident, $clear_type:ty) => {
-         ::paste::paste!{
-@@ -33,15 +33,11 @@ macro_rules! define_gpu_signed_comparison_test_functions {
-                 )
-             }
- 
--            fn [<integer_signed_default_ $comparison_name _ $clear_type>]<P>(param: P) where P: Into<TestParameters> {
--                let num_tests = 1;
--                let executor = GpuFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
--                legacy_signed_default_comparison_test(
--                    param,
--                    num_tests,
--                    executor,
--                    |lhs, rhs| <i8>::from(<i8>::$comparison_name(&lhs, &rhs) as i8),
--                )
-+            fn [<integer_signed_default_ $comparison_name>]<P>(param: P) where P: Into<TestParameters> {
-+                let ctx = TestContext::from_env(param);
-+                let mut executor = GpuFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
-+                executor.setup_with_client_key(ctx.client_key());
-+                crate::integer::server_key::radix_parallel::tests_signed::test_comparison::[<signed_default_ $comparison_name _test>](&ctx, executor);
-             }
- 
- 
-@@ -50,7 +46,7 @@ macro_rules! define_gpu_signed_comparison_test_functions {
-                 PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             });
--            create_gpu_parameterized_test!([<integer_signed_default_ $comparison_name _ $clear_type>]{
-+            create_gpu_parameterized_test!([<integer_signed_default_ $comparison_name>]{
-                 PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             });
-@@ -74,20 +70,24 @@ where
-     test_signed_unchecked_minmax(params, 2, executor, std::cmp::max::<i128>)
- }
- 
--fn integer_signed_min_128_bits<P>(params: P)
-+fn integer_signed_default_min<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::min);
--    legacy_signed_default_minmax_test(params, 2, executor, std::cmp::min::<i128>);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::min);
-+    executor.setup_with_client_key(ctx.client_key());
-+    signed_default_min_test(&ctx, executor);
- }
- 
--fn integer_signed_max_128_bits<P>(params: P)
-+fn integer_signed_default_max<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::max);
--    legacy_signed_default_minmax_test(params, 2, executor, std::cmp::max::<i128>);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::max);
-+    executor.setup_with_client_key(ctx.client_key());
-+    signed_default_max_test(&ctx, executor);
- }
- 
- create_gpu_parameterized_test!(integer_signed_unchecked_max_128_bits {
-@@ -98,11 +98,11 @@ create_gpu_parameterized_test!(integer_signed_unchecked_min_128_bits {
-     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
- });
--create_gpu_parameterized_test!(integer_signed_max_128_bits {
-+create_gpu_parameterized_test!(integer_signed_default_max {
-     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
- });
--create_gpu_parameterized_test!(integer_signed_min_128_bits {
-+create_gpu_parameterized_test!(integer_signed_default_min {
-     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
- });
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +1/-179)
-```diff
-@@ -1,27 +1,22 @@
- //! Pre-harness versions of the default operation tests still used by the GPU backend.
- //!
--//!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
- //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
- //! only reads its low ⌈log₂(num_bits)⌉ bits, i.e. reduces it modulo the next power of two,
- //! which the rotate tests of this file (unchecked ones included) still model.
- //!
- //! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
- //! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
--use crate::core_crypto::prelude::UnsignedNumeric;
--use crate::integer::block_decomposition::{DecomposableInto, RecomposableFrom};
- use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
- use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
-     nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
-     rotate_left_helper, rotate_right_helper, MAX_NB_CTXT, NB_CTXT,
- };
--use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey};
-+use crate::integer::{ClientKey, RadixCiphertext, RadixClientKey};
- use crate::shortint::parameters::*;
--use rand::distributions::Standard;
- use rand::prelude::*;
--use std::ops::AddAssign;
- use std::sync::Arc;
- 
- pub(crate) fn legacy_default_scalar_left_shift_test<P, T>(param: P, mut executor: T)
-@@ -366,179 +361,6 @@ where
-     }
- }
- 
--/// Function to test a "default" comparison server_key function.
--///
--/// This calls the `server_key_method` with non-fresh ciphertexts,
--/// that is ciphertexts that have non-zero carries, and compares that the result is
--/// the same as the one of`clear_fn`.
--pub(crate) fn legacy_default_comparison_test<P, T, ClearF, Scalar>(
--    param: P,
--    num_test: usize,
--    mut executor: T,
--    clear_fn: ClearF,
--) where
--    P: Into<TestParameters>,
--    Scalar: UnsignedNumeric
--        + AddAssign<Scalar>
--        + DecomposableInto<u64>
--        + RecomposableFrom<u64>
--        + From<bool>,
--    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), BooleanBlock>,
--    ClearF: Fn(Scalar, Scalar) -> Scalar,
--    Standard: Distribution<Scalar>,
--{
--    let mut rng = rand::thread_rng();
--
--    let (cks, sks) = KEY_CACHE.get_from_params(param);
--    let sks = Arc::new(sks);
--    let num_block = Scalar::BITS.div_ceil(cks.parameters().message_modulus().0.ilog2() as usize);
--    let cks = RadixClientKey::from((cks, num_block));
--
--    executor.setup(&cks, sks.clone());
--
--    assert_eq!(
--        Scalar::BITS as u32 % cks.parameters().message_modulus().0.ilog2(),
--        0,
--        "bit width must be a multiple of number of bit in a block"
--    );
--
--    for _ in 0..num_test {
--        let mut clear_0 = rng.gen::<Scalar>();
--        let mut clear_1 = rng.gen::<Scalar>();
--        let mut ct_0 = cks.encrypt(clear_0);
--        let mut ct_1 = cks.encrypt(clear_1);
--
--        // Raise the degree, so as to ensure worst case path in operations
--        while ct_0.block_carries_are_empty() {
--            let clear_2 = rng.gen::<Scalar>();
--            let ct_2 = cks.encrypt(clear_2);
--            sks.unchecked_add_assign(&mut ct_0, &ct_2);
--            clear_0 += clear_2;
--        }
--
--        while ct_1.block_carries_are_empty() {
--            let clear_2 = rng.gen::<Scalar>();
--            let ct_2 = cks.encrypt(clear_2);
--            sks.unchecked_add_assign(&mut ct_1, &ct_2);
--            clear_1 += clear_2;
--        }
--
--        // Sanity decryption checks
--        {
--            let a: Scalar = cks.decrypt(&ct_0);
--            assert_eq!(a, clear_0);
--
--            let b: Scalar = cks.decrypt(&ct_1);
--            assert_eq!(b, clear_1);
--        }
--
--        assert!(!ct_0.block_carries_are_empty());
--        assert!(!ct_1.block_carries_are_empty());
--        let encrypted_result = executor.execute((&ct_0, &ct_1));
--
--        // Sanity decryption checks
--        {
--            let a: Scalar = cks.decrypt(&ct_0);
--            assert_eq!(a, clear_0);
--
--            let b: Scalar = cks.decrypt(&ct_1);
--            assert_eq!(b, clear_1);
--        }
--
--        let decrypted_result: Scalar = cks.decrypt_bool(&encrypted_result).into();
--
--        let expected_result = clear_fn(clear_0, clear_1);
--        assert_eq!(decrypted_result, expected_result);
--    }
--}
--
--/// Function to test a "default" `min`/`max` server_key function.
--///
--/// This calls the `server_key_method` with non-fresh ciphertexts,
--/// that is ciphertexts that have non-zero carries, and compares that the result is
--/// the same as the one of`clear_fn`.
--pub(crate) fn legacy_default_minmax_test<P, T, ClearF, Scalar>(
--    param: P,
--    num_test: usize,
--    mut executor: T,
--    clear_fn: ClearF,
--) whe
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_comparison.rs` (modified, +28/-31)
-```diff
-@@ -1,12 +1,12 @@
--use super::legacy_default_tests::{legacy_default_comparison_test, legacy_default_minmax_test};
- use crate::core_crypto::gpu::get_number_of_gpus;
- use crate::integer::gpu::server_key::radix::tests_signed::GpuMultiDeviceFunctionExecutor;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_unsigned::test_comparison::{
--    test_unchecked_function, test_unchecked_minmax,
-+    default_max_test, default_min_test, test_unchecked_function, test_unchecked_minmax,
- };
- use crate::integer::U256;
- use crate::shortint::parameters::test_params::*;
-@@ -18,7 +18,8 @@ use crate::shortint::parameters::*;
- /// - $comparison_name
- ///
- /// So, for example, for the `gt` comparison fn, this macro will generate the tests for
--/// the 2 variants described above
-+/// the 2 variants described above. The unchecked variant is tested on `$clear_type`, the
-+/// default one on the radix test harness, which picks the widths.
- macro_rules! define_gpu_comparison_test_functions {
-     ($comparison_name:ident, $clear_type:ty) => {
-         ::paste::paste!{
-@@ -33,40 +34,32 @@ macro_rules! define_gpu_comparison_test_functions {
-                 )
-             }
- 
--            fn [<integer_default_ $comparison_name _ $clear_type:lower>]<P>(param: P) where P: Into<TestParameters> {
--                let num_tests = 1;
--                let executor = GpuFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
--                legacy_default_comparison_test(
--                    param,
--                    num_tests,
--                    executor,
--                    |lhs, rhs| $clear_type::from(<$clear_type>::$comparison_name(&lhs, &rhs)),
--                )
-+            fn [<integer_default_ $comparison_name>]<P>(param: P) where P: Into<TestParameters> {
-+                let ctx = TestContext::from_env(param);
-+                let mut executor = GpuFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
-+                executor.setup_with_client_key(ctx.client_key());
-+                crate::integer::server_key::radix_parallel::tests_unsigned::test_comparison::[<default_ $comparison_name _test>](&ctx, executor);
-             }
- 
--            fn [<multi_device_integer_default_ $comparison_name _ $clear_type:lower>]<P>(param: P) where P: Into<TestParameters> {
--                let num_tests = 1;
--                let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
-+            fn [<multi_device_integer_default_ $comparison_name>]<P>(param: P) where P: Into<TestParameters> {
-                 let num_gpus = get_number_of_gpus();
-                 if num_gpus > 1 {
--                    legacy_default_comparison_test(
--                        param,
--                        num_tests,
--                        executor,
--                        |lhs, rhs| $clear_type::from(<$clear_type>::$comparison_name(&lhs, &rhs)),
--                    )
-+                    let ctx = TestContext::from_env(param);
-+                    let mut executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::[<$comparison_name>]);
-+                    executor.setup_with_client_key(ctx.client_key());
-+                    crate::integer::server_key::radix_parallel::tests_unsigned::test_comparison::[<default_ $comparison_name _test>](&ctx, executor);
-                 }
-             }
- 
-             create_gpu_parameterized_test!([<integer_unchecked_ $comparison_name _ $clear_type:lower>]{
-                 PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             });
--            create_gpu_parameterized_test!([<integer_default_ $comparison_name _ $clear_type:lower>]{
-+            create_gpu_parameterized_test!([<integer_default_ $comparison_name>]{
-                 PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             });
--            create_gpu_parameterized_test!([<multi_device_integer_default_ $comparison_name _ $clear_type:lower>]{
-+            create_gpu_parameterized_test!([<multi_device_integer_default_ $comparison_name>]{
-                 PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-             });
-@@ -90,20 +83,24 @@ where
-     test_unchecked_minmax(params, 2, executor, std::cmp::max::<U256>);
- }
- 
--fn integer_min_u256<P>(params: P)
-+fn integer_default_min<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(CudaServerKey::min);
--    legacy_default_minmax_test(params, 2, executor, std::cmp::min::<U256>);
-+    let ctx = TestContext::from_env(param);
-+  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4313** (2026-12-04): Am/chore/add release consistency check to ci (@IceTDrinker)
 - **PR #4311** (2026-12-03): chore: protect sync-on-push with dedicated environment (@IceTDrinker)
 - **PR #4310** (closed): fix(gpu)!: give each block its item info when moving an expander to the GPU (@agnesLeroy)
 - **PR #4309** (2026-12-03): fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists (@pdroalves)
 - **PR #4308** (2026-12-03): fix(gpu): move comparisons to the test harness, fix unsigned gt/ge/lt/le at 4k+1 blocks (@bbarbakadze)
 - **PR #4301** (2026-12-03): chore: move release check script to rust (@IceTDrinker)
-- **PR #4297** (2026-12-03): fix(gpu): remove duplicate kernel registrations (@guillermo-oyarzun)
 
 ---
 
@@ -2995,36 +2133,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): improve metadata setting and updating
+## X. integer): BooleanBlock::from_expanded_blocks sets degree
 
 **RULE**:
-When implementing operations in `backends/tfhe-cuda-backend/cuda/include/integer/bitwise_ops.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/high_level_api/utils.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `180ac4ef`: gpu): improve metadata setting and updating. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b670d6c`: integer): BooleanBlock::from_expanded_blocks sets degree. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/include/integer/bitwise_ops.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/utils.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      // Boolean value: extract the bit modulo 2
-      auto lut_f_message_extract = [](Torus x) -> Torus { return x % 2; };
+                let boolean_block = BooleanBlock::from_expanded_blocks(blocks, kind)?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    auto message_modulus = params.message_modulus;
+                let [block] = <[Ciphertext; 1]>::try_from(blocks).map_err(|blocks| {
+                    crate::error!(
+                        "Tried to expand a FheBool while {} blocks are stored in this slot",
+                        blocks.len(),
+                    )
+                })?;
 
-      auto lut_f_message_extract = [message_modulus](Torus x) -> Torus {
-        return x % message_modulus;
-      };
+                let mut boolean_block = BooleanBlock::new_unchecked(block);
+                // We know the value is a boolean one (via the data kind)
+                boolean_block.0.degree = crate::shortint::ciphertext::Degree::new(1);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `180ac4ef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b670d6c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

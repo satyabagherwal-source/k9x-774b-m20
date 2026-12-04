@@ -16029,3 +16029,5 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:50:58.965Z` | `hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-552ABB73` [Domain D] | Yes (`1a7c94e4...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:51:49.960Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-126BDCE7` [Domain H] | Yes (`2fbc5126...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:53:08.073Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-517CC451` [Domain I] | Yes (`888a60f2...`) |
+| `CYCLE-20261204-2B1Y` | `2026-12-04T12:12:51.190Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`56e28ca3...`) |
+| `CYCLE-20261204-2JZ5` | `2026-12-04T12:13:02.753Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12214` | Yes (`d0ea8677...`) |
