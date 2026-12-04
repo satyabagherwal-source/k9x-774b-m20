@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "8fccc9d3",
+    "sourceVersion": "b0d6caba",
     "license": "Apache-2.0",
-    "contentHash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
-    "lastHarvestedAt": "2026-12-02T12:31:05.823Z",
+    "contentHash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
+    "lastHarvestedAt": "2026-12-04T05:35:36.414Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "b2d7944b",
+    "sourceVersion": "f8508a21",
     "license": "Apache-2.0",
-    "contentHash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
-    "lastHarvestedAt": "2026-12-03T10:19:46.571Z",
+    "contentHash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
+    "lastHarvestedAt": "2026-12-04T05:35:31.173Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {
@@ -12125,8 +12125,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image",
     "sourceVersion": "hf-prunaai-p-h3-image",
     "license": "Open-Source",
-    "contentHash": "f4ad8dfc7ecafa2bfd8341f3a7fa5797a3501bcc860907024c39ef07babe4ed0",
-    "lastHarvestedAt": "2026-11-29T09:41:42.963Z",
+    "contentHash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
+    "lastHarvestedAt": "2026-12-04T05:35:22.768Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image"
   },
   "hf-nousresearch-arete-27b": {

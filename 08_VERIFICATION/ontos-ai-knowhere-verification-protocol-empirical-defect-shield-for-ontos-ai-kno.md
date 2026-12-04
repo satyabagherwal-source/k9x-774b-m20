@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "8fccc9d3",
+  "source_version": "b0d6caba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T12:31:06.061Z",
+  "timestamp": "2026-12-04T05:35:36.703Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `8fccc9d3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:31:06.061Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `b0d6caba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:35:36.703Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `8fccc9d3`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `b0d6caba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:31:04.713Z  
+> **Harvest Timestamp**: 2026-12-04T05:35:34.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4215 stars
+- **Stars / Engagement**: 4233 stars
 
 ---
 
@@ -1013,263 +1013,433 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4c21ffe` (2026-12-01)
-**Commit Message**: Keep a cold numpy import out of the execution-timeout test's timer
+### Incident Patch 1: `b0d6caba` (2026-12-03)
+**Commit Message**: Merge pull request #603 from Ontos-AI/fix/wangbinqi/parse-runtime-diagnostics
 
-The failure transition records audit metadata through make_json_safe,
-which imports numpy and pandas on first use. When nothing earlier in the
-process had loaded them, that import (about half a second) landed inside
-the measured region and exceeded the 0.40-second bound. Run make_json_safe
-once before the timer starts so the test measures cancellation only.
+Raise production indexing limit and observe parser stalls
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/tests/contract/test_indexing_execution_contract.py` (modified, +4/-0)
+**File**: `apps/worker/app/core/tasks/document_ingestion_tasks.py` (modified, +1/-1)
 ```diff
-@@ -219,6 +219,10 @@ def blockedNative(self: OpenSearchLexicalIndex, *, isExact: bool,
- 
-     monkeypatch.setattr(settings, "KNOWHERE_INDEXING_TIMEOUT_SECONDS", executionBudget)
-     monkeypatch.setattr(OpenSearchLexicalIndex, "getLifecycleSnapshot", blockedNative)
-+    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
-+    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
-+    from shared.utils.json_utils import make_json_safe
-+    make_json_safe({})
-     startedAt: float = time.monotonic()
-     worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
-     assert worker.run(jobId) == "failed"
+@@ -151,7 +151,7 @@ def _run_parse_task(
+     job_type: str = _DOCUMENT_INGESTION_JOB_TYPE,
+ ):
+     del job_type
+-    with log_context(task_id=self.request.id):
++    with log_context(task_id=self.request.id, job_id=job_id):
+         if not job_id:
+             raise WorkerHandlingException(
+                 user_message="An unexpected system error occurred",
 ```
 
----
-
-### Incident Patch 2: `8fccc9d3` (2026-12-01)
-**Commit Message**: Merge pull request #602 from Ontos-AI/fix/wangbinqi/release-uncertain-lexical-leases
-
-Release uncertain lexical leases that can no longer cover a request
-
-**File**: `apps/api/tests/contract/test_indexing_execution_contract.py` (modified, +4/-0)
+**File**: `apps/worker/app/core/visibility_recovery_watchdog.py` (modified, +12/-0)
 ```diff
-@@ -219,6 +219,10 @@ def blockedNative(self: OpenSearchLexicalIndex, *, isExact: bool,
+@@ -15,6 +15,8 @@
+ from shared.core.config import app_config
+ from shared.core.logging import setup_logging
+ from shared.services.worker_health import (
++    HEARTBEAT_STALE_AFTER_SECONDS,
++    get_worker_heartbeat_age,
+     remove_visibility_recovery_heartbeat,
+     write_visibility_recovery_heartbeat,
+ )
+@@ -43,7 +45,17 @@ def run_visibility_recovery_watchdog() -> None:
+     )
  
-     monkeypatch.setattr(settings, "KNOWHERE_INDEXING_TIMEOUT_SECONDS", executionBudget)
-     monkeypatch.setattr(OpenSearchLexicalIndex, "getLifecycleSnapshot", blockedNative)
-+    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
-+    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
-+    from shared.utils.json_utils import make_json_safe
-+    make_json_safe({})
-     startedAt: float = time.monotonic()
-     worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
-     assert worker.run(jobId) == "failed"
+     try:
++        reported_stale_heartbeat = False
+         while True:
++            heartbeat_age = get_worker_heartbeat_age()
++            stale_heartbeat = (
++                heartbeat_age is not None and heartbeat_age >= HEARTBEAT_STALE_AFTER_SECONDS / 2
++            )
++            if stale_heartbeat and not reported_stale_heartbeat:
++                logger.bind(
++                    event="worker.heartbeat_delayed", heartbeat_age_seconds=heartbeat_age
++                ).warning("Main worker heartbeat delayed by {:.1f} seconds", heartbeat_age)
++            reported_stale_heartbeat = stale_heartbeat
+             try:
+                 result: VisibilityRecoveryResult = restore_expired_reservations()
+                 if result["status"] == "attempted":
 ```
 
-**File**: `apps/api/tests/contract/test_lexical_maintenance_contract.py` (modified, +91/-0)
+**File**: `apps/worker/app/services/document_parser/formats/pdf/pymupdf_subprocess.py` (modified, +68/-14)
 ```diff
-@@ -599,6 +599,97 @@ def close(self) -> None:
-     assert actions == ["open", "delete_build"]
+@@ -18,14 +18,17 @@
+ import atexit
+ import functools
+ import multiprocessing
++import os
+ import queue as queue_module
+ import time
++from contextvars import copy_context
+ from dataclasses import dataclass
+ from multiprocessing.process import BaseProcess
+ from multiprocessing.queues import Queue as MultiprocessingQueue
+ from threading import RLock
+ from typing import TYPE_CHECKING
+ 
++import psutil
+ from app.core.runtime_limits import read_pymupdf_max_concurrent
+ from loguru import logger
+ 
+@@ -202,19 +205,31 @@ def _run_worker_in_spawned_process_once(
+     t0 = time.monotonic()
+     proc.start()
+     child_pid = proc.pid
+-    logger.info(f"[pymupdf-subprocess] started pid={child_pid} fn={worker_fn.__name__}")
++    child_log = logger.bind(
++        pymupdf_function=worker_fn.__name__,
++        child_pid=child_pid,
++        child_timeout_seconds=timeout,
++        child_spawn_ms=round((time.monotonic() - t0) * 1_000),
++    )
++    child_log.info(f"[pymupdf-subprocess] started pid={child_pid} fn={worker_fn.__name__}")
+ 
+     wait_result = _wait_for_child_result(proc, result_queue, timeout)
+ 
+     if wait_result.status == "timeout" and not proc.is_alive():
+         wait_result = _ChildWaitResult(status="crash")
+ 
+     if wait_result.status == "timeout":
++        child_observation = _read_child_observation(child_pid)
+         proc.kill()
+         proc.join(timeout=CHILD_EXIT_GRACE_SECONDS)
+         _close_result_queue(result_queue)
+         elapsed = time.monotonic() - t0
+-        logger.error(
++        child_log.bind(
++            event="worker.pymupdf_timeout",
++            child_elapsed_ms=round(elapsed * 1_000),
++            child_exit_code=proc.exitcode,
++            **child_observation,
++        ).error(
+             f"[pymupdf-subprocess] TIMEOUT pid={child_pid} fn={worker_fn.__name__} "
+             f"after {timeout}s elapsed={elapsed:.1f}s — child killed"
+         )
+@@ -230,7 +245,11 @@ def _run_worker_in_spawned_process_once(
+         proc.join(timeout=CHILD_EXIT_GRACE_SECONDS)
+         elapsed = time.monotonic() - t0
+         _close_result_queue(result_queue)
+-        logger.error(
++        child_log.bind(
++            event="worker.pymupdf_child_exit",
++            child_elapsed_ms=round(elapsed * 1_000),
++            child_exit_code=proc.exitcode,
++        ).error(
+             f"[pymupdf-subprocess] CRASH pid={child_pid} fn={worker_fn.__name__} "
+             f"exitcode={proc.exitcode} elapsed={elapsed:.1f}s — no result on queue"
+         )
+@@ -275,25 +294,55 @@ def _run_worker_in_spawned_process_once(
+             ),
+         )
+ 
+-    logger.info(
++    child_log.bind(
++        child_elapsed_ms=round(elapsed * 1_000),
++        child_result_ms=(
++            None if wait_result.received_at is None
++            else round((wait_result.received_at - t0) * 1_000)
++        ),
++    ).info(
+         f"[pymupdf-subprocess] done pid={child_pid} fn={worker_fn.__name__} "
+         f"elapsed={elapsed:.1f}s"
+     )
+     return result
  
  
-+def retireCurrentBuild(db: Session, buildId: str, *, state: str) -> str:
-+    """Make the fixture build a non-current cleanup candidate and return its namespace index id."""
-+    from shared.models.database.document import Document
-+    from shared.models.database.lexicalbuild import LexicalBuild
-+
-+    build: LexicalBuild = requireRow(db, LexicalBuild, buildId)
-+    document: Document = requireRow(db, Document, build.documentId)
-+    document.current_indexing_build_id = None
-+    build.state = state
-+    build.cleanupState = "pending"
-+    build.legacyCopyState = "completed"
-+    return build.namespaceIndexId
-+
-+
-+def test_cleanup_releases_its_lease_when_delete_outcome_is_unknown(monkeypatch: pytest.MonkeyPatch, publishedInput: tuple[Engine, str, str, str]) -> None:
-+    from shared.models.database.lexicalbuild import LexicalBuild
-+    from shared.models.database.lexicallease import LexicalLease
-+    from shared.services.retrieval.lexical import cleanup
-+    from shared.services.retrieval.lexical.error import LexicalIndexError
-+
-+    engine, buildId, _, _ = publishedInput
-+    with Session(engine) as db:
-+        registryId: str = retireCurrentBuild(db, buildId, state="retired")
-+        db.commit()
-+    class Native:
-+        def __init__(self, **arguments: object) -> None:
-+            pass
-+        def getClusterUuid(self) -> None:
-+            return None
-+        def getIndexUuid(self) -> str:
-+            return "test-index"
-+        def deleteBuild(self, identity: str) -> bool:
-+            raise LexicalIndexError("Native lexical transport failed", isRetryable=True, hasUnknownOutcome=True)
-+        def close(self) -> None:
-+            pass
-+    monkeypatch.setattr(cleanup, "OpenSearchLexicalIndex", Native)
-+
-+    with pytest.raises(LexicalIndexError):
-+        cleanup.LexicalCleanup(sessionFactory=sessionmaker(engine, expire_on_commit=False)).collect(buildId)
-+
-+    with Session(engine) as db:
-+        states: list[str] = list(db.scalars(select(LexicalLease.state).where(LexicalLease.namespaceIndexId == registryId)))
-+        assert states == ["released"]
-+        assert requireRow(db, LexicalBuild, buildId).cleanupState == "pending"
++def _read_child_observation(pid: int | None) -> dict[str, int | str]:
++    """Sample an unresponsive child before killing it. It may exit during the read."""
++    if pid is None:
++        return {}
++    try:
++        child = psutil.Process(pid)
++        with child.oneshot():
++            cpu = child.cpu_times()
++            return {
++                "child_cpu_ms": round((cpu.user + cpu.system) * 1_000),
++                "child_rss_bytes": child.memory_info().rss,
++                "child_state_at_timeout": child.status(),
++                "child_thread_count": child.num_threads(),
++            }
++    except (psutil.Error, OSError):
++        return {}
 +
 +
-+def test_sweep_releases_settled_uncertain_writer_lease_and_completes_its_build(monkeypatch: pytest.MonkeyPatch, publishedInput: tuple[Engine, str, str, str]) -> None:
-+    from datetime import timedelta
-+    from shared.models.database.lexicalbuild import LexicalBuild
-+    from shared.models.database.lexicallease import LexicalLease
-+    from shared.services.retrieval.lexical import cleanup, maintenance
-+    from shared.services.retrieval.lexical.coordination import LexicalCoordination
+ def _run_worker_in_spawned_process_safe(
+     worker_fn,
+     args: tuple,
+     timeout: int,
++    queued_at: float,
+ ) -> _ThreadPoolTaskResult:
+     """Return exceptions to the caller greenlet so gevent does not log them as thread failures."""
+-    try:
+-        return _ThreadPoolTaskResult(
+-            result=_run_worker_in_spawned_process(worker_fn, args, timeout)
+-        )
+-    except Exception as exc:
+-        return _ThreadPoolTaskResult(error=exc)
++    with logger.contextualize(
++        worker_pid=os.getpid(),
++        pymupdf_pool_size=PROCESS_POOL_SIZE,
++        pymupdf_queue_wait_ms=round((time.monotonic() - queued_at) * 1_000),
++    ):
++        try:
++            return _ThreadPoolTaskResult(
++                result=_run_worker_in_spawned_process(worker_fn, args, timeout)
++            )
++        except Exception as exc:
++            return _ThreadPoolTaskResult(error=exc)
+ 
+ 
+ atexit.register(_shutdown_process_pool)
+@@ -355,10 +404,15 @@ def run_in_child_process(
+     )
+ 
+     executor = _get_process_pool_executor()
+-    task_result = executor.apply(
+-        _run_worker_in_spawned_process_safe,
+-        (worker_fn, args, timeout),
+-    )
++    caller_context = copy_context()
++    queued_at = time.monotonic()
 +
-+    engine, buildId, _, _ = publishedInput
-+    with Session(engine) as db:
-+        registryId: str = retireCurrentBuild(db, buildId, state="failed")
-+        now = LexicalCoordination.getDatabaseTime(db)
-+        settled: LexicalLease = LexicalLease(namespaceIndexId=registryId, kind="index_use", ownerToken=str(uuid4()),
-+            backendEpoch=1, buildId=buildId, state="uncertain", expiresAt=now - timedelta(minutes=16))
-+        recent: LexicalLease = LexicalLease(namespaceIndexId=registryId, kind="index_use", ownerToken=str(uuid4()),
-+            backendEpoch=1, state="uncertain", expiresAt=now - timedelta(minutes=1))
-+        db.add_all([settled, recent])
-+        db.commit()
-+        settledId, recentId = settled.id, recent.id
-+    deleted: list[str] = []
-+    class Native:
-+        def __init__(self, **arguments: object) -> None:
-+            pass
-+        def getClusterUuid(self) -> None:
-+            return None
-+        def getIndexUuid(self) -> str:
-+            return "test-index"
-+        def deleteBuild(self, identity: str) -> bool:
-+            deleted.append(identity)
-+            return True
-+        def close(self) -> None:
-+            pass
-+    monkeypatch.setattr(maintenance, "get_sync_session_factory", lambda: sessionmaker(engine, expire_on_commit=False))
-+    monkeypatch.setattr(cleanup, "OpenSearchLexicalIndex", Native)
-+    monkeypatch.setattr(cleanup.LexicalCleanup, "closeEmptyNamespaces", lambda self: 0)
-+    monkeypatch.setattr(maintenance, "turnOverIndexes", lambda: 0)
-+
-+    maintenance.sweepLexical()
-+
-+    assert deleted == [buildId]
-+    with Session(engine) as db:
-+        assert requireRow(db, LexicalLease, settledId).state == "released"
-+        assert requireRow(db, LexicalLease, recentId).state == "uncertain"
-+        assert requireRow(db, LexicalBuild, buildId).cleanupState == "completed"
-+
-+
- @pytest.mark.parametrize("retirement", ["archived", "superseded", "canonical_removed"])
- def test_ineligible_failed_candidate_reclaims_only_working_input(publishedInput: tuple[Engine, str, str, str], retirement: str) -> None:
-     from shared.models.database.document import Document
++    def run_with_caller_context() -> _ThreadPoolTaskResult:
++        return caller_context.run(
++         
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/lexical/cleanup.py` (modified, +3/-5)
+**File**: `apps/worker/tests/contract/test_parse_runtime_observation.py` (added, +62/-0)
 ```diff
-@@ -156,20 +156,18 @@ def collect(self, buildId: str) -> bool:
-         native: OpenSearchLexicalIndex = OpenSearchLexicalIndex(
-             endpoint=settings.KNOWHERE_OPENSEARCH_URL, scope=scope,
-             indexPrefix=settings.KNOWHERE_OPENSEARCH_INDEX_PREFIX)
--        isKnown: bool = True
-         isEmpty: bool = False
-         try:
-             if native.getClusterUuid() != self._getClusterUuid() or native.getIndexUuid() != indexUuid:
-                 raise LexicalIndexError("Cleanup encountered a changed native identity")
-             isEmpty = native.deleteBuild(buildId)
--        except LexicalIndexError as error:
--            isKnown = not error.hasUnknownOutcome
--            raise
-         finally:
-             native.close()
-+            # Released even when the delete outcome is unknown: a late delete only removes this retired
-+            # or failed build's records, and the build stays pending until a later delete verifies it empty.
-             with self.sessions.begin() as db:
-                 use = db.scalars(select(LexicalLease).where(LexicalLease.id == leaseId).with_for_update()).one()
--                use.state = "released" if isKnown else "uncertain"
-+                use.state = "released"
-         with self.sessions.begin() as db:
-             if scope.corpusKind == "demo":
-                 authorize_demo_transaction(db, user_id=actorId)
+@@ -0,0 +1,62 @@
++"""Exercise bounded Worker diagnostics and the production indexing limit."""
++
++import time
++from pathlib import Path
++
++import pytest
++from app.services.document_parser.formats.pdf import pymupdf_subprocess
++from loguru import logger
++from pydantic import ValidationError
++
++from shared.core.config.publication import PublicationConfig
++from shared.services.worker_cpu import WorkerCpuSample
++
++
++def test_production_indexing_limit_accepts_two_million_work_units() -> None:
++    config = PublicationConfig(KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS=2_097_152)
++    assert config.KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS == 2_097_152
++    with pytest.raises(ValidationError):
++        PublicationConfig(KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS=2_097_153)
++
++
++def test_cpu_pressure_uses_counter_deltas_and_task_capacity(tmp_path: Path) -> None:
++    (tmp_path / "cpu.stat").write_text(
++        "usage_usec 10900000\nnr_throttled 14\nthrottled_usec 450000\n"
++    )
++    (tmp_path / "cpu.max").write_text("max 100000\n")
++    sample = WorkerCpuSample.read(tmp_path)
++    assert sample is not None
++    previous = WorkerCpuSample(sample.sampled_at - 5, 1, 10, 0.2, None)
++
++    assert sample.since(previous, 2) == {
++        "cpu_sample_seconds": 5,
++        "cpu_cores_used": 1.98,
++        "cpu_throttled_periods": 4,
++        "cpu_throttled_ms": 250,
++        "cpu_capacity_cores": 2,
++        "cpu_utilization_percent": 99,
++    }
++
++
++@pymupdf_subprocess.worker
++def _sleep_in_child(_queue: object) -> None:
++    time.sleep(5)
++
++
++def test_pymupdf_timeout_keeps_job_context_after_pool_handoff() -> None:
++    captured: list[dict[str, object]] = []
++    sink = logger.add(lambda message: captured.append(dict(message.record["extra"])))
++    try:
++        with logger.contextualize(job_id="job_observation_contract"):
++            with pytest.raises(pymupdf_subprocess.TimeoutException):
++                pymupdf_subprocess.run_in_child_process(_sleep_in_child, timeout=2)
++    finally:
++        logger.remove(sink)
++
++    matching = [record for record in captured if record.get("event") == "worker.pymupdf_timeout"]
++    assert len(matching) == 1
++    assert matching[0]["job_id"] == "job_observation_contract"
++    assert matching[0]["pymupdf_function"] == "_sleep_in_child"
++    assert matching[0]["child_timeout_seconds"] == 2
++    assert "pymupdf_queue_wait_ms" in matching[0]
++    assert "child_cpu_ms" in matching[0]
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +29/-4)
+**File**: `deploy/ecs/render_task_definitions.py` (modified, +3/-1)
 ```diff
-@@ -6,9 +6,10 @@
- Each cleanup task claims its row with the same ``FOR UPDATE SKIP LOCKED`` lease as
- the sweep, so a task and a sweep never process one row at the same time.
+@@ -246,10 +246,12 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
+                 raise ValueError("Task container must contain environment entries")
+             if qstash_base_url:
+                 environment.append({"name": "QSTASH_BASE_URL", "value": qstash_base_url})
++            if container.get("name") == "worker" and variables.get("WORKER_CPU"):
++                environment.append({"name": "WORKER_TASK_CPU_UNITS", "value": variables["WORKER_CPU"]})
+             if deployment_environment == "staging" and container.get("name") == "api":
+                 environment.append({"name": "DB_POOL_RECYCLE", "value": "-1"})
+             if deployment_environment == "prod":
+-                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "1048576"})
++                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "2097152"})
+     validate_rendered_definition(rendered)
+     output_path.parent.mkdir(parents=True, exist_ok=True)
+     output_path.write_text(json.dumps(rendered, indent=2) + "\n", encoding="utf-8")
+```
+
+**File**: `deploy/ecs/test_render_task_definitions.py` (modified, +2/-2)
+```diff
+@@ -412,7 +412,7 @@ def test_production_cli_renders_the_backend_read_by_the_release(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert environment["KNOWHERE_LEXICAL_BACKEND"] == backend
+-        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "2097152"
+         assert environment["KNOWHERE_OPENSEARCH_URL"] == PRODUCTION_OPENSEARCH["PROD_OPENSEARCH_URL"]
+         assert environment["KNOWHERE_OPENSEARCH_INDEX_PREFIX"] == "knowhere-prod-lexical-v1"
+         assert (environment["KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT"], environment["KNOWHERE_OPENSEARCH_IDLE_HIGH_WATERMARK"],
+@@ -435,7 +435,7 @@ def test_production_cli_without_opensearch_keeps_the_postgresql_default(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert "KNOWHERE_LEXICAL_BACKEND" not in environment
+-        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "2097152"
+         assert "KNOWHERE_PROD_NATIVE_TLS" not in secrets
  
--``maintainLexical`` runs hourly in the shared periodic database slot. It resolves
--unsettled indexes, collects whatever a lost or failed dispatch left pending, and
--runs index turnover as a safety net. Between sweeps nothing here queries the database unless work was committed.
-+``maintainLexical`` runs hourly in the shared periodic database slot. It releases
-+uncertain leases that can no longer cover a request, resolves unsettled indexes,
-+collects whatever a lost or failed dispatch left pending, and runs index turnover
-+as a safety net. Between sweeps nothing here queries the database unless work was committed.
  
- Low-priority rollback-copy and retired-build work never gates completion.
+```
+
+**File**: `packages/shared-python/shared/core/config/publication.py` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ class PublicationConfig(BaseSettings):
+     KNOWHERE_INDEXING_UNSTARTED_TIMEOUT_SECONDS: int = Field(default=300, ge=1, le=1800)
+     KNOWHERE_INDEXING_SETTLEMENT_TIMEOUT_SECONDS: float = Field(default=2, gt=0, le=10)
+     KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS: int = Field(
+-        default=524_288, ge=1_024, le=1_048_576,
++        default=524_288, ge=1_024, le=2_097_152,
+         description="Maximum raw character/work count per record or scoring unit, before tokenization.",
+     )
+     KNOWHERE_INDEXING_MAXIMUM_CJK_SPAN_CHARACTERS: int = Field(default=4_096, ge=256, le=8_192)
+```
+
+**File**: `packages/shared-python/shared/services/redis/distributed_lock.py` (modified, +44/-10)
+```diff
+@@ -37,11 +37,14 @@
+ # Prevents extending a lock that expired and was re-acquired
+ # by another worker between GET and EXPIRE.
+ _RENEW_SCRIPT = """
+-if redis.call("get", KEYS[1]) == ARGV[1] then
+-    return redis.call("expire", KEYS[1], ARGV[2])
+-else
++local owner = redis.call("get", KEYS[1])
++if not owner then
+     return 0
+ end
++if owner ~= ARGV[1] then
++    return 2
++end
++return redis.call("expire", KEYS[1], ARGV[2])
  """
-@@ -29,6 +30,7 @@
- from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
- from shared.models.database.lexicalbuild import LexicalBuild
- from shared.models.database.lexicalcontrol import LexicalBackendControl
-+from shared.models.database.lexicallease import LexicalLease
- from shared.services.redis.periodic_task_lock import periodic_task_lock
- from shared.services.retrieval.lexical.additivecleanup import AdditiveCleanup
- from shared.services.retrieval.lexical.cleanup import LexicalCleanup
-@@ -54,6 +56,9 @@
- _RESCHEDULE_HORIZON: Final[timedelta] = timedelta(hours=1)
- # Bounds reschedules for work that keeps declining (late writers, closed registries).
- _MAXIMUM_HOPS: Final[int] = 3
-+# Writers check their lease before every batch, so once an uncertain lease expires at most one native
-+# request is still in flight, and it ends within the 30-second request timeout. The grace is a wide margin.
-+_UNCERTAIN_LEASE_GRACE: Final[timedelta] = timedelta(minutes=15)
- 
- _Outcome = str
- 
-@@ -72,7 +77,8 @@ def sweepLexical() -> int:
-     deadline: float = time.monotonic() + _SWEEP_BUDGET_SECONDS
-     isNativeServing: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
-     sessions: sessionmaker[Session] = get_sync_session_factory()
--    completed: int = 0
-+    # First, so builds whose only blocker was a settled uncertain lease complete in this sweep.
-+    completed: int = _runSafely("Uncertain lease", lambda: _releaseSettledLeases(sessions))
-     while time.monotonic() < deadline:
-         claimed: tuple[tuple[str, str, str], ...] | None = _claimPendingBuilds(sessions, isNativeServing)
-         if claimed is None:
-@@ -160,6 +166,25 @@ def resolveIndex(registryId: str, hop: int = 0) -> _Outcome:
-     return LexicalIndexResolution().resolveDispatched(registryId, hop)
  
  
-+def _releaseSettledLeases(sessions: sessionmaker[Session]) -> int:
-+    """Release uncertain index-use leases once no request they covered can still reach the node.
-+
-+    A lease turns uncertain when its holder lost track of an in-flight native request. Nothing else
-+    resolves it, and until it is released its build stays pending, its namespace index cannot close
-+    as empty and its revision's indexing input is retained.
-+    """
-+    with sessions.begin() as db:
-+        cutoff: datetime = LexicalCoordination.getDatabaseTime(db) - _UNCERTAIN_LEASE_GRACE
-+        leases: list[LexicalLease] = list(db.scalars(select(LexicalLease).where(
-+            LexicalLease.state == "uncertain", LexicalLease.expiresAt <= cutoff,
-+        ).with_for_update(skip_locked=True)))
-+        for lease in leases:
-+            lease.state = "released"
-+    if leases:
-+        logger.info("Released settled uncertain lexical leases: count={}", len(leases))
-+    return len(leases)
-+
-+
- def _claimPendingBuilds(sessions: sessionmaker[Session],
-                         isNativeServing: bool) -> tuple[tuple[str, str, str], ...] | None:
-     """Claim one batch of due builds; None when the backend is not serving."""
+@@ -92,9 +95,10 @@ def acquire(self, *, waitSeconds: float = 0.0) -> bool:
+         client = self._redis._get_client()
+         full_key = self._redis._build_key(self._lock_key)
+         while True:
++            acquired_at = monotonic()
+             if client.set(full_key, self._token, nx=True, ex=self._ttl):
+                 self._acquired = True
+-                self._start_renewal()
++                self._start_renewal(acquired_at)
+                 logger.debug(f"Lock acquired: {self._lock_key}")
+                 return True
+             remaining: float = deadline - monotonic()
+@@ -148,9 +152,9 @@ def __exit__(self, exc_type, exc_val, exc_tb) -> bool:
+     # Renewal greenlet
+     # ------------------------------------------------------------------
+ 
+-    def _start_renewal(self) -> None:
++    def _start_renewal(self, acquired_at: float) -> None:
+         self._stop_event.clear()
+-        self._renewal_greenlet = gevent.spawn(self._renewal_loop)
++        self._renewal_greenlet = gevent.spawn(self._renewal_loop, acquired_at)
+ 
+     def _stop_renewal(self) -> None:
+         self._stop_event.set()
+@@ -159,24 +163,54 @@ def _stop_renewal(self) -> None:
+             g.kill(block=True, timeout=2)
+         self._renewal_greenlet = None
+ 
+-    def _renewal_loop(self) -> None:
++    def _renewal_loop(self, last_renewed_at: float) -> None:
+         """Periodically reset the lock TTL while we still own it."""
++        log = logger.bind(
++            event="worker.parse_lease_renewal",
++            job_id=self._job_id,
++            lease_ttl_seconds=self._ttl,
++            renewal_interval_seconds=self._renewal_interval,
++        )
++        next_renewal_at = last_renewed_at + self._renewal_interval
+         while not self._stop_event.is_set():
+             self._stop_event.wait(timeout=self._renewal_interval)
+             if self._stop_event.is_set():
+                 break
++            started_at = monotonic()
++            observation = log.bind(
++                renewal_delay_ms=round(max(0, started_at - next_renewal_at) * 1000),
++                since_redis_renewal_ms=round((started_at - last_renewed_at) * 1000),
++            )
++            stage = "redis"
+             try:
+                 result = self._redis.eval(
+                     _RENEW_SCRIPT,
+                     keys=[self._lock_key],
+                     args=[self._token, self._ttl],
+                 )
++                redis_ms = round((monotonic() - started_at) * 1000)
++                observation = observation.bind(redis_renewal_ms=redis_ms)
+                 if result != 1:
+-                    logger.warning(f"Lock lost during renewal: {self._lock_key}")
++                    reason = "owner_changed" if result == 2 else "key_missing"
++                    observation.bind(outcome=reason).warning(
++                        "Lock lost during renewal: {} ({})", self._lock_key, reason
++                    )
+                     self._acquired = False
+                     break
++                last_renewed_at = started_at
++                stage = "durable"
++                durable_started_at = monotonic()
+                 if self._onRenew is not None and not self._onRenew():
+-                    logger.warning(f"Durable parsing ownership lost: {self._job_id}")
++                    observation.bind(
++                        outcome="durable_ownership_lost",
++                        durable_renewal_ms=round((monotonic() - durable_started_at) * 1000),
++                    ).warning("Durable parsing ownership lost: {}", self._job_id)
+                     break
+             except Exception as exc:
+-                logger.warning(f"Lock renewal failed for {self._lock_key}: {exc}")
++                observation.bind(
++                    outcome="renewal_error",
++                    renewal_stage=stage,
++                    renewal_elapsed_ms=round((monotonic() - started_at) * 1000),
++                    error_type=type(exc).__name__,
++                ).warning("Lock renewal failed for {} during {}", self._lock_key, stage)
++            next_renewal_at = monotonic() + self._renewal_interval
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #603** (2026-12-03): Raise production indexing limit and observe parser stalls (@suguanYang)
 - **PR #602** (2026-12-01): Release uncertain lexical leases that can no longer cover a request (@suguanYang)
 - **PR #601** (2026-12-01): Stop deploy/opensearch/operator.py shadowing the stdlib operator module (@suguanYang)
 - **PR #600** (2026-12-01): Let the OpenSearch worker clear its delete-by-query scrolls (@suguanYang)
 - **PR #597** (2026-11-29): Remove the Virginia storage fallback from production releases (@suguanYang)
 - **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
-- **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
 
 ---
 
@@ -1289,34 +1459,31 @@ Release uncertain lexical leases that can no longer cover a request
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep a cold numpy import out of the execution-timeout test's timer
+## X. Empirical Invariant Guard in document_ingestion_tasks.py
 
 **RULE**:
-When implementing operations in `apps/api/tests/contract/test_indexing_execution_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/core/tasks/document_ingestion_tasks.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4c21ffe`: Keep a cold numpy import out of the execution-timeout test's timer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0d6caba`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_indexing_execution_contract.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/core/tasks/document_ingestion_tasks.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
-    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
-    from shared.utils.json_utils import make_json_safe
-    make_json_safe({})
+    with log_context(task_id=self.request.id, job_id=job_id):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    with log_context(task_id=self.request.id):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4c21ffe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0d6caba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

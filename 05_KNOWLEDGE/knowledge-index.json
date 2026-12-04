@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T05:25:48.861Z",
+  "last_updated": "2026-12-04T05:35:42.826Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30204,
+  "total_items": 30209,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221235,8 +221235,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "8fccc9d3",
-      "content_hash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
+      "source_version": "b0d6caba",
+      "content_hash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -221299,6 +221299,11 @@
           "number": 11777,
           "title": "Keep a cold numpy import out of the execution-timeout test's timer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12181,
+          "title": "Empirical Invariant Guard in document_ingestion_tasks.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221306,7 +221311,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:31:05.570Z",
+      "verified_at": "2026-12-04T05:35:36.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221348,10 +221353,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "8fccc9d3",
-      "content_hash": "760270fbfda7df50e77f13a94d0ecd9e076f55c3b5c0d8583f8814a6a1046859",
+      "source_version": "b0d6caba",
+      "content_hash": "20a1d6eb8a34abba02a4b6e11a2d7883732bae24bfe6bba07744d2b129107b00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T12:31:06.249Z"
+      "persisted_at": "2026-12-04T05:35:36.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -221360,10 +221365,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "8fccc9d3",
-      "content_hash": "32557406527cc1f3587c387c856868b9c8f83b498c1f93fabc665ee900ca7ea8",
+      "source_version": "b0d6caba",
+      "content_hash": "abba6745ace5c600232255f3ff0b7fcf75460b5cc0ee4439e4b485b537544b94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:31:06.445Z"
+      "persisted_at": "2026-12-04T05:35:37.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -221385,9 +221390,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c2a3ac32e3585fd8c8cb8d4ebef6dca9f05a17ca40f19b82855b336b49240a7",
+      "content_hash": "5fdaaa2922639a6487fcc6e81ef9c7ce41cc39e2f60f9e187c447674aaa71351",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:20:11.232Z"
+      "persisted_at": "2026-12-04T05:35:42.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -221397,9 +221402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba92a78d9ebe62b07cae3fb7ec7b803c18840c7500fd14a76bf2c5d5943dd5a8",
+      "content_hash": "eff03e0d93147c9d71f92ed9cdff26aa7bcd3c9f0052883b077a8f0295f19b3f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:20:11.519Z"
+      "persisted_at": "2026-12-04T05:35:42.826Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -237794,8 +237799,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "b2d7944b",
-      "content_hash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
+      "source_version": "f8508a21",
+      "content_hash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -237853,6 +237858,11 @@
           "number": 11969,
           "title": "new product film",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12180,
+          "title": "send the API key on every DID control-plane request",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237860,7 +237870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T10:19:46.189Z",
+      "verified_at": "2026-12-04T05:35:30.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237914,10 +237924,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "b2d7944b",
-      "content_hash": "a14a2f8809bbcafb21aa39dbf0adcf153ffc51a3ad914049c4572390e4313d66",
+      "source_version": "f8508a21",
+      "content_hash": "e8ecff39f72219d4edd62b65154ca451722ede49e61e64195f4ccddce61b9ea3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:19:47.918Z"
+      "persisted_at": "2026-12-04T05:35:31.961Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -238177,9 +238187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffecfa962232b011eb4c926db926d8281e9c4d3b832512df7e8c1132a2469913",
+      "content_hash": "0af854d00f3f0b0eedced77a26b2b696341015f5bc5be3b3b7d847a1f6a328b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:20:01.320Z"
+      "persisted_at": "2026-12-04T05:35:41.761Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -273648,7 +273658,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "f4ad8dfc7ecafa2bfd8341f3a7fa5797a3501bcc860907024c39ef07babe4ed0",
+      "content_hash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "promoted_rules": [],
@@ -273657,7 +273667,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T09:41:42.635Z",
+      "verified_at": "2026-12-04T05:35:22.452Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273897,9 +273907,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "adbf99c6a5271825c4485b121d35ba88f011b22b6d7e670df7ee644614076787",
+      "content_hash": "e25c019017be241103cc3c5afbce8e86bec8e413fe280e3d8837d108046433e9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T09:42:35.616Z"
+      "persisted_at": "2026-12-04T05:35:40.445Z"
     },
     "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners": {
       "item_id": "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners",
@@ -302486,10 +302496,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "b2d7944b",
-      "content_hash": "ca9dd61a8a2ca74a604f5b83eea1e67c78000ee6235ea8f0647f4d18a07c8315",
+      "source_version": "f8508a21",
+      "content_hash": "e081815facf812cf6edc8caaed0a0dbbe0cc9df9e06284d59bcaa5f7470d2c23",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:19:47.302Z"
+      "persisted_at": "2026-12-04T05:35:31.712Z"
     },
     "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation": {
       "item_id": "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation",
@@ -302511,9 +302521,9 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "336cdc1c4273c62c5ade06d773fe17a9682c6e9e77395027b29490b7ea3c96d4",
+      "content_hash": "e8d180420b63cc4d9f0ea09f4a14be7c7d351555665ee24ce8479a62fbc8116d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:20:00.734Z"
+      "persisted_at": "2026-12-04T05:35:41.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -329876,9 +329886,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "repository": "PrunaAI/P-Image-OSS",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "f3f8a98172b72ba2f8d3846978f50494bc2be2009c9a246ce41e026f73d3f664",
+      "content_hash": "afbbc30fe09f60c2d9cc81430bed78b390dc292457e94655e19a74ff912a65f7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T09:41:43.229Z"
+      "persisted_at": "2026-12-04T05:35:23.042Z"
     },
     "rule-9895": {
       "learning_id": "rule-9895",
@@ -418382,6 +418392,70 @@
       "content_hash": "58d60df0e5651b34a053fe3239f239bfe23ea215ca5e1093410dc07ef09c62ad",
       "domain_letter": "B",
       "persisted_at": "2026-12-04T05:25:48.383Z"
+    },
+    "rule-12180": {
+      "learning_id": "rule-12180",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12180,
+      "title": "send the API key on every DID control-plane request",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "f8508a21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:35:30.864Z"
+    },
+    "candidate_directive-send-the-api-key-on-every-did-control-plane-request": {
+      "item_id": "candidate_directive-send-the-api-key-on-every-did-control-plane-request",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VC73-send-the-api-key-on-every-did-control-plane-request.md",
+      "title": "send the API key on every DID control-plane request",
+      "repository": "Agent-Field/agentfield",
+      "source_version": "f8508a21",
+      "content_hash": "17bcc9c10f7fe4f4c7ffda47079baa5301ad7cdb94c96d55270514ba804f3fba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T05:35:31.456Z"
+    },
+    "rule-12181": {
+      "learning_id": "rule-12181",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12181,
+      "title": "Empirical Invariant Guard in document_ingestion_tasks.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "b0d6caba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:35:36.113Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-document_ingestion_tasks-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-document_ingestion_tasks-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VKKU-empirical-invariant-guard-in-document_ingestion_tasks-py.md",
+      "title": "Empirical Invariant Guard in document_ingestion_tasks.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c797235b06b26b6405d7c7c5837ade6d8824f8727fec7a109221a89007b82864",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T05:35:42.319Z"
+    },
+    "candidate_directive-sdk-ts-send-the-api-key-on-every-did-control-plane-request": {
+      "item_id": "candidate_directive-sdk-ts-send-the-api-key-on-every-did-control-plane-request",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VJR9-sdk-ts-send-the-api-key-on-every-did-control-plane-request.md",
+      "title": "sdk-ts): send the API key on every DID control-plane request",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd9bb43c6a8d2c7a0292776788b9ff4556dfdfb636e55d73f78fdb80669fdb29",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T05:35:41.253Z"
     }
   },
   "ai-builder-brain": {

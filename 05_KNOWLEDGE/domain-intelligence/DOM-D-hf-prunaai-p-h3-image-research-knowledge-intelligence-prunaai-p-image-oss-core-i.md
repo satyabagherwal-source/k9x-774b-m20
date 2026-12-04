@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/PrunaAI/P-H3-Image",
   "source_version": "hf-prunaai-p-h3-image",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T09:41:43.228Z",
+  "timestamp": "2026-12-04T05:35:23.041Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [PrunaAI/P-Image-OSS](https://huggingface.co/PrunaAI/P-H3-Image) (Revision: `hf-prunaai`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T09:41:43.228Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T05:35:23.041Z`  
 > **Learning ID**: `learn-huggingface-prunaai-p-h3-image`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/PrunaAI/P-H3-Image](https://huggingface.co/PrunaAI/P-H3-Image))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T09:41:42.152Z  
+> **Harvest Timestamp**: 2026-12-04T05:35:22.006Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3315 downloads | 334 likes
+- **Stars / Engagement**: 3594 downloads | 228 likes
 
 ---
 

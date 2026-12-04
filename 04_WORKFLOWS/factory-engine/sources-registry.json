@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T05:25:45.563Z",
-    "lastVerified": "2026-12-04T05:25:45.563Z",
+    "lastChecked": "2026-12-04T05:35:39.939Z",
+    "lastVerified": "2026-12-04T05:35:39.939Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T04:55:55.329Z",
+    "lastChecked": "2026-12-04T05:35:34.416Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T04:55:55.329Z"
+    "lastVerified": "2026-12-04T05:35:34.416Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1948,12 +1948,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T00:55:14.394Z",
-    "lastVerified": "2026-12-04T00:55:14.394Z",
+    "lastChecked": "2026-12-04T05:35:29.326Z",
+    "lastVerified": "2026-12-04T05:35:29.326Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -1962,7 +1962,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "54e50a0e"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2621,22 +2622,21 @@
     "lastVerified": "2026-12-04T01:28:18.119Z"
   },
   "ontos-ai-knowhere": {
-    "name": "knowhere",
+    "name": "Ontos-AI/knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T08:41:42.714Z",
-    "lastVerified": "2026-12-03T08:41:42.714Z",
+    "lastChecked": "2026-12-04T05:35:34.983Z",
+    "lastVerified": "2026-12-04T05:35:34.983Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
+    "contentHash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8fccc9d3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ratatui-ratatui": {
     "name": "ratatui",
@@ -4068,14 +4068,14 @@
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T10:19:44.853Z",
-    "lastVerified": "2026-12-03T10:19:44.853Z",
+    "lastChecked": "2026-12-04T05:35:29.755Z",
+    "lastVerified": "2026-12-04T05:35:29.755Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
-    "contentHash": "cf33c7ed701bb73c7630c25b5f236139978ef64ca7bb5d3c1e3cc59589524360",
+    "contentHash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4937,9 +4937,9 @@
   "thecodingmachine-react-native-boilerplate": {
     "name": "react-native-boilerplate",
     "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
-    "lastChecked": "2026-12-01T22:52:36.868Z",
+    "lastChecked": "2026-12-04T05:35:24.440Z",
     "revisionIdentifier": "1a8b1d5b",
-    "lastVerified": "2026-12-01T22:52:36.868Z"
+    "lastVerified": "2026-12-04T05:35:24.440Z"
   },
   "infracost-infracost": {
     "name": "infracost/infracost",
@@ -5362,9 +5362,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-03T02:41:28.817Z",
+    "lastChecked": "2026-12-04T05:35:19.285Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-03T02:41:28.817Z"
+    "lastVerified": "2026-12-04T05:35:19.285Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -13643,6 +13643,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nousresearch-arete-27b",
     "contentHash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-prunaai-p-h3-image": {
+    "name": "PrunaAI/P-Image-OSS",
+    "officialUrl": "https://huggingface.co/PrunaAI/P-H3-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T05:35:22.006Z",
+    "lastVerified": "2026-12-04T05:35:22.006Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-prunaai-p-h3-image",
+    "contentHash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

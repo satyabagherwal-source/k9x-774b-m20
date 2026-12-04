@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-R6DU",
-    "timestamp": "2026-12-02T19:56:44.946Z",
-    "repository": "convaiinnovations/laya",
-    "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-RFH2",
-    "timestamp": "2026-12-02T19:56:56.726Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-RHGO",
-    "timestamp": "2026-12-02T19:56:59.304Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-4FWR",
     "timestamp": "2026-12-02T20:07:03.819Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "e9f45a9796ecf42b7907fd5c0d03bcc0b2aa12349fe0f9b9c871c185e6e51b15",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-V5HM",
+    "timestamp": "2026-12-04T05:35:22.762Z",
+    "repository": "PrunaAI/P-Image-OSS",
+    "learningId": "learn-huggingface-prunaai-p-h3-image",
+    "contentHash": "e2ca89e63f031e10335b125d523e898c660b75284d0eba283ebed8fe3d26b6ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VBZ4",
+    "timestamp": "2026-12-04T05:35:31.168Z",
+    "repository": "Agent-Field/agentfield",
+    "learningId": "learn-github-agent-field-agentfield",
+    "contentHash": "937b2237ec657a348bf1e075efc2653d26f1692c87f3c84af6f0a063957aa763",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VG0P",
+    "timestamp": "2026-12-04T05:35:36.409Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

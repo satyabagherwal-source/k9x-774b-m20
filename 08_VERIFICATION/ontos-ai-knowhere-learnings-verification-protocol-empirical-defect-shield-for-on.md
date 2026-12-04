@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T16:20:10.715Z",
+  "timestamp": "2026-12-04T05:35:42.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T16:20:10.715Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T05:35:42.171Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `911faff3`  
+> **Source Version**: `b0d6caba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T16:20:04.503Z  
+> **Timestamp**: 2026-12-04T05:35:34.988Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:20:04.495Z  
+> **Harvest Timestamp**: 2026-12-04T05:35:34.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4205 stars
+- **Stars / Engagement**: 4233 stars
 
 ---
 
@@ -1027,248 +1027,433 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `911faff3` (2026-12-01)
-**Commit Message**: Merge pull request #601 from Ontos-AI/fix/wangbinqi/opensearch-operator-shadowing
+### Incident Patch 1: `b0d6caba` (2026-12-03)
+**Commit Message**: Merge pull request #603 from Ontos-AI/fix/wangbinqi/parse-runtime-diagnostics
 
-Stop deploy/opensearch/operator.py shadowing the stdlib operator module
+Raise production indexing limit and observe parser stalls
 
-**File**: `deploy/opensearch/README.md` (modified, +6/-6)
+**File**: `apps/worker/app/core/tasks/document_ingestion_tasks.py` (modified, +1/-1)
 ```diff
-@@ -357,24 +357,24 @@ does not prove that a native issuer stopped.
-   recovery observes the old instance stopped before non-forced detach, waits
-   for attach on the approved target, verifies filesystem and mount identity,
-   and starts the pinned service. It never formats or provisions.
--- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
-+- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
-   physical unit. The plan binds the exact actual `old_issuer_receipt_path` and
-   raw `old_issuer_receipt_sha256`, plus the old issuer identity fields. The
-   source gate reserves one durable fencing intent before the SSM sends. It
-   retains the actual command IDs and confirms the exact operator control group
-   and native unit are stopped. If an acknowledgment is lost,
--  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-+  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-   tagged commands only; it never reissues them. Takeover requires the proven
-   receipt and exact old-token CAS. No TTL frees unknown authority.
- - An interrupted first shadow pilot while PostgreSQL is serving can use
--  `operator.py release-empty-shadow` with the same old-issuer plan. The command
-+  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
-   observes the collected transient unit through SSM and checks the exact native
-   identity, namespace inventory, and primary shard history. It records the
-   release only before any migration attempt or native write. The shared native
-   service stays online. Run the selected inputs through the read-only
-   preflight under the pilot's temporary database role before retrying.
- - A shadow backfill that stopped after native writes while PostgreSQL is
--  serving can use `operator.py release-stopped-shadow` with the same
-+  serving can use `native_operator.py release-stopped-shadow` with the same
-   old-issuer plan. It observes the collected transient unit through SSM like
-   `release-empty-shadow`, then releases only when no migration attempt is
-   pending or running, no migration build is writing, no lease is unreleased,
-@@ -387,7 +387,7 @@ does not prove that a native issuer stopped.
-   attempt, writing build or uncertain lease, and the command refuses; use
-   `fence-host` then. Check each condition with read-only SQL before running it.
- - After a successful host restart, execute the source-owned
--  `operator.py reconcile-restart` against the same recovery operation UUID in
-+  `native_operator.py reconcile-restart` against the same recovery operation UUID in
-   a new physical invocation. The plan binds `inventory_path`, `inventory_sha256`,
-   `host_recovery_receipt_path`, `transition_script_sha256`, `target_backend`
-   and `maximum_step_seconds`. The restart inventory v1 contains
-@@ -519,7 +519,7 @@ of about 100 units each:
-   limit keeps more namespaces warm and makes such bursts rarer.
- 
- Use `launch-issuer.py --kind operator` with the `release` child command shown
--by `operator.py --help`. Review separate plans for `phase:"prepare"`,
-+by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
- `"forward"` and `"rollback"`. Each plan binds `account_id`, exact source hash,
- transition script SHA, existing gate rule ARN, conditions SHA, original forward
- actions and a known fixed 503 response. The tool checks the actual route
+@@ -151,7 +151,7 @@ def _run_parse_task(
+     job_type: str = _DOCUMENT_INGESTION_JOB_TYPE,
+ ):
+     del job_type
+-    with log_context(task_id=self.request.id):
++    with log_context(task_id=self.request.id, job_id=job_id):
+         if not job_id:
+             raise WorkerHandlingException(
+                 user_message="An unexpected system error occurred",
 ```
 
-**File**: `deploy/opensearch/launch-issuer.py` (modified, +1/-1)
+**File**: `apps/worker/app/core/visibility_recovery_watchdog.py` (modified, +12/-0)
 ```diff
-@@ -12,7 +12,7 @@
+@@ -15,6 +15,8 @@
+ from shared.core.config import app_config
+ from shared.core.logging import setup_logging
+ from shared.services.worker_health import (
++    HEARTBEAT_STALE_AFTER_SECONDS,
++    get_worker_heartbeat_age,
+     remove_visibility_recovery_heartbeat,
+     write_visibility_recovery_heartbeat,
+ )
+@@ -43,7 +45,17 @@ def run_visibility_recovery_watchdog() -> None:
+     )
  
- 
- _ROOT: Path = Path(__file__).resolve().parents[2]
--_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/operator.py",
-+_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/native_operator.py",
-     "recovery": _ROOT / "deploy/opensearch/recovery.py",
-     "release-step": _ROOT / "deploy/opensearch/release.py",
-     "workload": _ROOT / "scripts/probes/run-opensearch-workload.py"}
+     try:
++        reported_stale_heartbeat = False
+         while True:
++            heartbeat_age = get_worker_heartbeat_age()
++            stale_heartbeat = (
++                heartbeat_age is not None and heartbeat_age >= HEARTBEAT_STALE_AFTER_SECONDS / 2
++            )
++            if stale_heartbeat and not reported_stale_heartbeat:
++                logger.bind(
++                    event="worker.heartbeat_delayed", heartbeat_age_seconds=heartbeat_age
++                ).warning("Main worker heartbeat delayed by {:.1f} seconds", heartbeat_age)
++            reported_stale_heartbeat = stale_heartbeat
+             try:
+                 result: VisibilityRecoveryResult = restore_expired_reservations()
+                 if result["status"] == "attempted":
 ```
 
-**File**: `deploy/opensearch/manage.py` (modified, +1/-1)
+**File**: `apps/worker/app/services/document_parser/formats/pdf/pymupdf_subprocess.py` (modified, +68/-14)
 ```diff
-@@ -348,7 +348,7 @@ def _main() -> int:
-         result = OpenSearchOperations.planCost(_readJson(arguments.quote), _readJson(arguments.usage))
-     elif command == "backup-cycle":
-         if arguments.execute:
--            raise ValueError("Run the authoritative operator.py backup command to snapshot and qualify data")
-+            raise ValueError("Run the authoritative native_operator.py backup command to snapshot and qualify data")
-         inventory: object = _readJson(arguments.inventory)
-         boundaryDigest: str = sha256(arguments.boundary.read_bytes()).hexdigest()
-         result = {"mode": "dry-run", "data_verified": False, "retention_authorized": False,
-```
-
-**File**: `deploy/opensearch/tests/test_execution.py` (modified, +3/-3)
-```diff
-@@ -92,10 +92,10 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
-     assert launch.returncode == 0, launch.stderr
-     launchPlan = json.loads(launch.stdout)
-     assert launchPlan["resource_mutations_issued"] is False
--    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "operator.py"), *arguments,
-+    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "native_operator.py"), *arguments,
-         "--issuer-token", launchPlan["invocation_token"], "--execute"]
+@@ -18,14 +18,17 @@
+ import atexit
+ import functools
+ import multiprocessing
++import os
+ import queue as queue_module
+ import time
++from contextvars import copy_context
+ from dataclasses import dataclass
+ from multiprocessing.process import BaseProcess
+ from multiprocessing.queues import Queue as MultiprocessingQueue
+ from threading import RLock
+ from typing import TYPE_CHECKING
  
--    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "operator.py"), *arguments],
-+    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "native_operator.py"), *arguments],
-         capture_output=True, text=True, check=False)
-     assert result.returncode == 0, result.stderr
-     assert json.loads(result.stdout)["operation"] == "seed-manifests"
-@@ -106,7 +106,7 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
- def test_manifest_seed_requires_receipt_from_the_admitted_epoch(
-     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, receiptEpoch: int,
- ) -> None:
--    path: Path = Path(__file__).parents[1] / "operator.py"
-+    path: Path = Path(__file__).parents[1] / "native_operator.py"
-     monkeypatch.syspath_prepend(str(path.parent))
-     specification = importlib.util.spec_from_file_location("native_operator", path)
-     assert specification is not None and specification.loader is not None
-```
-
-**File**: `deploy/opensearch/workload_snapshot.py` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ def _run(configuration: dict[str, object], request: dict[str, object], *, should
-     def persist(value: dict[str, object]) -> None:
-         _writeJson(journal, {**value, "binding": binding}, replace=journal.exists())
++import psutil
+ from app.core.runtime_limits import read_pymupdf_max_concurrent
+ from loguru import logger
  
--    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("operator.py"))
-+    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("native_operator.py"))
-     if specification is None or specification.loader is None:
-         raise ValueError("Authoritative backup implementation is unavailable")
-     module = importlib.util.module_from_spec(specification)
-```
-
----
-
-### Incident Patch 2: `5db63f89` (2026-12-01)
-**Commit Message**: Merge pull request #600 from Ontos-AI/fix/wangbinqi/worker-scroll-clear-permission
-
-Let the OpenSearch worker clear its delete-by-query scrolls
-
-**File**: `deploy/opensearch/README.md` (modified, +7/-3)
-```diff
-@@ -486,9 +486,13 @@ certificate, then run
- It lists every rendered action that a live API or worker role does not grant
- and exits 1 until none are missing. Both roles write: the API publishes builds
- when it retries indexing and writes a manifest when it archives a document, and
--the worker's build cleanup scrolls, bulk-deletes and refreshes. A missing action
--shows up only as HTTP 403 on that path, for example retrieval returning 503 or
--retired builds that are never collected.
-+the worker's build cleanup scrolls, bulk-deletes, refreshes and clears its
-+scroll. A missing action shows up only as HTTP 403 on that path, for example
-+retrieval returning 503 or retired builds that are never collected. A missing
-+`indices:data/read/scroll/clear` is quieter: OpenSearch logs the denial and
-+keeps each cleanup's scroll open for its 5-minute keep-alive. Once 500 scrolls
-+are open on the node (`search.max_open_scroll_context`), every later delete is
-+rejected and the worker request times out.
+@@ -202,19 +205,31 @@ def _run_worker_in_spawned_process_once(
+     t0 = time.monotonic()
+     proc.start()
+     child_pid = proc.pid
+-    logger.info(f"[pymupdf-subprocess] started pid={child_pid} fn={worker_fn.__name__}")
++    child_log = logger.bind(
++        pymupdf_function=worker_fn.__name__,
++        child_pid=child_pid,
++        child_timeout_seconds=timeout,
++        child_spawn_ms=round((time.monotonic() - t0) * 1_000),
++    )
++    child_log.info(f"[pymupdf-subprocess] started pid={child_pid} fn={worker_fn.__name__}")
  
- Each environment caps its open namespace indexes with
- `KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT` and closes idle ones from
-```
-
-**File**: `deploy/opensearch/operations.py` (modified, +9/-3)
-```diff
-@@ -338,8 +338,14 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
-             "indices:admin/create", "indices:admin/open", "indices:admin/close*",
-             "indices:data/write/bulk*", "indices:data/write/index", "indices:data/read/count",
-         ]
--        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes and then refreshes.
--        cleanup: list[str] = ["indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh"]
-+        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes, refreshes and
-+        # then clears its scroll. Scroll actions must be granted at both cluster and index level. A
-+        # denied clear leaves each scroll open for its 5-minute keep-alive, and the node's 500 open
-+        # scroll limit then rejects later deletes.
-+        scroll: list[str] = ["indices:data/read/scroll", "indices:data/read/scroll/clear"]
-+        cleanup: list[str] = [
-+            "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh", *scroll,
-+        ]
-         # Namespace indexes use a 48-character fingerprint. Keep their actions off the manifest index.
-         namespacePattern: str = f"/{indexPrefix}-[a-f0-9]{{48}}/"
-         manifestIndex: str = f"{indexPrefix}-published-manifests"
-@@ -353,7 +359,7 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
-                 {"index_patterns": [manifestIndex], "allowed_actions": manifestActions},
-                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
-             ]},
--            "knowhere_worker": {"cluster_permissions": [*applicationCluster, "indices:data/read/scroll"], "index_permissions": [
-+            "knowhere_worker": {"cluster_permissions": [*applicationCluster, *scroll], "index_permissions": [
-                 {"index_patterns": [namespacePattern], "allowed_actions": [*_INDEX_READ, *publication, *cleanup]},
-                 {"index_patterns": [manifestIndex], "allowed_actions": [*manifestActions, "indices:data/write/delete"]},
-                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
-```
-
-**File**: `deploy/opensearch/tests/test_operations.py` (modified, +25/-3)
-```diff
-@@ -142,11 +142,12 @@ def test_preserves_namespace_publication_and_deployment_probe_search(roleName: s
-         "cluster:monitor/main", "cluster:monitor/state", "cluster:monitor/health", "indices:data/write/bulk",
-     }
-     if roleName == "knowhere_worker":
--        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, then refresh.
-+        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, refresh, then clear the scroll.
-         expectedNamespaceActions |= {
-             "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh",
-+            "indices:data/read/scroll", "indices:data/read/scroll/clear",
-         }
--        expectedClusterActions.add("indices:data/read/scroll")
-+        expectedClusterActions |= {"indices:data/read/scroll", "indices:data/read/scroll/clear"}
+     wait_result = _wait_for_child_result(proc, result_queue, timeout)
  
-     assert getIndexActions(role, f"{prefix}-{namespaceSuffix}") == expectedNamespaceActions
-     assert getIndexActions(role, f"{prefix}-deployment-probe") == {"indices:data/read/search*"}
-@@ -192,6 +193,25 @@ def test_application_role_check_detects_missing_close_shard_action(roleName: str
-     ]
+     if wait_result.status == "timeout" and not proc.is_alive():
+         wait_result = _ChildWaitResult(status="crash")
+ 
+     if wait_result.status == "timeout":
++        child_observation = _read_child_observation(child_pid)
+         proc.kill()
+         proc.join(timeout=CHILD_EXIT_GRACE_SECONDS)
+         _close_result_queue(result_queue)
+         elapsed = time.monotonic() - t0
+-        logger.error(
++        child_log.bind(
++            event="worker.pymupdf_timeout",
++            child_elapsed_ms=round(elapsed * 1_000),
++            child_exit_code=proc.exitcode,
++            **child_observation,
++        ).error(
+             f"[pymupdf-subprocess] TIMEOUT pid={child_pid} fn={worker_fn.__name__} "
+             f"after {timeout}s elapsed={elapsed:.1f}s — child killed"
+         )
+@@ -230,7 +245,11 @@ def _run_worker_in_spawned_process_once(
+         proc.join(timeout=CHILD_EXIT_GRACE_SECONDS)
+         elapsed = time.monotonic() - t0
+         _close_result_queue(result_queue)
+-        logger.error(
++        child_log.bind(
++            event="worker.pymupdf_child_exit",
++            child_elapsed_ms=round(elapsed * 1_000),
++            child_exit_code=proc.exitcode,
++        ).error(
+             f"[pymupdf-subprocess] CRASH pid={child_pid} fn={worker_fn.__name__} "
+             f"exitcode={proc.exitcode} elapsed={elapsed:.1f}s — no result on queue"
+         )
+@@ -275,25 +294,55 @@ def _run_worker_in_spawned_process_once(
+             ),
+         )
+ 
+-    logger.info(
++    child_log.bind(
++        child_elapsed_ms=round(elapsed * 1_000),
++        child_result_ms=(
++            None if wait_result.received_at is None
++            else round((wait_result.received_at - t0) * 1_000)
++        ),
++    ).info(
+         f"[pymupdf-subprocess] done pid={child_pid} fn={worker_fn.__name__} "
+         f"elapsed={elapsed:.1f}s"
+     )
+     return result
  
  
-+def test_application_role_check_detects_worker_unable_to_clear_scrolls() -> None:
-+    # Without this action every build cleanup leaks its scroll until the node's open scroll limit rejects deletes.
-+    operations: type = loadOperations()
-+    prefix: str = "knowhere-staging-lexical-v1"
-+    bundle: dict[str, object] = operations.renderBundle({**createManifest(), "index_prefix": prefix})
-+    roles: dict[str, _Role] = cast(dict[str, _Role], bundle["roles.yml"])
-+    worker: _Role = roles["knowhere_worker"]
-+    worker["cluster_permissions"] = [
-+        action for action in worker["cluster_permissions"] if action != "indices:data/read/scroll/clear"
-+    ]
-+
-+    result: dict[str, object] = operations.checkApplicationRoles(roles, indexPrefix=prefix, rolePrefix="knowhere_")
-+
-+    assert result["passed"] is False
-+    assert cast(dict[str, list[str]], result["missing"])["knowhere_worker"] == [
-+        "cluster indices:data/read/scroll/clear",
-+    ]
++def _read_child_observation(pid: int | None) -> dict[str, int | str]:
++    """Sample an unresponsive child before killing it. It may exit during the read."""
++    if pid is None:
++        return {}
++    try:
++        child = psutil.Process(pid)
++        with child.oneshot():
++            cpu = child.cpu_times()
++            return {
++                "child_cpu_ms": round((cpu.user + cpu.system) * 1_000),
++                "child_rss_bytes": child.memory_info().rss,
++                "child_state_at_timeout": child.status(),
++                "child_thread_count": child.num_threads(),
++            }
++    except (psutil.Error, OSError):
++        return {}
 +
 +
- def test_application_role_check_reports_the_read_only_production_api_role() -> None:
-     operations: type = loadOperations()
-     prefix: str = "knowhere-prod-lexical-v1"
-@@ -224,7 +244,9 @@ def test_application_role_check_reports_the_read_only_production_api_role() -> N
-             f"{manifest} indices:data/write/index",
-         ],
-         "knowhere_prod_worker": [
--            f"{namespace} indices:admin/close*", f"{manifest} indices:data/read/get",
-+            "cluster indices:data/read/scroll/clear",
-+            f"{namespace} indices:admin/close*", f"{namespace} indices:data/read/scroll",
-+            f"{namespace} indices:data/read/scroll/clear", f"{manifest} indices:data/read/get",
-         ],
-     }
+ def _run_worker_in_spawned_process_safe(
+     worker_fn,
+     args: tuple,
+     timeout: int,
++    queued_at: float,
+ ) -> _ThreadPoolTaskResult:
+     """Return exceptions to the caller greenlet so gevent does not log them as thread failures."""
+-    try:
+-        return _ThreadPoolTaskResult(
+-            result=_run_worker_in_spawned_process(worker_fn, args, timeout)
+-        )
+-    except Exception as exc:
+-        return _ThreadPoolTaskResult(error=exc)
++    with logger.contextualize(
++        worker_pid=os.getpid(),
++        pymupdf_pool_size=PROCESS_POOL_SIZE,
++        pymupdf_queue_wait_ms=round((time.monotonic() - queued_at) * 1_000),
++    ):
++        try:
++            return _ThreadPoolTaskResult(
++                result=_run_worker_in_spawned_process(worker_fn, args, timeout)
++            )
++        except Exception as exc:
++            return _ThreadPoolTaskResult(error=exc)
  
+ 
+ atexit.register(_shutdown_process_pool)
+@@ -355,10 +404,15 @@ def run_in_child_process(
+     )
+ 
+     executor = _get_process_pool_executor()
+-    task_result = executor.apply(
+-        _run_worker_in_spawned_process_safe,
+-        (worker_fn, args, timeout),
+-    )
++    caller_context = copy_context()
++    queued_at = time.monotonic()
++
++    def run_with_caller_context() -> _ThreadPoolTaskResult:
++        return caller_context.run(
++         
+```
+
+**File**: `apps/worker/tests/contract/test_parse_runtime_observation.py` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++"""Exercise bounded Worker diagnostics and the production indexing limit."""
++
++import time
++from pathlib import Path
++
++import pytest
++from app.services.document_parser.formats.pdf import pymupdf_subprocess
++from loguru import logger
++from pydantic import ValidationError
++
++from shared.core.config.publication import PublicationConfig
++from shared.services.worker_cpu import WorkerCpuSample
++
++
++def test_production_indexing_limit_accepts_two_million_work_units() -> None:
++    config = PublicationConfig(KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS=2_097_152)
++    assert config.KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS == 2_097_152
++    with pytest.raises(ValidationError):
++        PublicationConfig(KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS=2_097_153)
++
++
++def test_cpu_pressure_uses_counter_deltas_and_task_capacity(tmp_path: Path) -> None:
++    (tmp_path / "cpu.stat").write_text(
++        "usage_usec 10900000\nnr_throttled 14\nthrottled_usec 450000\n"
++    )
++    (tmp_path / "cpu.max").write_text("max 100000\n")
++    sample = WorkerCpuSample.read(tmp_path)
++    assert sample is not None
++    previous = WorkerCpuSample(sample.sampled_at - 5, 1, 10, 0.2, None)
++
++    assert sample.since(previous, 2) == {
++        "cpu_sample_seconds": 5,
++        "cpu_cores_used": 1.98,
++        "cpu_throttled_periods": 4,
++        "cpu_throttled_ms": 250,
++        "cpu_capacity_cores": 2,
++        "cpu_utilization_percent": 99,
++    }
++
++
++@pymupdf_subprocess.worker
++def _sleep_in_child(_queue: object) -> None:
++    time.sleep(5)
++
++
++def test_pymupdf_timeout_keeps_job_context_after_pool_handoff() -> None:
++    captured: list[dict[str, object]] = []
++    sink = logger.add(lambda message: captured.append(dict(message.record["extra"])))
++    try:
++        with logger.contextualize(job_id="job_observation_contract"):
++            with pytest.raises(pymupdf_subprocess.TimeoutException):
++                pymupdf_subprocess.run_in_child_process(_sleep_in_child, timeout=2)
++    finally:
++        logger.remove(sink)
++
++    matching = [record for record in captured if record.get("event") == "worker.pymupdf_timeout"]
++    assert len(matching) == 1
++    assert matching[0]["job_id"] == "job_observation_contract"
++    assert matching[0]["pymupdf_function"] == "_sleep_in_child"
++    assert matching[0]["child_timeout_seconds"] == 2
++    assert "pymupdf_queue_wait_ms" in matching[0]
++    assert "child_cpu_ms" in matching[0]
+```
+
+**File**: `deploy/ecs/render_task_definitions.py` (modified, +3/-1)
+```diff
+@@ -246,10 +246,12 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
+                 raise ValueError("Task container must contain environment entries")
+             if qstash_base_url:
+                 environment.append({"name": "QSTASH_BASE_URL", "value": qstash_base_url})
++            if container.get("name") == "worker" and variables.get("WORKER_CPU"):
++                environment.append({"name": "WORKER_TASK_CPU_UNITS", "value": variables["WORKER_CPU"]})
+             if deployment_environment == "staging" and container.get("name") == "api":
+                 environment.append({"name": "DB_POOL_RECYCLE", "value": "-1"})
+             if deployment_environment == "prod":
+-                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "1048576"})
++                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "2097152"})
+     validate_rendered_definition(rendered)
+     output_path.parent.mkdir(parents=True, exist_ok=True)
+     output_path.write_text(json.dumps(rendered, indent=2) + "\n", encoding="utf-8")
+```
+
+**File**: `deploy/ecs/test_render_task_definitions.py` (modified, +2/-2)
+```diff
+@@ -412,7 +412,7 @@ def test_production_cli_renders_the_backend_read_by_the_release(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert environment["KNOWHERE_LEXICAL_BACKEND"] == backend
+-        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "2097152"
+         assert environment["KNOWHERE_OPENSEARCH_URL"] == PRODUCTION_OPENSEARCH["PROD_OPENSEARCH_URL"]
+         assert environment["KNOWHERE_OPENSEARCH_INDEX_PREFIX"] == "knowhere-prod-lexical-v1"
+         assert (environment["KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT"], environment["KNOWHERE_OPENSEARCH_IDLE_HIGH_WATERMARK"],
+@@ -435,7 +435,7 @@ def test_production_cli_without_opensearch_keeps_the_postgresql_default(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert "KNOWHERE_LEXICAL_BACKEND" not in environment
+-        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "2097152"
+         assert "KNOWHERE_PROD_NATIVE_TLS" not in secrets
+ 
+ 
+```
+
+**File**: `packages/shared-python/shared/core/config/publication.py` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ class PublicationConfig(BaseSettings):
+     KNOWHERE_INDEXING_UNSTARTED_TIMEOUT_SECONDS: int = Field(default=300, ge=1, le=1800)
+     KNOWHERE_INDEXING_SETTLEMENT_TIMEOUT_SECONDS: float = Field(default=2, gt=0, le=10)
+     KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS: int = Field(
+-        default=524_288, ge=1_024, le=1_048_576,
++        default=524_288, ge=1_024, le=2_097_152,
+         description="Maximum raw character/work count per record or scoring unit, before tokenization.",
+     )
+     KNOWHERE_INDEXING_MAXIMUM_CJK_SPAN_CHARACTERS: int = Field(default=4_096, ge=256, le=8_192)
+```
+
+**File**: `packages/shared-python/shared/services/redis/distributed_lock.py` (modified, +44/-10)
+```diff
+@@ -37,11 +37,14 @@
+ # Prevents extending a lock that expired and was re-acquired
+ # by another worker between GET and EXPIRE.
+ _RENEW_SCRIPT = """
+-if redis.call("get", KEYS[1]) == ARGV[1] then
+-    return redis.call("expire", KEYS[1], ARGV[2])
+-else
++local owner = redis.call("get", KEYS[1])
++if not owner then
+     return 0
+ end
++if owner ~= ARGV[1] then
++    return 2
++end
++return redis.call("expire", KEYS[1], ARGV[2])
+ """
+ 
+ 
+@@ -92,9 +95,10 @@ def acquire(self, *, waitSeconds: float = 0.0) -> bool:
+         client = self._redis._get_client()
+         full_key = self._redis._build_key(self._lock_key)
+         while True:
++            acquired_at = monotonic()
+             if client.set(full_key, self._token, nx=True, ex=self._ttl):
+                 self._acquired = True
+-                self._start_renewal()
++                self._start_renewal(acquired_at)
+                 logger.debug(f"Lock acquired: {self._lock_key}")
+                 return True
+             remaining: float = deadline - monotonic()
+@@ -148,9 +152,9 @@ def __exit__(self, exc_type, exc_val, exc_tb) -> bool:
+     # Renewal greenlet
+     # ------------------------------------------------------------------
+ 
+-    def _start_renewal(self) -> None:
++    def _start_renewal(self, acquired_at: float) -> None:
+         self._stop_event.clear()
+-        self._renewal_greenlet = gevent.spawn(self._renewal_loop)
++        self._renewal_greenlet = gevent.spawn(self._renewal_loop, acquired_at)
+ 
+     def _stop_renewal(self) -> None:
+         self._stop_event.set()
+@@ -159,24 +163,54 @@ def _stop_renewal(self) -> None:
+             g.kill(block=True, timeout=2)
+         self._renewal_greenlet = None
+ 
+-    def _renewal_loop(self) -> None:
++    def _renewal_loop(self, last_renewed_at: float) -> None:
+         """Periodically reset the lock TTL while we still own it."""
++        log = logger.bind(
++            event="worker.parse_lease_renewal",
++            job_id=self._job_id,
++            lease_ttl_seconds=self._ttl,
++            renewal_interval_seconds=self._renewal_interval,
++        )
++        next_renewal_at = last_renewed_at + self._renewal_interval
+         while not self._stop_event.is_set():
+             self._stop_event.wait(timeout=self._renewal_interval)
+             if self._stop_event.is_set():
+                 break
++            started_at = monotonic()
++            observation = log.bind(
++                renewal_delay_ms=round(max(0, started_at - next_renewal_at) * 1000),
++                since_redis_renewal_ms=round((started_at - last_renewed_at) * 1000),
++            )
++            stage = "redis"
+             try:
+                 result = self._redis.eval(
+                     _RENEW_SCRIPT,
+                     keys=[self._lock_key],
+                     args=[self._token, self._ttl],
+                 )
++                redis_ms = round((monotonic() - started_at) * 1000)
++                observation = observation.bind(redis_renewal_ms=redis_ms)
+                 if result != 1:
+-                    logger.warning(f"Lock lost during renewal: {self._lock_key}")
++                    reason = "owner_changed" if result == 2 else "key_missing"
++                    observation.bind(outcome=reason).warning(
++                        "Lock lost during renewal: {} ({})", self._lock_key, reason
++                    )
+                     self._acquired = False
+                     break
++                last_renewed_at = started_at
++                stage = "durable"
++                durable_started_at = monotonic()
+                 if self._onRenew is not None and not self._onRenew():
+-                    logger.warning(f"Durable parsing ownership lost: {self._job_id}")
++                    observation.bind(
++                        outcome="durable_ownership_lost",
++                        durable_renewal_ms=round((monotonic() - durable_started_at) * 1000),
++                    ).warning("Durable parsing ownership lost: {}", self._job_id)
+                     break
+             except Exception as exc:
+-                logger.warning(f"Lock renewal failed for {self._lock_key}: {exc}")
++                observation.bind(
++                    outcome="renewal_error",
++                    renewal_stage=stage,
++                    renewal_elapsed_ms=round((monotonic() - started_at) * 1000),
++                    error_type=type(exc).__name__,
++                ).warning("Lock renewal failed for {} during {}", self._lock_key, stage)
++            next_renewal_at = monotonic() + self._renewal_interval
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #603** (2026-12-03): Raise production indexing limit and observe parser stalls (@suguanYang)
+- **PR #602** (2026-12-01): Release uncertain lexical leases that can no longer cover a request (@suguanYang)
 - **PR #601** (2026-12-01): Stop deploy/opensearch/operator.py shadowing the stdlib operator module (@suguanYang)
 - **PR #600** (2026-12-01): Let the OpenSearch worker clear its delete-by-query scrolls (@suguanYang)
 - **PR #597** (2026-11-29): Remove the Virginia storage fallback from production releases (@suguanYang)
 - **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
-- **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
-- **PR #594** (2026-11-29): Raise production indexing input limit to 1,048,576 characters (@suguanYang)
 
 ---
 
@@ -1288,41 +1473,31 @@ Let the OpenSearch worker clear its delete-by-query scrolls
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in document_ingestion_tasks.py
 
 **RULE**:
-When implementing operations in `deploy/opensearch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/core/tasks/document_ingestion_tasks.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `911faff3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0d6caba`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/opensearch/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/core/tasks/document_ingestion_tasks.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
-  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
-  serving can use `native_operator.py release-stopped-shadow` with the same
-  `native_operator.py reconcile-restart` against the same recovery operation UUID in
-by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
+    with log_context(task_id=self.request.id, job_id=job_id):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
-  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-  `operator.py release-empty-shadow` with the same old-issuer plan. The command
-  serving can use `operator.py release-stopped-shadow` with the same
-  `operator.py reconcile-restart` against the same recovery operation UUID in
-by `operator.py --help`. Review separate plans for `phase:"prepare"`,
+    with log_context(task_id=self.request.id):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `911faff3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0d6caba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T05:25:49.067Z",
+  "last_updated": "2026-12-04T05:35:43.036Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -218,7 +218,7 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-01T16:20:10.519Z",
+      "processed_at": "2026-12-04T05:35:42.012Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -878,7 +878,7 @@
       "staged_for_review": 1
     },
     "agent-field-agentfield-learnings.md": {
-      "processed_at": "2026-12-03T10:19:59.465Z",
+      "processed_at": "2026-12-04T05:35:40.746Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -913,7 +913,7 @@
       "staged_for_review": 1
     },
     "hf-prunaai-p-h3-image-learnings.md": {
-      "processed_at": "2026-11-29T09:42:35.281Z",
+      "processed_at": "2026-12-04T05:35:40.136Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7557,
+  "total_dossiers_evaluated": 7560,
   "total_canonical_promoted": 708,
-  "total_staged_for_review": 5705
+  "total_staged_for_review": 5707
 }

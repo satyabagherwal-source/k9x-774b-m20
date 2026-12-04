@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source**: github ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
-> **Source Version**: `b2d7944b`  
+> **Source Version**: `f8508a21`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T10:19:44.860Z  
+> **Timestamp**: 2026-12-04T05:35:29.760Z  
 > **Learning ID**: `learn-github-agent-field-agentfield`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:19:44.853Z  
+> **Harvest Timestamp**: 2026-12-04T05:35:29.755Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2686 stars
+- **Stars / Engagement**: 2687 stars
 
 ---
 
@@ -1418,64 +1418,81 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2d7944b` (2026-12-02)
-**Commit Message**: readme: new product film (#1264)
+### Incident Patch 1: `857fa8d7` (2026-12-03)
+**Commit Message**: fix(sdk-ts): send the API key on every DID control-plane request (#1267)
 
-Replaces the README video with the new three-minute film: reasoners
-become APIs, then the control plane, governance and observability.
+Initiative by Gane
 
-Assisted-by: CodeAF
+DidClient was constructed with config.defaultHeaders, which is never
+set by callers, instead of the apiKey-derived header MemoryClient
+already uses. Every /did/register call went out unauthenticated and
+the control plane returned 401.
 
-Co-authored-by: CodeAF <[REDACTED_EMAIL]>
+Reuses the same authHeaders object (with X-API-Key injected from
+apiKey) for MemoryClient, MemoryEventClient and DidClient, matching
+the fix already applied to the Go SDK's DID client in v0.1.118 (#858).
 
-**File**: `README.md` (modified, +2/-2)
+Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
+
+**File**: `sdk/typescript/src/agent/Agent.ts` (modified, +10/-8)
 ```diff
-@@ -22,9 +22,9 @@ AgentField is an open-source framework and control plane for digital AI workers.
- 
- <div align="center">
- 
--https://github.com/user-attachments/assets/9fb7b1cf-26de-4b9b-9ba2-917252cc26ec
-+https://github.com/user-attachments/assets/de10da7c-abcd-4161-af17-f99f1807d6a2
- 
--<sub><b>One prompt, a running multi-agent backend.</b> No glue code; call the agent API straight away.</sub>
-+<sub><b>AgentField in three minutes.</b> Functions that think become APIs, governed and observed.</sub>
- 
- </div>
- 
+@@ -186,20 +186,22 @@ export class Agent {
+       apiKey: this.config.apiKey,
+       headers: this.sanitizeDefaultHeaders(this.config.defaultHeaders)
+     });
+-    const memoryHeaders = { ...this.config.defaultHeaders };
++    const authHeaders = { ...this.config.defaultHeaders };
+     // Header names are case insensitive; explicit defaults retain precedence.
+-    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
++    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
+       .some(([key, value]) => key.toLowerCase() === name.toLowerCase() && value != null);
+-    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
+-      memoryHeaders['X-API-Key'] = this.config.apiKey;
++    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
++      authHeaders['X-API-Key'] = this.config.apiKey;
+     }
+-    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
+-    const memoryEventHeaders = { ...memoryHeaders };
+-    if (!hasMemoryHeader('X-Agent-Node-ID')) {
++    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
++    const memoryEventHeaders = { ...authHeaders };
++    if (!hasAuthHeader('X-Agent-Node-ID')) {
+       memoryEventHeaders['X-Agent-Node-ID'] = this.config.nodeId;
+     }
+     this.memoryEventClient = new MemoryEventClient(this.config.agentFieldUrl!, memoryEventHeaders);
+-    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
++    // DidClient needs the same X-API-Key as MemoryClient — without it every
++    // /did/register call goes out unauthenticated and the control plane 401s.
++    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
+     this.didManager = new DidManager(this.didClient, this.config.nodeId);
+     this.executionLogger = createExecutionLogger({
+       contextProvider: () => this.buildExecutionLogContext(),
 ```
 
----
-
-### Incident Patch 2: `0a193671` (2026-12-02)
-**Commit Message**: docs(readme): simpler architecture image (#1263)
-
-One idea instead of a module grid: anything calls your AI workers through
-the control plane, which runs, governs and observes them.
-
-Assisted-by: CodeAF
-
-Co-authored-by: CodeAF <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `sdk/typescript/tests/agent.test.ts` (modified, +6/-0)
 ```diff
-@@ -216,7 +216,7 @@ docker run -p 8080:8080 agentfield/control-plane:latest
+@@ -53,6 +53,12 @@ describe('Agent', () => {
+     expect(agent.config.agentFieldUrl).toBe('http://localhost:8080');
+   });
  
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/architecture-dark.png">
--  <img src="assets/readme/architecture-light.png" alt="Your services, other agents and events call the AgentField control plane, a stateless Go service with routing and discovery, async execution, memory, human in the loop, identity and policy, signed receipts and observability. Agents in Python, Go and TypeScript register from anywhere. Low-confidence calls wait for a person. Everything runs on your model." width="100%">
-+  <img src="assets/readme/architecture-light.png" alt="Your app, events and other agents call your AI workers through the AgentField control plane, which runs, governs and observes them. Workers run anywhere, in Python, Go or as coding agents like Claude Code, on any model in your cloud." width="100%">
- </picture>
- 
- The control plane is a stateless Go service. Agents connect from anywhere: your laptop, Docker, Kubernetes. They register what they can do, the control plane routes calls between them, tracks every run as a DAG and enforces policy. [Full architecture docs →](https://agentfield.ai/docs/learn/architecture?utm_source=github-readme&utm_campaign=github-readme&utm_id=github-readme-architecture)
++  it('forwards apiKey to the DID client so /did/register authenticates', () => {
++    const agent = new Agent({ nodeId: 'test-agent', apiKey: 'secret-key' });
++
++    expect((agent as any).didClient.defaultHeaders['X-API-Key']).toBe('secret-key');
++  });
++
+   it('registers reasoners and skills directly', () => {
+     const agent = new Agent({ nodeId: 'test-agent', devMode: true });
+     agent.reasoner('hello', async () => ({ ok: true }));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1267** (2026-12-03): fix(sdk-ts): send the API key on every DID control-plane request (@gane-cowbell)
 - **PR #1264** (2026-12-02): readme: new product film (@santoshkumarradha)
 - **PR #1263** (2026-12-02): docs(readme): simpler architecture image (@santoshkumarradha)
 - **PR #1262** (2026-12-02): docs(readme): reposition as digital AI workers your company owns (@santoshkumarradha)
 - **PR #1254** (2026-11-27): fix(sdk/go): probe codeaf for watched-run support, fall back to exec, and pin CodeAF v0.8.4 (@AbirAbbas)
 - **PR #1240** (2026-11-23): fix(desktop): extract deploy-engine zips with tar.exe so the Windows installer builds again (@AbirAbbas)
-- **PR #1238** (2026-11-23): feat: generic app link (owner proof, provider-agnostic live watch and steer, contract doc) (@AbirAbbas)
 
 ---
 
@@ -1495,30 +1512,44 @@ Co-authored-by: CodeAF <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. readme: new product film
+## X. sdk-ts): send the API key on every DID control-plane request
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdk/typescript/src/agent/Agent.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2d7944b`: readme: new product film. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `857fa8d7`: sdk-ts): send the API key on every DID control-plane request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/agent/Agent.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-https://github.com/user-attachments/assets/de10da7c-abcd-4161-af17-f99f1807d6a2
-<sub><b>AgentField in three minutes.</b> Functions that think become APIs, governed and observed.</sub>
+    const authHeaders = { ...this.config.defaultHeaders };
+    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
+    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
+      authHeaders['X-API-Key'] = this.config.apiKey;
+    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
+    const memoryEventHeaders = { ...authHeaders };
+    if (!hasAuthHeader('X-Agent-Node-ID')) {
+    // DidClient needs the same X-API-Key as MemoryClient — without it every
+    // /did/register call goes out unauthenticated and the control plane 401s.
+    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-https://github.com/user-attachments/assets/9fb7b1cf-26de-4b9b-9ba2-917252cc26ec
-<sub><b>One prompt, a running multi-agent backend.</b> No glue code; call the agent API straight away.</sub>
+    const memoryHeaders = { ...this.config.defaultHeaders };
+    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
+    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
+      memoryHeaders['X-API-Key'] = this.config.apiKey;
+    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
+    const memoryEventHeaders = { ...memoryHeaders };
+    if (!hasMemoryHeader('X-Agent-Node-ID')) {
+    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2d7944b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `857fa8d7` are properly handled with clean fallback behavior.

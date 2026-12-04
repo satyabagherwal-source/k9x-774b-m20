@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T05:25:48.617Z",
+  "last_updated": "2026-12-04T05:35:42.586Z",
   "total_records": 3295,
   "domains": {
     "A": {
@@ -12809,8 +12809,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "760270fbfda7df50e77f13a94d0ecd9e076f55c3b5c0d8583f8814a6a1046859",
-      "created_at": "2026-12-02T12:31:06.249Z"
+      "content_hash": "20a1d6eb8a34abba02a4b6e11a2d7883732bae24bfe6bba07744d2b129107b00",
+      "created_at": "2026-12-04T05:35:36.951Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -12875,8 +12875,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "8c2a3ac32e3585fd8c8cb8d4ebef6dca9f05a17ca40f19b82855b336b49240a7",
-      "created_at": "2026-12-01T16:20:11.232Z"
+      "content_hash": "5fdaaa2922639a6487fcc6e81ef9c7ce41cc39e2f60f9e187c447674aaa71351",
+      "created_at": "2026-12-04T05:35:42.586Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -26297,8 +26297,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-learnings-research-knowledge-intelligence-hf-prunaai-p-h3-.md",
       "repository": "hf-prunaai-p-h3-image-learnings",
-      "content_hash": "adbf99c6a5271825c4485b121d35ba88f011b22b6d7e670df7ee644614076787",
-      "created_at": "2026-11-29T09:42:35.616Z"
+      "content_hash": "e25c019017be241103cc3c5afbce8e86bec8e413fe280e3d8837d108046433e9",
+      "created_at": "2026-12-04T05:35:40.445Z"
     },
     "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-core-invariants",
@@ -33075,8 +33075,8 @@
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "ca9dd61a8a2ca74a604f5b83eea1e67c78000ee6235ea8f0647f4d18a07c8315",
-      "created_at": "2026-12-03T10:19:47.302Z"
+      "content_hash": "e081815facf812cf6edc8caaed0a0dbbe0cc9df9e06284d59bcaa5f7470d2c23",
+      "created_at": "2026-12-04T05:35:31.712Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants",
@@ -33084,8 +33084,8 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-learnings-architecture-intelligence-agent-field-agentfiel.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "336cdc1c4273c62c5ade06d773fe17a9682c6e9e77395027b29490b7ea3c96d4",
-      "created_at": "2026-12-03T10:20:00.734Z"
+      "content_hash": "e8d180420b63cc4d9f0ea09f4a14be7c7d351555665ee24ce8479a62fbc8116d",
+      "created_at": "2026-12-04T05:35:41.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -40174,8 +40174,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-research-knowledge-intelligence-prunaai-p-image-oss-core-i.md",
       "repository": "PrunaAI/P-Image-OSS",
-      "content_hash": "f3f8a98172b72ba2f8d3846978f50494bc2be2009c9a246ce41e026f73d3f664",
-      "created_at": "2026-11-29T09:41:43.229Z"
+      "content_hash": "afbbc30fe09f60c2d9cc81430bed78b390dc292457e94655e19a74ff912a65f7",
+      "created_at": "2026-12-04T05:35:23.042Z"
     },
     "DOM-D-03750A38": {
       "record_id": "DOM-D-03750A38",
