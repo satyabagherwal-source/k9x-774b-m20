@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:18:40.456Z",
+  "last_updated": "2026-12-04T16:28:48.945Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T15:19:09.560Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-04T15:08:56.163Z",
+      "processed_at": "2026-12-04T16:28:47.334Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1348,7 +1348,7 @@
       "staged_for_review": 1
     },
     "defguard-defguard-learnings.md": {
-      "processed_at": "2026-11-26T16:11:04.331Z",
+      "processed_at": "2026-12-04T16:28:46.022Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3318,7 +3318,7 @@
       "staged_for_review": 1
     },
     "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md": {
-      "processed_at": "2026-11-29T20:28:52.985Z",
+      "processed_at": "2026-12-04T16:28:45.462Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7674,
+  "total_dossiers_evaluated": 7677,
   "total_canonical_promoted": 725,
-  "total_staged_for_review": 5782
+  "total_staged_for_review": 5785
 }

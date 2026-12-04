@@ -16074,3 +16074,5 @@
 | `CYCLE-20261204-TC9A` | `2026-12-04T16:17:49.390Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12244` | Yes (`7245985c...`) |
 | `CYCLE-20261204-TG6Z` | `2026-12-04T16:17:54.491Z` | `rook/rook` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rook-rook-learnings.md` | Yes (`49cad3a1...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T16:18:37.897Z` | `rook-rook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-ED2F3E2F` [Domain D] | Yes (`cb467624...`) |
+| `CYCLE-20261204-72CZ` | `2026-12-04T16:28:29.747Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`e3464a8d...`) |
+| `CYCLE-20261204-7BNW` | `2026-12-04T16:28:41.804Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12245` | Yes (`38a89d01...`) |

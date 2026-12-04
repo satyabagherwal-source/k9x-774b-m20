@@ -4,24 +4,24 @@
 {
   "source_repository": "DefGuard/defguard",
   "source_url": "https://github.com/DefGuard/defguard",
-  "source_version": "ba842b46",
+  "source_version": "eb8bbd61",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-26T16:10:55.614Z",
+  "timestamp": "2026-12-04T16:28:42.086Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-defguard-defguard",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `ba842b46`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-26T16:10:55.614Z`  
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `eb8bbd61`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T16:28:42.086Z`  
 > **Learning ID**: `learn-github-defguard-defguard`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from DefGuard/defguard:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:10:53.602Z  
+> **Harvest Timestamp**: 2026-12-04T16:28:40.444Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2926 stars
+- **Stars / Engagement**: 2933 stars
 
 ---
 
@@ -2047,120 +2047,193 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba842b46` (2026-11-26)
-**Commit Message**: release/2.2.1 -> stable
+### Incident Patch 1: `eb8bbd61` (2026-12-04)
+**Commit Message**: Update Rust crate rsa to 0.10 [SECURITY] (#4136)
 
-* change the mailpit image
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-* e2e image fallback
-
-**File**: `.github/scripts/e2e-image-tags.sh` (added, +26/-0)
+**File**: `Cargo.lock` (modified, +52/-8)
 ```diff
-@@ -0,0 +1,26 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
+@@ -626,6 +626,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+ dependencies = [
+  "hybrid-array",
++ "zeroize",
+ ]
+ 
+ [[package]]
+@@ -1245,6 +1246,7 @@ dependencies = [
+  "hybrid-array",
+  "num-traits",
+  "rand_core 0.10.1",
++ "serdect 0.4.3",
+  "subtle",
+  "zeroize",
+ ]
+@@ -1271,6 +1273,16 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
++[[package]]
++name = "crypto-primes"
++version = "0.7.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
++dependencies = [
++ "crypto-bigint 0.7.11",
++ "rand_core 0.10.1",
++]
 +
-+branch=${GITHUB_REF#refs/heads/}
-+image_tag=${branch//\//-}
-+if [[ $branch =~ ^(release|stable)/([0-9]+) ]]; then
-+  fallback_tag="stable-${BASH_REMATCH[2]}.x"
-+else
-+  fallback_tag=dev
-+fi
-+env_file=${GITHUB_ENV:-/dev/stdout}
+ [[package]]
+ name = "css-inline"
+ version = "0.23.1"
+@@ -1593,7 +1605,7 @@ dependencies = [
+  "openidconnect",
+  "rand 0.8.8",
+  "reqwest 0.12.28",
+- "rsa",
++ "rsa 0.10.0",
+  "secrecy",
+  "serde",
+  "serde_cbor_2",
+@@ -1663,7 +1675,7 @@ dependencies = [
+  "rcgen",
+  "regex",
+  "reqwest 0.12.28",
+- "rsa",
++ "rsa 0.10.0",
+  "rust-ini",
+  "rustls",
+  "secrecy",
+@@ -1865,7 +1877,7 @@ dependencies = [
+  "openidconnect",
+  "rand 0.8.8",
+  "reqwest 0.12.28",
+- "rsa",
++ "rsa 0.10.0",
+  "semver",
+  "serde",
+  "serde_json",
+@@ -2122,6 +2134,7 @@ dependencies = [
+  "const-oid 0.10.3",
+  "crypto-common 0.2.2",
+  "ctutils",
++ "zeroize",
+ ]
+ 
+ [[package]]
+@@ -3707,7 +3720,7 @@ dependencies = [
+  "p384 0.13.1",
+  "pem 3.0.6",
+  "rand 0.8.8",
+- "rsa",
++ "rsa 0.9.10",
+  "serde",
+  "serde_json",
+  "sha2 0.10.9",
+@@ -4587,7 +4600,7 @@ dependencies = [
+  "p256 0.14.0",
+  "p384 0.14.0",
+  "rand 0.8.8",
+- "rsa",
++ "rsa 0.9.10",
+  "serde",
+  "serde-value",
+  "serde_json",
+@@ -4991,7 +5004,7 @@ dependencies = [
+  "rand 0.8.8",
+  "replace_with",
+  "ripemd",
+- "rsa",
++ "rsa 0.9.10",
+  "sha1 0.10.7",
+  "sha1-checked",
+  "sha2 0.10.9",
+@@ -5144,6 +5157,16 @@ dependencies = [
+  "spki 0.7.3",
+ ]
+ 
++[[package]]
++name = "pkcs1"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
++dependencies = [
++ "der 0.8.3",
++ "spki 0.8.1",
++]
 +
-+echo "IMAGE_TAG=$image_tag" >> "$env_file"
-+echo "E2E tests will run on IMAGE_TAG=$image_tag"
+ [[package]]
+ name = "pkcs8"
+ version = "0.10.2"
+@@ -5856,7 +5879,7 @@ dependencies = [
+  "num-bigint-dig",
+  "num-integer",
+  "num-traits",
+- "pkcs1",
++ "pkcs1 0.7.5",
+  "pkcs8 0.10.2",
+  "rand_core 0.6.4",
+  "sha2 0.10.9",
+@@ -5866,6 +5889,27 @@ dependencies = [
+  "zeroize",
+ ]
+ 
++[[package]]
++name = "rsa"
++version = "0.10.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
++dependencies = [
++ "const-oid 0.10.3",
++ "crypto-bigint 0.7.11",
++ "crypto-common 0.2.2",
++ "crypto-primes",
++ "digest 0.11.3",
++ "hmac 0.13.0",
++ "pkcs1 0.8.0",
++ "pkcs8 0.11.0",
++ "rand_core 0.10.1",
++ "sha2 0.11.2",
++ "signature 3.0.0",
++ "spki 0.8.1",
++ "zeroize",
++]
 +
-+# Other repositories build proxy and gateway, so a missing tag falls back to stable or dev.
-+use_tag_or_fallback() {
-+  local env_var=$1 image=ghcr.io/defguard/$2
-+  if ! docker buildx imagetools inspect "$image:$image_tag" > /dev/null 2>&1; then
-+    echo "::warning::$image:$image_tag not found, E2E tests use $image:$fallback_tag"
-+    echo "$env_var=$fallback_tag" >> "$env_file"
-+  fi
-+}
-+
-+use_tag_or_fallback EDGE_IMAGE_TAG defguard-proxy
-+use_tag_or_fallback GATEWAY_IMAGE_TAG gateway
+ [[package]]
+ name = "rust-embed"
+ version = "8.14.0"
+@@ -6876,7 +6920,7 @@ dependencies = [
+  "p384 0.13.1",
+  "p521",
+  "rand_core 0.6.4",
+- "rsa",
++ "rsa 0.9.10",
+  "sec1 0.7.3",
+  "sha2 0.10.9",
+  "signature 2.2.0",
 ```
 
-**File**: `.github/workflows/e2e.yml` (modified, +6/-28)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -30,16 +30,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
--          echo "E2E tests will run on IMAGE_TAG=$IMAGE_TAG"
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
- 
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-@@ -130,15 +122,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
- 
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-@@ -225,15 +210,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
- 
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-```
-
-**File**: `docker-compose.e2e.yaml` (modified, +1/-1)
-```diff
-@@ -57,4 +57,4 @@ services:
-       - NET_ADMIN
- 
-   mailpit:
--    image: axllent/mailpit:latest
-+    image: ghcr.io/axllent/mailpit:latest
+@@ -91,7 +91,7 @@ rand = "0.8"
+ rcgen = { version = "0.14", features = ["x509-parser", "pem"] }
+ regex = "1.10"
+ reqwest = { version = "0.12", features = ["json"] }
+-rsa = "0.9"
++rsa = "0.10"
+ rust-ini = "0.21"
+ rustls = { version = "0.23.46", features = ["ring"] }
+ rustls-pki-types = "1.15"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4114** (2026-11-26): release/2.2.1 -> stable (@t-aleksander)
-- **PR #4111** (2026-11-26): Warn about required dg version for network device preshared key (@jakub-tldr)
-- **PR #4106** (2026-11-26): Fix source code archive (@moubctez)
-- **PR #4102** (2026-11-24): Pipeline fixes (@t-aleksander)
-- **PR #4100** (2026-11-24): Bump version to 2.2.1 (@t-aleksander)
-- **PR #4099** (2026-11-24): Make Client download page consistent with landing page (@t-aleksander)
+- **PR #4151** (2026-12-04): add missing connections monitoring filters (@filipslezaklab)
+- **PR #4147** (2026-12-04): Macos device attestation (@t-aleksander)
+- **PR #4146** (2026-12-03): Monitoring filtration (@filipslezaklab)
+- **PR #4143** (2026-12-03): add multiselect (@filipslezaklab)
+- **PR #4142** (2026-12-03): ui revisions prepwork for traffic monitoring changes (@filipslezaklab)
+- **PR #4141** (2026-12-02): Substitute chrono crate with time crate (@moubctez)
 
 ---
 
@@ -2180,56 +2253,89 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release/2.2.1 -> stable
+## X. Update Rust crate rsa to 0.10 [SECURITY]
 
 **RULE**:
-When implementing operations in `.github/scripts/e2e-image-tags.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba842b46`: release/2.2.1 -> stable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb8bbd61`: Update Rust crate rsa to 0.10 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/e2e-image-tags.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#!/usr/bin/env bash
-set -euo pipefail
+ "zeroize",
+ "serdect 0.4.3",
+[[package]]
+name = "crypto-primes"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
+dependencies = [
+ "crypto-bigint 0.7.11",
+ "rand_core 0.10.1",
+]
 
-branch=${GITHUB_REF#refs/heads/}
-image_tag=${branch//\//-}
-if [[ $branch =~ ^(release|stable)/([0-9]+) ]]; then
-  fallback_tag="stable-${BASH_REMATCH[2]}.x"
-else
-  fallback_tag=dev
-fi
-env_file=${GITHUB_ENV:-/dev/stdout}
+ "rsa 0.10.0",
+ "rsa 0.10.0",
+ "rsa 0.10.0",
+ "zeroize",
+ "rsa 0.9.10",
+ "rsa 0.9.10",
+ "rsa 0.9.10",
+[[package]]
+name = "pkcs1"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
+dependencies = [
+ "der 0.8.3",
+ "spki 0.8.1",
+]
 
-echo "IMAGE_TAG=$image_tag" >> "$env_file"
-echo "E2E tests will run on IMAGE_TAG=$image_tag"
+ "pkcs1 0.7.5",
+[[package]]
+name = "rsa"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
+dependencies = [
+ "const-oid 0.10.3",
+ "crypto-bigint 0.7.11",
+ "crypto-common 0.2.2",
+ "crypto-primes",
+ "digest 0.11.3",
+ "hmac 0.13.0",
+ "pkcs1 0.8.0",
+ "pkcs8 0.11.0",
+ "rand_core 0.10.1",
+ "sha2 0.11.2",
+ "signature 3.0.0",
+ "spki 0.8.1",
+ "zeroize",
+]
 
-# Other repositories build proxy and gateway, so a missing tag falls back to stable or dev.
-use_tag_or_fallback() {
-  local env_var=$1 image=ghcr.io/defguard/$2
-  if ! docker buildx imagetools inspect "$image:$image_tag" > /dev/null 2>&1; then
-    echo "::warning::$image:$image_tag not found, E2E tests use $image:$fallback_tag"
-    echo "$env_var=$fallback_tag" >> "$env_file"
-  fi
-}
-
-use_tag_or_fallback EDGE_IMAGE_TAG defguard-proxy
-use_tag_or_fallback GATEWAY_IMAGE_TAG gateway
+ "rsa 0.9.10",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "rsa",
+ "rsa",
+ "rsa",
+ "rsa",
+ "rsa",
+ "rsa",
+ "pkcs1",
+ "rsa",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba842b46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb8bbd61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

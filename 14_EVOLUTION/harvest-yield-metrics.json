@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:17:54.504Z",
-  "total_cycles_completed": 15223,
-  "total_learnings_persisted": 15223,
-  "total_rules_promoted": 13267,
+  "last_updated": "2026-12-04T16:28:41.814Z",
+  "total_cycles_completed": 15225,
+  "total_learnings_persisted": 15225,
+  "total_rules_promoted": 13268,
   "history": [
-    {
-      "timestamp": "2026-12-03T22:47:29.706Z",
-      "repository": "invertase/react-native-firebase",
-      "learningId": "learn-github-invertase-react-native-firebase",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T22:58:02.582Z",
-      "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T22:58:05.152Z",
       "repository": "orf/gping",
@@ -1403,6 +1389,20 @@
       "repository": "rook/rook",
       "learningId": "learn-github-rook-rook",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:28:29.758Z",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:28:41.814Z",
+      "repository": "DefGuard/defguard",
+      "learningId": "learn-github-defguard-defguard",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

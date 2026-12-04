@@ -16107,3 +16107,5 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `60696b7d` | Multi-dimensional audit evidence | 2026-12-04T16:17:49.396Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `e6263817` | Multi-dimensional audit evidence | 2026-12-04T16:17:54.496Z |
 | `learn-dom-d-ed2f3e2f` | `project://rook-rook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md` | 2026-12-04T16:18:37.897Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-04T16:28:29.752Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `eb8bbd61` | Multi-dimensional audit evidence | 2026-12-04T16:28:41.809Z |

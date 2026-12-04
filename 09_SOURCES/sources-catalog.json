@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "ba842b46",
+    "sourceVersion": "eb8bbd61",
     "license": "NOASSERTION",
-    "contentHash": "f068316be4f52a910f94a83de0c6b76dd6376ac5cb1833df4a8533df68295516",
-    "lastHarvestedAt": "2026-11-26T16:10:55.272Z",
+    "contentHash": "38a89d010ccace5e187f441b1c07021b4fad5c0ee673cf983b393f7427815d47",
+    "lastHarvestedAt": "2026-12-04T16:28:41.809Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -12795,8 +12795,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "483435d2c54590af3ea921c6271a9a20f90946ba243b48020a4646d7047c26db",
-    "lastHarvestedAt": "2026-11-29T20:28:38.640Z",
+    "contentHash": "e3464a8debe839f52244fcd13b6240df984eb1edfdb18e4acca32730764c6adf",
+    "lastHarvestedAt": "2026-12-04T16:28:29.752Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic"
   },
   "hf-sensenova-sensenova-loop-9b": {

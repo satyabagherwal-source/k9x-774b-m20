@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T16:18:39.833Z",
+  "last_updated": "2026-12-04T16:28:48.714Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -18983,8 +18983,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "21ddca77fa4bc6c188af3e4823ae2739619dbfdadf524bcacd0d62baa65eacf5",
-      "created_at": "2026-12-04T15:08:57.660Z"
+      "content_hash": "62caf0b4adaebd0cb661b788cbc9b58fb75ab192523387586d07b0d6823fc989",
+      "created_at": "2026-12-04T16:28:48.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25876,8 +25876,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "1ea3ce30062d5ba2fedcbeaf0fcbe5bc41100f02e2d716a4453d05df067250b3",
-      "created_at": "2026-11-26T16:10:55.890Z"
+      "content_hash": "9ef2f18171e41bb94581087fd192c6c1c5c56a40482c82df6a4da3d8c6a8b273",
+      "created_at": "2026-12-04T16:28:42.322Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -25894,8 +25894,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "b59546e88a20a9d54c4b879f22e09786975d9b036aa97ba31d41d4a6ff6cc4d8",
-      "created_at": "2026-11-26T16:11:05.219Z"
+      "content_hash": "f1e17c202cb49f121f2c615cc16f6fe3615b9e466270090a0684531585aeda04",
+      "created_at": "2026-12-04T16:28:46.871Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -28839,8 +28839,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-      "content_hash": "d2a5022c963d43935d51f2cbc620cd108278e26fc544dddee7e2acf775a7668b",
-      "created_at": "2026-11-29T20:28:38.999Z"
+      "content_hash": "40554545e6b5c4cbf8cbfc17ed6824c5cb45ad872a5ecf043d430c94317fa450",
+      "created_at": "2026-12-04T16:28:30.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor",
@@ -28848,8 +28848,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
-      "content_hash": "5c0237810c85ff0150c56ab4e16b61054813d5bd73a3ba174a1707475e5ab692",
-      "created_at": "2026-11-29T20:28:53.330Z"
+      "content_hash": "19bf39356b3b0145845a043fd9962a56639a52db71cdf1072fc15719c328e664",
+      "created_at": "2026-12-04T16:28:45.747Z"
     },
     "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants",

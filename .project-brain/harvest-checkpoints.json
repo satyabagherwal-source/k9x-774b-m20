@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T16:17:54.509Z",
+  "last_updated": "2026-12-04T16:28:41.818Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "f068316be4f52a910f94a83de0c6b76dd6376ac5cb1833df4a8533df68295516",
-      "verified_at": "2026-11-26T16:10:55.299Z",
+      "content_hash": "38a89d010ccace5e187f441b1c07021b4fad5c0ee673cf983b393f7427815d47",
+      "verified_at": "2026-12-04T16:28:41.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:10:55.299Z"
+      "last_updated": "2026-12-04T16:28:41.817Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -19281,14 +19281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-      "content_hash": "483435d2c54590af3ea921c6271a9a20f90946ba243b48020a4646d7047c26db",
-      "verified_at": "2026-11-29T20:28:38.651Z",
+      "content_hash": "e3464a8debe839f52244fcd13b6240df984eb1edfdb18e4acca32730764c6adf",
+      "verified_at": "2026-12-04T16:28:29.761Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:28:38.651Z"
+      "last_updated": "2026-12-04T16:28:29.761Z"
     },
     "sensenova/SenseNova-Loop-9B": {
       "repository": "sensenova/SenseNova-Loop-9B",

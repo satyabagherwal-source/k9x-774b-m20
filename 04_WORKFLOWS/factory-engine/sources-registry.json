@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T16:17:58.051Z",
-    "lastVerified": "2026-12-04T16:17:58.051Z",
+    "lastChecked": "2026-12-04T16:28:45.275Z",
+    "lastVerified": "2026-12-04T16:28:45.275Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,8 +123,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T15:19:07.354Z",
-    "lastVerified": "2026-12-04T15:19:07.354Z",
+    "lastChecked": "2026-12-04T16:28:41.191Z",
+    "lastVerified": "2026-12-04T16:28:41.191Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -719,11 +719,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-04T07:39:59.923Z",
-    "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-04T07:39:59.923Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-04T16:28:40.444Z",
+    "lastVerified": "2026-12-04T16:28:40.444Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-defguard-defguard",
+    "contentHash": "38a89d010ccace5e187f441b1c07021b4fad5c0ee673cf983b393f7427815d47",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -4973,9 +4983,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-03T16:13:26.713Z",
+    "lastChecked": "2026-12-04T16:28:38.553Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-03T16:13:26.713Z"
+    "lastVerified": "2026-12-04T16:28:38.553Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -6465,9 +6475,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-03T17:43:54.516Z",
+    "lastChecked": "2026-12-04T16:28:33.588Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-03T17:43:54.516Z"
+    "lastVerified": "2026-12-04T16:28:33.588Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -7419,9 +7429,9 @@
   "kosi-libs-kodein": {
     "name": "Kodein",
     "officialUrl": "https://github.com/kosi-libs/Kodein",
-    "lastChecked": "2026-12-02T05:24:18.381Z",
+    "lastChecked": "2026-12-04T16:28:31.260Z",
     "revisionIdentifier": "8ef0da27",
-    "lastVerified": "2026-12-02T05:24:18.381Z"
+    "lastVerified": "2026-12-04T16:28:31.260Z"
   },
   "vcaesar-riot": {
     "name": "vcaesar/riot",
@@ -7725,9 +7735,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-03T09:17:35.008Z",
+    "lastChecked": "2026-12-04T16:28:26.139Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-03T09:17:35.008Z"
+    "lastVerified": "2026-12-04T16:28:26.139Z"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
     "name": "Qwen/Qwen-Image-2.1-Turbo",
@@ -14380,6 +14390,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
     "contentHash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {
+    "name": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+    "officialUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T16:28:28.987Z",
+    "lastVerified": "2026-12-04T16:28:28.987Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+    "contentHash": "e3464a8debe839f52244fcd13b6240df984eb1edfdb18e4acca32730764c6adf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
