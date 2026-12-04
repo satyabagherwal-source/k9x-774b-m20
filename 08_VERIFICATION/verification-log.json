@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-VZAB",
-    "timestamp": "2026-12-03T11:24:16.355Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "ff53c36fb66b1a4d8eb09aa475d13ffd3e6b3980d605308c10ff744822e9803d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-8OSR",
     "timestamp": "2026-12-03T11:34:09.291Z",
     "repository": "oxc-project/oxc",
@@ -7492,6 +7477,21 @@
     "contentHash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-L2D6",
+    "timestamp": "2026-12-04T22:43:17.946Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-sulphurai-sulphur-3",
+    "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -16211,3 +16211,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-04T22:22:37.879Z |
 | `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T22:34:12.561Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `97115d9b` | Multi-dimensional audit evidence | 2026-12-04T22:34:27.375Z |
+| `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-12-04T22:43:17.950Z |

@@ -16178,3 +16178,4 @@
 | `CYCLE-20261204-UHIP` | `2026-12-04T22:22:37.873Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`4cae65e2...`) |
 | `CYCLE-20261204-9DJF` | `2026-12-04T22:34:12.555Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`1b30340a...`) |
 | `CYCLE-20261204-9OYX` | `2026-12-04T22:34:27.369Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12307` | Yes (`8be2227f...`) |
+| `CYCLE-20261204-L2D6` | `2026-12-04T22:43:17.946Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`7a3c1ac8...`) |

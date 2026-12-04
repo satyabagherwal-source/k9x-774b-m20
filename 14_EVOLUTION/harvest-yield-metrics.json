@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:34:27.383Z",
-  "total_cycles_completed": 15320,
-  "total_learnings_persisted": 15320,
+  "last_updated": "2026-12-04T22:43:17.956Z",
+  "total_cycles_completed": 15321,
+  "total_learnings_persisted": 15321,
   "total_rules_promoted": 13332,
   "history": [
-    {
-      "timestamp": "2026-12-04T04:44:17.134Z",
-      "repository": "webAI-Official/TwIL-8B",
-      "learningId": "learn-huggingface-webai-official-twil-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T04:44:25.372Z",
       "repository": "czy0729/Bangumi",
@@ -1403,6 +1396,13 @@
       "repository": "genkit-ai/genkit",
       "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:43:17.956Z",
+      "repository": "SulphurAI/Sulphur-3",
+      "learningId": "learn-huggingface-sulphurai-sulphur-3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
