@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:34:58.948Z",
+  "last_updated": "2026-12-04T23:45:15.329Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107592,6 +107592,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-SAN6",
+      "directive_title": "scaffold *args and **kwargs in the port stub",
+      "source_repo": "EL4CTEO/fast-anything",
+      "source_commit": "029942b8",
+      "staged_file": "11_INBOX/candidate-directives/CD-SAN6-scaffold-args-and-kwargs-in-the-port-stub.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SKL7",
+      "directive_title": "update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1",
+      "source_repo": "Open-Source-Legal/OpenContracts",
+      "source_commit": "536960f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-SKL7-update-httpx-requirement-from-1-0-28-1-to-0-29-0-1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-SNU3",
+      "directive_title": "python): scaffold *args and **kwargs in the port stub",
+      "source_repo": "el4cteo-fast-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SNU3-python-scaffold-args-and-kwargs-in-the-port-stub.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SQPS",
+      "directive_title": "deps): update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1",
+      "source_repo": "open-source-legal-opencontracts-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SQPS-deps-update-httpx-requirement-from-1-0-28-1-to-0-29-0-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "J"
     }
   ]
 }

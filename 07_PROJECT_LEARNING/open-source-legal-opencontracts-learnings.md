@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `d3c825a9`  
+> **Source Version**: `536960f7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:28:22.592Z  
+> **Timestamp**: 2026-12-04T23:45:05.550Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:28:22.587Z  
+> **Harvest Timestamp**: 2026-12-04T23:45:05.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1569 stars
+- **Stars / Engagement**: 1573 stars
 
 ---
 
@@ -1530,42 +1530,94 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3c825a9` (2026-12-02)
-**Commit Message**: fix(deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend (#2618)
+### Incident Patch 1: `536960f7` (2026-12-04)
+**Commit Message**: fix(deps): update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1 (#2617)
 
-Bumps nginx from 1.31.8-alpine to 1.31.10-alpine.
+Updates the requirements on [httpx](https://github.com/encode/httpx) to permit the latest version.
+- [Release notes](https://github.com/encode/httpx/releases)
+- [Changelog](https://github.com/encode/httpx/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/encode/httpx/compare/0.28.1...0.29.0)
 
 ---
 updated-dependencies:
-- dependency-name: nginx
-  dependency-version: 1.31.10-alpine
+- dependency-name: httpx
+  dependency-version: 0.29.0
   dependency-type: direct:production
-  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `frontend/Dockerfile` (modified, +1/-1)
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ ARG NODE_MAX_OLD_SPACE_SIZE=4096
- RUN NODE_OPTIONS=--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE} yarn build
+@@ -18,7 +18,7 @@ cryptography==50.0.2  # https://github.com/pyca/cryptography
+ pydantic==2.*
+ typing-extensions==4.*  # https://github.com/python/typing_extensions
+ requests>=2.34.2,<3  # https://requests.readthedocs.io/en/latest/
+-httpx>=0.28.1,<1  # https://github.com/encode/httpx - async HTTP for agent tools
++httpx>=0.29.0,<1  # https://github.com/encode/httpx - async HTTP for agent tools
+ brotli>=1.2.1  # decoder for httpx Content-Encoding: br responses (e.g. OpenAI API, VCR cassettes). Floor raised to 1.2.0 to pick up the upstream security fix that bounds decompressor output via Decompressor.output_buffer_limit, preventing memory exhaustion from crafted br-encoded payloads.
  
- # => Run container
--FROM nginx:1.31.8-alpine
-+FROM nginx:1.31.10-alpine
+ # Django
+```
+
+---
+
+### Incident Patch 2: `044b9b83` (2026-12-04)
+**Commit Message**: fix(deps): bump react-router from 7.18.2 to 7.18.7 in /frontend (#2619)
+
+Bumps [react-router](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router) from 7.18.2 to 7.18.7.
+- [Release notes](https://github.com/remix-run/react-router/releases)
+- [Changelog](https://github.com/remix-run/react-router/blob/react-router@7.18.7/packages/react-router/CHANGELOG.md)
+- [Commits](https://github.com/remix-run/react-router/commits/react-router@7.18.7/packages/react-router)
+
+---
+updated-dependencies:
+- dependency-name: react-router
+  dependency-version: 7.18.7
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `frontend/package.json` (modified, +1/-1)
+```diff
+@@ -150,7 +150,7 @@
+     "mdast-util-to-hast": "13.2.1",
+     "minimatch": "^11.0.1",
+     "postcss": "^8.5.23",
+-    "react-router": "^7.18.2",
++    "react-router": "^7.18.7",
+     "rollup": "^4.59.0",
+     "immutable": ">=5.1.8",
+     "vite": "^8.3.5",
+```
+
+**File**: `frontend/yarn.lock` (modified, +3/-3)
+```diff
+@@ -5693,9 +5693,9 @@ react-router-dom@^7.18.5:
+     react-router "7.18.5"
  
- LABEL version="1.0"
- LABEL description="Base docker image for Open Contracts GUI"
+ react-router@7.18.5, react-router@^7.18.2:
+-  version "7.18.2"
+-  resolved "https://registry.yarnpkg.com/react-router/-/react-router-7.18.2.tgz#a76c46ce9e5edacd4f51289d5a71f71305db9152"
+-  integrity sha512-aUVMjFm3GAPTTZL7oYr5E7ETiqfQCHRLH+B+5afnICvf0r7kkK4eR6SMuwbSTJw/7t+12khT/Kahij49fqOCIg==
++  version "7.18.7"
++  resolved "https://registry.yarnpkg.com/react-router/-/react-router-7.18.7.tgz#cd05e26d2e1797057c79108a55dff1b4edcc81cb"
++  integrity sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==
+   dependencies:
+     cookie "^1.0.1"
+     set-cookie-parser "^2.6.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2619** (2026-12-04): fix(deps): bump react-router from 7.18.2 to 7.18.7 in /frontend (@dependabot[bot])
 - **PR #2618** (2026-12-02): fix(deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend (@dependabot[bot])
+- **PR #2617** (2026-12-04): fix(deps): update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1 (@dependabot[bot])
+- **PR #2616** (closed): fix(deps): update openai requirement from <4,>=3.57.0 to >=3.61.0,<4 (@dependabot[bot])
 - **PR #2612** (2026-11-30): Pass PDF layers and relationships to Tabula Razer cells (#2609) (@JSv4)
 - **PR #2608** (2026-11-30): Run production fieldset extraction through Tabula Razer (@JSv4)
-- **PR #2607** (closed): Add opencontracts-extract (one JSONL per field) and run the server's extraction on its shared core (@JSv4)
-- **PR #2605** (2026-11-29): fix(deps): bump traefik from v3.7.19 to v3.8.0 in /compose/production/traefik (@dependabot[bot])
-- **PR #2603** (2026-11-27): Render PDF and DOCX with @os-legal/react-contract-annotate (@JSv4)
 
 ---
 
@@ -1585,28 +1637,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend
+## X. deps): update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1
 
 **RULE**:
-When implementing operations in `frontend/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `requirements/base.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3c825a9`: deps): bump nginx from 1.31.8-alpine to 1.31.10-alpine in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `536960f7`: deps): update httpx requirement from <1,>=0.28.1 to >=0.29.0,<1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/Dockerfile`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/base.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-FROM nginx:1.31.10-alpine
+httpx>=0.29.0,<1  # https://github.com/encode/httpx - async HTTP for agent tools
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-FROM nginx:1.31.8-alpine
+httpx>=0.28.1,<1  # https://github.com/encode/httpx - async HTTP for agent tools
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3c825a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `536960f7` are properly handled with clean fallback behavior.

@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "d3c825a9",
+    "sourceVersion": "536960f7",
     "license": "MIT",
-    "contentHash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
-    "lastHarvestedAt": "2026-12-03T01:28:24.044Z",
+    "contentHash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
+    "lastHarvestedAt": "2026-12-04T23:45:07.057Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "c0b520ef",
+    "sourceVersion": "029942b8",
     "license": "Apache-2.0",
-    "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
-    "lastHarvestedAt": "2026-12-02T13:14:48.791Z",
+    "contentHash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
+    "lastHarvestedAt": "2026-12-04T23:44:54.166Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {
@@ -13305,8 +13305,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
     "sourceVersion": "hf-strata-engine-inkling-2-mini-strata",
     "license": "Open-Source",
-    "contentHash": "31faa4bf37878ef95ba3726759a130a2a9666b3d858f01de24ed4227cd7dfee1",
-    "lastHarvestedAt": "2026-11-27T12:12:20.796Z",
+    "contentHash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
+    "lastHarvestedAt": "2026-12-04T23:44:52.070Z",
     "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata"
   },
   "xinatian-mroffice": {

@@ -16231,3 +16231,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `ad3dc67f` | Multi-dimensional audit evidence | 2026-12-04T23:34:39.741Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6f16770e` | Multi-dimensional audit evidence | 2026-12-04T23:34:50.349Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `1f03b579` | Multi-dimensional audit evidence | 2026-12-04T23:34:53.197Z |
+| `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-04T23:44:52.070Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `029942b8` | Multi-dimensional audit evidence | 2026-12-04T23:44:54.166Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `536960f7` | Multi-dimensional audit evidence | 2026-12-04T23:45:07.057Z |

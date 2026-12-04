@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T23:34:59.175Z",
+  "last_updated": "2026-12-04T23:45:15.616Z",
   "total_records": 3363,
   "domains": {
     "A": {
@@ -37204,8 +37204,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "4fb2356f663d5bd69070f86c54ca221ea03fe7ef1b09570f3dec925511363311",
-      "created_at": "2026-12-03T01:28:24.654Z"
+      "content_hash": "5d2f3c85b2d7d40ccbd0110147b8188b1e2dab576da8efc58ea159681495d6c1",
+      "created_at": "2026-12-04T23:45:07.851Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -37213,8 +37213,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "25c0db479505118e2e5205918872358e701b41133e56bc4924f68c6c6bc23c91",
-      "created_at": "2026-11-28T03:45:07.394Z"
+      "content_hash": "4d9c6816cf4ac3659c8da264cadd1a9424beb6cc9ee2fdc7d3d74bedc4db09db",
+      "created_at": "2026-12-04T23:45:15.616Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -41436,8 +41436,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "d6a30c6f3cf9a3bbf4e2c7018f3f377d015bac24fd6803755e8abdb0ab07aac8",
-      "created_at": "2026-12-01T02:30:40.480Z"
+      "content_hash": "61814243400bdb641309baf723c90b54882b728e63f0ec7e62fa9e884935fb02",
+      "created_at": "2026-12-04T23:44:54.805Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41454,8 +41454,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "ac8b3d1d175bdb5874ac4d32868fa9335f1b5a52313f5dc5f63f4d6f6273053d",
-      "created_at": "2026-12-01T02:30:55.665Z"
+      "content_hash": "50d72ded12dedc64c2fdaed27edffa2a9129a5a0fc082cc918cc9713e7d3208f",
+      "created_at": "2026-12-04T23:45:11.909Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",
@@ -42499,8 +42499,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-research-knowledge-intelligence-strata-en.md",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "content_hash": "9e14c95d2cb78e3862ee3ef659b089dc22fcd3382a6518f502900ca47c2118eb",
-      "created_at": "2026-11-27T12:12:21.030Z"
+      "content_hash": "15c1e1f776a83408a8deeaee7c0521ea366f9a45d223ae4ffb93a8c2518f6195",
+      "created_at": "2026-12-04T23:44:52.406Z"
     },
     "DOM-D-7EDCAC07": {
       "record_id": "DOM-D-7EDCAC07",
@@ -42550,8 +42550,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-learnings-research-knowledge-intelligence.md",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
-      "content_hash": "ee00bb9e14e4a349cadac6a1dd7c11de9490db95e2ac940e1bd365e6ccc965c9",
-      "created_at": "2026-11-27T12:12:35.906Z"
+      "content_hash": "deccca4efb29b4a7ee8cd3186f90246ac9b9ffe0f32cc2d311205703ce3bfd36",
+      "created_at": "2026-12-04T23:45:12.852Z"
     },
     "DOM-K-AA8CD5C4": {
       "record_id": "DOM-K-AA8CD5C4",

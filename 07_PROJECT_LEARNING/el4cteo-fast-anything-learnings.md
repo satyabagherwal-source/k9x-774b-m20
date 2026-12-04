@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source**: github ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
-> **Source Version**: `c0b520ef`  
+> **Source Version**: `029942b8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:14:47.371Z  
+> **Timestamp**: 2026-12-04T23:44:52.651Z  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:11:34.149Z  
+> **Harvest Timestamp**: 2026-12-04T23:44:52.645Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5428 stars
+- **Stars / Engagement**: 6446 stars
 
 ---
 
@@ -1045,11 +1045,11 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #195** (2026-12-01): **fast-anything 1.5.0: PowerShell, languages command, roadmap**
-  *Symptoms*: PowerShell support and a language roadmap (#193), for 1.5.0.  - **PowerShell backend**: `pwsh app.ps1` (7+, all platforms) and `powershell -File app.ps1` (Windows PowerShell 5.1). Scan, port, verify, enable, bench; entry-script functions, dot-sourced files and modules. Demo: 14× end to end. - `fast-anything languages` (`--json`, MCP `fast_languages` / `fast_doctor`). - `docs/LANGUAGES.md`: where each requested language stands and why, and how a backend is added. - `doctor` checks for PowerShell; CI end-to-end step for PowerShell; 60 min job timeout.  Closes #193 (roadmap tracked in docs/LANGUAGES.md). #189 was fixed in 1.0.0.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #205** (2026-12-04): **report: include Android captures in nested output folders**
+  *Symptoms*: An import with `--out .fast/android/pixel/baseline` succeeds, but `fast-anything report --include-android` then says there is no on-device evidence. Import accepts folders at that depth, while report only checks immediate children of `.fast/android`.  Walk the evidence directories and sort all discovered report paths. Existing captures become visible on the next report. The regression test imports one capture in the default folder and one in a nested folder and checks that both appear in order.  I also ran `import gfxinfo` followed by `report --include-android --json` in a project with only the nested capture. The JSON lists its path and the generated Markdown includes its frame measurements.  Checked on macOS with `cargo test report_finds_captures_in_nested_output_folders`, `cargo fmt --check`, Clippy with warnings denied, and a release build. 
 
-- **Issue #194** (2026-12-01): **Add light-theme wordmark that switches with GitHub theme**
-  *Symptoms*: The "fast" part of the wordmark is near-white (#F0F6FC), so it's barely visible for people using GitHub's light theme.  This PR: - adds `docs/assets/wordmark-light.png` — same logo with only the word "fast" inverted to dark; the icon and orange "-anything" are untouched - wraps the README logo in `<picture>` with `prefers-color-scheme`, so GitHub shows the original on dark theme and the light-friendly version on light theme, switching live with the user's theme setting  No changes for dark-theme users.  Note: the original README used an absolute raw.githubusercontent.com URL; this uses relative paths, which work on GitHub. If the README is rendered elsewhere (e.g. PyPI), swap them for absolute URLs.
+- **Issue #204** (2026-12-04): **python: preserve zero-dimensional NumPy arrays in recorded calls**
+  *Symptoms*: A function returning `x.ndim` gives 0 for `np.array(7)`. On main, `fast-anything port` records that input with shape `[1]` and the expected result 0. A Rust port returning the same attribute then gives 1 during replay. I reproduced this through `scan`, `port`, and `verify` on 12 calls.  Record the original shape and use `ndarray.tobytes()` to pack values in C order. The round-trip test now exercises both a zero-dimensional array and a view with a negative stride. The same Rust port passes all 12 calls after recording again, including both held-out calls. Previously recorded one-element shapes are ambiguous and need to be recorded again if affected.  Checked on macOS with Python 3.12 and NumPy 2.5.5, including `cargo test numpy_values_in_the_runner`, `cargo fmt --check`, Clippy with warnings denied, and a release build. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1066,502 +1066,264 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0b520ef` (2026-12-01)
-**Commit Message**: Merge pull request #195 from EL4CTEO/release-1.5.0
+### Incident Patch 1: `9afe2503` (2026-12-03)
+**Commit Message**: fix(python): scaffold *args and **kwargs in the port stub
 
-fast-anything 1.5.0: PowerShell, languages command, roadmap
+describe() dropped *args and **kwargs from the parameter list, so the
+generated lib.rs took no arguments for a function like f(*args, **kw).
+scan still said 'port it', and every recorded call then failed verify
+with "takes no arguments" / "takes no keyword arguments".
 
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
+describe() now reports them (splat / kwsplat) and lib_rs emits
+signature = (a, *args, scale = 2, **kw) with &Bound<PyTuple> and
+Option<&Bound<PyDict>>, plus a TASK.md note. They are added after the
+missing-type-hint check, since their annotation types the items, not
+the tuple or dict.
+
+**File**: `src/cfamily.rs` (modified, +8/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.0.0",
-+  "version": "1.5.0",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO"
+@@ -405,7 +405,14 @@ fn parse_params(list: &str) -> Vec<Param> {
+             let (ty, name) = (decl[..name_start].trim(), &decl[name_start..]);
+             let (ty, name) = if ty.is_empty() || ty.ends_with("::") { (decl, "") } else { (ty, name) };
+             let ty = if array { format!("{}*", ty.trim()) } else { ty.to_string() };
+-            Param { name: name.to_string(), annotation: Some(squash(&ty)), default, kwonly: false, splat: false }
++            Param {
++                name: name.to_string(),
++                annotation: Some(squash(&ty)),
++                default,
++                kwonly: false,
++                splat: false,
++                kwsplat: false,
++            }
+         })
+         .collect()
+ }
 ```
 
-**File**: `.codex-plugin/plugin.json` (modified, +2/-2)
+**File**: `src/hotspot.rs` (modified, +3/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.0.0",
-+  "version": "1.5.0",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO",
-@@ -25,7 +25,7 @@
-   "interface": {
-     "displayName": "fast-anything",
-     "shortDescription": "Port your app's hottest functions to Rust and prove they behave the same.",
--    "longDescription": "Profiles Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C# and R apps, records real calls to the hottest functions, has your agent port only those to Rust, replays every call to prove the port matches, and swaps it in reversibly.",
-+    "longDescription": "Profiles Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R and PowerShell apps, records real calls to the hottest functions, has your agent port only those to Rust, replays every call to prove the port matches, and swaps it in reversibly.",
-     "category": "Coding",
-     "developerName": "EL4CTEO",
-     "websiteUrl": "https://github.com/EL4CTEO/fast-anything",
+@@ -14,8 +14,10 @@ pub struct Param {
+     pub default: Option<String>,
+     /// Keyword-only (after `*` in Python; Ruby's keyword arguments).
+     pub kwonly: bool,
+-    /// Takes the remaining positional arguments, as one array (Ruby's `*rest`).
++    /// Takes the remaining positional arguments, as one array (Ruby's `*rest`, Python's `*args`).
+     pub splat: bool,
++    /// Takes the remaining keyword arguments, as one mapping (Python's `**kwargs`).
++    pub kwsplat: bool,
+ }
+ 
+ #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +15/-0)
+**File**: `src/python.rs` (modified, +119/-7)
 ```diff
-@@ -13,6 +13,7 @@ jobs:
-         os: [ubuntu-latest, macos-latest, windows-latest]
-         python: ["3.10", "3.15"]
-     runs-on: ${{ matrix.os }}
-+    timeout-minutes: 60
-     defaults:
-       run:
-         shell: bash
-@@ -192,6 +193,20 @@ jobs:
-           $fa disable
-           git diff --exit-code fuzzy.R
-           test -z "$(git status --porcelain .)"
-+      - name: end to end, PowerShell
-+        working-directory: examples/fuzzy-dedupe-ps
-+        run: |
-+          fa=../../target/release/fast-anything
-+          $fa scan -- pwsh -NoProfile app.ps1
-+          $fa port
-+          cp reference/port.rs .fast/ports/$(ls .fast/ports)/src/port.rs
-+          $fa verify
-+          $fa enable
-+          pwsh -NoProfile app.ps1
-+          $fa bench --runs 2
-+          $fa disable
-+          git diff --exit-code fuzzy.ps1
-+          test -z "$(git status --porcelain .)"
-       - name: end to end, C#
-         working-directory: examples/fuzzy-dedupe-cs
-         run: |
+@@ -669,6 +669,13 @@ fn record_structs(hs: &Hotspot) -> Vec<(String, String)> {
+ }
+ 
+ fn param_rust_type(p: &crate::hotspot::Param, known: &dyn Fn(&str) -> Option<String>) -> String {
++    // `*args` arrives as one tuple and `**kwargs` as an optional dict (None when no keyword was passed).
++    if p.splat {
++        return "&Bound<'_, PyTuple>".into();
++    }
++    if p.kwsplat {
++        return "Option<&Bound<'_, PyDict>>".into();
++    }
+     p.annotation.as_deref().and_then(|a| rust_type_in(a, false, known)).unwrap_or_else(|| "&Bound<'_, PyAny>".into())
+ }
+ 
+@@ -689,15 +696,22 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+             format!("{}: {ty}", ident(&p.name))
+         })
+         .collect();
+-    let signature = if hs.params.iter().any(|p| p.default.is_some() || p.kwonly) {
++    let signature = if hs.params.iter().any(|p| p.default.is_some() || p.kwonly || p.splat || p.kwsplat) {
+         let mut parts = vec![];
+         for (i, (p, base_ty)) in hs.params.iter().zip(&param_tys).enumerate() {
+-            if p.kwonly && (i == 0 || !hs.params[i - 1].kwonly) {
++            // A bare `*` starts the keyword-only parameters, unless `*args` already did.
++            if p.kwonly && (i == 0 || !(hs.params[i - 1].kwonly || hs.params[i - 1].splat)) {
+                 parts.push("*".to_string());
+             }
+-            parts.push(match signature_default(p, base_ty) {
+-                Some(d) => format!("{} = {d}", ident(&p.name)),
+-                None => ident(&p.name),
++            parts.push(if p.splat {
++                format!("*{}", ident(&p.name))
++            } else if p.kwsplat {
++                format!("**{}", ident(&p.name))
++            } else {
++                match signature_default(p, base_ty) {
++                    Some(d) => format!("{} = {d}", ident(&p.name)),
++                    None => ident(&p.name),
++                }
+             });
+         }
+         format!("#[pyo3(signature = ({}))]\n", parts.join(", "))
+@@ -713,7 +727,8 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+         "//! Rust port of {id} ({file}:{line}), generated by fast-anything.\n\
+          //! Replace the todo!() with a faithful, fast port. TASK.md has the original and real calls.\n\
+          //! Check it with:  fast-anything verify {id}\n\n\
+-         use pyo3::prelude::*;\n\n\
++         use pyo3::prelude::*;\n\
++         {types}\n\
+          {structs}\
+          #[pyfunction]\n\
+          {signature}\
+@@ -727,6 +742,12 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+         func = ident(&hs.name),
+         params = params.join(", "),
+         ext = port.ext,
++        types = match (hs.params.iter().any(|p| p.splat), hs.params.iter().any(|p| p.kwsplat),) {
++            (true, true) => "use pyo3::types::{PyDict, PyTuple};\n",
++            (true, false) => "use pyo3::types::PyTuple;\n",
++            (false, true) => "use pyo3::types::PyDict;\n",
++            (false, false) => "",
++        },
+         structs = structs.iter().map(|(_, def)| def.as_str()).collect::<String>(),
+     )
+ }
+@@ -858,7 +879,19 @@ pub fn task_md(hs: &Hotspot, helpers: &[Hotspot], port: &Port, crate_dir: &Path,
+         notes.push_str("- Note: NDArray parameters arrive as `numpy::PyReadonlyArrayDyn` (`.as_array()` gives an ndarray view, `.as_slice()` a slice when contiguous); return arrays as `Py<numpy::PyArrayDyn<T>>`, e.g. `numpy::ndarray::Array::from(vec).into_dyn().into_pyarray(py).unbind()` with `use numpy::IntoPyArray`. verify compares shape, dtype and values.\n");
+     }
+     let known = |a: &str| structs.iter().any(|name| name == a).then(|| struct_name(a));
+-    for p in &hs.params {
++    for p in hs.params.iter().filter(|p| p.splat || p.kwsplat) {
++        notes.push_str(&format!(
++            "- Note: `{}{}` arrives as {}.\n",
++            if p.splat { "*" } else { "**" },
++            p.name,
++            if p.splat {
++                "a `PyTuple` of the extra positional arguments"
++            } else {
++                "an `Option<&Bound<PyDict>>`: None when no keyword argument was passed"
++            },
++        ));
++    }
++    for p in hs.params.iter().filter(|p| !p.splat && !p.kwsplat) {
+         let ty = param_rust_type(p, &known);
+         if let Some(d) = p.default.as_deref().filter(|d| rust_default(d, &ty).is_none()) {
+             notes.push_str(&format!(
+@@ -1282,6 +1315,44 @@ mod tests {
+         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+     }
+ 
++    #[test]
++    fn star_args_and_kwargs_are_parameters() {
++        let Some(python) = ["python3", "python"]
++            .into_iter()
++            .find(|p| Command::new(p).arg("--version").output().is_ok_and(|o| o.status.success()))
++        else {
++            eprintln!("no python on PATH, skipping");
++            return;
++        };
++        let dir = std::env::temp_dir().join(format!("fa-varargs-test-{}", std::process::id()));
++        fs::create_dir_all(&dir).unwrap();
++        fs::write(dir.join("run
 ```
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
+**File**: `src/python/runner.py` (modified, +6/-0)
 ```diff
-@@ -1,5 +1,20 @@
- # Changelog
+@@ -786,6 +786,12 @@ def describe(path, line, name, entry, base):
+     if returns is None or any(p["annotation"] is None for p in params):
+         warnings.append("missing type hints, types are inferred from recorded calls")
+         factor *= 0.9
++    # *args and **kwargs come after the hint check: their annotation is the type of each item, not of the
++    # tuple or dict the function receives, so they never count as missing hints.
++    if args.vararg:
++        params.insert(len(positional), {"name": args.vararg.arg, "annotation": None, "splat": True})
++    if args.kwarg:
++        params.append({"name": args.kwarg.arg, "annotation": None, "kwsplat": True})
  
-+## 1.5.0
-+
-+PowerShell, and a roadmap for the languages people asked for (#193).
-+
-+- **PowerShell**: `fast-anything scan -- pwsh app.ps1` (PowerShell 7+ on Windows, Linux and macOS) or `powershell -File app.ps1` (Windows PowerShell 5.1). Functions in scripts, dot-sourced files and modules are ranked, recorded, verified and switched like any other language, entry-script functions included. The demo runs 14× faster end to end (`examples/fuzzy-dedupe-ps`).
-+  - Read with PowerShell's own parser: `scan` says when a function does I/O, isn't deterministic, uses or writes outer variables, takes pipeline input or runs a program.
-+  - A port gives its caller what the pipeline would: nothing, one value or an array (`ps::Output` in the crate).
-+  - `scan --duration` works for scripts that run until closed.
-+- `fast-anything languages` (and `--json`): the languages it speaks, which runtimes are installed here, and the roadmap.
-+- `docs/LANGUAGES.md`: where every requested language stands and why, and how a backend is added.
-+- `doctor` checks for PowerShell.
-+- R: #189 (warning when an enabled module is sourced from `Rscript -e`) is fixed since 1.0.0.
-+
-+Thanks @KiaroSama and @coygeek.
-+
- ## 1.0.0
- 
- First stable release. The commands, flags and `--json`/MCP output you use today are now the stable interface.
-```
-
-**File**: `Cargo.lock` (modified, +1/-1)
-```diff
-@@ -112,7 +112,7 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
- 
- [[package]]
- name = "fast-anything"
--version = "1.0.0"
-+version = "1.5.0"
- dependencies = [
-  "anyhow",
-  "clap",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fast-anything"
--version = "1.0.0"
-+version = "1.5.0"
- edition = "2024"
- rust-version = "1.88"
- description = "Find the slow 5% of your app, have your coding agent rewrite just that in Rust, and prove it still behaves the same."
-```
-
-**File**: `README.md` (modified, +7/-4)
-```diff
-@@ -16,7 +16,7 @@
-   <a href="https://www.npmjs.com/package/@el4cteo/fast-anything"><img src="https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm" alt="npm"></a>
-   <a href="https://crates.io/crates/fast-anything"><img src="https://img.shields.io/crates/v/fast-anything?color=f74c00" alt="crates.io"></a>
-   <a href="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml"><img src="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
--  <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R">
-+  <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R, PowerShell">
-   <img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757" alt="Claude Code plugin">
-   <img src="https://img.shields.io/badge/MCP-server-555" alt="MCP server">
-   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555" alt="MIT or Apache-2.0"></a>
-@@ -40,7 +40,7 @@ The command is `fast-anything`. Scanning needs only your app's runtime; porting
- fast-anything go --agent claude -- python app.py
- ```
- 
--Use the command you normally run your app with (`node app.ts`, `go run .`, `gradle run`, `dotnet run`, …). `--agent` takes `claude`, `codex` or any command that reads a prompt on stdin.
-+Use the command you normally run your app with (`node app.ts`, `go run .`, `gradle run`, `dotnet run`, `pwsh app.ps1`, …). `--agent` takes `claude`, `codex` or any command that reads a prompt on stdin.
- 
- Step by step:
- 
-@@ -53,8 +53,9 @@ Step by step:
- | `bench` | times the whole app, original vs Rust, with an A/A noise control |
- | `report` | markdown + SVG card for your PR |
- | `status` / `doctor` | where things stand / what's installed |
-+| `languages` | what it speaks, what's installed here, and the roadmap |
- 
--Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
-+Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor, languages.
- 
- ## Proof, not vibes
- 
-@@ -76,6 +77,7 @@ Real runs on an i5-10500, Windows 11 (C and C++: a GitHub Actions Linux runner).
- | Go fuzzy dedupe | 3.02s | **144ms, 21×** |
- | TypeScript fuzzy dedupe | 3.11s | **155ms, 20×** |
- | Ruby fuzzy dedupe | 3.13s | **228ms, 14×** |
-+| PowerShell fuzzy dedupe | 6.85s | **493ms, 14×** |
- | C# fuzzy dedupe | 4.03s | **312ms, 13×** |
- | C mandelbrot | 431ms | **127ms, 3.4×** |
- | Java fuzzy dedupe | 3.50s | **1.18s, 3×** (11× on the function; the rest is JVM startup) |
-@@ -99,8 +101,9 @@ It ports the outermost loop it can, so the app crosses into Rust once instead of
- | C / C++ | gcc, clang, icx/icpx |
- | C# / .NET 8+ | `dotnet run -c Release` |
- | R 4.0+ | `Rscript app.R` |
-+| PowerShell 7+ / Windows PowerShell 5.1 | `pwsh app.ps1`, `powershell -File app.ps1` |
- 
--Python and JS/TS use native bindings; the rest call the port through one C entry point, with no headers or extra tools. It ports top-level, deterministic functions that take plain data (numbers, strings, lists, maps, arrays). `scan` says why anything else can't move yet.
-+Python and JS/TS use native bindings; the rest call the port through one C entry point, with no headers or extra tools. It ports top-level, deterministic functions that take plain data (numbers, strings, lists, maps, arrays). `scan` says why anything else can't move yet. What's next, and why some languages aren't coming: [docs/LANGUAGES.md](docs/LANGUAGES.md).
- 
- ## Android
- 
-```
-
-**File**: `docs/LANGUAGES.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# Languages
-+
-+`fast-anything languages` prints this list for your machine (`--json` for tools).
-+
-+## Supported
-+
-+| language | run it as | how the app reaches its port |
-+|---|---|---|
-+| Python 3.10+ | `python app.py` | PyO3 extension module |
-+| JavaScript / TypeScript | `node app.ts` (22+), `bun`, `deno run -A` | napi-rs addon |
-+| Ruby 3.3+ | `ruby app.rb` | C entry point through Fiddle |
-+| Java 22+ | `java App.java`, Maven, Gradle | C entry point through the FFM API |
-+| Kotlin/JVM | Gradle, `src/main/kotlin` | C entry point through the FFM API |
-+| Go 1.22+ | `go run .` | C entry point (cgo, or syscall on Windows) |
-+| PHP 8.1+ | `php app.php` | C entry point through the FFI extension |
-+| C / C++ | `clang`, `gcc`, `icx` | C entry point, typed |
-+| C# / .NET 8+ | `dotnet run -c Release` | C entry point through P/Invoke |
-+| R 4.0+ | `Rscript app.R` | C entry point through `.C()` |
-+| PowerShell 7+ / Windows PowerShell 5.1 | `pwsh app.ps1`, `powershell -File app.ps1` | C entry point through a compiled C# bridge |
-+
-+## Roadmap
-+
-+The languages asked for in [#193](https://github.com/EL4CTEO/fast-anything/issues/193), and where each stands. A language is worth a backend when its functions are slow enough for a Rust port to win, and when the app can call a native library in its own process.
-+
-+| language | status | why |
-+|---|---|---|
-+| PowerShell | **shipped in 1.5.0** | interpreted and slow in loops, so ports win big; functions can be swapped at run time |
-+| Lua (LuaJIT) | next | its FFI is built in and functions can be swapped at run time, like PowerShell's |
-+| Dart / Flutter | considering | `dart:ffi` can call the port; functions can't be swapped at run time, so it needs source rewriting like Kotlin's |
-+| Swift, Objective-C | considering | both call C directly; needs Swift Package Manager and Xcode build integration |
-+| Scala, Groovy, Clojure | considering | they run on the JVM, where the Java bridge already works; each needs its own reader and recorder |
-+| F#, VB.NET | considering | they run on .NET, where the C# bridge already works; each needs its own reader and recorder |
-+| Julia | considering | `ccall` is built in, but Julia already compiles to native code, so a port wins little |
-+| Perl | considering | no FFI in core Perl: it would need FFI::Platypus from CPAN |
-+| Elixir, Erlang | considering | ports would be NIFs, which need the `erl_nif` ABI rather than the plain C entry point |
-+| Android NDK / JNI | considering | `scan --android` ranks an app's methods on the device today; porting them needs per-ABI builds packaged into the APK |
-+| Zig, Nim, D, Crystal, V, Fortran, Haskell, OCaml | not planned | they compile to native code already: a Rust port of the same loop rarely wins, and verify would say so |
-+| Bash, POSIX sh, Zsh, Fish, Batch | not planned | shell functions work on processes and text streams and have no way to call into a library |
-+| CUDA | not planned | kernels run on the GPU; a Rust port would move the work to the CPU and make it slower |
-+| Assembly, COBOL | not planned | no profiler-and-recorder story that would give verified ports |
-+| CMake, Dockerfile, Swift Package Manager | not planned | build systems have no functions to port; `scan` already runs apps through Maven, Gradle, `dotnet` and plain compiler commands |
-+
-+Want one of the "considering" languages sooner? Open an issue with an app you'd run it on: a real workload is what moves a language up.
-+
-+## Adding a language
-+
-+Each language is one module in `src/` (plus its helper scripts in a folder of the same name), and one arm per function in `Lang` (`src/backend.rs`). A backend answers seven questions:
-+
-+| function | what it does |
-+|---|---|
-+| `resolve` | finds the runtime the command names and checks its version |
-+| `profile` | runs the app and returns its functions with time, calls, parameters, source and blockers (why one can't be ported) |
-+| `record` | runs the app again and writes real calls to one function as JSON lines: `{"args": [...], "result": ...}` |
-+| `scaffold` | creates the port's crate and its `TASK.md` |
-+| `verify` | builds the port and replays the recorded calls against it |
-+| `enable` / `disable` | switch the app to the port and back; the file comes back byte for byte |
-+
-+Most of that is shared. A language that can load a native library only has to write the first three and the switch:
-+
-+- **The crate, TASK.md and verify** come from `src/native.rs`: the port is a `cdylib` with one C entry point (`fa_call`: a JSON array of arguments in, `{"ok": result}` or `{"error": message}` out), and verify replays the recordings against it without the language's runtime. A backend fills in a `Flavor`: type names, default values and the rules an agent needs to hear about the language.
-+- **Temporary edits** (a recorder line for one run) go through `native::Patches`, which restores every file even if the run is killed.
-+- **Lasting edits** (the block `enable` adds) go between 
+     # dataclasses and NamedTuples from this file that the signature uses, with their fields
+     names = {n.id for p in [node.returns] + [a.annotation for a in positional + args.kwonlyargs] if p is not None
 ```
 
 ---
 
-### Incident Patch 2: `61b38b44` (2026-12-01)
-**Commit Message**: fast-anything 1.5.0: PowerShell, languages command, roadmap
+### Incident Patch 2: `4a9d555e` (2026-12-03)
+**Commit Message**: Merge pull request #196 from EL4CTEO/fix-too-cheap-flake
 
-- PowerShell backend (pwsh 7+ and Windows PowerShell 5.1): scan, port,
-  verify, enable, bench; scripts, dot-sourced files and modules (#193)
-- fast-anything languages (+ --json, MCP fast_languages / fast_doctor)
-- docs/LANGUAGES.md: roadmap for the requested languages, how to add one
-- doctor checks for PowerShell; CI end-to-end step; job timeout
-- examples/fuzzy-dedupe-ps with a reference port (14x end to end)
+test: stop the too-cheap-to-time test from flipping at the threshold
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
+**File**: `src/cfamily.rs` (modified, +8/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.0.0",
-+  "version": "1.5.0",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO"
+@@ -2452,8 +2452,13 @@ mod tests {
+             crate::pipeline::disable(&dir, Some(id)).unwrap();
+         }
+         // other tests building meanwhile can slow the recorded calls down: record those again
++        // the clock is measured afresh by every replay: keep the one that judged it, so a second
++        // reading a hair faster can't flip a function sitting right at the threshold
++        let mut judged = None;
+         for _ in 0..5 {
+-            if replay(&dir, "geo.dist2").too_cheap() {
++            let v = replay(&dir, "geo.dist2");
++            if v.too_cheap() {
++                judged = Some(v);
+                 break;
+             }
+             let out = crate::pipeline::port(&dir, Some("geo.dist2"), 200).unwrap();
+@@ -2464,7 +2469,8 @@ mod tests {
+         // what verify keeps for enable
+         let mut ctx = Ctx::open(&dir).unwrap();
+         let [cheap, costly] = ports.map(|(id, _)| {
+-            let v = Verify { built: true, lang: Lang::C, ..replay(&dir, id) };
++            let measured = judged.clone().filter(|_| id == "geo.dist2").unwrap_or_else(|| replay(&dir, id));
++            let v = Verify { built: true, lang: Lang::C, ..measured };
+             ctx.state.ports.get_mut(id).unwrap().verify = Some(v.clone());
+             v
+         });
 ```
 
-**File**: `.codex-plugin/plugin.json` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.0.0",
-+  "version": "1.5.0",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO",
-@@ -25,7 +25,7 @@
-   "interface": {
-     "displayName": "fast-anything",
-     "shortDescription": "Port your app's hottest functions to Rust and prove they behave the same.",
--    "longDescription": "Profiles Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C# and R apps, records real calls to the hottest functions, has your agent port only those to Rust, replays every call to prove the port matches, and swaps it in reversibly.",
-+    "longDescription": "Profiles Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R and PowerShell apps, records real calls to the hottest functions, has your agent port only those to Rust, replays every call to prove the port matches, and swaps it in reversibly.",
-     "category": "Coding",
-     "developerName": "EL4CTEO",
-     "websiteUrl": "https://github.com/EL4CTEO/fast-anything",
-```
+---
 
-**File**: `.github/workflows/ci.yml` (modified, +15/-0)
-```diff
-@@ -13,6 +13,7 @@ jobs:
-         os: [ubuntu-latest, macos-latest, windows-latest]
-         python: ["3.10", "3.15"]
-     runs-on: ${{ matrix.os }}
-+    timeout-minutes: 60
-     defaults:
-       run:
-         shell: bash
-@@ -192,6 +193,20 @@ jobs:
-           $fa disable
-           git diff --exit-code fuzzy.R
-           test -z "$(git status --porcelain .)"
-+      - name: end to end, PowerShell
-+        working-directory: examples/fuzzy-dedupe-ps
-+        run: |
-+          fa=../../target/release/fast-anything
-+          $fa scan -- pwsh -NoProfile app.ps1
-+          $fa port
-+          cp reference/port.rs .fast/ports/$(ls .fast/ports)/src/port.rs
-+          $fa verify
-+          $fa enable
-+          pwsh -NoProfile app.ps1
-+          $fa bench --runs 2
-+          $fa disable
-+          git diff --exit-code fuzzy.ps1
-+          test -z "$(git status --porcelain .)"
-       - name: end to end, C#
-         working-directory: examples/fuzzy-dedupe-cs
-         run: |
-```
+### Incident Patch 3: `1cfe5bda` (2026-12-03)
+**Commit Message**: Merge pull request #202 from viwe-monai/fix/scan-symlink-project-root
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
-```diff
-@@ -1,5 +1,20 @@
- # Changelog
- 
-+## 1.5.0
-+
-+PowerShell, and a roadmap for the languages people asked for (#193).
-+
-+- **PowerShell**: `fast-anything scan -- pwsh app.ps1` (PowerShell 7+ on Windows, Linux and macOS) or `powershell -File app.ps1` (Windows PowerShell 5.1). Functions in scripts, dot-sourced files and modules are ranked, recorded, verified and switched like any other language, entry-script functions included. The demo runs 14× faster end to end (`examples/fuzzy-dedupe-ps`).
-+  - Read with PowerShell's own parser: `scan` says when a function does I/O, isn't deterministic, uses or writes outer variables, takes pipeline input or runs a program.
-+  - A port gives its caller what the pipeline would: nothing, one value or an array (`ps::Output` in the crate).
-+  - `scan --duration` works for scripts that run until closed.
-+- `fast-anything languages` (and `--json`): the languages it speaks, which runtimes are installed here, and the roadmap.
-+- `docs/LANGUAGES.md`: where every requested language stands and why, and how a backend is added.
-+- `doctor` checks for PowerShell.
-+- R: #189 (warning when an enabled module is sourced from `Rscript -e`) is fixed since 1.0.0.
-+
-+Thanks @KiaroSama and @coygeek.
-+
- ## 1.0.0
- 
- First stable release. The commands, flags and `--json`/MCP output you use today are now the stable interface.
-```
+fix(python): find project files when -C is a symbolic link (#199)
 
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `src/python/runner.py` (modified, +15/-9)
 ```diff
-@@ -112,7 +112,7 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+@@ -812,15 +812,21 @@ def describe(path, line, name, entry, base):
  
- [[package]]
- name = "fast-anything"
--version = "1.0.0"
-+version = "1.5.0"
- dependencies = [
-  "anyhow",
-  "clap",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fast-anything"
--version = "1.0.0"
-+version = "1.5.0"
- edition = "2024"
- rust-version = "1.88"
- description = "Find the slow 5% of your app, have your coding agent rewrite just that in Rust, and prove it still behaves the same."
-```
-
-**File**: `README.md` (modified, +7/-4)
-```diff
-@@ -16,7 +16,7 @@
-   <a href="https://www.npmjs.com/package/@el4cteo/fast-anything"><img src="https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm" alt="npm"></a>
-   <a href="https://crates.io/crates/fast-anything"><img src="https://img.shields.io/crates/v/fast-anything?color=f74c00" alt="crates.io"></a>
-   <a href="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml"><img src="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
--  <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R">
-+  <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R, PowerShell">
-   <img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757" alt="Claude Code plugin">
-   <img src="https://img.shields.io/badge/MCP-server-555" alt="MCP server">
-   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555" alt="MIT or Apache-2.0"></a>
-@@ -40,7 +40,7 @@ The command is `fast-anything`. Scanning needs only your app's runtime; porting
- fast-anything go --agent claude -- python app.py
- ```
  
--Use the command you normally run your app with (`node app.ts`, `go run .`, `gradle run`, `dotnet run`, …). `--agent` takes `claude`, `codex` or any command that reads a prompt on stdin.
-+Use the command you normally run your app with (`node app.ts`, `go run .`, `gradle run`, `dotnet run`, `pwsh app.ps1`, …). `--agent` takes `claude`, `codex` or any command that reads a prompt on stdin.
+ def project_relative(root, path):
+-    try:
+-        rel = os.path.relpath(os.path.abspath(path), root)
+-    except ValueError:
+-        return None
+-    if rel == os.pardir or rel.startswith(os.pardir + os.sep):
+-        return None
+-    if any(part in SKIP_DIRS for part in rel.split(os.sep)[:-1]):
+-        return None
+-    return rel
++    # the supplied root and the recorded source path can spell the same directory
++    # differently (a symbolic link alias vs its resolved path, #199): try the spellings
++    # as given first, then fall back to comparing their canonical forms
++    candidates = [(root, os.path.abspath(path)), (os.path.realpath(root), os.path.realpath(path))]
++    for base, candidate in candidates:
++        try:
++            rel = os.path.relpath(candidate, base)
++        except ValueError:
++            continue
++        if rel == os.pardir or rel.startswith(os.pardir + os.sep):
++            continue
++        if any(part in SKIP_DIRS for part in rel.split(os.sep)[:-1]):
++            return None
++        return rel
++    return None
  
- Step by step:
  
-@@ -53,8 +53,9 @@ Step by step:
- | `bench` | times the whole app, original vs Rust, with an A/A noise control |
- | `report` | markdown + SVG card for your PR |
- | `status` / `doctor` | where things stand / what's installed |
-+| `languages` | what it speaks, what's installed here, and the roadmap |
- 
--Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
-+Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor, languages.
- 
- ## Proof, not vibes
- 
-@@ -76,6 +77,7 @@ Real runs on an i5-10500, Windows 11 (C and C++: a GitHub Actions Linux runner).
- | Go fuzzy dedupe | 3.02s | **144ms, 21×** |
- | TypeScript fuzzy dedupe | 3.11s | **155ms, 20×** |
- | Ruby fuzzy dedupe | 3.13s | **228ms, 14×** |
-+| PowerShell fuzzy dedupe | 6.85s | **493ms, 14×** |
- | C# fuzzy dedupe | 4.03s | **312ms, 13×** |
- | C mandelbrot | 431ms | **127ms, 3.4×** |
- | Java fuzzy dedupe | 3.50s | **1.18s, 3×** (11× on the function; the rest is JVM startup) |
-@@ -99,8 +101,9 @@ It ports the outermost loop it can, so the app crosses into Rust once instead of
- | C / C++ | gcc, clang, icx/icpx |
- | C# / .NET 8+ | `dotnet run -c Release` |
- | R 4.0+ | `Rscript app.R` |
-+| PowerShell 7+ / Windows PowerShell 5.1 | `pwsh app.ps1`, `powershell -File app.ps1` |
- 
--Python and JS/TS use native bindings; the rest call the port through one C entry point, with no headers or extra tools. It ports top-level, deterministic functions that take plain data (numbers, strings, lists, maps, arrays). `scan` says why anything else can't move yet.
-+Python and JS/TS use native bindings; the rest call the port through one C entry point, with no headers or extra tools. It ports top-level, deterministic functions that take plain data (numbers, strings, lists, maps, arrays). `scan` says why anything else can't move yet. What's next, and why some languages aren't coming: [docs/LANGUAGES.md](docs/LANGUAGES.md).
- 
- ## Android
- 
-```
-
-**File**: `docs/LANGUAGES.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# Languages
-+
-+`fast-anything languages` prints this list for your machine (`--json` for tools).
-+
-+## Supported
-+
-+| language | run it as | how the app reaches its port |
-+|---|---|---|
-+| Python 3.10+ | `python app.py` | PyO3 extension module |
-+| JavaScript / TypeScript | `node app.ts` (22+), `bun`, `deno run -A` | napi-rs addon |
-+| Ruby 3.3+ | `ruby app.rb` | C entry point through Fiddle |
-+| Java 22+ | `java App.java`, Maven, Gradle | C entry point through the FFM API |
-+| Kotlin/JVM | Gradle, `src/main/kotlin` | C entry point through the FFM API |
-+| Go 1.22+ | `go run .` | C entry point (cgo, or syscall on Windows) |
-+| PHP 8.1+ | `php app.php` | C entry point through the FFI extension |
-+| C / C++ | `clang`, `gcc`, `icx` | C entry point, typed |
-+| C# / .NET 8+ | `dotnet run -c Release` | C entry point through P/Invoke |
-+| R 4.0+ | `Rscript app.R` | C entry point through `.C()` |
-+| PowerShell 7+ / Windows PowerShell 5.1 | `pwsh app.ps1`, `powershell -File app.ps1` | C entry point through a compiled C# bridge |
-+
-+## Roadmap
-+
-+The languages asked for in [#193](https://github.com/EL4CTEO/fast-anything/issues/193), and where each stands. A language is worth a backend when its functions are slow enough for a Rust port to win, and when the app can call a native library in its own process.
-+
-+| language | status | why |
-+|---|---|---|
-+| PowerShell | **shipped in 1.5.0** | interpreted and slow in loops, so ports win big; functions can be swapped at run time |
-+| Lua (LuaJIT) | next | its FFI is built in and functions can be swapped at run time, like PowerShell's |
-+| Dart / Flutter | considering | `dart:ffi` can call the port; functions can't be swapped at run time, so it needs source rewriting like Kotlin's |
-+| Swift, Objective-C | considering | both call C directly; needs Swift Package Manager and Xcode build integration |
-+| Scala, Groovy, Clojure | considering | they run on the JVM, where the Java bridge already works; each needs its own reader and recorder |
-+| F#, VB.NET | considering | they run on .NET, where the C# bridge already works; each needs its own reader and recorder |
-+| Julia | considering | `ccall` is built in, but Julia already compiles to native code, so a port wins little |
-+| Perl | considering | no FFI in core Perl: it would need FFI::Platypus from CPAN |
-+| Elixir, Erlang | considering | ports would be NIFs, which need the `erl_nif` ABI rather than the plain C entry point |
-+| Android NDK / JNI | considering | `scan --android` ranks an app's methods on the device today; porting them needs per-ABI builds packaged into the APK |
-+| Zig, Nim, D, Crystal, V, Fortran, Haskell, OCaml | not planned | they compile to native code already: a Rust port of the same loop rarely wins, and verify would say so |
-+| Bash, POSIX sh, Zsh, Fish, Batch | not planned | shell functions work on processes and text streams and have no way to call into a library |
-+| CUDA | not planned | kernels run on the GPU; a Rust port would move the work to the CPU and make it slower |
-+| Assembly, COBOL | not planned | no profiler-and-recorder story that would give verified ports |
-+| CMake, Dockerfile, Swift Package Manager | not planned | build systems have no functions to port; `scan` already runs apps through Maven, Gradle, `dotnet` and plain compiler commands |
-+
-+Want one of the "considering" languages sooner? Open an issue with an app you'd run it on: a real workload is what moves a language up.
-+
-+## Adding a language
-+
-+Each language is one module in `src/` (plus its helper scripts in a folder of the same name), and one arm per function in `Lang` (`src/backend.rs`). A backend answers seven questions:
-+
-+| function | what it does |
-+|---|---|
-+| `resolve` | finds the runtime the command names and checks its version |
-+| `profile` | runs the app and returns its functions with time, calls, parameters, source and blockers (why one can't be ported) |
-+| `record` | runs the app again and writes real calls to one function as JSON lines: `{"args": [...], "result": ...}` |
-+| `scaffold` | creates the port's crate and its `TASK.md` |
-+| `verify` | builds the port and replays the recorded calls against it |
-+| `enable` / `disable` | switch the app to the port and back; the file comes back byte for byte |
-+
-+Most of that is shared. A language that can load a native library only has to write the first three and the switch:
-+
-+- **The crate, TASK.md and verify** come from `src/native.rs`: the port is a `cdylib` with one C entry point (`fa_call`: a JSON array of arguments in, `{"ok": result}` or `{"error": message}` out), and verify replays the recordings against it without the language's runtime. A backend fills in a `Flavor`: type names, default values and the rules an agent needs to hear about the language.
-+- **Temporary edits** (a recorder line for one run) go through `native::Patches`, which restores every file even if the run is killed.
-+- **Lasting edits** (the block `enable` adds) go between 
+ # ------------------------------------------------------------------ modes
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #205** (2026-12-04): report: include Android captures in nested output folders (@shiaho777)
+- **PR #204** (2026-12-04): python: preserve zero-dimensional NumPy arrays in recorded calls (@shiaho777)
+- **PR #203** (2026-12-04): fix(python): scaffold *args and **kwargs in the port stub (@Raktim94)
+- **PR #202** (2026-12-03): fix(python): find project files when -C is a symbolic link (#199) (@viwe-monai)
+- **PR #196** (2026-12-03): test: stop the too-cheap-to-time test from flipping at the threshold (@EL4CTEO)
 - **PR #195** (2026-12-01): fast-anything 1.5.0: PowerShell, languages command, roadmap (@EL4CTEO)
-- **PR #194** (2026-12-01): Add light-theme wordmark that switches with GitHub theme (@noname9006)
-- **PR #191** (2026-11-30): fix: coygeek's open issues (report, Android jank, R shim, docs, agent guidance) (@EL4CTEO)
-- **PR #190** (2026-11-30): docs: credit contributors of #181 and open issues (@EL4CTEO)
-- **PR #181** (2026-11-30): Explain I/O-bound scans and warn on no-holdout verifies (@1985epma)
-- **PR #180** (2026-11-30): Prepare 0.9.2 (@EL4CTEO)
 
 ---
 
@@ -1581,28 +1343,35 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in plugin.json
+## X. python): scaffold *args and **kwargs in the port stub
 
 **RULE**:
-When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cfamily.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0b520ef`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9afe2503`: python): scaffold *args and **kwargs in the port stub. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cfamily.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "version": "1.5.0",
+            Param {
+                name: name.to_string(),
+                annotation: Some(squash(&ty)),
+                default,
+                kwonly: false,
+                splat: false,
+                kwsplat: false,
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "version": "1.0.0",
+            Param { name: name.to_string(), annotation: Some(squash(&ty)), default, kwonly: false, splat: false }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0b520ef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9afe2503` are properly handled with clean fallback behavior.

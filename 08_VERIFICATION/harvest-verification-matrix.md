@@ -16198,3 +16198,6 @@
 | `CYCLE-20261204-F4AG` | `2026-12-04T23:34:39.736Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12319` | Yes (`631ef82f...`) |
 | `CYCLE-20261204-FCH4` | `2026-12-04T23:34:50.344Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12320` | Yes (`4d5e066d...`) |
 | `CYCLE-20261204-FEO8` | `2026-12-04T23:34:53.192Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12321` | Yes (`d735af27...`) |
+| `CYCLE-20261204-S8RM` | `2026-12-04T23:44:52.066Z` | `strata-engine/Inkling-2-Mini-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md` | Yes (`302e58c5...`) |
+| `CYCLE-20261204-SADT` | `2026-12-04T23:44:54.161Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12322` | Yes (`e034b40d...`) |
+| `CYCLE-20261204-SKBW` | `2026-12-04T23:45:07.052Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12323` | Yes (`c3648333...`) |

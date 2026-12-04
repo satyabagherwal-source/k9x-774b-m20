@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T23:34:53.206Z",
+  "last_updated": "2026-12-04T23:45:07.067Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
-      "verified_at": "2026-12-03T01:28:24.054Z",
+      "content_hash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
+      "verified_at": "2026-12-04T23:45:07.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:28:24.054Z"
+      "last_updated": "2026-12-04T23:45:07.067Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
-      "verified_at": "2026-12-02T13:14:48.801Z",
+      "content_hash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
+      "verified_at": "2026-12-04T23:44:54.176Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:14:48.801Z"
+      "last_updated": "2026-12-04T23:44:54.176Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",
@@ -20076,14 +20076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-      "content_hash": "31faa4bf37878ef95ba3726759a130a2a9666b3d858f01de24ed4227cd7dfee1",
-      "verified_at": "2026-11-27T12:12:20.809Z",
+      "content_hash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
+      "verified_at": "2026-12-04T23:44:52.080Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T12:12:20.809Z"
+      "last_updated": "2026-12-04T23:44:52.080Z"
     },
     "XinaTian/MROffice": {
       "repository": "XinaTian/MROffice",

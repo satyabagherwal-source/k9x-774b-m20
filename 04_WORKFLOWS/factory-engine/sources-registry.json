@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T23:34:56.681Z",
-    "lastVerified": "2026-12-04T23:34:56.681Z",
+    "lastChecked": "2026-12-04T23:45:11.002Z",
+    "lastVerified": "2026-12-04T23:45:11.002Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -314,8 +314,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T23:04:38.916Z",
-    "lastVerified": "2026-12-04T23:04:38.916Z",
+    "lastChecked": "2026-12-04T23:45:03.241Z",
+    "lastVerified": "2026-12-04T23:45:03.241Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1309,9 +1309,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-04T17:52:17.951Z",
+    "lastChecked": "2026-12-04T23:44:58.245Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-04T17:52:17.951Z"
+    "lastVerified": "2026-12-04T23:44:58.245Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1961,12 +1961,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "higress-group-higress": {
-    "name": "higress-group/higress",
+    "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T23:48:47.443Z",
-    "lastVerified": "2026-12-03T23:48:47.443Z",
+    "lastChecked": "2026-12-04T23:44:56.137Z",
+    "lastVerified": "2026-12-04T23:44:56.137Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -1975,7 +1975,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
     "name": "projectdiscovery/nuclei",
@@ -7174,22 +7175,21 @@
     "lastVerified": "2026-12-04T18:40:07.122Z"
   },
   "open-source-legal-opencontracts": {
-    "name": "OpenContracts",
+    "name": "Open-Source-Legal/OpenContracts",
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T22:28:05.411Z",
-    "lastVerified": "2026-12-03T22:28:05.411Z",
+    "lastChecked": "2026-12-04T23:45:05.545Z",
+    "lastVerified": "2026-12-04T23:45:05.545Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "db4b7aaf8a9c926c8e854becf2c4c179af0a6ade46cd24e7abec58abc69de7a3",
+    "contentHash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d3c825a9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "medialab-xan": {
     "name": "xan",
@@ -8818,9 +8818,9 @@
   "milanvarady-applite": {
     "name": "Applite",
     "officialUrl": "https://github.com/milanvarady/Applite",
-    "lastChecked": "2026-12-02T11:45:36.596Z",
+    "lastChecked": "2026-12-04T23:44:53.551Z",
     "revisionIdentifier": "cf9712ae",
-    "lastVerified": "2026-12-02T11:45:36.596Z"
+    "lastVerified": "2026-12-04T23:44:53.551Z"
   },
   "tuist-tuist": {
     "name": "tuist/tuist",
@@ -9110,22 +9110,21 @@
     "lastVerified": "2026-12-02T13:01:13.583Z"
   },
   "el4cteo-fast-anything": {
-    "name": "fast-anything",
+    "name": "EL4CTEO/fast-anything",
     "officialUrl": "https://github.com/EL4CTEO/fast-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T15:35:46.964Z",
-    "lastVerified": "2026-12-03T15:35:46.964Z",
+    "lastChecked": "2026-12-04T23:44:52.645Z",
+    "lastVerified": "2026-12-04T23:44:52.645Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
+    "contentHash": "e034b40d062035f89ec39d3eae0ebbf4a593a050fcc5c6da0a915f57373e1a7b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c0b520ef"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hartemyaakoub-seo-toolkit": {
     "name": "seo-toolkit",
@@ -15095,6 +15094,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
     "contentHash": "31264f0f6b9f10241fbce5e77d917a912589b2d1274a30cae26ddc12a226fa2b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-strata-engine-inkling-2-mini-strata": {
+    "name": "strata-engine/Inkling-2-Mini-Strata",
+    "officialUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T23:44:51.187Z",
+    "lastVerified": "2026-12-04T23:44:51.187Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
+    "contentHash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
