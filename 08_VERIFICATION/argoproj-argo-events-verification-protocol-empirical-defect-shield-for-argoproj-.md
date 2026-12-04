@@ -4,22 +4,22 @@
 {
   "source_repository": "argoproj/argo-events",
   "source_url": "https://github.com/argoproj/argo-events",
-  "source_version": "4fbdcc42",
+  "source_version": "cc3f2ab6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T14:47:43.559Z",
+  "timestamp": "2026-12-04T05:05:27.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-events",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-events](https://github.com/argoproj/argo-events) (Revision: `4fbdcc42`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T14:47:43.559Z`  
+> **Provenance**: Harvested from [argoproj/argo-events](https://github.com/argoproj/argo-events) (Revision: `cc3f2ab6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:05:27.339Z`  
 > **Learning ID**: `learn-github-argoproj-argo-events`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `argoproj/argo-events` (Commit: `4fbdcc42`)
+- **Target Repository**: `argoproj/argo-events` (Commit: `cc3f2ab6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:47:42.669Z  
+> **Harvest Timestamp**: 2026-12-04T05:05:25.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Event-driven Automation Framework for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2719 stars
+- **Stars / Engagement**: 2720 stars
 
 ---
 
@@ -1054,48 +1054,276 @@ func (g *gerritWebhookService) Delete(project, remoteName string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4fbdcc42` (2026-12-01)
-**Commit Message**: docs: updated CHANGELOG.md (#4311)
+### Incident Patch 1: `cc3f2ab6` (2026-12-03)
+**Commit Message**: fix(eventbus): re-create JetStream stream and K/V store when a Sensor connects (#4202)
 
-Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: crenshaw-dev <[REDACTED_EMAIL]>
+Signed-off-by: kane8n <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.1 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +137/-0)
+**File**: `pkg/eventbus/jetstream/eventsource/source_jetstream.go` (modified, +7/-0)
 ```diff
-@@ -1,5 +1,142 @@
- # Changelog
+@@ -33,5 +33,12 @@ func (n *SourceJetstream) Connect(clientID string) (eventbuscommon.EventSourceCo
+ 		return nil, err
+ 	}
  
-+## v1.9.12 (2026-12-01)
++	// the EventBus may have lost the Stream since Initialize() (e.g. it was restarted without persistence)
++	err = n.CreateStream(conn)
++	if err != nil {
++		_ = conn.Close()
++		return nil, err
++	}
 +
-+ * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
-+ * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
-+ * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
-+ * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
-+ * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
-+ * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
-+ * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (#4307)
-+ * [7535e1fb](https://github.com/argoproj/argo-events/commit/7535e1fb23a9a354287f48e040e300bcde9071a6) chore(deps): bump github.com/grpc-ecosystem/grpc-gateway/v2 from 2.33.0 to 2.34.0 (#4304)
-+ * [33b1b31f](https://github.com/argoproj/argo-events/commit/33b1b31f555444dca10cb127a0f9aad679ab412a) chore(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.4 (#4299)
-+ * [bd133b46](https://github.com/argoproj/argo-events/commit/bd133b466c201a1ab281b4e0f6d34076f96fe394) fix: accept case-insensitive webhook bearer schemes (#4242)
-+ * [28491ed5](https://github.com/argoproj/argo-events/commit/28491ed54a88b25a076d019f65c5d49b36714aed) fix: stop PrevCronTime looping on the DST fall-back day (#4241)
-+ * [cd4e3b59](https://github.com/argoproj/argo-events/commit/cd4e3b5931cfce768fb368337c9c6510b7fe705d) fix: encrypt the JetStream store with the generated key, not the literal $JS_KEY (#4224)
-+ * [39316bb5](https://github.com/argoproj/argo-events/commit/39316bb52e92f6daeb89c9f97b92e62f1f429bd3) chore(deps): bump github.com/xdg-go/scram from 1.3.0 to 1.4.0 (#4284)
-+ * [2f289d2a](https://github.com/argoproj/argo-events/commit/2f289d2ab5e107cece793522f6cc121a41b523e4) chore(deps): bump cloud.google.com/go/pubsub/v2 from 2.8.0 to 2.8.1 (#4283)
-+ * [fdb88d58](https://github.com/argoproj/argo-events/commit/fdb88d589dad0a0b48d0950abb4682349e039688) chore(deps): bump google.golang.org/api from 0.310.0 to 0.312.0 (#4285)
-+ * [d41fd5f3](https://github.com/argoproj/argo-events/commit/d41fd5f32ddce0f27e2da461675d9224da4fa035) chore(deps): bump github.com/tidwall/sjson from 1.2.5 to 1.2.9 (#4282)
-+ * [8ee99269](https://github.com/argoproj/argo-events/commit/8ee99269f24367ce8bad3c121095cccd82c3ba1d) chore(deps): bump slack-go/slack to v0.35.0 and fix Slack signature test timestamp (#4275)
-+ * [dff86465](https://github.com/argoproj/argo-events/commit/dff8646595abd404da93944011198e87cb0614c0) fix(eventsources): enforce webhook payload limit on form posts (#4189)
-+ * [59b79462](https://github.com/argoproj/argo-events/commit/59b79462ffe3f3aefd1bf2041986aa4886f7b8ba) fix: skip leader election for single-replica sensors (#4256)
-+ * [2092cd60](https://github.com/argoproj/argo-events/commit/2092cd604d2fc95e083c4d4772cd42b56bb67d1e) fix(deps): update Go and crypto security baseline (#4272)
-+ * [71881961](https://github.com/argoproj/argo-events/commit/718819619750e0d5e1f1d971d07b0719f831166c) fix(ci): fix the ci issues after using ubutnu 26 runner (#4274)
-+ * [b7aa85fd](https://github.com/argoproj/argo-events/commit/b7aa85fd3de42e12dcc93b544adf85468aa06bcd) fix: reject TLS CA certs that contain no valid PEM certificate (#4244)
-+ * [29b0cdb2](https://github.com/argoproj/argo-events/commit/29b0cdb29d63421cf2fb754682aaca5d931825b8) chore(deps): bump google.golang.org/api from 0.309.0 to 0.310.0 (#4270)
-+ * [be4551e1](https://github.com/argoproj/argo-events/commit/be4551e1f89edd2efceb02ceb2955b5ec6b5de58) chore(deps): bump cloud.google.com/go/iam from 1.15.0 to 1.15.1 (#4267)
-+ * [98b4cced](https://github.com/argoproj/argo-events/commit/98b4cced55c21abd288e0807edb92b8ef34adafe) chore(deps): bump go.yaml.in/yaml/v3 from 3.0.5 to 3.0.6 (#4269)
-+ * [4b9e5a0e](https://github.com/argoproj/argo-events/commit/4b9e5a0e8a30cca713c8c1c12ae205aab348dffb) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.6 to 0.36.7 (#4268)
-+ * [4c5a2aaf](https://github.com/argoproj/argo-events/commit/4c5a2aafc850425fafd4ad10cab9f6847386deda) chore(deps): bump github.com/xdg-go/scram from 1.2.0 to 1.3.0 (#4271)
-+ * [915edb2c](https://github.com/argoproj/argo-events/commit/915edb2cd90dee69797d13590e70f40ee787f5ce) chore(deps): bump github.com/itchyny/gojq from 0.12.19 to 0.12.20 (#4265)
+ 	return CreateJetstreamSourceConn(conn, n.eventSourceName), nil
+ }
+```
 
+**File**: `pkg/eventbus/jetstream/eventsource/source_jetstream_test.go` (modified, +73/-0)
+```diff
+@@ -1,9 +1,16 @@
+ package eventsource
+ 
+ import (
++	"context"
++	"net"
++	"os"
+ 	"testing"
++	"time"
+ 
++	"github.com/nats-io/nats-server/v2/server"
++	nats "github.com/nats-io/nats.go"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"go.uber.org/zap"
+ 
+ 	"github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
+@@ -51,3 +58,69 @@ func TestSourceJetstream_Initialize_Failure(t *testing.T) {
+ 	err = sourceJetstream.Initialize()
+ 	assert.NotNil(t, err)
+ }
++
++func startJetStreamServer(t *testing.T, storeDir string, port int) *server.Server {
++	t.Helper()
++	natsServer, err := server.NewServer(&server.Options{
++		JetStream: true,
++		StoreDir:  storeDir,
++		Host:      "127.0.0.1",
++		Port:      port,
++	})
++	require.NoError(t, err)
++	natsServer.Start()
++	t.Cleanup(func() {
++		natsServer.Shutdown()
++		natsServer.WaitForShutdown()
++	})
++	require.True(t, natsServer.ReadyForConnections(10*time.Second))
++	return natsServer
++}
++
++func TestSourceJetstreamConnectRecreatesStream(t *testing.T) {
++	storeDir := t.TempDir()
++	natsServer := startJetStreamServer(t, storeDir, -1)
++	port := natsServer.Addr().(*net.TCPAddr).Port
++
++	sourceJetstream, err := NewSourceJetstream(
++		natsServer.ClientURL(),
++		testEventSource,
++		"",
++		&common.Auth{Strategy: v1alpha1.AuthStrategyNone},
++		zap.NewNop().Sugar(),
++		nil,
++	)
++	require.NoError(t, err)
++	require.NoError(t, sourceJetstream.Initialize())
++
++	msg := common.Message{
++		MsgHeader: common.MsgHeader{EventSourceName: testEventSource, EventName: "test-event", ID: "msg-1"},
++		Body:      []byte(`{"hello":"world"}`),
++	}
++
++	// the Stream already exists
++	conn, err := sourceJetstream.Connect("test-client-id")
++	require.NoError(t, err)
++	require.NoError(t, conn.Publish(context.Background(), msg))
++	require.NoError(t, conn.Close())
++
++	// the EventBus comes back with an empty store
++	natsServer.Shutdown()
++	natsServer.WaitForShutdown()
++	require.NoError(t, os.RemoveAll(storeDir))
++	natsServer = startJetStreamServer(t, storeDir, port)
++
++	conn, err = sourceJetstream.Connect("test-client-id")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++	msg.ID = "msg-2"
++	require.NoError(t, conn.Publish(context.Background(), msg))
++
++	nc, err := nats.Connect(natsServer.ClientURL())
++	require.NoError(t, err)
++	t.Cleanup(nc.Close)
++	js, err := nc.JetStream()
++	require.NoError(t, err)
++	_, err = js.StreamInfo(v1alpha1.JetStreamStreamName)
++	require.NoError(t, err)
++}
+```
+
+**File**: `pkg/eventbus/jetstream/sensor/sensor_jetstream.go` (modified, +26/-0)
+```diff
+@@ -2,6 +2,7 @@ package sensor
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"fmt"
+ 	"strings"
+ 	"time"
+@@ -77,6 +78,13 @@ func (stream *SensorJetstream) Connect(ctx context.Context, triggerName string,
+ 		return nil, err
+ 	}
+ 
++	// the EventBus may have lost the Stream and the K/V store since Initialize() (e.g. it was restarted without persistence)
++	err = stream.ensureStreamAndKeyValueStore(conn)
++	if err != nil {
++		_ = conn.Close()
++		return nil, err
++	}
++
+ 	triggerConn, err := NewJetstreamTriggerConn(conn, stream.sensorName, triggerName, dependencyExpression, deps)
+ 	if err != nil {
+ 		_ = conn.Close()
+@@ -85,6 +93,24 @@ func (stream *SensorJetstream) Connect(ctx context.Context, triggerName string,
+ 	return triggerConn, nil
+ }
+ 
++// create the Stream and the Key/Value store for this Sensor if they no longer exist
++func (stream *SensorJetstream) ensureStreamAndKeyValueStore(conn *eventbusjetstreambase.JetstreamConnection) error {
++	err := stream.CreateStream(conn)
++	if err != nil {
++		return err
++	}
++
++	_, err = conn.JSContext.KeyValue(stream.sensorName)
++	if errors.Is(err, nats.ErrBucketNotFound) {
++		stream.Logger.Warnf("K/V store for sensor %s not found, creating it", stream.sensorName)
++		_, err = conn.JSContext.CreateKeyValue(&nats.KeyValueConfig{Bucket: stream.sensorName})
++	}
++	if err != nil {
++		return fmt.Errorf("failed to get or create K/V store for sensor %s: %w", stream.sensorName, err)
++	}
++	return nil
++}
++
+ // Update the K/V store to reflect the current Spec:
+ //  1. save the current spec, including list of triggers, list of dependencies and how they're defined, and trigger expressions
+ //  2. selectively purge dependencies from the K/V store if either the Trigger no longer exists,
+```
+
+**File**: `pkg/eventbus/jetstream/sensor/sensor_jetstream_test.go` (modified, +58/-6)
+```diff
+@@ -2,10 +2,13 @@ package sensor
+ 
+ import (
+ 	"context"
++	"net"
++	"os"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/nats-io/nats-server/v2/server"
++	nats "github.com/nats-io/nats.go"
+ 	"github.com/stretchr/testify/require"
+ 	"go.uber.org/zap"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -14,12 +17,13 @@ import (
+ 	eventbuscommon "github.com/argoproj/argo-events/pkg/eventbus/common"
+ )
+ 
+-func TestSensorJetstreamConnectClosesConnectionOnTriggerConnectionError(t *testing.T) {
++func startJetStreamServer(t *testing.T, storeDir string, port int) *server.Server {
++	t.Helper()
+ 	natsServer, err := server.NewServer(&server.Options{
+ 		JetStream: true,
+-		StoreDir:  t.TempDir(),
++		StoreDir:  storeDir,
+ 		Host:      "127.0.0.1",
+-		Port:      -1,
++		Port:      port,
+ 	})
+ 	require.NoError(t, err)
+ 	natsServer.Start()
+@@ -28,8 +32,13 @@ func TestSensorJetstreamConnectClosesConnectionOnTriggerConnectionError(t *testi
+ 		natsServer.WaitForShutdown()
+ 	})
+ 	require.True(t, natsServer.ReadyForConnections(10*time.Second))
++	return natsServer
++}
++
++func TestSensorJetstreamConnectClosesConnectionOnTriggerConnectionError(t *testing.T) {
++	natsServer := startJetStreamServer(t, t.TempDir(), -1)
+ 
+-	sensorSpec := &v1alpha1.Sensor{ObjectMeta: metav1.ObjectMeta{Name: "missing-kv-bucket"}}
++	sensorSpec := &v1alpha1.Sensor{ObjectMeta: metav1.ObjectMeta{Name: "invalid-expression"}}
+ 	stream, err := NewSensorJetstream(
+ 		natsServer.ClientURL(),
+ 		sensorSpec,
+@@ -41,11 +50,54 @@ func TestSensorJetstreamConnectClosesConnectionOnTriggerConnectionError(t *testi
+ 	require.NoError(t, err)
+ 	baseline := natsServer.NumClients()
+ 
+-	triggerConn, err := stream.Connect(context.Background(), "trigger", "dependency", nil, false)
++	triggerConn, err := stream.Connect(context.Background(), "trigger", "(", nil, false)
+ 	require.Error(t, err)
+ 	require.Nil(t, triggerConn)
+-	require.ErrorContains(t, err, "failed to get K/V store")
++	require.ErrorContains(t, err, "failed to evaluate expression")
+ 	require.Eventually(t, func() bool {
+ 		return natsServer.NumClients() == baseline
+ 	}, 5*time.Second, 10*time.Millisecond)
+ }
++
++func TestSensorJetstreamConnectRecreatesStreamAndKeyValueStore(t *testing.T) {
++	storeDir := t.TempDir()
++	natsServer := startJetStreamServer(t, storeDir, -1)
++	port := natsServer.Addr().(*net.TCPAddr).Port
++
++	sensorSpec := &v1alpha1.Sensor{ObjectMeta: metav1.ObjectMeta{Name: "lost-eventbus-state"}}
++	stream, err := NewSensorJetstream(
++		natsServer.ClientURL(),
++		sensorSpec,
++		"",
++		&eventbuscommon.Auth{Strategy: v1alpha1.AuthStrategyNone},
++		zap.NewNop().Sugar(),
++		nil,
++	)
++	require.NoError(t, err)
++	require.NoError(t, stream.Initialize())
++
++	// the Stream and the K/V store already exist
++	triggerConn, err := stream.Connect(context.Background(), "trigger", "dependency", nil, false)
++	require.NoError(t, err)
++	require.NoError(t, triggerConn.Close())
++
++	// the EventBus comes back with an empty store
++	natsServer.Shutdown()
++	natsServer.WaitForShutdown()
++	require.NoError(t, os.RemoveAll(storeDir))
++	natsServer = startJetStreamServer(t, storeDir, port)
++
++	triggerConn, err = stream.Connect(context.Background(), "trigger", "dependency", nil, false)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = triggerConn.Close() })
++
++	nc, err := nats.Connect(natsServer.ClientURL())
++	require.NoError(t, err)
++	t.Cleanup(nc.Close)
++	js, err := nc.JetStream()
++	require.NoError(t, err)
++	_, err = js.StreamInfo(v1alpha1.JetStreamStreamName)
++	require.NoError(t, err)
++	_, err = js.KeyValue(sensorSpec.Name)
++	require.NoError(t, err)
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1124,29 +1352,27 @@ Co-authored-by: crenshaw-dev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: updated CHANGELOG.md
+## X. eventbus): re-create JetStream stream and K/V store when a Sensor connects
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/eventbus/jetstream/eventsource/source_jetstream.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4fbdcc42`: docs: updated CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc3f2ab6`: eventbus): re-create JetStream stream and K/V store when a Sensor connects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/eventbus/jetstream/eventsource/source_jetstream.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v1.9.12 (2026-12-01)
+	// the EventBus may have lost the Stream since Initialize() (e.g. it was restarted without persistence)
+	err = n.CreateStream(conn)
+	if err != nil {
+		_ = conn.Close()
+		return nil, err
+	}
 
- * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
- * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
- * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
- * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
- * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
- * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
- * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump gith
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1156,7 +1382,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4fbdcc42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc3f2ab6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

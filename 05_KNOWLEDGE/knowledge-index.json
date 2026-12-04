@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T04:55:58.010Z",
+  "last_updated": "2026-12-04T05:06:08.508Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30190,
+  "total_items": 30197,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215777,8 +215777,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "534cfc73",
-      "content_hash": "3df4f0265387852b29fa31959c1288f215ea5cd7b112e0bffc0053df806008cd",
+      "source_version": "92435d79",
+      "content_hash": "97a42ad99896f27fa47f9c6e8d13465a5ccd5256c58cb16a32a54b1160302af0",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -215798,7 +215798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:08:42.920Z",
+      "verified_at": "2026-12-04T05:05:18.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215826,10 +215826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "534cfc73",
-      "content_hash": "5f17cadbe9d4d9b9a30fb37b823a967c320ee245fc029f988d392d646c6b2625",
+      "source_version": "92435d79",
+      "content_hash": "fc1bfe50da50b7c4d2a579fc14fb2693a104af9c5897a56feb0202f7fab6ca19",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:08:44.232Z"
+      "persisted_at": "2026-12-04T05:05:18.917Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -215838,10 +215838,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "534cfc73",
-      "content_hash": "9415bf629465bb999122b04c991ddf04a38b2407d460fddcd4a20b6df6dd993e",
+      "source_version": "92435d79",
+      "content_hash": "2a1e5b14288b364edef5cc7636b3d844e16874f34767b3f461c7b5fc03e2282a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:08:44.643Z"
+      "persisted_at": "2026-12-04T05:05:19.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216119,9 +216119,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e4e0eca8b6e7c8e513be602c3e1497521519e3aa1a86bfeaa0876a412698b41",
+      "content_hash": "3c643e2c6309ce1d7ead975b6c3290d3d9c4a6c0a2a54398f7e393badabe3ce9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:09:02.826Z"
+      "persisted_at": "2026-12-04T05:06:06.095Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -216131,9 +216131,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ec442d767c8d03cd6c4c75524d8781b20ab723544dcf8684083a861f1d26a02",
+      "content_hash": "74230421b5e177172278afb3fc7033c58074c38b600f7d246bff81efb2a6749e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T02:09:03.157Z"
+      "persisted_at": "2026-12-04T05:06:06.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -220110,8 +220110,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "62e00ca0",
-      "content_hash": "8b87f158c296289b74438836587b7c851b22705151c50b43ede1a390af65bbce",
+      "source_version": "a1285e36",
+      "content_hash": "c9a1c3aa9c4c097c7f99c10597fd8a9817d274392f0a3eb80f1cf35accdaf935",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220199,6 +220199,11 @@
           "number": 11947,
           "title": "split memory reclaim from the restart gap and unblock index dumping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12176,
+          "title": "convert OpenCC matches to the whole first candidate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220206,7 +220211,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:54:30.935Z",
+      "verified_at": "2026-12-04T05:05:32.046Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220248,10 +220253,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "bd944ba6",
-      "content_hash": "879912bd3117cc26411091befa596d400f729058b14697d9afa334e7ddb64fd5",
+      "source_version": "a1285e36",
+      "content_hash": "d852ac99584108c3724b543388cf33adac29c8641f7e0e39ac8d7b4706396245",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T20:04:32.570Z"
+      "persisted_at": "2026-12-04T05:05:32.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -220260,10 +220265,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "62e00ca0",
-      "content_hash": "27cf1d60088f04d1607394485dc296e8310eed5e2f65eb2a0e5c9e5af4f5fb66",
+      "source_version": "a1285e36",
+      "content_hash": "adf7d047a7a7117fa9b0a0d9e0c217bc730283cfa7c2fc636fb75efd51192c8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:31.947Z"
+      "persisted_at": "2026-12-04T05:05:33.079Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -236378,8 +236383,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "4fbdcc42",
-      "content_hash": "138107e71d0b7f8b42ea78bc0cbc2a40e030378febc44ccf3ab390d060f65e98",
+      "source_version": "cc3f2ab6",
+      "content_hash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -236407,6 +236412,11 @@
           "number": 11632,
           "title": "fix typos in event source and trigger docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12175,
+          "title": "re-create JetStream stream and K/V store when a Sensor connects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236414,7 +236424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:47:43.006Z",
+      "verified_at": "2026-12-04T05:05:26.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236468,10 +236478,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "4fbdcc42",
-      "content_hash": "708d8cbcf2e0e7745d82110d795e33e8ab62b3cac4ebdd8499af1218495339c0",
+      "source_version": "cc3f2ab6",
+      "content_hash": "23f378cf18bade02479c8fb4baffb2716224eeba5468d40f829f6e353d6084b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:47:44.092Z"
+      "persisted_at": "2026-12-04T05:05:27.858Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -236732,9 +236742,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "8460c1c335e9eb2d37095ed7c0f9d9ed70ec02147c8ca605c467eb707b7a1eab",
+      "content_hash": "893a179a72b609b02b9c7a31b8104f451bbfbaa22b380a994dbf4d21c7429a6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:47:54.841Z"
+      "persisted_at": "2026-12-04T05:06:08.508Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -263437,9 +263447,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "be62d1dcd7be384522bb5e81062af60f7d4303a3e19d9e8e267db57fb2b4d143",
+      "content_hash": "a3a523334fd32629895fab8c44da79965fb065cd75d2e4bc23b684b02760cb0d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:08:16.589Z"
+      "persisted_at": "2026-12-04T05:06:06.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -418179,6 +418189,94 @@
       "content_hash": "ccf8d812384ba26e0a286d0d966cc1d7517ffebb107ed68bed34298e1b64a62d",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T04:44:39.030Z"
+    },
+    "rule-12175": {
+      "learning_id": "rule-12175",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12175,
+      "title": "re-create JetStream stream and K/V store when a Sensor connects",
+      "source_url": "https://github.com/argoproj/argo-events",
+      "source_version": "cc3f2ab6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:05:26.770Z"
+    },
+    "candidate_directive-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects": {
+      "item_id": "candidate_directive-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SO4R-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects.md",
+      "title": "re-create JetStream stream and K/V store when a Sensor connects",
+      "repository": "argoproj/argo-events",
+      "source_version": "cc3f2ab6",
+      "content_hash": "237287b3be86da38c0844fd1a1e3e1dd198bde0831f3b958ba53ff3c5bab68cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:05:27.340Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-argoproj-argo-events-technical-construction-intelligence-argoproj-argo-events-co.md",
+      "title": "Technical Construction Intelligence: argoproj/argo-events Core Invariants",
+      "repository": "argoproj/argo-events",
+      "source_version": "cc3f2ab6",
+      "content_hash": "317434edf942071758f118e22cbde587cb61c93382de8eb78bdb656b96709ab0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:05:27.596Z"
+    },
+    "rule-12176": {
+      "learning_id": "rule-12176",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12176,
+      "title": "convert OpenCC matches to the whole first candidate",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "a1285e36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:05:32.046Z"
+    },
+    "candidate_directive-convert-opencc-matches-to-the-whole-first-candidate": {
+      "item_id": "candidate_directive-convert-opencc-matches-to-the-whole-first-candidate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SS79-convert-opencc-matches-to-the-whole-first-candidate.md",
+      "title": "convert OpenCC matches to the whole first candidate",
+      "repository": "infiniflow/infinity",
+      "source_version": "a1285e36",
+      "content_hash": "8c15e44d006001a8503c39bd09c67a89acf5164bcc84b746691fa67b1c21b1d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T05:05:32.614Z"
+    },
+    "candidate_directive-eventbus-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects": {
+      "item_id": "candidate_directive-eventbus-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TJI4-eventbus-re-create-jetstream-stream-and-k-v-store-when-a-sensor-connects.md",
+      "title": "eventbus): re-create JetStream stream and K/V store when a Sensor connects",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "334f7ad80b57c52e40f3b56e5e21e1519d03fe9500b7bfc74e91c971b8b171ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:06:07.996Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-argoproj-argo-events-learnings-technical-construction-intelligence-argoproj-argo.md",
+      "title": "Technical Construction Intelligence: argoproj-argo-events-learnings Core Invariants",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac4fd56f0bc050f44df382cabc6c57d162b899ebfc4d9206537df8043563c327",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:06:08.253Z"
     }
   },
   "ai-builder-brain": {

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-GHO3",
-    "timestamp": "2026-12-02T18:52:27.123Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-SQ9Q",
-    "timestamp": "2026-12-02T19:01:58.142Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-SX1H",
-    "timestamp": "2026-12-02T19:02:06.917Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-7W2J",
-    "timestamp": "2026-12-02T19:13:45.499Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "96ec34e840b1fd475fa28f29b9d84665f7b865049c915ab7be53734906bbacf8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-LVAP",
     "timestamp": "2026-12-02T19:24:37.681Z",
     "repository": "Orange-OpenSource/hurl",
@@ -7492,6 +7432,66 @@
     "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SHAW",
+    "timestamp": "2026-12-04T05:05:18.488Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Base",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+    "contentHash": "9b22aecd8871ed686f1bb82840928dac48fb8475133841268b26b90e0c08d181",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SHEE",
+    "timestamp": "2026-12-04T05:05:18.614Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "97a42ad99896f27fa47f9c6e8d13465a5ccd5256c58cb16a32a54b1160302af0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SNWU",
+    "timestamp": "2026-12-04T05:05:27.054Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SRZA",
+    "timestamp": "2026-12-04T05:05:32.326Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "c9a1c3aa9c4c097c7f99c10597fd8a9817d274392f0a3eb80f1cf35accdaf935",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

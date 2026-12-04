@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T03:45:19.235Z",
+  "updated_at": "2026-12-04T05:06:04.925Z",
   "statistics": {
-    "total_nodes": 711,
+    "total_nodes": 712,
     "total_edges": 282,
     "domain_distribution": {
-      "D": 414,
+      "D": 415,
       "M": 1,
       "H": 147,
       "J": 23,
@@ -15870,6 +15870,28 @@
       ],
       "created_at": "2026-12-04T03:45:19.234Z",
       "updated_at": "2026-12-04T03:45:19.234Z"
+    },
+    "DOM-D-3F3E97F7": {
+      "id": "DOM-D-3F3E97F7",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): salvo-rs/salvo",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://salvo-rs-salvo/salvo-rs-salvo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T05:05:35.982Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (salvo-rs-salvo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T05:06:04.925Z",
+      "updated_at": "2026-12-04T05:06:04.925Z"
     }
   },
   "edges": [

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T04:55:57.786Z",
-  "total_records": 3292,
+  "last_updated": "2026-12-04T05:06:08.253Z",
+  "total_records": 3295,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1191,
+      "total": 1192,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1282,7 +1282,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",
         "DOM-D-38037C28",
-        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
+        "DOM-D-3F3E97F7"
       ]
     },
     "E": {
@@ -1988,7 +1989,7 @@
       ]
     },
     "H": {
-      "total": 801,
+      "total": 803,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2790,7 +2791,9 @@
         "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
         "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
-        "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle"
+        "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle",
+        "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian"
       ]
     },
     "I": {
@@ -11585,8 +11588,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "5f17cadbe9d4d9b9a30fb37b823a967c320ee245fc029f988d392d646c6b2625",
-      "created_at": "2026-12-03T02:08:44.232Z"
+      "content_hash": "fc1bfe50da50b7c4d2a579fc14fb2693a104af9c5897a56feb0202f7fab6ca19",
+      "created_at": "2026-12-04T05:05:18.917Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -11612,8 +11615,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "9e4e0eca8b6e7c8e513be602c3e1497521519e3aa1a86bfeaa0876a412698b41",
-      "created_at": "2026-12-03T02:09:02.826Z"
+      "content_hash": "3c643e2c6309ce1d7ead975b6c3290d3d9c4a6c0a2a54398f7e393badabe3ce9",
+      "created_at": "2026-12-04T05:06:06.095Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -12578,8 +12581,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "879912bd3117cc26411091befa596d400f729058b14697d9afa334e7ddb64fd5",
-      "created_at": "2026-11-26T20:04:32.570Z"
+      "content_hash": "d852ac99584108c3724b543388cf33adac29c8641f7e0e39ac8d7b4706396245",
+      "created_at": "2026-12-04T05:05:32.851Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -24542,8 +24545,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-research-knowledge-intelligence-baidu-ernie-5-5-fl.md",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "content_hash": "ef7402ac68ed0eaf271b56aba4b193ab922c94b07880bce88033b10742cd05d6",
-      "created_at": "2026-11-26T01:07:57.680Z"
+      "content_hash": "e5be5e53da6919dd2f366b1fe2c86b2dd829520998179a63a51bfa24b6a0f02f",
+      "created_at": "2026-12-04T05:05:18.772Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -24560,8 +24563,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-learnings-research-knowledge-intelligence-hf-baidu.md",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
-      "content_hash": "be62d1dcd7be384522bb5e81062af60f7d4303a3e19d9e8e267db57fb2b4d143",
-      "created_at": "2026-11-26T01:08:16.589Z"
+      "content_hash": "a3a523334fd32629895fab8c44da79965fb065cd75d2e4bc23b684b02760cb0d",
+      "created_at": "2026-12-04T05:06:06.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -56654,6 +56657,66 @@
       "repository": "software-mansion-react-native-gesture-handler-learnings",
       "content_hash": "fe060f817977847f5128853302346ee4f79524508ca1e6355a3689849153b6aa",
       "created_at": "2026-12-04T04:05:09.162Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: argoproj/argo-events Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-argoproj-argo-events-technical-construction-intelligence-argoproj-argo-events-co.md",
+      "repository": "argoproj/argo-events",
+      "content_hash": "317434edf942071758f118e22cbde587cb61c93382de8eb78bdb656b96709ab0",
+      "created_at": "2026-12-04T05:05:27.596Z"
+    },
+    "DOM-D-3F3E97F7": {
+      "record_id": "DOM-D-3F3E97F7",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): salvo-rs/salvo",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  \n> **Source Version**: `92435d79`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesize",
+      "content_hash": "d7443d8db56a9b7d0718ca78e29169a435f0b23a42a2c6ab335dc8b7b69e8eda",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa",
+      "provenance": {
+        "source_uri": "project://salvo-rs-salvo/salvo-rs-salvo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T05:05:35.982Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (salvo-rs-salvo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of salvo-rs-salvo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T05:06:04.884Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: argoproj-argo-events-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-argoproj-argo-events-learnings-technical-construction-intelligence-argoproj-argo.md",
+      "repository": "argoproj-argo-events-learnings",
+      "content_hash": "ac4fd56f0bc050f44df382cabc6c57d162b899ebfc4d9206537df8043563c327",
+      "created_at": "2026-12-04T05:06:08.253Z"
     }
   }
 }

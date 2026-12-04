@@ -15990,3 +15990,8 @@ Every entry in this ledger must capture:
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `e2f40fe2` | Multi-dimensional audit evidence | 2026-12-04T04:44:25.367Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `645462bf` | Multi-dimensional audit evidence | 2026-12-04T04:44:31.583Z |
 | `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T04:55:43.977Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-04T05:05:18.494Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `92435d79` | Multi-dimensional audit evidence | 2026-12-04T05:05:18.620Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `cc3f2ab6` | Multi-dimensional audit evidence | 2026-12-04T05:05:27.058Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `a1285e36` | Multi-dimensional audit evidence | 2026-12-04T05:05:32.332Z |
+| `learn-dom-d-3f3e97f7` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-04T05:06:04.929Z |
