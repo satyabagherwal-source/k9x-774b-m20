@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T05:15:58.458Z",
+  "last_updated": "2026-12-04T05:25:48.617Z",
   "total_records": 3295,
   "domains": {
     "A": {
@@ -9038,8 +9038,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "60474ffd516ab1e2b0a294a74478ef211cc337c87c7154ca3120cfd42c7fc822",
-      "created_at": "2026-12-04T00:44:14.701Z"
+      "content_hash": "16d5ccdf0aec21d25a1ec7c49353b3d3d1e9c32383f3acfec3571f5f1f94d08e",
+      "created_at": "2026-12-04T05:25:40.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9056,8 +9056,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "a1c5fee227631ec04a666bf20c78666d43f2f9928eee30ef77c8f2b896d8f7b1",
-      "created_at": "2026-12-04T00:44:22.750Z"
+      "content_hash": "bf60b0cd4e595e88b9df2a7e03769aabe9515d47ed34730069ffd3f598c6fa2a",
+      "created_at": "2026-12-04T05:25:48.617Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -16911,8 +16911,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "b3bb050726b8b08926e2279802169f5ada1d82e361279287cb08499efa907018",
-      "created_at": "2026-12-01T22:42:06.888Z"
+      "content_hash": "60458813eaa53b67bbbadce6a51a70170e931620f82798dc6eebc69c8a21dc3f",
+      "created_at": "2026-12-04T05:25:34.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -16980,8 +16980,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "84e55703df17c6e90eca21bb25a4047ba6427df514b731017f98e9e25410360c",
-      "created_at": "2026-12-01T22:42:17.180Z"
+      "content_hash": "22eebdc211cac1fe5c96e3a5804bb539684141627a3d7af918ad8801d087325b",
+      "created_at": "2026-12-04T05:25:47.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",
@@ -25955,8 +25955,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "2c51906da2925817ab9de3b4e1ac67c983ceead9684b21d0432449f9fd5265f6",
-      "created_at": "2026-12-03T08:21:28.544Z"
+      "content_hash": "79cdc5556bf3adb255ac2fd69c2a77b9e4471569bfcad1eca77054682183d839",
+      "created_at": "2026-12-04T05:25:42.584Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -26252,8 +26252,8 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-research-knowledge-intelligence-nousresearch-arete-27b.md",
       "repository": "NousResearch/Arete-27B",
-      "content_hash": "8a96b84f0416ea1a66c3c60956bb6785d82841fea753de3be4fa45c21681bd69",
-      "created_at": "2026-11-29T09:17:58.298Z"
+      "content_hash": "a02bc8120ca5f5729c8ae931f4f78336b6fb77e2125bc5f86958a966dba36765",
+      "created_at": "2026-12-04T05:25:27.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -26261,8 +26261,8 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-learnings-research-knowledge-intelligence-hf-nousresea.md",
       "repository": "hf-nousresearch-arete-27b-learnings",
-      "content_hash": "1946eda41aefa9684d0c0b0852d4bfaa46f46ce7ce3089a24eaf7f243df04fe1",
-      "created_at": "2026-11-29T09:18:10.831Z"
+      "content_hash": "da91954e598333be6727414c1e1c13312cd891050b7bed5a467af3251903f472",
+      "created_at": "2026-12-04T05:25:46.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants",

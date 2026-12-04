@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "985bbd9c",
+    "sourceVersion": "870b5721",
     "license": "Apache-2.0",
-    "contentHash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
-    "lastHarvestedAt": "2026-12-03T08:21:27.808Z",
+    "contentHash": "e9f45a9796ecf42b7907fd5c0d03bcc0b2aa12349fe0f9b9c871c185e6e51b15",
+    "lastHarvestedAt": "2026-12-04T05:25:42.057Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "3ba2d513",
+    "sourceVersion": "7659e7e1",
     "license": "Apache-2.0",
-    "contentHash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
-    "lastHarvestedAt": "2026-12-04T00:44:14.195Z",
+    "contentHash": "e50527b3b334c68793d3f44a6e7f27ad733a2ee02701a67f092774a705c73ccd",
+    "lastHarvestedAt": "2026-12-04T05:25:40.278Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "6ac4534f",
+    "sourceVersion": "df6fb237",
     "license": "MIT",
-    "contentHash": "03d3d8cade775cbe8f2ea7bac535ffebfc466d6f989b53805710c21a29e4ccda",
-    "lastHarvestedAt": "2026-12-01T22:42:06.178Z",
+    "contentHash": "d24c7b8bce00470ec2826b3dc7ba71106a65dc3a78d603f8801145ebb22c069a",
+    "lastHarvestedAt": "2026-12-04T05:25:33.864Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
-    "lastHarvestedAt": "2026-11-29T09:17:57.794Z",
+    "contentHash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
+    "lastHarvestedAt": "2026-12-04T05:25:26.831Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {

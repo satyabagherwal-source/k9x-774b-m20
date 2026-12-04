@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T05:15:43.956Z",
+  "last_updated": "2026-12-04T05:25:42.066Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
-      "verified_at": "2026-12-03T08:21:27.820Z",
+      "content_hash": "e9f45a9796ecf42b7907fd5c0d03bcc0b2aa12349fe0f9b9c871c185e6e51b15",
+      "verified_at": "2026-12-04T05:25:42.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T08:21:27.820Z"
+      "last_updated": "2026-12-04T05:25:42.065Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
-      "verified_at": "2026-12-04T00:44:14.203Z",
+      "content_hash": "e50527b3b334c68793d3f44a6e7f27ad733a2ee02701a67f092774a705c73ccd",
+      "verified_at": "2026-12-04T05:25:40.287Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:44:14.203Z"
+      "last_updated": "2026-12-04T05:25:40.287Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "03d3d8cade775cbe8f2ea7bac535ffebfc466d6f989b53805710c21a29e4ccda",
-      "verified_at": "2026-12-01T22:42:06.189Z",
+      "content_hash": "d24c7b8bce00470ec2826b3dc7ba71106a65dc3a78d603f8801145ebb22c069a",
+      "verified_at": "2026-12-04T05:25:33.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:42:06.189Z"
+      "last_updated": "2026-12-04T05:25:33.872Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",
@@ -18261,14 +18261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nousresearch-arete-27b",
-      "content_hash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
-      "verified_at": "2026-11-29T09:17:57.808Z",
+      "content_hash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
+      "verified_at": "2026-12-04T05:25:26.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T09:17:57.808Z"
+      "last_updated": "2026-12-04T05:25:26.840Z"
     },
     "Viggle/Viggle-Remake": {
       "repository": "Viggle/Viggle-Remake",

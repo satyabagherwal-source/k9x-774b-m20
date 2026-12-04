@@ -15963,3 +15963,7 @@
 | `CYCLE-20261204-SRZA` | `2026-12-04T05:05:32.326Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12176` | Yes (`c9a1c3aa...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T05:06:04.929Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3F3E97F7` [Domain D] | Yes (`d7443d8d...`) |
 | `CYCLE-20261204-5VWL` | `2026-12-04T05:15:43.941Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`30748092...`) |
+| `CYCLE-20261204-IDNU` | `2026-12-04T05:25:26.826Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`5dda8bea...`) |
+| `CYCLE-20261204-IJ36` | `2026-12-04T05:25:33.858Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12177` | Yes (`d24c7b8b...`) |
+| `CYCLE-20261204-IO1D` | `2026-12-04T05:25:40.273Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12178` | Yes (`e50527b3...`) |
+| `CYCLE-20261204-IPES` | `2026-12-04T05:25:42.052Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12179` | Yes (`e9f45a97...`) |

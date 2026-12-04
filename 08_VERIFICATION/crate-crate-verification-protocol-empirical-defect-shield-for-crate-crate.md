@@ -4,22 +4,22 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "985bbd9c",
+  "source_version": "870b5721",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T08:21:28.219Z",
+  "timestamp": "2026-12-04T05:25:42.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `985bbd9c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T08:21:28.219Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `870b5721`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:25:42.339Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crate/crate` (Commit: `985bbd9c`)
+- **Target Repository**: `crate/crate` (Commit: `870b5721`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T08:21:23.526Z  
+> **Harvest Timestamp**: 2026-12-04T05:25:40.641Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -545,11 +545,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20723** (2026-12-01): **`COPY FROM` with a JSON-text `OBJECT` value takes the primary-key child from the raw text**
-  *Symptoms*: ### CrateDB version  commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `COPY FROM` accepts an `OBJECT` value written as JSON text and stores the parsed object correctly. CSV input always passes objects this way, and a JSON line can as well. When a child of that object is the primary key, `COPY FROM` reads the child from the unparsed text, so the whole JSON string becomes the key. In the example, both lines have `o['a'] = 'x'`. Both are stored, with `_id` set to the full JSON text, and `WHERE o['a'] = 'x'` returns nothing.  `INSERT INTO cj228 SELECT id, o::OBJECT FROM cj228_src` gives `_id = 'x'` and rejects the second row as a duplicate. The same happens for a `CLUSTERED BY` child and for a partition child: the partition value, and so `o['a']`, becomes the full JSON text. With an `INTEGER` key child, every line fails with `For input string: "{"a": 1, "b": 1}"`.  The reproduction creates its input file with `COPY TO` from a `TEXT` column. That writes lines such as `{"id":1,"o":"{\"a\": \"x\", \"b\": 1}"}` to `/tmp/cj228_src_0_.json`.  ### Steps to Reproduce  ```sql CREATE TABLE cj228_src (id INTEGER, o TEXT) CLUSTERED INTO 1 SHARDS; INSERT INTO cj228_src (id, o) VALUES (1, '{"a": "x", "b": 1}'), (2, '{"a": "x", "b": 2}'); REFRESH TABLE cj228_src; COPY cj228_src TO DIRECTORY '/tmp'; CREATE TABLE cj228 (id INTEGER, o OBJE
+- **Issue #20755** (2026-12-03): **`WHERE o = {...}` on a table `CLUSTERED BY` an `OBJECT` misses rows**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is `CLUSTERED BY (o)`. `WHERE o = {b=2, a=1}` returns no rows, while `WHERE o = {a=1, b=2}` returns the row, although both literals are the same object. `count(*)` with the first filter returns 1.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj214; CREATE TABLE cj214 (o OBJECT AS (a INTEGER, b INTEGER)) CLUSTERED BY (o); INSERT INTO cj214 (o) VALUES ('{"a": 1, "b": 2}'); REFRESH TABLE cj214; SELECT o FROM cj214 WHERE o = {b=2, a=1}; SELECT o FROM cj214 WHERE o = {a=1, b=2}; SELECT count(*) AS n FROM cj214 WHERE o = {b=2, a=1}; ```   ### Actual Result  `WHERE o = {b=2, a=1}` returns 0 rows. `WHERE o = {a=1, b=2}` returns:  | o | | --- | | {"a":1,"b":2} |  `count(*) ... WHERE o = {b=2, a=1}` returns:  | n | | --- | | 1 |   ### Expected Result  Both filters return the row:  | o | | --- | | {"a":1,"b":2} | 
 
-- **Issue #20722** (2026-12-02): **`UPDATE` that assigns an `OBJECT` with a new dynamic key changes only the first row of each shard**
-  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o` is a dynamic `OBJECT` column holding JSON documents, written here as JSON text. `UPDATE cj117 SET o = '{"x": 10, "y": 10}'` matches three rows of a one-shard table and reports `UPDATE 3`, but only the first row receives the new document. Rows 2 and 3 keep their old documents, because the new document adds the not yet mapped key `y`. The same happens with an object literal (`{x = 10, y = 10}`). The same statement run again after `y` exists updates all three rows. `INSERT ... ON CONFLICT (id) DO UPDATE SET o = excluded.o` behaves the same way when the value adds a new key (`z`): only the first conflicting row is updated, and the statement reports `INSERT 0 2`. The same loss also occurs with the default shard count (here, 3 of 8 rows updated, one per shard that holds rows), for a new nested key (`{x = 3, n = {a = 1}}`), for an `ARRAY(OBJECT)` column, in a partitioned table, with `INSERT ... SELECT ... ON CONFLICT`, and with `UPDATE ... SET new_top_level_column = 5` on a dynamic table. `UPDATE ... RETURNING` returns the old values for the rows that are skipped. A child assignment such as `SET o['y'] = 5` updates every row.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj117; CREATE TABLE cj117 (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC)
+- **Issue #20753** (2026-12-03): **`o[k]['a']` on an `OBJECT` column returns `o['a'][k]`**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `k` is `'n'`, so `o[k]['a']` should be `o['n']['a']`, which is 1. It returns 3, the value of `o['a']['n']`. On a function result the order is right: `concat(o, {})[k]['a']` returns 1.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj088; CREATE TABLE cj088 (k TEXT, o OBJECT); INSERT INTO cj088 (k, o) VALUES ('n', '{"n": {"a": 1}, "a": {"n": 3}}'); REFRESH TABLE cj088; SELECT k, o[k]['a'] AS v, o['n']['a'] AS literal_keys FROM cj088; ```  ### Actual Result  | k | v | literal_keys | | --- | --- | --- | | n | 3 | 1 |  ### Expected Result  | k | v | literal_keys | | --- | --- | --- | | n | 1 | 1 | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -566,542 +566,573 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `985bbd9c` (2026-11-19)
-**Commit Message**: Add initial predicate pushdown support to parquet fdw
+### Incident Patch 1: `2ce140e9` (2026-12-03)
+**Commit Message**: Fix NPE on UPDATE when OBJECT with generated sub-col is NULL
 
-We start with predicate pushdown support for a few types and
-operators in this commit. Predicate pushdown can improve query speed when many row
-groups can be skipped
+When an `OBJECT` column isn't part of the `UPDATE` assignments, its
+current value is taken from the stored doc and its generated
+sub-columns are removed so that they are re-generated while indexing.
+If the object value was `NULL`, `Maps.removeByPath` was called with a
+null map, resulting in a `NullPointerException`.
 
-We decided to push all queries down to the foreign data wrapper.
-Then, the foreign data wrapper figures out what can or cannot
-be pushed down. Anything that cannot be pushed down then gets the Filter
-re-applied as FilteringBatchIterator.
+Skip removing generated sub-columns when the object value is `NULL`, so
+that the column stays `NULL`.
 
-The benefit of this approach is that we can have partial predicate
-pushdown which allows us build incrementally and support predicates
-that have a mix of things we can or cannot push down. Also, there may be
-predicates we can not push down at all (i.e. currently ArrayType filters
-are not supported in Hardwood).
+Fixes: #20752
 
-However, one disadvantage is that the query plan is more opaque in what
-is happening in the ForeignCollect. It may imply to the user that
-everything is pushed
-down, but actually they might not really be pushed all the way down to
-the storage layer. But, the benefits may outweigh this disadvantage.
-
-An alternative approach that we explored was to place can/cannot pushdown
-logic in `supportsQueryPushdown`. This tells the op
-
-**File**: `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java` (modified, +9/-2)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +12/-0)
 ```diff
-@@ -29,7 +29,10 @@
- import java.util.concurrent.CompletableFuture;
- import java.util.concurrent.CompletionStage;
+@@ -152,3 +152,15 @@ Fixes
  
-+import org.jspecify.annotations.Nullable;
+   With the fix, all shards are searched instead of only the shard the filter
+   value is routed to, which may result in slower queries.
 +
- import dev.hardwood.InputFile;
-+import dev.hardwood.reader.FilterPredicate;
- import dev.hardwood.reader.ParquetFileReader;
- import dev.hardwood.reader.RowReader;
- import dev.hardwood.reader.ParquetFileReader.RowReaderBuilder;
-@@ -43,19 +46,20 @@
- 
- public class ParquetBatchIterator implements BatchIterator<Row> {
- 
--
-     private final Object[] cells;
-     private final Row row;
-     private ParquetFileReader reader;
-     private FileSchema fileSchema;
-     private RowReader rowReader;
-     private final List<Reference> columns;
-+    @Nullable private final FilterPredicate predicates;
-     private final List<InputFile> inputFiles;
-     private volatile Throwable killed = null;
- 
--    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns) {
-+    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns, @Nullable FilterPredicate predicates) {
-         this.inputFiles = inputFiles;
-         this.columns = columns;
-+        this.predicates = predicates;
-         this.cells = new Object[columns.size()];
-         this.row = new RowN(cells);
-     }
-@@ -164,6 +168,9 @@ private void initReader() {
-                     .map(ref -> ref.column().fqn())
-                     .toArray(String[]::new)));
-             }
-+            if (predicates != null) {
-+                builder.filter(predicates);
-+            }
-             rowReader = builder.build();
-         } catch (IOException e) {
-             Exceptions.rethrowUnchecked(e);
++- Fixed an issue that caused ``UPDATE`` statements to fail with a
++  ``NullPointerException`` on rows where an ``OBJECT`` column with a generated
++  sub-column is ``NULL``, e.g.::
++
++      CREATE TABLE t (
++        id INTEGER PRIMARY KEY,
++        v INTEGER,
++        o OBJECT AS (t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
++      );
++      INSERT INTO t (id, v, o) VALUES (1, 1, NULL);
++      UPDATE t SET v = 2 WHERE id = 1;
 ```
 
-**File**: `extensions/parquet/src/main/java/io/crate/parquet/ParquetForeignDataWrapper.java` (modified, +25/-13)
+**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,7 @@
- import java.util.ArrayList;
+@@ -253,7 +253,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+             } else {
+                 insertValues[i] = ref.accept(eval, values).value();
+                 // object columns' generated sub-columns' values are removed such that they can be re-generated while indexing.
+-                if (ref.valueType().id() == ObjectType.ID) {
++                if (ref.valueType().id() == ObjectType.ID && insertValues[i] != null) {
+                     for (var child : table.getLeafReferences(ref)) {
+                         if (!(child instanceof GeneratedReference genRef)) {
+                             continue;
+```
+
+**File**: `server/src/test/java/io/crate/execution/dml/upsert/UpdateToInsertTest.java` (modified, +26/-4)
+```diff
+@@ -23,10 +23,10 @@
+ 
+ 
+ import static io.crate.testing.Asserts.assertThat;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ import java.util.Arrays;
++import java.util.HashMap;
  import java.util.List;
- import java.util.concurrent.CompletableFuture;
-+import java.util.function.Consumer;
+ import java.util.Map;
  
- import org.apache.opendal.AsyncExecutor;
- import org.apache.opendal.AsyncOperator;
-@@ -40,6 +41,7 @@
- import dev.hardwood.InputFile;
- import io.crate.common.io.IOUtils;
- import io.crate.data.BatchIterator;
-+import io.crate.data.FilteringBatchIterator;
- import io.crate.data.Row;
- import io.crate.exceptions.InvalidArgumentException;
- import io.crate.exceptions.UnauthorizedException;
-@@ -49,6 +51,7 @@
- import io.crate.execution.engine.pipeline.InputRowProjector;
- import io.crate.expression.InputFactory;
- import io.crate.expression.InputFactory.Context;
-+import io.crate.expression.RowFilter;
- import io.crate.expression.symbol.Symbol;
- import io.crate.fdw.ForeignDataWrapper;
- import io.crate.fdw.ServersMetadata.Server;
-@@ -109,7 +112,7 @@ public void close() throws IOException {
- 
-     @Override
-     public boolean supportsQueryPushdown(Symbol query) {
--        return false;
-+        return true;
-     }
- 
-     @Override
-@@ -136,21 +139,29 @@ public CompletableFuture<BatchIterator<Row>> getIterator(Role currentUser,
-         }
- 
-         List<Reference> columns = new ArrayList<>();
-+        Consumer<Reference> addRef = ref -> {
-+            ColumnIdent col = ref.column();
-+            if (!col.isRoot()) {
-+                Reference readRef = foreignTable.getReadReference(col.getRoot());
-+                assert readRef != null;
-+                columns.add(readRef);
-+            } else {
-+                columns.add(ref);
-+            }
-+        };
-         for (Symbol symbol : collect) {
--            symbol.visit(Reference.class, ref -> {
--                ColumnIdent col = ref.column();
--                if (!col.isRoot()) {
--                    Reference readRef = foreignTable.getReadReference(col.getRoot());
--                    assert readRef != null;
--                    columns.add(readRef);
--                } else {
--                    columns.add(ref);
--                }
--            });
-+            symbol.visit(Reference.class, addRef);
-         }
--
-+        Predicates predicates = Predicates.of(query);
-+        // A predicate may reference a column that isn't in the SELECT
-+        // statement and that cannot be pushed down. We must include those
-+        // references in projection pushdown into Hardwood so that the
-+        // FilteringBatchIterator later has the data to filter.
-+        predicates.postFilter().visit(Reference.class, addRef);
- 
-         SourceSymbols sourceRefs = new InputColumns.SourceSymbols(columns);
-+        Symbol retainedPredicate = InputColumns.create(predicates.postFilter(), sourceRefs);
-+
-         List<Symbol> inputColumns = InputColumns.create(collect, sourceRefs);
-         Context<CollectExpression<Row, ?>> inputCtx = inputFactory.ctxForInputColumns(txnCtx, inputColumns);
-         InputRowProjector inputRowProjector = new InputRowProjector(
-@@ -160,7 +171,8 @@ public CompletableFuture<BatchIterator<Row>> getIterator(Role currentUser,
- 
-         AsyncExecutor asyncExecutor = sharedAsyncExecutor.asyncExecutor();
-         List<InputFile> inputFiles = urisToInputFiles(asyncExecutor, currentUser, pathsToFiles, options);
--        BatchIterator<Row> it = new ParquetBatchIterator(inputFiles, columns);
-+        BatchIterator<Row> it = new ParquetBatchIterator(inputFiles, columns, predicates.pushdownFilter());
-+        it = new FilteringBatchIterator<>(it, RowFilter.create(txnCtx, inputFactory, retainedPredicate));
-         it = inputRowProjector.apply(it);
-         return CompletableFuture.completedFuture(it);
-     }
-```
-
-**File**: `extensions/parquet/src/main/java/io/crate/parquet/Predicates.java` (added, +136/-0)
-```diff
-@@ -0,0 +1,136 @@
-+/*
-+ * Licensed to Crate.io GmbH ("Crate") under one or more contributor
-+ * license agreements.  See the NOTICE file distributed with this work for
-+ * additional information regarding copyright ownership.  Crate licenses
-+ * this file to you under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.  You may
-+ * obtain a copy of the License at
-+ *
-+ *   http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
-+ * License for the specific language governing permissions and limitations
-+ * under the License.
-+ *
-+ * However, if you have executed another commercial license agreement
-+ * with Crate these terms will supersede the license and you may use the
-+ * software solely pursuant to the terms of the relevant commercial agreement.
-+ */
-+
-+package io.crate.parquet;
-+
-+
-+import java.util.ArrayList;
-+import java.util.List;
-+import java.util.Map;
-+
-+import org.jspecify.annotations.Nullable;
-+
-+import dev.hardwood.reader.FilterPredicate;
-+import dev.hardwood.reader.FilterPredicate.Operator;
-+import io.crate.expression.operator.AndOperator;
-+import io.crate.expression.operator.EqOperator;
-+import io.crate.expression.operator.GtOperator;
-+import io.crate.expression.operator.GteOperator;
-+import io.crate.expression.operator.LtOperator;
-+import io.crate.expression.operator.LteOperator;
-+import io.crate.expression.symbol.Function;
-+import io.crate.expression.symbol.Literal;
-+import io.crate.expression.symbol.Symbol;
-+import io.crate.metadata.Reference;
-+import io.crate.types.DataType;
-+import io.crate.types.IntegerType;
-+import io.crate.types.LongType;
-+
-+public record Predicates(Symbol postFilter, @Nullable FilterPredicate pushdownFilter) {
-+
-+    private static final Map<String, FilterPredicate.Operator> FILTER_PUSHDOWN_OPERATORS = Map.of(
-+        EqOperator.NAME, FilterPredicate.Operator.EQ,
-+        GtOperator.NAME, FilterPredicate.Operator.GT,
-+        GteOperator.NAME, FilterPredicate.Operator.GT_EQ,
-+        LtOperator.NAME, FilterPredicate.Operator.LT,
-+        LteOperator.NAME, FilterPredicate.Operator.LT_EQ
-+    );
-+
-+    @Nullable
-+    private static FilterPredicate toFilter(Symbol queryPart) {
-+        if (!(queryPart instanceof Function function)) {
-+            return null;
-+        }
-+        String functionName = function.name();
-+        Operator operator = FILTER_PUSHDOWN_OPERATORS.get(functionName);
-+        if (operator == null) {
-+            return null;
-+        }
-+        List<Symbol> arguments = function.arguments();
-+        assert arguments.size() == 2 : "Operators in FILTER_PUSHDOWN_OPERATORS all have 2 arguments";
-+        Symbol lhs = arguments.get(0);
-+        Symbol rhs = arguments.get(1);
-+        if (!(lhs instanceof Reference ref && rhs instanceof Literal literal)) {
-+            return null;
-+        }
-+        Object value = literal.value();
-+        if (value == null) {
-+            return null;
-+        }
-+        DataType<?> type = ref.valueType();
-+        String fqn = ref.column().fqn();
-+        return switch (type.id()) {
-+            case IntegerType.ID -> {
-+                Integer v = IntegerType.INSTANCE.implicitCast(value);
-+                yield switch (operator) {
-+                    case EQ -> FilterPredicate.eq(fqn, v);
-+                    case NOT_EQ -> FilterPredicate.notEq(fqn, v);
-+                    case LT -> FilterPredicate.lt(fqn, v);
-+                    case LT_EQ -> FilterPredicate.ltEq(fqn, v);
-+                    case GT -> FilterPredicate.gt(fqn, v);
-+                    case GT_EQ -> FilterPredicate.gtEq(fqn, v);
-+                };
-+            }
-+            case LongType.ID -> {
-+                Long v = LongType.INSTANCE.implicitCast(value);
-+                yield switch (operator) {
-+                    case EQ -> FilterPredicate.eq(fqn, v);
-+                    case NOT_EQ -> FilterPredicate.notEq(fqn, v);
-+                    case LT -> FilterPredicate.lt(fqn, v);
-+                    case LT_EQ -> FilterPredicate.ltEq(fqn, v);
-+                    case GT -> FilterPredicate.gt(fqn, v);
-+                    case GT_EQ -> FilterPredicate.gtEq(fqn, v);
-+                };
-+            }
-+            default -> null;
-+        };
-+    }
-+
-+    public static Predicates of(Symbol query) {
-+        if (!(query instanceof Function function)) {
-+            return new Predicates(query, null);
-+        }
-+        List<FilterPredicate> pushable = new ArrayList<>();
-+        List<Symbol> notPushable = new ArrayList<>();
-+        String functionName = function.name();
-+        if (functionName.equals(AndOperator.NAME)) {
-+            for (Symbol conjunct : AndOperator.split(query)) {
-+                FilterPredicate filter = toFilter(conjunct);
-+       
-```
-
-**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetBatchIteratorTest.java` (modified, +27/-27)
-```diff
-@@ -104,7 +104,7 @@ public void test_reads_double_and_correctly_implements_batch_iterator_contracts(
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(table.getReadReference(ColumnIdent.of("trip_distance")));
-         BatchIteratorTester<Object[]> tester = BatchIteratorTester.forRows(
--                () -> new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns),
-+                () -> new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null),
-                 ResultOrder.EXACT);
-         List<Object[]> expectedResult = List.of(
-                 new Object[] { 0.97 },
-@@ -136,7 +136,7 @@ public void test_reads_int() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-                 table.getReadReference(ColumnIdent.of("passenger_count")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows).containsExactly(
-                 new Object[] { 1L },
-@@ -167,7 +167,7 @@ public void test_reads_int() throws Exception {
-     public void test_reads_boolean() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(table.getReadReference(ColumnIdent.of("big_car")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows)
-                 .containsExactly(
-@@ -200,7 +200,7 @@ public void test_reads_string() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-                 table.getReadReference(ColumnIdent.of("trip_type")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows).containsExactly(
-                 new Object[] { "local" },
-@@ -231,7 +231,7 @@ public void test_reads_uuid() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-                 table.getReadReference(ColumnIdent.of("car_id")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows).containsExactly(
-                 new Object[] { UUID.fromString("3ac37162-0efb-414e-af0c-adbcfd275026") },
-@@ -262,7 +262,7 @@ public void test_reads_object_dynamic() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-                 table.getReadReference(ColumnIdent.of("car_sensor_json")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows).containsExactly(
-                 new Object[] { Map.ofEntries(Map.entry("engine_temp", 50), Map.entry("outdoor_temp", Map.ofEntries(Map.entry("unit", "Celsius"), Map.entry("value", 25)))) },
-@@ -293,7 +293,7 @@ public void test_reads_object_with_ignored_policy() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-                 table.getReadReference(ColumnIdent.of("car_sensor_json_ignored_policy")));
--        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns);
-+        ParquetBatchIterator it = new ParquetBatchIterator(InputFile.ofPaths(parquetFile), columns, null);
-         List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-         assertThat(rows).containsExactly(
-                 new Object[] { Map.ofEntries(Map.entry("engine_temp", 50), Map.entry("outdoor_temp", Map.ofEntries(Map.entry("unit", "Celsius"), Map.entry("value", 25)))) },
-@@ -324,7 +324,7 @@ public void test_reads_object_strict() throws Exception {
-         DocTableInfo table = e.resolveTableInfo("doc.taxi");
-         List<Reference> columns = List.of(
-             
-```
-
-**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetForeignDataWrapperITest.java` (modified, +31/-11)
-```diff
-@@ -28,6 +28,7 @@
- import org.elasticsearch.common.settings.Settings;
- import org.elasticsearch.test.IntegTestCase;
- import org.junit.After;
-+import org.junit.Before;
- import org.junit.Test;
- 
- public class ParquetForeignDataWrapperITest extends IntegTestCase {
-@@ -37,6 +38,36 @@ public void removeServers() throws Exception {
-         execute("drop server if exists pq cascade");
-     }
- 
-+    @Before
-+    public void prepare() throws Exception {
-+        String path = Paths.get(getClass().getResource("/data").toURI()).resolve("yellow_taxi_01.parquet").toString();
-+        String createServerStmt = "create server pq foreign data wrapper parquet options (files ?)";
-+        execute(createServerStmt, new Object[] { path });
-+        String stmt = """
-+                create foreign table doc.taxi
-+                (trip_distance double, passenger_count bigint,
-+                big_car boolean, trip_type text,
-+                car_id uuid, car_sensor_json object,
-+                car_sensor_json_ignored_policy object(ignored),
-+                car_sensor object(strict) as (
-+                    engine_temp int,
-+                    outdoor_temp object(strict) as (
-+                        unit text,
-+                        value int
-+                    )
-+                ),
-+                car_sensor_mixed_objects object(strict) as (
-+                    engine_temp int,
-+                    outdoor_temp object
-+                ),
-+                tire_health array(integer), tpep_pickup_datetime timestamp without time zone,
-+                taxi_start date, taxi_start_shift timestamp with time zone,
-+                steering_wheel_count smallint, total_amount_earned decimal(18,3),
-+                bstr bit, ip_address ip, ip_address_long ip, car_weight float) server pq;
-+                """;
-+        execute(stmt);
-+    }
-+
-     @Override
-     protected Settings nodeSettings(int nodeOrdinal) {
-         return Settings.builder()
-@@ -47,16 +78,6 @@ protected Settings nodeSettings(int nodeOrdinal) {
+@@ -160,9 +160,7 @@ public void test_generated_columns_are_excluded() throws Exception {
  
      @Test
-     public void test_can_use_joins_on_foreign_tables() throws Exception {
--        String path = Paths.get(getClass().getResource("/data").toURI()).resolve("yellow_taxi_01.parquet").toString();
--        String createServerStmt = "create server pq foreign data wrapper parquet options (files ?)";
--        execute(createServerStmt, new Object[] { path });
--
--        String stmt = """
--                CREATE FOREIGN TABLE doc.taxi (car_id uuid)
--                SERVER pq
--                """;
--        execute(stmt);
--
-         execute("create table trips (car_id uuid, passenger_count int)");
-         execute("insert into trips (car_id, passenger_count) values ('3ac37162-0efb-414e-af0c-adbcfd275026', 10), ('bd0a8786-6b47-43d9-a6c6-ae5f1dff2b12', 20)");
-         execute("refresh table trips");
-@@ -75,5 +96,4 @@ public void test_can_use_joins_on_foreign_tables() throws Exception {
-                 "3ac37162-0efb-414e-af0c-adbcfd275026| 10",
-                 "bd0a8786-6b47-43d9-a6c6-ae5f1dff2b12| 20");
+     public void test_checks_are_ignored() throws Exception {
+-        /**
+-         * Checks can be ignored because the index operation afterwards will run them.
+-         **/
++        // Checks can be ignored because the index operation afterwards will run them.
+         SQLExecutor e = SQLExecutor.of(clusterService)
+             .addTable("create table tbl (x int check (x > 10))");
+         DocTableInfo table = e.resolveTableInfo("tbl");
+@@ -445,4 +443,28 @@ primary key (x, y)
+         assertThat(item.pkValues()).containsExactly("1", "10");
+         assertThat(item.insertValues()).containsExactly(1, 20, 10);
      }
--
++
++    @Test
++    public void test_update_with_null_object_having_generated_sub_column() throws Exception {
++        SQLExecutor e = SQLExecutor.of(clusterService)
++            .addTable("create table tbl (x int, o object as (a int, t text generated always as gen_random_text_uuid()))");
++        DocTableInfo table = e.resolveTableInfo("tbl");
++        UpdateToInsert updateToInsert = new UpdateToInsert(
++            e.nodeCtx,
++            new CoordinatorTxnCtx(e.getSessionSettings()),
++            table,
++            new String[] { "x" },
++            null
++        );
++        Map<String, Object> source = new HashMap<>();
++        source.put("x", 1);
++        source.put("o", null);
++        Doc doc = doc(UUIDs.randomBase64UUID(), List.of(), source);
++        IndexItem item = updateToInsert.convert(
++            doc,
++            new Symbol[] { Literal.of(2) },
++            new Object[] {}
++        );
++        assertThat(item.insertValues()).containsExactly(2, null);
++    }
  }
 ```
 
-**File**: `extensions/parquet/src/test/java/io/crate/parquet/ParquetForeignDataWrapperTest.java` (modified, +62/-14)
+**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +50/-11)
 ```diff
-@@ -28,6 +28,7 @@
- import java.nio.file.Paths;
- import java.util.List;
- import java.util.Map;
-+import java.util.UUID;
- import java.util.concurrent.TimeUnit;
+@@ -28,7 +28,6 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.TestingHelpers.printedTable;
+ import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.assertj.core.api.Fail.fail;
  
- import org.elasticsearch.common.settings.Settings;
-@@ -75,20 +76,28 @@ public void prepare() throws Exception {
-                 .build();
-         e = SQLExecutor.of(clusterService)
-                 .addServer("pq", "parquet", "crate", options)
--                .addForeignTable(
--                        """
--                        create foreign table doc.taxi
--                        (passenger_count bigint,
--                        car_sensor object(strict) as (
--                            engine_temp int,
--                            outdoor_temp object(strict) as (
--                                unit text,
--                                value int
--                            )
--                        ),
--                        car_sensor_json_ignored_policy object(ignored),
--                        car_sensor_json object
--            ) server pq""");
-+                .addForeignTable("""
-+                create foreign table doc.taxi
-+                (trip_distance double, passenger_count bigint,
-+                big_car boolean, trip_type text,
-+                car_id uuid, car_sensor_json object,
-+                car_sensor_json_ignored_policy object(ignored),
-+                car_sensor object(strict) as (
-+                    engine_temp int,
-+                    outdoor_temp object(strict) as (
-+                        unit text,
-+                        value int
-+                    )
-+                ),
-+                car_sensor_mixed_objects object(strict) as (
-+                    engine_temp int,
-+                    outdoor_temp object
-+                ),
-+                tire_health array(integer), tpep_pickup_datetime timestamp without time zone,
-+                taxi_start date, taxi_start_shift timestamp with time zone,
-+                steering_wheel_count smallint, total_amount_earned decimal(18,3),
-+                bstr bit, ip_address ip, ip_address_long ip, car_weight float) server pq;
-+                """);
+@@ -46,7 +45,7 @@
  
+ public class UpdateIntegrationTest extends IntegTestCase {
  
-         foreignTable = e.resolveTableInfo("doc.taxi");
-@@ -126,6 +135,45 @@ public void test_evaluates_references() throws Exception {
+-    private Setup setup = new Setup(sqlExecutor);
++    private final Setup setup = new Setup(sqlExecutor);
+ 
+     @Test
+     public void testUpdate() throws Exception {
+@@ -1293,6 +1292,7 @@ b int default round(random() * 10),
+     public void test_can_assign_object_containing_default_sub_columns_to_null() {
+         execute("""
+             create table t (
++                id int primary key,
+                 a int default -1,
+                 b int default round(random() * 10),
+                 i int,
+@@ -1309,23 +1309,36 @@ b int default round(random() * 10),
+                 c int
+             )
+             """);
+-        execute("insert into t values (1, 2, 3, {a=4, b=5, i=6, o={a=7, b=8, i=9}}, 10)");
++        execute("insert into t values (1, 1, 2, 3, {a=4, b=5, i=6, o={a=7, b=8, i=9}}, 10)");
++        execute("insert into t (id, o, c) values (2, null, 20), (3, {a=null, b=null, i=6, o={a=null, b=null, i=9}}, 30)");
+         execute("refresh table t");
+-        execute("select * from t");
+-        assertThat(response).hasRows("1| 2| 3| {a=4, b=5, i=6, o={a=7, b=8, i=9}}| 10");
++        execute("select id, a, b, i, o, c from t where id = 1");
++        assertThat(response).hasRows("1| 1| 2| 3| {a=4, b=5, i=6, o={a=7, b=8, i=9}}| 10");
+ 
+-        execute("update t set o['o']=null");
++        // Updating an unrelated column must keep NULL objects and NULL default sub-columns as NULL
++        execute("update t set c = c + 1 where id = 2");
++        assertThat(response).hasRowCount(1);
++        execute("update t set c = c + 1 where id > 2");
++        assertThat(response).hasRowCount(1);
+         execute("refresh table t");
+-        execute("select o['o']['a'], o['o']['b'], o['o']['i'] from t");
++        execute("select id, o, c from t where id > 1 order by id");
++        assertThat(response).hasRows(
++            "2| NULL| 21",
++            "3| {a=NULL, b=NULL, i=6, o={a=NULL, b=NULL, i=9}}| 31"
++        );
++
++        execute("update t set o['o']=null where id = 1");
++        execute("refresh table t");
++        execute("select o['o']['a'], o['o']['b'], o['o']['i'] from t where id = 1");
+         assertThat(response).hasRows("NULL| NULL| NULL");
+-        execute("select a, b, i, o['a'], o['b'], o['i'] from t");
++        execute("select a, b, i, o['a'], o['b'], o['i'] from t where id = 1");
+         assertThat(response).hasRows("1| 2| 3| 4| 5| 6"); // unchanged
+ 
+-        execute("update t set o=null");
++        execute("update t set o=null where id = 1");
+         execute("refresh table t");
+-        execute("select o['a'], o['b'], o['i'], o['o']['a'], o['o']['b'], o['o']['i'] from t");
++        execute("select o['a'], o['b'], o['i'], o['o']['a'], o['o']['b'], o['o']['i'] from t where id = 1");
+         assertThat(response).hasRows("NULL| NULL| NULL| NULL| NULL| NULL");
+-        execute("select a, b, i from t");
++        execute("select a, b, i from t where id = 1");
+         assertThat(response).hasRows("1| 2| 3"); // unchanged
+     }
+ 
+@@ -1643,4 +1656,30 @@ public void test_update_dynamic_object_adding_column_updates_all_rows() throws E
+             "3| {x=10, y=10}"
          );
+     }
++
++    @Test
++    public void test_update_row_with_null_object_having_generated_sub_column() {
++        execute("""
++            CREATE TABLE tbl (
++                id INTEGER PRIMARY KEY,
++                v INTEGER,
++                o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
++            ) WITH (number_of_replicas = 0)
++            """);
++        execute("INSERT INTO tbl (id, v, o) VALUES (1, 1, NULL), (2, 2, NULL), (3, 1, {a=1})");
++        execute("REFRESH TABLE tbl");
++
++        execute("UPDATE tbl SET v = 3 WHERE id = 1");
++        assertThat(response).hasRowCount(1);
++        execute("UPDATE tbl SET v = 4 WHERE v = 2");
++        assertThat(response).hasRowCount(1);
++        execute("REFRESH TABLE tbl");
++
++        execute("SELECT id, v, o IS NULL, o['t'] IS NOT NULL FROM tbl ORDER BY id");
++        assertThat(response).hasRows(
++            "1| 3| true| false",
++            "2| 4| true| false",
++            "3| 1| false| true"
++        );
++    }
+ }
+```
+
+---
+
+### Incident Patch 2: `870b5721` (2026-12-02)
+**Commit Message**: Exclude dropped null valued subcolumns when reading stored objects
+
+**File**: `docs/appendices/release-notes/6.6.0.rst` (modified, +3/-0)
+```diff
+@@ -139,6 +139,9 @@ Administration and Operations
+ - Changed :ref:`ALTER USER <ref-alter-user>` to require the ``AL`` privilege
+   when setting or resetting their own :ref:`JWT properties <auth_jwt>`.
+ 
++- Improved handling of dropped null-valued object sub-columns when reading
++  their parent object.
++
+ Client interfaces
+ -----------------
+ 
+```
+
+**File**: `server/src/main/java/io/crate/expression/reference/doc/lucene/SourceParser.java` (modified, +2/-0)
+```diff
+@@ -43,6 +43,7 @@
+ import org.elasticsearch.common.xcontent.XContentParser;
+ import org.elasticsearch.common.xcontent.XContentParser.Token;
+ import org.elasticsearch.common.xcontent.XContentType;
++import org.jspecify.annotations.Nullable;
+ 
+ import io.crate.metadata.ColumnIdent;
+ import io.crate.metadata.doc.SysColumns;
+@@ -102,6 +103,7 @@ public SourceParser(UnaryOperator<String> lookupNameBySourceKey,
+         this.strictMode = strictMode;
+     }
+ 
++    @Nullable
+     public String storageIdentToDisplayIdent(String storageIdent) {
+         return this.lookupNameBySourceKey.apply(storageIdent);
+     }
+```
+
+**File**: `server/src/main/java/io/crate/types/ObjectType.java` (modified, +15/-4)
+```diff
+@@ -110,10 +110,21 @@ public ValueIndexer<Map<String, Object>> valueIndexer(RelationName table,
+         public Map<String, Object> decode(ColumnIdent column, SourceParser sourceParser, Version tableVersion, byte[] bytes) {
+             try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
+                 in.setVersion(tableVersion);
+-                return in.readMap(streamInput -> tableVersion.onOrAfter(Version.V_6_6_0) ?
+-                        sourceParser.storageIdentToDisplayIdent(streamInput.readString()) :
+-                        streamInput.readString(),
+-                    StreamInput::readGenericValue);
++                Map<String, Object> storedValues = in.readMap(
++                    StreamInput::readString,
++                    StreamInput::readGenericValue
++                );
++                if (tableVersion.before(Version.V_6_6_0)) {
++                    return storedValues;
++                }
++                Map<String, Object> values = HashMap.newHashMap(storedValues.size());
++                for (var entry : storedValues.entrySet()) {
++                    String displayName = sourceParser.storageIdentToDisplayIdent(entry.getKey());
++                    if (displayName != null) {
++                        values.put(displayName, entry.getValue());
++                    }
++                }
++                return values;
+             } catch (IOException e) {
+                 throw new UncheckedIOException(e);
+             }
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/AlterTableIntegrationTest.java` (modified, +20/-0)
+```diff
+@@ -136,6 +136,26 @@ public void test_alter_table_drop_leaf_subcolumn() {
+             .hasMessageContaining("Column o['oo']['b'] unknown");
      }
  
 +    @Test
-+    public void test_handles_unprojected_filter() throws Exception {
-+        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
-+            List.of(e.asSymbol("passenger_count")),
-+            e.asSymbol("trip_distance < 1")).get();
-+        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-+        assertThat(rows).containsExactly(
-+            new Object[]{1L},
-+            new Object[]{0L}
-+        );
-+    }
++    public void test_drop_null_valued_subcolumns_from_stored_object() {
++        execute("create table t (id int primary key, o object as (a int, b int, c int)) "
++            + "with (number_of_replicas = 0)");
++        execute("insert into t (id, o) values (1, {a=null, b=null, c=null})");
++        execute("refresh table t");
 +
-+    @Test
-+    public void test_simple_and_filter_bigint() throws Exception {
-+        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
-+            List.of(e.asSymbol("car_id"), e.asSymbol("passenger_count")),
-+            e.asSymbol("passenger_count > 3 and passenger_count < 5")).get();
-+        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-+        assertThat(rows).containsExactly(new Object[]{UUID.fromString("387e67ad-9156-4b16-bf8e-f33dbd9fd68d"), 4L});
-+    }
++        execute("alter table t drop column o['a'], drop column o['b']");
 +
-+    @Test
-+    public void test_simple_and_filter_int() throws Exception {
-+        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
-+            List.of(e.asSymbol("car_sensor")),
-+            e.asSymbol("car_sensor['engine_temp'] != 50")).get();
-+        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-+        assertThat(rows).isEmpty();
-+    }
++        execute("select o from t");
++        assertThat(response).hasRows("{c=NULL}");
 +
-+    @Test
-+    public void test_mixed_and_or_filter() throws Exception {
-+        BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
-+            List.of(e.asSymbol("car_id"), e.asSymbol("passenger_count")),
-+            e.asSymbol("passenger_count = 10 or passenger_count = 4")).get();
-+        List<Object[]> rows = it.toList(Row::materialize).get(10, TimeUnit.SECONDS);
-+        assertThat(rows).containsExactly(new Object[]{UUID.fromString("387e67ad-9156-4b16-bf8e-f33dbd9fd68d"), 4L});
++        execute("alter table t add column o['a'] int");
++        execute("insert into t (id, o) values (2, {a=null, b=null})");
++        execute("refresh table t");
++
++        execute("select id, o from t order by id");
++        assertThat(response).hasRows("1| {c=NULL}", "2| {a=NULL, b=NULL}");
 +    }
 +
      @Test
-     public void test_projects_nested_field_from_object_type_strict_policy() throws Exception {
-         BatchIterator<Row> it = fdw.getIterator(role, server, foreignTable, txnCtx,
+     public void test_alter_table_drop_leaf_subcolumn_with_parent_object_array() {
+         // Use same names for sub-cols at different level of nesting
+```
+
+---
+
+### Incident Patch 3: `da374167` (2026-11-25)
+**Commit Message**: Use column OIDs as storage keys for null-valued subcolumns
+
+Display names instead of OIDs used as storage keys broke null-valued
+subcolumns after column renames.
+
+Use column OIDs for known subcolumns and `_u_<column_name>` for unknown
+subcolumns. This ensures a one-to-one mapping between storage keys and
+display names. Also, OID based storage keys for known subcolumns enable
+null-valued subcolumn renames.
+
+Enable the new storage format only for tables created on 6.6.0 or later.
+
+Fixes https://github.com/crate/crate/issues/20653
+
+**File**: `docs/appendices/release-notes/6.6.0.rst` (modified, +5/-0)
+```diff
+@@ -57,6 +57,11 @@ Changes
+ SQL Statements
+ --------------
+ 
++- Improved :ref:`RENAME COLUMN <sql-alter-table-rename-column>` to preserve
++  null-valued object sub-columns when they are renamed. This applies to tables
++  created on CrateDB 6.6.0 or later. Tables created on earlier versions retain
++  the old name for null-valued sub-columns after a rename.
++
+ SQL Standard and PostgreSQL Compatibility
+ -----------------------------------------
+ 
+```
+
+**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +24/-8)
+```diff
+@@ -127,14 +127,29 @@ public void indexValue(Map<String, Object> value, IndexDocumentBuilder docBuilde
+             String k = entry.getKey();
+             Object v = entry.getValue();
+             try {
+-                if (children.containsKey(k) == false) {
+-                    translogWriter.writeFieldName(this.unknownColumnPrefix + k);
+-                    translogWriter.writeValue(v);
+-                    columnsToStore.put(k, v);
+-                } else if (v == null) {
+-                    translogWriter.writeFieldName(k);
+-                    translogWriter.writeValue(null);
+-                    columnsToStore.put(k, null);
++                if (docBuilder.getTableVersionCreated().onOrAfter(Version.V_6_6_0)) {
++                    Child child = children.get(k);
++                    if (child == null) {
++                        String storageIdentFoUnknownCol = this.unknownColumnPrefix + k;
++                        translogWriter.writeFieldName(storageIdentFoUnknownCol);
++                        translogWriter.writeValue(v);
++                        columnsToStore.put(storageIdentFoUnknownCol, v);
++                    } else if (v == null) {
++                        String childName = child.reference.storageIdentLeafName();
++                        translogWriter.writeFieldName(childName);
++                        translogWriter.writeValue(null);
++                        columnsToStore.put(childName, null);
++                    }
++                } else {
++                    if (children.containsKey(k) == false) {
++                        translogWriter.writeFieldName(this.unknownColumnPrefix + k);
++                        translogWriter.writeValue(v);
++                        columnsToStore.put(k, v);
++                    } else if (v == null) {
++                        translogWriter.writeFieldName(k);
++                        translogWriter.writeValue(null);
++                        columnsToStore.put(k, null);
++                    }
+                 }
+             } catch (IOException e) {
+                 throw new UncheckedIOException(e);
+@@ -161,6 +176,7 @@ public void indexValue(Map<String, Object> value, IndexDocumentBuilder docBuilde
+         translogWriter.endObject();
+     }
+ 
++    // All keys in 'v' must be in storage key format
+     public static BytesReference toBytes(Map<String, Object> v, Version version) {
+         try (BytesStreamOutput out = new BytesStreamOutput()) {
+             out.setVersion(version);
+```
+
+**File**: `server/src/main/java/io/crate/expression/reference/doc/lucene/SourceParser.java` (modified, +4/-0)
+```diff
+@@ -102,6 +102,10 @@ public SourceParser(UnaryOperator<String> lookupNameBySourceKey,
+         this.strictMode = strictMode;
+     }
+ 
++    public String storageIdentToDisplayIdent(String storageIdent) {
++        return this.lookupNameBySourceKey.apply(storageIdent);
++    }
++
+     public void register(ColumnIdent docColumn, DataType<?> type) {
+         assert docColumn.name().equals(SysColumns.DOC.name()) && docColumn.path().size() > 0
+             : "All columns registered for sourceParser must start with _doc";
+```
+
+**File**: `server/src/main/java/io/crate/types/ObjectType.java` (modified, +4/-1)
+```diff
+@@ -110,7 +110,10 @@ public ValueIndexer<Map<String, Object>> valueIndexer(RelationName table,
+         public Map<String, Object> decode(ColumnIdent column, SourceParser sourceParser, Version tableVersion, byte[] bytes) {
+             try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
+                 in.setVersion(tableVersion);
+-                return in.readMap(StreamInput::readString, StreamInput::readGenericValue);
++                return in.readMap(streamInput -> tableVersion.onOrAfter(Version.V_6_6_0) ?
++                        sourceParser.storageIdentToDisplayIdent(streamInput.readString()) :
++                        streamInput.readString(),
++                    StreamInput::readGenericValue);
+             } catch (IOException e) {
+                 throw new UncheckedIOException(e);
+             }
+```
+
+**File**: `server/src/test/java/io/crate/execution/dml/IndexerTest.java` (modified, +2/-3)
+```diff
+@@ -1589,10 +1589,9 @@ o object as (a int, b int as o['a']+1, c int)
+         ParsedDocument parsedDocument = indexer.index(item(MapBuilder.newMapBuilder().put("a", null).put("c", 1).map()));
+         assertThat(source(parsedDocument, table)).isEqualTo("{\"o\":{\"a\":null,\"b\":null,\"c\":1}}");
+ 
+-        // notice null valued sub-columns and non-null sub-columns are persisted differently
+         Map<String, Object> storedValue = new HashMap<>();
+-        storedValue.put("a", null);
+-        storedValue.put("b", null);
++        storedValue.put("2", null); // "2" is the oid for 'a'
++        storedValue.put("3", null); // "3" is the oid for 'b'
+         assertThat(parsedDocument.doc().getField("1").binaryValue()) // "1" is the oid for 'o'
+             .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.CURRENT).toBytesRef());
+         assertThat(parsedDocument.doc().getField("4").numericValue()).isEqualTo(1); // "4" is the oid for 'c'
+```
+
+**File**: `server/src/test/java/io/crate/execution/dml/MixedVersionStorageTest.java` (modified, +53/-0)
+```diff
+@@ -27,6 +27,7 @@
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.concurrent.atomic.AtomicLong;
+ 
+ import org.elasticsearch.Version;
+ import org.junit.Test;
+@@ -38,6 +39,58 @@
+ 
+ public class MixedVersionStorageTest extends CrateDummyClusterServiceUnitTest {
+ 
++    @Test
++    public void test_object_storage_format_from_6_6() throws Exception {
++        var oid = new AtomicLong();
++        var builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.V_6_6_0,
++            "create table t (o object(ignored) as (a int))",
++            oid::incrementAndGet
++        );
++        Map<String, Object> value = new HashMap<>();
++        value.put("a", null);
++        value.put("unknown", 20);
++        var parsedDocument = builder.indexValuesAndGetDocument(List.of("o"), value);
++        Map<String, Object> storedValue = new HashMap<>();
++        storedValue.put("2", null); // OID of o['a']
++        storedValue.put("_u_unknown", 20);
++        assertThat(parsedDocument.doc().getField("1").binaryValue())
++            .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.V_6_6_0).toBytesRef());
++
++        try (var tester = builder.build()) {
++            assertThat(tester.runQuery("o", "true")).isEqualTo(List.of(value));
++            IndexerTest.assertTranslogParses(parsedDocument, tester.tableInfo(), Version.V_6_6_0);
++        }
++    }
++
++    @Test
++    public void test_object_storage_format_before_6_6() throws Exception {
++        var oid = new AtomicLong();
++        var builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.V_5_10_0,
++            "create table t (o object(ignored) as (a int))",
++            oid::incrementAndGet
++        );
++        Map<String, Object> value = new HashMap<>();
++        value.put("a", null);
++        value.put("unknown", 20);
++        var parsedDocument = builder.indexValuesAndGetDocument(List.of("o"), value);
++        Map<String, Object> storedValue = new HashMap<>();
++        storedValue.put("a", null);
++        storedValue.put("unknown", 20);
++        assertThat(parsedDocument.doc().getField("1").binaryValue())
++            .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.V_5_10_0).toBytesRef());
++
++        try (var tester = builder.build()) {
++            assertThat(tester.runQuery("o", "true")).isEqualTo(List.of(value));
++            IndexerTest.assertTranslogParses(parsedDocument, tester.tableInfo(), Version.V_5_10_0);
++        }
++    }
++
+     @Test
+     public void test_reading_5_9_tables_with_raw() throws Exception {
+ 
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/AlterTableIntegrationTest.java` (modified, +25/-0)
+```diff
+@@ -345,6 +345,31 @@ CONSTRAINT c_1 CHECK("o2"['a22'] < ("a2" + "c"))
+         assertThat(response).hasRows("a2", "o2", "o2['a22']", "o2['b']", "c");
+     }
+ 
++    // https://github.com/crate/crate/issues/20653
++    @Test
++    public void test_rename_null_valued_object_subcolumn() {
++        execute("create table t (id int, o object as (x int))");
++        execute("insert into t values (1, {x=1}), (2, {x=null})");
++        execute("refresh table t");
++
++        execute("alter table t rename column o['x'] to o['z']");
++
++        execute("select id, o from t order by id");
++        assertThat(response).hasRows("1| {z=1}", "2| {z=NULL}");
++    }
++
++    @Test
++    public void test_rename_nested_null_valued_object_subcolumn() {
++        execute("create table t (id int, o object as (a object as (b int)))");
++        execute("insert into t values (1, {a={b=1}}), (2, {a={b=null}})");
++        execute("refresh table t");
++
++        execute("alter table t rename column o['a']['b'] to o['a']['c']");
++
++        execute("select id, o from t order by id");
++        assertThat(response).hasRows("1| {a={c=1}}", "2| {a={c=NULL}}");
++    }
++
+     @Test
+     public void test_add_sub_column_to_ignored_parent_if_table_is_not_empty_logs_warning() throws Exception {
+         execute("CREATE TABLE t1 (obj object(ignored))");
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +1/-1)
+```diff
+@@ -499,7 +499,7 @@ public void test_add_sub_column_with_numeric_name_into_ignored_object() {
+         execute("refresh table t");
+         execute("SELECT _raw FROM t");
+         assertThat(response).hasRows(
+-            "{\"1\":\"[1 1 32 1 0 0 0 2]\",\"2\":1}"
++            "{\"1\":\"[1 4 5f 75 5f 32 1 0 0 0 2]\",\"2\":1}"
+         );
+ 
+         execute("SELECT * FROM t");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20751** (2026-12-02): Convert DocIdAndVersion and DocIdAndSeqNo to records (@mfussenegger)
-- **PR #20750** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (backport #20748) (@mergify[bot])
-- **PR #20748** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (@mfussenegger)
-- **PR #20747** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (backport #20741) (@mergify[bot])
-- **PR #20745** (2026-12-01): Add parquet_metadata table function (@mfussenegger)
-- **PR #20744** (2026-12-01): Fix hash-join for outer joins with conditions on one side only (backport #20740) (@mergify[bot])
+- **PR #20774** (2026-12-03): Fix inserting arrays into undefined object sub-columns (backport #20714) (@mergify[bot])
+- **PR #20764** (2026-12-03): Fix NPE on UPDATE when OBJECT with generated sub-col is NULL (backport #20763) (@mergify[bot])
+- **PR #20763** (2026-12-03): Fix NPE on UPDATE when OBJECT with generated sub-col is NULL (@matriv)
+- **PR #20762** (2026-12-03): Fix Maps.removeByPath (backport #20760) (@mergify[bot])
+- **PR #20761** (2026-12-03): Fix: missing rows when filtering on OBJECT CLUSTERED BY col (backport #20759) (@mergify[bot])
+- **PR #20760** (2026-12-03): Fix Maps.removeByPath (@matriv)
 
 ---
 
@@ -1121,40 +1152,42 @@ logic in `supportsQueryPushdown`. This tells the op
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add initial predicate pushdown support to parquet fdw
+## X. NPE on UPDATE when OBJECT with generated sub-col is NULL
 
 **RULE**:
-When implementing operations in `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `985bbd9c`: Add initial predicate pushdown support to parquet fdw. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ce140e9`: NPE on UPDATE when OBJECT with generated sub-col is NULL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `extensions/parquet/src/main/java/io/crate/parquet/ParquetBatchIterator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.jspecify.annotations.Nullable;
 
-import dev.hardwood.reader.FilterPredicate;
-    @Nullable private final FilterPredicate predicates;
-    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns, @Nullable FilterPredicate predicates) {
-        this.predicates = predicates;
-            if (predicates != null) {
-                builder.filter(predicates);
-            }
+- Fixed an issue that caused ``UPDATE`` statements to fail with a
+  ``NullPointerException`` on rows where an ``OBJECT`` column with a generated
+  sub-column is ``NULL``, e.g.::
+
+      CREATE TABLE t (
+        id INTEGER PRIMARY KEY,
+        v INTEGER,
+        o OBJECT AS (t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
+      );
+      INSERT INTO t (id, v, o) VALUES (1, 1, NULL);
+      UPDATE t SET v = 2 WHERE id = 1;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-
-    public ParquetBatchIterator(List<InputFile> inputFiles, List<Reference> columns) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `985bbd9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ce140e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

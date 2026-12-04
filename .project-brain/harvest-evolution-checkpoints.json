@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T05:15:58.909Z",
+  "last_updated": "2026-12-04T05:25:49.067Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-04T00:44:22.243Z",
+      "processed_at": "2026-12-04T05:25:48.083Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -903,7 +903,7 @@
       "staged_for_review": 1
     },
     "hf-nousresearch-arete-27b-learnings.md": {
-      "processed_at": "2026-11-29T09:18:10.484Z",
+      "processed_at": "2026-12-04T05:25:45.748Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2598,7 +2598,7 @@
       "staged_for_review": 0
     },
     "react-metro-learnings.md": {
-      "processed_at": "2026-12-01T22:42:13.823Z",
+      "processed_at": "2026-12-04T05:25:46.343Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7554,
+  "total_dossiers_evaluated": 7557,
   "total_canonical_promoted": 708,
-  "total_staged_for_review": 5703
+  "total_staged_for_review": 5705
 }

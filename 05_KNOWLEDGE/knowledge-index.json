@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T05:15:58.698Z",
+  "last_updated": "2026-12-04T05:25:48.861Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30197,
+  "total_items": 30204,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "3ba2d513",
-      "content_hash": "60474ffd516ab1e2b0a294a74478ef211cc337c87c7154ca3120cfd42c7fc822",
+      "source_version": "7659e7e1",
+      "content_hash": "16d5ccdf0aec21d25a1ec7c49353b3d3d1e9c32383f3acfec3571f5f1f94d08e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T00:44:14.701Z"
+      "persisted_at": "2026-12-04T05:25:40.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "3ba2d513",
-      "content_hash": "39c34af90e5a0461d15326028f3902d0ed1a964e4a2623f79dca20ea70d536b1",
+      "source_version": "7659e7e1",
+      "content_hash": "ae4f9abc9c2fb7c58995d9089373695b04644a0467f561ea9d2fb7f04e4c53d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:44:14.906Z"
+      "persisted_at": "2026-12-04T05:25:41.065Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1c5fee227631ec04a666bf20c78666d43f2f9928eee30ef77c8f2b896d8f7b1",
+      "content_hash": "bf60b0cd4e595e88b9df2a7e03769aabe9515d47ed34730069ffd3f598c6fa2a",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T00:44:22.750Z"
+      "persisted_at": "2026-12-04T05:25:48.617Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "23587f58241ccd63a38b6fa4d89a2041ac36a174e267a23cda2e094bfd65dcff",
+      "content_hash": "3f3be36ea4fa391d188147b446e3795a23419d849737ae4aa00caae63ba161ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:44:22.958Z"
+      "persisted_at": "2026-12-04T05:25:48.861Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214752,8 +214752,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "3ba2d513",
-      "content_hash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
+      "source_version": "7659e7e1",
+      "content_hash": "e50527b3b334c68793d3f44a6e7f27ad733a2ee02701a67f092774a705c73ccd",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214986,6 +214986,11 @@
           "number": 12138,
           "title": "loadbalancer/healthserver: bound HealthCheckNodePort server timeouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12178,
+          "title": "fix mirroring failures to TLS-only backends",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214993,7 +214998,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:44:13.932Z",
+      "verified_at": "2026-12-04T05:25:39.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220966,8 +220971,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "985bbd9c",
-      "content_hash": "9a400764714d90198fce40e52db18686de870c82e75d5130137ae21781e34f54",
+      "source_version": "870b5721",
+      "content_hash": "e9f45a9796ecf42b7907fd5c0d03bcc0b2aa12349fe0f9b9c871c185e6e51b15",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -221040,6 +221045,11 @@
           "number": 11950,
           "title": "Add initial predicate pushdown support to parquet fdw",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12179,
+          "title": "NPE on UPDATE when OBJECT with generated sub-col is NULL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221047,7 +221057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T08:21:27.424Z",
+      "verified_at": "2026-12-04T05:25:41.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221101,10 +221111,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "985bbd9c",
-      "content_hash": "475de7c92e9a15b2ad97751f01285ea1b08f2e52f5c22ef7d609ef5d41acb88e",
+      "source_version": "870b5721",
+      "content_hash": "ea814e108dc304dc68816078553aa5df0c34f1603a6459a0fd45b6b76368f64e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:21:28.857Z"
+      "persisted_at": "2026-12-04T05:25:42.819Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -235636,8 +235646,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "6ac4534f",
-      "content_hash": "03d3d8cade775cbe8f2ea7bac535ffebfc466d6f989b53805710c21a29e4ccda",
+      "source_version": "df6fb237",
+      "content_hash": "d24c7b8bce00470ec2826b3dc7ba71106a65dc3a78d603f8801145ebb22c069a",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -235685,6 +235695,11 @@
           "number": 11650,
           "title": "Fix hierarchicalLookup through symlinks above the project root",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12177,
+          "title": "Make WorkerFarm-cpuTime-test robust to CPU contention",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235692,7 +235707,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:42:05.813Z",
+      "verified_at": "2026-12-04T05:25:33.562Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235734,10 +235749,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "6ac4534f",
-      "content_hash": "b3bb050726b8b08926e2279802169f5ada1d82e361279287cb08499efa907018",
+      "source_version": "df6fb237",
+      "content_hash": "60458813eaa53b67bbbadce6a51a70170e931620f82798dc6eebc69c8a21dc3f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T22:42:06.888Z"
+      "persisted_at": "2026-12-04T05:25:34.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -235746,10 +235761,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "6ac4534f",
-      "content_hash": "389f9ead2dcc86b3a782e958c3544d32b42df61f74932bf052230b3a02b5abc7",
+      "source_version": "df6fb237",
+      "content_hash": "0b36dc5d02ace1e20ce700353249d9f66314485e2e146abc6952eed9a62d8a7d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:42:07.205Z"
+      "persisted_at": "2026-12-04T05:25:34.626Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -235848,9 +235863,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "84e55703df17c6e90eca21bb25a4047ba6427df514b731017f98e9e25410360c",
+      "content_hash": "22eebdc211cac1fe5c96e3a5804bb539684141627a3d7af918ad8801d087325b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T22:42:17.180Z"
+      "persisted_at": "2026-12-04T05:25:47.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -235860,9 +235875,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "197e25207ba0e6a918dccb820ab14ed7ec4459e9ee3dcbdff8936816d8b363d1",
+      "content_hash": "23c4f9424cf06ae2206803ef8bdd144a395e69d8c0b9f23fde1a759ae25a6dfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:42:17.504Z"
+      "persisted_at": "2026-12-04T05:25:47.850Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -271548,10 +271563,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "985bbd9c",
-      "content_hash": "2c51906da2925817ab9de3b4e1ac67c983ceead9684b21d0432449f9fd5265f6",
+      "source_version": "870b5721",
+      "content_hash": "79cdc5556bf3adb255ac2fd69c2a77b9e4471569bfcad1eca77054682183d839",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:21:28.544Z"
+      "persisted_at": "2026-12-04T05:25:42.584Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -273582,7 +273597,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "85c6e312b82cd4f616e8f951de8eb58fd71141443703095b7668cee0264f1144",
+      "content_hash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
       "dossier_path": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "promoted_rules": [],
@@ -273591,7 +273606,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T09:17:57.407Z",
+      "verified_at": "2026-12-04T05:25:26.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273608,9 +273623,9 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "repository": "NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "8a96b84f0416ea1a66c3c60956bb6785d82841fea753de3be4fa45c21681bd69",
+      "content_hash": "a02bc8120ca5f5729c8ae931f4f78336b6fb77e2125bc5f86958a966dba36765",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T09:17:58.298Z"
+      "persisted_at": "2026-12-04T05:25:27.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -273620,9 +273635,9 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "repository": "hf-nousresearch-arete-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1946eda41aefa9684d0c0b0852d4bfaa46f46ce7ce3089a24eaf7f243df04fe1",
+      "content_hash": "da91954e598333be6727414c1e1c13312cd891050b7bed5a467af3251903f472",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T09:18:10.831Z"
+      "persisted_at": "2026-12-04T05:25:46.063Z"
     },
     "learn-huggingface-prunaai-p-h3-image": {
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -418277,6 +418292,96 @@
       "content_hash": "ac4fd56f0bc050f44df382cabc6c57d162b899ebfc4d9206537df8043563c327",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T05:06:08.253Z"
+    },
+    "rule-12177": {
+      "learning_id": "rule-12177",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12177,
+      "title": "Make WorkerFarm-cpuTime-test robust to CPU contention",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "df6fb237",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:25:33.562Z"
+    },
+    "candidate_directive-make-workerfarm-cputime-test-robust-to-cpu-contention": {
+      "item_id": "candidate_directive-make-workerfarm-cputime-test-robust-to-cpu-contention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ITIN-make-workerfarm-cputime-test-robust-to-cpu-contention.md",
+      "title": "Make WorkerFarm-cpuTime-test robust to CPU contention",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d9b971b358e90c64f3e853135ecd1e2dab7e7ea6a97f27eb944dc4c803ad832",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:25:47.376Z"
+    },
+    "rule-12178": {
+      "learning_id": "rule-12178",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12178,
+      "title": "fix mirroring failures to TLS-only backends",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "7659e7e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:25:39.982Z"
+    },
+    "candidate_directive-fix-mirroring-failures-to-tls-only-backends": {
+      "item_id": "candidate_directive-fix-mirroring-failures-to-tls-only-backends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IO9D-fix-mirroring-failures-to-tls-only-backends.md",
+      "title": "fix mirroring failures to TLS-only backends",
+      "repository": "cilium/cilium",
+      "source_version": "7659e7e1",
+      "content_hash": "58a3ec2b48f88fd5ddef9d6dc1abb000302f6973bd3ab23361083107732c31cd",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T05:25:40.566Z"
+    },
+    "rule-12179": {
+      "learning_id": "rule-12179",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12179,
+      "title": "NPE on UPDATE when OBJECT with generated sub-col is NULL",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "870b5721",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:25:41.764Z"
+    },
+    "candidate_directive-npe-on-update-when-object-with-generated-sub-col-is-null": {
+      "item_id": "candidate_directive-npe-on-update-when-object-with-generated-sub-col-is-null",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPMR-npe-on-update-when-object-with-generated-sub-col-is-null.md",
+      "title": "NPE on UPDATE when OBJECT with generated sub-col is NULL",
+      "repository": "crate/crate",
+      "source_version": "870b5721",
+      "content_hash": "bf83ed163f79c50f3a204389e5ad8150ee8e5cabf01c938ada941788e449a251",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T05:25:42.340Z"
+    },
+    "candidate_directive-gateway-api-fix-mirroring-failures-to-tls-only-backends": {
+      "item_id": "candidate_directive-gateway-api-fix-mirroring-failures-to-tls-only-backends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IUAJ-gateway-api-fix-mirroring-failures-to-tls-only-backends.md",
+      "title": "gateway-api: fix mirroring failures to TLS-only backends",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58d60df0e5651b34a053fe3239f239bfe23ea215ca5e1093410dc07ef09c62ad",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T05:25:48.383Z"
     }
   },
   "ai-builder-brain": {
