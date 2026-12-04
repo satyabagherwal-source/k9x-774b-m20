@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:03:43.231Z",
+  "last_updated": "2026-12-04T03:13:43.332Z",
   "total_records": 3286,
   "domains": {
     "A": {
@@ -10019,8 +10019,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c98bfc01fd2f178ab4cbca87b78574e1ce9993022b79a35011f80942678775f3",
-      "created_at": "2026-12-04T02:43:19.194Z"
+      "content_hash": "069d193019d340fea730569afe7b0535086cd3d0f2db544296b00e482fa91e1a",
+      "created_at": "2026-12-04T03:13:43.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25607,8 +25607,8 @@
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "repository": "SeaQL/sea-orm",
-      "content_hash": "dddf8d6624f4480b6909ef3cc0950ff3e7968428bd6d48261178ebde577e93f3",
-      "created_at": "2026-11-17T18:42:50.446Z"
+      "content_hash": "03e9aa2644e0c7890bdcce9061e04bc83754745836bc548424976f7a2edd0b72",
+      "created_at": "2026-12-04T03:13:37.411Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants",
@@ -25616,8 +25616,8 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-learnings-architecture-intelligence-seaql-sea-orm-learnings-core-i.md",
       "repository": "seaql-sea-orm-learnings",
-      "content_hash": "f0b04c6eeaaed2bcb9650a754997ca3b6faa6aaddab044591bbd22940deb0c9c",
-      "created_at": "2026-11-16T18:27:24.124Z"
+      "content_hash": "ae7bdcf0cf186b48e2a41b3b2abd50f7362a6e4f2caf1fe6efd75f2ac51479e9",
+      "created_at": "2026-12-04T03:13:42.253Z"
     },
     "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants",
@@ -27530,8 +27530,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "96f86837cdb3ae422fc6d8603b535f57d9948837177aa3d07e140b90afb2d3aa",
-      "created_at": "2026-11-29T06:32:22.677Z"
+      "content_hash": "c829ccafea23900b7091c8210c52987673c1ba2bdedc98c2646cc9c5cd23edb7",
+      "created_at": "2026-12-04T03:13:23.326Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -27566,8 +27566,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "6a5a77c9645856b3d382900142d630da0677f65701e69217d3528a7dca4ba26e",
-      "created_at": "2026-11-29T06:32:34.230Z"
+      "content_hash": "159b4cf3ada2c1b09df29bc8935e82d4f0179703d910f5c6e7e94846a88d4426",
+      "created_at": "2026-12-04T03:13:40.895Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:03:42.948Z",
+  "last_updated": "2026-12-04T03:13:43.092Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-PVL3",
+      "id": "CD-SZ3L",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PVL3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SZ3L-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -104129,6 +104129,35 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-74CF59-bump-version-number.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-SY9Y",
+      "directive_title": "many-to-many writes when relations share a target",
+      "source_repo": "seaql-sea-orm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SY9Y-many-to-many-writes-when-relations-share-a-target.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C7E0AA",
+      "directive_title": "many-to-many writes when relations share a target",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seaql-sea-orm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C7E0AA-many-to-many-writes-when-relations-share.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-2EC92A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2EC92A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-04"
     }
   ]

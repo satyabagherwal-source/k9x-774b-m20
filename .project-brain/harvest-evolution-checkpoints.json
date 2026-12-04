@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:03:43.753Z",
+  "last_updated": "2026-12-04T03:13:43.742Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T02:43:18.540Z",
+      "processed_at": "2026-12-04T03:13:42.716Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1228,7 +1228,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen3-embedding-0.6b-learnings.md": {
-      "processed_at": "2026-11-29T06:32:33.859Z",
+      "processed_at": "2026-12-04T03:13:40.572Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3208,7 +3208,7 @@
       "staged_for_review": 1
     },
     "seaql-sea-orm-learnings.md": {
-      "processed_at": "2026-12-01T00:25:32.375Z",
+      "processed_at": "2026-12-04T03:13:41.170Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7515,
+  "total_dossiers_evaluated": 7518,
   "total_canonical_promoted": 706,
-  "total_staged_for_review": 5677
+  "total_staged_for_review": 5679
 }

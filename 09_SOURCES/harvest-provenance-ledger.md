@@ -15960,3 +15960,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T03:02:54.667Z |
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-04T03:02:57.279Z |
 | `learn-dom-d-38037c28` | `project://hf-unsloth-qwen4-35b-a3b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | 2026-12-04T03:03:40.871Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T03:13:23.053Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `0458f849` | Multi-dimensional audit evidence | 2026-12-04T03:13:36.899Z |

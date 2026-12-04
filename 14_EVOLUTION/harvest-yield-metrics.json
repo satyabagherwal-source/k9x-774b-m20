@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:02:57.285Z",
-  "total_cycles_completed": 15095,
-  "total_learnings_persisted": 15095,
-  "total_rules_promoted": 13177,
+  "last_updated": "2026-12-04T03:13:36.905Z",
+  "total_cycles_completed": 15097,
+  "total_learnings_persisted": 15097,
+  "total_rules_promoted": 13178,
   "history": [
-    {
-      "timestamp": "2026-12-03T15:56:55.954Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T15:57:03.548Z",
-      "repository": "abue-ammar/tinycast",
-      "learningId": "learn-github-abue-ammar-tinycast",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T16:13:18.567Z",
       "repository": "mistralai/Timestral-209M",
@@ -1403,6 +1389,20 @@
       "repository": "microsoft/Mage-VL-Cowork",
       "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:13:23.059Z",
+      "repository": "Qwen/Qwen3-Embedding-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:13:36.905Z",
+      "repository": "SeaQL/sea-orm",
+      "learningId": "learn-github-seaql-sea-orm",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

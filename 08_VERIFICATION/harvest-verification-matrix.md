@@ -15927,3 +15927,5 @@
 | `CYCLE-20261204-F2RQ` | `2026-12-04T03:02:54.662Z` | `unsloth/Qwen4-35B-A3B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | Yes (`28ac92d4...`) |
 | `CYCLE-20261204-F4SA` | `2026-12-04T03:02:57.274Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`3cbc8c04...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T03:03:40.871Z` | `hf-unsloth-qwen4-35b-a3b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-38037C28` [Domain D] | Yes (`07a22b58...`) |
+| `CYCLE-20261204-SJMW` | `2026-12-04T03:13:23.048Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`527924c0...`) |
+| `CYCLE-20261204-SUBH` | `2026-12-04T03:13:36.893Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12159` | Yes (`77afd258...`) |

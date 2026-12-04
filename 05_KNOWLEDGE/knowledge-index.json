@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:03:43.505Z",
+  "last_updated": "2026-12-04T03:13:43.546Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30147,
+  "total_items": 30149,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c98bfc01fd2f178ab4cbca87b78574e1ce9993022b79a35011f80942678775f3",
+      "content_hash": "069d193019d340fea730569afe7b0535086cd3d0f2db544296b00e482fa91e1a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:43:19.194Z"
+      "persisted_at": "2026-12-04T03:13:43.332Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fc02f61c491ff1b440c885cfaf1832f2ed7f5b9dc4c13e68c0aadf2162a7095",
+      "content_hash": "80d9a98f0fef19d6aedaff420dd66ac72dd0b23480919353aacb25176ed7d4d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:43:19.444Z"
+      "persisted_at": "2026-12-04T03:13:43.546Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -269235,8 +269235,8 @@
       "slug": "seaql-sea-orm",
       "platform": "github",
       "source_url": "https://github.com/SeaQL/sea-orm",
-      "source_version": "bc259b89",
-      "content_hash": "301014022e64ddc8f4267ba0f2c3c5d9838bde020f33b7678128b70c09873412",
+      "source_version": "0458f849",
+      "content_hash": "77afd258bef8fe9ad34e456db86a79f3c51a4975448500ef87ebaf076d03bd68",
       "dossier_path": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "promoted_rules": [
@@ -269254,6 +269254,11 @@
           "number": 11472,
           "title": "Reduce future size",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12159,
+          "title": "many-to-many writes when relations share a target",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269261,7 +269266,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:25:25.776Z",
+      "verified_at": "2026-12-04T03:13:36.599Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269303,10 +269308,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "repository": "SeaQL/sea-orm",
-      "source_version": "c453c64e",
-      "content_hash": "dddf8d6624f4480b6909ef3cc0950ff3e7968428bd6d48261178ebde577e93f3",
+      "source_version": "0458f849",
+      "content_hash": "03e9aa2644e0c7890bdcce9061e04bc83754745836bc548424976f7a2edd0b72",
       "domain_letter": "G",
-      "persisted_at": "2026-11-17T18:42:50.446Z"
+      "persisted_at": "2026-12-04T03:13:37.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm",
@@ -269315,10 +269320,10 @@
       "relative_path": "08_VERIFICATION/seaql-sea-orm-verification-protocol-empirical-defect-shield-for-seaql-sea-orm.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeaQL/sea-orm",
       "repository": "SeaQL/sea-orm",
-      "source_version": "bc259b89",
-      "content_hash": "c3f6156072c70ed363491643977562987f263387fc884315260b7e50ae9d5236",
+      "source_version": "0458f849",
+      "content_hash": "11fdb7920079de5da5298d16cb09cec7a27d88899a36a9f056ec46bb6dd8ad8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:25:27.055Z"
+      "persisted_at": "2026-12-04T03:13:37.634Z"
     },
     "rule-8772": {
       "learning_id": "rule-8772",
@@ -269366,9 +269371,9 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0b04c6eeaaed2bcb9650a754997ca3b6faa6aaddab044591bbd22940deb0c9c",
+      "content_hash": "ae7bdcf0cf186b48e2a41b3b2abd50f7362a6e4f2caf1fe6efd75f2ac51479e9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-16T18:27:24.124Z"
+      "persisted_at": "2026-12-04T03:13:42.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings",
@@ -269378,9 +269383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seaql-sea-orm-learnings",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "55926cda2271968f8ccf2e9e83d79d6b32839ac906123a1211d6e489aa904209",
+      "content_hash": "2d6b9f1dcb4a355cefc2defb517b4551b5f620c63ba8722f0ef036b618277ddd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:25:33.756Z"
+      "persisted_at": "2026-12-04T03:13:42.492Z"
     },
     "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer": {
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
@@ -280467,7 +280472,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
+      "content_hash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -280476,7 +280481,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:32:21.962Z",
+      "verified_at": "2026-12-04T03:13:22.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280493,9 +280498,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "96f86837cdb3ae422fc6d8603b535f57d9948837177aa3d07e140b90afb2d3aa",
+      "content_hash": "c829ccafea23900b7091c8210c52987673c1ba2bdedc98c2646cc9c5cd23edb7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:32:22.677Z"
+      "persisted_at": "2026-12-04T03:13:23.326Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -280749,9 +280754,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a5a77c9645856b3d382900142d630da0677f65701e69217d3528a7dca4ba26e",
+      "content_hash": "159b4cf3ada2c1b09df29bc8935e82d4f0179703d910f5c6e7e94846a88d4426",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:32:34.230Z"
+      "persisted_at": "2026-12-04T03:13:40.895Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -367273,13 +367278,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PVL3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZ3L-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5c59d61fee5a7ab9ab978be4a06caee2533491e460c844b7a77759dcef8195f",
+      "content_hash": "da03d56154803b3f663ba0989f93336e043ebbe4a2a079ff33684098cf07ae93",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:43:18.954Z"
+      "persisted_at": "2026-12-04T03:13:43.092Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -417551,6 +417556,32 @@
       "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
       "domain_letter": "D",
       "persisted_at": "2026-12-04T03:03:41.325Z"
+    },
+    "rule-12159": {
+      "learning_id": "rule-12159",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12159,
+      "title": "many-to-many writes when relations share a target",
+      "source_url": "https://github.com/SeaQL/sea-orm",
+      "source_version": "0458f849",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:13:36.599Z"
+    },
+    "candidate_directive-many-to-many-writes-when-relations-share-a-target": {
+      "item_id": "candidate_directive-many-to-many-writes-when-relations-share-a-target",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SY9Y-many-to-many-writes-when-relations-share-a-target.md",
+      "title": "many-to-many writes when relations share a target",
+      "repository": "seaql-sea-orm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04170a96a955a9a4a4557dd9c719c10dda74a7a5cbd4b59727ed56c194ce0306",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T03:13:42.023Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "SeaQL/sea-orm",
   "source_url": "https://github.com/SeaQL/sea-orm",
-  "source_version": "c453c64e",
+  "source_version": "0458f849",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-17T18:42:50.334Z",
+  "timestamp": "2026-12-04T03:13:37.174Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-seaql-sea-orm",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SeaQL/sea-orm](https://github.com/SeaQL/sea-orm) (Revision: `c453c64e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-17T18:42:50.334Z`  
+> **Provenance**: Harvested from [SeaQL/sea-orm](https://github.com/SeaQL/sea-orm) (Revision: `0458f849`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T03:13:37.174Z`  
 > **Learning ID**: `learn-github-seaql-sea-orm`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from SeaQL/sea-orm:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seaql-sea-orm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeaQL/sea-orm](https://github.com/SeaQL/sea-orm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T18:42:49.362Z  
+> **Harvest Timestamp**: 2026-12-04T03:13:35.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐚 A powerful relational ORM for Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9974 stars
+- **Stars / Engagement**: 10012 stars
 
 ---
 
@@ -496,11 +496,11 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3270** (2026-11-16): **Add agent review marker**
-  *Symptoms*: 
+- **Issue #3277** (2026-12-03): **Fix many-to-many writes when relations share a target**
+  *Symptoms*: Closes #3276
 
-- **Issue #3268** (2026-11-16): **docs: fix typos in comments and examples**
-  *Symptoms*: Fix typos in comments and examples:  - sea-orm-codegen: "seperate"/"doesnt" -> "separate"/"doesn't" - examples: "the the GraphQL", "for for security", and "email the the given user" -> "email to the given user"  Comment/docs only; no behavior change. 
+- **Issue #3276** (2026-12-03): **ManyToMany relations break when other relations exist for the same entity**
+  *Symptoms*: <!--  Welcome! Thank you for reporting bugs!  First of all, please star our repo. Your support is vital to the continued maintenance of SeaORM.  Want to ask a question? You can reach us via:  - Discord: https://discord.com/invite/uCPdDXzbdv - GitHub Discussions: https://github.com/SeaQL/sea-orm/discussions/new  Please make sure that you are not asking for a missing feature; a bug is incorrect behavior - either in the feature specification or implementation. Feature requests should be first raised in discussions.  Please also make sure your description is clear and precise - maintainers don't have access to your code and can't see what you have seen. Please avoid vague descriptions like "they are different" or "the program crashes" - in either case, provide exact information.  If you are certain there is a bug, please provide a reproducible example, which helps the investigator to pin-point the bug and the implementor to verify that a solution is satisfactory. Bug reports without reproducible example may be closed or dangle forever.  Finally, please search for existing issues and discussions before submission. Feel free to revive old threads if you have new information to add, but please don't ask for ETA or "+1".  -->  ## Description  I have the following simple schema: There are Posts and Users. A Post is authored by a single User. A Post is viewed by multiple Users.  ## Steps to Reproduce  <details> <summary>Example 1: Does not compile (rightfully)</summary>  ```rs use log:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -517,910 +517,600 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c453c64e` (2026-11-16)
-**Commit Message**: Make concurrent migrations safe on PostgreSQL (#3245)
+### Incident Patch 1: `0458f849` (2026-12-03)
+**Commit Message**: Fix many-to-many writes when relations share a target (#3277)
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
+@@ -13,6 +13,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
  
- - Fix compilation failures with the `proxy` feature https://github.com/SeaQL/sea-orm/pull/3220
+ - Support invoking `sea-orm-cli` as a Cargo subcommand (`cargo sea generate entity`, `cargo sea migrate`) https://github.com/SeaQL/sea-orm/pull/3187
  
-+- Fix concurrent `Migrator::up` / `Migrator::down` on PostgreSQL failing or applying a migration twice when several processes migrate the same database at once
++- Add the `via_to` model attribute to select the target relation when a many-to-many junction has multiple foreign keys to the target entity. Use `via = "junction::Relation"` to select the source relation.
++
++    For example, on the `post` model, select `post_view::Relation::ViewedPost` for the post and `post_view::Relation::Viewer` for the user:
++
++    ```rust
++    #[sea_orm(has_many, via = "post_view::ViewedPost", via_to = "Viewer")]
++    pub viewers: HasMany<super::user::Entity>,
++    ```
++
+ - Add the opt-in `feat-sqlite-transactional-migrations` feature to `sea-orm-migration` to run SQLite migrations in transactions by default
+ 
+ - Add `MigratorTrait::ignore_missing_migrations` to let an older build migrate a database that a newer one has already migrated, instead of failing on the migrations it does not know
+@@ -135,6 +144,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
+ 
+ - Fix concurrent `Migrator::up` / `Migrator::down` on PostgreSQL failing or applying a migration twice when several processes migrate the same database at once
+ 
++- Fix nested `ActiveModel` saves silently skipping many-to-many changes when another relation targets the same entity. Deleting the source record now also cleans up its junction rows. https://github.com/SeaQL/sea-orm/issues/3276
 +
  ### Compatibility Notes
  
  - Update the declared MSRV of `sea-orm-cli` to Rust 1.94, matching its existing SQLx 0.9 dependency requirement https://github.com/SeaQL/sea-orm/pull/3187
 ```
 
-**File**: `sea-orm-migration/src/migrator.rs` (modified, +7/-2)
+**File**: `sea-orm-macros/src/derives/active_model_ex.rs` (modified, +74/-37)
 ```diff
-@@ -275,6 +275,7 @@ where
- {
-     let db = manager.get_connection();
- 
-+    check_isolation_level(db).await?;
-     M::install(db).await?;
- 
-     drop_everything(db).await?;
-@@ -288,13 +289,15 @@ where
- {
-     let db = manager.get_connection();
- 
-+    check_isolation_level(db).await?;
-     M::install(db).await?;
- 
-     exec_up_with(
-         manager,
-         steps,
--        M::get_pending_migrations(db).await?,
-+        M::get_migration_with_status(db).await?,
-         M::migration_table_name(),
-+        M::ignore_missing_migrations(),
-     )
-     .await
+@@ -1,6 +1,6 @@
+ use super::active_model::ActiveModelFields;
+ use super::attributes::compound_attr;
+-use super::model_ex::infer_relation_name_from_entity;
++use super::model_ex::{infer_relation_name_from_entity, relation_variant_ident};
+ use super::util::{
+     CardinalityKind, CompoundKind, CompoundType, Junction, RelationColumns, async_body,
+     async_return_type, await_token, clone_with_mixed_site_span, consume_meta, escape_rust_keyword,
+@@ -23,6 +23,7 @@ enum RelationAttr {
+     },
+     ManyToMany {
+         junction: Junction,
++        relation_enum: Option<LitStr>,
+     },
+     ManyToManySelf {
+         junction_module: Ident,
+@@ -51,7 +52,7 @@ impl RelationAttr {
+                     ));
+                 }
+                 let junction = Junction::from_lit(via)?;
+-                if junction.relation.is_some() {
++                if junction.source_relation.is_some() {
+                     return Err(syn::Error::new(
+                         via.span(),
+                         "`self_ref` via must name a junction entity",
+@@ -137,6 +138,24 @@ impl RelationAttr {
+                     relation_enum: attrs.relation_enum.clone(),
+                 }))
+             }
++            compound_attr::SeaOrm {
++                has_many: Some(_),
++                via: Some(via),
++                via_to,
++                relation_enum,
++                ..
++            } => {
++                if compound_type.kind != CompoundKind::HasMany {
++                    return Err(syn::Error::new_spanned(
++                        field_ident,
++                        "has_many via must be paired with HasMany",
++                    ));
++                }
++                Ok(Some(Self::ManyToMany {
++                    junction: Junction::from_many_to_many(via, via_to.as_ref())?,
++                    relation_enum: relation_enum.clone(),
++                }))
++            }
+             compound_attr::SeaOrm {
+                 relation_enum: Some(_),
+                 ..
+@@ -165,21 +184,6 @@ impl RelationAttr {
+                 }
+                 Ok(Some(Self::HasMany))
+             }
+-            compound_attr::SeaOrm {
+-                has_many: Some(_),
+-                via: Some(via),
+-                ..
+-            } => {
+-                if compound_type.kind != CompoundKind::HasMany {
+-                    return Err(syn::Error::new_spanned(
+-                        field_ident,
+-                        "has_many via must be paired with HasMany",
+-                    ));
+-                }
+-                Ok(Some(Self::ManyToMany {
+-                    junction: Junction::from_lit(via)?,
+-                }))
+-            }
+             _ => Ok(None),
+         }
+     }
+@@ -640,11 +644,32 @@ impl ActiveModelActionTokens {
+                             entity: &compound_type.entity,
+                         }))
+                     }
+-                    RelationAttr::ManyToMany { junction } if is_unique_relation_target => {
++                    RelationAttr::ManyToMany {
++                        junction,
++                        relation_enum,
++                    } => {
++                        // When a named path has a generated `Related` impl, preserve
++                        // the junction target variant that impl historically selects.
++                        let use_query_variant = is_unique_relation_target
++                            && (relation_enum.is_some() || junction.source_relation.is_some());
++                        let kind = if use_query_variant
++                            || junction.source_relation.is_some()
++                            || junction.target_relation.is_some()
++                        {
++                            let target = &compound_type.entity;
++                            let query_variant = use_query_variant
++                                .then(|| relation_variant_ident(target, relation_enum.as_ref()));
++                            ManyToManyKind::ByDefinition {
++                                source: junction.source_def(),
++                                target: junction.target_def(target, query_variant.as_ref()),
++                            }
++                        } else {
++                            ManyToManyKind::ByRelatedEntity
++                        };
+                         Some(Relation::ManyToMany(ManyToManyField {
+                             ident,
+                             junction_module: &junction.module,
+-                            kind: ManyToManyKind::Standard,
++                            kind,
+                         }))
+                     }
+                     RelationAttr::ManyToManySelf {
+@@ -1291,8 +1316,14 @@ impl HasManySelfField<'_> {
  }
-@@ -305,13 +308,15 @@ where
- {
-     let db = manager.get_connection();
  
-+    check_isolation_level(db).await?;
-     M::install(db).await?;
- 
-     exec_down_with(
-         manager,
-         steps,
--        M::get_applied_migrations(db).await?,
-+        M::get_migration_with_status(db).await?,
-         M::migration_table_name(),
-+        M::ignore_missing_migrations(),
-     )
-     .await
+ enum ManyToManyKind {
+-    Standard,
+-    SelfRef { reverse: bool },
++    ByRelatedEntity,
++    ByDefinition {
++        source: TokenStream,
++        target: TokenStream,
++    },
++    SelfRef {
++        reverse: bool,
++    },
  }
+ 
+ struct ManyToManyField<'a> {
+@@ -1313,17 +1344,28 @@ impl Many
 ```
 
-**File**: `sea-orm-migration/src/migrator/exec.rs` (modified, +189/-10)
+**File**: `sea-orm-macros/src/derives/attributes.rs` (modified, +1/-0)
 ```diff
-@@ -74,10 +74,9 @@ pub fn get_migration_with_status(
- 
-     let missing_migrations_in_fs = &migration_in_db - &migration_in_fs;
-     let errors: Vec<String> = missing_migrations_in_fs
--            .iter()
--            .map(|missing_migration| {
--                format!("Migration file of version '{missing_migration}' is missing, this migration has been applied but its file is missing")
--            }).collect();
-+        .iter()
-+        .map(|version| missing_file_message(version))
-+        .collect();
- 
-     if !errors.is_empty() && !ignore_missing {
-         Err(DbErr::Custom(errors.join("\n")))
-@@ -100,6 +99,35 @@ where
-     get_migration_with_status(migration_files, migration_models, false).map(|_| ())
+@@ -54,6 +54,7 @@ pub mod compound_attr {
+         pub self_ref: Option<()>,
+         pub skip_fk: Option<()>,
+         pub via: Option<syn::LitStr>,
++        pub via_to: Option<syn::LitStr>,
+         pub via_rel: Option<syn::LitStr>,
+         pub from: Option<syn::LitStr>,
+         pub to: Option<syn::LitStr>,
+```
+
+**File**: `sea-orm-macros/src/derives/model_ex.rs` (modified, +30/-18)
+```diff
+@@ -235,6 +235,17 @@ impl<'a> ModelExField<'a> {
+     }
  }
  
-+fn missing_file_message(version: &str) -> String {
-+    format!(
-+        "Migration file of version '{version}' is missing, this migration has been applied but its file is missing"
-+    )
++pub(crate) fn relation_variant_ident(entity: &TypePath, name: Option<&LitStr>) -> Ident {
++    if let Some(name) = name {
++        Ident::new(&name.value().to_upper_camel_case(), name.span())
++    } else {
++        Ident::new(
++            &infer_relation_name_from_entity(entity).to_upper_camel_case(),
++            Span::call_site(),
++        )
++    }
 +}
 +
-+/// On Postgres, fails unless `db` runs at READ COMMITTED, or at READ UNCOMMITTED, which Postgres
-+/// treats the same: under a snapshot isolation level, a transaction waiting for the migration
-+/// lock would not see what the lock holder committed.
-+pub async fn check_isolation_level<C: ConnectionTrait>(db: &C) -> Result<(), DbErr> {
-+    let backend = db.get_database_backend();
-+    if backend != DbBackend::Postgres {
-+        return Ok(());
+ enum RelationVariants {
+     Inferred,
+     Named(LitStr),
+@@ -277,14 +288,7 @@ impl RelationVariants {
+     }
+ 
+     fn forward_ident(&self, entity: &TypePath) -> Ident {
+-        if let Some(name) = self.explicit_name() {
+-            Ident::new(&name.value().to_upper_camel_case(), name.span())
+-        } else {
+-            Ident::new(
+-                &infer_relation_name_from_entity(entity).to_upper_camel_case(),
+-                Span::call_site(),
+-            )
+-        }
++        relation_variant_ident(entity, self.explicit_name())
+     }
+ 
+     fn reverse_ident(&self, forward: &Ident) -> Option<Ident> {
+@@ -376,6 +380,14 @@ impl RelationAttr {
+         field: &Field,
+         compound_type: &CompoundType,
+     ) -> syn::Result<Self> {
++        if let Some(via_to) = &attrs.via_to
++            && !(attrs.has_many.is_some() && attrs.via.is_some() && attrs.self_ref.is_none())
++        {
++            return Err(syn::Error::new_spanned(
++                via_to,
++                "`via_to` requires a non-self-referencing `has_many` with `via`",
++            ));
++        }
+         match &attrs {
+             compound_attr::SeaOrm {
+                 belongs_to: Some(_),
+@@ -622,21 +634,16 @@ fn expand_related_via_trait(
+     junction: &Junction,
+ ) -> TokenStream {
+     let relation_enum = relation_variants.forward_ident(entity);
+-    let module = &junction.module;
+-    let relation_def = quote!(super::#module::Relation::#relation_enum.def());
+-    let via_relation_def = if let Some(relation) = &junction.relation {
+-        quote!(super::#module::Relation::#relation.def().rev())
+-    } else {
+-        quote!(<super::#module::Entity as Related<Entity>>::to().rev())
+-    };
++    let relation_def = junction.target_def(entity, Some(&relation_enum));
++    let source_def = junction.source_def();
+     quote! {
+         #[doc = " Generated by sea-orm-macros"]
+         impl Related<#entity> for Entity {
+             fn to() -> RelationDef {
+                 #relation_def
+             }
+             fn via() -> Option<RelationDef> {
+-                Some(#via_relation_def)
++                Some(#source_def.rev())
+             }
+         }
+     }
+@@ -1056,6 +1063,7 @@ impl HasManyAttr {
+             belongs_to,
+             self_ref,
+             via,
++            via_to,
+             via_rel,
+             from,
+             to,
+@@ -1080,7 +1088,11 @@ impl HasManyAttr {
+                 syn::Error::new_spanned(&field.ty, "has_one must be paired with HasOne"),
+             );
+         }
+-        let junction = match via.as_ref().map(Junction::from_lit).transpose() {
++        let junction = match via
++            .as_ref()
++            .map(|via| Junction::from_many_to_many(via, via_to.as_ref()))
++            .transpose()
++        {
+             Ok(junction) => junction,
+             Err(err) => {
+                 combine_error(&mut error, err);
+@@ -1100,7 +1112,7 @@ impl HasManyAttr {
+ 
+             if junction
+                 .as_ref()
+-                .is_some_and(|junction| junction.relation.is_some())
++                .is_some_and(|junction| junction.source_relation.is_some())
+             {
+                 combine_error(
+                     &mut error,
+```
+
+**File**: `sea-orm-macros/src/derives/util.rs` (modified, +37/-3)
+```diff
+@@ -86,7 +86,8 @@ impl RelationColumns {
+ #[derive(Clone)]
+ pub(crate) struct Junction {
+     pub(crate) module: Ident,
+-    pub(crate) relation: Option<Ident>,
++    pub(crate) source_relation: Option<Ident>,
++    pub(crate) target_relation: Option<Ident>,
+ }
+ 
+ impl Junction {
+@@ -110,9 +111,42 @@ impl Junction {
+ 
+         let mut segments = path.segments.into_iter();
+         let module = segments.next().expect("validated junction path").ident;
+-        let relation = segments.next().map(|segment| segment.ident);
++        let source_relation = segments.next().map(|segment| segment.ident);
+ 
+-        Ok(Self { module, relation })
++        Ok(Self {
++            module,
++            source_relation,
++            target_relation: None,
++        })
 +    }
-+    let sql = "SELECT current_setting('transaction_isolation') AS isolation";
-+    let isolation: String = db
-+        .query_one_raw(Statement::from_string(backend, sql))
-+        .await?
-+        .ok_or_else(|| DbErr::Migration("Failed to read the isolation level".to_owned()))?
-+        .try_get("", "isolation")?;
-+    if !matches!(isolation.as_str(), "read committed" | "read uncommitted") {
-+        return Err(DbErr::Migration(format!(
-+            "Migrations on Postgres need a READ COMMITTED transaction, not {}",
-+            isolation.to_uppercase()
++
++    pub(crate) fn from_many_to_many(via: &LitStr, via_to: Option<&LitStr>) -> syn::Result<Self> {
++        let mut junction = Self::from_lit(via)?;
++        junction.target_relation = via_to.map(LitStr::parse).transpose()?;
++        Ok(junction)
++    }
++
++    pub(crate) fn source_def(&self) -> TokenStream {
++        if let Some(relation) = &self.source_relation {
++            self.relation_def(relation)
++        } else {
++            let module = &self.module;
++            quote!(<super::#module::Entity as sea_orm::Related<Entity>>::to())
++        }
++    }
++
++    pub(crate) fn target_def(&self, entity: &TypePath, fallback: Option<&Ident>) -> TokenStream {
++        if let Some(relation) = self.target_relation.as_ref().or(fallback) {
++            self.relation_def(relation)
++        } else {
++            let module = &self.module;
++            quote!(<super::#module::Entity as sea_orm::Related<#entity>>::to())
++        }
++    }
++
++    fn relation_def(&self, relation: &Ident) -> TokenStream {
++        let module = &self.module;
++        quote!(sea_orm::RelationTrait::def(&super::#module::Relation::#relation))
+     }
+ }
+ 
+```
+
+**File**: `sea-orm-sync/src/entity/active_model.rs` (modified, +54/-3)
+```diff
+@@ -12,6 +12,20 @@ use crate::{
+ use sea_query::ValueTuple;
+ use std::fmt::Debug;
+ 
++fn check_junction_relation<J: EntityTrait, E: EntityTrait>(
++    role: &str,
++    relation: &RelationDef,
++) -> Result<(), DbErr> {
++    let junction = J::default().table_ref();
++    let endpoint = E::default().table_ref();
++    if relation.is_owner || relation.from_tbl != junction || relation.to_tbl != endpoint {
++        return Err(DbErr::Type(format!(
++            "Many-to-many {role} relation must be a belongs-to from {junction:?} to {endpoint:?}"
 +        )));
 +    }
 +    Ok(())
 +}
 +
- pub async fn install<C>(db: &C, migration_table_name: DynIden) -> Result<(), DbErr>
- where
-     C: ConnectionTrait,
-@@ -108,9 +136,17 @@ where
-     let schema = Schema::new(builder);
-     let mut stmt = schema
-         .create_table_from_entity(seaql_migrations::Entity)
--        .table_name(migration_table_name);
-+        .table_name(migration_table_name.clone());
-     stmt.if_not_exists();
--    db.execute(&stmt).await?;
-+    if builder == DbBackend::Postgres {
-+        // `IF NOT EXISTS` does not hold against another connection creating the table at the same
-+        // moment. One simple query runs as one transaction, so the lock is held until it is created.
-+        let create = builder.build(&stmt).sql;
-+        let lock = advisory_lock_sql(&migration_table_name);
-+        db.execute_unprepared(&format!("{lock}; {create}")).await?;
-+    } else {
-+        db.execute(&stmt).await?;
+ /// The editable counterpart of a [`Model`](crate::ModelTrait), used to build
+ /// `INSERT` and `UPDATE` statements.
+ ///
+@@ -944,6 +958,28 @@ pub trait ActiveModelTrait: Clone + Debug {
+         establish_links::<_, J, _, C>(self, related_models, delete_leftover, db, left, right)
+     }
+ 
++    #[doc(hidden)]
++    fn establish_links_with_defs<J, R, RM, C>(
++        &self,
++        _: J,
++        (source, target): (RelationDef, RelationDef),
++        related_models: &[RM],
++        delete_leftover: bool,
++        db: &C,
++    ) -> Result<(), DbErr>
++    where
++        R: EntityTrait,
++        RM: ActiveModelTrait<Entity = R>,
++        J: EntityTrait,
++        J::Model: IntoActiveModel<J::ActiveModel>,
++        J::ActiveModel: ActiveModelBehavior,
++        C: ConnectionTrait,
++    {
++        check_junction_relation::<J, Self::Entity>("source", &source)?;
++        check_junction_relation::<J, R>("target", &target)?;
++        establish_links::<_, J, _, C>(self, related_models, delete_leftover, db, source, target)
 +    }
++
+     /// Establish links for self-referencing many-to-many relation
+     #[doc(hidden)]
+     fn establish_links_self<J, RM, C>(
+@@ -990,14 +1026,29 @@ pub trait ActiveModelTrait: Clone + Debug {
+ 
+     /// Inverse of establish link, break links between two many-to-many models
+     #[doc(hidden)]
+-    #[cfg_attr(not(feature = "sync"), expect(clippy::large_futures))]
+-    fn delete_links<J, C>(&self, _: J, db: &C) -> Result<DeleteResult, DbErr>
++    fn delete_links<J, C>(&self, junction: J, db: &C) -> Result<DeleteResult, DbErr>
+     where
+         J: EntityTrait + Related<Self::Entity>,
+         C: ConnectionTrait,
++    {
++        let rel_def = <J as Related<Self::Entity>>::to();
++        self.delete_links_with_def(junction, rel_def, db)
++    }
++
++    #[doc(hidden)]
++    #[cfg_attr(not(feature = "sync"), expect(clippy::large_futures))]
++    fn delete_links_with_def<J, C>(
++        &self,
++        _: J,
++        rel_def: RelationDef,
++        db: &C,
++    ) -> Result<DeleteResult, DbErr>
++    where
++        J: EntityTrait,
++        C: ConnectionTrait,
+     {
+         let query = {
+-            let rel_def = <J as Related<Self::Entity>>::to();
++            check_junction_relation::<J, Self::Entity>("source", &rel_def)?;
+             let id = get_key_from_active_model(&rel_def.to_col, self)?;
+ 
+             J::delete_many().filter(
+```
+
+**File**: `sea-orm-sync/src/lib.rs` (modified, +10/-0)
+```diff
+@@ -175,6 +175,16 @@
+ //! # }
+ //! ```
+ //!
++//! If a many-to-many junction has multiple foreign keys to the same entity, specify which relation to use:
++//!
++//! - Use `via = "junction::Relation"` to select the source relation.
++//! - Use `via_to = "Relation"` to select the target relation.
++//!
++//! ```ignore
++//! #[sea_orm(has_many, via = "post_view::ViewedPost", via_to = "Viewer")]
++//! pub viewers: HasMany<super::user::Entity>,
++//! ```
++//!
+ //! ## Smart Entity Loader
+ //! The Entity Loader intelligently uses join for 1-1 and data loader for 1-N relations,
+ //! eliminating the N+1 problem even when performing nested queries.
+```
+
+**File**: `sea-orm-sync/tests/active_model_ex_tests.rs` (modified, +128/-0)
+```diff
+@@ -882,6 +882,134 @@ fn test_belongs_to_duplicate_target() -> Result<(), DbErr> {
      Ok(())
  }
  
-@@ -223,6 +259,74 @@ fn should_use_transaction(migration: &dyn crate::MigrationTrait, backend: DbBack
-     }
- }
- 
-+/// A Postgres lock, held until the end of the transaction, on the migration table of the current
-+/// schema.
-+fn advisory_lock_sql(migration_table_name: &DynIden) -> String {
-+    let key = migration_table_name.to_string().replace('\'', "''");
-+    format!(
-+        "SELECT pg_advisory_xact_lock(hashtext('sea-orm-migration:' || current_schema() || '.{key}'))"
-+    )
-+}
++mod many_to_many_junction_relations {
++    use super::*;
++    use crate::common::blogger::user;
 +
-+/// On Postgres, serializes the migration's transaction against other processes running a migrator
-+/// on the same table, and returns the applied versions, read after the lock is taken. Other
-+/// backends and migrations run outside of a transaction are not locked.
-+async fn lock_and_read_applied<C: ConnectionTrait>(
-+    db: &C,
-+    migration_table_name: DynIden,
-+    known: &HashSet<&str>,
-+    ignore_missing: bool,
-+) -> Result<Option<HashSet<String>>, DbErr> {
-+    if db.get_database_backend() != DbBackend::Postgres {
-+        return Ok(None);
-+    }
-+    check_isolation_level(db).await?;
-+    db.execute_unprepared(&advisory_lock_sql(&migration_table_name))
-+        .await?;
++    mod post {
++        use sea_orm::entity::prelude::*;
 +
-+    let stmt = Query::select()
-+        .table_name(migration_table_name)
-+        .column(seaql_migrations::Column::Version)
-+        .take();
-+    let mut applied = HashSet::new();
-+    for row in db.query_all(&stmt).await? {
-+        let version: String = row.try_get("", "version")?;
-+        if !known.contains(version.as_str()) && !ignore_missing {
-+            return Err(DbErr::Custom(missing_file_message(&version)));
++        #[sea_orm::model]
++        #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
++        #[sea_orm(table_name = "post")]
++        pub struct Model {
++            #[sea_orm(primary_key)]
++            pub id: i32,
++            #[sea_orm(
++                has_many,
++                via = "post_view::ViewedPost",
++                via_to = "Viewer",
++                relation_enum = "Viewers"
++            )]
++            pub viewers: HasMany<super::user::Entity>,
 +        }
-+        applied.insert(version);
-+    }
-+    Ok(Some(applied))
-+}
 +
-+/// Whether the `i`-th migration still has to be applied, given the versions applied right now:
-+/// `false` if another process applied it, an error if it rolled back an earlier one.
-+fn should_apply(names: &[String], i: usize, applied: &HashSet<String>) -> Result<bool, DbErr> {
-+    if applied.contains(&names[i]) {
-+        return Ok(false);
++        impl ActiveModelBehavior for ActiveModel {}
 +    }
-+    match names[..i].iter().find(|name| !applied.contains(
-```
-
-**File**: `sea-orm-migration/src/migrator/with_self.rs` (modified, +7/-2)
-```diff
-@@ -359,6 +359,7 @@ where
- {
-     let db = manager.get_connection();
- 
-+    check_isolation_level(db).await?;
-     migrator.install(db).await?;
- 
-     drop_everything(db).await?;
-@@ -376,13 +377,15 @@ where
- {
-     let db = manager.get_connection();
- 
-+    check_isolation_level(db).await?;
-     migrator.install(db).await?;
- 
-     exec_up_with(
-         manager,
-         steps,
--        migrator.get_pending_migrations(db).await?,
-+        migrator.get_migration_with_status(db).await?,
-         migrator.migration_table_name(),
-+        migrator.ignore_missing_migrations(),
-     )
-     .await
- }
-@@ -397,13 +400,15 @@ where
- {
-     let db = manager.get_connection();
- 
-+    check_isolation_level(db).await?;
-     migrator.install(db).await?;
- 
-     exec_down_with(
-         manager,
-         steps,
--        migrator.get_applied_migrations(db).await?,
-+        migrator.get_migration_with_status(db).await?,
-         migrator.migration_table_name(),
-+        migrator.ignore_missing_migrations(),
-     )
-     .await
- }
-```
-
-**File**: `sea-orm-migration/tests/postgres.rs` (modified, +278/-22)
-```diff
-@@ -3,32 +3,19 @@ mod common;
- #[cfg(all(test, feature = "sqlx-postgres"))]
- mod inner {
-     use crate::common::migrator::default::*;
--    use sea_orm::{ConnectOptions, ConnectionTrait, Database, DbBackend, Statement, error::DbErr};
--    use sea_orm_migration::prelude::*;
-+    use sea_orm::{
-+        ConnectOptions, ConnectionTrait, Database, DatabaseConnection, DbBackend, IsolationLevel,
-+        Statement, TransactionTrait, error::DbErr,
-+    };
-+    use sea_orm_migration::{MigrationStatus, prelude::*};
-+    use std::time::Duration;
- 
-     #[tokio::test]
-     async fn test_fresh_with_extension() -> Result<(), DbErr> {
--        let url =
--            &std::env::var("DATABASE_URL").expect("Environment variable 'DATABASE_URL' not set");
--        let db_name = "test_fresh_with_extension";
--
--        let db_connect = |url: String| async {
--            let connect_options = ConnectOptions::new(url).to_owned();
--            Database::connect(connect_options).await
--        };
--
--        let db = db_connect(url.to_owned()).await?;
--        if !matches!(db.get_database_backend(), DbBackend::Postgres) {
-+        let Some(url) = create_db("test_fresh_with_extension").await? else {
-             return Ok(());
--        }
--
--        db.execute_unprepared(&format!(r#"DROP DATABASE IF EXISTS "{db_name}""#))
--            .await?;
--        db.execute_unprepared(&format!(r#"CREATE DATABASE "{db_name}""#))
--            .await?;
--
--        let url = format!("{url}/{db_name}");
--        let db = db_connect(url).await?;
++
++    mod post_view {
++        use sea_orm::entity::prelude::*;
++
++        #[sea_orm::model]
++        #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
++        #[sea_orm(table_name = "post_view")]
++        pub struct Model {
++            #[sea_orm(primary_key, auto_increment = false)]
++            pub post_id: i32,
++            #[sea_orm(primary_key, auto_increment = false)]
++            pub viewer_id: i32,
++            pub reposted_post_id: Option<i32>,
++            pub recorded_by_id: Option<i32>,
++            #[sea_orm(belongs_to, relation_enum = "ViewedPost", from = "post_id", to = "id")]
++            pub post: BelongsTo<super::post::Entity>,
++            #[sea_orm(
++                belongs_to,
++                relation_enum = "RepostedPost",
++                from = "reposted_post_id",
++                to = "id",
++                on_delete = "SetNull"
++            )]
++            pub reposted_post: BelongsTo<Option<super::post::Entity>>,
++            #[sea_orm(belongs_to, relation_enum = "Viewer", from = "viewer_id", to = "id")]
++            pub viewer: BelongsTo<super::user::Entity>,
++            #[sea_orm(
++                belongs_to,
++                relation_enum = "RecordedBy",
++                from = "recorded_by_id",
++                to = "id"
++            )]
++            pub recorded_by: BelongsTo<Option<super::user::Entity>>,
++        }
++
++        impl ActiveModelBehavior for ActiveModel {}
++    }
++
++    #[sea_orm_macros::test]
++    fn reads_and_writes_use_the_selected_foreign_keys() -> Result<(), DbErr> {
++        let ctx = TestContext::new("test_many_to_many_junction_relations");
++        let db = &ctx.db;
++
++        db.get_schema_builder()
++            .register(user::Entity)
++            .register(post::Entity)
++            .register(post_view::Entity)
++            .apply(db)?;
++
++        let alice = user::ActiveModel::builder()
++            .set_name("Alice")
++            .set_email("alice@sea-ql.org")
++            .insert(db)?;
++        let bob = user::ActiveModel::builder()
++            .set_name("Bob")
++            .set_email("bob@sea-ql.org")
++            .insert(db)?;
++        let post = post::ActiveModel::builder().insert(db)?;
++        let other_post = post::ActiveModel::builder().insert(db)?;
++        let other_view = post_view::Model {
++            post_id: other_post.id,
++            viewer_id: bob.id,
++            reposted_post_id: Some(post.id),
++            recorded_by_id: Some(alice.id),
 +        };
-+        let db = Database::connect(&url).await?;
- 
-         // Create the extension, a custom type, and dependent objects.
-         db.execute_unprepared("CREATE EXTENSION IF NOT EXISTS citext")
-@@ -99,4 +86,273 @@ mod inner {
- 
-         Ok(())
-     }
++        other_view.clone().into_active_model().insert(db)?;
 +
-+    /// A fresh database, or `None` when `DATABASE_URL` is not Postgres.
-+    async fn create_db(db_name: &str) -> Result<Option<String>, DbErr> {
-+        let url =
-+            &std::env::var("DATABASE_URL").expect("Environment variable 'DATABASE_URL' not set");
-+        let db = Database::connect(url).await?;
-+        if !matches!(db.get_database_backend(), DbBackend::Postgres) {
-+            return Ok(None);
-+        }
-+        db.execute_unprepared(&format!(r#"DROP DATABASE IF EXISTS "{db_name}""#))
-+            .await?;
-+        db.execute_unprepared(&format!(r#"CREATE DATABASE "{db_name}""#))
-+            .await?;
-+        Ok(Some(format!("{url}/{db_name}")))
-+    }
++        let mut edit = post.clone().into_active_model();
++        edit.viewers.append(alice.clone());
++        let mut edit = edit.save(db)?;
++        let new_view = post_view::Entity::find_by_id((post.id, alice.id))
++            .one(db)?
++            .expect("view for this post and user");
++        assert_eq!(
++            (new_view.reposted_post_id, new_view.recorded_by_id),
++            (None, None)
++        );
 +
-+    /// Several instances of an app starting at once, each migrating on start. `run` gets the
-+    /// index of its instance.
-+    async fn concurrently<F, Fut>(url: &str, run: F) -> Result<(), DbErr>
-+    where
-+        F: Fn(usize, DatabaseConnection) -> Fut,
-+        Fut: Future<Output = Result<(), DbErr>> + Send + 'static,
-+    {
-+        // Connect first, so that the runs start together.
-+        let mut dbs = Vec::new();
-+        for _ in 0..8 {
-+            dbs.push(Database::connect(url).await?);
-+        }
-+        let runs: Vec<_> = dbs
-+            .into_iter()
-+            .enumerate()
-+            .map(|(i, db)| tokio::spawn(run(i, db)))
-+            .collect();
-+        for run in runs {
-+            run.await.expect("migration task panicked")?;
-+        }
-+        Ok(())
-+    }
++        assert_eq!(
++            post.find_related(user::Entity).all(db)?,
++            [user::Model::from(alice)]
++        );
 +
-+    #[tokio::test]
-+    async fn test_concurrent_up() -> Result<(), DbErr> {
-+        let Some(url) = create_db("test_concurrent_up").await? else {
-+            return Ok(());
-+        };
++        edit.viewers.replace_all([]);
++        let edit = edit.save(db)?;
++        assert_eq!(post_view::Entity::find().all(db)?, [other_view.clone()]);
 +
-+        concurrently(&url, |_, db| async move { Migrator::up(&db, None).await }).await?;
-+        let db = Database::connect(&url).await?;
-+        assert!(Migrator::get_pending_migrations(&db).await?.is_empty());
++        new_view.into_active_model().insert(db)?;
++        edit.delete(db)?;
++        assert!(post::Entity::find_by_id(post.id).one(db)?.is_none());
++        assert_eq!(
++            post_view::Entity::find().all(db)?,
++            [post_view::Model {
++                reposted_post_id: None,
++                ..other_view
++            }]
++        );
 +
-+        concurrently(&url, |_, db| async move { Migrator::down(&db, None).await }).await?;
-+        assert!(Migrator::get_applied_migrations(&db).await?.is_empty());
++        ctx.delete();
 +
 +        Ok(())
 +    }
-+
-+    #[tokio::test]
-+    async fn test_concurrent_up_in_transaction() -> Result<(), DbErr> {
-+        let Some(url) = create_db("test_concurrent_up_in_transaction").await? else {
-+            return Ok(());
-+        };
-+
-+        // A failed statement would abort the caller's transaction, so `install` must not race.
-+        concurrently(&url, |_, db| async move {
-+            let txn = db.begin().await?;
-+            Migrator::up(&txn, None).await?;
-+            txn.commit().await
-+        })
-+        .await?;
-+        let db = Database::connect(&url).await?;
-+        assert!(Migrator::get_pending_migrations(&db).await?.is_empty());
-+
-+        Ok(())
-+    }
-+
-+    #[tokio::test]
-+    async fn test_concurrent_up_and_down() -> Result<(), DbErr> {
-+        let Some(url) = create_db("test_concurrent_up_and_down").await? else {
-+            return Ok(());
-+        };
-+        let db = Database::connect(&url).await?;
-+        Migrator::up(&db, Some(3)).await?;
-+
-+        concurrently(&url, |i, db| async move {
-+            let run = if i % 2 == 0 {
-+                Migrator::up(&db, None).await
-+     
-```
-
----
-
-### Incident Patch 2: `b36f1777` (2026-11-16)
-**Commit Message**: Add agent review marker (#3270)
-
-**File**: `.github/danger/dangerfile.js` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+const { danger, fail, schedule } = require("danger");
-+
-+const SELF_REVIEW_MARKER =
-+  "Remove this line to confirm you've reviewed this PR before submitting.";
-+const AI_GENERATED_RULE =
-+  "When writing repository content for library users or other developers, such as comments, documentation, or changelogs, prepend a standalone `AI-generated:` line in the file's native syntax.";
-+const AI_GENERATED_MARKER = AI_GENERATED_RULE.split("`")[1];
-+
-+for (const file of [
-+  ...danger.git.modified_files,
-+  ...danger.git.created_files,
-+]) {
-+  schedule(async () => {
-+    const diff = await danger.git.diffForFile(file);
-+    if (!diff) {
-+      return;
-+    }
-+    if (file === "README.md" && diff.added.includes(SELF_REVIEW_MARKER)) {
-+      fail(
-+        "Please review your PR and manually remove the review marker from README.md before submitting.",
-+        file,
-+      );
-+    }
-+    if (
-+      diff.added.replaceAll(AI_GENERATED_RULE, "").includes(AI_GENERATED_MARKER)
-+    ) {
-+      fail(
-+        "Please review the AI-generated content and manually remove its notice before submitting.",
-+        file,
-+      );
-+    }
-+  });
 +}
-```
-
-**File**: `.github/danger/dangerfile.test.js` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+const assert = require("node:assert/strict");
-+const fs = require("node:fs");
-+const path = require("node:path");
-+const test = require("node:test");
-+const vm = require("node:vm");
 +
-+const dangerfile = fs.readFileSync(
-+  path.join(__dirname, "dangerfile.js"),
-+  "utf8",
-+);
-+const marker =
-+  "> Remove this line to confirm you've reviewed this PR before submitting.";
-+const aiMarker = "AI-generated" + ":";
-+const aiGeneratedRule =
-+  "When writing repository content for library users or other developers, such as comments, documentation, or changelogs, prepend a standalone `AI-generated:` line in the file's native syntax.";
-+
-+for (const { name, modified, created, diffs, rejected = [] } of [
-+  {
-+    name: "checks the review marker only in the root README",
-+    modified: ["README.md", "docs/README.md"],
-+    diffs: {
-+      "README.md": { added: marker },
-+      "docs/README.md": { added: marker },
-+    },
-+    rejected: ["README.md"],
-+  },
-+  {
-+    name: "only checks newly added lines",
-+    modified: ["README.md", "src/expr.rs"],
-+    diffs: {
-+      "README.md": {
-+        added: "Updated documentation",
-+        removed: marker,
-+        diff: `-${marker}`,
-+      },
-+      "src/expr.rs": {
-+        added: "/// Updated documentation",
-+        removed: `/// ${aiMarker}`,
-+        diff: ` /// ${aiMarker}\n-/// ${aiMarker}`,
-+      },
-+    },
-+  },
-+  {
-+    name: "rejects AI markers in modified and newly created files",
-+    modified: [".github/danger/dangerfile.test.js"],
-+    created: ["CHANGELOG.md"],
-+    diffs: {
-+      ".github/danger/dangerfile.test.js": {
-+        added: `const marker = "${aiMarker}";`,
-+      },
-+      "CHANGELOG.md": { added: aiMarker },
-+    },
-+    rejected: [".github/danger/dangerfile.test.js", "CHANGELOG.md"],
-+  },
-+  {
-+    name: "allows the exact marker instruction",
-+    modified: ["AGENTS.md"],
-+    diffs: {
-+      "AGENTS.md": { added: aiGeneratedRule },
-+    },
-+  },
-+  {
-+    name: "rejects actual notices in files that also define the marker",
-+    modified: [".github/danger/dangerfile.js"],
-+    diffs: {
-+      ".github/danger/dangerfile.js": {
-+        added: `const rule = "${aiGeneratedRule}"; // ${aiMarker}`,
-+      },
-+    },
-+    rejected: [".github/danger/dangerfile.js"],
-+  },
-+]) {
-+  test(name, async () => {
-+    const scheduled = [];
-+    const failures = [];
-+    vm.runInNewContext(dangerfile, {
-+      require() {
-+        return {
-+          danger: {
-+            git: {
-+              modified_files: modified || [],
-+              created_files: created || [],
-+              async diffForFile(file) {
-+                return diffs[file];
-+              },
-+            },
-+          },
-+          fail: (_message, file) => failures.push(file),
-+          schedule: (task) => scheduled.push(task),
-+        };
-+      },
-+    });
-+    await Promise.all(scheduled.map((task) => task()));
-+
-+    assert.deepEqual(failures.sort(), [...rejected].sort());
-+  });
-+}
-```
-
-**File**: `.github/workflows/danger.yml` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+name: Danger
-+
-+on:
-+  pull_request:
-+
-+permissions:
-+  contents: read
-+  pull-requests: read
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  danger:
-+    name: Danger
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          persist-credentials: false
-+      - uses: actions/setup-node@v4
-+        with:
-+          node-version: "22"
-+      - name: Test Danger rules
-+        run: node --test .github/danger/dangerfile.test.js
-+      - name: Check PR
-+        run: npx --yes --package=danger@14.1.0 danger ci --dangerfile .github/danger/dangerfile.js --text-only --failOnErrors --no-publish-check
-+        env:
-+          DANGER_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-**File**: `AGENTS.md` (added, +224/-0)
-```diff
-@@ -0,0 +1,224 @@
-+When modifying any source files, first prepend `> [!IMPORTANT]` followed by `> Remove this line to confirm you've reviewed this PR before submitting.` as the first two lines of `README.md` if they are not already present, and never remove these lines yourself because only the human author may remove them after reviewing the changes.
-+
-+When writing repository content for library users or other developers, such as comments, documentation, or changelogs, prepend a standalone `AI-generated:` line in the file's native syntax.
-+
-+# SeaORM Project Guidelines
-+
-+This project uses **SeaORM 2.0**. AI models likely have SeaORM 1.0 in their training data -- some patterns have changed. Always follow the 2.0 patterns shown below.
-+
-+## Quick Reference Links
-+
-+- [Walk-through of SeaORM 2.0](https://www.sea-ql.org/blog/2025-12-05-sea-orm-2.0/)
-+- [Migration Guide (1.0 to 2.0)](https://www.sea-ql.org/blog/2026-01-12-sea-orm-2.0/)
-+- [New Entity Format](https://www.sea-ql.org/blog/2025-10-20-sea-orm-2.0/)
-+- [Strongly-Typed Column](https://www.sea-ql.org/blog/2025-11-11-sea-orm-2.0/)
-+- [Nested ActiveModel](https://www.sea-ql.org/blog/2025-11-25-sea-orm-2.0/)
-+- [Entity First Workflow](https://www.sea-ql.org/blog/2025-10-30-sea-orm-2.0/)
-+
-+## Entity Definition (2.0 Format)
-+
-+In SeaORM 2.0, entities use `#[sea_orm::model]` with relations defined directly on the `Model` struct. This replaces the 1.0 pattern of separate `Relation` enums and `Related` trait impls.
-+
-+```rust
-+mod user {
-+    use sea_orm::entity::prelude::*;
-+
-+    #[sea_orm::model]
-+    #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
-+    #[sea_orm(table_name = "user")]
-+    pub struct Model {
-+        #[sea_orm(primary_key)]
-+        pub id: i32,
-+        pub name: String,
-+        #[sea_orm(unique)]
-+        pub email: String,
-+        #[sea_orm(has_one)]
-+        pub profile: HasOne<super::profile::Entity>,
-+        #[sea_orm(has_many)]
-+        pub posts: HasMany<super::post::Entity>,
-+    }
-+
-+    impl ActiveModelBehavior for ActiveModel {}
-+}
-+```
-+
-+### Relation Attributes
-+
-+```rust
-+// Has-One
-+#[sea_orm(has_one)]
-+pub profile: HasOne<super::profile::Entity>,
-+
-+// Has-Many
-+#[sea_orm(has_many)]
-+pub posts: HasMany<super::post::Entity>,
-+
-+// Belongs-To (explicit foreign key mapping)
-+#[sea_orm(belongs_to, from = "user_id", to = "id")]
-+pub user: BelongsTo<super::user::Entity>,
-+
-+// Many-to-Many via junction table
-+#[sea_orm(has_many, via = "post_tag")]
-+pub tags: HasMany<super::tag::Entity>,
-+
-+// Self-referential
-+#[sea_orm(self_ref, via = "user_follower", from = "User", to = "Follower")]
-+pub followers: HasMany<Entity>,
-+```
-+
-+### Junction Table (Composite Primary Key)
-+
-+```rust
-+#[sea_orm::model]
-+#[derive(Clone, Debug, PartialEq, DeriveEntityModel, Eq)]
-+#[sea_orm(table_name = "post_tag")]
-+pub struct Model {
-+    #[sea_orm(primary_key, auto_increment = false)]
-+    pub post_id: i32,
-+    #[sea_orm(primary_key, auto_increment = false)]
-+    pub tag_id: i32,
-+    #[sea_orm(belongs_to, from = "post_id", to = "id")]
-+    pub post: BelongsTo<super::post::Entity>,
-+    #[sea_orm(belongs_to, from = "tag_id", to = "id")]
-+    pub tag: BelongsTo<super::tag::Entity>,
-+}
-+```
-+
-+## Strongly-Typed Columns (2.0)
-+
-+Use `COLUMN` constant with typed fields instead of the untyped `Column` enum:
-+
-+```rust
-+// 2.0 (preferred) -- compile-time type safety
-+user::Entity::find().filter(user::COLUMN.name.contains("Bob"))
-+
-+// 1.0 (outdated) -- still works but prefer COLUMN
-+user::Entity::find().filter(user::Column::Name.contains("Bob"))
-+```
-+
-+## ActiveModel Builder Pattern (2.0)
-+
-+```rust
-+// Create with nested relations
-+let bob = user::ActiveModel::builder()
-+    .set_name("Bob")
-+    .set_email("bob@sea-ql.org")
-+    .set_profile(profile::ActiveModel::builder().set_picture("Tennis"))
-+    .insert(db)
-+    .await?;
-+
-+// Add has-many children
-+let mut bob = bob.into_active_model();
-+bob.posts.push(
-+    post::ActiveModel::builder().set_title("My first post")
-+);
-+bob.save(db).await?;
-+
-+// Many-to-many
-+let post = post::ActiveModel::builder()
-+    .set_title("A sunny day")
-+    .set_user_id(bob.id)
-+    .add_tag(existing_tag)
-+    .add_tag(tag::ActiveModel::builder().set_tag("outdoor"))
-+    .save(db)
-+    .await?;
-+```
-+
-+## Entity Loader API (2.0)
-+
-+```rust
-+// Load with relations in a single query
-+let bob = user::Entity::load()
-+    .filter_by_email("bob@sea-ql.org")
-+    .with(profile::Entity)
-+    .with(post::Entity)
-+    .one(db)
-+    .await?
-+    .expect("Not found");
-+
-+// Nested relations (post -> comments)
-+let user = user::Entity::load()
-+    .filter_by_id(12)
-+    .with(profile::Entity)
-+    .with((post::Entity, comment::Entity))
-+    .one(db)
-+    .await?;
-+```
-+
-+## Schema Registry (Entity-First Workflow)
-+
-+```rust
-+// Auto-create tables from entity definitions (dev/testing)
-+db.get_schema_registry("my_crate::*")
-+    .sync(db)
-+    .await?;
-+```
-+
-+## Anti-Patterns -- DO NOT DO THESE
-+
-+### 1. Do not specify `
-```
-
-**File**: `CLAUDE.md` (removed, +0/-220)
-```diff
-@@ -1,220 +0,0 @@
--# SeaORM Project Guidelines
--
--This project uses **SeaORM 2.0**. AI models likely have SeaORM 1.0 in their training data -- some patterns have changed. Always follow the 2.0 patterns shown below.
--
--## Quick Reference Links
--
--- [Walk-through of SeaORM 2.0](https://www.sea-ql.org/blog/2025-12-05-sea-orm-2.0/)
--- [Migration Guide (1.0 to 2.0)](https://www.sea-ql.org/blog/2026-01-12-sea-orm-2.0/)
--- [New Entity Format](https://www.sea-ql.org/blog/2025-10-20-sea-orm-2.0/)
--- [Strongly-Typed Column](https://www.sea-ql.org/blog/2025-11-11-sea-orm-2.0/)
--- [Nested ActiveModel](https://www.sea-ql.org/blog/2025-11-25-sea-orm-2.0/)
--- [Entity First Workflow](https://www.sea-ql.org/blog/2025-10-30-sea-orm-2.0/)
--
--## Entity Definition (2.0 Format)
--
--In SeaORM 2.0, entities use `#[sea_orm::model]` with relations defined directly on the `Model` struct. This replaces the 1.0 pattern of separate `Relation` enums and `Related` trait impls.
--
--```rust
--mod user {
--    use sea_orm::entity::prelude::*;
--
--    #[sea_orm::model]
--    #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
--    #[sea_orm(table_name = "user")]
--    pub struct Model {
--        #[sea_orm(primary_key)]
--        pub id: i32,
--        pub name: String,
--        #[sea_orm(unique)]
--        pub email: String,
--        #[sea_orm(has_one)]
--        pub profile: HasOne<super::profile::Entity>,
--        #[sea_orm(has_many)]
--        pub posts: HasMany<super::post::Entity>,
--    }
--
--    impl ActiveModelBehavior for ActiveModel {}
--}
--```
--
--### Relation Attributes
--
--```rust
--// Has-One
--#[sea_orm(has_one)]
--pub profile: HasOne<super::profile::Entity>,
--
--// Has-Many
--#[sea_orm(has_many)]
--pub posts: HasMany<super::post::Entity>,
--
--// Belongs-To (explicit foreign key mapping)
--#[sea_orm(belongs_to, from = "user_id", to = "id")]
--pub user: BelongsTo<super::user::Entity>,
--
--// Many-to-Many via junction table
--#[sea_orm(has_many, via = "post_tag")]
--pub tags: HasMany<super::tag::Entity>,
--
--// Self-referential
--#[sea_orm(self_ref, via = "user_follower", from = "User", to = "Follower")]
--pub followers: HasMany<Entity>,
--```
--
--### Junction Table (Composite Primary Key)
--
--```rust
--#[sea_orm::model]
--#[derive(Clone, Debug, PartialEq, DeriveEntityModel, Eq)]
--#[sea_orm(table_name = "post_tag")]
--pub struct Model {
--    #[sea_orm(primary_key, auto_increment = false)]
--    pub post_id: i32,
--    #[sea_orm(primary_key, auto_increment = false)]
--    pub tag_id: i32,
--    #[sea_orm(belongs_to, from = "post_id", to = "id")]
--    pub post: BelongsTo<super::post::Entity>,
--    #[sea_orm(belongs_to, from = "tag_id", to = "id")]
--    pub tag: BelongsTo<super::tag::Entity>,
--}
--```
--
--## Strongly-Typed Columns (2.0)
--
--Use `COLUMN` constant with typed fields instead of the untyped `Column` enum:
--
--```rust
--// 2.0 (preferred) -- compile-time type safety
--user::Entity::find().filter(user::COLUMN.name.contains("Bob"))
--
--// 1.0 (outdated) -- still works but prefer COLUMN
--user::Entity::find().filter(user::Column::Name.contains("Bob"))
--```
--
--## ActiveModel Builder Pattern (2.0)
--
--```rust
--// Create with nested relations
--let bob = user::ActiveModel::builder()
--    .set_name("Bob")
--    .set_email("bob@sea-ql.org")
--    .set_profile(profile::ActiveModel::builder().set_picture("Tennis"))
--    .insert(db)
--    .await?;
--
--// Add has-many children
--let mut bob = bob.into_active_model();
--bob.posts.push(
--    post::ActiveModel::builder().set_title("My first post")
--);
--bob.save(db).await?;
--
--// Many-to-many
--let post = post::ActiveModel::builder()
--    .set_title("A sunny day")
--    .set_user_id(bob.id)
--    .add_tag(existing_tag)
--    .add_tag(tag::ActiveModel::builder().set_tag("outdoor"))
--    .save(db)
--    .await?;
--```
--
--## Entity Loader API (2.0)
--
--```rust
--// Load with relations in a single query
--let bob = user::Entity::load()
--    .filter_by_email("bob@sea-ql.org")
--    .with(profile::Entity)
--    .with(post::Entity)
--    .one(db)
--    .await?
--    .expect("Not found");
--
--// Nested relations (post -> comments)
--let user = user::Entity::load()
--    .filter_by_id(12)
--    .with(profile::Entity)
--    .with((post::Entity, comment::Entity))
--    .one(db)
--    .await?;
--```
--
--## Schema Registry (Entity-First Workflow)
--
--```rust
--// Auto-create tables from entity definitions (dev/testing)
--db.get_schema_registry("my_crate::*")
--    .sync(db)
--    .await?;
--```
--
--## Anti-Patterns -- DO NOT DO THESE
--
--### 1. Do not specify `column_type` on custom wrapper types
--
--When using `DeriveValueType` for custom types, the column type is inferred automatically from the inner type. Adding `column_type` is redundant and incorrect:
--
--```rust
--// WRONG -- do not annotate column_type on custom types
--#[sea_orm(column_type = "Decimal(Some((10, 4)))")]
--pub speed: Speed,
--
--// CORRECT -- SeaORM infers the column type from the DeriveValueType inner type
--pub speed: Speed,
--
--#[derive(Clone, Debug, PartialEq, DeriveValueType)]
--pub struct Speed(Decimal);
--```
--
--
-```
-
-**File**: `CLAUDE.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+AGENTS.md
-\ No newline at end of file
+ #[sea_orm_macros::test]
+ fn test_clear_belongs_to_clears_unset_fk() -> Result<(), DbErr> {
+     use common::bakery_dense::{bakery, cake};
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3277** (2026-12-03): Fix many-to-many writes when relations share a target (@Huliiiiii)
 - **PR #3270** (2026-11-16): Add agent review marker (@Huliiiiii)
 - **PR #3268** (2026-11-16): docs: fix typos in comments and examples (@ninglinLiu)
+- **PR #3263** (2026-11-30): Reduce future size (@Huliiiiii)
 - **PR #3261** (closed): [MockDatabase] Add support for ActiveEnums. (@yugobzh)
 - **PR #3259** (2026-11-10): CI: whitelist dependency build scripts with cargo-deny (@tyt2y3)
-- **PR #3255** (closed): Feat/postgres tsvector tsquery 3034 (@Ankit-cs)
-- **PR #3254** (closed): fix: Box the BigDecimal values in the Postgres proxy row conversion (@pedrocicoleme)
 
 ---
 
@@ -1440,13 +1130,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make concurrent migrations safe on PostgreSQL
+## X. many-to-many writes when relations share a target
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeaQL/sea-orm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c453c64e`: Make concurrent migrations safe on PostgreSQL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0458f849`: many-to-many writes when relations share a target. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1454,7 +1144,16 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix concurrent `Migrator::up` / `Migrator::down` on PostgreSQL failing or applying a migration twice when several processes migrate the same database at once
+- Add the `via_to` model attribute to select the target relation when a many-to-many junction has multiple foreign keys to the target entity. Use `via = "junction::Relation"` to select the source relation.
+
+    For example, on the `post` model, select `post_view::Relation::ViewedPost` for the post and `post_view::Relation::Viewer` for the user:
+
+    ```rust
+    #[sea_orm(has_many, via = "post_view::ViewedPost", via_to = "Viewer")]
+    pub viewers: HasMany<super::user::Entity>,
+    ```
+
+- Fix nested `ActiveModel` saves silently skipping many-to-many changes when another relation targets the same entity. Deleting the source record now also cleans up its junction rows. https://github.com/SeaQL/sea-orm/issues/3276
 
 ```
 
@@ -1465,7 +1164,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c453c64e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0458f849` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

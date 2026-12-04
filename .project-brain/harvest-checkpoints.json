@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T03:02:57.289Z",
+  "last_updated": "2026-12-04T03:13:36.908Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "301014022e64ddc8f4267ba0f2c3c5d9838bde020f33b7678128b70c09873412",
-      "verified_at": "2026-12-01T00:25:26.127Z",
+      "content_hash": "77afd258bef8fe9ad34e456db86a79f3c51a4975448500ef87ebaf076d03bd68",
+      "verified_at": "2026-12-04T03:13:36.907Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:25:26.127Z"
+      "last_updated": "2026-12-04T03:13:36.907Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -17856,14 +17856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "content_hash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
-      "verified_at": "2026-11-29T06:32:22.346Z",
+      "content_hash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
+      "verified_at": "2026-12-04T03:13:23.061Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:32:22.346Z"
+      "last_updated": "2026-12-04T03:13:23.061Z"
     },
     "feder-cr/Jobs_Applier_AI_Agent_AIHawk": {
       "repository": "feder-cr/Jobs_Applier_AI_Agent_AIHawk",
