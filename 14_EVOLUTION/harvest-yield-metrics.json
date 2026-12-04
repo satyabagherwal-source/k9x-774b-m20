@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:56:50.388Z",
-  "total_cycles_completed": 15203,
-  "total_learnings_persisted": 15203,
-  "total_rules_promoted": 13253,
+  "last_updated": "2026-12-04T14:18:56.595Z",
+  "total_cycles_completed": 15205,
+  "total_learnings_persisted": 15205,
+  "total_rules_promoted": 13254,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:22:31.798Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:22:37.438Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:22:38.113Z",
       "repository": "RediSearch/RediSearch",
@@ -1403,6 +1389,20 @@
       "repository": "typedb/typedb",
       "learningId": "learn-github-typedb-typedb",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:18:40.019Z",
+      "repository": "IFM/PAN2",
+      "learningId": "learn-huggingface-ifm-pan2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:18:56.595Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

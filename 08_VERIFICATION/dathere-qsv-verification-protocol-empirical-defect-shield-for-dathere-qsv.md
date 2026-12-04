@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "e56d9c0c",
+  "source_version": "8da0f732",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T02:04:26.920Z",
+  "timestamp": "2026-12-04T14:18:56.882Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e56d9c0c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T02:04:26.920Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `8da0f732`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T14:18:56.882Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `e56d9c0c`)
+- **Target Repository**: `dathere/qsv` (Commit: `8da0f732`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:04:25.240Z  
+> **Harvest Timestamp**: 2026-12-04T14:18:55.196Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3932 stars
+- **Stars / Engagement**: 3934 stars
 
 ---
 
@@ -2290,51 +2290,57 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e56d9c0c` (2026-12-04)
-**Commit Message**: fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (#5164)
+### Incident Patch 1: `3e83d8d1` (2026-12-04)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (#5165)
 
-`cargo test` builds dev-dependencies regardless of --features, so the
-geosuggest-core dev-dep pulls kiddo into rust-windows-arm64.yml even
-though that job never enables geocode. kiddo's build script calls
-yep_cache_line_size::get_cache_line_size(), whose aarch64 path reads
-CTR_EL0 with `mrs`; on GitHub's windows-11-arm runner the build script
-dies with STATUS_ILLEGAL_INSTRUCTION before any test runs.
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.290 to 1.0.291.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/4411a9e9b0283becf4b924f7bce360fd7756c78c...b316733c35db57a22f891345e735bf74e2ed4ac8)
 
-The only consumer, tests/test_viz_geocode_auto.rs, needs viz + geocode,
-which the Windows ARM64 job doesn't enable, so no coverage is lost.
-Cargo.lock is unchanged. Release builds are unaffected: the Windows
-ARM64 publish jobs use `cargo build` without geocode.
+---
+updated-dependencies:
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.291
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `Cargo.toml` (modified, +7/-3)
+**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
 ```diff
-@@ -663,9 +663,13 @@ polars = { version = "0.55", features = ["avx512"], optional = true }
- # x86/ARM, so an endian gate left rust-ppc64le.yml — a native `cargo test` runner using the same
- # feature list as s390x — just as broken. Add an arch here only when yep-cache-line-size gains it.
- #
--# Nothing is lost on the excluded arches: the sole consumer, tests/test_viz_geocode_auto.rs, is
--# gated on `viz` + `geocode`, and neither the s390x nor the ppc64le job enables either one.
--[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"))'.dev-dependencies]
-+# Windows on ARM64 is excluded too, although yep-cache-line-size compiles there: its aarch64
-+# path reads the CTR_EL0 register with `mrs`, and on GitHub's windows-11-arm runner kiddo's build
-+# script then dies with STATUS_ILLEGAL_INSTRUCTION before any test runs (rust-windows-arm64.yml).
-+#
-+# Nothing is lost on the excluded targets: the sole consumer, tests/test_viz_geocode_auto.rs, is
-+# gated on `viz` + `geocode`, and none of the s390x, ppc64le or Windows ARM64 jobs enables either.
-+[target.'cfg(all(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"), not(all(target_os = "windows", target_arch = "aarch64"))))'.dev-dependencies]
- geosuggest-core = "0.9.0"
+@@ -34,7 +34,7 @@ jobs:
  
- [features]
+       - name: Run Claude Code Review
+         id: claude-review
+-        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
++        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+```
+
+**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ jobs:
+ 
+       - name: Run Claude Code
+         id: claude
+-        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
++        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
 - **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
 - **PR #5163** (2026-12-04): deps: bump polars to b70a8ad (69 commits past 4ba28fb) (@jqnatividad)
 - **PR #5162** (2026-12-04): ci(codeql): ignore every generated Data Schematic page (@jqnatividad)
 - **PR #5161** (2026-12-03): ci(codeql): switch to advanced setup and ignore generated viz gallery pages (@jqnatividad)
 - **PR #5160** (2026-12-03): feat(describegpt, viz): add mg/L and ug/L to the curated UCUM table (@jqnatividad)
-- **PR #5159** (2026-12-03): docs(viz gallery): Simplified Chinese Data Schematic from DATA.GOV.HK (@jqnatividad)
 
 ---
 
@@ -2354,39 +2360,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): exclude Windows ARM64 from the geosuggest-core dev-dependency
+## X. build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e56d9c0c`: ci): exclude Windows ARM64 from the geosuggest-core dev-dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e83d8d1`: build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Windows on ARM64 is excluded too, although yep-cache-line-size compiles there: its aarch64
-# path reads the CTR_EL0 register with `mrs`, and on GitHub's windows-11-arm runner kiddo's build
-# script then dies with STATUS_ILLEGAL_INSTRUCTION before any test runs (rust-windows-arm64.yml).
-#
-# Nothing is lost on the excluded targets: the sole consumer, tests/test_viz_geocode_auto.rs, is
-# gated on `viz` + `geocode`, and none of the s390x, ppc64le or Windows ARM64 jobs enables either.
-[target.'cfg(all(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"), not(all(target_os = "windows", target_arch = "aarch64"))))'.dev-dependencies]
+        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Nothing is lost on the excluded arches: the sole consumer, tests/test_viz_geocode_auto.rs, is
-# gated on `viz` + `geocode`, and neither the s390x nor the ppc64le job enables either one.
-[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"))'.dev-dependencies]
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e56d9c0c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e83d8d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

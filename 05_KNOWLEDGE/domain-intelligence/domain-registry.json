@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T13:58:01.222Z",
-  "total_records": 3321,
+  "last_updated": "2026-12-04T14:19:35.755Z",
+  "total_records": 3322,
   "domains": {
     "A": {
       "total": 32,
@@ -2001,7 +2001,7 @@
       ]
     },
     "H": {
-      "total": 812,
+      "total": 813,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2814,7 +2814,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv",
         "DOM-H-85C77973",
         "DOM-H-126BDCE7",
-        "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27"
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27",
+        "DOM-H-C84739D7"
       ]
     },
     "I": {
@@ -13378,8 +13379,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "1d644d3f0c09d433412b6bceaa7cf9cd7d9eda8d1e91a04e418e03810ceb8543",
-      "created_at": "2026-12-04T02:04:27.152Z"
+      "content_hash": "6610f4b2debc861179e709b3c99253d26eb709d5104c9c82c7c827a5b02a573f",
+      "created_at": "2026-12-04T14:18:57.152Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13447,8 +13448,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "691630841dcf30b2f94f4520c3d0603223ae8fb3c6906263624db29461509042",
-      "created_at": "2026-12-04T02:04:33.115Z"
+      "content_hash": "bfbfbc3f6383525f0d02a0dce92877c3c5dd6de26d7ab51dfab65637d5de55fa",
+      "created_at": "2026-12-04T14:19:34.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -16112,8 +16113,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "390df3cb298150665fa53770f5fbf44e15a10edc8ab83eb6f250b51f1ae50913",
-      "created_at": "2026-12-04T12:31:06.539Z"
+      "content_hash": "a70069357f7259b86a1b79eab65722c0b6060874d8fffd21f1e6be7aeb51895e",
+      "created_at": "2026-12-04T14:19:35.755Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25119,8 +25120,8 @@
       "title": "Research & Knowledge Intelligence: IFM/PAN2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-research-knowledge-intelligence-ifm-pan2-core-invariants.md",
       "repository": "IFM/PAN2",
-      "content_hash": "7eb54f1cb2e6996ab8886797d48a48a1aefedda3e801a0593097057f4cdcb6db",
-      "created_at": "2026-11-29T18:55:28.826Z"
+      "content_hash": "1c1c56c739de73b7dc912fc139288779a8e26478a45e754d77c5e6354e04c107",
+      "created_at": "2026-12-04T14:18:40.294Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants",
@@ -25179,8 +25180,8 @@
       "title": "Research & Knowledge Intelligence: hf-ifm-pan2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-learnings-research-knowledge-intelligence-hf-ifm-pan2-learnings-core.md",
       "repository": "hf-ifm-pan2-learnings",
-      "content_hash": "93f5b0ac1908ec3cf5d65c70c0aa9d9d52431b3086204ce9a21cd35157f4100f",
-      "created_at": "2026-11-29T18:55:40.829Z"
+      "content_hash": "abaae5f058b6b893c2e848009a5d9e737c4d8374557db11236129b1478417bb6",
+      "created_at": "2026-12-04T14:19:00.639Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants",
@@ -57326,6 +57327,48 @@
       "repository": "typedb-typedb-learnings",
       "content_hash": "0c8e4261f1b67d807adac8719a5c5fb87b32044a039c661d195af028babfc4f0",
       "created_at": "2026-12-04T13:57:58.654Z"
+    },
+    "DOM-H-C84739D7": {
+      "record_id": "DOM-H-C84739D7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291",
+      "content": "When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0677d05c7d624ef2a62854dbcbad19661fe9a6981bd60bb78dc5359aaeafbce9",
+      "summary": "Prevents defects observed in production commit `3e83d8d1`: build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291. Unvalida -> When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://dathere-qsv/dathere-qsv-learnings.md",
+        "source_version": "8da0f732",
+        "observed_at": "2026-12-04T14:18:55.202Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dathere-qsv)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dathere-qsv"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T14:19:32.658Z"
     }
   }
 }

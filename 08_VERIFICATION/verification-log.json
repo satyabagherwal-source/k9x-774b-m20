@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-MXNL",
-    "timestamp": "2026-12-03T01:57:22.017Z",
-    "repository": "ArchiveBox/ArchiveBox",
-    "learningId": "learn-github-archivebox-archivebox",
-    "contentHash": "6e3bc36c5275bbf6cc3e72b617eea4ef1a9fcc1879c1bf0fa03909e85470f41d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-N59F",
-    "timestamp": "2026-12-03T01:57:31.875Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-1JE0",
     "timestamp": "2026-12-03T02:08:43.368Z",
     "repository": "salvo-rs/salvo",
@@ -7492,6 +7462,36 @@
     "contentHash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-K3RB",
+    "timestamp": "2026-12-04T14:18:40.007Z",
+    "repository": "IFM/PAN2",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "2e4e0c02a6d62eb0d5b1b41582dea77dc97358f1f127c1f9b6f3b99ef23417a1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KGJS",
+    "timestamp": "2026-12-04T14:18:56.584Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -16083,3 +16083,6 @@ Every entry in this ledger must capture:
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `2b9509fa` | Multi-dimensional audit evidence | 2026-12-04T13:56:50.382Z |
 | `learn-dom-f-08093351` | `project://hf-autotrust-autotrust-decider-pro-vision-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | 2026-12-04T13:57:23.930Z |
 | `learn-dom-d-a7f2ffc8` | `project://typedb-typedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typedb-typedb-learnings.md` | 2026-12-04T13:57:57.473Z |
+| `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-04T14:18:40.013Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8da0f732` | Multi-dimensional audit evidence | 2026-12-04T14:18:56.589Z |
+| `learn-dom-h-c84739d7` | `project://dathere-qsv` | `8da0f732` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-04T14:19:32.705Z |

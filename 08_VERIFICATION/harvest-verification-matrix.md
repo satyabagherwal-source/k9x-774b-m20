@@ -16050,3 +16050,6 @@
 | `CYCLE-20261204-S18P` | `2026-12-04T13:56:50.377Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12228, Rule 12229, Rule 12230` | Yes (`97caaeaf...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:57:23.930Z` | `hf-autotrust-autotrust-decider-pro-vision-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-08093351` [Domain F] | Yes (`d61bc7ad...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:57:57.473Z` | `typedb-typedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A7F2FFC8` [Domain D] | Yes (`3dd39f24...`) |
+| `CYCLE-20261204-K3RB` | `2026-12-04T14:18:40.007Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`2e4e0c02...`) |
+| `CYCLE-20261204-KGJS` | `2026-12-04T14:18:56.584Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12231` | Yes (`3d728dd3...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T14:19:32.705Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C84739D7` [Domain H] | Yes (`0677d05c...`) |

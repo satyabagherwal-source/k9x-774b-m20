@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e56d9c0c",
+    "sourceVersion": "8da0f732",
     "license": "NOASSERTION",
-    "contentHash": "6148d6cf87b7220fd7e6b00c99f1eb190c98999e098dd9c7eea90c78ce485d11",
-    "lastHarvestedAt": "2026-12-04T02:04:26.632Z",
+    "contentHash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
+    "lastHarvestedAt": "2026-12-04T14:18:56.589Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -12695,8 +12695,8 @@
     "sourceUrl": "https://huggingface.co/IFM/PAN2",
     "sourceVersion": "hf-ifm-pan2",
     "license": "Open-Source",
-    "contentHash": "3da01d664da5103827877947d99b9010b5935417d8c131263929747db67d23f0",
-    "lastHarvestedAt": "2026-11-29T18:55:28.612Z",
+    "contentHash": "2e4e0c02a6d62eb0d5b1b41582dea77dc97358f1f127c1f9b6f3b99ef23417a1",
+    "lastHarvestedAt": "2026-12-04T14:18:40.013Z",
     "learningId": "learn-huggingface-ifm-pan2"
   },
   "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T13:56:54.527Z",
-    "lastVerified": "2026-12-04T13:56:54.527Z",
+    "lastChecked": "2026-12-04T14:19:00.125Z",
+    "lastVerified": "2026-12-04T14:19:00.125Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -119,22 +119,21 @@
     "lastVerified": "2026-12-03T23:58:15.867Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:06:37.491Z",
-    "lastVerified": "2026-12-04T13:06:37.491Z",
+    "lastChecked": "2026-12-04T14:18:55.196Z",
+    "lastVerified": "2026-12-04T14:18:55.196Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "6148d6cf87b7220fd7e6b00c99f1eb190c98999e098dd9c7eea90c78ce485d11",
+    "contentHash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e56d9c0c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -2249,12 +2248,12 @@
     "lastVerified": "2026-12-04T00:32:44.500Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T06:16:45.919Z",
-    "lastVerified": "2026-12-04T06:16:45.919Z",
+    "lastChecked": "2026-12-04T14:18:46.637Z",
+    "lastVerified": "2026-12-04T14:18:46.637Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2263,7 +2262,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "59332d73"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -4480,9 +4480,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-03T14:40:55.670Z",
+    "lastChecked": "2026-12-04T14:18:49.116Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-03T14:40:55.670Z"
+    "lastVerified": "2026-12-04T14:18:49.116Z"
   },
   "actix-actix-web": {
     "name": "actix-web",
@@ -5985,9 +5985,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-03T16:13:21.909Z",
+    "lastChecked": "2026-12-04T14:18:44.133Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-03T16:13:21.909Z"
+    "lastVerified": "2026-12-04T14:18:44.133Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -6894,9 +6894,9 @@
   "apollographql-apollo-kotlin": {
     "name": "apollo-kotlin",
     "officialUrl": "https://github.com/apollographql/apollo-kotlin",
-    "lastChecked": "2026-12-02T04:02:32.570Z",
+    "lastChecked": "2026-12-04T14:18:41.783Z",
     "revisionIdentifier": "ce7030fd",
-    "lastVerified": "2026-12-02T04:02:32.570Z"
+    "lastVerified": "2026-12-04T14:18:41.783Z"
   },
   "k3s-io-k3s": {
     "name": "k3s",
@@ -7304,12 +7304,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crate-ci-typos": {
-    "name": "crate-ci/typos",
+    "name": "typos",
     "officialUrl": "https://github.com/crate-ci/typos",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:36:36.888Z",
-    "lastVerified": "2026-12-03T07:36:36.888Z",
+    "lastChecked": "2026-12-04T14:18:36.624Z",
+    "lastVerified": "2026-12-04T14:18:36.624Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-ci-typos",
@@ -7318,7 +7318,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "60a2afea"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
     "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -14213,6 +14214,23 @@
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
     "contentHash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ifm-pan2": {
+    "name": "IFM/PAN2",
+    "officialUrl": "https://huggingface.co/IFM/PAN2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T14:18:39.180Z",
+    "lastVerified": "2026-12-04T14:18:39.180Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "2e4e0c02a6d62eb0d5b1b41582dea77dc97358f1f127c1f9b6f3b99ef23417a1",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

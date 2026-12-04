@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:57:59.430Z",
+  "last_updated": "2026-12-04T14:19:35.472Z",
   "directives": [
     {
       "id": "CD-001",
@@ -40026,14 +40026,14 @@
     },
     {
       "id": "CD-L9FB",
-      "directive_title": "Reverse-Unit Monotonic Truncation Invariant",
-      "source_repo": "xevrion-hatchzip-learnings",
+      "directive_title": "build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291",
+      "source_repo": "dathere-qsv-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-L9FB-reverse-unit-monotonic-truncation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L9FB-build-deps-bump-anthropics-claude-code-action-from-1-0-290-to-1-0-291.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-21",
-      "domain_letter": "K"
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
     },
     {
       "id": "CD-L9FC",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-PS1B",
+      "id": "CD-LAK0",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PS1B-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LAK0-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -105805,6 +105805,26 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AD4785-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-KGRY",
+      "directive_title": "build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291",
+      "source_repo": "dathere/qsv",
+      "source_commit": "8da0f732",
+      "staged_file": "11_INBOX/candidate-directives/CD-KGRY-build-deps-bump-anthropics-claude-code-action-from-1-0-290-to-1-0-291.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C999BB",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C999BB-bump-version-number.md",
       "staged_date": "2026-12-04"
     }
   ]
