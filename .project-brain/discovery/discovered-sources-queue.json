@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T06:05:00.741Z",
+  "updated_at": "2026-12-04T06:16:58.517Z",
   "stats": {
-    "total_discovered": 14128,
-    "approved_pending_harvest": 13424,
+    "total_discovered": 14148,
+    "approved_pending_harvest": 13444,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13440,
+      "COMMUNITY_AND_EXPERT": 13460,
       "OFFICIAL_DOCUMENTATION": 394,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305918,6 +305918,446 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ink-q-agy-fast-learnings.md",
         "fileName": "ink-q-agy-fast-learnings.md"
+      }
+    },
+    "SRC-4FEDB2ECA71D": {
+      "id": "SRC-4FEDB2ECA71D",
+      "url": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5718?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5718?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:54.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-4B872A99956D": {
+      "id": "SRC-4B872A99956D",
+      "url": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5718/indirect-changes?src=pr&el=tree-more",
+      "title": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5718/indirect-changes?src=pr&el=tree-more",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.060Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-C30192595870": {
+      "id": "SRC-C30192595870",
+      "url": "https://kubernetes.slack.com/archives/C03B6BJAUJ3/p1795617535728819",
+      "title": "https://kubernetes.slack.com/archives/C03B6BJAUJ3/p1795617535728819",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-E640D814D47A": {
+      "id": "SRC-E640D814D47A",
+      "url": "https://github.com/zarf-dev/zarf/compare/main...dwertent:zarf:chore/init-ca-bundle-update?expand=1",
+      "title": "https://github.com/zarf-dev/zarf/compare/main...dwertent:zarf:chore/init-ca-bundle-update?expand=1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-52E4C6209AC1": {
+      "id": "SRC-52E4C6209AC1",
+      "url": "https://github.com/zarf-dev/zarf/compare/v1.0.1...v1.1.0",
+      "title": "https://github.com/zarf-dev/zarf/compare/v1.0.1...v1.1.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-AC99878A4E8B": {
+      "id": "SRC-AC99878A4E8B",
+      "url": "https://github.com/zarf-dev/zarf/issues/5609",
+      "title": "https://github.com/zarf-dev/zarf/issues/5609",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.632Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-1D847E687F9F": {
+      "id": "SRC-1D847E687F9F",
+      "url": "https://github.com/zarf-dev/zarf/commit/1fe4c95bf4fc96304645bdd7b341444fe042123b",
+      "title": "https://github.com/zarf-dev/zarf/commit/1fe4c95bf4fc96304645bdd7b341444fe042123b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-31D612DF7053": {
+      "id": "SRC-31D612DF7053",
+      "url": "https://github.com/zarf-dev/zarf/issues/5630",
+      "title": "https://github.com/zarf-dev/zarf/issues/5630",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.830Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-0DBD9A764190": {
+      "id": "SRC-0DBD9A764190",
+      "url": "https://github.com/zarf-dev/zarf/commit/a339814911178e7f68f637587033e586002001a1",
+      "title": "https://github.com/zarf-dev/zarf/commit/a339814911178e7f68f637587033e586002001a1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:55.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-39844EC88EDB": {
+      "id": "SRC-39844EC88EDB",
+      "url": "https://github.com/zarf-dev/zarf/issues/5632",
+      "title": "https://github.com/zarf-dev/zarf/issues/5632",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-6568BDB9B616": {
+      "id": "SRC-6568BDB9B616",
+      "url": "https://github.com/zarf-dev/zarf/commit/458cd2b572f1287b7e212df868e63992a4ee2cd9",
+      "title": "https://github.com/zarf-dev/zarf/commit/458cd2b572f1287b7e212df868e63992a4ee2cd9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.144Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-A41FDAD222F3": {
+      "id": "SRC-A41FDAD222F3",
+      "url": "https://github.com/zarf-dev/zarf/issues/5702",
+      "title": "https://github.com/zarf-dev/zarf/issues/5702",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-EF32E1BBB83B": {
+      "id": "SRC-EF32E1BBB83B",
+      "url": "https://github.com/zarf-dev/zarf/commit/c1c707c60e402fdc7c66868367aeb3e5122c2cf3",
+      "title": "https://github.com/zarf-dev/zarf/commit/c1c707c60e402fdc7c66868367aeb3e5122c2cf3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-1A65A54B2F88": {
+      "id": "SRC-1A65A54B2F88",
+      "url": "https://github.com/zarf-dev/zarf/issues/5695",
+      "title": "https://github.com/zarf-dev/zarf/issues/5695",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-026A685E6AD9": {
+      "id": "SRC-026A685E6AD9",
+      "url": "https://github.com/zarf-dev/zarf/commit/001952caafcb72b0ed2acb90765417df7148301a",
+      "title": "https://github.com/zarf-dev/zarf/commit/001952caafcb72b0ed2acb90765417df7148301a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-8DAC724D9F60": {
+      "id": "SRC-8DAC724D9F60",
+      "url": "https://github.com/zarf-dev/zarf/issues/5641",
+      "title": "https://github.com/zarf-dev/zarf/issues/5641",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-39870ABC7128": {
+      "id": "SRC-39870ABC7128",
+      "url": "https://github.com/zarf-dev/zarf/commit/6f444bd568a2999856e97d08096d6f5bdb675d8e",
+      "title": "https://github.com/zarf-dev/zarf/commit/6f444bd568a2999856e97d08096d6f5bdb675d8e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.783Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-BBF64C7B8B04": {
+      "id": "SRC-BBF64C7B8B04",
+      "url": "https://github.com/zarf-dev/zarf/issues/5676",
+      "title": "https://github.com/zarf-dev/zarf/issues/5676",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-32D9CABFF235": {
+      "id": "SRC-32D9CABFF235",
+      "url": "https://github.com/zarf-dev/zarf/commit/d9c2a2fe78dff2c6ab85b92e943001a5d0855121",
+      "title": "https://github.com/zarf-dev/zarf/commit/d9c2a2fe78dff2c6ab85b92e943001a5d0855121",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:56.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-5C8E3784E623": {
+      "id": "SRC-5C8E3784E623",
+      "url": "https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB",
+      "title": "https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:16:58.516Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
       }
     }
   }

@@ -16009,3 +16009,7 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `35f4a6e5` | Multi-dimensional audit evidence | 2026-12-04T05:55:19.313Z |
 | `learn-github-ink-q-agy-fast` | `https://github.com/INK-Q/agy-fast` | `55160df9` | Multi-dimensional audit evidence | 2026-12-04T06:04:45.673Z |
 | `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-04T06:04:48.798Z |
+| `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-04T06:16:34.949Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `30c5765c` | Multi-dimensional audit evidence | 2026-12-04T06:16:46.034Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `59332d73` | Multi-dimensional audit evidence | 2026-12-04T06:16:47.072Z |
+| `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `1c5b0719` | Multi-dimensional audit evidence | 2026-12-04T06:16:50.147Z |

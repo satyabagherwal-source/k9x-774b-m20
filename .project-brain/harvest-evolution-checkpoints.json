@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:05:03.419Z",
+  "last_updated": "2026-12-04T06:16:59.540Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-04T01:38:28.578Z",
+      "processed_at": "2026-12-04T06:16:58.186Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -918,7 +918,7 @@
       "staged_for_review": 0
     },
     "zarf-dev-zarf-learnings.md": {
-      "processed_at": "2026-12-02T16:05:08.269Z",
+      "processed_at": "2026-12-04T06:16:54.432Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1838,7 +1838,7 @@
       "staged_for_review": 1
     },
     "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md": {
-      "processed_at": "2026-11-29T10:56:29.283Z",
+      "processed_at": "2026-12-04T06:16:53.845Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4368,7 +4368,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7569,
+  "total_dossiers_evaluated": 7572,
   "total_canonical_promoted": 708,
-  "total_staged_for_review": 5715
+  "total_staged_for_review": 5718
 }

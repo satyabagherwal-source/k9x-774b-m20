@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T06:05:02.986Z",
-  "total_records": 3297,
+  "last_updated": "2026-12-04T06:16:59.108Z",
+  "total_records": 3298,
   "domains": {
     "A": {
-      "total": 31,
+      "total": 32,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -37,7 +37,8 @@
         "domain_intelligence-human-need-intelligence-rtk-ai-rtk-core-invariants",
         "domain_intelligence-human-need-intelligence-rtk-ai-rtk-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-core-invariants",
-        "domain_intelligence-human-need-intelligence-revenuecat-purchases-ios-core-invariants"
+        "domain_intelligence-human-need-intelligence-revenuecat-purchases-ios-core-invariants",
+        "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants"
       ]
     },
     "B": {
@@ -9401,10 +9402,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "532c86e5ac7b776b840f55a07b6ef69e64749832f13750a042fff9369a68d273",
-      "created_at": "2026-12-04T03:55:09.767Z"
+      "content_hash": "77e1796e128a7911dd5f4ec55aa6acb1305f486b34cface40e37fe40a6348256",
+      "created_at": "2026-12-04T06:16:47.619Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24819,8 +24820,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "2e01127660513e8a28dc2b579a8ffdd6273e0bdd83211642cb814defbe9d3016",
-      "created_at": "2026-12-04T01:38:29.546Z"
+      "content_hash": "07ae00334ba0cd0e4d8d348fd38670b56ee2ad3aca73ebbc0490e8affc00d13e",
+      "created_at": "2026-12-04T06:16:59.108Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -27391,8 +27392,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "2a26628772aa56fced03793910855f08a412bf343dbadb1d8d1f99ea5138a483",
-      "created_at": "2026-12-02T16:05:03.300Z"
+      "content_hash": "538029e6769dce209fce56d1b5b2f5eedfa177885e82862b9541438f46999afb",
+      "created_at": "2026-12-04T06:16:46.718Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -27418,8 +27419,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "23ff3a8f82111fb84ee774d1879faf84ba13ee48fe48870d0b7a7ffdef5f0e8c",
-      "created_at": "2026-12-02T16:05:09.887Z"
+      "content_hash": "89f5dacca783b14afe369e7ae238ed0bf546a3478bbfcc202e493c8534f9cbff",
+      "created_at": "2026-12-04T06:16:57.713Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -40236,8 +40237,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-research-k.md",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "content_hash": "af9c2ca7e21b2449a0d00423f0bdefeafdd989ec96a19f7423ab2d6f4e30903a",
-      "created_at": "2026-11-29T10:56:21.832Z"
+      "content_hash": "aa336d99e439a77e27a707bcef8133a64a062be339fa4ad1366beb60587ac39a",
+      "created_at": "2026-12-04T06:16:35.213Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -40245,8 +40246,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-learnings-.md",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
-      "content_hash": "345c3f5916e384de7a0754f34b48c725e8501f23a813ed6f6f1c33e12986a6ff",
-      "created_at": "2026-11-29T10:56:29.629Z"
+      "content_hash": "e96620857a9f3a31a273a30f67925b06b42d71502383fe7e1edaa75752a05a80",
+      "created_at": "2026-12-04T06:16:54.164Z"
     },
     "DOM-H-1273A85F": {
       "record_id": "DOM-H-1273A85F",
@@ -56737,6 +56738,15 @@
       "repository": "ink-q-agy-fast-learnings",
       "content_hash": "88be784dd4e6543e4e4bd2494225545d25d863d296aeab79514dbe2269053cff",
       "created_at": "2026-12-04T06:05:01.349Z"
+    },
+    "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: pingcap/autoflow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pingcap-autoflow-human-need-intelligence-pingcap-autoflow-core-invariants.md",
+      "repository": "pingcap/autoflow",
+      "content_hash": "6ee876af7969850e60a09742747f3075eb9cb4a673878cf503e939b0467f59d1",
+      "created_at": "2026-12-04T06:16:50.673Z"
     }
   }
 }

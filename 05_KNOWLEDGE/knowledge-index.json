@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T06:05:03.220Z",
+  "last_updated": "2026-12-04T06:16:59.337Z",
   "total_verified_learnings": 9212,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30226,
+  "total_items": 30230,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "59332d73",
-      "content_hash": "532c86e5ac7b776b840f55a07b6ef69e64749832f13750a042fff9369a68d273",
+      "content_hash": "77e1796e128a7911dd5f4ec55aa6acb1305f486b34cface40e37fe40a6348256",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T03:55:09.767Z"
+      "persisted_at": "2026-12-04T06:16:47.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "59332d73",
-      "content_hash": "11a468d775b51a8d15186e47b7a09420f53f126e695619b15425183f3f6ce44c",
+      "content_hash": "96de9d5605c05934054ead57599439370b407724b374c98c102304635f705d8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:55:09.977Z"
+      "persisted_at": "2026-12-04T06:16:47.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216893,13 +216893,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "59332d73",
-      "content_hash": "fea7dd668846039264ffa17ac88ceddbb2e8af982f56bded3bb864f637d89a44",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "c527755d05b1077b79fbc2b5679b2b19332888dada0aa892211bcfa0681c00ca",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217089,7 +217089,7 @@
         {
           "number": 12166,
           "title": "Recheck the deployment freeze inside the memory pool's fee check",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217097,7 +217097,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:55:08.995Z",
+      "verified_at": "2026-12-04T06:16:46.760Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264589,9 +264589,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e01127660513e8a28dc2b579a8ffdd6273e0bdd83211642cb814defbe9d3016",
+      "content_hash": "07ae00334ba0cd0e4d8d348fd38670b56ee2ad3aca73ebbc0490e8affc00d13e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:38:29.546Z"
+      "persisted_at": "2026-12-04T06:16:59.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -264601,9 +264601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7ca965ef90045834bcd58143ae7c4a6f42911f7f7edd0adf9004b0bd88055a5",
+      "content_hash": "7536570b6ea57a28bcada6d9cf8eb2e5b31ef0e4f4d345f3d4311cdd3fac8045",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:38:29.814Z"
+      "persisted_at": "2026-12-04T06:16:59.337Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -279854,8 +279854,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "c1c707c6",
-      "content_hash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
+      "source_version": "30c5765c",
+      "content_hash": "db7004f3ccb3ca074946043bd73131ab78f4e25c56611afef344cf910ee5848b",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -279900,7 +279900,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T16:05:02.442Z",
+      "verified_at": "2026-12-04T06:16:45.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279954,10 +279954,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "c1c707c6",
-      "content_hash": "50793b6040eb80621a0940aea9014efd6405b5af23cbf8f05fcdc34c9b16986d",
+      "source_version": "30c5765c",
+      "content_hash": "cb327edf3c8b719873282b8099536162894dfc974e2dbe7f507b45f7e8a93422",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:05:03.515Z"
+      "persisted_at": "2026-12-04T06:16:46.964Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -280041,9 +280041,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "23ff3a8f82111fb84ee774d1879faf84ba13ee48fe48870d0b7a7ffdef5f0e8c",
+      "content_hash": "89f5dacca783b14afe369e7ae238ed0bf546a3478bbfcc202e493c8534f9cbff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T16:05:09.887Z"
+      "persisted_at": "2026-12-04T06:16:57.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -280053,9 +280053,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a6e658dfe30b1db3b87c1be9ce210c2bf59c3a7544bdb0417113fd06064c7e1",
+      "content_hash": "04e48b2bd858aab0eef37ce9b7d3ae209f8080a2c8a79243fb1ff90d50413d05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:05:10.105Z"
+      "persisted_at": "2026-12-04T06:16:57.941Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -292731,7 +292731,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "2d0c09c403075a00a94436eace34f712af944cad67272359170b0324396e2720",
+      "content_hash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "promoted_rules": [
@@ -292751,7 +292751,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T10:56:21.123Z",
+      "verified_at": "2026-12-04T06:16:34.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330021,9 +330021,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "af9c2ca7e21b2449a0d00423f0bdefeafdd989ec96a19f7423ab2d6f4e30903a",
+      "content_hash": "aa336d99e439a77e27a707bcef8133a64a062be339fa4ad1366beb60587ac39a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T10:56:21.832Z"
+      "persisted_at": "2026-12-04T06:16:35.213Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -330033,9 +330033,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "345c3f5916e384de7a0754f34b48c725e8501f23a813ed6f6f1c33e12986a6ff",
+      "content_hash": "e96620857a9f3a31a273a30f67925b06b42d71502383fe7e1edaa75752a05a80",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T10:56:29.629Z"
+      "persisted_at": "2026-12-04T06:16:54.164Z"
     },
     "rule-9897": {
       "learning_id": "rule-9897",
@@ -383239,8 +383239,8 @@
       "slug": "pingcap-autoflow",
       "platform": "github",
       "source_url": "https://github.com/pingcap/autoflow",
-      "source_version": "c5c06e20",
-      "content_hash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
+      "source_version": "1c5b0719",
+      "content_hash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "promoted_rules": [
@@ -383258,6 +383258,11 @@
           "number": 11960,
           "title": "Require patched dnspython and align the backend Python minimum",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12187,
+          "title": "Require AnyIO 4.14.2 for backend TLS and streams",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -383265,7 +383270,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:27:31.260Z",
+      "verified_at": "2026-12-04T06:16:49.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -383319,10 +383324,10 @@
       "relative_path": "08_VERIFICATION/pingcap-autoflow-verification-protocol-empirical-defect-shield-for-pingcap-autof.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/autoflow",
       "repository": "pingcap/autoflow",
-      "source_version": "c5c06e20",
-      "content_hash": "06f9dc509653a495ba0f7b575047abced6d9ff3f26419ea8a7e4b3210f767844",
+      "source_version": "1c5b0719",
+      "content_hash": "61a0ccef1b3fb5bb08bb59ab3c9dce3cde3f68de109d8cb7b0f55b4016ab5384",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:27:32.273Z"
+      "persisted_at": "2026-12-04T06:16:50.908Z"
     },
     "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
@@ -417934,26 +417939,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12166,
       "title": "Recheck the deployment freeze inside the memory pool's fee check",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "59332d73",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T03:55:08.995Z"
+      "verified_at": "2026-12-04T06:16:46.760Z"
     },
     "candidate_directive-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check": {
       "item_id": "candidate_directive-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A9NL-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CNHB-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check.md",
       "title": "Recheck the deployment freeze inside the memory pool's fee check",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "59332d73",
-      "content_hash": "944c4f39b701b22ac64847b1234aa2e2178e903f809756e8fb87ece66e67202c",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0501be475d1f8ce2ef3c12830127376c5569037f6e97b29a159746f1d0b763de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:55:09.541Z"
+      "persisted_at": "2026-12-04T06:16:58.850Z"
     },
     "candidate_directive-pg2pg-upsert-when-destination-table-is-owned-by-extension": {
       "item_id": "candidate_directive-pg2pg-upsert-when-destination-table-is-owned-by-extension",
@@ -418711,6 +418716,56 @@
       "content_hash": "b8441d6db74115015d7cd66b41180db0fe944147d73b442e20c02bf252adcc26",
       "domain_letter": "K",
       "persisted_at": "2026-12-04T06:05:01.578Z"
+    },
+    "rule-12187": {
+      "learning_id": "rule-12187",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12187,
+      "title": "Require AnyIO 4.14.2 for backend TLS and streams",
+      "source_url": "https://github.com/pingcap/autoflow",
+      "source_version": "1c5b0719",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T06:16:49.846Z"
+    },
+    "candidate_directive-require-anyio-4-14-2-for-backend-tls-and-streams": {
+      "item_id": "candidate_directive-require-anyio-4-14-2-for-backend-tls-and-streams",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CGZC-require-anyio-4-14-2-for-backend-tls-and-streams.md",
+      "title": "Require AnyIO 4.14.2 for backend TLS and streams",
+      "repository": "pingcap/autoflow",
+      "source_version": "1c5b0719",
+      "content_hash": "6b52663a7b35efa004ac216ba7d1e8044ce60006571acf21e3c4a15e4c386ff7",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-04T06:16:50.425Z"
+    },
+    "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-pingcap-autoflow-human-need-intelligence-pingcap-autoflow-core-invariants.md",
+      "title": "Human & Need Intelligence: pingcap/autoflow Core Invariants",
+      "repository": "pingcap/autoflow",
+      "source_version": "1c5b0719",
+      "content_hash": "6ee876af7969850e60a09742747f3075eb9cb4a673878cf503e939b0467f59d1",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-04T06:16:50.673Z"
+    },
+    "candidate_directive-main-release-1-1-0": {
+      "item_id": "candidate_directive-main-release-1-1-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMES-main-release-1-1-0.md",
+      "title": "main): release 1.1.0",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce4541f1fd3b9d80371ff96496b10f7b55d28378261a9d3482d641984af71229",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T06:16:57.464Z"
     }
   },
   "ai-builder-brain": {

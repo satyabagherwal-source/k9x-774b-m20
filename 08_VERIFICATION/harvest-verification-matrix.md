@@ -15976,3 +15976,7 @@
 | `CYCLE-20261204-KSPN` | `2026-12-04T05:55:19.259Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12185` | Yes (`1887c77d...`) |
 | `CYCLE-20261204-WXR8` | `2026-12-04T06:04:45.668Z` | `INK-Q/agy-fast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12186` | Yes (`7ae1233d...`) |
 | `CYCLE-20261204-X060` | `2026-12-04T06:04:48.792Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`ba035814...`) |
+| `CYCLE-20261204-C51C` | `2026-12-04T06:16:34.944Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`421f51a2...`) |
+| `CYCLE-20261204-CDL8` | `2026-12-04T06:16:46.028Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md` | Yes (`db7004f3...`) |
+| `CYCLE-20261204-CEE2` | `2026-12-04T06:16:47.066Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12166` | Yes (`c527755d...`) |
+| `CYCLE-20261204-CGRI` | `2026-12-04T06:16:50.142Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12187` | Yes (`bcb4508a...`) |

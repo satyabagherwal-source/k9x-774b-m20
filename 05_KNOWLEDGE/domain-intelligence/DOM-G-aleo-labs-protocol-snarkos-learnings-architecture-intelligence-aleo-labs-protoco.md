@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:38:29.109Z",
+  "timestamp": "2026-12-04T06:16:58.689Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:38:29.109Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T06:16:58.689Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `1c085398`  
+> **Source Version**: `59332d73`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:38:20.447Z  
+> **Timestamp**: 2026-12-04T06:16:45.926Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:38:20.441Z  
+> **Harvest Timestamp**: 2026-12-04T06:16:45.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -192,7 +192,12 @@ use crate::{
     helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
     spawn_blocking,
 };
-use snarkos_node_bft_ledger_service::{LedgerService, deserialize_transaction_strict};
+use snarkos_node_bft_ledger_service::{
+    LedgerService,
+    check_deployment_not_frozen,
+    deserialize_transaction_strict,
+    is_deployment,
+};
 use snarkos_utilities::{
     locks::parking_lot::{Mutex, RwLock},
     time::timeout,
@@ -212,6 +217,16 @@ use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
 use tokio::{sync::oneshot, task::JoinHandle};
+
+/// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+enum TransmissionSource {
+    /// Fetched in response to a worker ping. The ready-queue capacity limit applies, and deployments
+    /// are turned away while they are frozen.
+    Ping,
+    /// Fetched to materialize a peer's batch proposal before signing it. Every transmission is kept.
+    PeerProposal,
+}
 
 /// A worker's main role is maintaining a queue of verified ("ready") transmissions,
 /// which will eventually be fetched by the primary when the primary generates a new batch.
@@ -410,17 +425,7 @@ impl<N: Network> Worker<N> {
         self.ready.write().insert_front(key, value);
     }
 
-    /// Removes and returns the transmission at the front of the ready queue.
-    pub(crate) fn remove_front(&self) -> Option<(TransmissionID<N>, Transmission<N>)> {
-        self.ready.write().remove_front()
-    }
-
-    /// Reinserts the specified transmission into the ready queue.
-    pub(crate) fn reinsert(&self, transmission_id: TransmissionID<N>, transmission: Transmission<N>) -> bool {
-        // Check if the transmission ID exists.
-        if !self.contains_transmission(transmission_id) {
-            // Insert the transmission into the ready queue.
-            return self.ready.write().insert(
+    /// Removes and returns the transmission at the front of the re
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -670,11 +675,10 @@ impl<N: Network> TransactionsQueueInner<N> {
     fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
         self.pop().map(|(id, queued)| (id, queued.transaction))
     }
-}
 
-struct PriorityQueue<N: Network> {
-    /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter:
+    /// Removes every transaction, and returns the IDs of those removed.
+    pub fn clear(&mut self) -> Vec<N::TransactionID> {
+
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1847,378 +1851,316 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3fc7b09` (2026-12-03)
-**Commit Message**: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops
+### Incident Patch 1: `79fc54e7` (2026-12-04)
+**Commit Message**: Recheck the deployment freeze inside the memory pool's fee check
 
-`add_unconfirmed_transaction` drained the memory pool after every
-admission, including a transaction seen recently or held back. A
-validator gets one copy of a transaction per relaying peer, and each
-copy took the queue lock and waited on the drain. The drain now runs
-only when the transaction entered the queue.
+A gossiped deployment can pass the freeze check at admission, then wait
+for a fee check slot or a blocking thread while a freeze passes.
 
-A transaction rejected because the pool is full is rejected before the
-queue's insert, which counts the drop, so it was missing from
-`snarkos_consensus_dropped_transactions`. The early return counts it.
+- `CoreLedgerService::check_fee`, used only by the memory pool's
+  admission, reads the freeze inside the blocking task, just before the
+  VM's fee check, and refuses a deployment unchecked during a freeze. The
+  mock ledger does the same.
+- Consensus forgets a deployment refused there, so it can be sent again
+  after the thaw.
+- A test holds every fee check slot, starts a deployment's admission,
+  has a freeze pass, and releases the slots: no fee check runs, and the
+  same deployment is admitted after the thaw.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
 
-**File**: `node/consensus/src/lib.rs` (modified, +40/-12)
+**File**: `node/bft/ledger-service/src/ledger.rs` (modified, +13/-6)
 ```diff
-@@ -473,20 +473,27 @@ impl<N: Network> Consensus<N> {
-         transaction: Transaction<N>,
-         on_verified: impl FnOnce() + Send + Sync + 'static,
-     ) -> Result<()> {
--        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
--        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
--        // the transactions taken from the queue, or their callbacks.
-+        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
-+        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
-+        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
-         let consensus = self.clone();
-         tokio::spawn(async move {
--            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
--            consensus.process_unconfirmed_transactions().await
-+            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
-+                true => consensus.process_unconfirmed_transactions().await,
-+                false => Ok(()),
-+            }
+@@ -553,13 +553,20 @@ impl<N: Network, C: ConsensusStorage<N>> LedgerService<N> for CoreLedgerService<
+     /// thread, and returns the transaction.
+     async fn check_fee(&self, transaction: Transaction<N>) -> Result<Transaction<N>> {
+         let ledger = self.ledger.clone();
++        let deployment_freeze = self.deployment_freeze.clone();
+         spawn_blocking!({
+-            let result = match transaction.fee_transition() {
+-                // A transaction without a fee is checked in full: the VM applies its own fee exemption.
+-                None => ledger.check_transaction_basic(&transaction, None, &mut rand::rng()),
+-                Some(_) => ledger.vm().check_fee(&transaction, None, false),
+-            };
+-            result.map(|()| transaction)
++            // A freeze can pass while the admission waits for a fee check slot or a thread, so the freeze is read
++            // again just before the check.
++            check_unless_frozen(
++                transaction.is_deploy(),
++                || deployment_freeze.policy(&ledger),
++                || match transaction.fee_transition() {
++                    // A transaction without a fee is checked in full: the VM applies its own fee exemption.
++                    None => ledger.check_transaction_basic(&transaction, None, &mut rand::rng()),
++                    Some(_) => ledger.vm().check_fee(&transaction, None, false),
++                },
++            )
++            .map(|()| transaction)
          })
-         .await?
      }
  
-     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
--    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
--    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
-+    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
-+    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
-+    async fn admit_unconfirmed_transaction(
-+        &self,
-+        transaction: Transaction<N>,
-+        on_verified: OnVerified,
-+    ) -> Result<bool> {
-         // Calculate the transmission checksum.
-         let bytes = transaction.to_bytes_le()?;
-         let size = bytes.len();
-@@ -508,7 +515,7 @@ impl<N: Network> Consensus<N> {
-                 #[cfg(feature = "metrics")]
-                 metrics::record_mempool_transaction(kind, "recently_seen");
-                 // If the transaction was recently seen, return early.
--                return Ok(());
-+                return Ok(false);
-             }
-             // Check if the transaction already exists in the ledger.
-             if self.ledger.contains_transmission(&TransmissionID::Transaction(transaction_id, checksum))? {
-@@ -528,7 +535,10 @@ impl<N: Network> Consensus<N> {
-             if !self.transactions_queue.read().would_admit(transaction.is_execute(), priority_fee) {
-                 self.seen_transactions.lock().pop(&transaction_id);
-                 #[cfg(feature = "metrics")]
--                metrics::record_mempool_transaction(kind, "rejected_pool_full");
-+                {
-+                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
-+                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-+                }
-                 bail!("The memory pool is full");
-             }
-             // Hold back a transaction whose global state root this node does not know yet: its fee check
-@@ -537,7 +547,7 @@ impl<N: Network> Consensus<N> {
-                 #[cfg(feature = "metrics")]
-                 metrics::record_mempool_transaction(kind, "awaiting_state_root");
-                 self.await_state_root(Queued { transaction, on_verified }, size);
--                return Ok(());
-+                return Ok(false);
-             }
-             // Reject the transaction if too many wait for a fee check. It is forgotten by the seen cache, so it can
-             // be resubmitted.
-@@ -592,10 +602,10 @@ impl<N: Network> Consensus<N> {
-                     metrics::TrackedId::Transaction(transaction_id),
-                 );
-             }
--            insertion?;
-+            let inserted = matches!(insertion?, QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_));
-             trace!("Received unconfirmed transaction '{}' in the queue", fmt_id(transaction_id));
-+            Ok(inserted)
-         }
--        Ok(())
-     }
- 
-     /// Processes unconfirmed transactions in the mempool, and passes them to the BFT layer
-@@ -1556,6 +1566,24 @@ mod tests {
-         assert_eq!(ready[0].transaction.id(), waiting.id());
-     }
- 
-+    #[tokio::test]
-+    async fn a_transaction_that_does_not_enter_the_queue_does_not_drain_it() {
-+        let mut rng = TestRng::default();
-+        let held_back = sample_execution_transaction(&mut rng);
-+        let state_root = held_back.fee_transition().unwrap().global_state_root();
-+        let ledger =
-+            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
-+        let consensus = sample_consensus(l
 ```
 
----
-
-### Incident Patch 2: `072265b5` (2026-12-02)
-**Commit Message**: consensus: admit a transaction in its own task, and test the review fixes
-
-- add_unconfirmed_transaction runs the admission and the drain in a task of its own. The fee check waits after
-  the seen cache records the transaction, so a cancelled caller could otherwise leave it seen but not queued.
-- Tests: a caller cancelled during the fee check does not lose the transaction; a held-back transaction whose
-  root is known is taken without waiting for a block; held-back deployments drain one per pass.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
-
-**File**: `node/consensus/src/lib.rs` (modified, +68/-5)
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +4/-0)
 ```diff
-@@ -468,11 +468,15 @@ impl<N: Network> Consensus<N> {
-         transaction: Transaction<N>,
-         on_verified: impl FnOnce() + Send + Sync + 'static,
-     ) -> Result<()> {
--        self.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
--        // Try to process the unconfirmed transactions in the memory pool. A task of its own does this, so that a
--        // caller that is cancelled cannot drop the transactions taken from the queue, or their callbacks.
-+        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
-+        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
-+        // the transactions taken from the queue, or their callbacks.
-         let consensus = self.clone();
--        tokio::spawn(async move { consensus.process_unconfirmed_transactions().await }).await?
-+        tokio::spawn(async move {
-+            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
-+            consensus.process_unconfirmed_transactions().await
-+        })
-+        .await?
+@@ -368,6 +368,10 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+ 
+     /// Returns the transaction, unless the mock was configured to fail its fee check.
+     async fn check_fee(&self, transaction: Transaction<N>) -> Result<Transaction<N>> {
++        // As the core ledger does, refuse a deployment during a freeze before the check.
++        if transaction.is_deploy() {
++            crate::check_deployment_not_frozen(self.deployment_freeze_policy())?;
++        }
+         self.num_fee_checks.fetch_add(1, Ordering::Relaxed);
+         if self.invalid_fee_transaction_ids.contains(&transaction.id()) {
+             bail!("[MockLedgerService] Invalid fee in transaction {}", fmt_id(transaction.id()));
+```
+
+**File**: `node/bft/ledger-service/src/traits.rs` (modified, +3/-0)
+```diff
+@@ -178,6 +178,9 @@ pub trait LedgerService<N: Network>: std::fmt::Debug + Send + Sync {
+     ///
+     /// A transaction without a fee is checked in full, as by [`Self::check_transaction_basic`], so the
+     /// VM decides whether it is exempt from the fee.
++    ///
++    /// Only the memory pool's admission uses this. A deployment is refused, unchecked, if deployments are
++    /// frozen when the check is about to start.
+     async fn check_fee(&self, transaction: Transaction<N>) -> Result<Transaction<N>>;
+ 
+     /// Returns `true` if the ledger contains the given serial number.
+```
+
+**File**: `node/consensus/src/lib.rs` (modified, +40/-0)
+```diff
+@@ -699,6 +699,14 @@ impl<N: Network> Consensus<N> {
+                 };
+                 match self.check_fee(transaction).await {
+                     Ok(transaction) => transaction,
++                    // A freeze passed while the admission waited for its fee check. Forget the deployment, so it
++                    // can be sent again after the thaw.
++                    Err(err) if DeploymentsFrozen::is_in(&err) => {
++                        self.forget_unchecked_transaction(transaction_id);
++                        #[cfg(feature = "metrics")]
++                        metrics::record_mempool_transaction(kind, "rejected_deployments_frozen");
++                        return Err(err);
++                    }
+                     Err(err) => {
+                         #[cfg(feature = "metrics")]
+                         metrics::record_mempool_transaction(kind, "rejected_invalid_fee");
+@@ -1773,6 +1781,38 @@ mod tests {
+         wait_until(|| consensus.contains_transaction(&transaction.id())).await;
      }
  
-     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
-@@ -1182,6 +1186,7 @@ mod tests {
-         ledger::{committee::test_helpers::sample_committee, test_helpers::sample_execution_transaction_with_fee},
-         prelude::{MainnetV0, TestRng},
-     };
-+    use std::time::Duration;
- 
-     type CurrentNetwork = MainnetV0;
- 
-@@ -1427,7 +1432,65 @@ mod tests {
-         }
-         ledger.advance_height();
-         assert_eq!(consensus.take_awaited_transactions(10).len(), MAX_DEPLOYMENTS_PER_INTERVAL);
-+        {
-+            let awaiting = consensus.awaiting_state_root.lock();
-+            assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
-+        }
-+        // The next pass takes the remaining deployment without waiting for another block.
-+        assert_eq!(consensus.take_awaited_transactions(10).len(), 1);
-         let awaiting = consensus.awaiting_state_root.lock();
--        assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
-+        assert_eq!((awaiting.resolved.len(), awaiting.num_entries, awaiting.num_bytes), (0, 0, 0));
-+    }
-+
++    /// A freeze that passes while a deployment waits for a fee check slot stops the check, and the deployment
++    /// can be sent again after the thaw.
 +    #[tokio::test]
-+    async fn a_held_back_transaction_whose_root_is_known_is_taken_without_waiting_for_a_block() {
++    async fn a_freeze_that_passes_during_the_wait_for_a_fee_check_refuses_the_deployment() {
 +        let mut rng = TestRng::default();
-+        let waiting = sample_execution_transaction(&mut rng);
-+        let state_root = waiting.fee_transition().unwrap().global_state_root();
-+        let ledger =
-+            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
++        let deployment = sample_deployment_transaction(&mut rng);
++        let ledger = Arc::new(MockLedgerService::new(sample_committee(&mut rng)));
 +        let consensus = sample_consensus(ledger.clone(), &mut rng).await;
 +
-+        consensus.admit_unconfirmed_transaction(waiting.clone(), noop()).await.unwrap();
-+        ledger.learn_state_root(&state_root);
-+        ledger.advance_height();
-+        // This pass finds the root, but there is no room.
-+        assert!(consensus.take_awaited_transactions(0).is_empty());
-+        // A later pass at the same height takes the transaction.
-+        let ready = consensus.take_awaited_transactions(10);
-+        assert_eq!(ready.len(), 1);
-+        assert_eq!(ready[0].transaction.id(), waiting.id());
-+    }
-+
-+    #[tokio::test]
-+    async fn a_caller_cancelled_during_the_fee_check_does_not_lose_the_transaction() {
-+        let mut rng = TestRng::default();
-+        let transaction = sample_execution_transaction(&mut rng);
-+        let consensus = sample_consensus(Arc::new(MockLedgerService::new(sample_committee(&mut rng))), &mut rng).await;
-+
-+        // Hold every fee check slot, so that the admission waits in the fee check.
++        // Hold every fee check slot, so that the admission waits for one.
 +        let slots = consensus.fee_check_slots.acquire_many(MAX_PARALLEL_FEE_CHECKS as u32).await.unwrap();
-+        let caller = {
-+            let (consensus, transaction) = (consensus.clone(), transaction.clone());
-+            tokio::spawn(async move { consensus.add_unconfirmed_transaction(transaction, || {}).await })
++        let admission = {
++            let (consensus, deployment) = (consensus.clone(), deployment.clone());
++            tokio::spawn(async move { consensus.admit_unconfirmed_transaction(deployment, noop()).await })
 +        };
-+        wait_until(|| is_seen(&consensus, &transaction.id())).await;
-+        caller.abort();
-+        assert!(caller.await.unwrap_err().is_cancelled());
++        wait_until(|| is_seen(&consensus, &deployment.id())).await;
++        // A freeze passes, then the slots are released.
++        ledger.set_deployment_freeze(Some(FREEZE));
 +        drop(slots);
-+        // The admission finishes, and the transaction reaches the memory pool. The drain that follows panics,
-+        // because the primary does not run in this test.
-+        wait_until(|| consensus.contains_transaction(&transaction.id())).await;
++        let error = admission.await.unwrap().unwrap_err();
++        assert!(DeploymentsFrozen::is_in(&error), "{error}");
++        assert_eq!(ledger.num_fee_checks(), 0);
++        assert!(!is_seen(&consensus, &deployment.id()));
++        assert!(!consensus.contains_transaction(&deployment.id()));
++
++        // After the thaw, the same deployment is checked and admitted.
++        ledger.set_deployment_freeze(None);
++        assert!(consensus.admit_unconfirmed_transaction(deployment.clone(), noop()).await.unwrap());
++        assert_eq!(ledger.num_fee_checks(), 1);
++        assert!(consensus.contains_transaction(&deployment.id()));
 +    }
 +
-+    /// Waits up to 10 s for the condition to hold.
-+    async fn wait_until(condition: impl Fn() -> bool) {
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            while !condition() {
-+                tokio::time::sleep(Duration::from_millis(10)).await;
-+            }
-+        })
-+        .await
-+        .unwrap();
-     }
- }
+     #[tokio::test]
+     async fn a_transaction_over_the_pending_fee_check_limit_is_rejected_and_forgotten() {
+         let mut rng = TestRng::default();
 ```
 
 ---
 
-### Incident Patch 3: `951a2ffe` (2026-12-03)
-**Commit Message**: Revert "consensus: a resubmission does not schedule another worker check of the same bytes"
+### Incident Patch 2: `3436a233` (2026-11-24)
+**Commit Message**: Serve the built-in freeze program from the REST program routes
 
-This reverts commit f14bbfdaa. The record is keyed by the transaction's
-bytes, and the execution proof can change without changing the ID or
-invalidating the fee, so each variant gets a check anyway at no cost to
-the sender. Keyed by ID alone, it would let anyone who sees a
-transaction submit its ID with a bad proof and have the valid bytes
-rejected. The REST lane and the per-IP rate limit bound these
-submissions, as for any new transaction.
+aleo_deployment_freeze.aleo is loaded by every process but never
+deployed, so the deployment store does not have it, and the program
+routes answered 404. SDKs and Leo fetch a program from these routes to
+build a call to it or to resolve an import of it.
+
+The program routes now fall back to the VM's copy of a built-in program
+that the ledger does not have, at edition 0: /program/{id} (with or
+without metadata), /program/{id}/0, /program/{id}/latest_edition and
+/program/{id}/amendment_count. Only REST reads this; nothing that
+consensus reads changes.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
 
-**File**: `node/consensus/src/lib.rs` (modified, +1/-89)
+**File**: `node/rest/src/lib.rs` (modified, +30/-1)
 ```diff
-@@ -89,8 +89,6 @@ const MAX_PARALLEL_FEE_CHECKS: usize = 16;
- const MAX_PENDING_FEE_CHECKS: usize = 2 * MAX_PARALLEL_FEE_CHECKS;
- /// The maximum number of transactions held back until this node learns their global state root.
- const MAX_AWAITING_STATE_ROOT: usize = 1 << 10;
--/// The number of transactions whose BFT worker check this node remembers while it runs or after it failed.
--const MAX_WORKER_CHECKS_REMEMBERED: usize = 1 << 12;
- /// The maximum total serialized size, in bytes, of the transactions held back until this node learns their
- /// global state root.
- const MAX_AWAITING_STATE_ROOT_BYTES: usize = 64 << 20;
-@@ -110,17 +108,6 @@ pub enum TransactionAdmission {
-     FeeTransaction,
-     /// The memory pool is full, and the transaction's priority fee is too low to evict another.
-     PoolFull,
--    /// The BFT worker's check failed recently on a transaction with the same ID and bytes.
--    FailedCheck,
--}
--
--/// The state of a transaction's BFT worker check, as the memory pool last saw it.
--#[derive(Clone, Copy, Debug, PartialEq, Eq)]
--enum WorkerCheck {
--    /// The transaction was handed to the BFT worker, and its check has not finished.
--    Running,
--    /// The BFT worker's check failed.
--    Failed,
- }
+@@ -866,7 +866,10 @@ mod route_tests {
+             test_helpers::sample_genesis_committee,
+         },
+         prelude::{Address, Identifier, MainnetV0, Plaintext, PrivateKey, Program, Transaction, Value},
+-        synthesizer::{process::deployment_freeze::FreezeWindow, program::FinalizeStoreTrait},
++        synthesizer::{
++            process::deployment_freeze::{DEPLOYMENT_FREEZE_PROGRAM_ID, FreezeWindow},
++            program::FinalizeStoreTrait,
++        },
+         utilities::TestRng,
+     };
  
- /// Where an unconfirmed transaction came from.
-@@ -200,8 +187,6 @@ pub struct Consensus<N: Network> {
-     fee_check_slots: Arc<Semaphore>,
-     /// Bounds the transactions that wait for a fee check or run one.
-     pending_fee_checks: Arc<Semaphore>,
--    /// The BFT worker checks that run or failed recently, by transmission ID, which commits to a transaction's bytes.
--    worker_checks: Arc<Mutex<LruCache<TransmissionID<N>, WorkerCheck>>>,
-     #[cfg(feature = "metrics")]
-     transmissions_tracker: Arc<Mutex<metrics::TransmissionTracker<N>>>,
-     /// The spawned handles.
-@@ -270,7 +255,6 @@ impl<N: Network> Consensus<N> {
-             awaiting_state_root: Default::default(),
-             fee_check_slots: Arc::new(Semaphore::new(MAX_PARALLEL_FEE_CHECKS)),
-             pending_fee_checks: Arc::new(Semaphore::new(MAX_PENDING_FEE_CHECKS)),
--            worker_checks: Arc::new(Mutex::new(LruCache::new(NonZeroUsize::new(MAX_WORKER_CHECKS_REMEMBERED).unwrap()))),
-             #[cfg(feature = "metrics")]
-             // Cover the inbound queues plus transmissions already handed to the BFT: up to
-             // `MAX_TRANSMISSIONS_TOLERANCE` in the workers, and as many again in certificates awaiting commit.
-@@ -559,9 +543,6 @@ impl<N: Network> Consensus<N> {
-                 bail!("Transaction '{}' is a fee transaction (skipping)", fmt_id(transaction_id))
-             }
-             TransactionAdmission::PoolFull => bail!("The memory pool is full"),
--            TransactionAdmission::FailedCheck => {
--                bail!("Transaction '{}' failed the BFT worker's check (skipping)", fmt_id(transaction_id))
--            }
-         }
+@@ -1003,6 +1006,32 @@ mod route_tests {
+         assert_eq!(body, "[]");
      }
  
-@@ -641,23 +622,6 @@ impl<N: Network> Consensus<N> {
-             metrics::record_mempool_transaction(kind, "in_ledger");
-             return Ok(Some(TransactionAdmission::InLedger));
++    #[tokio::test]
++    async fn program_routes_serve_the_built_in_freeze_program() {
++        let rest = sample_rest().await;
++        let id = DEPLOYMENT_FREEZE_PROGRAM_ID;
++
++        // The program is built in and never deployed, so the routes serve the VM's copy at edition 0.
++        let (status, body) = get(&rest, &format!("/program/{id}")).await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++        assert!(body.contains("submit_votes"), "{body}");
++        let (status, body) = get(&rest, &format!("/program/{id}?metadata=true")).await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++        assert!(body.contains(r#""edition":0"#) && body.contains(r#""transaction_id":null"#), "{body}");
++        let (status, body) = get(&rest, &format!("/program/{id}/latest_edition")).await;
++        assert_eq!((status, body.as_str()), (StatusCode::OK, "0"));
++        let (status, body) = get(&rest, &format!("/program/{id}/0")).await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++        let (status, body) = get(&rest, &format!("/program/{id}/amendment_count")).await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++
++        // It has no other edition, and other programs that are not deployed are still not found.
++        let (status, body) = get(&rest, &format!("/program/{id}/1")).await;
++        assert_eq!(status, StatusCode::NOT_FOUND, "{body}");
++        let (status, body) = get(&rest, "/program/not_deployed.aleo").await;
++        assert_eq!(status, StatusCode::NOT_FOUND, "{body}");
++    }
++
+     #[tokio::test]
+     async fn responses_are_compact_json() {
+         let rest = sample_rest().await;
+```
+
+**File**: `node/rest/src/routes.rs` (modified, +37/-12)
+```diff
+@@ -36,6 +36,7 @@ use snarkvm::{
+         block::Transaction,
+     },
+     synthesizer::{
++        process::deployment_freeze::is_built_in_program,
+         program::{FinalizeGlobalState, StackTrait},
+         vm::{History, MappingName},
+     },
+@@ -1016,16 +1017,20 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
+         Path(id): Path<ProgramID<N>>,
+         metadata: Query<Metadata>,
+     ) -> Result<ErasedJson, RestError> {
+-        // Get the program from the ledger.
+-        let program = rest
+-            .ledger
+-            .get_program(id)
+-            .with_context(|| format!("Failed to find program `{id}`"))
+-            .map_err(map_missing_resource_error)?;
++        // Get the program from the ledger, or the built-in program.
++        let program = match rest.ledger.get_program(id) {
++            Ok(program) => program,
++            Err(error) => match rest.built_in_program(&id) {
++                Some(program) => program,
++                None => {
++                    return Err(map_missing_resource_error(error.context(format!("Failed to find program `{id}`"))));
++                }
++            },
++        };
+         // Check if metadata is requested and return the program with metadata if so.
+         if metadata.metadata.unwrap_or(false) {
+             // Get the edition of the program.
+-            let edition = rest.ledger.get_latest_edition_for_program(&id)?;
++            let edition = rest.latest_edition_for_program(&id)?;
+             return rest.return_program_with_metadata(program, edition);
          }
--        // For a client, report a transaction whose BFT worker check runs as queued, and one whose check failed as
--        // failed, so that resubmitting the same bytes does not schedule another check.
--        if via == Via::Client {
--            match self.worker_checks.lock().get(&transmission_id) {
--                Some(WorkerCheck::Running) => {
--                    #[cfg(feature = "metrics")]
--                    metrics::record_mempool_transaction(kind, "already_queued");
--                    return Ok(Some(TransactionAdmission::AlreadyQueued));
--                }
--                Some(WorkerCheck::Failed) => {
--                    #[cfg(feature = "metrics")]
--                    metrics::record_mempool_transaction(kind, "failed_check");
--                    return Ok(Some(TransactionAdmission::FailedCheck));
--                }
--                None => {}
--            }
--        }
-         // Check that the transaction is not in the mempool, nor, for a client, already in the BFT.
-         if self.contains_transaction(&transaction_id)
-             || (via == Via::Client
-@@ -823,26 +787,9 @@ impl<N: Network> Consensus<N> {
-                 Transaction::Execute(..) => "execution",
-                 Transaction::Fee(..) => "fee",
-             };
--            let transaction = Data::Object(transaction);
--            // A transaction that cannot be serialized fails the worker's check, so it needs no record.
--            let transmission_id = transaction
--                .to_checksum::<N>()
--                .ok()
--                .map(|checksum| TransmissionID::Transaction(transaction_id, checksum));
--            if let Some(transmission_id) = transmission_id {
--                self.worker_checks.lock().put(transmission_id, WorkerCheck::Running);
--            }
-             trace!("Adding unconfirmed {tx_type_str} transaction '{}' to the memory pool...", fmt_id(tra
-```
-
-**File**: `node/metrics/src/names.rs` (modified, +1/-2)
-```diff
-@@ -169,8 +169,7 @@ pub mod consensus {
-     pub const VALIDATOR_PARTICIPATION_DROPPED: &str = "snarkos_consensus_validator_participation_dropped_total";
-     /// The transactions offered to the memory pool, labeled by `kind` (`execute`, `deploy` or `fee`)
-     /// and `outcome`: `accepted`, `recently_seen` (returns `Ok` without queuing), `in_ledger`,
--    /// `already_queued`, `failed_check` (a client resubmitted bytes whose worker check failed), `rejected_pool_full`,
--    /// `rejected_fee_checks_busy`, `rejected_fee_transaction`,
-+    /// `already_queued`, `rejected_pool_full`, `rejected_fee_checks_busy`, `rejected_fee_transaction`,
-     /// `rejected_invalid_fee`, or `awaiting_state_root` (held back until the node knows the transaction's
-     /// global state root).
-     pub const MEMPOOL_TRANSACTIONS: &str = "snarkos_consensus_mempool_transactions_total";
-```
-
-**File**: `node/rest/src/routes.rs` (modified, +0/-6)
-```diff
-@@ -1825,12 +1825,6 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
-                         .with_code(codes::POOL_FULL)
-                         .with_retry_after(POOL_FULL_RETRY_AFTER));
-                     }
--                    TransactionAdmission::FailedCheck => {
--                        return Err(RestError::unprocessable_entity(anyhow!(
--                            "Transaction '{tx_id}' failed this node's full check recently"
--                        ))
--                        .with_code(codes::INVALID_TRANSACTION));
--                    }
-                 }
-             }
-             // A client relays the transaction, and must write it to at least one peer. The same bytes, submitted
+         // Return the program without metadata.
+@@ -1039,12 +1044,13 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
+         Path((id, edition)): Path<(ProgramID<N>, u16)>,
+         metadata: Query<Metadata>,
+     ) -> Result<ErasedJson, RestError> {
+-        // Get the program from the ledger.
+-        match rest
++        // Get the program from the ledger, or the built-in program, whose only edition is 0.
++        let program = rest
+             .ledger
+             .try_get_program_for_edition(&id, edition)
+             .with_context(|| format!("Failed get program `{id}` for edition {edition}"))?
+-        {
++            .or_else(|| if edition == 0 { rest.built_in_program(&id) } else { None });
++        match program {
+             Some(program) => {
+                 // Check if metadata is requested and return the program with metadata if so.
+                 if metadata.metadata.unwrap_or(false) {
+@@ -1088,12 +1094,31 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
+         })))
+     }
+ 
++    /// Returns a built-in program that the deployment store does not hold. `aleo_deployment_freeze.aleo`
++    /// is loaded by every process but never deployed, so the ledger does not have it; `credits.aleo`
++    /// is in the store.
++    fn built_in_program(&self, id: &ProgramID<N>) -> Option<Program<N>> {
++        if !is_built_in_program(id) {
++            return None;
++        }
++        self.ledger.vm().process().get_stack(id).ok().map(|stack| stack.program().clone())
++    }
++
++    /// Returns the latest edition of a program: the ledger's, or 0 for a built-in program.
++    fn latest_edition_for_program(&self, id: &ProgramID<N>) -> Result<u16, RestError> {
++        match self.ledger.get_latest_edition_for_program(id) {
++            Ok(edition) => Ok(edition),
++            Err(_) if self.built_in_program(id).is_some() => Ok(0),
++            Err(error) => Err(error.into()),
++        }
++    }
++
+     /// GET /<network>/program/{programID}/latest_edition
+     pub(crate) async fn get_latest_program_edition(
+         State(rest): State<Self>,
+         Path(id): Path<ProgramID<N>>,
+     ) -> Result<ErasedJson, RestError> {
+-        Ok(ErasedJson::new(rest.ledger.get_latest_edition_for_program(&id)?))
++        Ok(ErasedJson::new(rest.latest_edition_for_program(&id)?))
+     }
+ 
+     /// GET /<network>/programs/summary
+@@ -1222,7 +1247,7 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
+         Path(id): Path<ProgramID<N>>,
+     ) -> Result<ErasedJson, RestError> {
+         // Get the latest edition.
+-        let edition = rest.ledger.get_latest_edition_for_program(&id)?;
++        let edition = rest.latest_edition_for_program(&id)?;
+         // Get the amendment count for this program and edition.
+         let amendment_count =
+             rest.ledger.vm().block_store().transaction_store().get_amendment_count(&id, edition)?.unwrap_or(0);
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4849** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@7ce7575c3 (@aleo-labs-merge-bot[bot])
 - **PR #4848** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@6a3bd2cac (@aleo-labs-merge-bot[bot])
 - **PR #4847** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b1d6c7433 (@aleo-labs-merge-bot[bot])
+- **PR #4846** (closed): Skip a stored certificate in a PrimaryPing before verifying it (@cbeck88)
+- **PR #4845** (closed): Return the recovered signer from add_signature (@cbeck88)
 - **PR #4844** (2026-12-03): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
-- **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
-- **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2238,62 +2180,48 @@ Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. consensus: drain the memory pool only after a transaction enters it, and count p
+## X. Recheck the deployment freeze inside the memory pool's fee check
 
 **RULE**:
-When implementing operations in `node/consensus/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/ledger-service/src/ledger.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3fc7b09`: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79fc54e7`: Recheck the deployment freeze inside the memory pool's fee check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/consensus/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/ledger-service/src/ledger.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
-        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
-        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
-            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
-                true => consensus.process_unconfirmed_transactions().await,
-                false => Ok(()),
-            }
-    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
-    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
-    async fn admit_unconfirmed_transaction(
-        &self,
-        transaction: Transaction<N>,
-        on_verified: OnVerified,
-    ) -> Result<bool> {
-                return Ok(false);
-                {
-                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
-                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-                }
-                return Ok(false);
-  
+        let deployment_freeze = self.deployment_freeze.clone();
+            // A freeze can pass while the admission waits for a fee check slot or a thread, so the freeze is read
+            // again just before the check.
+            check_unless_frozen(
+                transaction.is_deploy(),
+                || deployment_freeze.policy(&ledger),
+                || match transaction.fee_transition() {
+                    // A transaction without a fee is checked in full: the VM applies its own fee exemption.
+                    None => ledger.check_transaction_basic(&transaction, None, &mut rand::rng()),
+                    Some(_) => ledger.vm().check_fee(&transaction, None, false),
+                },
+            )
+            .map(|()| transaction)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
-        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
-        // the transactions taken from the queue, or their callbacks.
-            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
-            consensus.process_unconfirmed_transactions().await
-    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
-    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
-                return Ok(());
-                metrics::record_mempool_transaction(kind, "rejected_pool_full");
-                return Ok(());
-            insertion?;
-        Ok(())
+            let result = match transaction.fee_transition() {
+                // A transaction without a fee is checked in full: the VM applies its own fee exemption.
+                None => ledger.check_transaction_basic(&transaction, None, &mut rand::rng()),
+                Some(_) => ledger.vm().check_fee(&transaction, None, false),
+            };
+            result.map(|()| transaction)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3fc7b09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79fc54e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

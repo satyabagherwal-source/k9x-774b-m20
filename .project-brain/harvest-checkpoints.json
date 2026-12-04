@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T06:04:48.808Z",
+  "last_updated": "2026-12-04T06:16:50.156Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "fea7dd668846039264ffa17ac88ceddbb2e8af982f56bded3bb864f637d89a44",
-      "verified_at": "2026-12-04T03:55:09.277Z",
+      "content_hash": "c527755d05b1077b79fbc2b5679b2b19332888dada0aa892211bcfa0681c00ca",
+      "verified_at": "2026-12-04T06:16:47.081Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:55:09.277Z"
+      "last_updated": "2026-12-04T06:16:47.081Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4101,14 +4101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-autoflow",
-      "content_hash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
-      "verified_at": "2026-12-03T09:27:31.564Z",
+      "content_hash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
+      "verified_at": "2026-12-04T06:16:50.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:27:31.564Z"
+      "last_updated": "2026-12-04T06:16:50.155Z"
     },
     "saadeghi/daisyui": {
       "repository": "saadeghi/daisyui",
@@ -6816,14 +6816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zarf-dev-zarf",
-      "content_hash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
-      "verified_at": "2026-12-02T16:05:02.793Z",
+      "content_hash": "db7004f3ccb3ca074946043bd73131ab78f4e25c56611afef344cf910ee5848b",
+      "verified_at": "2026-12-04T06:16:46.126Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:05:02.793Z"
+      "last_updated": "2026-12-04T06:16:46.126Z"
     },
     "vlcn-io/cr-sqlite": {
       "repository": "vlcn-io/cr-sqlite",
@@ -18366,14 +18366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "2d0c09c403075a00a94436eace34f712af944cad67272359170b0324396e2720",
-      "verified_at": "2026-11-29T10:56:21.502Z",
+      "content_hash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
+      "verified_at": "2026-12-04T06:16:34.957Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T10:56:21.502Z"
+      "last_updated": "2026-12-04T06:16:34.957Z"
     },
     "Scantist/GLM-5.3-SLIM-GGUF": {
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:04:48.804Z",
-  "total_cycles_completed": 15142,
-  "total_learnings_persisted": 15142,
-  "total_rules_promoted": 13207,
+  "last_updated": "2026-12-04T06:16:50.153Z",
+  "total_cycles_completed": 15146,
+  "total_learnings_persisted": 15146,
+  "total_rules_promoted": 13209,
   "history": [
-    {
-      "timestamp": "2026-12-03T18:26:57.702Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:36:36.979Z",
-      "repository": "unsloth/flint-GGUF",
-      "learningId": "learn-huggingface-unsloth-flint-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:36:38.162Z",
-      "repository": "ajeetdsouza/zoxide",
-      "learningId": "learn-github-ajeetdsouza-zoxide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:36:44.254Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T18:36:48.972Z",
       "repository": "temporalio/temporal",
@@ -1403,6 +1375,34 @@
       "repository": "audio-cpp/audio.cpp-gguf",
       "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:16:34.954Z",
+      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:16:46.124Z",
+      "repository": "zarf-dev/zarf",
+      "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:16:47.078Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:16:50.153Z",
+      "repository": "pingcap/autoflow",
+      "learningId": "learn-github-pingcap-autoflow",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
