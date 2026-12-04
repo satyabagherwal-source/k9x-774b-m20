@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T22:43:29.421Z",
-    "lastVerified": "2026-12-04T22:43:29.421Z",
+    "lastChecked": "2026-12-04T22:54:54.767Z",
+    "lastVerified": "2026-12-04T22:54:54.767Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -222,9 +222,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T22:12:52.958Z",
+    "lastChecked": "2026-12-04T22:54:48.862Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T22:12:52.958Z"
+    "lastVerified": "2026-12-04T22:54:48.862Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -887,9 +887,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-04T16:47:40.941Z",
+    "lastChecked": "2026-12-04T22:54:43.840Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-04T16:47:40.941Z"
+    "lastVerified": "2026-12-04T22:54:43.840Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1522,14 +1522,14 @@
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T22:58:11.450Z",
-    "lastVerified": "2026-12-03T22:58:11.450Z",
+    "lastChecked": "2026-12-04T22:54:44.900Z",
+    "lastVerified": "2026-12-04T22:54:44.900Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
+    "contentHash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6840,14 +6840,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T21:32:48.313Z",
-    "lastVerified": "2026-12-03T21:32:48.313Z",
+    "lastChecked": "2026-12-04T22:54:49.976Z",
+    "lastVerified": "2026-12-04T22:54:49.976Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
+    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8620,9 +8620,9 @@
   "mochidiffusion-mochidiffusion": {
     "name": "MochiDiffusion",
     "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
-    "lastChecked": "2026-12-02T10:39:34.948Z",
+    "lastChecked": "2026-12-04T22:54:38.878Z",
     "revisionIdentifier": "e9e0d755",
-    "lastVerified": "2026-12-02T10:39:34.948Z"
+    "lastVerified": "2026-12-04T22:54:38.878Z"
   },
   "tw93-pake": {
     "name": "tw93/Pake",
@@ -8826,14 +8826,14 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-12-03T14:40:50.497Z",
-    "lastVerified": "2026-12-03T14:40:50.497Z",
+    "lastChecked": "2026-12-04T22:54:39.502Z",
+    "lastVerified": "2026-12-04T22:54:39.502Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "1d6e02ad8c7f63daa3cd3afd25cae44a40cbb49598d3793edf77ac70db4ef3fd",
+    "contentHash": "8dbe56a89a19cdc13420c5f66fa873c872eb650beca4264afd0ce8d3275396c4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15010,6 +15010,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sulphurai-sulphur-3",
     "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lakonik-pi-h3": {
+    "name": "Lakonik/pi-H3",
+    "officialUrl": "https://huggingface.co/Lakonik/pi-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T22:54:36.223Z",
+    "lastVerified": "2026-12-04T22:54:36.223Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

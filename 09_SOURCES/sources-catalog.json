@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "e6dd82ba",
+    "sourceVersion": "8f07d06f",
     "license": "NOASSERTION",
-    "contentHash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
-    "lastHarvestedAt": "2026-12-03T21:32:49.833Z",
+    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
+    "lastHarvestedAt": "2026-12-04T22:54:51.319Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "6fd14f6d",
+    "sourceVersion": "e3ade0ac",
     "license": "Apache-2.0",
-    "contentHash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
-    "lastHarvestedAt": "2026-12-03T22:58:12.916Z",
+    "contentHash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
+    "lastHarvestedAt": "2026-12-04T22:54:46.280Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "8131b7b3",
+    "sourceVersion": "fc56fd29",
     "license": "NOASSERTION",
-    "contentHash": "1d6e02ad8c7f63daa3cd3afd25cae44a40cbb49598d3793edf77ac70db4ef3fd",
-    "lastHarvestedAt": "2026-12-03T14:40:52.524Z",
+    "contentHash": "8dbe56a89a19cdc13420c5f66fa873c872eb650beca4264afd0ce8d3275396c4",
+    "lastHarvestedAt": "2026-12-04T22:54:40.862Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -13175,8 +13175,8 @@
     "sourceUrl": "https://huggingface.co/Lakonik/pi-H3",
     "sourceVersion": "hf-lakonik-pi-h3",
     "license": "Open-Source",
-    "contentHash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
-    "lastHarvestedAt": "2026-11-29T16:07:02.599Z",
+    "contentHash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
+    "lastHarvestedAt": "2026-12-04T22:54:36.998Z",
     "learningId": "learn-huggingface-lakonik-pi-h3"
   },
   "abue-ammar-tinycast": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T22:43:17.959Z",
+  "last_updated": "2026-12-04T22:54:51.328Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "3ef40b978fa38ff4dca8d9c2a23f47c3c3616b9abc8c8d683129dc9804029f19",
-      "verified_at": "2026-12-03T21:32:49.843Z",
+      "content_hash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
+      "verified_at": "2026-12-04T22:54:51.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:32:49.843Z"
+      "last_updated": "2026-12-04T22:54:51.327Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
-      "verified_at": "2026-12-03T22:58:12.926Z",
+      "content_hash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
+      "verified_at": "2026-12-04T22:54:46.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:58:12.926Z"
+      "last_updated": "2026-12-04T22:54:46.290Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "1d6e02ad8c7f63daa3cd3afd25cae44a40cbb49598d3793edf77ac70db4ef3fd",
-      "verified_at": "2026-12-03T14:40:52.536Z",
+      "content_hash": "8dbe56a89a19cdc13420c5f66fa873c872eb650beca4264afd0ce8d3275396c4",
+      "verified_at": "2026-12-04T22:54:40.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:40:52.536Z"
+      "last_updated": "2026-12-04T22:54:40.871Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -19881,14 +19881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lakonik-pi-h3",
-      "content_hash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
-      "verified_at": "2026-11-29T16:07:02.608Z",
+      "content_hash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
+      "verified_at": "2026-12-04T22:54:37.006Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:07:02.608Z"
+      "last_updated": "2026-12-04T22:54:37.006Z"
     },
     "abue-ammar/tinycast": {
       "repository": "abue-ammar/tinycast",

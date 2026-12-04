@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-8OSR",
-    "timestamp": "2026-12-03T11:34:09.291Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-8RWC",
-    "timestamp": "2026-12-03T11:34:13.308Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-8T3Y",
-    "timestamp": "2026-12-03T11:34:14.878Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RQDC",
-    "timestamp": "2026-12-03T11:48:57.792Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-RUAU",
     "timestamp": "2026-12-03T11:49:02.886Z",
     "repository": "tauri-apps/tauri",
@@ -7492,6 +7432,66 @@
     "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZMBL",
+    "timestamp": "2026-12-04T22:54:36.993Z",
+    "repository": "Lakonik/pi-H3",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZPAX",
+    "timestamp": "2026-12-04T22:54:40.857Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "8dbe56a89a19cdc13420c5f66fa873c872eb650beca4264afd0ce8d3275396c4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZTHF",
+    "timestamp": "2026-12-04T22:54:46.275Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZXDE",
+    "timestamp": "2026-12-04T22:54:51.314Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

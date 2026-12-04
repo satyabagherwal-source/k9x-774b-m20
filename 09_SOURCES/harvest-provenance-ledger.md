@@ -16212,3 +16212,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T22:34:12.561Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `97115d9b` | Multi-dimensional audit evidence | 2026-12-04T22:34:27.375Z |
 | `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-12-04T22:43:17.950Z |
+| `learn-huggingface-lakonik-pi-h3` | `https://huggingface.co/Lakonik/pi-H3` | `hf-lakonik` | Multi-dimensional audit evidence | 2026-12-04T22:54:36.998Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `fc56fd29` | Multi-dimensional audit evidence | 2026-12-04T22:54:40.862Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `e3ade0ac` | Multi-dimensional audit evidence | 2026-12-04T22:54:46.280Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `8f07d06f` | Multi-dimensional audit evidence | 2026-12-04T22:54:51.319Z |

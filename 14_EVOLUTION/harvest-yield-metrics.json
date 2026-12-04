@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:43:17.956Z",
-  "total_cycles_completed": 15321,
-  "total_learnings_persisted": 15321,
-  "total_rules_promoted": 13332,
+  "last_updated": "2026-12-04T22:54:51.324Z",
+  "total_cycles_completed": 15325,
+  "total_learnings_persisted": 15325,
+  "total_rules_promoted": 13335,
   "history": [
-    {
-      "timestamp": "2026-12-04T04:44:25.372Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T04:44:31.589Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T04:55:43.983Z",
-      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:05:18.500Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T05:05:18.626Z",
       "repository": "salvo-rs/salvo",
@@ -1403,6 +1375,34 @@
       "repository": "SulphurAI/Sulphur-3",
       "learningId": "learn-huggingface-sulphurai-sulphur-3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:54:37.004Z",
+      "repository": "Lakonik/pi-H3",
+      "learningId": "learn-huggingface-lakonik-pi-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:54:40.868Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:54:46.287Z",
+      "repository": "nats-io/nats-server",
+      "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:54:51.324Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

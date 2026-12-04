@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T22:43:32.135Z",
+  "last_updated": "2026-12-04T22:54:57.820Z",
   "total_records": 3363,
   "domains": {
     "A": {
@@ -9196,8 +9196,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "33883f092626e1363159104807d0cdec96cd872f78c7618055eaa6d94a209666",
-      "created_at": "2026-12-03T21:32:50.491Z"
+      "content_hash": "e1439ec1fbada41c5ca2f13e3a892775e905d274598f10f60326f7363245b52a",
+      "created_at": "2026-12-04T22:54:51.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -13777,8 +13777,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "e301693af7cd4b2e6b54c9c22c1a527be6281a8cd231306f95485de1c98c8d57",
-      "created_at": "2026-12-03T22:58:13.470Z"
+      "content_hash": "66cd18ec82f4260d934ae91a28fa426204bca85c0e9d5bc719327d483f9251e5",
+      "created_at": "2026-12-04T22:54:46.837Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -13888,8 +13888,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "afc18c1f079805c6921095c5390341528d3683d37ba56f2bb905dacca5c77eef",
-      "created_at": "2026-12-03T22:58:24.846Z"
+      "content_hash": "828ba299d641ab5f1ccef830424053961b1d86cf824f15dc6f0da387a2a6d702",
+      "created_at": "2026-12-04T22:54:57.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -21699,8 +21699,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "b475cb71385f86e9ef83dab06c12e883742b5bac725951d49221e32e68df0b87",
-      "created_at": "2026-12-03T14:40:53.372Z"
+      "content_hash": "852aa8ac5d31c40da9463a23abeae260eaf3846b079455a52377a195d946650b",
+      "created_at": "2026-12-04T22:54:41.420Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -21726,8 +21726,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "888056c539680ea6a5ad861d3385928f6c206d5dcd10099d7879ac5dc47b4783",
-      "created_at": "2026-12-03T14:41:01.621Z"
+      "content_hash": "828dd3b826bf715781afa5605e6c09b71b847a1a01294a488d1e7fececfa656b",
+      "created_at": "2026-12-04T22:54:55.756Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -40431,8 +40431,8 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-research-knowledge-intelligence-lakonik-pi-h3-core-invariants.md",
       "repository": "Lakonik/pi-H3",
-      "content_hash": "1164f3ca7441afd8022125e630962d318c413b835b1d23606235442c98056309",
-      "created_at": "2026-11-29T16:07:02.840Z"
+      "content_hash": "3f679e95eda22a6dc58d9090e7370b3544ed3718ca600c06847eb9b7ad7c61cf",
+      "created_at": "2026-12-04T22:54:37.266Z"
     },
     "DOM-D-1DB76912": {
       "record_id": "DOM-D-1DB76912",
@@ -40482,8 +40482,8 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-learnings-research-knowledge-intelligence-hf-lakonik-pi-h3-lear.md",
       "repository": "hf-lakonik-pi-h3-learnings",
-      "content_hash": "9c762fe85e1d73229061f4bc6fa1b9e9e5775970c32c4e6d45dbf586dba3cfc8",
-      "created_at": "2026-11-29T16:07:19.218Z"
+      "content_hash": "400a6087ed1083a8136c058b6c4cfb20fe113b1f28da8a1f7870fb76902e19f7",
+      "created_at": "2026-12-04T22:54:56.496Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",

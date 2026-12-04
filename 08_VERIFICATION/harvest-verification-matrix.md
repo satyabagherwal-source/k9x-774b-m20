@@ -16179,3 +16179,7 @@
 | `CYCLE-20261204-9DJF` | `2026-12-04T22:34:12.555Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`1b30340a...`) |
 | `CYCLE-20261204-9OYX` | `2026-12-04T22:34:27.369Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12307` | Yes (`8be2227f...`) |
 | `CYCLE-20261204-L2D6` | `2026-12-04T22:43:17.946Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`7a3c1ac8...`) |
+| `CYCLE-20261204-ZMBL` | `2026-12-04T22:54:36.993Z` | `Lakonik/pi-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md` | Yes (`24bacfe1...`) |
+| `CYCLE-20261204-ZPAX` | `2026-12-04T22:54:40.857Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12308` | Yes (`8dbe56a8...`) |
+| `CYCLE-20261204-ZTHF` | `2026-12-04T22:54:46.275Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12309` | Yes (`6f459ac2...`) |
+| `CYCLE-20261204-ZXDE` | `2026-12-04T22:54:51.314Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12310` | Yes (`6186df03...`) |

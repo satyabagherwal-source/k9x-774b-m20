@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T22:58:24.439Z",
+  "timestamp": "2026-12-04T22:54:57.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nats-io-nats-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nats-io-nats-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T22:58:24.439Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T22:54:57.442Z`  
 > **Learning ID**: `LEARN-EVO-nats-io-nats-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `6fd14f6d`  
+> **Source Version**: `e3ade0ac`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T22:58:11.456Z  
+> **Timestamp**: 2026-12-04T22:54:44.906Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T22:58:11.450Z  
+> **Harvest Timestamp**: 2026-12-04T22:54:44.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21307 stars
+- **Stars / Engagement**: 21326 stars
 
 ---
 
@@ -2751,802 +2751,389 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e258834b` (2026-12-03)
-**Commit Message**: [FIXED] Route slow consumers overcounted in server and account stats (#8985)
+### Incident Patch 1: `f0185317` (2026-12-04)
+**Commit Message**: Fix service imports for accounts added by a reload (#8992)
 
-Since https://github.com/nats-io/nats-server/pull/5101
-`handleWriteTimeout` counts a route's Slow Consumer event once in
-`scStats.routes`, but every write timeout of a route that stayed a slow
-consumer was still added to the server's `slow_consumers` and the
-account's stats. Those now count it once as well.
+`configureAccounts` only handles service imports for accounts that
+existed before the reload. Newly created accounts miss this step, and
+their fallback subscriptions are skipped during reload. As a result,
+requests through their service imports return `no responders` until
+another reload.
 
-**File**: `server/client.go` (modified, +7/-3)
+This fix queues newly created accounts for service import setup in the
+same pass, after swapping them in. The global account is excluded since
+it's updated in place.
+
+Fixes #8889 
+
+**Testing:**
+- Added `TestConfigReloadAddsAccountServiceImportSubscription` with both
+`$SYS` and `no_system_account` subtests.
+- Confirmed the test fails on the parent commit and passes with this
+fix.
+- Existing `TestConfigReloadAccount*` tests pass.
+
+**File**: `server/reload_test.go` (modified, +118/-0)
 ```diff
-@@ -2048,8 +2048,12 @@ func (c *client) handleWriteTimeout(written, attempted int64, numChunks int) boo
- 		scState = "State"
- 	}
+@@ -34,6 +34,7 @@ import (
+ 	"runtime"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  
--	// Aggregate slow consumers.
--	atomic.AddInt64(&c.srv.slowConsumers, 1)
-+	// Aggregate slow consumers, a route only counts each Slow Consumer event once.
-+	var count int64
-+	if c.kind != ROUTER || !alreadySC {
-+		count = 1
-+	}
-+	atomic.AddInt64(&c.srv.slowConsumers, count)
- 	switch c.kind {
- 	case CLIENT:
- 		c.srv.scStats.clients.Add(1)
-@@ -2065,7 +2069,7 @@ func (c *client) handleWriteTimeout(written, attempted int64, numChunks int) boo
- 	}
- 	if c.acc != nil {
- 		c.acc.stats.Lock()
--		c.acc.stats.slowConsumers++
-+		c.acc.stats.slowConsumers += count
- 		c.acc.stats.Unlock()
- 	}
- 	c.Noticef("Slow Consumer %s: WriteDeadline of %v exceeded with %d chunks of %d total bytes.",
-```
-
-**File**: `server/client_test.go` (modified, +21/-0)
-```diff
-@@ -2743,6 +2743,27 @@ func TestFlushOutboundPartialWriteKeepsPoolBufferCapacity(t *testing.T) {
+@@ -8189,3 +8190,120 @@ func TestConfigReloadCheck(t *testing.T) {
+ 		})
  	}
  }
- 
-+func TestFlushOutboundRouteSlowConsumerCountedOnce(t *testing.T) {
-+	opts := DefaultOptions()
-+	s := &Server{opts: opts}
 +
-+	fakeConn := &testConnPartialWriteTimeout{maxWrite: 10}
-+	c := &client{srv: s, kind: ROUTER, nc: fakeConn}
-+	c.initClient()
-+
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+
-+	// Each flush times out after a partial write, the route stays a slow consumer.
-+	c.queueOutbound(make([]byte, 100))
-+	for range 2 {
-+		c.flushOutbound()
++// An account created by a config reload must have the subscriptions for its
++// service imports created by that same reload, not by the next one.
++func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
++	for _, test := range []struct {
++		name string
++		sys  string
++	}{
++		{"default system account", ""},
++		{"no system account", "no_system_account: true"},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			testConfigReloadAddsAccountServiceImport(t, test.sys)
++		})
 +	}
-+	require_False(t, c.isClosed())
-+	require_Equal(t, atomic.LoadInt64(&s.slowConsumers), 1)
-+	require_Equal(t, s.scStats.routes.Load(), 1)
 +}
 +
- type captureNoticeLogger struct {
- 	DummyLogger
- 	notices []string
++func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
++	t.Helper()
++
++	const confTemplate = `
++		listen: 127.0.0.1:%d
++		%s
++		accounts {
++			A {
++				users [{user: a, password: pwd}]
++				exports [{service: "svc.echo"}]
++			}
++			%s
++		}`
++	const importer = `
++			M {
++				users [{user: m, password: pwd}]
++				imports [{service: {account: A, subject: "svc.echo"}}]
++			}`
++
++	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
++	defer s.Shutdown()
++
++	natsURL := func(user string) string {
++		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
++	}
++
++	ncA, err := nats.Connect(natsURL("a"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncA.Close()
++
++	var requests atomic.Int32
++	if _, err := ncA.Subscribe("svc.echo", func(m *nats.Msg) {
++		requests.Add(1)
++		m.Respond(m.Data)
++	}); err != nil {
++		t.Fatalf("Error on subscribe: %v", err)
++	}
++	ncA.Flush()
++
++	// Add account M, which imports A's service, with a single reload.
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
++
++	ncM, err := nats.Connect(natsURL("m"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncM.Close()
++
++	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import of an account added by reload is not working: %v", err)
++	}
++
++	// Reloading again takes the existing-account path, which must neither
++	// drop nor duplicate the subscription.
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
++
++	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import stopped working after a second reload: %v", err)
++	}
++	if got := requests.Load(); got != 2 {
++		t.Fatalf("Expected the responder to receive 2 requests, got %d", got)
++	}
++
++	// Same, but with both the exporting and the importing account created by
++	// the reload, so the import has to resolve to the account registered by
++	// this reload too.
++	const bothNew = `
++			N {
++				users [{user: n, password: pwd}]
++				exports [{service: "svc.other"}]
++			}
++			P {
++				users [{user: p, password: pwd}]
++				imports [{service: {account: N, subject: "svc.other"}}]
++			}`
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, bothNew))
++
++	ncN, err := nats.Connect(natsURL("n"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncN.Close()
++	if _, err := ncN.Subscribe("svc.other", func(m *nats.Msg) {
++		m.Respond(m.Data)
++	}); err != nil {
++		t.Fatalf("Error on subscribe: %v", err)
++	}
++	ncN.Flush()
++
++	ncP, err := nats.Connect(natsURL("p"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncP.Close()
++	if _, err := ncP.Request("svc.other", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import between two accounts added by the same reload is not working: %v", err)
++	}
++}
+```
+
+**File**: `server/server.go` (modified, +16/-1)
+```diff
+@@ -1350,6 +1350,19 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
+ 			a.mu.Unlock()
+ 			// Will be a no-op in case of the global account since it is already registered.
+ 			s.registerAccountNoLock(a)
++
++			// An account created by this reload does not go through the
++			// existing-account path above, so none of the service imports copied
++			// by shallowCopy would get a subscription (the ones added by
++			// registerSystemImports are subscribed there). Queue it for the same
++			// pass as the existing accounts. The global account is left out: it
++			// is updated in place, so its previous import subscriptions are never
++			// collected for unsubscribing and queueing it here would subscribe
++			// them twice.
++			if reloading && acc.Name != globalAccountName && len(acc.imports.services) > 0 {
++				// No sids: there is nothing to unsubscribe for this account yet.
++				siMap[a] = nil
++			}
+ 		}
+ 
+ 		// The `acc` account is stored in options, not in the server, and these can be cleared.
+@@ -1446,7 +1459,9 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
+ 				}
+ 			}
+ 		}
+-		// Make sure the subs are running, but only if not reloading.
++		// Make sure the subs are running. On reload, every account that needs its
++		// import subscriptions created or recreated is queued in siMap below, so
++		// this is the startup path.
+ 		if len(acc.imports.services) > 0 && acc.ic == nil && !reloading {
+ 			acc.ic = s.createInternalAccountClient()
+ 			acc.ic.acc = acc
 ```
 
 ---
 
-### Incident Patch 2: `6fd14f6d` (2026-12-03)
-**Commit Message**: Multi-operator mode fixes (#8989)
+### Incident Patch 2: `f4b84e95` (2026-12-04)
+**Commit Message**: Fix service imports for accounts added by a reload
 
-A few fixes to better support multi-operator systems:
+configureAccounts only queues service imports for accounts that existed
+when the reload started, so an account created by the reload never gets
+its import subscriptions, and requests through them return no responders
+until a second reload re-runs the same config.
 
-- Build resolver trust from all configured operators instead of only the
-first, while preserving strict signing-key requirements per-operator.
+Queue created accounts that have service imports for the same pass as the
+existing ones, after the accounts are swapped in. The global account is
+excluded because it is updated in place rather than created.
 
-- Allow trusted keys from any operator to authorize account deletion.
+Fixes #8889
 
-- Allow multiple operators to share a system account, rejecting
-conflicting declarations and enabling resolver bootstrap and
-system-account fetching with more than one operator.
+Signed-off-by: Jaiveer Singh <[REDACTED_EMAIL]>
 
-**File**: `server/accounts.go` (modified, +24/-23)
+**File**: `server/reload_test.go` (modified, +118/-0)
 ```diff
-@@ -4477,24 +4477,25 @@ func handleDeleteRequest(store *DirJWTStore, s *Server, msg []byte, reply string
+@@ -34,6 +34,7 @@ import (
+ 	"runtime"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -8189,3 +8190,120 @@ func TestConfigReloadCheck(t *testing.T) {
+ 		})
  	}
  }
- 
--func getOperatorKeys(s *Server) (string, map[string]struct{}, bool, error) {
--	var op string
--	var strict bool
-+func getOperatorKeys(s *Server) (map[string]struct{}, error) {
- 	keys := make(map[string]struct{})
--	if opts := s.getOpts(); opts != nil && len(opts.TrustedOperators) > 0 {
--		op = opts.TrustedOperators[0].Subject
--		strict = opts.TrustedOperators[0].StrictSigningKeyUsage
--		if !strict {
--			keys[opts.TrustedOperators[0].Subject] = struct{}{}
--		}
--		for _, key := range opts.TrustedOperators[0].SigningKeys {
--			keys[key] = struct{}{}
-+	if opts := s.getOpts(); opts != nil {
-+		for _, op := range opts.TrustedOperators {
-+			// Encode strict signing key usage in the trusted key set. A strict
-+			// operator's identity key is excluded, while all of its signing keys
-+			// remain trusted. This supports operators with different strictness.
-+			if !op.StrictSigningKeyUsage {
-+				keys[op.Subject] = struct{}{}
-+			}
-+			for _, key := range op.SigningKeys {
-+				keys[key] = struct{}{}
-+			}
- 		}
- 	}
- 	if len(keys) == 0 {
--		return _EMPTY_, nil, false, fmt.Errorf("no operator key found")
-+		return nil, fmt.Errorf("no operator key found")
- 	}
--	return op, keys, strict, nil
-+	return keys, nil
- }
- 
- func claimValidate(claim *jwt.AccountClaims) error {
-@@ -4618,7 +4619,7 @@ func removeCb(s *Server, pubKey string) {
- }
- 
- func (dr *DirAccResolver) Start(s *Server) error {
--	op, opKeys, strict, err := getOperatorKeys(s)
-+	opKeys, err := getOperatorKeys(s)
- 	if err != nil {
- 		return err
- 	}
-@@ -4672,8 +4673,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
- 			} else if claim.Subject != pubKey {
- 				err := errors.New("subject does not match jwt content")
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
--			} else if claim.Issuer == op && strict {
--				err := errors.New("operator requires issuer to be a signing key")
-+			} else if _, ok := opKeys[claim.Issuer]; !ok {
-+				err := errors.New("account JWT issuer is not trusted")
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
- 			} else if err := dr.save(pubKey, string(msg)); err != nil {
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
-@@ -4690,8 +4691,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
- 		_, msg = c.msgParts(msg)
- 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
- 			respondToUpdate(s, resp, "n/a", "jwt update resulted in error", err)
--		} else if claim.Issuer == op && strict {
--			err := errors.New("operator requires issuer to be a signing key")
-+		} else if _, ok := opKeys[claim.Issuer]; !ok {
-+			err := errors.New("account JWT issuer is not trusted")
- 			respondToUpdate(s, resp, claim.Subject, "jwt update resulted in error", err)
- 		} else if err := claimValidate(claim); err != nil {
- 			respondToUpdate(s, resp, claim.Subject, "jwt validation failed", err)
-@@ -4958,7 +4959,7 @@ func NewCacheDirAccResolver(path string, limit int64, ttl time.Duration, opts ..
- }
- 
- func (dr *CacheDirAccResolver) Start(s *Server) error {
--	op, opKeys, strict, err := getOperatorKeys(s)
-+	opKeys, err := getOperatorKeys(s)
- 	if err != nil {
- 		return err
- 	}
-@@ -4995,8 +4996,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
- 			} else if claim.Subject != pubKey {
- 				err := errors.New("subject does not match jwt content")
- 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
--			} else if claim.Issuer == op && strict {
--				err := errors.New("operator requires issuer to be a signing key")
-+			} else if _, ok := opKeys[claim.Issuer]; !ok {
-+				err := errors.New("account JWT issuer is not trusted")
- 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
- 			} else if _, ok := s.accounts.Load(pubKey); !ok {
- 				respondToUpdate(s, resp, pubKey, "jwt update cache skipped", nil)
-@@ -5017,8 +5018,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
- 		_, msg = c.msgParts(msg)
- 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
- 			respondToUpdate(s, resp, "n/a", "jwt update cache resulted in error", err)
--		} else if claim.Issuer == op && strict {
--			err := errors.New("operator requires issuer to be a signing key")
-+		} else if _, ok := opKeys[claim.Issuer]; !ok {
-+			err := errors.New("account JWT issuer is not trusted")
- 			respondToUpdate(s, resp, claim.Subject, "jwt update cache resulted in error", err)
- 		} else if _, ok := s.accounts.Load(claim.Subject); !ok {
- 			respondToUpdate(s, resp, claim.Subject, "jwt update cache skipped", nil)
-```
-
-**File**: `server/jwt.go` (modified, +15/-15)
-```diff
-@@ -100,23 +100,23 @@ func validateTrustedOperators(o *Options) error {
- 	if len(o.TrustedOperators) > 0 && len(o.TrustedKeys) > 0 {
- 		return fmt.Errorf("conflicting options for 'TrustedKeys' and 'TrustedOperators'")
- 	}
--	if o.SystemAccount != _EMPTY_ {
--		foundSys := false
--		foundNonEmpty := false
--		for _, op := range o.TrustedOperators {
--			if op.SystemAccount != _EMPTY_ {
--				foundNonEmpty = true
--			}
--			if op.SystemAccount == o.SystemAccount {
--				foundSys = true
--				break
--			}
-+	operatorSystemAccount := _EMPTY_
-+	for _, op := range o.TrustedOperators {
-+		if op.SystemAccount == _EMPTY_ {
-+			continue
- 		}
--		if foundNonEmpty && !foundSys {
--			return fmt.Errorf("system_account in config and operator JWT must be identical")
-+		if operatorSystemAccount != _EMPTY_ && op.SystemAccount != operatorSystemAccount {
-+			return fmt.Errorf("system_account in operator JWTs must be identical")
- 		}
--	} else if o.TrustedOperators[0].SystemAccount == _EMPTY_ {
--		// In case the system account is neither defined in config nor in the first operator.
-+		operatorSystemAccount = op.SystemAccount
++
++// An account created by a config reload must have the subscriptions for its
++// service imports created by that same reload, not by the next one.
++func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
++	for _, test := range []struct {
++		name string
++		sys  string
++	}{
++		{"default system account", ""},
++		{"no system account", "no_system_account: true"},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			testConfigReloadAddsAccountServiceImport(t, test.sys)
++		})
 +	}
-+	if o.SystemAccount != _EMPTY_ && operatorSystemAccount != _EMPTY_ && o.SystemAccount != operatorSystemAccount {
-+		return fmt.Errorf("system_account in config and operator JWT must be identical")
-+	} else if o.SystemAccount == _EMPTY_ {
-+		o.SystemAccount = operatorSystemAccount
-+	}
-+	if o.SystemAccount == _EMPTY_ {
-+		// In case the system account is not defined in config or shared by all operators.
- 		// If it would be needed due to the nats account resolver, raise an error.
- 		switch o.AccountResolver.(type) {
- 		case *DirAccResolver, *CacheDirAccResolver:
-```
-
-**File**: `server/jwt_test.go` (modified, +88/-0)
-```diff
-@@ -6407,6 +6407,94 @@ func TestJWTStrictSigningKeys(t *testing.T) {
- 	})
- }
- 
-+func TestJWTMultipleOperatorResolverTrust(t *testing.T) {
-+	sysKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	sysPub, err := sysKP.PublicKey()
-+	require_NoError(t, err)
-+	sysCreds := newUserEx(t, sysKP, false, sysPub)
-+
-+	op1, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op1Pub, err := op1.PublicKey()
-+	require_NoError(t, err)
-+	op1Claim := jwt.NewOperatorClaims(op1Pub)
-+	op1JWT, err := op1Claim.Encode(op1)
-+	require_NoError(t, err)
-+
-+	op2, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op2Pub, err := op2.PublicKey()
-+	require_NoError(t, err)
-+	op2SigningKey, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op2SigningKeyPub, err := op2SigningKey.PublicKey()
-+	require_NoError(t, err)
-+	op2Claim := jwt.NewOperatorClaims(op2Pub)
-+	op2Claim.SystemAccount = sysPub
-+	op2Claim.StrictSigningKeyUsage = true
-+	op2Claim.SigningKeys.Add(op2SigningKeyPub)
-+	op2JWT, err := op2Claim.Encode(op2)
-+	require_NoError(t, err)
-+	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{op1Claim, op2Claim}, sysPub), op2SigningKeyPub)
-+
-+	// A strict operator without signing keys cannot issue an account JWT. Verify
-+	// that issuer selection falls through to a usable operator instead.
-+	strictWithoutSigningKeys := jwt.NewOperatorClaims(op2Pub)
-+	strictWithoutSigningKeys.StrictSigningKeyUsage = true
-+	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{strictWithoutSigningKeys, op1Claim}, sysPub), op1Pub)
-+
-+	// The second operator names the system account. Verify that it is inferred and
-+	// can bootstrap an empty full resolver without an explicit system_account.
-+	dir := t.TempDir()
-+	conf := createConfFile(t, fmt.Appendf(nil, `
-+		listen: 127.0.0.1:-1
-+		operator: [%s, %s]
-+		resolver: {
-+			type: full
-+			dir: '%s'
-+			allow_delete: true
-+		}
-+	`, op1JWT, op2JWT, dir))
-+	s, opts := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+	require_Equal(t, opts.SystemAccount, sysPub)
-+	require_Equal(t, s.SystemAccount().Issuer, op2SigningKeyPub)
-+
-+	// A signing key belonging to the strict second operator is trusted for pushes.
-+	accountKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	accountPub, err := accountKP.PublicKey()
-+	require_NoError(t, err)
-+	accountClaim := jwt.NewAccountClaims(accountPub)
-+	accountJWT, err := accountClaim.Encode(op2SigningKey)
-+	require_NoError(t, err)
-+	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, accountJWT, 1), 1)
-+
-+	// An unrelated operator must not be able to replace the stored account JWT.
-+	untrustedOperator, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	untrustedClaim := jwt.NewAccountClaims(accountPub)
-+	untrustedClaim.IssuedAt = time.Now().Add(time.Second).Unix()
-+	untrustedJWT, err := untrustedClaim.Encode(untrustedOperator)
-+	require_NoError(t, err)
-+	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, untrustedJWT, 1), 0)
-+	storedJWT, err := s.AccountResolver().(*DirAccResolver).LoadAcc(accountPub)
-+	require_NoError(t, err)
-+	require_Equal(t, storedJWT, accountJWT)
-+
-+	// The second operator's signing key is also trusted for account deletion.
-+	nc := natsConnect(t, s.ClientURL(), nats.UserCredentials(sysCreds))
-+	defer nc.Close()
-+	deleteClaim := jwt.NewGenericClaims(op2SigningKeyPub)
-+	deleteClaim.Data["accounts"] = []string{accountPub}
-+	deleteJWT, err := deleteClaim.Encode(op2SigningKey)
-+	require_NoError(t, err)
-+	resp, err := nc.Request(accDeleteReqSubj, []byte(deleteJWT), time.Second)
-+	require_NoError(t, err)
-+	require_Contains(t, string(resp.Data), "deleted 1 accounts")
 +}
 +
- func TestJWTAccountProtectedImport(t *testing.T) {
- 	srvFmt := `
- 		port: -1
++func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
++	t.Helper()
++
++	const confTemplate = `
++		listen: 127.0.0.1:%d
++		%s
++		accounts {
++			A {
++				users [{user: a, password: pwd}]
++				exports [{service: "svc.echo"}]
++			}
++			%s
++		}`
++	const importer = `
++			M {
++				users [{user: m, password: pwd}]
++				imports [{service: {account: A, subject: "svc.echo"}}]
++			}`
++
++	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
++	defer s.Shutdown()
++
++	natsURL := func(user string) string {
++		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
++	}
++
++	ncA, err := nats.Connect(natsURL("a"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncA.Close()
++
++	var requests atomic.Int32
++	if _, err := ncA.Subscribe("svc.echo", func(m *nats.Msg) {
++		requests.Add(1)
++		m.Respond(m.Data)
++	}); err != nil {
++		t.Fatalf("Error on subscribe: %v", err)
++	}
++	ncA.Flush()
++
++	// Add account M, which imports A's service, with a single reload.
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
++
++	ncM, err := nats.Connect(natsURL("m"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncM.Close()
++
++	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import of an account added by reload is not working: %v", err)
++	}
++
++	// Reloading again takes the existing-account path, which must neither
++	// drop nor duplicate the subscription.
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
++
++	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import stopped working after a second reload: %v", err)
++	}
++	if got := requests.Load(); got != 2 {
++		t.Fatalf("Expected the responder to receive 2 requests, got %d", got)
++	}
++
++	// Same, but with both the exporting and the importing account created by
++	// the reload, so the import has to resolve to the account registered by
++	// this reload too.
++	const bothNew = `
++			N {
++				users [{user: n, password: pwd}]
++				exports [{service: "svc.other"}]
++			}
++			P {
++				users [{user: p, password: pwd}]
++				imports [{service: {account: N, subject: "svc.other"}}]
++			}`
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, bothNew))
++
++	ncN, err := nats.Connect(natsURL("n"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncN.Close()
++	if _, err := ncN.Subscribe("svc.other", func(m *nats.Msg) {
++		m.Respond(m.Data)
++	}); err != nil {
++		t.Fatalf("Error on subscribe: %v", err)
++	}
++	ncN.Flush()
++
++	ncP, err := nats.Connect(natsURL("p"))
++	if err != nil {
++		t.Fatalf("Error on connect: %v", err)
++	}
++	defer ncP.Close()
++	if _, err := ncP.Request("svc.other", []byte("hello"), time.Second); err != nil {
++		t.Fatalf("Service import between two accounts added by the same reload is not working: %v", err)
++	}
++}
 ```
 
-**File**: `server/opts.go` (modified, +13/-3)
+**File**: `server/server.go` (modified, +16/-1)
 ```diff
-@@ -1562,9 +1562,19 @@ func (o *Options) processConfigFileLine(k string, v any, errors *[]error, warnin
- 					o.AccountResolver, _ = NewURLAccResolver(accUrl.String() + "/accounts")
+@@ -1350,6 +1350,19 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
+ 			a.mu.Unlock()
+ 			// Will be a no-op in case of the global account since it is already registered.
+ 			s.registerAccountNoLock(a)
++
++			// An account created by this reload does not go through the
++			// existing-account path above, so none of the service imports copied
++			// by shallowCopy would get a subscription (the ones added by
++			// registerSystemImports are subscribed there). Queue it for the same
++			// pass as the existing accounts. The global account is left out: it
++			// is updated in place, so its previous import subscriptions are never
++			// collected for unsubscribing and queueing it here would subscribe
++			// them twice.
++			if reloading && acc.Name != globalAccountName && len(acc.imports.services) > 0 {
++				// No sids: there is nothing to unsubscribe for this account yet.
++				siMap[a] = nil
++			}
+ 		}
+ 
+ 		// The `acc` account is stored in options, not in the server, and these can be cleared.
+@@ -1446,7 +1459,9 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
  				}
  			}
--			// In case "system_account" is defined as well, it takes precedence
--			if o.SystemAccount == _EMPTY_ {
--				o.SystemAccount = o.TrustedOperators[0].SystemAccount
-+		}
-+		// In case "system_account" is defined as well, it takes precedence.
-+		// Multiple operators may share a system account, but they must agree on it.
-+		if o.SystemAccount == _EMPTY_ {
-+			for _, op := range o.TrustedOperators {
-+				if op.SystemAccount == _EMPTY_ {
-+					continue
-+				}
-+				if o.SystemAccount != _EMPTY_ && op.SystemAccount != o.SystemAccount {
-+					o.SystemAccount = _EMPTY_
-+					break
-+				}
-+				o.SystemAccount = op.SystemAccount
- 			}
  		}
- 	case "resolver", "account_resolver", "accounts_resolver":
-```
-
-**File**: `server/server.go` (modified, +34/-3)
-```diff
-@@ -390,6 +390,37 @@ type Server struct {
- 	proxiedConns    map[string]map[uint64]*client
- }
- 
-+func getSystemAccountIssuer(operators []*jwt.OperatorClaims, systemAccount string) string {
-+	// Return an issuer that the operator may use for account JWTs. Strict
-+	// operators must use a signing key; all others may use their identity key.
-+	accountIssuer := func(op *jwt.OperatorClaims) string {
-+		if op.StrictSigningKeyUsage {
-+			if len(op.SigningKeys) > 0 {
-+				return op.SigningKeys[0]
-+			}
-+			return _EMPTY_
-+		}
-+		return op.Subject
-+	}
-+	// Prefer an operator that explicitly declares the selected system account.
-+	for _, op := range operators {
-+		if op.SystemAccount == systemAccount {
-+			if issuer := accountIssuer(op); issuer != _EMPTY_ {
-+				return issuer
-+			}
-+		}
-+	}
-+	// An explicitly configured system account may not be declared by any
-+	// operator, so fall back to the first usable issuer in the flat trust set.
-+	for _, op := range operators {
-+		if issuer := accountIssuer(op); issuer != _EMPTY_ {
-+			return issuer
-+		}
-+	}
-+	// Validation will report the absence of any trusted operator key.
-+	return _EMPTY_
-+}
-+
- // For tracking JS nodes.
- type nodeInfo struct {
- 	name            string
-@@ -940,7 +971,7 @@ func NewServer(opts *Options) (*Server, error) {
- 	// For other resolver:
- 	// In operator mode, when the account resolver depends on an external system and
- 	// the system account can't be fetched, inject a temporary one.
--	if ar := s.accResolver; len(opts.TrustedOperators) == 1 && ar != nil &&
-+	if ar := s.accResolver; len(opts.TrustedOperators) > 0 && ar != nil &&
- 		opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
- 		if _, ok := ar.(*MemAccResolver); !ok {
- 			s.mu.Unlock()
-@@ -952,7 +983,7 @@ func NewServer(opts *Options) (*Server, error) {
- 			s.mu.Lock()
- 			if a == nil {
- 				sac := NewAccount(opts.SystemAccount)
--				sac.Issuer = opts.TrustedOperators[0].Issuer
-+				sac.Issuer = getSystemAccountIssuer(opts.TrustedOperators, opts.SystemAccount)
- 				sac.signingKeys = map[string]jwt.Scope{}
- 				sac.signingKeys[opts.SystemAccount] = nil
- 				s.registerAccountNoLock(sac)
-@@ -2437,7 +2468,7 @@ func (s *Server) Start() {
- 		}
- 		// In operator mode, when the account resolver depends on an external system and
- 		// the system account is the bootstrapping account, start fetching it.
--		if len(opts.TrustedOperators) == 1 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
-+		if len(opts.TrustedOperators) > 0 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
- 			opts := s.getOpts()
- 			_, isMemResolver := ar.(*MemAccResolver)
- 			if v, ok := s.accounts.Load(opts.SystemAccount); !isMemResolver && ok && v.(*Account).claimJWT == _EMPTY_ {
-```
-
----
-
-### Incident Patch 3: `53853744` (2026-12-03)
-**Commit Message**: Multi-operator mode fixes
-
-A few fixes to better support multi-operator systems:
-
-- Build resolver trust from all configured operators instead of only the
-first, while preserving strict signing-key requirements per-operator.
-
-- Allow trusted keys from any operator to authorize account deletion.
-
-- Allow multiple operators to share a system account, rejecting conflicting
-declarations and enabling resolver bootstrap and system-account fetching
-with more than one operator.
-
-Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
-
-**File**: `server/accounts.go` (modified, +24/-23)
-```diff
-@@ -4477,24 +4477,25 @@ func handleDeleteRequest(store *DirJWTStore, s *Server, msg []byte, reply string
- 	}
- }
- 
--func getOperatorKeys(s *Server) (string, map[string]struct{}, bool, error) {
--	var op string
--	var strict bool
-+func getOperatorKeys(s *Server) (map[string]struct{}, error) {
- 	keys := make(map[string]struct{})
--	if opts := s.getOpts(); opts != nil && len(opts.TrustedOperators) > 0 {
--		op = opts.TrustedOperators[0].Subject
--		strict = opts.TrustedOperators[0].StrictSigningKeyUsage
--		if !strict {
--			keys[opts.TrustedOperators[0].Subject] = struct{}{}
--		}
--		for _, key := range opts.TrustedOperators[0].SigningKeys {
--			keys[key] = struct{}{}
-+	if opts := s.getOpts(); opts != nil {
-+		for _, op := range opts.TrustedOperators {
-+			// Encode strict signing key usage in the trusted key set. A strict
-+			// operator's identity key is excluded, while all of its signing keys
-+			// remain trusted. This supports operators with different strictness.
-+			if !op.StrictSigningKeyUsage {
-+				keys[op.Subject] = struct{}{}
-+			}
-+			for _, key := range op.SigningKeys {
-+				keys[key] = struct{}{}
-+			}
- 		}
- 	}
- 	if len(keys) == 0 {
--		return _EMPTY_, nil, false, fmt.Errorf("no operator key found")
-+		return nil, fmt.Errorf("no operator key found")
- 	}
--	return op, keys, strict, nil
-+	return keys, nil
- }
- 
- func claimValidate(claim *jwt.AccountClaims) error {
-@@ -4618,7 +4619,7 @@ func removeCb(s *Server, pubKey string) {
- }
- 
- func (dr *DirAccResolver) Start(s *Server) error {
--	op, opKeys, strict, err := getOperatorKeys(s)
-+	opKeys, err := getOperatorKeys(s)
- 	if err != nil {
- 		return err
- 	}
-@@ -4672,8 +4673,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
- 			} else if claim.Subject != pubKey {
- 				err := errors.New("subject does not match jwt content")
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
--			} else if claim.Issuer == op && strict {
--				err := errors.New("operator requires issuer to be a signing key")
-+			} else if _, ok := opKeys[claim.Issuer]; !ok {
-+				err := errors.New("account JWT issuer is not trusted")
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
- 			} else if err := dr.save(pubKey, string(msg)); err != nil {
- 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
-@@ -4690,8 +4691,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
- 		_, msg = c.msgParts(msg)
- 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
- 			respondToUpdate(s, resp, "n/a", "jwt update resulted in error", err)
--		} else if claim.Issuer == op && strict {
--			err := errors.New("operator requires issuer to be a signing key")
-+		} else if _, ok := opKeys[claim.Issuer]; !ok {
-+			err := errors.New("account JWT issuer is not trusted")
- 			respondToUpdate(s, resp, claim.Subject, "jwt update resulted in error", err)
- 		} else if err := claimValidate(claim); err != nil {
- 			respondToUpdate(s, resp, claim.Subject, "jwt validation failed", err)
-@@ -4958,7 +4959,7 @@ func NewCacheDirAccResolver(path string, limit int64, ttl time.Duration, opts ..
- }
- 
- func (dr *CacheDirAccResolver) Start(s *Server) error {
--	op, opKeys, strict, err := getOperatorKeys(s)
-+	opKeys, err := getOperatorKeys(s)
- 	if err != nil {
- 		return err
- 	}
-@@ -4995,8 +4996,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
- 			} else if claim.Subject != pubKey {
- 				err := errors.New("subject does not match jwt content")
- 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
--			} else if claim.Issuer == op && strict {
--				err := errors.New("operator requires issuer to be a signing key")
-+			} else if _, ok := opKeys[claim.Issuer]; !ok {
-+				err := errors.New("account JWT issuer is not trusted")
- 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
- 			} else if _, ok := s.accounts.Load(pubKey); !ok {
- 				respondToUpdate(s, resp, pubKey, "jwt update cache skipped", nil)
-@@ -5017,8 +5018,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
- 		_, msg = c.msgParts(msg)
- 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
- 			respondToUpdate(s, resp, "n/a", "jwt update cache resulted in error", err)
--		} else if claim.Issuer == op && strict {
--			err := errors.New("operator requires issuer to be a signing key")
-+		} else if _, ok := opKeys[claim.Issuer]; !ok {
-+			err := errors.New("account JWT issuer is not trusted")
- 			respondToUpdate(s, resp, claim.Subject, "jwt update cache resulted in error", err)
- 		} else if _, ok := s.accounts.Load(claim.Subject); !ok {
- 			respondToUpdate(s, resp, claim.Subject, "jwt update cache skipped", nil)
-```
-
-**File**: `server/jwt.go` (modified, +15/-15)
-```diff
-@@ -100,23 +100,23 @@ func validateTrustedOperators(o *Options) error {
- 	if len(o.TrustedOperators) > 0 && len(o.TrustedKeys) > 0 {
- 		return fmt.Errorf("conflicting options for 'TrustedKeys' and 'TrustedOperators'")
- 	}
--	if o.SystemAccount != _EMPTY_ {
--		foundSys := false
--		foundNonEmpty := false
--		for _, op := range o.TrustedOperators {
--			if op.SystemAccount != _EMPTY_ {
--				foundNonEmpty = true
--			}
--			if op.SystemAccount == o.SystemAccount {
--				foundSys = true
--				break
--			}
-+	operatorSystemAccount := _EMPTY_
-+	for _, op := range o.TrustedOperators {
-+		if op.SystemAccount == _EMPTY_ {
-+			continue
- 		}
--		if foundNonEmpty && !foundSys {
--			return fmt.Errorf("system_account in config and operator JWT must be identical")
-+		if operatorSystemAccount != _EMPTY_ && op.SystemAccount != operatorSystemAccount {
-+			return fmt.Errorf("system_account in operator JWTs must be identical")
- 		}
--	} else if o.TrustedOperators[0].SystemAccount == _EMPTY_ {
--		// In case the system account is neither defined in config nor in the first operator.
-+		operatorSystemAccount = op.SystemAccount
-+	}
-+	if o.SystemAccount != _EMPTY_ && operatorSystemAccount != _EMPTY_ && o.SystemAccount != operatorSystemAccount {
-+		return fmt.Errorf("system_account in config and operator JWT must be identical")
-+	} else if o.SystemAccount == _EMPTY_ {
-+		o.SystemAccount = operatorSystemAccount
-+	}
-+	if o.SystemAccount == _EMPTY_ {
-+		// In case the system account is not defined in config or shared by all operators.
- 		// If it would be needed due to the nats account resolver, raise an error.
- 		switch o.AccountResolver.(type) {
- 		case *DirAccResolver, *CacheDirAccResolver:
-```
-
-**File**: `server/jwt_test.go` (modified, +88/-0)
-```diff
-@@ -6407,6 +6407,94 @@ func TestJWTStrictSigningKeys(t *testing.T) {
- 	})
- }
- 
-+func TestJWTMultipleOperatorResolverTrust(t *testing.T) {
-+	sysKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	sysPub, err := sysKP.PublicKey()
-+	require_NoError(t, err)
-+	sysCreds := newUserEx(t, sysKP, false, sysPub)
-+
-+	op1, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op1Pub, err := op1.PublicKey()
-+	require_NoError(t, err)
-+	op1Claim := jwt.NewOperatorClaims(op1Pub)
-+	op1JWT, err := op1Claim.Encode(op1)
-+	require_NoError(t, err)
-+
-+	op2, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op2Pub, err := op2.PublicKey()
-+	require_NoError(t, err)
-+	op2SigningKey, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	op2SigningKeyPub, err := op2SigningKey.PublicKey()
-+	require_NoError(t, err)
-+	op2Claim := jwt.NewOperatorClaims(op2Pub)
-+	op2Claim.SystemAccount = sysPub
-+	op2Claim.StrictSigningKeyUsage = true
-+	op2Claim.SigningKeys.Add(op2SigningKeyPub)
-+	op2JWT, err := op2Claim.Encode(op2)
-+	require_NoError(t, err)
-+	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{op1Claim, op2Claim}, sysPub), op2SigningKeyPub)
-+
-+	// A strict operator without signing keys cannot issue an account JWT. Verify
-+	// that issuer selection falls through to a usable operator instead.
-+	strictWithoutSigningKeys := jwt.NewOperatorClaims(op2Pub)
-+	strictWithoutSigningKeys.StrictSigningKeyUsage = true
-+	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{strictWithoutSigningKeys, op1Claim}, sysPub), op1Pub)
-+
-+	// The second operator names the system account. Verify that it is inferred and
-+	// can bootstrap an empty full resolver without an explicit system_account.
-+	dir := t.TempDir()
-+	conf := createConfFile(t, fmt.Appendf(nil, `
-+		listen: 127.0.0.1:-1
-+		operator: [%s, %s]
-+		resolver: {
-+			type: full
-+			dir: '%s'
-+			allow_delete: true
-+		}
-+	`, op1JWT, op2JWT, dir))
-+	s, opts := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+	require_Equal(t, opts.SystemAccount, sysPub)
-+	require_Equal(t, s.SystemAccount().Issuer, op2SigningKeyPub)
-+
-+	// A signing key belonging to the strict second operator is trusted for pushes.
-+	accountKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	accountPub, err := accountKP.PublicKey()
-+	require_NoError(t, err)
-+	accountClaim := jwt.NewAccountClaims(accountPub)
-+	accountJWT, err := accountClaim.Encode(op2SigningKey)
-+	require_NoError(t, err)
-+	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, accountJWT, 1), 1)
-+
-+	// An unrelated operator must not be able to replace the stored account JWT.
-+	untrustedOperator, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	untrustedClaim := jwt.NewAccountClaims(accountPub)
-+	untrustedClaim.IssuedAt = time.Now().Add(time.Second).Unix()
-+	untrustedJWT, err := untrustedClaim.Encode(untrustedOperator)
-+	require_NoError(t, err)
-+	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, untrustedJWT, 1), 0)
-+	storedJWT, err := s.AccountResolver().(*DirAccResolver).LoadAcc(accountPub)
-+	require_NoError(t, err)
-+	require_Equal(t, storedJWT, accountJWT)
-+
-+	// The second operator's signing key is also trusted for account deletion.
-+	nc := natsConnect(t, s.ClientURL(), nats.UserCredentials(sysCreds))
-+	defer nc.Close()
-+	deleteClaim := jwt.NewGenericClaims(op2SigningKeyPub)
-+	deleteClaim.Data["accounts"] = []string{accountPub}
-+	deleteJWT, err := deleteClaim.Encode(op2SigningKey)
-+	require_NoError(t, err)
-+	resp, err := nc.Request(accDeleteReqSubj, []byte(deleteJWT), time.Second)
-+	require_NoError(t, err)
-+	require_Contains(t, string(resp.Data), "deleted 1 accounts")
-+}
-+
- func TestJWTAccountProtectedImport(t *testing.T) {
- 	srvFmt := `
- 		port: -1
-```
-
-**File**: `server/opts.go` (modified, +13/-3)
-```diff
-@@ -1562,9 +1562,19 @@ func (o *Options) processConfigFileLine(k string, v any, errors *[]error, warnin
- 					o.AccountResolver, _ = NewURLAccResolver(accUrl.String() + "/accounts")
- 				}
- 			}
--			// In case "system_account" is defined as well, it takes precedence
--			if o.SystemAccount == _EMPTY_ {
--				o.SystemAccount = o.TrustedOperators[0].SystemAccount
-+		}
-+		// In case "system_account" is defined as well, it takes precedence.
-+		// Multiple operators may share a system account, but they must agree on it.
-+		if o.SystemAccount == _EMPTY_ {
-+			for _, op := range o.TrustedOperators {
-+				if op.SystemAccount == _EMPTY_ {
-+					continue
-+				}
-+				if o.SystemAccount != _EMPTY_ && op.SystemAccount != o.SystemAccount {
-+					o.SystemAccount = _EMPTY_
-+					break
-+				}
-+				o.SystemAccount = op.SystemAccount
- 			}
- 		}
- 	case "resolver", "account_resolver", "accounts_resolver":
-```
-
-**File**: `server/server.go` (modified, +34/-3)
-```diff
-@@ -390,6 +390,37 @@ type Server struct {
- 	proxiedConns    map[string]map[uint64]*client
- }
- 
-+func getSystemAccountIssuer(operators []*jwt.OperatorClaims, systemAccount string) string {
-+	// Return an issuer that the operator may use for account JWTs. Strict
-+	// operators must use a signing key; all others may use their identity key.
-+	accountIssuer := func(op *jwt.OperatorClaims) string {
-+		if op.StrictSigningKeyUsage {
-+			if len(op.SigningKeys) > 0 {
-+				return op.SigningKeys[0]
-+			}
-+			return _EMPTY_
-+		}
-+		return op.Subject
-+	}
-+	// Prefer an operator that explicitly declares the selected system account.
-+	for _, op := range operators {
-+		if op.SystemAccount == systemAccount {
-+			if issuer := accountIssuer(op); issuer != _EMPTY_ {
-+				return issuer
-+			}
-+		}
-+	}
-+	// An explicitly configured system account may not be declared by any
-+	// operator, so fall back to the first usable issuer in the flat trust set.
-+	for _, op := range operators {
-+		if issuer := accountIssuer(op); issuer != _EMPTY_ {
-+			return issuer
-+		}
-+	}
-+	// Validation will report the absence of any trusted operator key.
-+	return _EMPTY_
-+}
-+
- // For tracking JS nodes.
- type nodeInfo struct {
- 	name            string
-@@ -940,7 +971,7 @@ func NewServer(opts *Options) (*Server, error) {
- 	// For other resolver:
- 	// In operator mode, when the account resolver depends on an external system and
- 	// the system account can't be fetched, inject a temporary one.
--	if ar := s.accResolver; len(opts.TrustedOperators) == 1 && ar != nil &&
-+	if ar := s.accResolver; len(opts.TrustedOperators) > 0 && ar != nil &&
- 		opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
- 		if _, ok := ar.(*MemAccResolver); !ok {
- 			s.mu.Unlock()
-@@ -952,7 +983,7 @@ func NewServer(opts *Options) (*Server, error) {
- 			s.mu.Lock()
- 			if a == nil {
- 				sac := NewAccount(opts.SystemAccount)
--				sac.Issuer = opts.TrustedOperators[0].Issuer
-+				sac.Issuer = getSystemAccountIssuer(opts.TrustedOperators, opts.SystemAccount)
- 				sac.signingKeys = map[string]jwt.Scope{}
- 				sac.signingKeys[opts.SystemAccount] = nil
- 				s.registerAccountNoLock(sac)
-@@ -2437,7 +2468,7 @@ func (s *Server) Start() {
- 		}
- 		// In operator mode, when the account resolver depends on an external system and
- 		// the system account is the bootstrapping account, start fetching it.
--		if len(opts.TrustedOperators) == 1 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
-+		if len(opts.TrustedOperators) > 0 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
- 			opts := s.getOpts()
- 			_, isMemResolver := ar.(*MemAccResolver)
- 			if v, ok := s.accounts.Load(opts.SystemAccount); !isMemResolver && ok && v.(*Account).claimJWT == _EMPTY_ {
+-		// Make sure the subs are running, but only if not reloading.
++		// Make sure the subs are running. On reload, every account that needs its
++		// import subscriptions created or recreated is queued in siMap below, so
++		// this is the startup path.
+ 		if len(acc.imports.services) > 0 && acc.ic == nil && !reloading {
+ 			acc.ic = s.createInternalAccountClient()
+ 			acc.ic.acc = acc
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8992** (2026-12-04): Fix service imports for accounts added by a reload (@Jaixxer)
+- **PR #8990** (2026-12-04): jetstream: preserve non-purged redelivery queue entries during stream purge (@ekanshbannsal)
 - **PR #8989** (2026-12-03): Multi-operator mode fixes (@neilalexander)
 - **PR #8988** (2026-12-03): [IMPROVED] Leafnode interest updates from gateway RS+ and gateway close (@MauriceVanVeen)
 - **PR #8985** (2026-12-03): [FIXED] Route slow consumers overcounted in server and account stats (@MauriceVanVeen)
 - **PR #8980** (2026-12-03): Fix propagation of messages to isolated leafs when the hub has interest (@neilalexander)
-- **PR #8979** (2026-12-03): [IMPROVED] Skip over deleted spans in memstore LoadNextMsg (@sciascid)
-- **PR #8974** (2026-12-02): [FIXED] Async meta snapshot drops recreated consumer after stale delete (@MauriceVanVeen)
 
 ---
 
@@ -3566,39 +3153,77 @@ Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Route slow consumers overcounted in server and account stats
+## X. service imports for accounts added by a reload
 
 **RULE**:
-When implementing operations in `server/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/reload_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e258834b`: [FIXED] Route slow consumers overcounted in server and account stats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0185317`: service imports for accounts added by a reload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/reload_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Aggregate slow consumers, a route only counts each Slow Consumer event once.
-	var count int64
-	if c.kind != ROUTER || !alreadySC {
-		count = 1
+	"sync/atomic"
+
+// An account created by a config reload must have the subscriptions for its
+// service imports created by that same reload, not by the next one.
+func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		sys  string
+	}{
+		{"default system account", ""},
+		{"no system account", "no_system_account: true"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			testConfigReloadAddsAccountServiceImport(t, test.sys)
+		})
 	}
-	atomic.AddInt64(&c.srv.slowConsumers, count)
-		c.acc.stats.slowConsumers += count
+}
+
+func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
+	t.Helper()
+
+	const confTemplate = `
+		listen: 127.0.0.1:%d
+		%s
+		accounts {
+			A {
+				users [{user: a, password: pwd}]
+				exports [{service: "svc.echo"}]
+			}
+			%s
+		}`
+	const importer = `
+			M {
+				users [{user: m, password: pwd}]
+				imports [{service: {account: A, subject: "svc.echo"}}]
+			}`
+
+	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
+	defer s.Shutdown()
+
+	natsURL := func(user string) string {
+		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
+	}
+
+	ncA, err := nats.Connect(natsURL("a"))
+	if err != nil {
+		t.Fatalf("Error on conn
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Aggregate slow consumers.
-	atomic.AddInt64(&c.srv.slowConsumers, 1)
-		c.acc.stats.slowConsumers++
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e258834b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0185317` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "tuist/tuist",
   "source_url": "https://github.com/tuist/tuist",
-  "source_version": "8131b7b3",
+  "source_version": "fc56fd29",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T14:40:52.924Z",
+  "timestamp": "2026-12-04T22:54:41.157Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tuist-tuist",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `8131b7b3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T14:40:52.924Z`  
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `fc56fd29`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T22:54:41.157Z`  
 > **Learning ID**: `learn-github-tuist-tuist`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tuist/tuist` (Commit: `8131b7b3`)
+- **Target Repository**: `tuist/tuist` (Commit: `fc56fd29`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:40:50.497Z  
+> **Harvest Timestamp**: 2026-12-04T22:54:39.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -446,11 +446,11 @@ struct PreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15860** (2026-12-02): **fix(cas): refresh expired project credentials on request**
-  *Symptoms*: 
+- **Issue #15864** (2026-12-04): **fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport)**
+  *Symptoms*: Backport of 2f842cee6e (main) to the 4.219.x line. Clean cherry-pick (`-x`), no conflicts.  ### Root cause When some SDK slices of a target are cached and others are missing (for example after remote cache eviction drops only some slices), `tuist cache` warms one SDK per batch and generates that batch with `BinaryCacheSDKSelection.variant`. That selection dropped the `macos-device` fingerprint. Macros run on the build machine, so a macro built in an iOS simulator or device batch linked its dependencies' XCFrameworks (e.g. swift-syntax) without a macOS slice, failing with "While building for macOS, no library for this platform was found".  ### Fix The per-SDK selection keeps the macOS fingerprint, as the simulator-only and device-only selections already do.  ### What changes for users Cache warms that only need to fill in some missing slices no longer fail for projects with macros. Cache keys don't change.  ### Validation on this branch (Xcode 27.2) - BinaryCacheStorageTests (32), CacheWarmCommandServiceTests (24), CacheDestinationGraphMapperTests (3) pass; the new assertion in `partialWarmAndFullWarmShareSDKKeysAndOnlyPlanMissingBuilds` fails without the fix on main. - On main, reproduced end to end with the multiplatform cache fixture plus a macro (device warm, then a simulator-only warm of one dependency, then a full warm): fails before, succeeds after, and a re-warm finds everything cached.
 
-- **Issue #15859** (2026-12-02): **fix(cli): share compilation cache transfer metrics across state directories**
-  *Symptoms*: 
+- **Issue #15863** (2026-12-04): **fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport)**
+  *Symptoms*: Backport of 2f842cee6e (main) to the 4.218.x line. Clean cherry-pick (`-x`), no conflicts.  ### Root cause When some SDK slices of a target are cached and others are missing (for example after remote cache eviction drops only some slices), `tuist cache` warms one SDK per batch and generates that batch with `BinaryCacheSDKSelection.variant`. That selection dropped the `macos-device` fingerprint. Macros run on the build machine, so a macro built in an iOS simulator or device batch linked its dependencies' XCFrameworks (e.g. swift-syntax) without a macOS slice, failing with "While building for macOS, no library for this platform was found".  ### Fix The per-SDK selection keeps the macOS fingerprint, as the simulator-only and device-only selections already do.  ### What changes for users Cache warms that only need to fill in some missing slices no longer fail for projects with macros. Cache keys don't change.  ### Validation on this branch (Xcode 27.2) - BinaryCacheStorageTests (29), CacheWarmCommandServiceTests (24), CacheDestinationGraphMapperTests (3) pass; the new assertion in `partialWarmAndFullWarmShareSDKKeysAndOnlyPlanMissingBuilds` fails without the fix on main. - On main, reproduced end to end with the multiplatform cache fixture plus a macro (device warm, then a simulator-only warm of one dependency, then a full warm): fails before, succeeds after, and a re-warm finds everything cached.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -467,415 +467,272 @@ struct PreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1dc9e28e` (2026-12-03)
-**Commit Message**: fix(server): retry coverage totals whose ClickHouse quorum went unconfirmed
+### Incident Patch 1: `6234bf94` (2026-12-04)
+**Commit Message**: fix(runner-image): retain pre-upgrade guest agent grant path
 
-TotalsWorker inserts a run's coverage_runs row with a quorum of every
-replica and a 10 s timeout. When a lagging replica doesn't confirm in
-time, ClickHouse answers UNKNOWN_STATUS_OF_INSERT (319): the replica that
-took the row has it, but the quorum is unconfirmed. The exception failed
-the job, reported an error, and delayed the commit's fold until Oban's
-retry.
+Capture the base agent realpath before Homebrew upgrades its version and deletes the old Cellar entry. TCC still names that original path, not the new symlink target.
 
-Treat 319 as unconfirmed and snooze like the worker's other waits. The
-retry inserts the identical block, which a replicated table deduplicates
-while waiting for the original part's quorum, so the row never counts
-twice. The ten-minute fallback without quorum is unchanged.
+Reproduced the missing-grants failure on a disposable Mac by changing the Homebrew symlink. Passing the captured original path preserves all four grants and desktop capture works; an unapproved source still fails. Packer checks and all 17 TCC tests pass.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23c07-b44e-773d-94a4-37c79422e2af
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a21d84-e188-720b-bb6f-839d5ce2001d
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `server/lib/tuist/tests/coverage/workers/totals_worker.ex` (modified, +30/-5)
+**File**: `infra/runner-image/runner.pkr.hcl` (modified, +5/-2)
 ```diff
-@@ -15,8 +15,9 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
+@@ -381,6 +381,9 @@ build {
+       "echo 'admin' | sudo -S install -m 0644 /tmp/tuist-cacerts.pem /etc/ssl/cert.pem",
+       "rm /tmp/tuist-cacerts.pem",
+       "/opt/homebrew/bin/brew update",
++      # TCC names the base agent's versioned Cellar path. Preserve it before
++      # brew upgrades the symlink and cleanup removes that version.
++      "/usr/bin/python3 -c 'import os; print(os.path.realpath(\"/opt/homebrew/bin/tart-guest-agent\"))' > /var/tmp/tuist-base-guest-agent-path",
+       # Upgrade every formula, not only ca-certificates: Layer 1 rebuilds only
+       # for a new Xcode, so its formulae go stale, and a job's `brew install`
+       # then has to upgrade the outdated dependencies its bottles link against
+@@ -950,8 +953,8 @@ build {
+     inline = [
+       "set -euo pipefail",
+       "sudo install -m 0755 -o root -g wheel /tmp/tcc-approvals.sh /opt/tuist/tcc-approvals.sh",
+-      "sudo /opt/tuist/tcc-approvals.sh guest-agent",
+-      "rm -f /tmp/tcc-approvals.sh"
++      "sudo /opt/tuist/tcc-approvals.sh guest-agent \"$(cat /var/tmp/tuist-base-guest-agent-path)\"",
++      "rm -f /tmp/tcc-approvals.sh /var/tmp/tuist-base-guest-agent-path"
+     ]
+   }
  
-   `publish/4` checks at once, which on a single server always succeeds, and
-   otherwise leaves the check to this job, which snoozes until the replicas
--  caught up. Past ten minutes it inserts the totals anyway, without the
--  quorum, and logs the replica that lagged. A report replaced by a newer
-+  caught up. A quorum the other replicas don't confirm within its timeout
-+  snoozes the same way and inserts again. Past ten minutes it inserts the
-+  totals anyway, without the quorum, and logs the replica that lagged. A report replaced by a newer
-   report of the same shard publishes nothing: the newer one's totals rank
-   above it.
-   """
-@@ -99,9 +100,7 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
-         :ok
+```
+
+**File**: `infra/runner-image/tcc-approvals.sh` (modified, +5/-4)
+```diff
+@@ -4,7 +4,7 @@
+ #   tcc-approvals.sh wait    wait for runner's login session to create its TCC.db
+ #   tcc-approvals.sh seed    write the approvals into it and read them back
+ #   tcc-approvals.sh check   list missing approvals; exit 1 when any are
+-#   tcc-approvals.sh guest-agent  preserve the base agent's grants for our binary (root)
++#   tcc-approvals.sh guest-agent [base-path]  preserve the base agent's grants (root)
+ #
+ # The image build runs `wait` and `seed` while `runner` is logged in, and
+ # `check` after a further reboot. dispatch-poll.sh runs `check` at boot.
+@@ -88,15 +88,16 @@ check() {
+ }
  
-       synced?(run, shard_index, awaited) ->
--        insert(run, quorum: Inserts.replicas())
--        Inserts.mark_synced(Enum.reject([files, evidence], &is_nil/1))
--        :published
-+        publish_synced(run, Enum.reject([files, evidence], &is_nil/1))
+ guest_agent() {
+-  /usr/bin/python3 - <<'PY'
++  /usr/bin/python3 - "$1" <<'PY'
+ import os
+ import re
+ import sqlite3
+ import subprocess
++import sys
+ import tempfile
+ import time
  
-       enqueued_at && DateTime.diff(DateTime.utc_now(), enqueued_at) > @give_up_seconds ->
-         Logger.warning(
-@@ -117,6 +116,17 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
+-original = os.path.realpath('/opt/homebrew/bin/tart-guest-agent')
++original = os.path.realpath(sys.argv[1])
+ replacement = '/opt/tuist/tart-guest-agent'
+ signature = subprocess.run(['/usr/bin/codesign', '-dr', '-', replacement],
+                            capture_output=True, text=True, check=True)
+@@ -130,7 +131,7 @@ case "${1:-}" in
+   wait) wait_for_database ;;
+   seed) resolve_database && seed ;;
+   check) resolve_database && check ;;
+-  guest-agent) guest_agent ;;
++  guest-agent) guest_agent "${2:-/opt/homebrew/bin/tart-guest-agent}" ;;
+   *)
+     echo "usage: $0 wait|seed|check|guest-agent" >&2
+     exit 64
+```
+
+---
+
+### Incident Patch 2: `1af1f8a8` (2026-12-04)
+**Commit Message**: fix(runner-image): eliminate guest agent accept backoff
+
+Wait for VSOCK readability instead of returning EAGAIN to gRPC, which otherwise backs off up to one second on idle connections. Preserve descriptor flags and release ForkLock before polling.
+
+Build the pinned patched agent with native CGO and install it in the existing GUI LaunchAgent. Keep its session and arguments unchanged.
+
+Validated the regression red/green, native macOS race tests, exact CI build and signing, and VSOCK commands after reboot. Same-Mac command median fell from 1.21s to 0.72s across six samples per variant; fresh-snapshot boot savings remain unmeasured.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a21d84-e188-720b-bb6f-839d5ce2001d
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `.github/actions/build-runner-image-binaries/action.yml` (modified, +23/-0)
+```diff
+@@ -24,6 +24,29 @@ runs:
+       with:
+         go-version-file: infra/runner-image/go.mod
+ 
++    # Match the base image's agent, with poller-backed VSOCK accept instead of
++    # gRPC's temporary-error backoff (up to one second per idle connection).
++    - name: Build guest agent
++      shell: bash
++      env:
++        GOWORK: "off"
++        CGO_ENABLED: "1"
++      run: |
++        set -euo pipefail
++        source_dir=$(mktemp -d)
++        trap 'rm -rf "$source_dir"' EXIT
++        git -C "$source_dir" init -q
++        git -C "$source_dir" fetch --depth 1 https://github.com/cirruslabs/tart-guest-agent 26268c6d77d1c1059cd4a0fb88ae170c64cd2d9a
++        git -C "$source_dir" checkout --detach FETCH_HEAD
++        git -C "$source_dir" apply "$GITHUB_WORKSPACE/infra/runner-image/tart-guest-agent.patch"
++        mkdir -p "$GITHUB_WORKSPACE/infra/runner-image/build"
++        cd "$source_dir"
++        go test -race ./internal/vsock ./internal/rpc ./internal/execuser
++        go build -trimpath -ldflags="-s -w -X github.com/cirruslabs/tart-guest-agent/internal/version.Version=0.15.0-tuist.1 -X github.com/cirruslabs/tart-guest-agent/internal/version.Commit=26268c6" \
++          -o "$GITHUB_WORKSPACE/infra/runner-image/build/tart-guest-agent" ./cmd
++        codesign --force --sign - --identifier tart-guest-agent --timestamp=none \
++          "$GITHUB_WORKSPACE/infra/runner-image/build/tart-guest-agent"
++
+     # The trusted interactive shell bridge (`/opt/tuist/runner-shell-agent`).
+     - name: Build runner shell agent
+       shell: bash
+```
+
+**File**: `infra/runner-image/runner.pkr.hcl` (modified, +10/-1)
+```diff
+@@ -793,6 +793,11 @@ build {
+     destination = "/tmp/runner-shell-agent"
+   }
+ 
++  provisioner "file" {
++    source      = "${path.root}/build/tart-guest-agent"
++    destination = "/tmp/tart-guest-agent"
++  }
++
+   provisioner "file" {
+     source      = "${path.root}/runner-shell-agent-supervisor.sh"
+     destination = "/tmp/runner-shell-agent-supervisor.sh"
+@@ -819,6 +824,10 @@ build {
+       "echo 'admin' | sudo -S install -m 0755 /tmp/metrics-poll.sh /opt/tuist/metrics-poll.sh",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/logd-watchdog.sh /opt/tuist/logd-watchdog.sh",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/runner-shell-agent /opt/tuist/runner-shell-agent",
++      "echo 'admin' | sudo -S install -m 0755 /tmp/tart-guest-agent /opt/tuist/tart-guest-agent",
++      # Load the patched agent at the existing image-build reboots below. Keep
++      # the base's GUI session, arguments and environment; only replace its binary.
++      "echo 'admin' | sudo -S /usr/libexec/PlistBuddy -c 'Set :ProgramArguments:0 /opt/tuist/tart-guest-agent' /Library/LaunchAgents/org.cirruslabs.tart-guest-agent.plist",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-cache-volume /usr/local/bin/tuist-cache-volume",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-runner-cache /usr/local/bin/tuist-runner-cache",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/tuist-gitlab-runner /opt/tuist/tuist-gitlab-runner",
+@@ -838,7 +847,7 @@ build {
+       # agent-config.yml dispatch-poll writes.
+       "echo 'admin' | sudo -S mkdir -p /opt/tuist/bitrise-hooks",
+       "echo 'admin' | sudo -S install -m 0755 /tmp/bitrise-hooks/build-start /opt/tuist/bitrise-hooks/build-start",
+-      "rm -rf /tmp/inject-env.sh /tmp/dispatch-poll.sh /tmp/metrics-poll.sh /tmp/logd-watchdog.sh /tmp/tuist-runner-cache /tmp/runner-shell-agent /tmp/runner-shell-agent-supervisor.sh /tmp/tuist-cas-proxy /tmp/dev.tuist.runner-shell-agent.plist /tmp/dev.tuist.logd-watchdog.plist /tmp/buildkite-hooks /tmp/bitrise-hooks"
++      "rm -rf /tmp/inject-env.sh /tmp/dispatch-poll.sh /tmp/metrics-poll.sh /tmp/logd-watchdog.sh /tmp/tuist-runner-cache /tmp/runner-shell-agent /tmp/tart-guest-agent /tmp/runner-shell-agent-supervisor.sh /tmp/tuist-cas-proxy /tmp/dev.tuist.runner-shell-agent.plist /tmp/dev.tuist.logd-watchdog.plist /tmp/buildkite-hooks /tmp/bitrise-hooks"
+     ]
+   }
+ 
+```
+
+**File**: `infra/runner-image/tart-guest-agent.patch` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++diff --git a/internal/vsock/listener.go b/internal/vsock/listener.go
++index 7fe71c7..7d987fd 100644
++--- a/internal/vsock/listener.go
+++++ b/internal/vsock/listener.go
++@@ -97,15 +97,27 @@ func acceptSocket(file *os.File) (int, error) {
++ 
++ 	var socketFD int
++ 	var acceptErr error
++-	err = raw.Control(func(listenerFD uintptr) {
+++	err = raw.Read(func(listenerFD uintptr) bool {
++ 		syscall.ForkLock.RLock()
++ 		defer syscall.ForkLock.RUnlock()
++ 
++-		socketFD, _, acceptErr = unix.Accept(int(listenerFD))
+++		for {
+++			socketFD, _, acceptErr = unix.Accept(int(listenerFD))
+++			if acceptErr != unix.EINTR {
+++				break
+++			}
+++		}
+++		// Wait in the network poller, without holding ForkLock, until a
+++		// connection arrives. Returning EAGAIN makes gRPC back off for up
+++		// to a second even though the listener is healthy.
+++		if acceptErr == unix.EAGAIN || acceptErr == unix.EWOULDBLOCK {
+++			return false
+++		}
++ 		if acceptErr != nil {
++-			return
+++			return true
++ 		}
++ 		unix.CloseOnExec(socketFD)
+++		return true
++ 	})
++ 	if err != nil {
++ 		return -1, err
++diff --git a/internal/vsock/socket_test.go b/internal/vsock/socket_test.go
++index c12101a..9e4803c 100644
++--- a/internal/vsock/socket_test.go
+++++ b/internal/vsock/socket_test.go
++@@ -64,8 +64,12 @@ func TestSocketDescriptorsNotInherited(t *testing.T) {
++ 	require.NoError(t, unix.Listen(socketFD, unix.SOMAXCONN))
++ 	requireSocketFlags(t, socketFD)
++ 
+++	// An idle listener waits for readability instead of handing EAGAIN to
+++	// gRPC, whose temporary-error backoff delays the next connection.
+++	require.NoError(t, file.SetReadDeadline(time.Now().Add(50*time.Millisecond)))
++ 	_, err = acceptSocket(file)
++-	require.ErrorIs(t, err, unix.EAGAIN)
+++	require.ErrorIs(t, err, os.ErrDeadlineExceeded)
+++	require.NoError(t, file.SetReadDeadline(time.Time{}))
++ 
++ 	dialer := net.Dialer{Timeout: socketTestTimeout}
++ 	client, err := dialer.DialContext(t.Context(), "unix", path)
+```
+
+---
+
+### Incident Patch 3: `fa144bdd` (2026-12-04)
+**Commit Message**: fix(server): map the filter docs page's update actions explicitly
+
+The Try it example turned the event's action into an atom with
+String.to_existing_atom/1. Those atoms exist only once
+Noora.Filter.Operations is loaded, and on a CI shard that had not loaded it
+yet the example crashed. An explicit map of the four actions does not
+depend on load order.
+
+Co-authored-by: Asmit Malakannawar <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a24029-4411-7501-86b1-711be349e5e0
+
+**File**: `server/lib/tuist_web/noora/pages/filter.ex` (modified, +11/-3)
+```diff
+@@ -113,11 +113,19 @@ defmodule TuistWeb.Noora.Pages.Filter do
      end
    end
  
-+  defp publish_synced(run, inserts) do
-+    case insert(run, quorum: Inserts.replicas()) do
-+      :ok ->
-+        Inserts.mark_synced(inserts)
-+        :published
+-  def handle_example_event("update_filter", %{"type" => type} = params, assigns)
+-      when type in ~w(change_value change_operator delete clear) do
++  # A map rather than String.to_existing_atom/1: the action atoms exist only once
++  # Noora.Filter.Operations is loaded, which a fresh test node may not have done yet.
++  @update_actions %{
++    "change_value" => :change_value,
++    "change_operator" => :change_operator,
++    "delete" => :delete,
++    "clear" => :clear
++  }
 +
-+      :unconfirmed ->
-+        {:snooze, @snooze_seconds}
-+    end
-+  end
-+
-   # Every replica holds each awaited insert's rows (a shard's rows at one
-   # `inserted_at`), and as many of them as the others: an insert is
-   # acknowledged once the replica that took it has all of it, so replicas
-@@ -172,6 +182,21 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorker do
-         else: []
- 
-     IngestRepo.insert_all(CoverageRun, [run], opts)
-+    :ok
-+  rescue
-+    # UNKNOWN_STATUS_OF_INSERT: the replica that took the row has it, but the
-+    # others didn't confirm it within the quorum timeout. Try again later: the
-+    # same row is the same block, which a replicated table deduplicates and
-+    # whose quorum the retry waits for, so it never counts twice.
-+    error in Ch.Error ->
-+      if error.code != 319, do: reraise(error, __STACKTRACE__)
-+
-+      Logger.info(
-+        "The replicas didn't confirm the coverage totals of test run #{run.test_run_id} in time: " <>
-+          Exception.message(error)
-+      )
-+
-+      :unconfirmed
-   end
- 
-   defp run(%{"run" => run}) do
-```
-
-**File**: `server/test/tuist/tests/coverage/workers/totals_worker_test.exs` (modified, +31/-0)
-```diff
-@@ -78,6 +78,37 @@ defmodule Tuist.Tests.Coverage.Workers.TotalsWorkerTest do
-     assert [%{report_shards: [1], report_inserted_at: [^other_shard_at]}] = totals(run.test_run_id)
-   end
- 
-+  test "snoozes when the replicas don't confirm the totals' quorum in time, then publishes", %{project: project} do
-+    {key, run} = run_row(project)
-+    Inserts.record("coverage_files", key, project.id, ~N[2026-11-24 10:00:00.000001])
-+    TotalsWorker.publish(run, 0, NaiveDateTime.utc_now(), 0)
-+    [job] = all_enqueued(worker: TotalsWorker)
-+
-+    Evidence.record(%{id: run.test_run_id, project_id: project.id, git_commit_sha: "c1"}, %{
-+      paths: ["Sources/A.swift"],
-+      scopes: [%{kind: "test", module: "App", suite: "", name: "testA()", files: [0]}]
-+    })
-+
-+    # The replica that took the row keeps it; the others didn't confirm it.
-+    Mimic.stub(IngestRepo, :insert_all, &Mimic.call_original(IngestRepo, :insert_all, [&1, &2, &3]))
-+
-+    Mimic.expect(IngestRepo, :insert_all, fn CoverageRun, rows, opts ->
-+      Mimic.call_original(IngestRepo, :insert_all, [CoverageRun, rows, opts])
-+
-+      raise Ch.Error,
-+        code: 319,
-+        message: "Unknown quorum status. Reason: Timeout while waiting for quorum. (UNKNOWN_STATUS_OF_INSERT)"
-+    end)
-+
-+    assert perform_job(TotalsWorker, job.args) == {:snooze, 5}
-+    refute Repo.one(from(i in Insert, where: i.key == ^key, select: i.synced_at))
-+    refute_enqueued(worker: CommitWorker, args: %{project_id: project.id, git_commit_sha: "c1"})
-+
-+    assert perform_job(TotalsWorker, job.args) == :ok
-+    assert Repo.one(from(i in Insert, where: i.key == ^key, select: i.synced_at))
-+    assert_enqueued(worker: CommitWorker, args: %{project_id: project.id, git_commit_sha: "c1"})
-+  end
-+
-   test "publishes nothing for a report a newer report of the same shard replaced", %{project: project} do
-     {key, run} = run_row(project)
-     reported_at = NaiveDateTime.utc_now()
-```
-
----
-
-### Incident Patch 2: `b4c271e1` (2026-12-03)
-**Commit Message**: fix(infra): report a peer the Cilium UDP probe cannot reach instead of crashing
-
-Production's WireGuard preflight failed because the sender on
-tuist-tuist-ovh-fleet-runners-linux-qr9fz-wvzcd hit EHOSTUNREACH when it
-connected its UDP socket to one peer. The exception ended the sender, so the
-run reported the whole node as "probe did not finish" and never said which
-pair was broken.
-
-A connect that fails now prints SENDFAIL with the peer's name and address
-and the sender carries on with the rest, so the analysis names the exact
-pair that is down. The loopback test puts an unconnectable peer before the
-one it listens on; the old sender fails it in both modes.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23acd-8ff8-74c5-8cda-78bbd1d5583f
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/cilium-udp-probe.sh` (modified, +12/-6)
-```diff
-@@ -114,12 +114,18 @@ for name, ip in peers:
-         continue
-     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-     size = 512  # room for the header with any node name (at most 253 bytes)
--    if mode == "full-size":
--        s.setsockopt(socket.IPPROTO_IP, 10, 2)  # IP_MTU_DISCOVER = IP_PMTUDISC_DO
--        s.connect((ip, port))
--        size = min(s.getsockopt(socket.IPPROTO_IP, 14) - 28, 65507)  # IP_MTU minus IPv4 and UDP headers
--    else:
--        s.connect((ip, port))
-+    # A peer this host has no route to (EHOSTUNREACH) is that pair failing,
-+    # not the whole probe: say so and keep probing the others.
-+    try:
-+        if mode == "full-size":
-+            s.setsockopt(socket.IPPROTO_IP, 10, 2)  # IP_MTU_DISCOVER = IP_PMTUDISC_DO
-+            s.connect((ip, port))
-+            size = min(s.getsockopt(socket.IPPROTO_IP, 14) - 28, 65507)  # IP_MTU minus IPv4 and UDP headers
-+        else:
-+            s.connect((ip, port))
-+    except OSError as e:
-+        print("SENDFAIL", name, ip, e, flush=True)
-+        continue
-     head = ("tuist-udp-probe %s %d " % (me, size)).encode()
-     socks.append((name, s, head + b"x" * (size - len(head))))
-     print("SIZE", name, size, flush=True)
-```
-
-**File**: `.github/scripts/cilium-udp-probe.test.sh` (modified, +8/-1)
-```diff
-@@ -67,7 +67,8 @@ for mode in wg-port full-size; do
-   python3 -u "$work/listener.py" "$port" > "$work/heard-$mode.txt" 2>&1 &
-   pid=$!
-   sleep 1
--  python3 "$work/sender.py" "$long" "$port" "$mode" "$long 127.0.0.1" "peer 127.0.0.1" > /dev/null 2>&1 || true
-+  # "dead" cannot be connected to; the sender must still reach the peer after it.
-+  python3 "$work/sender.py" "$long" "$port" "$mode" "$long 127.0.0.1" "dead 256.0.0.1" "peer 127.0.0.1" > "$work/sent-$mode.txt" 2>&1 || true
-   sleep 1
-   kill "$pid" 2>/dev/null || true
-   if grep -qx "HEARD $long" "$work/heard-$mode.txt"; then
-@@ -76,6 +77,12 @@ for mode in wg-port full-size; do
-     echo "FAIL $mode datagram from a long node name is accepted:"; cat "$work/heard-$mode.txt"
-     fail=1
-   fi
-+  if grep -q "^SENDFAIL dead 256.0.0.1 " "$work/sent-$mode.txt"; then
-+    echo "ok   $mode unreachable peer is reported, not fatal"
-+  else
-+    echo "FAIL $mode unreachable peer is reported, not fatal:"; cat "$work/sent-$mode.txt"
-+    fail=1
-+  fi
- done
- 
- exit "$fail"
-```
-
----
-
-### Incident Patch 3: `aebb13f3` (2026-12-03)
-**Commit Message**: fix(luft): recover the bridge after a panic and keep the active store open
-
-A panic while an operation held the client poisoned its mutex, and every
-later call failed until the app was relaunched. The bridge now replaces a
-poisoned client with a new one, which reads the vault from the host again.
-Its failure answer also lacked fields a new client's envelope has, so Swift,
-which decodes the view strictly, reported a decoding error instead of the
-failure.
-
-Connecting a settings socket for another profile opened that profile's
-store. There is one open store, so that closed the active profile's and
-superseded its in-flight reads. Only a thread socket opens a store now.
-
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `luft/crates/core/src/bridge.rs` (modified, +29/-31)
-```diff
-@@ -1,10 +1,13 @@
- use crate::{Host, MobileClient};
- use serde_json::Value;
- use std::ffi::{CStr, CString, c_char, c_void};
--use std::sync::{Mutex, OnceLock};
-+use std::sync::{Mutex, MutexGuard, OnceLock};
- 
- static CLIENT: OnceLock<Mutex<MobileClient>> = OnceLock::new();
--const FAILURE: &str = r#"{"view":{"profiles":[],"active_profile_id":null,"generation":0,"navigation":{"tab":"threads","thread_id":null,"path":"/threads","revision":0}},"data":null,"error":"Native bridge failed"}"#;
-+/// What the ABI answers when it cannot run an operation at all. Edges decode
-+/// `view` before they read `error`, so this must stay the envelope a new client
-+/// answers with; `failure_matches_a_new_clients_envelope` checks that.
-+pub(crate) const FAILURE: &str = r#"{"view":{"profiles":[],"accounts":[],"active_profile_id":null,"generation":0,"navigation":{"tab":"home","thread_id":null,"lounge_id":null,"dm_id":null,"compose":null,"snooze":false,"path":"/home","revision":0}},"data":null,"error":"Native bridge failed"}"#;
- 
- fn serialized(input: &str, host: &mut dyn Host) -> String {
-     dispatch(
-@@ -14,43 +17,41 @@ fn serialized(input: &str, host: &mut dyn Host) -> String {
-     )
- }
- 
-+/// Locks the client, recovering from a panic in an earlier operation.
-+///
-+/// A panic while the lock is held poisons it, and every later call would then
-+/// answer `FAILURE` until the app relaunches. The state that panic interrupted
-+/// cannot be trusted, so recovery starts from a new client: it loads the vault
-+/// from the host again on its next call, and reads prepared before the panic
-+/// are refused when they return, by their generation and profile checks.
-+fn locked(client: &Mutex<MobileClient>) -> MutexGuard<'_, MobileClient> {
-+    client.lock().unwrap_or_else(|poisoned| {
-+        let mut guard = poisoned.into_inner();
-+        *guard = MobileClient::new();
-+        client.clear_poison();
-+        guard
-+    })
-+}
-+
- pub(crate) fn dispatch(client: &Mutex<MobileClient>, input: &str, host: &mut dyn Host) -> String {
--    let batch = match client.lock() {
--        Ok(mut client) => client.prepare_prefetch(input, host),
--        Err(_) => return FAILURE.into(),
--    };
-+    let batch = locked(client).prepare_prefetch(input, host);
-     if let Some(batch) = batch {
-         let batch = match batch {
-             Ok(batch) => batch,
--            Err(error) => {
--                return client
--                    .lock()
--                    .map_or_else(|_| FAILURE.into(), |client| client.read_error(error));
--            }
-+            Err(error) => return locked(client).read_error(error),
-         };
-         let warmed = batch.job.run(|_, request| {
--            let read = match client.lock() {
--                Ok(mut client) => {
--                    client.prefetch_read(request, batch.generation, batch.revision, host)
--                }
--                Err(_) => return false,
--            };
-+            let read =
-+                locked(client).prefetch_read(request, batch.generation, batch.revision, host);
-             let Some(Ok(read)) = read else { return false };
-             let result = read.execute(host);
-             let available = result.is_ok();
--            client
--                .lock()
--                .is_ok_and(|mut client| client.apply_read(read, result, host).is_ok() && available)
-+            locked(client).apply_read(read, result, host).is_ok() && available
-         });
--        return client.lock().map_or_else(
--            |_| FAILURE.into(),
--            |client| client.prefetch_response(warmed),
--        );
-+        return locked(client).prefetch_response(warmed);
-     }
-     let read = {
--        let Ok(mut client) = client.lock() else {
--            return FAILURE.into();
--        };
-+        let mut client = locked(client);
-         match client.prepare_read(input, host) {
-             Some(Ok(read)) => read,
-             Some(Err(error)) => return client.read_error(error),
-@@ -60,10 +61,7 @@ pub(crate) fn dispatch(client: &Mutex<MobileClient>, input: &str, host: &mut dyn
-     // Only immutable, authenticated GETs leave the lock. Session changes and
-     // store writes are checked/serialized again when their responses arrive.
-     let result = read.execute(host);
--    match client.lock() {
--        Ok(mut client) => client.finish_read(read, result, host),
--        Err(_) => FAILURE.into(),
--    }
-+    locked(client).finish_read(read, result, host)
- }
- 
- type Callback = unsafe extern "C" fn(*const c_char, *mut c_void) -> *mut c_char;
-```
-
-**File**: `luft/crates/core/src/client.rs` (modified, +6/-2)
-```diff
-@@ -466,8 +466,12 @@ impl MobileClient {
-                 // A thread syncs from the revision the store has, so the
-                 // server sends only what changed since; without a store it
-                 // reloads on each change, as before.
--                let sync = match self.store(index, host) {
--                    Ok(store) if is_uuid(id) => Some(store.revision(id)?),
-+                // Only a thread has a stored revision. `inbox` and
-+                // `ai_subscriptions` must not open a store: there is one open
-+                // store, so opening another profile's closes the active one
-+                // and supersedes its in-flight reads.
-+                let sync = match is_uuid(id).then(|| self.store(index, host)) {
-+                    Some(Ok(store)) => Some(store.revision(id)?),
-                     _ => None,
-                 };
-                 self.live
-```
-
-**File**: `luft/crates/core/src/client/tests.rs` (modified, +56/-0)
-```diff
-@@ -4989,3 +4989,59 @@ fn live_refreshes_reach_the_edge_while_refresh_tokens_stay_scrubbed() {
-     assert!(profile.get("refresh").is_none() && profile.get("access").is_none());
-     assert!(!out.to_string().contains("refresh-1"));
- }
-+
-+#[test]
-+fn failure_matches_a_new_clients_envelope() {
-+    // Swift decodes `view` strictly before it reads `error`, so a field the
-+    // constant lacks turns every bridge failure into a decoding error.
-+    let failure: Value = serde_json::from_str(crate::bridge::FAILURE).unwrap();
-+    let fresh: Value =
-+        serde_json::from_str(&MobileClient::new().read_error("Native bridge failed")).unwrap();
-+    assert_eq!(failure, fresh);
-+}
-+
-+#[test]
-+fn a_panicked_operation_does_not_disable_the_bridge() {
-+    use std::sync::{Arc, Mutex};
-+
-+    let (mut c, mut h) = (MobileClient::new(), Fake::default());
-+    let id = login(&mut c, &mut h, "https://one.test", 1, i64::MAX);
-+    let client = Arc::new(Mutex::new(c));
-+    let holder = client.clone();
-+    let panicked = std::thread::spawn(move || {
-+        let _guard = holder.lock().unwrap();
-+        panic!("an operation panicked while holding the client");
-+    })
-+    .join();
-+    assert!(panicked.is_err() && client.is_poisoned());
-+
-+    let request = json!({"operation":"snapshot","args":{}}).to_string();
-+    let after: Value =
-+        serde_json::from_str(&crate::bridge::dispatch(&client, &request, &mut h)).unwrap();
-+
-+    // The recovered client reads the vault from the host again.
-+    assert!(after.get("error").is_none(), "{after}");
-+    assert_eq!(after["view"]["active_profile_id"], id.as_str(), "{after}");
-+    assert!(!client.is_poisoned());
-+}
-+
-+#[test]
-+fn a_socket_without_a_stored_thread_keeps_the_active_profiles_store() {
-+    let (mut c, mut h) = (MobileClient::new(), Fake::default());
-+    let other = login(&mut c, &mut h, "https://one.test", 1, i64::MAX);
-+    let active = login(&mut c, &mut h, "https://two.test", 2, i64::MAX);
-+    let cached = call(&mut c, &mut h, "cached_threads", json!({}));
-+    assert!(cached.get("error").is_none(), "{cached}");
-+    assert_eq!(c.store.as_ref().map(|(profile, _)| profile), Some(&active));
-+
-+    // Settings follows another profile's AI subscriptions while the active
-+    // profile's inbox stays open.
-+    let plan = call(
-+        &mut c,
-+        &mut h,
-+        "live_connect",
-+        json!({"id":crate::live::AI_SUBSCRIPTIONS,"socket":"a","profile_id":other}),
-+    );
-+    assert!(plan.get("error").is_none(), "{plan}");
-+    assert_eq!(c.store.as_ref().map(|(profile, _)| profile), Some(&active));
-+}
++  def handle_example_event("update_filter", %{"type" => type} = params, assigns) when is_map_key(@update_actions, type) do
+     active_filters =
+       assigns.active_filters
+-      |> Operations.update_filters(String.to_existing_atom(type), params)
++      |> Operations.update_filters(Map.fetch!(@update_actions, type), params)
+       # Applying an empty field clears the value, as decoding it from a URL would.
+       |> Enum.map(fn
+         %{value: ""} = filter -> %{filter | value: nil}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
+- **PR #15863** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport) (@fortmarek)
 - **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
 - **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
 - **PR #15858** (2026-12-02): chore(deps): update module github.com/google/cel-go to v0.29.0 [security] (@renovate[bot])
 - **PR #15857** (2026-12-01): fix(cli): buildable folders on static targets (4.219.x backport) (@fortmarek)
-- **PR #15856** (2026-12-01): fix(cli): buildable folders on static targets (4.218.x backport) (@fortmarek)
-- **PR #15855** (2026-12-01): fix(cli): retry GitHub HTTP 618 release-asset downloads (4.218.x backport) (@fortmarek)
 
 ---
 
@@ -895,64 +752,36 @@ Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): retry coverage totals whose ClickHouse quorum went unconfirmed
+## X. runner-image): retain pre-upgrade guest agent grant path
 
 **RULE**:
-When implementing operations in `server/lib/tuist/tests/coverage/workers/totals_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/runner-image/runner.pkr.hcl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1dc9e28e`: server): retry coverage totals whose ClickHouse quorum went unconfirmed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6234bf94`: runner-image): retain pre-upgrade guest agent grant path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/tests/coverage/workers/totals_worker.ex`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/runner-image/runner.pkr.hcl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-  caught up. A quorum the other replicas don't confirm within its timeout
-  snoozes the same way and inserts again. Past ten minutes it inserts the
-  totals anyway, without the quorum, and logs the replica that lagged. A report replaced by a newer
-        publish_synced(run, Enum.reject([files, evidence], &is_nil/1))
-  defp publish_synced(run, inserts) do
-    case insert(run, quorum: Inserts.replicas()) do
-      :ok ->
-        Inserts.mark_synced(inserts)
-        :published
-
-      :unconfirmed ->
-        {:snooze, @snooze_seconds}
-    end
-  end
-
-    :ok
-  rescue
-    # UNKNOWN_STATUS_OF_INSERT: the replica that took the row has it, but the
-    # others didn't confirm it within the quorum timeout. Try again later: the
-    # same row is the same block, which a replicated table deduplicates and
-    # whose quorum the retry waits for, so it never counts twice.
-    error in Ch.Error ->
-      if error.code != 319, do: reraise(error, __STACKTRACE__)
-
-      Logger.info(
-        "The replicas didn't confirm the coverage totals of test run #{run.test_run_id} in time: " <>
-          Exception.message(error)
-      )
-
-      :unconfirmed
+      # TCC names the base agent's versioned Cellar path. Preserve it before
+      # brew upgrades the symlink and cleanup removes that version.
+      "/usr/bin/python3 -c 'import os; print(os.path.realpath(\"/opt/homebrew/bin/tart-guest-agent\"))' > /var/tmp/tuist-base-guest-agent-path",
+      "sudo /opt/tuist/tcc-approvals.sh guest-agent \"$(cat /var/tmp/tuist-base-guest-agent-path)\"",
+      "rm -f /tmp/tcc-approvals.sh /var/tmp/tuist-base-guest-agent-path"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-  caught up. Past ten minutes it inserts the totals anyway, without the
-  quorum, and logs the replica that lagged. A report replaced by a newer
-        insert(run, quorum: Inserts.replicas())
-        Inserts.mark_synced(Enum.reject([files, evidence], &is_nil/1))
-        :published
+      "sudo /opt/tuist/tcc-approvals.sh guest-agent",
+      "rm -f /tmp/tcc-approvals.sh"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1dc9e28e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6234bf94` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

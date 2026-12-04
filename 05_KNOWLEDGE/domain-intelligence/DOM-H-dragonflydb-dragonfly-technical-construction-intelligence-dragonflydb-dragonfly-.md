@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "e6dd82ba",
+  "source_version": "8f07d06f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T21:32:50.163Z",
+  "timestamp": "2026-12-04T22:54:51.590Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `e6dd82ba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T21:32:50.163Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `8f07d06f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T22:54:51.590Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:32:48.313Z  
+> **Harvest Timestamp**: 2026-12-04T22:54:49.976Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32008 stars
+- **Stars / Engagement**: 32019 stars
 
 ---
 
@@ -2335,876 +2335,216 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6dd82ba` (2026-12-03)
-**Commit Message**: fix(facade): allocate a memcache value only as its data arrives (#8923)
+### Incident Patch 1: `755165e8` (2026-12-04)
+**Commit Message**: fix(acl): deny SORT BY/GET patterns without read access to all keys (#8934)
 
-* fix(facade): allocate a memcache value only as its data arrives
+* fix(acl): deny SORT BY/GET patterns without read access to all keys
 
-A store command line ("set k 0 0 <bytes>", "ms k <bytes>") made the parser allocate and
-zero-fill the declared value length before any of the data arrived. The only cap is
-max_bulk_len (2GB by default), so a single command line held that much memory for as long as
-the connection stayed open. Start the value empty and append the data as it arrives, the way
-the RESP parser grows a bulk that is not in the buffer yet. A value that is already complete
-in the read buffer is still allocated once.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-* fix(facade): grow a pending argument straight to its final size
-
-An argument that arrives over many reads grew by doubling. The last doubling copied what had
-arrived into a buffer of up to twice the argument, so a large memcache value briefly took up to
-twice the memory it took before the previous commit, and a large RESP bulk already did so.
-
-ExtendLastArg now takes the number of bytes still to come. When the end is one doubling away,
-it grows there at once: to the exact size if no arguments follow,
-
-**File**: `src/common/backed_args.h` (modified, +11/-4)
-```diff
-@@ -125,12 +125,19 @@ class BackedArguments {
-     dest[arg.size()] = '\0';
-   }
- 
--  // Extends the last argument with a chunk, keeping the trailing '\0'.
--  void ExtendLastArg(const void* data, size_t len) {
-+  // Extends the last argument with a chunk, keeping the trailing '\0'. `pending` bytes follow.
-+  void ExtendLastArg(const void* data, size_t len, size_t pending = 0, bool more_args = true) {
-     assert(!offsets_.empty() && !storage_.empty());
-     size_t old_size = storage_.size();
--    if (old_size + len > storage_.capacity())
--      storage_.reserve(std::max(old_size + len, storage_.capacity() * 2));
-+    if (old_size + len > storage_.capacity()) {
-+      size_t cap = std::max(old_size + len, storage_.capacity() * 2);
-+      size_t total = old_size + len + pending;
-+
-+      // One doubling from the end: grow there now, while less is copied; exact if no args follow.
-+      if (cap < total && cap * 2 >= total)
-+        cap = more_args ? cap * 2 : total;
-+      storage_.reserve(cap);
-+    }
-     storage_.resize(old_size + len);
-     memcpy(storage_.data() + old_size - 1, data, len);
-     storage_[old_size + len - 1] = '\0';
-```
-
-**File**: `src/facade/memcache_parser.cc` (modified, +17/-15)
-```diff
-@@ -72,7 +72,8 @@ MP::CmdType From(string_view token) {
-   return MP::INVALID;
- }
- 
--MP::Result ParseStore(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t max_value_len) {
-+MP::Result ParseStore(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t max_value_len,
-+                      uint32_t* value_len) {
-   DCHECK_EQ(res->size(), 0u);
- 
-   const size_t num_tokens = tokens.size();
-@@ -117,7 +118,8 @@ MP::Result ParseStore(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t m
- 
-   string_view key = tokens[0];
-   res->backed_args->PushArg(key);
--  res->backed_args->PushArg(bytes_len);
-+  res->backed_args->PushArg(size_t(0));
-+  *value_len = bytes_len;
- 
-   return MP::OK;
- }
-@@ -225,7 +227,8 @@ bool ParseMetaMode(char m, MP::Command* res) {
- }
- 
- // See https://raw.githubusercontent.com/memcached/memcached/refs/heads/master/doc/protocol.txt
--MP::Result ParseMeta(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t max_value_len) {
-+MP::Result ParseMeta(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t max_value_len,
-+                     uint32_t* value_len) {
-   DCHECK(!tokens.empty());
- 
-   if (res->type == MP::META_DEBUG) {
-@@ -339,7 +342,8 @@ MP::Result ParseMeta(ArgSlice tokens, int64_t now, MP::Command* res, uint32_t ma
-   }
-   res->backed_args->PushArg(arg0);
-   if (MP::IsStoreCmd(res->type)) {
--    res->backed_args->PushArg(bytes_len);
-+    res->backed_args->PushArg(size_t(0));
-+    *value_len = bytes_len;
-   }
-   return MP::OK;
- }
-@@ -412,23 +416,25 @@ auto MP::ParseInternal(ArgSlice tokens_view, Command* cmd) -> Result {
-       return MP::PARSE_ERROR;
-     }
- 
--    auto res = ParseStore(tokens_view, last_unix_time_, cmd, max_value_len_);
-+    uint32_t value_len = 0;
-+    auto res = ParseStore(tokens_view, last_unix_time_, cmd, max_value_len_, &value_len);
-     if (res != MP::OK)
-       return res;
--    val_len_to_read_ = cmd->value().size() + 2;
-+    val_len_to_read_ = value_len + 2;
-     return MP::OK;
-   }
- 
-   if (cmd->type >= META_SET) {
-     if (tokens_view.empty())
-       return MP::PARSE_ERROR;
- 
--    auto res = ParseMeta(tokens_view, last_unix_time_, cmd, max_value_len_);
-+    uint32_t value_len = 0;
-+    auto res = ParseMeta(tokens_view, last_unix_time_, cmd, max_value_len_, &value_len);
-     if (res != MP::OK)
-       return res;
- 
-     if (IsStoreCmd(cmd->type)) {
--      val_len_to_read_ = cmd->value().size() + 2;
-+      val_len_to_read_ = value_len + 2;
-       res = MP::OK;
-     }
-     return res;
-@@ -449,14 +455,10 @@ auto MP::ConsumeValue(std::string_view str, uint32_t* consumed, Command* dest) -
-   DCHECK_GT(val_len_to_read_, 0u);
- 
-   if (val_len_to_read_ > 2) {
--    uint32_t need_copy = val_len_to_read_ - 2;
--    uint32_t dest_len = dest->backed_args->elem_len(1);
--    DCHECK_GE(dest_len, need_copy);  // should be ensured during parsing
--
--    char* start = dest->value_ptr() + (dest_len - need_copy);
--    uint32_t to_fill = std::min<uint32_t>(need_copy, str.size());
-+    uint32_t to_fill = std::min<uint32_t>(val_len_to_read_ - 2, str.size());
-     if (to_fill) {
--      memcpy(start, str.data(), to_fill);
-+      dest->backed_args->ExtendLastArg(str.data(), to_fill, val_len_to_read_ - 2 - to_fill,
-+                                       /*more_args=*/false);
-       val_len_to_read_ -= to_fill;
-       *consumed += to_fill;
-       str.remove_prefix(to_fill);
-```
-
-**File**: `src/facade/memcache_parser.h` (modified, +0/-4)
-```diff
-@@ -79,10 +79,6 @@ class MemcacheParser {
-       return backed_args->size();
-     }
- 
--    char* value_ptr() {  // NOLINT
--      return backed_args->data(1);
--    }
--
-     union {
-       uint64_t cas_unique = 0;  // for CAS COMMAND
-       uint64_t delta;           // for DECR/INCR commands.
-```
-
-**File**: `src/facade/memcache_parser_test.cc` (modified, +27/-3)
-```diff
-@@ -44,7 +44,6 @@ TEST_F(MCParserTest, Basic) {
-   EXPECT_EQ("a", cmd_.key());
-   EXPECT_EQ(1, cmd_.flags);
-   EXPECT_EQ(20, cmd_.expire_ts);
--  EXPECT_EQ(3, cmd_.value().size());
-   EXPECT_EQ(MemcacheParser::SET, cmd_.type);
- 
-   st = Parse("quit\r\n");
-@@ -96,7 +95,6 @@ TEST_F(MCParserTest, NoreplyBasic) {
-   EXPECT_EQ("mykey", cmd_.key());
-   EXPECT_EQ(1, cmd_.flags);
-   EXPECT_EQ(2, cmd_.expire_ts);
--  EXPECT_EQ(3, cmd_.value().size());
-   EXPECT_EQ(MemcacheParser::SET, cmd_.type);
-   EXPECT_TRUE(cmd_.cmd_flags.no_reply);
- 
-@@ -106,7 +104,6 @@ TEST_F(MCParserTest, NoreplyBasic) {
-   EXPECT_EQ("mykey2", cmd_.key());
-   EXPECT_EQ(4, cmd_.flags);
-   EXPECT_EQ(5, cmd_.expire_ts);
--  EXPECT_EQ(6, cmd_.value().size());
-   EXPECT_EQ(MemcacheParser::SET, cmd_.type);
-   EXPECT_FALSE(cmd_.cmd_flags.no_reply);
- }
-@@ -333,4 +330,31 @@ TEST_F(MCParserTest, OversizedKeyRejected) {
-   EXPECT_EQ(max_key, cmd_.key());
- }
- 
-+TEST_F(MCParserTest, PendingValueNoEagerAlloc) {
-+  string value(1 << 20, 'x');
-+  value.front() = 'F';
-+  for (string_view header : {"set k 0 0 1048576\r\n", "ms k 1048576\r\n"}) {
-+    MemcacheParser parser;
-+    cmn::BackedArguments args;
-+    MemcacheParser::Command cmd;
-+    cmd.backed_args = &args;
-+    uint32_t consumed = 0;
-+
-+    ASSERT_EQ(MemcacheParser::INPUT_PENDING, parser.Parse(header, &consumed, &cmd));
-+    EXPECT_LT(args.HeapMemory(), 64u * 1024) << header;
-+
-+    const char* half_arrived = nullptr;
-+    for (size_t i = 0; i < value.size(); i += 100'000) {
-+      ASSERT_EQ(MemcacheParser::INPUT_PENDING,
-+                parser.Parse(string_view{value}.substr(i, 100'000), &consumed, &cmd));
-+      if (!half_arrived && 2 * (i + 100'000) >= value.size())
-+        half_arrived = args.data(0);
-+    }
-+    ASSERT_EQ(MemcacheParser::OK, parser.Parse("\r\n", &consumed, &cmd));
-+    EXPECT_EQ(value, cmd.value()) << header;
-+    EXPECT_TRUE(args.data(0) == half_arrived) << header;
-+    EXPECT_EQ(value.size() + 3, args.HeapMemory()) << header;  // "k\0" + value + '\0'
-+  }
-+}
-+
- }  // namespace facade
-```
-
-**File**: `src/facade/resp_srv_parser.cc` (modified, +1/-1)
-```diff
-@@ -315,7 +315,7 @@ auto RespSrvParser::ConsumeBulk(Buffer str, cmn::BackedArguments* args) -> Resul
-   DCHECK(bulk_len_);
-   size_t len = std::min<size_t>(str.size(), bulk_len_);
-   if (bulk_append_) {
--    args->ExtendLastArg(str.data(), len);
-+    args->ExtendLastArg(str.data(), len, bulk_len_ - len, arg_len_ > 1);
-   } else {
-     DCHECK_GE(args->elem_len(args->size() - 1), bulk_len_);
-     char* last_arg = args->data(args->size() - 1);  // Get pointer to last argument.
-```
-
-**File**: `src/facade/resp_srv_parser_test.cc` (modified, +24/-0)
-```diff
-@@ -233,16 +233,40 @@ TEST_F(RespSrvParserTest, BulkOverEagerLimitAssembled) {
- 
-   string chunk(100'000, 'x');
-   chunk.front() = 'F';
-+  const char* half_arrived = nullptr;
-   for (unsigned i = 0; i < kLen / chunk.size(); ++i) {
-     ASSERT_EQ(RespSrvParser::INPUT_PENDING, Parse(chunk));
-     ASSERT_EQ(chunk.size(), consumed_);
-+    if (!half_arrived && 2 * (i + 1) * chunk.size() >= kLen)
-+      half_arrived = args_.data(0);
-   }
-   ASSERT_EQ(RespSrvParser::OK, Parse("\r\n"));
-   ASSERT_EQ(1u, args_.size());
-   ASSERT_EQ(kLen, args_[0].size());
-   EXPECT_EQ('F', args_[0][0]);
-   EXPECT_EQ('F', args_[0][kLen - chunk.size()]);
-   EXPECT_EQ('x', args_[0][kLen - 1]);
-+  EXPECT_TRUE(args_.data(0) == half_arrived);
-+  EXPECT_EQ(kLen + 1, args_.HeapMemory());
-+}
-+
-+TEST_F(RespSrvParserTest, PendingBulkBeforeMoreArgs) {
-+  const size_t kLen = 2'000'000;
-+  ASSERT_EQ(RespSrvParser::INPUT_PENDING,
-+            Parse(absl::StrCat("*5\r\n$3\r\nSET\r\n$1\r\nk\r\n$", kLen, "\r\n")));
-+
-+  string chunk(100'000, 'x');
-+  const char* half_arrived = nullptr;
-+  for (unsigned i = 0; i < kLen / chunk.size(); ++i) {
-+    ASSERT_EQ(RespSrvParser::INPUT_PENDING, Parse(chunk));
-+    if (!half_arrived && 2 * (i + 1) * chunk.size() >= kLen)
-+      half_arrived = args_.data(0);
-+  }
-+  ASSERT_EQ(RespSrvParser::OK, Parse("\r\n$2\r\nEX\r\n$2\r\n10\r\n"));
-+  ASSERT_EQ(5u, args_.size());
-+  EXPECT_EQ(kLen, args_[2].size());
-+  EXPECT_EQ("10", args_[4]);
-+  EXPECT_TRUE(args_.data(0) == half_arrived);
- }
- 
- TEST_F(RespSrvParserTest, Eol) {
-```
-
----
-
-### Incident Patch 2: `56220b0c` (2026-12-03)
-**Commit Message**: fix(pubsub): keep shard channels apart from regular channels (#8906)
-
-* fix(pubsub): keep shard channels apart from regular channels
-
-SSUBSCRIBE shared the channel map with SUBSCRIBE, both in the channel store and in the
-subscriptions of each connection. So SPUBLISH reached SUBSCRIBE and pattern subscribers, PUBLISH
-reached SSUBSCRIBE ones, SUNSUBSCRIBE and UNSUBSCRIBE without arguments dropped both kinds (with
-"unsubscribe" frames), and PUBSUB CHANNELS and NUMSUB listed shard channels. Shard channels now
-have their own map and set: SPUBLISH reaches only shard subscribers, patterns match only the
-channels of PUBLISH, unsubscribing from all channels of one kind keeps the other, and the counts
-in subscribe replies follow the kind (channels plus patterns, or shard channels). PUBSUB
-SHARDCHANNELS and SHARDNUMSUB work outside cluster mode too, and NUMSUB no longer counts
-pattern subscribers. RESET, connection close, slot migration and ACL LOAD cover shard
-subscriptions.
+The ACL key check covered only the sorted key and the STORE destination of SORT and SORT_RO,
+while BY and GET patterns form further keys from the sorted elements and read them unchecked.
+Reject a BY pattern with '*' and any GET option unless the user may read every key.
+Connections cache that permission when their credentials change, since squashed commands check
+it on shard threads.
 
 Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
-* refactor(pubsub): select shard channels by ChannelSet and SubscriptionKind
+* fix(acl): check SORT BY/GET patterns in the ACL validator
 
-ChannelStore::Channels() and ShardChannels() return a ChannelSet view that publishes
+Move the check next to the other key permissions, like RM. The validator runs on the connection
+thread before commands are squashed, so ConnectionContext no longer needs a cached flag. Denials
+now reply NOPERM, appear in ACL LOG and are reported by ACL DRYRUN.
 
-**File**: `docs/pub-sub.md` (modified, +31/-26)
-```diff
-@@ -42,14 +42,15 @@ Dragonfly supports three flavors of Pub/Sub:
- 
- | Type | Location | Role |
- |------|----------|------|
--| `ChannelStore` | `src/server/channel_store.h` | Global registry mapping channels/patterns to subscribers. Backed by two `ShardedHashMap` instances (channels and patterns). |
-+| `ChannelStore` | `src/server/channel_store.h` | Global registry mapping channels/patterns to subscribers. Backed by three `ShardedHashMap` instances (channels, patterns and shard channels). |
- | `ChannelStoreUpdater` | `src/server/channel_store.h` | Batches subscribe/unsubscribe operations per shard and applies them via `ShardedHashMap::Mutate`. |
-+| `ChannelStore::ChannelSet` | `src/server/channel_store.h` | The channels of one namespace, from `Channels()` (matched by patterns too) or `ShardChannels()` (never matched by patterns). Publishes to (`SendMessages`), counts (`NumSubscribers`) and lists (`ListChannels`) its channels. |
- | `ChannelStore::Subscriber` | `src/server/channel_store.h` | Represents a subscribed client. Wraps `facade::ConnectionRef` plus a pattern string. |
- | `ShardedHashMap` | `src/core/sharded_hash_map.h` | Generic thread-safe sharded hash map template with independently locked shards (`write_mu_` and `read_mu_`); shard count depends on the template instantiation. |
- | `ChannelStore::ChannelMap` | `src/server/channel_store.h` | `ShardedHashMap<string, UpdatablePointer, 16, StringViewHash, std::equal_to<>>` — maps channel/pattern names to subscriber lists across 16 independently locked shards, supporting transparent `std::string_view` lookups. |
- | `ChannelStore::SubscribeMap` | `src/server/channel_store.h` | `flat_hash_map<ConnectionContext*, ThreadId>` — maps subscriber contexts to their owning thread. |
- | `ChannelStore::UpdatablePointer` | `src/server/channel_store.h` | Atomic wrapper around `SubscribeMap*`. Supports concurrent reads (per-shard shared `read_mu_` + atomic acquire load) and RCU-style swaps (`release`). |
--| `ConnectionState::SubscribeInfo` | `src/server/conn_context.h` | Per-connection set of subscribed channels and patterns. Created lazily on first subscription. |
-+| `ConnectionState::SubscribeInfo` | `src/server/conn_context.h` | Per-connection sets of subscribed channels, patterns and shard channels. Created lazily on first subscription. |
- | `Connection::PubMessage` | `src/facade/dragonfly_connection.h` | Carries a formatted pub/sub message through the async dispatch queue. |
- | `Connection::MessageHandle` | `src/facade/dragonfly_connection.h` | Variant wrapper (`PubMessage`, `MonitorMessage`, `MigrationRequest`, etc.) for the control-path dispatch queue. |
- | `QueueBackpressure` | `src/facade/dragonfly_connection.cc` | Per-thread struct tracking `subscriber_bytes` and enforcing the `publish_buffer_limit`. |
-@@ -65,9 +66,10 @@ Dragonfly supports three flavors of Pub/Sub:
- 
- ### Data Structure Layout
- 
--The `ChannelStore` holds two `ChannelMap` instances — one for exact-channel subscriptions and
--one for pattern subscriptions. Each `ChannelMap` is a `ShardedHashMap<string, UpdatablePointer, 16>`
--backed by 16 independently-locked shards:
-+The `ChannelStore` holds three `ChannelMap` instances — one each for exact-channel, pattern and
-+shard-channel subscriptions. Shard channels are a namespace of their own: `SPUBLISH` reaches only
-+`SSUBSCRIBE` subscribers, and patterns match only the channels of `PUBLISH`. Each `ChannelMap` is a
-+`ShardedHashMap<string, UpdatablePointer, 16>` backed by 16 independently-locked shards:
- 
- <div align="center">
-   <img src="pubsub/pubsub_data_structure_layout.svg" alt="ChannelStore Data Structure Layout" width="700"/>
-@@ -180,34 +182,37 @@ Each connection tracks its own subscriptions in `ConnectionState::SubscribeInfo`
- struct SubscribeInfo {
-   absl::flat_hash_set<std::string> channels;
-   absl::flat_hash_set<std::string> patterns;
-+  absl::flat_hash_set<std::string> shard_channels;
- 
-   bool IsEmpty() const;
--  unsigned SubscriptionCount() const;
-+  unsigned SubscriptionCount(SubscriptionKind kind) const;  // shard channels are counted apart
- };
- ```
- 
--- **Created lazily**: `subscribe_info` is allocated on the first `SUBSCRIBE` or `PSUBSCRIBE`.
--  A `subscriptions` counter on `ConnectionContext` is incremented.
--- **Destroyed on empty**: when all channels and patterns are removed, `subscribe_info` is
--  reset and `subscriptions` is decremented.
-+- **Created lazily**: `subscribe_info` is allocated on the first `SUBSCRIBE`, `PSUBSCRIBE` or
-+  `SSUBSCRIBE`. A `subscriptions` counter on `ConnectionContext` is incremented.
-+- **Destroyed on empty**: when all channels, patterns and shard channels are removed,
-+  `subscribe_info` is reset and `subscriptions` is decremented.
- - **Gates pub/sub mode**: `AsyncOperations::operator()(PubMessage)` checks
-   `cntx()->subscriptions == 0` and discards stale messages that arrive after full
-   unsubscription (possible due to inter-thread dispatch delays).
--- **Cleaned up on disconnect**: `Service::OnCo
-```
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+* fix(acl): walk SORT options by arity in the ACL check
+
+A STORE destination or BY pattern named GET was taken for a GET option, so such commands needed
+read access to every key. Skip option operands as DetermineKeys does.
+
+Sig
 
 **File**: `src/server/acl/acl_family_test.cc` (modified, +11/-0)
 ```diff
-@@ -20,6 +20,7 @@
- #include "facade/facade_test.h"
- #include "io/file_util.h"
- #include "server/acl/acl_commands_def.h"
-+#include "server/acl/validator.h"
- #include "server/command_registry.h"
- #include "server/test_utils.h"
- 
-@@ -752,6 +753,16 @@ TEST_F(AclFamilyTest, TestDryRun) {
-   EXPECT_THAT(resp, ErrArg("ERR Command 'ACL BOGUSSUBCMD' not found"));
- }
- 
-+// ACL LOAD drops connections whose subscriptions the reloaded rules forbid, shard ones included.
-+TEST_F(AclFamilyTest, ForbiddenShardSubscription) {
-+  ConnectionContext cntx{nullptr, {}};
-+  cntx.conn_state.subscribe_info = std::make_unique<ConnectionState::SubscribeInfo>();
-+  cntx.conn_state.subscribe_info->Add("secret", SubscriptionKind::kShardChannel);
-+  EXPECT_TRUE(acl::HasForbiddenSubscription(cntx, acl::AclPubSub{}));
-+  EXPECT_FALSE(acl::HasForbiddenSubscription(cntx, acl::AclPubSub{{}, true}));
-+  cntx.conn_state.subscribe_info.reset();
-+}
+@@ -931,6 +931,17 @@ TEST_F(AclFamilyTest, CommandsReturningDataRequireReadPermission) {
+       {"%RW~k", "MOVE k 1", true},
+       {"%W~k", "MOVE k 1", false},
+       {"~other", "MOVE k 1", false},
 +
- TEST_F(AclFamilyTest, GeoSearchStoreDryRun) {
-   TestInitAclFam();
-   const char* cmd = "GEOSEARCHSTORE out secret FROMMEMBER member BYRADIUS 100 km";
-```
-
-**File**: `src/server/acl/validator.cc` (modified, +2/-1)
-```diff
-@@ -219,7 +219,8 @@ bool HasForbiddenSubscription(const ConnectionContext& cntx, const AclPubSub& pu
-       return !IsChannelAllowed(pub_sub, channel, literal);
-     });
++      // SORT patterns form keys from the elements, so they need read access to all keys.
++      {"~k", "SORT k BY nosort GET *", false},
++      {"~k", "SORT_RO k by nosort get #", false},
++      {"~k", "SORT k by w*", false},
++      {"~k", "SORT k BY nosort", true},
++      {"~k %W~*", "SORT_RO k GET *", false},
++      {"~k %R~*", "SORT_RO k GET *", true},
++      {"~*", "SORT k BY w* GET *", true},
++      {"~k ~GET", "SORT k STORE GET ALPHA", true},
++      {"~k", "SORT_RO k BY GET ALPHA", true},
    };
--  return any_denied(info->Channels(), false) || any_denied(info->Patterns(), true);
-+  return any_denied(info->Channels(), false) || any_denied(info->Patterns(), true) ||
-+         any_denied(info->ShardChannels(), false);
- }
  
- std::optional<AclLog::Reason> CheckCommand(const AclRulesView& rules, size_t db_index,
+   for (const auto& [keys, command, allowed] : cases) {
 ```
 
-**File**: `src/server/acl/validator.h` (modified, +2/-1)
+**File**: `src/server/acl/validator.cc` (modified, +28/-0)
 ```diff
-@@ -31,7 +31,8 @@ struct AclRulesView {
-   size_t db;  // The only database the user may access, or kAllDbs.
- };
- 
--// Whether the connection holds a channel or pattern subscription that `pub_sub` does not allow.
-+// Whether the connection holds a channel, pattern or shard channel subscription that `pub_sub` does
-+// not allow.
- bool HasForbiddenSubscription(const ConnectionContext& cntx, const AclPubSub& pub_sub);
- 
- // Checks whether `rules` allow running `id` with `tail_args` while `db_index` is selected.
-```
-
-**File**: `src/server/channel_store.cc` (modified, +49/-18)
-```diff
-@@ -90,10 +90,19 @@ ChannelStore::~ChannelStore() {
-   auto del_cb = [](const string&, UpdatablePointer& up) { delete up.Get(); };
-   channels_.ForEachExclusive(del_cb);
-   patterns_.ForEachExclusive(del_cb);
-+  shard_channels_.ForEachExclusive(del_cb);
- }
- 
--unsigned ChannelStore::SendMessages(string_view channel, facade::ArgRange messages,
--                                    bool sharded) const {
-+ChannelStore::ChannelSet ChannelStore::Channels() const {
-+  return {channels_, &patterns_};
-+}
-+
-+ChannelStore::ChannelSet ChannelStore::ShardChannels() const {
-+  return {shard_channels_, nullptr};
-+}
-+
-+unsigned ChannelStore::ChannelSet::SendMessages(string_view channel,
-+                                                facade::ArgRange messages) const {
-   // SendMessages may suspend via EnsureMemoryBudget; must never be called in an atomic section.
-   DCHECK(!util::fb2::detail::IsFiberAtomicSection());
-   vector<Subscriber> subscribers = FetchSubscribers(channel);
-@@ -122,6 +131,7 @@ unsigned ChannelStore::SendMessages(string_view channel, facade::ArgRange messag
-   }
- 
-   auto subscribers_ptr = make_shared<decltype(subscribers)>(std::move(subscribers));
-+  bool sharded = patterns_ == nullptr;
-   auto cb = [subscribers_ptr, send = BuildSender(channel, messages, sharded)](unsigned idx, auto*) {
-     auto it = lower_bound(subscribers_ptr->begin(), subscribers_ptr->end(), idx,
-                           ChannelStore::Subscriber::ByThreadId);
-@@ -141,21 +151,30 @@ unsigned ChannelStore::SendMessages(string_view channel, facade::ArgRange messag
- // Note: This function is not atomic. The underlying channel and pattern stores
- // may be modified concurrently, so the result may not reflect a fully consistent state.
- // This trade-off for avoiding synchronization is acceptable for pub/sub use cases.
--vector<ChannelStore::Subscriber> ChannelStore::FetchSubscribers(string_view channel) const {
-+vector<ChannelStore::Subscriber> ChannelStore::ChannelSet::FetchSubscribers(
-+    string_view channel) const {
-   vector<Subscriber> res;
- 
-   channels_.FindIf(channel, [&](const UpdatablePointer& up) { Fill(*up, string{}, &res); });
- 
--  patterns_.ForEachShared([&](const string& pat, const UpdatablePointer& up) {
--    GlobMatcher matcher{pat, true};
--    if (matcher.Matches(channel))
--      Fill(*up, pat, &res);
--  });
-+  if (patterns_) {
-+    patterns_->ForEachShared([&](const string& pat, const UpdatablePointer& up) {
-+      GlobMatcher matcher{pat, true};
-+      if (matcher.Matches(channel))
-+        Fill(*up, pat, &res);
-+    });
-+  }
- 
-   sort(res.begin(), res.end(), Subscriber::ByThread);
-   return res;
- }
- 
-+size_t ChannelStore::ChannelSet::NumSubscribers(string_view channel) const {
-+  size_t res = 0;
-+  channels_.FindIf(channel, [&](const UpdatablePointer& up) { res = up->size(); });
-+  return res;
-+}
-+
- void ChannelStore::Fill(const SubscribeMap& src, const string& pattern, vector<Subscriber>* out) {
-   out->reserve(out->size() + src.size());
-   for (const auto [cntx, thread_id] : src) {
-@@ -167,7 +186,7 @@ void ChannelStore::Fill(const SubscribeMap& src, const string& pattern, vector<S
-   }
- }
- 
--vector<string> ChannelStore::ListChannels(const string_view pattern) const {
-+vector<string> ChannelStore::ChannelSet::ListChannels(const string_view pattern) const {
-   vector<string> res;
-   GlobMatcher matcher{pattern, true};
-   channels_.ForEachShared([&](const string& channel, const UpdatablePointer&) {
-@@ -187,7 +206,7 @@ void ChannelStore::UnsubscribeAfterClusterSlotMigration(const cluster::SlotSet&
- 
-   // Single pass: collect matching channels and their subscribers.
-   absl::flat_hash_map<string, vector<Subscriber>> owned_subs;
--  channels_.ForEachShared([&](const string& channel, const UpdatablePointer& up) {
-+  shard_channels_.ForEachShared([&](const string& channel, const UpdatablePointer& up) {
-     if (!deleted_slots.Contains(KeySlot(channel)))
-       return;
-     vector<Subscriber> subs;
-@@ -202,7 +221,7 @@ void ChannelStore::UnsubscribeAfterClusterSlotMigration(const cluster::SlotSet&
-     return;
- 
-   for (const auto& [channel, _] : owned_subs)
--    RemoveAllSubscribers(false, channel);
-+    RemoveAllSubscribers(SubscriptionKind::kShardChannel, channel);
- 
-   ChannelsSubMap channel_subs_map;
-   channel_subs_map.reserve(owned_subs.size());
-@@ -214,8 +233,8 @@ void ChannelStore::UnsubscribeAfterClusterSlotMigration(const cluster::SlotSet&
+@@ -165,10 +165,38 @@ bool CanWriteAllKeys(const AclKeys& keys) {
    });
  }
  
--void ChannelStore::RemoveAllSubscribers(bool pattern, string_view channel) {
--  ChannelMap& map = pattern ? patterns_ : channels_;
-+void ChannelStore::RemoveAllSubscribers(SubscriptionKind kind, string_view channel) {
-+  ChannelMap& map = Map(kind);
-   map.Mutate(channel, [&](const auto& m, auto LockReaders) {
-     auto it = m.find(channel);
-     if (it == m.end())
-@@ -226,6 +245,18 @@ void ChannelStore::RemoveAllSubscribers(bool pattern, string_view channel) {
-   });
- }
- 
-+ChannelStore::ChannelMap& ChannelStore::Map(SubscriptionKind kind) {
-+  switch (kind) {
-+
-```
-
-**File**: `src/server/channel_store.h` (modified, +44/-11)
-```diff
-@@ -22,10 +22,14 @@ namespace cluster {
- class SlotSet;
- }
- 
-+// Kinds of PUB/SUB subscriptions. Shard channels are a namespace of their own: SPUBLISH reaches
-+// only SSUBSCRIBE subscribers, and patterns match only the channels of PUBLISH.
-+enum class SubscriptionKind : uint8_t { kChannel, kPattern, kShardChannel };
-+
- // ChannelStore manages PUB/SUB subscriptions.
- //
--// The store is backed by two ChannelMap instances (ShardedHashMap<string, UpdatablePointer, 16>)
--// — one for exact-channel subscriptions and one for pattern subscriptions.
-+// The store is backed by three ChannelMap instances (ShardedHashMap<string, UpdatablePointer, 16>)
-+// — one each for exact-channel, pattern and shard-channel subscriptions.
- // Each of the 16 shards carries two independent fiber-aware mutexes:
- //
- //   write_mu_  — serializes all writers within the shard; readers never acquire it.
-@@ -73,14 +77,13 @@ class ChannelStore {
-   ChannelStore(const ChannelStore&) = delete;
-   ChannelStore& operator=(const ChannelStore&) = delete;
- 
--  // Send messages to channel, block on connection backpressure.
--  unsigned SendMessages(std::string_view channel, facade::ArgRange messages, bool sharded) const;
-+  class ChannelSet;
- 
--  // Fetch all subscribers for channel, including matching patterns.
--  // Note: not a global snapshot — each shard is locked independently.
--  std::vector<Subscriber> FetchSubscribers(std::string_view channel) const;
-+  // Channels of PUBLISH and SUBSCRIBE, which patterns match too.
-+  ChannelSet Channels() const;
- 
--  std::vector<std::string> ListChannels(const std::string_view pattern) const;
-+  // Shard channels of SPUBLISH and SSUBSCRIBE, which patterns never match.
-+  ChannelSet ShardChannels() const;
- 
-   size_t PatternCount() const;
- 
-@@ -132,7 +135,9 @@ class ChannelStore {
-       ShardedHashMap<std::string, UpdatablePointer, 16, StringViewHash, std::equal_to<>>;
- 
-   // Remove all subscribers from a channel, erasing it from the map.
--  void RemoveAllSubscribers(bool pattern, std::string_view channel);
-+  void RemoveAllSubscribers(SubscriptionKind kind, std::string_view channel);
-+
-+  ChannelMap& Map(SubscriptionKind kind);
- 
-   static void Fill(const SubscribeMap& src, const std::string& pattern,
-                    std::vector<Subscriber>* out);
-@@ -141,6 +146,33 @@ class ChannelStore {
- 
-   ChannelMap channels_;
-   ChannelMap patterns_;
-+  ChannelMap shard_channels_;
-+};
-+
-+// Publishing to and listing the channels of one namespace.
-+class ChannelStore::ChannelSet {
-+ public:
-+  // Send messages to channel, block on connection backpressure.
-+  unsigned SendMessages(std::string_view channel, facade::ArgRange messages) const;
-+
-+  // Fetch all subscribers for channel, including matching patterns.
-+  // Note: not a global snapshot — each shard is locked independently.
-+  std::vector<Subscriber> FetchSubscribers(std::string_view channel) const;
-+
-+  // Number of subscribers of the channel itself, without the patterns that match it.
-+  size_t NumSubscribers(std::string_view channel) const;
-+
-+  std::vector<std::string> ListChannels(std::string_view pattern) const;
-+
-+ private:
-+  friend class ChannelStore;
-+
-+  ChannelSet(const ChannelMap& channels, const ChannelMap* patterns)
-+      : channels_{channels}, patterns_{patterns} {
-+  }
-+
-+  const ChannelMap& channels_;
-+  const ChannelMap* patterns_;  // Null for shard channels, which get smessage frames.
- };
- 
- extern ChannelStore* channel_store;
-@@ -150,13 +182,14 @@ extern ChannelStore* channel_store;
- // to minimise lock acquisitions.
- class ChannelStoreUpdater {
-  public:
--  ChannelStoreUpdater(bool pattern, bool to_add, ConnectionContext* cntx, uint32_t thread_id);
-+  ChannelStoreUpdater(SubscriptionKind kind, bool to_add, ConnectionContext* cntx,
-+                      uint32_t thread_id);
- 
-   void Record(std::string_view channel);
-   void Apply();
- 
-  private:
--  bool pattern_;
-+  SubscriptionKind kind_;
-   bool to_add_;
-   ConnectionContext* cntx_;
-   uint32_t thread_id_;
-```
-
-**File**: `src/server/conn_context.cc` (modified, +67/-51)
-```diff
-@@ -41,6 +41,18 @@ void SendSubscriptionChangedResponse(string_view action, std::optional<string_vi
-   rb->SendLong(count);
- }
- 
-+string_view SubscriptionAction(SubscriptionKind kind, bool to_add) {
-+  switch (kind) {
-+    case SubscriptionKind::kChannel:
-+      return to_add ? "subscribe" : "unsubscribe";
-+    case SubscriptionKind::kPattern:
-+      return to_add ? "psubscribe" : "punsubscribe";
-+    case SubscriptionKind::kShardChannel:
-+      return to_add ? "ssubscribe" : "sunsubscribe";
-+  }
-+  ABSL_UNREACHABLE();
++// SORT BY and GET patterns form keys from the elements, so they need read access to every key.
++bool CanReadAllKeys(const AclKeys& keys) {
++  return absl::c_any_of(keys.key_globs, [](const GlobType& glob) {
++    return glob.first == "*" && glob.second != KeyOp::WRITE;
++  });
 +}
 +
- vector<string> FormatExecSlowlog(const ConnectionState& state) {
-   const auto& info = state.exec_info;
-   return {absl::StrCat("num_cmds: ", info.body.size()), absl::StrCat("is_write: ", info.is_write)};
-@@ -137,59 +149,31 @@ void ConnectionContext::ChangeMonitor(bool start) {
-   }
- }
- 
--void ConnectionContext::ChangeSubscription(bool to_add, bool to_reply, bool sharded,
-+void ConnectionContext::ChangeSubscription(SubscriptionKind kind, bool to_add, bool to_reply,
-                                            const facade::ParsedArgs& args,
-                                            facade::RedisReplyBuilder* rb) {
--  vector<unsigned> result = ChangeSubscriptions(args, false, to_add, to_reply);
--
--  if (to_reply) {
--    const string_view actionRegular[2] = {"unsubscribe", "subscribe"};
--    const string_view actionSharded[2] = {"sunsubscribe", "ssubscribe"};
--    const absl::Span<const string_view> action = sharded ? actionSharded : actionRegular;
--    SinkReplyBuilder::ReplyScope scope{rb};
--    for (size_t i = 0; i < result.size(); ++i) {
--      SendSubscriptionChangedResponse(action[to_add], args[i], result[i], rb);
--    }
--  }
--}
--
--void ConnectionContext::ChangePSubscription(bool to_add, bool to_reply,
--                                            const facade::ParsedArgs& args,
--                                            facade::RedisReplyBuilder* rb) {
--  vector<unsigned> result = ChangeSubscriptions(args, true, to_add, to_reply);
-+  vector<unsigned> result = ChangeSubscriptions(args, kind, to_add, to_reply);
- 
-   if (to_reply) {
--    const char* action[2] = {"punsubscribe", "psubscribe"};
--    if (result.size() == 0) {
--      return SendSubscriptionChangedResponse(action[to_add], std::nullopt, 0, rb);
--    }
--
-     SinkReplyBuilder::ReplyScope scope{rb};
-     for (size_t i = 0; i < result.size(); ++i) {
--      SendSubscriptionChangedResponse(action[to_add], args[i], result[i], rb);
-+      SendSubscriptionChangedResponse(SubscriptionAction(kind, to_add), args[i], result[i], rb);
-     }
-   }
- }
- 
--void ConnectionContext::UnsubscribeAll(bool to_reply, facade::RedisReplyBuilder* rb) {
--  if (to_reply && (!conn_state.subscribe_info || conn_state.subscribe_info->Channels().empty())) {
--    return SendSubscriptionChangedResponse("unsubscribe", std::nullopt, 0, rb);
-+void ConnectionContext::UnsubscribeAll(SubscriptionKind kind, bool to_reply,
-+                                       facade::RedisReplyBuilder* rb) {
-+  const auto* sinfo = conn_state.subscribe_info.get();
-+  if (to_reply && (!sinfo || sinfo->Subscriptions(kind).empty())) {
-+    unsigned count = sinfo ? sinfo->SubscriptionCount(kind) : 0;
-+    return SendSubscriptionChangedResponse(SubscriptionAction(kind, false), std::nullopt, count,
-+                                           rb);
-   }
--  const auto& subscriptions = conn_state.subscribe_info->Channels();
-+  const auto& subscriptions = sinfo->Subscriptions(kind);
-   StringVec channels(subscriptions.begin(), subscriptions.end());
-   CmdArgVec arg_vec(channels.begin(), channels.end());
--  ChangeSubscription(false, to_reply, false, CmdArgList{arg_vec}, rb);
--}
--
--void ConnectionContext::PUnsubscribeAll(bool to_reply, facade::RedisReplyBuilder* rb) {
--  if (to_reply && (!conn_state.subscribe_info || conn_state.subscribe_info->Patterns().empty())) {
--    return SendSubscriptionChangedResponse("punsubscribe", std::nullopt, 0, rb);
--  }
--
--  const auto& subscriptions = conn_state.subscribe_info->Patterns();
--  StringVec patterns(subscriptions.begin(), subscriptions.end());
--  CmdArgVec arg_vec(patterns.begin(), patterns.end());
--  ChangePSubscription(false, to_reply, CmdArgList{arg_vec}, rb);
-+  ChangeSubscription(kind, false, to_reply, CmdArgList{arg_vec}, rb);
- }
- 
- size_t ConnectionState::ExecInfo::UsedMemory() const {
-@@ -220,16 +204,44 @@ size_t ConnectionState::ScriptInfo::UsedMemory() const {
-   return CapBytes(lock_tags) + async_cmds_heap_mem + CapBytes(acl_commands) + acl_globs_heap_bytes_;
- }
- 
--bool ConnectionState::SubscribeInfo::Add(string_view channel, bool pattern) {
--  auto& store = pattern ? patterns_ : channels_;
-+unsigned ConnectionState::SubscribeInfo::SubscriptionCount(SubscriptionKind kind) const {
-+  switch (kind) {
-+    case SubscriptionKind::kChannel:
-+    case SubscriptionKind::kPattern:
-+      return channels_.size() + patterns_.size();
-+    case SubscriptionKind::kShardChannel:
-+      return shard_channels_.size();
++// Whether SORT has a GET or a BY pattern with '*'. Skips operands, which may be spelled "GET".
++bool SortHasPatterns(const ParsedArgs& tail_args) {
++  for (size_t i = 1; i + 1 < tail_args.size();) {
++    string_view opt = tail_args[i];
++    if (absl::EqualsIgnoreCase(opt, "GET") ||
++        (absl::EqualsIgnoreCase(opt, "BY") && absl::StrContains(tail_args[i + 1], '*')))
++      return true;
++    if (absl::EqualsIgnoreCase(opt, "LIMIT"))
++      i += 3;
++    else if (absl::EqualsIgnoreCase(opt, "BY") || absl::EqualsIgnoreCase(opt, "STORE"))
++      i += 2;
++    else
++      i += 1;
 +  }
-+  ABSL_UNREACHABLE();
++  return false;
 +}
 +
-+con
-```
-
-**File**: `src/server/conn_context.h` (modified, +20/-15)
-```diff
-@@ -13,6 +13,7 @@
- #include "facade/parsed_command.h"
- #include "facade/reply_mode.h"
- #include "server/acl/acl_commands_def.h"
-+#include "server/channel_store.h"
- #include "server/common.h"
- #include "server/tx_base.h"
- #include "server/version.h"
-@@ -184,12 +185,13 @@ struct ConnectionState {
-   // PUB-SUB messaging related data.
-   struct SubscribeInfo {
-     bool IsEmpty() const {
--      return channels_.empty() && patterns_.empty();
-+      return channels_.empty() && patterns_.empty() && shard_channels_.empty();
-     }
+ bool AreKeysAllowed(const AclKeys& keys, const CommandId& id, const ParsedArgs& tail_args) {
+   if (keys.all_keys)
+     return true;
  
--    unsigned SubscriptionCount() const {
--      return channels_.size() + patterns_.size();
--    }
-+    // Replies count shard channels apart from channels and patterns.
-+    unsigned SubscriptionCount(SubscriptionKind kind) const;
++  if ((id.name() == "SORT" || id.name() == "SORT_RO") && SortHasPatterns(tail_args) &&
++      !CanReadAllKeys(keys))
++    return false;
 +
-+    const absl::flat_hash_set<std::string>& Subscriptions(SubscriptionKind kind) const;
- 
-     const auto& Channels() const {
-       return channels_;
-@@ -199,15 +201,22 @@ struct ConnectionState {
-       return patterns_;
-     }
- 
--    bool Add(std::string_view channel, bool pattern);
--    bool Remove(std::string_view channel, bool pattern);
-+    const auto& ShardChannels() const {
-+      return shard_channels_;
-+    }
-+
-+    bool Add(std::string_view channel, SubscriptionKind kind);
-+    bool Remove(std::string_view channel, SubscriptionKind kind);
- 
-     size_t UsedMemory() const;
- 
-    private:
-+    absl::flat_hash_set<std::string>& Store(SubscriptionKind kind);
-+
-     // TODO: to provide unique_strings across service. This will allow us to use string_view here.
-     absl::flat_hash_set<std::string> channels_;
-     absl::flat_hash_set<std::string> patterns_;
-+    absl::flat_hash_set<std::string> shard_channels_;
-     size_t strings_heap_bytes_ = 0;
-   };
- 
-@@ -377,13 +386,9 @@ class ConnectionContext : public facade::ConnectionContext {
-     return conn_state.db_index;
-   }
- 
--  void ChangeSubscription(bool to_add, bool to_reply, bool sharded, const facade::ParsedArgs& args,
--                          facade::RedisReplyBuilder* rb);
--
--  void ChangePSubscription(bool to_add, bool to_reply, const facade::ParsedArgs& args,
--                           facade::RedisReplyBuilder* rb);
--  void UnsubscribeAll(bool to_reply, facade::RedisReplyBuilder* rb);
--  void PUnsubscribeAll(bool to_reply, facade::RedisReplyBuilder* rb);
-+  void ChangeSubscription(SubscriptionKind kind, bool to_add, bool to_reply,
-+                          const facade::ParsedArgs& args, facade::RedisReplyBuilder* rb);
-+  void UnsubscribeAll(SubscriptionKind kind, bool to_reply, facade::RedisReplyBuilder* rb);
-   void ChangeMonitor(bool start);  // either start or stop monitor on a given connection
- 
-   size_t UsedMemory() const override;
-@@ -460,8 +465,8 @@ class ConnectionContext : public facade::ConnectionContext {
-     monitor = false;
-   }
- 
--  std::vector<unsigned> ChangeSubscriptions(facade::ParsedArgs channels, bool pattern, bool to_add,
--                                            bool to_reply);
-+  std::vector<unsigned> ChangeSubscriptions(facade::ParsedArgs channels, SubscriptionKind kind,
-+                                            bool to_add, bool to_reply);
- 
-   size_t acl_globs_heap_bytes_ = 0;
- };
+   if (id.first_key_pos() != 0 && (id.IsReadOnly() || id.IsJournaled())) {
+     // Also covers MOVE, the only keyed global transaction: DetermineKeys returns its key.
+     auto key_index = DetermineKeys(&id, tail_args);
 ```
 
 ---
 
-### Incident Patch 3: `ccddcea2` (2026-12-03)
-**Commit Message**: ci: skip flaky BullMQ fixed backoff retry test (#8920)
+### Incident Patch 2: `f90b5035` (2026-12-04)
+**Commit Message**: fix(tests): pin pytest below 9.2 (#8926)
 
-Skips `should retry a job after a delay if a fixed backoff is given` in the daily BullMQ run.
-BullMQ schedules and promotes delayed retries by client-side millisecond timestamps, so two fixed
-1000 ms backoffs make 2000 ms the exact minimum elapsed time, while the test asserts
-`elapse > 2000`. A fast run hit the minimum exactly (`expected 2000 to be above 2000`): the first
-failure of this test in 224 scheduled runs since April 24. Upstream BullMQ keeps the same assertion.
+* fix(tests): pin pytest below 9.2
 
-- Add the test to the FLAKY section of `.github/bullmq-skipped-tests.txt`; the `$` anchor keeps
-  the `..., keeping the current step` variant running
-- Verified that the 3 commits between the last green and the red run do not touch any command
-  BullMQ sends
+The CI image now ships pytest 9.2.0, and with it pytest-asyncio 0.20.1 fails to collect any test:
+it reads FixtureManager._arg2fixturedefs, which pytest 9.2 removed. Since pytest had only a lower
+bound, the install step kept the image's version. Cap it below 9.2, so pip installs 9.1.1, the
+version the image had before, until pytest-asyncio is upgraded.
 
 Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
-**File**: `.github/bullmq-skipped-tests.txt` (modified, +5/-0)
+* fix(tests): cap pytest for uv as well
+
+The test group in pyproject.toml still allowed pytest 9.2, so uv lock --upgrade could pick it and
+break test collection the same way. Cap it there too, refresh uv.lock (pytest stays at 9.1.1) and
+note the reason next to both caps.
+
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+**File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -48,3 +48,8 @@ should pause and resume worker without error
- # XREAD BLOCK error sometimes arrives before checkConnectionError sees this.closing,
- # causing run() to reject instead of resolve.
- when run method is called when queueEvent is running
+@@ -24,7 +24,7 @@ test = [
+   "psutil>=5.9.5",
+   "py>=1.11.0",
+   "pyparsing>=3.0.9",
+-  "pytest>=7.1.2",
++  "pytest>=7.1.2,<9.2.0",  # 9.2 breaks pytest-asyncio 0.20.1
+   "pytest-asyncio==0.20.1",
+   "pytest-emoji>=0.2.0",
+   "pytest-icdiff>=0.9",
+```
+
+**File**: `tests/dragonfly/requirements.txt` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ packaging>=26.4
+ pluggy>=1.0.0
+ py>=1.11.0
+ pyparsing>=3.0.9
+-pytest>=7.1.2
++pytest>=7.1.2,<9.2.0  # 9.2 breaks pytest-asyncio 0.20.1
+ redis>=5.2.1,<8.0.0
+ tomli>=2.0.1
+ wrapt>=1.14.1
+```
+
+**File**: `uv.lock` (modified, +1/-1)
+```diff
+@@ -812,7 +812,7 @@ test = [
+     { name = "py", specifier = ">=1.11.0" },
+     { name = "pymemcache", specifier = ">=4.0.0" },
+     { name = "pyparsing", specifier = ">=3.0.9" },
+-    { name = "pytest", specifier = ">=7.1.2" },
++    { name = "pytest", specifier = ">=7.1.2,<9.2.0" },
+     { name = "pytest-asyncio", specifier = "==0.20.1" },
+     { name = "pytest-emoji", specifier = ">=0.2.0" },
+     { name = "pytest-icdiff", specifier = ">=0.9" },
+```
+
+---
+
+### Incident Patch 3: `8f07d06f` (2026-12-04)
+**Commit Message**: fix: widen the TTL-extension margin in test_replica_expires_key_on_own_clock (#8942)
+
+Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
+
+**File**: `tests/dragonfly/replication_test.py` (modified, +10/-8)
+```diff
+@@ -1788,9 +1788,9 @@ async def test_replica_expires_key_on_own_clock(df_factory: DflyInstanceFactory)
+     start = time.monotonic()
+     pipe = c_master.pipeline(transaction=False)
+     for k in keys:
+-        pipe.execute_command(f"SET {k} v PX 1000")
++        pipe.execute_command(f"SET {k} v PX 2000")
+     await pipe.execute()
+-    stop_at = start + 2.0
++    stop_at = start + 3.0
+ 
+     # Large writes keep the replica behind the master.
+     async def fill(prefix):
+@@ -1803,13 +1803,15 @@ async def fill(prefix):
+                 i += 1
+             await pipe.execute()
+ 
+-    # Extends every key shortly before its 1s deadline.
++    # Extends every key 0.5s before its 2s deadline. The pipeline is built up front: building it
++    # while the load runs can take longer than the margin.
++    extend_pipe = c_master.pipeline(transaction=False)
++    for k in keys:
++        extend_pipe.execute_command(f"PEXPIRE {k} 60000")
 +
-+# Fixed backoff (2 x 1000 ms): retries are scheduled by client ms timestamps, so 2000 ms is the
-+# exact minimum, but the test asserts elapsed > 2000 and fails when a fast run hits it exactly.
-+# '$' keeps the '..., keeping the current step' variant running.
-+should retry a job after a delay if a fixed backoff is given$
+     async def extend():
+-        await asyncio.sleep(start + 0.85 - time.monotonic())
+-        pipe = c_master.pipeline(transaction=False)
+-        for k in keys:
+-            pipe.execute_command(f"PEXPIRE {k} 60000")
+-        await pipe.execute()
++        await asyncio.sleep(start + 1.5 - time.monotonic())
++        await extend_pipe.execute()
+ 
+     async def read():
+         while time.monotonic() < stop_at:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8923** (2026-12-03): fix(facade): allocate a memcache value only as its data arrives (@vyavdoshenko)
-- **PR #8921** (2026-12-03): test: cover oah_map (@BorysTheDev)
-- **PR #8920** (2026-12-03): ci: skip flaky BullMQ fixed backoff retry test (@vyavdoshenko)
-- **PR #8919** (2026-12-03): fix(test): wait for heartbeat eviction in DflyEngineTest.Bug207 (@vyavdoshenko)
-- **PR #8917** (2026-12-03): fix(server): publish the replica id with release/acquire (@kostasrim)
-- **PR #8914** (2026-12-03): feat(search): support fuzzy %term% queries (@vyavdoshenko)
+- **PR #8942** (2026-12-04): fix: widen the TTL-extension margin in test_replica_expires_key_on_own_clock (@kostasrim)
+- **PR #8939** (2026-12-04): fix(tests): read current memory usage in CoolQueueDoesNotBlockUpload (@vyavdoshenko)
+- **PR #8934** (2026-12-04): fix(acl): deny SORT BY/GET patterns without read access to all keys (@vyavdoshenko)
+- **PR #8930** (2026-12-04): fix(server): journal the outcome of XCLAIM and XAUTOCLAIM (@kostasrim)
+- **PR #8929** (2026-12-04): fix(server): do not let replicas delete expired keys by default (@kostasrim)
+- **PR #8926** (2026-12-04): fix(tests): pin pytest below 9.2 (@vyavdoshenko)
 
 ---
 
@@ -3224,44 +2564,41 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. facade): allocate a memcache value only as its data arrives
+## X. acl): deny SORT BY/GET patterns without read access to all keys
 
 **RULE**:
-When implementing operations in `src/common/backed_args.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/acl/acl_family_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6dd82ba`: facade): allocate a memcache value only as its data arrives. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `755165e8`: acl): deny SORT BY/GET patterns without read access to all keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/backed_args.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/acl/acl_family_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Extends the last argument with a chunk, keeping the trailing '\0'. `pending` bytes follow.
-  void ExtendLastArg(const void* data, size_t len, size_t pending = 0, bool more_args = true) {
-    if (old_size + len > storage_.capacity()) {
-      size_t cap = std::max(old_size + len, storage_.capacity() * 2);
-      size_t total = old_size + len + pending;
 
-      // One doubling from the end: grow there now, while less is copied; exact if no args follow.
-      if (cap < total && cap * 2 >= total)
-        cap = more_args ? cap * 2 : total;
-      storage_.reserve(cap);
-    }
+      // SORT patterns form keys from the elements, so they need read access to all keys.
+      {"~k", "SORT k BY nosort GET *", false},
+      {"~k", "SORT_RO k by nosort get #", false},
+      {"~k", "SORT k by w*", false},
+      {"~k", "SORT k BY nosort", true},
+      {"~k %W~*", "SORT_RO k GET *", false},
+      {"~k %R~*", "SORT_RO k GET *", true},
+      {"~*", "SORT k BY w* GET *", true},
+      {"~k ~GET", "SORT k STORE GET ALPHA", true},
+      {"~k", "SORT_RO k BY GET ALPHA", true},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  // Extends the last argument with a chunk, keeping the trailing '\0'.
-  void ExtendLastArg(const void* data, size_t len) {
-    if (old_size + len > storage_.capacity())
-      storage_.reserve(std::max(old_size + len, storage_.capacity() * 2));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6dd82ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `755165e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

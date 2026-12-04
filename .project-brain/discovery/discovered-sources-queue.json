@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T22:22:50.475Z",
+  "updated_at": "2026-12-04T22:54:55.191Z",
   "stats": {
-    "total_discovered": 14320,
-    "approved_pending_harvest": 13609,
+    "total_discovered": 14322,
+    "approved_pending_harvest": 13611,
     "harvested_count": 0,
     "rejected_count": 711,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13608,
+      "COMMUNITY_AND_EXPERT": 13610,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -310093,6 +310093,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
         "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-5563C796A07D": {
+      "id": "SRC-5563C796A07D",
+      "url": "https://github.com/cirruslabs/tart-guest-agent",
+      "title": "https://github.com/cirruslabs/tart-guest-agent",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:54:55.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-FDF666AF5874": {
+      "id": "SRC-FDF666AF5874",
+      "url": "https://ampcode.com/threads/T-01a24029-4411-7501-86b1-711be349e5e0",
+      "title": "https://ampcode.com/threads/T-01a24029-4411-7501-86b1-711be349e5e0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:54:55.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:43:31.894Z",
+  "last_updated": "2026-12-04T22:54:57.593Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107333,6 +107333,59 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AA02D6-bump-version-number.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-ZPJ9",
+      "directive_title": "retain pre-upgrade guest agent grant path",
+      "source_repo": "tuist/tuist",
+      "source_commit": "fc56fd29",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPJ9-retain-pre-upgrade-guest-agent-grant-path.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-027Q",
+      "directive_title": "service imports for accounts added by a reload",
+      "source_repo": "nats-io-nats-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-027Q-service-imports-for-accounts-added-by-a-reload.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZXL2",
+      "directive_title": "deny SORT BY/GET patterns without read access to all keys",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "8f07d06f",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZXL2-deny-sort-by-get-patterns-without-read-access-to-all-keys.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-00LX",
+      "directive_title": "runner-image): retain pre-upgrade guest agent grant path",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-00LX-runner-image-retain-pre-upgrade-guest-agent-grant-path.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AC5E32",
+      "directive_title": "service imports for accounts added by a reload",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats-server",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AC5E32-service-imports-for-accounts-added-by-a-.md",
       "staged_date": "2026-12-04"
     }
   ]
