@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:43:20.970Z",
+  "last_updated": "2026-12-04T02:53:22.184Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -848,7 +848,7 @@
       "staged_for_review": 1
     },
     "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md": {
-      "processed_at": "2026-11-29T05:54:33.641Z",
+      "processed_at": "2026-12-04T02:53:18.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1213,7 +1213,7 @@
       "staged_for_review": 1
     },
     "t8y2-dbx-learnings.md": {
-      "processed_at": "2026-12-03T05:45:04.645Z",
+      "processed_at": "2026-12-04T02:53:20.876Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4351,9 +4351,14 @@
       "processed_at": "2026-12-04T02:33:21.460Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "dylanvann-react-native-fast-image-learnings.md": {
+      "processed_at": "2026-12-04T02:53:19.551Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7509,
+  "total_dossiers_evaluated": 7512,
   "total_canonical_promoted": 705,
-  "total_staged_for_review": 5674
+  "total_staged_for_review": 5676
 }

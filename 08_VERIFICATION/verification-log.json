@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-3S48",
-    "timestamp": "2026-12-02T14:58:37.208Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "e833abac373a17c374c3ee089948ff62dee401167e337208e95936ebd3816e70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-GCEO",
-    "timestamp": "2026-12-02T15:08:23.376Z",
-    "repository": "vinceglb/FileKit",
-    "learningId": "learn-github-vinceglb-filekit",
-    "contentHash": "98a2fd3f8e5cb5ab70a25e47ac849cd6094394ccbac901a422d7bff4c09cf9ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-GICO",
-    "timestamp": "2026-12-02T15:08:31.080Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-GJWY",
     "timestamp": "2026-12-02T15:08:33.106Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7447,51 @@
     "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-2AZ5",
+    "timestamp": "2026-12-04T02:52:58.769Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+    "contentHash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-2HO0",
+    "timestamp": "2026-12-04T02:53:07.440Z",
+    "repository": "DylanVann/react-native-fast-image",
+    "learningId": "learn-github-dylanvann-react-native-fast-image",
+    "contentHash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-2NDY",
+    "timestamp": "2026-12-04T02:53:14.854Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

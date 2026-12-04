@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T02:33:23.266Z",
+  "updated_at": "2026-12-04T02:53:19.611Z",
   "stats": {
-    "total_discovered": 14095,
-    "approved_pending_harvest": 13392,
+    "total_discovered": 14096,
+    "approved_pending_harvest": 13393,
     "harvested_count": 0,
     "rejected_count": 703,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13409,
+      "COMMUNITY_AND_EXPERT": 13410,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305199,6 +305199,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
         "fileName": "shopify-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-3B640E1902AB": {
+      "id": "SRC-3B640E1902AB",
+      "url": "https://github.com/DylanVann/react-native-fast-image",
+      "title": "https://github.com/DylanVann/react-native-fast-image",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T02:53:19.611Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+        "fileName": "dylanvann-react-native-fast-image-learnings.md"
       }
     }
   }

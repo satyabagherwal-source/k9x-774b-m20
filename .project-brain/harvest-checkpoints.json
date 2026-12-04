@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T02:43:06.121Z",
+  "last_updated": "2026-12-04T02:53:14.869Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7176,14 +7176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dylanvann-react-native-fast-image",
-      "content_hash": "119efb3b4db00c7f93480f3a1ed0516b72f856ab2384d24525b1a47bba4ac954",
-      "verified_at": "2026-11-04T09:40:05.649Z",
+      "content_hash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
+      "verified_at": "2026-12-04T02:53:07.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-04T09:40:05.649Z"
+      "last_updated": "2026-12-04T02:53:07.455Z"
     },
     "pulumi/pulumi": {
       "repository": "pulumi/pulumi",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
-      "verified_at": "2026-12-03T05:44:56.170Z",
+      "content_hash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
+      "verified_at": "2026-12-04T02:53:14.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:44:56.170Z"
+      "last_updated": "2026-12-04T02:53:14.868Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-      "content_hash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
-      "verified_at": "2026-12-02T07:55:03.652Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "content_hash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
+      "verified_at": "2026-12-04T02:52:58.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:55:03.652Z"
+      "last_updated": "2026-12-04T02:52:58.783Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

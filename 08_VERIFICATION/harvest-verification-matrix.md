@@ -15921,3 +15921,6 @@
 | `CYCLE-20261204-CC6T` | `2026-12-04T02:32:47.285Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12156` | Yes (`a94ab406...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T02:33:21.459Z` | `hf-qwen-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D09928D3` [Domain D] | Yes (`a24b9669...`) |
 | `CYCLE-20261204-PLOB` | `2026-12-04T02:43:06.107Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`93a878cc...`) |
+| `CYCLE-20261204-2AZ5` | `2026-12-04T02:52:58.769Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`d159f4fe...`) |
+| `CYCLE-20261204-2HO0` | `2026-12-04T02:53:07.440Z` | `DylanVann/react-native-fast-image` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12157` | Yes (`50e5ea4a...`) |
+| `CYCLE-20261204-2NDY` | `2026-12-04T02:53:14.854Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12158` | Yes (`a230872c...`) |

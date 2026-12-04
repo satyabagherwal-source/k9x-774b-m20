@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "07b09828",
+  "source_version": "2561a92e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T05:44:56.543Z",
+  "timestamp": "2026-12-04T02:53:15.191Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `07b09828`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T05:44:56.543Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `2561a92e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T02:53:15.191Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:44:54.515Z  
+> **Harvest Timestamp**: 2026-12-04T02:53:13.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32256 stars
+- **Stars / Engagement**: 32359 stars
 
 ---
 
@@ -2039,11 +2039,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16210** (2026-12-04): **[Bug] Doris 大库的表名和视图名补全延迟，连续输入时偶尔不弹出**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Apache Doris。反馈环境的具体版本待补充。  ### 问题描述 / Problem description  1. 打开对象较多的 Doris 数据库，在 SQL 编辑器中将补全提示延迟设为 `0 ms`。 2. 输入 `SELECT * FROM `，接着连续输入表名或视图名前缀。也可以在 `SELECT * FROM 库名.` 后继续输入对象名。 3. 期望当前前缀匹配的表和视图及时出现在候选中。实际候选经常延迟出现，连续输入时偶尔不弹出。  ### 支持信息 / Support information  原反馈来自 DBX 桌面端。两份元数据统计分别记录了 1,963 张表和 59 张视图（44,361 个字段），以及 1 张表和 1,270 张视图（36,530 个字段）。  ### 补充信息 / Additional information  Doris 的过滤式对象补全会重复枚举数据库对象。编辑器取消旧的补全计时器时，也可能让对应请求一直等待。用真实 Doris 测试连接在 Chromium 中复测时，可见业务库含 11 张表和 0 张视图。修复前首次表名补全每轮发起 2 次对象清单请求，缓存预热后连续更换前缀并测试库名限定补全仍发起 7–9 次。大库中的偶发现象待在同规模 Doris 实例上验证。 
+
 - **Issue #16190** (2026-12-03): **[Bug] JDBC驱动始终失败**
   *Symptoms*: ### 数据库类型和版本 / Database type and version  tdengine 3.3.3.0  ### 问题描述 / Problem description   阿里云maven仓储中可以找到 tdengine的驱动包，DBX中安装提示失败  <img width="1619" height="958" alt="image" src="https://github.com/user-attachments/assets/f2b844d6-70da-45a2-93bf-a948c8c50319" />  <img width="1622" height="984" alt="image" src="https://github.com/user-attachments/assets/3b93f89d-1913-460a-bffc-8472badbe124" />  ### 支持信息 / Support information  DBX 版本 0.6.77  JDBC插件版本：v0.1.57，Windows 11 Desktop x64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #16165** (2026-12-02): **[Bug] 数据表名联想不对**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  HANA  ### 问题描述 / Problem description  1.复现步骤 输入表名前几个字母联想表名称错误 <img width="1182" height="686" alt="image" src="https://github.com/user-attachments/assets/c86707d6-4815-4e4e-bba0-4a2aac6adec5" /> 2.期望结果 <img width="1322" height="474" alt="image" src="https://github.com/user-attachments/assets/b6adb3a2-3717-4437-80a4-907b6f7a8605" /> HANA数据库的表有很多,有时候只记得几个字母,所以想通过正确的联想补全表名    ### 支持信息 / Support information  Version 0.6.77 (0.6.77-beta.20261201.1) Mac  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2060,938 +2060,669 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1d4b621` (2026-12-03)
-**Commit Message**: fix(tabs): block right-click activation and native context menu
+### Incident Patch 1: `b465329d` (2026-12-03)
+**Commit Message**: feat(migration): guide macOS users through Keychain access failures
 
-**File**: `apps/desktop/src/App.vue` (modified, +5/-20)
+Refs: #12944
+
+**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +12/-0)
 ```diff
-@@ -2,6 +2,7 @@
- import { blockingDesktopAiRunsForUpdate } from "@/lib/ai/desktopAiRunRegistry";
- import { setupUpdatePreparation, prepareUpdateWithDraftRecovery, isUpdatePreparationActive, UpdatePreparationError } from "@/lib/app/updatePreparation";
- import { describeConfigUpdateBlock, type UpdateBlockingConfigState, type UpdateConfigTranslator } from "@/lib/app/updatePreparationSurfaces";
-+import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
- import { ref, computed, watch, onMounted, onUnmounted, nextTick, defineAsyncComponent, provide } from "vue";
- import { MCP_CALL_HISTORY_OPEN_EVENT, type McpCallHistoryRequest } from "@/lib/mcp/mcpCallHistory";
- import "vue-virtual-scroller/dist/vue-virtual-scroller.css";
-@@ -5518,31 +5519,15 @@ function restoreActiveConnectionContext() {
- function handleContextMenu(e: MouseEvent) {
-   const target = e.target as HTMLElement;
- 
--  // Check if target is a standard editable input element
--  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-+  if (allowsNativeContextMenu(target)) {
-     if (import.meta.env.DEV) {
--      console.debug("[contextmenu] Allowing for input/textarea:", target);
-+      console.debug("[contextmenu] Allowing native menu for:", target);
-     }
-     return;
+@@ -5,6 +5,9 @@ import { useMigrationStore } from "@/stores/migrationStore";
+ import Wizard from "./SecurityMigrationWizard.vue";
+ const mocks = vi.hoisted(() => ({ save: vi.fn().mockRejectedValue(new Error("unavailable")) }));
+ vi.mock("@/lib/backend/api", () => ({}));
++vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
++const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
++vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
+ vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
+ vi.mock("@/i18n", () => ({ setLocale: vi.fn() }));
+ vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key, locale: "en" }) }));
+@@ -115,6 +118,15 @@ describe("migration failure actions", () => {
+       expect(labels).not.toContain("migration.retryMigration");
+       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
+       expect(root.textContent).toContain("User interaction is not allowed.");
++      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
++      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
++      expect(copyButton).toBeTruthy();
++      copyButton!.click();
++      await nextTick();
++      await nextTick();
++      expect(clipboard.copy).toHaveBeenCalledOnce();
++      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
++      expect(root.textContent).toContain("migration.agentPromptCopied");
+       expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
+     } finally {
+       app.unmount();
+```
+
+**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +19/-0)
+```diff
+@@ -3,6 +3,9 @@ import { computed, ref, nextTick } from "vue";
+ import { useI18n } from "vue-i18n";
+ import * as api from "@/lib/backend/api";
+ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
++import { isMacOS } from "@/lib/backend/platform";
++import { copyToClipboard } from "@/lib/common/clipboard";
++import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
+ import { setLocale, type Locale } from "@/i18n";
+ import { LOCALE_OPTIONS } from "@/lib/app/localeOptions";
+ import { saveTextFile } from "@/lib/export/saveTextFile";
+@@ -26,6 +29,8 @@ const diagnosticText = computed(() => (props.store.state.error ? JSON.stringify(
+ const exportingDiagnostic = ref(false);
+ const canRevealPaths = computed(() => isTauriRuntime());
+ const errorCode = computed(() => props.store.state.errorCode);
++// Keychain ACL/signature failures cannot be fixed from inside DBX, so give macOS users the manual recovery path.
++const showMacKeychainAdvice = computed(() => errorCode.value === "KEYRING_ACCESS_FAILED" && isMacOS());
+ const errorMessage = computed(() => props.store.state.errorMessage);
+ const keyRecoveryRequired = computed(() => props.store.state.status?.keyRecoveryRequired === true);
+ const errorAdviceKey = computed(() => {
+@@ -76,6 +81,15 @@ async function revealPath(path: string | null | undefined) {
+     /* the path stays visible so it can still be copied manually */
    }
- 
--  // Check if target or any parent has contenteditable attribute
--  if (target.isContentEditable || target.closest("[contenteditable]")) {
--    if (import.meta.env.DEV) {
--      console.debug("[contextmenu] Allowing for contenteditable:", target);
--    }
--    return;
--  }
--
--  // Check if target is within a custom context menu container or collection item
--  if (target.closest("[data-reka-collection-item], [data-radix-vue-collection-item], [data-context-menu]")) {
--    if (import.meta.env.DEV) {
--      console.debug("[contextmenu] Allowing for custom context menu container:", target);
--    }
--    return;
--  }
--
--  // Prevent default context menu for all other elements
-+  // Suppress the WebView's native menu everywhere else: its Reload entry
-+  // reloads the whole client and drops workspace state (#15930).
-   if (import.meta.env.DEV) {
-     console.debug("[contextmenu] Preventing default for:", target);
-   }
+ }
++const agentPromptCopied = ref(false);
++async function copyAgentPrompt() {
++  try {
++    await copyToClipboard(buildMacKeychainAgentPrompt({ errorCode: errorCode.value, errorDetail: status.value?.errorDetail, keySource: status.value?.keySource }));
++    agentPromptCopied.value = true;
++  } catch {
++    agentPromptCopied.value = false;
++  }
++}
+ async function diagnostic() {
+   if (exportingDiagnostic.value) return;
+   exportingDiagnostic.value = true;
+@@ -176,6 +190,11 @@ async function diagnostic() {
+             <p v-if="errorMessage">{{ errorMessage }}</p>
+             <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
+             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
++            <p v-if="showMacKeychainAdvice" class="break-words text-xs">{{ t("migration.errors.macKeychainAdvice") }}</p>
++            <div v-if="showMacKeychainAdvice" class="flex flex-wrap items-center gap-2 pt-1">
++              <button class="rounded-md border border-destructive/40 px-3 py-1 text-xs" @click="copyAgentPrompt">{{ t("migration.copyAgentPrompt") }}</button>
++              <span v-if="agentPromptCopied" role="status" class="text-xs">{{ t("migration.agentPromptCopied") }}</span>
++            </div>
+             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
+             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
+           </div>
 ```
 
-**File**: `apps/desktop/src/components/ui/tabs/TabsList.vue` (modified, +10/-1)
+**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.spec.ts` (added, +19/-0)
 ```diff
-@@ -20,10 +20,19 @@ const props = withDefaults(
- );
- 
- const delegatedProps = reactiveOmit(props, "class", "variant");
+@@ -0,0 +1,19 @@
++import { describe, expect, it } from "vitest";
++import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
 +
-+// Chromium focuses a <button> on any mouse button's mousedown, reka's
-+// roving-focus item handles every button, and TabsTrigger activates on focus —
-+// so a right-click used to switch tabs (#15930). Cancelling the mousedown's
-+// default action suppresses that programmatic focus; the contextmenu event
-+// still fires, and primary-button behavior is untouched.
-+function preventNonPrimaryMousedown(event: MouseEvent) {
-+  if (event.button !== 0) event.preventDefault();
-+}
- </script>
- 
- <template>
--  <TabsList data-slot="tabs-list" :data-variant="variant" v-bind="delegatedProps" :class="cn(tabsListVariants({ variant }), props.class)">
-+  <TabsList data-slot="tabs-list" :data-variant="variant" v-bind="delegatedProps" :class="cn(tabsListVariants({ variant }), props.class)" @mousedown="preventNonPrimaryMousedown">
-     <slot />
-   </TabsList>
- </template>
-```
-
-**File**: `apps/desktop/src/components/ui/tabs/__tests__/TabsList.rightClick.spec.ts` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+// @vitest-environment happy-dom
-+
-+import { createApp, defineComponent, h, nextTick, ref, type App } from "vue";
-+import { afterEach, beforeEach, describe, expect, it } from "vitest";
-+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-+
-+let app: App | null = null;
-+let host: HTMLElement | null = null;
-+
-+function mountTabs() {
-+  const Host = defineComponent({
-+    setup() {
-+      const active = ref("market");
-+      return () => h(Tabs, { modelValue: active.value, "onUpdate:modelValue": (value: string) => (active.value = value) }, () => h(TabsList, null, () => [h(TabsTrigger, { value: "market" }, () => "市场"), h(TabsTrigger, { value: "installed" }, () => "已安装")]));
-+    },
++describe("buildMacKeychainAgentPrompt", () => {
++  it("includes the diagnostic facts and the read-only service/account", () => {
++    const prompt = buildMacKeychainAgentPrompt({ errorCode: "KEYRING_ACCESS_FAILED", errorDetail: "User interaction is not allowed.", keySource: "unavailable" });
++    expect(prompt).toContain("DBX error code: KEYRING_ACCESS_FAILED");
++    expect(prompt).toContain("Platform detail: User interaction is not allowed.");
++    expect(prompt).toContain("-s com.dbx.app.secret-store.v1 -a local-data-encryption-key");
 +  });
-+  host = document.createElement("div");
-+  document.body.appendChild(host);
-+  app = createApp(Host);
-+  app.mount(host);
-+}
-+
-+function triggers(): HTMLButtonElement[] {
-+  return Array.from(host!.querySelectorAll<HTMLButtonElement>('button[role="tab"]'));
-+}
-+
-+function mousedown(element: Element, button: number): MouseEvent {
-+  const event = new MouseEvent("mousedown", { button, bubbles: true, cancelable: true });
-+  element.dispatchEvent(event);
-+  return event;
-+}
-+
-+beforeEach(mountTabs);
-+
-+afterEach(() => {
-+  app?.unmount();
-+  app = null;
-+  host?.remove();
-+  host = null;
-+});
-+
-+describe("TabsList right-click guard", () => {
-+  it("swallows the right-button mousedown default so the trigger never takes focus", () => {
-+    const event = mousedown(triggers()[1]!, 2);
-+
-+    // Cancelling mousedown is what stops Chromium's focus-on-mousedown default;
-+    // without it the trigger focuses and reka's TabsTrigger activates on focus.
-+    expect(event.defaultPrevented).toBe(true);
-+    expect(triggers()[0]!.getAttribute("data-state")).toBe("active");
-+    expect(triggers()[1]!.getAttribute("data-state")).toBe("inactive");
-+  });
-+
-+  it("also guards the middle button", () => {
-+    expect(mousedown(triggers()[1]!, 1).defaultPrevented).toBe(true);
-+    expect(triggers()[1]!.getAttribute("data-state")).toBe("inactive");
-+  });
-+
-+  it("keeps primary-button activation working", async () => {
-+    const event = mousedown(triggers()[1]!, 0);
-+    await nextTick();
-+
-+    expect(event.defaultPrevented).toBe(false);
-+    expect(triggers()[0]!.getAttribute("data-state")).toBe("inactive");
-+    expect(triggers()[1]!.getAttribute("data-state")).toBe("active");
++  it("never asks the agent to reveal the key or modify the keychain", () => {
++    const commands = buildMacKeychainAgentPrompt({})
++      .split("\n")
++      .filter((line) => /^\d+\. /.test(line));
++    expect(commands.length).toBeGreaterThan(0);
++    for (const line of commands) expect(line).not.toMatch(/ -[wg]\b|delete-|add-|import|unlock|set-/);
++    expect(buildMacKeychainAgentPrompt({})).toContain("DBX error code: unknown");
 +  });
 +});
 ```
 
-**File**: `apps/desktop/src/lib/app/__tests__/nativeContextMenu.spec.ts` (added, +55/-0)
+**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.ts` (added, +32/-0)
 ```diff
-@@ -0,0 +1,55 @@
-+// @vitest-environment happy-dom
-+
-+import { afterEach, describe, expect, it } from "vitest";
-+import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
-+
-+function mount(html: string): HTMLElement {
-+  const host = document.createElement("div");
-+  host.innerHTML = html;
-+  document.body.appendChild(host);
-+  return host;
+@@ -0,0 +1,32 @@
++// Read-only troubleshooting prompt a user can hand to a local AI agent when the
++// macOS Keychain refuses access to the DBX secret-store key. Deliberately avoids
++// `-w`/`-g` so neither the key nor any password can reach the agent transcript.
++export interface MacKeychainPromptContext {
++  errorCode?: string | null;
++  errorDetail?: string | null;
++  keySource?: string | null;
 +}
 +
-+afterEach(() => {
-+  document.body.innerHTML = "";
-+});
++export function buildMacKeychainAgentPrompt(context: MacKeychainPromptContext): string {
++  const facts = [`DBX error code: ${context.errorCode || "unknown"}`, context.errorDetail ? `Platform detail: ${context.errorDetail}` : null, context.keySource ? `Key source: ${context.keySource}` : null].filter(Boolean);
++  return `DBX (a database client) cannot start on my Mac because the macOS Keychain refuses access to its encryption key.
++${facts.join("\n")}
 +
-+describe("allowsNativeContextMenu", () => {
-+  it("keeps the native menu for text inputs and textareas", () => {
-+    const host = mount('<input data-case="input"><textarea data-case="textarea"></textarea>');
++Please investigate READ-ONLY and report back. Rules:
++- Never run delete, add, import, unlock, set-* or any other modifying \`security\` subcommand, and never change or delete a Keychain item.
++- Never pass -w or -g to security, and never print, log or save any key or password.
++- Do not modify anything under ~/Library/Application Support/dbx (ls -l only) and do not reinstall or reset DBX.
++- Replace my user name and host name with <user> and <host> in your report.
 +
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=input]"))).toBe(true);
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=textarea]"))).toBe(true);
++Run and summarize:
++1. sw_vers; uname -m
++2. security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key   (attributes only: does the item exist, and in which keychain?)
++3. security dump-keychain ~/Library/Keychains/login.keychain-db 2>/dev/null | grep -c com.dbx.app.secret-store.v1   (count only: are there duplicates?)
++4. security list-keychains -d user; security default-keychain -d user
++5. security show-keychain-info ~/Library/Keychains/login.keychain-db   (locked? auto-lock settings?)
++6. codesign -dv --verbose=4 /Applications/DBX.app 2>&1 | head -40
++7. codesign --verify --deep --strict --verbose=2 /Applications/DBX.app 2>&1 | tail -5; spctl -a -vv /Applications/DBX.app 2>&1
++8. ls -l "$HOME/Library/Application Support/dbx/"   (is secret.key present? permissions only)
++
++Finish with a short summary: whether the Keychain item exists and is unique, whether the login keychain is locked, whether DBX.app is correctly signed (team ID), and anything suspicious. Do not delete or recreate anything on your own — tell me what you found and wait.`;
++}
+```
+
+**File**: `apps/desktop/src/i18n/__tests__/migrationMacKeychainAdviceParity.spec.ts` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++import { describe, expect, it } from "vitest";
++import az from "../locales/az";
++import en from "../locales/en";
++import es from "../locales/es";
++import fr from "../locales/fr";
++import id from "../locales/id";
++import it_ from "../locales/it";
++import ja from "../locales/ja";
++import ko from "../locales/ko";
++import pl from "../locales/pl";
++import ptBR from "../locales/pt-BR";
++import ru from "../locales/ru";
++import th from "../locales/th";
++import tr from "../locales/tr";
++import zhCN from "../locales/zh-CN";
++import zhTW from "../locales/zh-TW";
++
++const locales: Array<[string, Record<string, unknown>]> = [
++  ["az", az],
++  ["en", en],
++  ["es", es],
++  ["fr", fr],
++  ["id", id],
++  ["it", it_],
++  ["ja", ja],
++  ["ko", ko],
++  ["pl", pl],
++  ["pt-BR", ptBR],
++  ["ru", ru],
++  ["th", th],
++  ["tr", tr],
++  ["zh-CN", zhCN],
++  ["zh-TW", zhTW],
++];
++
++// The macOS Keychain recovery advice carries a copy-paste command, so every
++// locale must keep the exact command and key file path intact.
++describe("migration macOS Keychain advice locale parity", () => {
++  it.each(locales)("%s keeps the recovery command and key path", (name, locale) => {
++    const advice = (locale as { migration: { errors: Record<string, string> } }).migration.errors.macKeychainAdvice;
++    expect(advice, `${name}: migration.errors.macKeychainAdvice`).toBeTypeOf("string");
++    expect(advice).toContain("security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w");
++    expect(advice).toContain("~/Library/Application Support/dbx/secret.key");
 +  });
 +
-+  it("keeps the native menu inside contenteditable subtrees", () => {
-+    const host = mount('<div contenteditable="true"><span data-case="child">text</span></div>');
-+    const editable = host.firstElementChild!;
-+
-+    expect(allowsNativeContextMenu(editable)).toBe(true);
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(true);
-+  });
-+
-+  it("keeps the native menu inside an explicit data-context-menu opt-in", () => {
-+    const host = mount('<div data-context-menu><span data-case="child">x</span></div>');
-+
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(true);
-+  });
-+
-+  it("suppresses the native menu on reka collection items such as tabs (#15930)", () => {
-+    // reka stamps this attribute on every TabsTrigger / menu item; exempting it
-+    // let right-clicks on plugin-center tabs open the native Reload menu.
-+    const host = mount('<button role="tab" data-reka-collection-item="">市场</button>');
-+
-+    expect(allowsNativeContextMenu(host.firstElementChild)).toBe(false);
-+  });
-+
-+  it("suppresses the native menu on ordinary elements and non-elements", () => {
-+    const host = mount('<div data-case="plain"><span data-case="child">x</span></div>');
-+
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=plain]"))).toBe(false);
-+    expect(allowsNativeContextMenu(host.querySelector("[data-case=child]"))).toBe(false);
-+    expect(allowsNativeContextMenu(null)).toBe(false);
-+    expect(allowsNativeContextMenu(new EventTarget())).toBe(false);
++  it.each(locales)("%s labels the agent prompt button", (name, locale) => {
++    const migration = (locale as { migration: Record<string, unknown> }).migration;
++    for (const key of ["copyAgentPrompt", "agentPromptCopied"]) {
++      expect(migration[key], `${name}: migration.${key}`).toBeTypeOf("string");
++      expect((migration[key] as string).trim()).not.toBe("");
++    }
 +  });
 +});
 ```
 
-**File**: `apps/desktop/src/lib/app/nativeContextMenu.ts` (added, +22/-0)
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,22 @@
-+/**
-+ * Decides whether the desktop shell lets the WebView show its native context menu.
-+ *
-+ * Only genuinely editable surfaces and explicit opt-in subtrees keep the native
-+ * menu (copy/paste, spellcheck). Everything else stays suppressed by
-+ * `handleContextMenu` in App.vue.
-+ *
-+ * Do not reintroduce a reka "collection item" exemption here: reka stamps
-+ * `data-reka-collection-item` on every roving-focus item, so it matched every
-+ * `TabsTrigger` and right-clicking a plugin-center tab surfaced the native
-+ * menu, whose Reload entry wiped the whole client state (#15930). Custom
-+ * right-click menus built with CustomContextMenu call `preventDefault()`
-+ * themselves and do not need this exemption.
-+ */
-+export function allowsNativeContextMenu(target: EventTarget | null): boolean {
-+  if (!(target instanceof Element)) return false;
-+  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return true;
-+  if (target instanceof HTMLElement && (target.isContentEditable || target.closest("[contenteditable]"))) return true;
-+  // Explicit opt-in marker for hosts that want the native menu inside their subtree.
-+  if (target.closest("[data-context-menu]")) return true;
-+  return false;
-+}
+@@ -11809,6 +11809,8 @@ export default withEnglishFallback({
+     enter: "DBX-ə daxil ol",
+     deleteBackup: "Ehtiyat nüsxəni sil",
+     exportDiagnostic: "Diaqnostikanı ixrac et",
++    copyAgentPrompt: "AI agenti üçün promptu kopyala",
++    agentPromptCopied: "Kopyalandı. Yalnız oxuma diaqnostikası üçün lokal AI agentinə (Claude Code, Codex…) yapışdırın.",
+     openDataDir: "Məlumat qovluğunu aç",
+     exit: "DBX-dən çıx",
+     confirmDelete: "Köçürmə ehtiyat nüsxəsi silinsin?",
+@@ -11823,6 +11825,8 @@ export default withEnglishFallback({
+       cleanupAdvice: "Ehtiyat qovluğunun icazələrini yoxlayın və yenidən cəhd edin.",
+       genericAdvice: "Problemi həll edib yenidən cəhd edin.",
+       keyProviderAdvice: "DBX-in etimadnamə yaddaşına daxil ola bildiyini yoxlayın. Problem davam edərsə DBX_SECRET_KEY_FILE qurun. Mövcud DBX açarını silməyin.",
++      macKeychainAdvice:
++        "macOS: DBX-i bağlayın, Terminal-da `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` əmrini icra edin və Keychain girişinə icazə verin. 43 simvollu açar çıxarsa, onu ~/Library/Application Support/dbx/secret.key faylına (icazə 600) yazıb yenidən cəhd edin. Xəta çıxarsa, diaqnostikanı ixrac edib GitHub-da bildirin. Keychain elementini heç vaxt silməyin.",
+       backupAdvice: "Məlumat qovluğunun yazıla bildiyini və boş yer olduğunu yoxlayın.",
+       jsonAdvice: "Göstərilən faylı düzəldib yenidən cəhd edin.",
+       verifyAdvice: "Yoxlama uğurlu olana qədər ehtiyat nüsxəni saxlayın.",
+```
+
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +4/-0)
+```diff
+@@ -14944,6 +14944,8 @@ export default {
+     launching: "Starting DBX…",
+     deleteBackup: "Delete backup",
+     exportDiagnostic: "Export redacted diagnostics",
++    copyAgentPrompt: "Copy prompt for AI agent",
++    agentPromptCopied: "Copied. Paste it into a local AI agent (Claude Code, Codex, …) for read-only diagnosis.",
+     openDataDir: "Open data directory",
+     openBackupDir: "Open backup location",
+     exit: "Exit DBX",
+@@ -14955,6 +14957,8 @@ export default {
+       cleanupAdvice: "Check backup directory permissions and retry deleting the backup. Your migrated data is ready to use.",
+       genericAdvice: "Fix the issue above and retry. Your original data is still available.",
+       keyProviderAdvice: "Check that DBX can access its credential store. If access still fails, configure a persistent DBX_SECRET_KEY_FILE. Do not delete the existing DBX key item.",
++      macKeychainAdvice:
++        "macOS: quit DBX, run `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` in Terminal and allow the Keychain prompt. If it prints a 43-character key, save it to ~/Library/Application Support/dbx/secret.key (permission 600) and retry. If it prints an error, export the diagnostic and report it on GitHub. Never delete the Keychain item.",
+       backupAdvice: "Check that the data directory is writable and has enough free space.",
+       jsonAdvice: "Repair the reported legacy JSON file, then retry the migration.",
+       verifyAdvice: "Keep the backup and retry. Do not delete migration backups until verification succeeds.",
+```
+
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +4/-0)
+```diff
+@@ -14614,6 +14614,8 @@ export default withEnglishFallback({
+     enter: "Entrar en DBX",
+     deleteBackup: "Eliminar copia",
+     exportDiagnostic: "Exportar diagnóstico",
++    copyAgentPrompt: "Copiar prompt para agente de IA",
++    agentPromptCopied: "Copiado. Pégalo en un agente de IA local (Claude Code, Codex…) para un diagnóstico de solo lectura.",
+     openDataDir: "Abrir directorio de datos",
+     exit: "Salir de DBX",
+     confirmDelete: "¿Eliminar la copia de migración?",
+@@ -14628,6 +14630,8 @@ export default withEnglishFallback({
+       cleanupAdvice: "Comprueba los permisos del directorio y vuelve a intentarlo.",
+       genericAdvice: "Soluciona el problema y vuelve a intentarlo.",
+       keyProviderAdvice: "Comprueba que DBX pueda acceder a su almacén de credenciales. Si sigue fallando, configura DBX_SECRET_KEY_FILE. No elimines la clave existente de DBX.",
++      macKeychainAdvice:
++        "macOS: cierra DBX, ejecuta `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` en Terminal y permite el acceso al llavero. Si muestra una clave de 43 caracteres, guárdala en ~/Library/Application Support/dbx/secret.key (permiso 600) y reinténtalo. Si muestra un error, exporta el diagnóstico e infórmalo en GitHub. No elimines nunca el elemento del llavero.",
+       backupAdvice: "Comprueba que el directorio permite escribir y tiene espacio suficiente.",
+       jsonAdvice: "Repara el archivo indicado y vuelve a intentarlo.",
+       verifyAdvice: "Conserva la copia hasta que la verificación sea correcta.",
 ```
 
 ---
 
-### Incident Patch 2: `797b1b58` (2026-12-03)
-**Commit Message**: fix(firebird): preserve identity input and case-sensitive metadata
+### Incident Patch 2: `de7c1723` (2026-12-03)
+**Commit Message**: fix(migration): surface the platform keychain failure detail
 
-**File**: `agents/drivers/firebird/src/main/java/com/dbx/agent/firebird/FirebirdAgent.java` (modified, +104/-8)
+Refs: #12944
+
+**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +3/-0)
 ```diff
-@@ -17,17 +17,23 @@
- import java.sql.Connection;
- import java.sql.PreparedStatement;
- import java.sql.ResultSet;
-+import java.sql.SQLException;
- import java.sql.Types;
- import java.util.ArrayList;
- import java.util.Collections;
-+import java.util.HashMap;
- import java.util.Iterator;
- import java.util.Comparator;
- import java.util.List;
- import java.util.Locale;
-+import java.util.Map;
- import java.util.Properties;
-+import java.util.logging.Level;
-+import java.util.logging.Logger;
- import org.firebirdsql.jdbc.FBDriver;
- 
- public final class FirebirdAgent extends ConfiguredJdbcAgent {
-+    private static final Logger LOGGER = Logger.getLogger(FirebirdAgent.class.getName());
-     private static final String COMMON_OBJECTS_SQL = """
-         SELECT TRIM(RDB$GENERATOR_NAME) AS OBJECT_NAME, 'SEQUENCE' AS OBJECT_TYPE, NULL AS OBJECT_COMMENT
-           FROM RDB$GENERATORS WHERE COALESCE(RDB$SYSTEM_FLAG, 0) = 0
-@@ -39,6 +45,29 @@ SELECT TRIM(RDB$INDEX_NAME), 'INDEX', TRIM(RDB$RELATION_NAME)
-           FROM RDB$INDICES WHERE COALESCE(RDB$SYSTEM_FLAG, 0) = 0
-         """.stripIndent().trim();
- 
-+    // Firebird identity and computed columns are not exposed by the generic JDBC metadata path:
-+    // StandardJdbcMetadata always reports extra = null, so the data grid treats them as ordinary
-+    // NOT NULL columns. Enrich them here with the same extra conventions used by PostgreSQL and H2
-+    // ("generated ... as identity" / "generated always as") so empty new-row values, clones and
-+    // exports can skip them. RDB$IDENTITY_TYPE exists since Firebird 3; 2.5 still supports computed
-+    // columns.
-+    private static final String GENERATED_COLUMNS_SQL = """
-+        SELECT TRIM(TRAILING FROM RF.RDB$FIELD_NAME) AS FIELD_NAME,
-+               RF.RDB$IDENTITY_TYPE AS IDENTITY_TYPE,
-+               CASE WHEN F.RDB$COMPUTED_BLR IS NULL THEN 0 ELSE 1 END AS IS_COMPUTED
-+          FROM RDB$RELATION_FIELDS RF
-+          INNER JOIN RDB$FIELDS F ON RF.RDB$FIELD_SOURCE = F.RDB$FIELD_NAME
-+         WHERE TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?
-+        """.stripIndent().trim();
-+    private static final String GENERATED_COLUMNS_SQL_LEGACY = """
-+        SELECT TRIM(TRAILING FROM RF.RDB$FIELD_NAME) AS FIELD_NAME,
-+               CAST(NULL AS SMALLINT) AS IDENTITY_TYPE,
-+               CASE WHEN F.RDB$COMPUTED_BLR IS NULL THEN 0 ELSE 1 END AS IS_COMPUTED
-+          FROM RDB$RELATION_FIELDS RF
-+          INNER JOIN RDB$FIELDS F ON RF.RDB$FIELD_SOURCE = F.RDB$FIELD_NAME
-+         WHERE TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?
-+        """.stripIndent().trim();
-+
-     static String catalogObjectsSql(int majorVersion) {
-         if (majorVersion < 3) {
-             return COMMON_OBJECTS_SQL + " UNION ALL SELECT TRIM(RDB$FUNCTION_NAME), 'FUNCTION_UDF', TRIM(RDB$MODULE_NAME) FROM RDB$FUNCTIONS WHERE COALESCE(RDB$SYSTEM_FLAG,0)=0";
-@@ -59,18 +88,14 @@ CASE WHEN NULLIF(TRIM(RDB$MODULE_NAME),'') IS NULL AND NULLIF(TRIM(RDB$ENGINE_NA
- 
-     @Override
-     public List<TriggerInfo> listTriggers(String schema, String table) {
--        if (table == null || table.isBlank()) {
-+        String searchTable = normalizeTableName(table);
-+        if (searchTable == null) {
-             return Collections.emptyList();
-         }
--        String normalizedTable = table.trim();
--        if (normalizedTable.startsWith("\"") && normalizedTable.endsWith("\"") && normalizedTable.length() > 1) {
--            normalizedTable = normalizedTable.substring(1, normalizedTable.length() - 1);
--        }
--        final String searchTable = normalizedTable;
-         return unchecked(() -> {
-             List<TriggerInfo> triggers = new ArrayList<>();
-             try (PreparedStatement statement = requireConnection().prepareStatement(
--                "SELECT TRIM(RDB$TRIGGER_NAME), RDB$TRIGGER_TYPE FROM RDB$TRIGGERS WHERE (TRIM(RDB$RELATION_NAME) = ? OR TRIM(RDB$RELATION_NAME) = UPPER(?)) AND COALESCE(RDB$SYSTEM_FLAG,0)=0 ORDER BY RDB$TRIGGER_NAME")) {
-+                "SELECT TRIM(TRAILING FROM RDB$TRIGGER_NAME), RDB$TRIGGER_TYPE FROM RDB$TRIGGERS WHERE (TRIM(TRAILING FROM RDB$RELATION_NAME) = ? OR TRIM(TRAILING FROM RDB$RELATION_NAME) = UPPER(?)) AND COALESCE(RDB$SYSTEM_FLAG,0)=0 ORDER BY RDB$TRIGGER_NAME")) {
-                 statement.setString(1, searchTable);
-                 statement.setString(2, searchTable);
-                 try (ResultSet result = statement.executeQuery()) {
-@@ -177,9 +202,75 @@ public CompletionAssistantResponse completionAssistantSearch(CompletionAssistant
-     public List<ColumnInfo> getColumns(String schema, String table) {
-         List<ColumnInfo> columns = super.getColumns(schema, table);
-         for (ColumnInfo column : columns) column.setComment(decodeLegacyText(column.getComment()));
-+        applyGeneratedColumnMetadata(columns, table);
-         return columns;
+@@ -93,6 +93,7 @@ describe("migration failure actions", () => {
+       backupRequired: false,
+       errorCode: "KEYRING_ACCESS_FAILED",
+       errorMessage: "The platform credential store refused access",
++      errorDetail: "Platform secure storage failure: User interaction is not allowed.",
+     };
+     const backend = {
+       migrationStatus: vi.fn().mockResolvedValue(recoveryStatus),
+@@ -113,6 +114,8 @@ describe("migration failure actions", () => {
+       expect(labels).not.toContain("migration.start");
+       expect(labels).not.toContain("migration.retryMigration");
+       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
++      expect(root.textContent).toContain("User interaction is not allowed.");
++      expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
+     } finally {
+       app.unmount();
      }
- 
-+    /**
-+     * Marks Firebird identity and computed columns in {@link ColumnInfo#getExtra()}. The generic JDBC
-+     * metadata reader never populates 
 ```
 
-**File**: `agents/drivers/firebird/src/test/java/com/dbx/agent/firebird/FirebirdAgentTest.java` (modified, +149/-1)
+**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- package com.dbx.agent.firebird;
+@@ -174,6 +174,7 @@ async function diagnostic() {
+             </p>
+             <p v-if="errorCode">{{ t("migration.errorCode", { code: errorCode }) }}</p>
+             <p v-if="errorMessage">{{ errorMessage }}</p>
++            <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
+             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
+             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
+             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
+```
+
+**File**: `apps/desktop/src/lib/backend/migration.ts` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@ export interface MigrationPreflight {
+   backupPath?: string | null;
+   errorMessage?: string | null;
+   errorCode?: string | null;
++  errorDetail?: string | null;
+   dataDir?: string;
+   backupDir?: string;
+   keyFileConfigured?: boolean;
+```
+
+**File**: `apps/desktop/src/stores/migrationStore.ts` (modified, +1/-0)
+```diff
+@@ -184,6 +184,7 @@ export function useMigrationStore(backend: MigrationApi = api) {
+       keyStatus: s?.keyStatus,
+       backupPath: s?.backupPath,
+       errorCode: state.errorCode,
++      errorDetail: s?.errorDetail,
+     };
+   }
+   function enter() {
+```
+
+**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +31/-0)
+```diff
+@@ -400,6 +400,12 @@ pub struct MigrationPreflight {
+     pub backup_path: Option<String>,
+     pub error_message: Option<String>,
+     pub error_code: Option<String>,
++    /// Platform credential-store failure text (for example the macOS
++    /// Keychain status message) behind `error_code`. Never contains key
++    /// material; surfaced so diagnostics can tell ACL, locked-keychain and
++    /// signature failures apart.
++    #[serde(default)]
++    pub error_detail: Option<String>,
+     pub data_dir: String,
+     pub backup_dir: String,
+     pub key_file_configured: bool,
+@@ -1515,6 +1521,15 @@ fn migration_error_code(error: &str) -> &'static str {
+     }
+ }
  
-+import com.dbx.agent.ColumnInfo;
- import com.dbx.agent.ObjectSource;
- import com.dbx.agent.TriggerInfo;
- import com.dbx.agent.test.TestSupport;
-@@ -63,6 +64,105 @@ void tableDdlKeepsNullableColumnsAndColumnsWithoutDefaults() {
++/// The text after a `KEYRING_*_FAILED:` code, which carries the platform
++/// credential store failure. Other error codes have no useful detail.
++fn keyring_error_detail(error: &str) -> Option<String> {
++    ["KEYRING_ACCESS_FAILED", "KEYRING_WRITE_FAILED"].iter().find_map(|code| {
++        let rest = error.split_once(code)?.1.trim_start_matches(':').trim();
++        (!rest.is_empty()).then(|| rest.to_string())
++    })
++}
++
+ fn migration_safe_message(code: &str, _error: &str) -> String {
+     match code {
+         "MIGRATION_STATE_WRITE_FAILED" => {
+@@ -2178,6 +2193,7 @@ impl Storage {
+             backup_path: stored.backup_path,
+             error_message,
+             error_code,
++            error_detail: key_probe.as_ref().err().and_then(|error| keyring_error_detail(error)),
+             data_dir: self.data_dir().to_string_lossy().to_string(),
+             backup_dir: self.data_dir().to_string_lossy().to_string(),
+             key_file_configured: std::env::var_os("DBX_SECRET_KEY_FILE").is_some(),
+@@ -11661,6 +11677,7 @@ mod tests {
+ 
+         let cached = storage.inspect_data_migration().await.unwrap();
+         assert_eq!(cached.error_code.as_deref(), Some("KEYRING_ACCESS_FAILED"));
++        assert_eq!(cached.error_detail.as_deref(), Some("cached locked keyring"));
+         assert_eq!(storage.resolve_secret_key(false).err().unwrap(), cached_error);
+ 
+         let retried = storage.retry_data_migration_inspection().await.unwrap();
+@@ -17724,6 +17741,20 @@ mod tests {
          );
      }
  
-+    @Test
-+    void marksFirebirdIdentityAndComputedColumns() {
-+        List<String> sql = new ArrayList<>();
-+        List<String> parameters = new ArrayList<>();
-+        FirebirdAgent agent = agentWithColumnsAndGeneration(
-+            5,
-+            sql,
-+            parameters,
-+            List.of(
-+                row("FIELD_NAME", "ID", "IDENTITY_TYPE", 1, "IS_COMPUTED", 0),
-+                row("FIELD_NAME", "CODE", "IDENTITY_TYPE", 0, "IS_COMPUTED", 0),
-+                row("FIELD_NAME", "TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)
-+            ),
-+            false,
-+            row("COLUMN_NAME", "ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
-+            row("COLUMN_NAME", "CODE", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
-+            row("COLUMN_NAME", "TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
-+            row("COLUMN_NAME", "NAME", "TYPE_NAME", "VARCHAR", "COLUMN_SIZE", 20, "NULLABLE", DatabaseMetaData.columnNullable)
++    #[test]
++    fn keyring_error_detail_keeps_the_platform_failure_text_only() {
++        assert_eq!(
++            super::keyring_error_detail(
++                "KEYRING_ACCESS_FAILED: Platform secure storage failure: User interaction is not allowed."
++            )
++            .as_deref(),
++            Some("Platform secure storage failure: User interaction is not allowed.")
 +        );
-+
-+        List<ColumnInfo> columns = agent.getColumns(null, "\"REPORTS\"");
-+
-+        Assertions.assertEquals("generated by default as identity", columns.get(0).getExtra());
-+        Assertions.assertEquals("generated always as identity", columns.get(1).getExtra());
-+        Assertions.assertEquals("generated always as", columns.get(2).getExtra());
-+        Assertions.assertNull(columns.get(3).getExtra());
-+        Assertions.assertEquals(1, sql.size());
-+        Assertions.assertTrue(sql.get(0).contains("RDB$IDENTITY_TYPE"));
-+        Assertions.assertEquals(List.of("1=REPORTS"), parameters);
-+        Assertions.assertFalse(sql.get(0).contains("UPPER("));
++        assert_eq!(super::keyring_error_detail("KEYRING_WRITE_FAILED: denied").as_deref(), Some("denied"));
++        assert_eq!(super::keyring_error_detail("KEYRING_ACCESS_FAILED"), None);
++        assert_eq!(super::keyring_error_detail("KEY_PROVIDER_UNAVAILABLE"), None);
 +    }
 +
-+    @Test
-+    void keepsLeadingSpacesInQuotedTableAndColumnNames() {
-+        List<String> sql = new ArrayList<>();
-+        List<String> parameters = new ArrayList<>();
-+        FirebirdAgent agent = agentWithColumnsAndGeneration(
-+            5,
-+            sql,
-+            parameters,
-+            List.of(
-+                row("FIELD_NAME", " ID", "IDENTITY_TYPE", 1, "IS_COMPUTED", 0),
-+                row("FIELD_NAME", " TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)
-+            ),
-+            false,
-+            row("COLUMN_NAME", " ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
-+            row("COLUMN_NAME", " TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls),
-+            row("COLUMN_NAME", " NAME", "TYPE_NAME", "VARCHAR", "COLUMN_SIZE", 20, "NULLABLE", DatabaseMetaData.columnNullable)
-+        );
-+
-+        List<ColumnInfo> columns = agent.getColumns(null, " T");
-+
-+        Assertions.assertEquals("generated by default as identity", columns.get(0).getExtra());
-+        Assertions.assertEquals("generated always as", columns.get(1).getExtra());
-+        Assertions.assertNull(columns.get(2).getExtra());
-+        Assertions.assertEquals(List.of("1= T"), parameters);
-+        Assertions.assertTrue(sql.get(0).contains("TRIM(TRAILING FROM RF.RDB$FIELD_NAME)"));
-+        Assertions.assertTrue(sql.get(0).contains("TRIM(TRAILING FROM RF.RDB$RELATION_NAME) = ?"));
-+    }
-+
-+    @Test
-+    void marksComputedColumnsOnFirebird25WithoutIdentityCatalog() {
-+        List<String> sql = new ArrayList<>();
-+        FirebirdAgent agent = agentWithColumnsAndGeneration(
-+            2,
-+            sql,
-+            new ArrayList<>(),
-+            List.of(row("FIELD_NAME", "TOTAL", "IDENTITY_TYPE", null, "IS_COMPUTED", 1)),
-+            false,
-+            row("COLUMN_NAME", "TOTAL", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls)
-+        );
-+
-+        List<ColumnInfo> columns = agent.getColumns(null, "REPORTS");
-+
-+        Assertions.assertEquals("generated always as", columns.get(0).getExtra());
-+        Assertions.assertFalse(sql.get(0).contains("RDB$IDENTITY_TYPE"));
-+        Assertions.assertTrue(sql.get(0).contains("CAST(NULL AS SMALLINT)"));
-+        Assertions.assertFalse(sql.get(0).contains("UPPER("));
-+    }
-+
-+    @Test
-+    void keepsColumnsWhenGeneratedMetadataQueryFails() {
-+        List<String> sql = new ArrayList<>();
-+        FirebirdAgent agent = agentWithColumnsAndGeneration(
-+            5,
-+            sql,
-+            new ArrayList<>(),
-+            List.of(),
-+            true,
-+            row("COLUMN_NAME", "ID", "TYPE_NAME", "INTEGER", "NULLABLE", DatabaseMetaData.columnNoNulls)
-+        );
-+
-+        List<ColumnInfo> columns = agent.getColumns(null, "REPORTS");
-+
-+        Assertions.assertEquals(1, columns.size());
-+        Assertions.assertNull(columns.get(0).getExtra());
-+        Assertions.assertEquals(1, sql.size()
-```
-
-**File**: `agents/drivers/firebird/src/test/java/com/dbx/agent/firebird/FirebirdLegacyTextIntegrationTest.java` (modified, +93/-0)
-```diff
-@@ -1,5 +1,6 @@
- package com.dbx.agent.firebird;
- 
-+import com.dbx.agent.ColumnInfo;
- import com.dbx.agent.ConnectParams;
- import com.dbx.agent.JdbcAgentProfile;
- import com.dbx.agent.QueryPageOptions;
-@@ -9,7 +10,10 @@
- import java.sql.PreparedStatement;
- import java.sql.ResultSet;
- import java.sql.Statement;
-+import java.util.HashMap;
- import java.util.List;
-+import java.util.Locale;
-+import java.util.Map;
- import java.util.UUID;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
-@@ -133,6 +137,95 @@ void barcodeColorUpdatePreservesGbkBytes() throws Exception {
-         }
-     }
- 
-+    @Test
-+    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
-+    void readsIdentityAndGeneratedColumnMetadata() throws Exception {
-+        String table = "DBX_METADATA_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-+        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
-+             Statement setup = inspector.createStatement()) {
-+            setup.executeUpdate("CREATE TABLE " + table
-+                + " (ID INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,"
-+                + " NAME VARCHAR(20) NOT NULL,"
-+                + " TOTAL INTEGER COMPUTED BY (ID * 2))");
-+            try {
-+                FirebirdAgent agent = new FirebirdAgent();
-+                try {
-+                    agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
-+                    Map<String, String> extras = new HashMap<>();
-+                    for (ColumnInfo column : agent.getColumns(null, table.toUpperCase(Locale.ROOT))) {
-+                        extras.put(column.getName(), column.getExtra());
-+                    }
-+                    assertEquals("generated by default as identity", extras.get("ID"));
-+                    assertEquals("generated always as", extras.get("TOTAL"));
-+                    assertNull(extras.get("NAME"));
-+                } finally {
-+                    agent.disconnect();
-+                }
-+            } finally {
-+                setup.executeUpdate("DROP TABLE " + table);
-+            }
-+        }
-+    }
-+
-+    @Test
-+    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
-+    void generatedMetadataDoesNotMixCaseDistinctTables() throws Exception {
-+        String upper = "DBX_CASE_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase(Locale.ROOT);
-+        String mixed = upper.toLowerCase(Locale.ROOT);
-+        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
-+             Statement setup = inspector.createStatement()) {
-+            setup.executeUpdate("CREATE TABLE " + upper + " (ID INTEGER GENERATED BY DEFAULT AS IDENTITY)");
-+            try {
-+                setup.executeUpdate("CREATE TABLE \"" + mixed + "\" (ID INTEGER NOT NULL)");
-+                try {
-+                    FirebirdAgent agent = new FirebirdAgent();
-+                    try {
-+                        agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
-+                        assertNull(agent.getColumns(null, mixed).get(0).getExtra());
-+                        assertEquals("generated by default as identity", agent.getColumns(null, upper).get(0).getExtra());
-+                    } finally {
-+                        agent.disconnect();
-+                    }
-+                } finally {
-+                    setup.executeUpdate("DROP TABLE \"" + mixed + "\"");
-+                }
-+            } finally {
-+                setup.executeUpdate("DROP TABLE " + upper);
-+            }
-+        }
-+    }
-+
-+    @Test
-+    @EnabledIfEnvironmentVariable(named = "DBX_FIREBIRD_JDBC_URL", matches = ".+")
-+    void readsGeneratedMetadataForQuotedIdentifiersWithLeadingSpaces() throws Exception {
-+        String table = " T" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-+        String quotedTable = "\"" + table + "\"";
-+        try (Connection inspector = rawConnection("DBX_FIREBIRD_JDBC_URL");
-+             Statement setup = inspector.createStatement()) {
-+            setup.executeUpdate("CREATE TABLE " + quotedTable
-+                + " (\" ID\" INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,"
-+                + " \" NAME\" VARCHAR(20) NOT NULL,"
-+                + " \" TOTAL\" INTEGER COMPUTED BY (\" ID\" * 2))");
-+            try {
-+                FirebirdAgent agent = new FirebirdAgent();
-+                try {
-+                    agent.connect(params("DBX_FIREBIRD_JDBC_URL", "UTF8"));
-+                    Map<String, String> extras = new HashMap<>();
-+                    for (ColumnInfo column : agent.getColumns(null, table)) {
-+                        extras.put(column.getName(), column.getExtra());
-+                    }
-+                    assertEquals("generated by default as identity", extras.get(" ID"));
-+                    assertEquals("generated always as", extras.get(" TOTAL"));
-+               
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridEditor.spec.ts` (modified, +66/-0)
-```diff
-@@ -1077,6 +1077,35 @@ describe("useDataGridEditor appendPastedRowsToNewRow", () => {
-     expect(editor.newRows.value).toEqual([[null, null, "Lovelace"]]);
-   });
- 
-+  it.each(["generated by default as identity", "generated always as identity", "generated always as"])("clears Firebird generated columns when pasting new rows (%s)", (extra) => {
-+    const editor = createEditor(undefined, true, undefined, undefined, [], undefined, [
-+      { name: "first", data_type: "integer", extra },
-+      { name: "hidden", data_type: "varchar" },
-+      { name: "last", data_type: "varchar" },
-+    ]);
-+    editor.newRows.value = [];
-+
-+    expect(editor.appendPastedRowsAsNewRows([["42", "Ada"]], [0, 2], ["first", "last"])).toEqual({ ok: true, rowCount: 1 });
-+    expect(editor.newRows.value).toEqual([[null, null, "Ada"]]);
-+  });
-+
-+  it("keeps case-distinct columns apart when pasting by column name", () => {
-+    const editor = createEditor(["ID", "id", "payload"], true, undefined, undefined, [], undefined, [
-+      { name: "ID", data_type: "integer", extra: "generated always as identity" },
-+      { name: "id", data_type: "integer" },
-+      { name: "payload", data_type: "varchar" },
-+    ]);
-+    editor.newRows.value = [];
-+
-+    // "id" must resolve to the exact plain column, not the generated "ID" one.
-+    expect(editor.appendPastedRowsAsNewRows([["42", "test"]], [0, 1, 2], ["id", "payload"])).toEqual({ ok: true, rowCount: 1 });
-+    expect(editor.newRows.value).toEqual([[null, 42, "test"]]);
-+
-+    // A pasted value for the generated column is still cleared.
-+    expect(editor.appendPastedRowsAsNewRows([["99", "43"]], [0, 1], ["ID", "id"])).toEqual({ ok: true, rowCount: 1 });
-+    expect(editor.newRows.value.at(-1)).toEqual([null, 43, null]);
-+  });
-+
-   it("rejects empty or read-only pastes without leaving blank rows", () => {
-     const editor = createEditor(undefined, true, undefined, [0]);
-     editor.newRows.value = [];
-@@ -1172,6 +1201,24 @@ describe("useDataGridEditor appendPastedRowsToNewRow", () => {
-     expect(editor.newRows.value.at(-1)).toEqual(["Ada", "hidden", "Lovelace"]);
-   });
- 
-+  it("keeps case-distinct generated and plain columns apart when cloning", () => {
-+    const generatedFirst = createEditor(["ID", "id", "payload"], true, undefined, undefined, [[1, 42, "test"]], undefined, [
-+      { name: "ID", data_type: "integer", extra: "generated always as identity" },
-+      { name: "id", data_type: "integer" },
-+      { name: "payload", data_type: "varchar" },
-+    ]);
-+    generatedFirst.cloneRow(0);
-+    expect(generatedFirst.newRows.value.at(-1)).toEqual([null, 42, "test"]);
-+
-+    const generatedLast = createEditor(["id", "ID", "payload"], true, undefined, undefined, [[42, 1, "test"]], undefined, [
-+      { name: "id", data_type: "integer" },
-+      { name: "ID", data_type: "integer", extra: "generated by default as identity" },
-+      { name: "payload", data_type: "varchar" },
-+    ]);
-+    generatedLast.cloneRow(0);
-+    expect(generatedLast.newRows.value.at(-1)).toEqual([42, null, "test"]);
-+  });
-+
-   it("clears opaque aggregate states when cloning and prefers the result type over metadata", () => {
-     const opaque = createEditor(
-       ["first", "hidden", "last"],
-@@ -2096,6 +2143,25 @@ describe("useDataGridEditor saveChanges reload", () => {
-     expect(mocks.prepareDataGridSave.mock.calls[1]![0].dirtyRows).toEqual([[0, [[3, "new title"]]]]);
-   });
- 
-+  it("does not record a partial rollback for a joined save", async () => {
-+    const targets = [
-+      { tableMeta: { tableName: "users", primaryKeys: ["id"], columns: [] }, sourceColumns: ["id", "name", undefined, undefined] },
-+      { tableMeta: { tableName: "papers", primaryKeys: ["id"], columns: [] }, sourceColumns: [undefined, undefined, "id", "title"] },
-+    ];
-+    mocks.prepareDataGridSave.mockImplementation(async (options) => ({ statements: ["update " + options.tableMeta.tableName], rollbackStatements: options.tableMeta.tableName === "users" ? ["undo users"] : [] }));
-+    mocks.executeInTransaction.mockResolvedValue({ affected_rows: 2 });
-+    const { editor } = createSaveTestEditor({ joinedWriteTargets: targets, queryResult: { columns: ["id", "name", "paper_id", "title"], rows: [[1, "old", 20, "old"]] } });
-+    editor.dirtyRows.value.set(
-+      0,
-+      new Map([
-+        [1, "new name"],
-+        [3, "new title"],
-+      ]),
-+    );
-+    await editor.saveChanges();
-+    expect(mocks.addHistory).toHaveBeenCalledWith(expect.objectContaining({ success: true, rollback_sql: undefined }));
-+  });
-+
-   it("routes multi-statement edits through executeBatch for non-transactional DuckDB (#12306)", async () => {
-     mocks.prepareDataGridSave.mockResolvedValue({
-       statements: ["UPDATE users SET name='alpha' WHERE id=1", "UPDATE users SET name='beta' WHERE id=2"],
-```
-
-**File**: `apps/desktop/src/composables/useDataGridEditor.ts` (modified, +11/-9)
-```diff
-@@ -8,6 +8,7 @@ import { coerceDataGridCellValue, dataGridCellEditorText } from "@/lib/dataGrid/
- import { focusDataGridEditorWithoutScrolling, preserveDataGridScrollPosition } from "@/lib/dataGrid/dataGridEditorFocus";
- import { normalizeDataGridSaveError } from "@/lib/dataGrid/dataGridSql";
- import { isOpaqueAggregateStateColumnType } from "@/lib/dataGrid/binaryCellDownload";
-+import { findColumnIndexByName, findColumnMetadata } from "@/lib/dataGrid/columnNameMatch";
- import { rowStatusFilterAfterAddingRow, type RowStatusFilter } from "@/lib/dataGrid/gridRowStatus";
- import type { GridNewRowMeta, GridNewRowPlacement } from "@/lib/dataGrid/gridNewRowPlacement";
- import { dataGridPendingRowLimit, dataGridPreparationBatchSize, finishDataGridRowPreparation, runDataGridRowPreparation, type DataGridRowPreparationOptions, type DataGridRowPreparationProgress } from "@/lib/dataGrid/dataGridRowPreparation";
-@@ -997,7 +998,7 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
-     const columnName = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
-     const sourceTarget = joinedWriteTargets.value?.find((target) => target.sourceColumns[columnIndex] !== undefined);
-     const metadata = sourceTarget?.tableMeta ?? tableMeta.value;
--    const info = columnName ? metadata?.columns.find((column) => column.name.toLowerCase() === columnName.toLowerCase()) : undefined;
-+    const info = columnName ? findColumnMetadata(metadata?.columns, columnName) : undefined;
-     if (isBatching && batchColumnInfoCache) {
-       batchColumnInfoCache.set(columnIndex, info);
-     }
-@@ -1617,13 +1618,10 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
-     // columns, reject the paste.
-     const valueTargets: Array<{ columnIndex: number; valueIndex: number }> = [];
-     if (columnNames?.length) {
--      const nameToColumnIndex = new Map<string, number>();
--      columnIndexes.forEach((columnIndex) => {
--        const name = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
--        if (name !== undefined && !nameToColumnIndex.has(name.toLowerCase())) nameToColumnIndex.set(name.toLowerCase(), columnIndex);
--      });
-+      const gridColumnNames = columnIndexes.map((columnIndex) => sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex]);
-       columnNames.forEach((name, valueIndex) => {
--        const columnIndex = nameToColumnIndex.get(name.toLowerCase());
-+        const matchIndex = findColumnIndexByName(gridColumnNames, name);
-+        const columnIndex = matchIndex === undefined ? undefined : columnIndexes[matchIndex];
-         if (columnIndex !== undefined) valueTargets.push({ columnIndex, valueIndex });
-       });
-       if (valueTargets.length === 0) return { ok: false, reason: "no-matching-columns" };
-@@ -1713,11 +1711,11 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
-   // new row, otherwise saving fails on a duplicate key. Both the clone-row and
-   // the clipboard-paste paths resolve the columns through this predicate.
-   function clonedColumnClearPredicate(): (columnIndex: number) => boolean {
--    const columnInfoByName = new Map((tableMeta.value?.columns ?? []).map((column) => [column.name.toLowerCase(), column]));
-+    const columns = tableMeta.value?.columns;
-     return (columnIndex: number) => {
-       const columnName = sourceColumns.value?.[columnIndex] ?? result.value.columns[columnIndex];
-       if (columnName === undefined) return false;
--      const columnInfo = columnInfoByName.get(columnName.toLowerCase());
-+      const columnInfo = findColumnMetadata(columns, columnName);
-       const resultType = result.value.column_types?.[columnIndex]?.trim();
-       if (isOpaqueAggregateStateColumnType(resultType || columnInfo?.data_type)) return true;
-       return shouldClearClonedColumn(columnName, columnInfo);
-@@ -2028,6 +2026,7 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
-       deletedRows: new Set(stmtOptions.deletedRows),
-     });
-     const prepared: Awaited<ReturnType<typeof api.prepareDataGridSave>> = { statements: [], rollbackStatements: [], keylessGuards: [] };
-+    let rollbackUnavailable = false;
-     for (const group of groups) {
-       const part = await api.prepareDataGridSave(group, saveDriverProfile());
-       if (part.validationError) return part;
-@@ -2036,11 +2035,14 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
-         prepared.boundStatements.push(...(part.boundStatements ?? part.statements.map((sql) => ({ previewSql: sql, sql, blobParameters: [] }))));
-       }
-       prepared.statements.push(...part.statements);
-+      // A joined save must not advertise a rollback that only restores some tables.
-+      if (part.statements.length && !part.rollbackStatements.length) rollbackUnavailable = true;
-       prepared.rollbackStatements.unshift(...part.rollbackStatements);
-       prepared.keylessGuards!.push(...(part.k
-```
-
-**File**: `apps/desktop/src/lib/__tests__/dataGrid/columnNameMatch.spec.ts` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+import { describe, expect, it } from "vitest";
-+import { findColumnIndexByName, findColumnMetadata } from "@/lib/dataGrid/columnNameMatch";
-+import type { ColumnInfo } from "@/types/database";
-+
-+function column(name: string, extra: string | null = null): ColumnInfo {
-+  return { name, data_type: "integer", is_nullable: true, column_default: null, is_primary_key: false, extra };
-+}
-+
-+describe("columnNameMatch", () => {
-+  it("prefers the exact case-sensitive metadata name", () => {
-+    const columns = [column("ID", "generated always as identity"), column("id")];
-+    expect(findColumnMetadata(columns, "ID")?.extra).toBe("generated always as identity");
-+    expect(findColumnMetadata(columns, "id")?.extra).toBeNull();
-+  });
-+
-+  it("falls back to a case-insensitive match only when it is unique", () => {
-+    expect(findColumnMetadata([column("FirstName")], "firstname")?.name).toBe("FirstName");
-+    expect(findColumnMetadata([column("ID", "generated always as identity"), column("id")], "iD")).toBeUndefined();
-+  });
-+
-+  it("returns undefined without columns", () => {
-+    expect(findColumnMetadata(undefined, "ID")).toBeUndefined();
-+  });
-+
-+  it("resolves grid column indexes with the same exact-first rule", () => {
-+    const names = ["ID", "id", "payload"];
-+    expect(findColumnIndexByName(names, "id")).toBe(1);
-+    expect(findColumnIndexByName(names, "payload")).toBe(2);
-+    expect(findColumnIndexByName(names, "iD")).toBeUndefined();
-+    expect(findColumnIndexByName(names, "PAYLOAD")).toBe(2);
-+    expect(findColumnIndexByName([undefined, "last"], "last")).toBe(1);
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/columnNameMatch.ts` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+import type { ColumnInfo } from "@/types/database";
-+
-+/**
-+ * Resolves a grid column name to its table metadata.
-+ *
-+ * Quoted identifiers are case-sensitive (Firebird `"ID"` and `"id"` are distinct
-+ * columns), so an exact name always wins; a case-insensitive match is accepted
-+ * only when it is unique. Mirrors the Rust `column_info_for` used for save SQL
-+ * generation (#15950 review).
-+ */
-+export function findColumnMetadata(columns: readonly ColumnInfo[] | undefined, name: string): ColumnInfo | undefined {
-+  return findUniqueMatch(columns ?? [], name, (column) => column.name);
-+}
-+
-+/** Same exact-first rule as {@link findColumnMetadata}, over grid column names. */
-+export function findColumnIndexByName(columnNames: readonly (string | undefined)[], name: string): number | undefined {
-+  const exactIndex = columnNames.findIndex((candidate) => candidate === name);
-+  if (exactIndex >= 0) return exactIndex;
-+  const normalized = name.toLowerCase();
-+  let match: number | undefined;
-+  for (let index = 0; index < columnNames.length; index++) {
-+    const candidate = columnNames[index];
-+    if (candidate === undefined || candidate.toLowerCase() !== normalized) continue;
-+    // Ambiguous case-insensitive matches cannot pick a column safely.
-+    if (match !== undefined) return undefined;
-+    match = index;
-+  }
-+  return match;
-+}
-+
-+function findUniqueMatch<T>(items: readonly T[], name: string, nameOf: (item: T) => string): T | undefined {
-+  const exact = items.find((item) => nameOf(item) === name);
-+  if (exact !== undefined) return exact;
-+  const normalized = name.toLowerCase();
-+  let match: T | undefined;
-+  for (const item of items) {
-+    if (nameOf(item).toLowerCase() !== normalized) continue;
-+    // Ambiguous case-insensitive matches cannot pick a column safely.
-+    if (match !== undefined) return undefined;
-+    match = item;
-+  }
-+  return match;
-+}
-```
-
-**File**: `crates/dbx-sql-data/src/data_grid_extractors/sql.rs` (modified, +15/-3)
-```diff
-@@ -8,9 +8,10 @@ use crate::data_grid_sql::{
-     build_data_grid_copy_insert_statements_with_formatters, build_data_grid_copy_update_statements, column_info_for,
-     data_grid_delete_sql, data_grid_generated_table_name, data_grid_statement,
-     format_grid_copy_insert_sql_literal_with_spatial, format_grid_sql_literal_with_spatial, is_auto_generated_column,
--    is_grid_insert_omitted_column, is_non_identity_generated_column, is_primary_key_column,
--    supports_relational_copy_predicates, DataGridColumnInfo, DataGridCopyInsertMode,
--    DataGridCopyInsertStatementOptions, DataGridCopyUpdateStatementOptions, DataGridPrimaryKeyMode, DataGridTableMeta,
-+    is_generated_always_identity_column, is_grid_insert_omitted_column, is_non_identity_generated_column,
-+    is_primary_key_column, supports_overriding_system_value, supports_relational_copy_predicates, DataGridColumnInfo,
-+    DataGridCopyInsertMode, DataGridCopyInsertStatementOptions, DataGridCopyUpdateStatementOptions,
-+    DataGridPrimaryKeyMode, DataGridTableMeta,
- };
- use crate::models::connection::DatabaseType;
- use crate::sql_dialect::uses_single_row_insert_statements;
-@@ -668,6 +669,17 @@ fn sql_selected_data(context: &ExtractContext<'_>, for_update: bool) -> Result<S
-             "No writable columns remain after applying extractor column rules.",
-         ));
-     }
-+    if !for_update
-+        && included_indexes
-+            .iter()
-+            .any(|index| is_generated_always_identity_column(context.selected_column_info[*index]))
-+        && !supports_overriding_system_value(context.request.database_type)
-+    {
-+        return Err(DataGridExtractError::new(
-+            DataGridExtractErrorCode::UnsupportedDatabase,
-+            "GENERATED ALWAYS AS IDENTITY columns require OVERRIDING SYSTEM VALUE, which this database does not support.",
-+        ));
-+    }
-     let columns = included.iter().map(|column| column.display_name.clone()).collect();
-     let source_columns = included
-         .iter()
+     #[tokio::test]
+     async fn stored_connection_count_reads_the_table_without_loading_secrets() {
+         let dir = tempfile::tempdir().unwrap();
 ```
 
 ---
 
-### Incident Patch 3: `cf8a808e` (2026-12-03)
-**Commit Message**: fix(ai): accept SQL scripts as chat attachments
+### Incident Patch 3: `b5b83358` (2026-12-03)
+**Commit Message**: fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (#16217)
 
-**File**: `apps/desktop/src/components/editor/AiAssistant.vue` (modified, +7/-5)
+An opened MongoDB collection fetched the whole page size in one request. Mongo
+documents are routinely hundreds of KB, so a 1000/2000-row page turned into a
+205 MB / 410 MB JSON payload (the backend ships `documents` and
+`extended_documents`, i.e. every document twice). Preparing that payload in the
+webview took 8-16 s and used ~0.4-0.8 GB of heap; when it never finished, no
+document was ever committed.
+
+The document filter builder derives its field list from the loaded documents
+(`documentFilterFieldTree` -> `documentFieldPathTreeFromDocuments`), so a page
+that never landed left the filter funnel with no fields at all — issue #16206.
+The table view also showed nothing, because the only ErrorBanner lived in the
+document pane that is not rendered in table view.
+
+Fetch MongoDB pages in 200-document chunks instead: each chunk commits as it
+arrives, so the first 200 rows (and therefore the field list) are available
+after one small round trip, a later chunk failure keeps the rows already loaded,
+and cancel targets the chunk that is actually in flight. Also surface load
+errors in the t
+
+**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +74/-22)
 ```diff
-@@ -169,7 +169,7 @@ import type { AiExternalContextRequest } from "@/lib/ai/aiExternalContext";
- import {
-   AI_IMAGE_ATTACHMENT_MAX_BYTES,
-   AI_IMAGE_ATTACHMENT_TYPES_BY_EXTENSION,
--  AI_TEXT_ATTACHMENT_EXTENSIONS,
-+  AI_ATTACHMENT_ACCEPT, AI_TEXT_ATTACHMENT_EXTENSIONS,
-   AI_TEXT_ATTACHMENT_MAX_BYTES,
-   attachmentExtension,
-   buildAiModelInstruction,
-@@ -4239,10 +4239,12 @@ function queueAttachmentFiles(files: File[], expectedEpoch = attachmentDraftEpoc
- }
+@@ -529,6 +529,14 @@ const documentFilterComposingEditors = new Set<string>();
+ const documentFilterCompositionEndedAt = new Map<string, number>();
+ const DOCUMENT_FILTER_IME_COMPOSITION_END_GRACE_MS = 120;
  
- function onPromptPaste(event: ClipboardEvent) {
--  const images = Array.from(event.clipboardData?.files || []).filter(isImageAttachment);
--  if (!images.length || isGenerating.value) return;
-+  // A file-manager paste carries the selected files (SQL scripts included);
-+  // text-only pastes have no files and keep the editor's normal behavior.
-+  const files = Array.from(event.clipboardData?.files || []);
-+  if (!files.length || isGenerating.value) return;
-   event.preventDefault();
--  void queueAttachmentFiles(images);
-+  void queueAttachmentFiles(files);
- }
++/// MongoDB documents are routinely hundreds of KB, so one large page can turn
++/// into a multi-hundred-megabyte IPC payload that the webview takes tens of
++/// seconds to materialize (or never finishes parsing at all). Pages are fetched
++/// in chunks of this size instead, which keeps every round trip small and lets
++/// the first chunk land — and the filter builder get its field list — long
++/// before the last one arrives (#16206).
++const DOCUMENT_FETCH_CHUNK_SIZE = 200;
++
+ const selectedDoc = computed(() => {
+   if (selectedIdx.value === null) return null;
+   return documents.value[selectedIdx.value] ?? null;
+@@ -854,6 +862,9 @@ const documentStructuredFilterCount = computed(() => {
+ const currentDocumentFilterModeOptions = computed(() => documentFilterModeOptionsFor(documentStoreProvider.value.kind));
+ const documentLoadingLabelKey = computed(() => (documentLoadCancelling.value ? "common.stopping" : "common.loading"));
+ let documentLoadingTimer: ReturnType<typeof setInterval> | undefined;
++/// Backend execution id of the in-flight document request (a chunk of the page
++/// when the page is fetched in pieces); user cancel targets this one.
++let activeDocumentChunkExecutionId = "";
  
- function hasDraggedFiles(event: DragEvent): boolean {
-@@ -8448,7 +8450,7 @@ async function openExternalUrl(url: string) {
-             @keydown="onPromptKeydown"
-             @paste="onPromptPaste"
-           />
--          <input ref="csvFileInputRef" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.csv,.md,.markdown,.txt,.text,.json,.yaml,.yml,.xml,.log,.tsv" class="hidden" @change="onCsvFileSelected" />
-+          <input ref="csvFileInputRef" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.csv,.md,.markdown,.txt,.text,.json,.yaml,.yml,.xml,.log,.tsv,.sql" class="hidden" @change="onCsvFileSelected" />
-           <!-- Gentle >60s hint (Issue #6743 feature 1): never asserts the request is
-                stuck/hung, only that it is running long and may be waited on or stopped. -->
-           <div v-if="statusLongRunningHintVisible" class="mb-1.5 flex items-center gap-1.5 rounded-[7px] border border-warning/30 bg-warning/10 px-[9px] py-[5px] text-[11px] text-warning">
+ function createDocumentFilterRule(): DocumentFilterRule {
+   const fieldName = documentFilterFieldOptions.value[0] ?? "";
+@@ -2010,6 +2021,7 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
+   const executionId = uuid();
+   loading.value = true;
+   documentLoadExecutionId.value = executionId;
++  activeDocumentChunkExecutionId = "";
+   documentLoadCancelling.value = false;
+   startDocumentLoadingTimer();
+   error.value = "";
+@@ -2045,24 +2057,55 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
+     const skip = storeKind === "dynamodb" || storeKind === "elasticsearch" ? 0 : (options.offset ?? requestPage * pageSize.value);
+     const requestedLimit = options.limit ?? pageSize.value;
+     const requestLimit = storeKind === "elasticsearch" ? Math.min(requestedLimit, ELASTICSEARCH_DEFAULT_MAX_RESULT_WINDOW) : requestedLimit;
+-    const result = await api.documentFindDocuments(connectionId, database, collection, skip, requestLimit, filter, undefined, sort, undefined, executionId, cursor, storeKind === "elasticsearch");
+-    if (documentLoadExecutionId.value !== executionId) return;
+-    if (connectionId !== props.connectionId || database !== props.database || collection !== props.collection || storeKind !== documentStoreProvider.value.kind) return;
+-    const nextDocuments =
+-      (storeKind === "elasticsearch" || storeKind === "solr") && result.raw_documents?.length === result.documents.length
+-        ? result.raw_documents.map((raw, index) => {
+-            try {
+-              return asRecord(parseJsonPreservingLargeNumbers(raw));
+-            } catch {
+-              return asRecord(result.documents[index]);
+-            }
+-          })
+-        : result.documents.map(asRecord);
+-    const hasTypePreservingCopyDocuments = result.extended_documents?.length === nextDocuments.length;
+-    const nextCopyDocuments = hasTypePreservingCopyDocuments ? result.extended_documents!.map(asRecord) : nextDocuments;
+-    // Commit page + rows together so stale rows never briefly show last-page indexes.
+-    if (options.page !== undefined) page.value = options.page;
+-    commitLoadedDocuments(nextDocuments, nextCopyDocuments, hasTypePreservingCopyDocuments, options.append === true, storeKind);
++    const chunkedFetch = storeKind === "mongodb" && requestLimit > DOCUMENT_FETCH_CHUNK_SIZE;
++    let result: Awaited<ReturnType<typeof api.documentFindDocuments>>;
++    let loadedRowCount = 0;
++    if (chunkedFetch) {
++      // The provider only reports the total for the unfiltered collection here, so
++      // every chunk carries the same conditions and only the offset moves.
++      let firstChunk: Awaited<ReturnType<typeof api.documentFindDocuments>> | undefined;
++      while (loadedRowCount < requestLimit) {
++        // Every chunk is its own backend execution (the request id is what
++        // cancel targets), while `documentLoadExecutionId` stays the identity of
++        // the whole page load so late chunks cannot commit after a newer load.
++        const chunkExecutionId = loadedRowCount === 0 ? executionId : uuid();
++        activeDocumentChunkExecutionId = chunkExecutionId;
++        const chunkLimit = Math.min(DOCUMENT_FETCH_CHUNK_SIZE, requestLimit - loadedRowCount);
++        const chunk = await api.documentFindDocuments(connectionId, database, collection, skip + loadedRowCount, chunkLimit, filter, undefined, sort, undefined, chunkExecutionId, undefined, false);
++        if (documentLoadExecutionId.value !== executionId) return;
++        if (connectionId !== pr
 ```
 
-**File**: `apps/desktop/src/lib/ai/__tests__/aiAttachments.spec.ts` (modified, +9/-0)
+**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (added, +258/-0)
 ```diff
-@@ -4,10 +4,12 @@ import {
-   AI_SELECTION_CONTEXT_MAX_CHARS,
-   AI_SELECTION_CONTEXT_MAX_COUNT,
-   AI_SELECTION_CONTEXT_MAX_TOTAL_CHARS,
-+  AI_TEXT_ATTACHMENT_EXTENSIONS,
-   AI_TEXT_ATTACHMENT_MAX_BYTES,
-   AI_TEXT_ATTACHMENT_MAX_CHARS,
-   AI_TEXT_ATTACHMENT_MAX_COUNT,
-   AI_TEXT_ATTACHMENT_MAX_TOTAL_CHARS,
-+  attachmentExtension,
-   buildAiModelInstruction,
-   cloneTextAttachmentForEdit,
-   createSelectionContext,
-@@ -28,6 +30,13 @@ import {
- } from "@/lib/ai/aiAttachments";
- 
- describe("AI attachment policy", () => {
-+  it("accepts SQL scripts as text attachments", () => {
-+    expect(AI_TEXT_ATTACHMENT_EXTENSIONS.has("sql")).toBe(true);
-+    expect(attachmentExtension("report.SQL")).toBe("sql");
-+    expect(attachmentExtension("schema.v2.sql")).toBe("sql");
-+    expect(AI_TEXT_ATTACHMENT_EXTENSIONS.has("exe")).toBe(false);
-+  });
+@@ -0,0 +1,258 @@
++// @vitest-environment happy-dom
 +
-   it("builds model instructions without attachment metadata", () => {
-     expect(
-       buildAiModelInstruction({
-```
-
-**File**: `apps/desktop/src/lib/ai/aiAttachments.ts` (modified, +6/-1)
-```diff
-@@ -25,7 +25,7 @@ export const AI_SELECTION_CONTEXT_MAX_CHARS = 12_000;
- export const AI_SELECTION_CONTEXT_MAX_COUNT = 8;
- export const AI_SELECTION_CONTEXT_MAX_TOTAL_CHARS = 32_000;
- 
--export const AI_TEXT_ATTACHMENT_EXTENSIONS = new Set(["csv", "md", "markdown", "txt", "text", "json", "yaml", "yml", "xml", "log", "tsv"]);
-+export const AI_TEXT_ATTACHMENT_EXTENSIONS = new Set(["csv", "md", "markdown", "txt", "text", "json", "yaml", "yml", "xml", "log", "tsv", "sql"]);
- export const AI_IMAGE_ATTACHMENT_TYPES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]);
- export const AI_IMAGE_ATTACHMENT_TYPES_BY_EXTENSION: Record<string, string> = {
-   png: "image/png",
-@@ -265,3 +265,8 @@ export function physicalDropPositionInsideRect(position: DropPosition | undefine
-   const y = position.y / safeScale;
-   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
- }
++import { createApp, defineComponent, h, nextTick, type App } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +
-+export const AI_ATTACHMENT_ACCEPT = [
-+  ...Array.from(AI_IMAGE_ATTACHMENT_TYPES),
-+  ...Array.from(AI_TEXT_ATTACHMENT_EXTENSIONS, (ext) => `.${ext}`),
-+].join(",");
++const backend = vi.hoisted(() => ({
++  documentFindDocuments: vi.fn(),
++  documentCountDocuments: vi.fn(),
++  cancelQuery: vi.fn(),
++  closeQuerySession: vi.fn(),
++  ensureConnected: vi.fn(),
++  getConfig: vi.fn(),
++  documentInsertDocument: vi.fn(),
++  documentUpdateDocument: vi.fn(),
++  documentDeleteDocument: vi.fn(),
++  documentSaveMeilisearchBatch: vi.fn(),
++}));
++
++const dataGrid = vi.hoisted(() => ({
++  rows: [] as unknown[],
++  columns: [] as string[],
++}));
++
++const settings = vi.hoisted(() => ({
++  editorSettings: {
++    pageSize: 2,
++    tableOpenPageSize: 1000,
++    infiniteScroll: false,
++    mongoViewMode: "table" as "document" | "table",
++    columnWidthDensity: "standard" as "compact" | "standard" | "comfortable",
++    dataGridRenderMode: "canvas" as "canvas" | "dom",
++    tableFontFamily: "system-ui",
++    tableFontSize: 12,
++    numericColumnRightAlign: true,
++    confirmDangerousSqlExecution: true,
++    exportBatchSize: 2,
++    exportRowLimitEnabled: false,
++    exportRowLimit: 100_000,
++  },
++  updateEditorSettings: vi.fn(),
++}));
++
++vi.mock("vue-i18n", async (importOriginal) => ({
++  ...(await importOriginal<typeof import("vue-i18n")>()),
++  useI18n: () => ({ t: (key: string) => key }),
++}));
++
++vi.mock("@/lib/backend/api", () => ({
++  getColumns: vi.fn(),
++  documentFindDocuments: backend.documentFindDocuments,
++  documentCountDocuments: backend.documentCountDocuments,
++  dynamodbDescribeTable: vi.fn(),
++  cancelQuery: backend.cancelQuery,
++  closeQuerySession: backend.closeQuerySession,
++  documentInsertDocument: backend.documentInsertDocument,
++  documentUpdateDocument: backend.documentUpdateDocument,
++  documentDeleteDocument: backend.documentDeleteDocument,
++  documentSaveMeilisearchBatch: backend.documentSaveMeilisearchBatch,
++}));
++
++vi.mock("@/stores/connectionStore", () => ({
++  useConnectionStore: () => ({ ensureConnected: backend.ensureConnected, getConfig: backend.getConfig }),
++}));
++
++vi.mock("@/stores/settingsStore", () => ({
++  TABLE_FONT_SIZE_MIN: 8,
++  TABLE_FONT_SIZE_MAX: 16,
++  useSettingsStore: () => settings,
++}));
++
++vi.mock("@/components/grid/DataGrid.vue", () => ({
++  default: defineComponent({
++    name: "DataGridStub",
++    inheritAttrs: false,
++    props: {
++      result: { type: Object, required: true },
++      customSaveHandler: { type: Object, required: false },
++      pageOffset: { type: Number, required: false },
++      pageLimit: { type: Number, required: false },
++      pageSizePreference: { type: String, required: false },
++    },
++    setup(props, { expose }) {
++      expose({
++        visibleColumnCount: 2,
++        displayableColumnCount: 2,
++        hiddenColumnCount: 0,
++        orderedColumnLayoutOptions: [],
++        filteredColumnLayoutOptions: () => [],
++        toggleColumnVisibility: vi.fn(),
++        showAllColumns: vi.fn(),
++        invertColumnVisibility: vi.fn(),
++        hasCustomColumnOrder: false,
++        moveDisplayableColumn: vi.fn(),
++        resetColumnOrder: vi.fn(),
++        nullColumnsHidden: false,
++        canToggleAllNullColumns: false,
++        allNullColumnCount: 0,
++        toggleAllNullColumns: vi.fn(),
++        multiRowTranspose: false,
++        setMultiRowTranspose: vi.fn(),
++        resetInfiniteScrollState: vi.fn(),
++      });
++      return () => {
++        const result = props.result as { rows: unknown[]; columns?: string[] };
++        dataGrid.rows = result.rows;
++        dataGrid.columns = result.columns ?? [];
++        return h("div", { "data-testid": "data-grid" });
++      };
++    },
++  }),
++}));
++
++vi.mock("@/components/redis/RedisJsonEditor.vue", async () => {
++  const { defineComponent, h } = await import("vue");
++  return {
++    default: defineComponent({
++      props: { modelValue: { type: String, required: true } },
++      setup(props) {
++        return () => h("div", {}, props.modelValue);
++      },
++    }),
++  };
++});
++
++vi.mock("@/components/ui/popover", async () => {
++  const { defineComponent, h } = await import("vue");
++  const passthrough = (name: string) =>
++    defineComponent({
++      name,
++      setup(_, { slots }) {
++        return () => h("div", slots.default?.());
++      },
++    });
++  return { Popover: passthrough("PopoverStub"), PopoverTrigger: passthrough("PopoverTriggerStub"), PopoverContent: passthrough("PopoverContentStub") };
++});
++
++vi.mock("@/components/ui/select", async () => {
++  const { defineComponent, h } = await import("vue");
++  const passthrough = (name: string) =>
++    defineComponent({
++      name,
++      setup(_, { slots }) {
++        return () => h("div", slots.default?.());
++      },
++    });
++  return { Select: passthrough("SelectStub"), SelectContent: passthrough("SelectContentStub"), SelectItem: passthrough("SelectItemStub"), SelectTrigger: passthrough("SelectTri
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16192** (2026-12-03): fix(preview): respect CR and CRLF when truncating text (@yifurusi9-cyber)
-- **PR #16191** (2026-12-03): fix(xml): format Unicode element names (@yifurusi9-cyber)
-- **PR #16187** (2026-12-03): feat(export): add resizable columns to HTML query result exports (@Abeautifulsnow)
-- **PR #16186** (2026-12-03): feat(grid): show median in selection statistics (@thailoc-dev)
-- **PR #16181** (2026-12-03): fix(mcp): pass empty include list for search_schema coverage (@eryajf)
-- **PR #16176** (2026-12-03): fix(completion): suggest PROCESSLIST for MySQL SHOW statements (@goul4rt)
+- **PR #16250** (2026-12-03): feat(db-env): add SQL Server 2022 recipe with demo data (@eryajf)
+- **PR #16243** (2026-12-04): improve(kafka): 优化消息列表和详情预览 (@zipg)
+- **PR #16227** (2026-12-03): fix(sundb): 保留表结构 DDL 中的表和列注释 (@zipg)
+- **PR #16219** (2026-12-03): fix(sundb): 修复导出 DDL 的索引、注释、序列和默认值 (@zipg)
+- **PR #16217** (2026-12-03): fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (@zipg)
+- **PR #16215** (2026-12-03): fix(sundb): 删除列时生成 SET UNUSED (@zipg)
 
 ---
 
@@ -3011,54 +2742,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tabs): block right-click activation and native context menu
+## X. migration): guide macOS users through Keychain access failures
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1d4b621`: tabs): block right-click activation and native context menu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b465329d`: migration): guide macOS users through Keychain access failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { allowsNativeContextMenu } from "@/lib/app/nativeContextMenu";
-  if (allowsNativeContextMenu(target)) {
-      console.debug("[contextmenu] Allowing native menu for:", target);
-  // Suppress the WebView's native menu everywhere else: its Reload entry
-  // reloads the whole client and drops workspace state (#15930).
+vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
+const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
+vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
+      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
+      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
+      expect(copyButton).toBeTruthy();
+      copyButton!.click();
+      await nextTick();
+      await nextTick();
+      expect(clipboard.copy).toHaveBeenCalledOnce();
+      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
+      expect(root.textContent).toContain("migration.agentPromptCopied");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  // Check if target is a standard editable input element
-  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-      console.debug("[contextmenu] Allowing for input/textarea:", target);
-  // Check if target or any parent has contenteditable attribute
-  if (target.isContentEditable || target.closest("[contenteditable]")) {
-    if (import.meta.env.DEV) {
-      console.debug("[contextmenu] Allowing for contenteditable:", target);
-    }
-    return;
-  }
-
-  // Check if target is within a custom context menu container or collection item
-  if (target.closest("[data-reka-collection-item], [data-radix-vue-collection-item], [data-context-menu]")) {
-    if (import.meta.env.DEV) {
-      console.debug("[contextmenu] Allowing for custom context menu container:", target);
-    }
-    return;
-  }
-
-  // Prevent default context menu for all other elements
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1d4b621` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b465329d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

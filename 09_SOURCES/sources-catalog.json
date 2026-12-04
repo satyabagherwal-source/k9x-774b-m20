@@ -4703,10 +4703,10 @@
     "repository": "DylanVann/react-native-fast-image",
     "platform": "github",
     "sourceUrl": "https://github.com/DylanVann/react-native-fast-image",
-    "sourceVersion": "d86d925a",
+    "sourceVersion": "fae02096",
     "license": "MIT",
-    "contentHash": "119efb3b4db00c7f93480f3a1ed0516b72f856ab2384d24525b1a47bba4ac954",
-    "lastHarvestedAt": "2026-11-04T09:40:05.641Z",
+    "contentHash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
+    "lastHarvestedAt": "2026-12-04T02:53:07.445Z",
     "learningId": "learn-github-dylanvann-react-native-fast-image"
   },
   "pulumi-pulumi": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "07b09828",
+    "sourceVersion": "2561a92e",
     "license": "Apache-2.0",
-    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
-    "lastHarvestedAt": "2026-12-03T05:44:56.159Z",
+    "contentHash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
+    "lastHarvestedAt": "2026-12-04T02:53:14.858Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -11835,8 +11835,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
     "license": "Open-Source",
-    "contentHash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
-    "lastHarvestedAt": "2026-11-29T05:54:21.900Z",
+    "contentHash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
+    "lastHarvestedAt": "2026-12-04T02:52:58.774Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized"
   },
   "agentlas-ai-agentlas-os": {

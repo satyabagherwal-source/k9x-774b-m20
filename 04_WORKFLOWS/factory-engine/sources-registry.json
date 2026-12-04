@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T02:43:17.783Z",
-    "lastVerified": "2026-12-04T02:43:17.783Z",
+    "lastChecked": "2026-12-04T02:53:18.576Z",
+    "lastVerified": "2026-12-04T02:53:18.576Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T02:14:17.484Z",
+    "lastChecked": "2026-12-04T02:53:10.301Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T02:14:17.484Z"
+    "lastVerified": "2026-12-04T02:53:10.301Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -629,9 +629,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-03T22:08:03.800Z",
+    "lastChecked": "2026-12-04T02:53:05.384Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-03T22:08:03.800Z"
+    "lastVerified": "2026-12-04T02:53:05.384Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1381,14 +1381,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T05:44:54.515Z",
-    "lastVerified": "2026-12-03T05:44:54.515Z",
+    "lastChecked": "2026-12-04T02:53:13.333Z",
+    "lastVerified": "2026-12-04T02:53:13.333Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
+    "contentHash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3077,9 +3077,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-03T07:06:15.524Z",
+    "lastChecked": "2026-12-04T02:53:02.657Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-03T07:06:15.524Z"
+    "lastVerified": "2026-12-04T02:53:02.657Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -3981,11 +3981,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dylanvann-react-native-fast-image": {
-    "name": "react-native-fast-image",
+    "name": "DylanVann/react-native-fast-image",
     "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
-    "lastChecked": "2026-12-01T20:09:38.419Z",
-    "revisionIdentifier": "d86d925a",
-    "lastVerified": "2026-12-01T20:09:38.419Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-04T02:53:05.877Z",
+    "lastVerified": "2026-12-04T02:53:05.877Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dylanvann-react-native-fast-image",
+    "contentHash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apptainer-singularity": {
     "name": "singularity",
@@ -4290,9 +4300,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-02T23:37:31.281Z",
+    "lastChecked": "2026-12-04T02:52:55.195Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-02T23:37:31.281Z"
+    "lastVerified": "2026-12-04T02:52:55.195Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -13332,6 +13342,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
     "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-abenzerps-qwen-image-2.1-turbo-quantized": {
+    "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T02:52:57.841Z",
+    "lastVerified": "2026-12-04T02:52:57.841Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+    "contentHash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

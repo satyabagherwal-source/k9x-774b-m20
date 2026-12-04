@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:43:20.532Z",
-  "total_records": 3281,
+  "last_updated": "2026-12-04T02:53:21.685Z",
+  "total_records": 3283,
   "domains": {
     "A": {
       "total": 31,
@@ -1985,7 +1985,7 @@
       ]
     },
     "H": {
-      "total": 798,
+      "total": 800,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2784,7 +2784,9 @@
         "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants",
         "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
+        "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-"
       ]
     },
     "I": {
@@ -11322,8 +11324,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "cead2eff46c736148ad5e3124a743d01ac2289867b77744502120952d9e0f6e0",
-      "created_at": "2026-12-03T05:44:56.860Z"
+      "content_hash": "714e367cbf560dc02c1284f712db995dd4bd89962c1a7dc70322c4b85c601700",
+      "created_at": "2026-12-04T02:53:15.549Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -19680,10 +19682,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "329d3e1510d888efed1a98a710c11de9881fbaccace99994f0584994cc3ace24",
-      "created_at": "2026-12-02T07:55:03.952Z"
+      "content_hash": "33ed85e91ae9b3e440a0c58c7acb83c120ef784980b42552d870dfe125cf5eb6",
+      "created_at": "2026-12-04T02:52:59.092Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -21368,8 +21370,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "3224ac020106c34efdda6de99d58e963891336dbb25c3e5ecd1793279cdb51d4",
-      "created_at": "2026-12-03T05:45:05.969Z"
+      "content_hash": "1657153c1890ed86c397752179882d5d21cfd8e11223ab474391a43fc80fbb46",
+      "created_at": "2026-12-04T02:53:21.685Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -26040,8 +26042,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "9e2e1de8fe1538d3b3eea9da32e3756b467d1ce6bab18810e0f2c125e90d2629",
-      "created_at": "2026-11-29T05:54:33.895Z"
+      "content_hash": "6048c5ed1422b4df9beb571791021bb3f36495de32e69651baccb2e25b2d2535",
+      "created_at": "2026-12-04T02:53:19.186Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -56478,6 +56480,24 @@
       "repository": "hf-qwen-qwen4-35b-a3b-learnings",
       "content_hash": "773f9936dd6560efd8fa62ed22ac502ee81b0195a6df6c324a2e1df09fa5b470",
       "created_at": "2026-12-04T02:33:21.906Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: DylanVann/react-native-fast-image Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-technical-construction-intelligence-dylanvann-.md",
+      "repository": "DylanVann/react-native-fast-image",
+      "content_hash": "5a5d38e5285ae7e06c215f1c05ba781254d9885b7d4cd5c8835dd6caf595104a",
+      "created_at": "2026-12-04T02:53:08.071Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: dylanvann-react-native-fast-image-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-learnings-technical-construction-intelligence-.md",
+      "repository": "dylanvann-react-native-fast-image-learnings",
+      "content_hash": "85beb7146020eae889ad50f980839a4b44bb6015390645100859f757de391336",
+      "created_at": "2026-12-04T02:53:20.261Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:43:20.282Z",
+  "last_updated": "2026-12-04T02:53:21.402Z",
   "directives": [
     {
       "id": "CD-001",
@@ -104077,6 +104077,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8C1A0D-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-2HXC",
+      "directive_title": "verify.mts gives pod install 20 minutes [skip actions]",
+      "source_repo": "DylanVann/react-native-fast-image",
+      "source_commit": "fae02096",
+      "staged_file": "11_INBOX/candidate-directives/CD-2HXC-verify-mts-gives-pod-install-20-minutes-skip-actions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2NNB",
+      "directive_title": "guide macOS users through Keychain access failures",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "2561a92e",
+      "staged_file": "11_INBOX/candidate-directives/CD-2NNB-guide-macos-users-through-keychain-access-failures.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-2RCE",
+      "directive_title": "test: verify.mts gives pod install 20 minutes [skip actions]",
+      "source_repo": "dylanvann-react-native-fast-image-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RCE-test-verify-mts-gives-pod-install-20-minutes-skip-actions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2SFO",
+      "directive_title": "migration): guide macOS users through Keychain access failures",
+      "source_repo": "t8y2-dbx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2SFO-migration-guide-macos-users-through-keychain-access-failures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
     }
   ]
 }

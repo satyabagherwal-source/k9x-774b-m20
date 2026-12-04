@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T02:43:20.762Z",
-  "total_verified_learnings": 9209,
+  "last_updated": "2026-12-04T02:53:21.948Z",
+  "total_verified_learnings": 9210,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30134,
+  "total_items": 30144,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215026,8 +215026,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "07b09828",
-      "content_hash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
+      "source_version": "2561a92e",
+      "content_hash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215140,6 +215140,11 @@
           "number": 11924,
           "title": "block right-click activation and native context menu",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12158,
+          "title": "guide macOS users through Keychain access failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215147,7 +215152,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:44:55.805Z",
+      "verified_at": "2026-12-04T02:53:14.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215189,10 +215194,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "07b09828",
-      "content_hash": "cead2eff46c736148ad5e3124a743d01ac2289867b77744502120952d9e0f6e0",
+      "source_version": "2561a92e",
+      "content_hash": "714e367cbf560dc02c1284f712db995dd4bd89962c1a7dc70322c4b85c601700",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:44:56.860Z"
+      "persisted_at": "2026-12-04T02:53:15.549Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215201,10 +215206,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "07b09828",
-      "content_hash": "5d90ce2d182f70981d2768d3f5eb334a43d6b179c042fe7882a9fd1c24aa6592",
+      "source_version": "2561a92e",
+      "content_hash": "d09e767a626936a55fc6ff40356f54f771e5f8bfb464132b55381d4dd7c3a344",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:44:57.163Z"
+      "persisted_at": "2026-12-04T02:53:15.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -246338,13 +246343,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "329d3e1510d888efed1a98a710c11de9881fbaccace99994f0584994cc3ace24",
+      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
+      "content_hash": "33ed85e91ae9b3e440a0c58c7acb83c120ef784980b42552d870dfe125cf5eb6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:55:03.952Z"
+      "persisted_at": "2026-12-04T02:52:59.092Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -251812,9 +251817,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "3224ac020106c34efdda6de99d58e963891336dbb25c3e5ecd1793279cdb51d4",
+      "content_hash": "1657153c1890ed86c397752179882d5d21cfd8e11223ab474391a43fc80fbb46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:45:05.969Z"
+      "persisted_at": "2026-12-04T02:53:21.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -251824,9 +251829,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc5e43e7c47adf7fe1293eb0401e690855e2ff6883e1f8c1b5d0a879e3b146f4",
+      "content_hash": "d785df7e8f865ccb6de784a628d726fedd3e0451732778194d7e25831d61bb74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:45:06.266Z"
+      "persisted_at": "2026-12-04T02:53:21.948Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -271876,7 +271881,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
+      "content_hash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "promoted_rules": [],
@@ -271885,7 +271890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:54:21.639Z",
+      "verified_at": "2026-12-04T02:52:58.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272079,9 +272084,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e2e1de8fe1538d3b3eea9da32e3756b467d1ce6bab18810e0f2c125e90d2629",
+      "content_hash": "6048c5ed1422b4df9beb571791021bb3f36495de32e69651baccb2e25b2d2535",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T05:54:33.895Z"
+      "persisted_at": "2026-12-04T02:53:19.186Z"
     },
     "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue": {
       "item_id": "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue",
@@ -417350,6 +417355,151 @@
       "content_hash": "773f9936dd6560efd8fa62ed22ac502ee81b0195a6df6c324a2e1df09fa5b470",
       "domain_letter": "D",
       "persisted_at": "2026-12-04T02:33:21.906Z"
+    },
+    "learn-github-dylanvann-react-native-fast-image": {
+      "learning_id": "learn-github-dylanvann-react-native-fast-image",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "DylanVann/react-native-fast-image",
+      "repository": "DylanVann/react-native-fast-image",
+      "slug": "dylanvann-react-native-fast-image",
+      "platform": "github",
+      "source_url": "https://github.com/DylanVann/react-native-fast-image",
+      "source_version": "fae02096",
+      "content_hash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
+      "dossier_path": "07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12157,
+          "title": "verify.mts gives pod install 20 minutes [skip actions]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T02:53:07.069Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12157": {
+      "learning_id": "rule-12157",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12157,
+      "title": "verify.mts gives pod install 20 minutes [skip actions]",
+      "source_url": "https://github.com/DylanVann/react-native-fast-image",
+      "source_version": "fae02096",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T02:53:07.069Z"
+    },
+    "candidate_directive-verify-mts-gives-pod-install-20-minutes-skip-actions": {
+      "item_id": "candidate_directive-verify-mts-gives-pod-install-20-minutes-skip-actions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HXC-verify-mts-gives-pod-install-20-minutes-skip-actions.md",
+      "title": "verify.mts gives pod install 20 minutes [skip actions]",
+      "repository": "DylanVann/react-native-fast-image",
+      "source_version": "fae02096",
+      "content_hash": "0dc8dc0d5d79564173e6e3292ad32963118e13e82abf99f81bb1e5df179f4c45",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T02:53:07.777Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-technical-construction-intelligence-dylanvann-.md",
+      "title": "Technical Construction Intelligence: DylanVann/react-native-fast-image Core Invariants",
+      "repository": "DylanVann/react-native-fast-image",
+      "source_version": "fae02096",
+      "content_hash": "5a5d38e5285ae7e06c215f1c05ba781254d9885b7d4cd5c8835dd6caf595104a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T02:53:08.071Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-dylanvann-react-native-fast-im": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dylanvann-react-native-fast-im",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/dylanvann-react-native-fast-image-learnings-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for dylanvann-react-native-fast-image-learnings",
+      "repository": "dylanvann-react-native-fast-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2fc60eacb917c4a416edb07d9ccdbc1f77c533d3b8f3a9fd798a5a586f2bc3b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T02:53:20.579Z"
+    },
+    "rule-12158": {
+      "learning_id": "rule-12158",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12158,
+      "title": "guide macOS users through Keychain access failures",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "2561a92e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T02:53:14.484Z"
+    },
+    "candidate_directive-guide-macos-users-through-keychain-access-failures": {
+      "item_id": "candidate_directive-guide-macos-users-through-keychain-access-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2NNB-guide-macos-users-through-keychain-access-failures.md",
+      "title": "guide macOS users through Keychain access failures",
+      "repository": "t8y2/dbx",
+      "source_version": "2561a92e",
+      "content_hash": "4551c79db0ba91013781343da57be347df0ff2a143106500ca54fb1f21d107e7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T02:53:15.197Z"
+    },
+    "candidate_directive-test-verify-mts-gives-pod-install-20-minutes-skip-actions": {
+      "item_id": "candidate_directive-test-verify-mts-gives-pod-install-20-minutes-skip-actions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RCE-test-verify-mts-gives-pod-install-20-minutes-skip-actions.md",
+      "title": "test: verify.mts gives pod install 20 minutes [skip actions]",
+      "repository": "dylanvann-react-native-fast-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c8368d6af7fd5be7ea5ecdd5c6ed6d24d631a372861eb8364fa7387f04f8daf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T02:53:19.983Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-learnings-technical-construction-intelligence-.md",
+      "title": "Technical Construction Intelligence: dylanvann-react-native-fast-image-learnings Core Invariants",
+      "repository": "dylanvann-react-native-fast-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85beb7146020eae889ad50f980839a4b44bb6015390645100859f757de391336",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T02:53:20.261Z"
+    },
+    "candidate_directive-migration-guide-macos-users-through-keychain-access-failures": {
+      "item_id": "candidate_directive-migration-guide-macos-users-through-keychain-access-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2SFO-migration-guide-macos-users-through-keychain-access-failures.md",
+      "title": "migration): guide macOS users through Keychain access failures",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1993e5f9f9c1e335ecb07b8f07fbebba8a0292d2878d470740586c184451b4e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T02:53:21.402Z"
     }
   },
   "ai-builder-brain": {

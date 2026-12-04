@@ -15954,3 +15954,6 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `d54f14fc` | Multi-dimensional audit evidence | 2026-12-04T02:32:47.290Z |
 | `learn-dom-d-d09928d3` | `project://hf-qwen-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | 2026-12-04T02:33:21.459Z |
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-04T02:43:06.112Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-04T02:52:58.774Z |
+| `learn-github-dylanvann-react-native-fast-image` | `https://github.com/DylanVann/react-native-fast-image` | `fae02096` | Multi-dimensional audit evidence | 2026-12-04T02:53:07.445Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `2561a92e` | Multi-dimensional audit evidence | 2026-12-04T02:53:14.858Z |

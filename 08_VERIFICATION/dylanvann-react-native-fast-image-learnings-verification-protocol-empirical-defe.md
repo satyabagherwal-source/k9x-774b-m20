@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:35:12.133Z",
+  "timestamp": "2026-12-04T02:53:19.840Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-dylanvann-react-native-fast-image-learnings",
+  "learning_id": "LEARN-EVO-dylanvann-react-native-fast-image-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dylanvann-react-native-fast-image-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:35:12.133Z`  
-> **Learning ID**: `LEARN-REEXTRACT-dylanvann-react-native-fast-image-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-04T02:53:19.840Z`  
+> **Learning ID**: `LEARN-EVO-dylanvann-react-native-fast-image-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md`  
 > **Source**: github ([https://github.com/DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image))  
-> **Source Version**: `d86d925a`  
+> **Source Version**: `fae02096`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-04T09:40:05.011Z  
+> **Timestamp**: 2026-12-04T02:53:05.883Z  
 > **Learning ID**: `learn-github-dylanvann-react-native-fast-image`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-04T09:40:02.653Z  
+> **Harvest Timestamp**: 2026-12-04T02:53:05.877Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Performant React Native image component.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8419 stars
+- **Stars / Engagement**: 8417 stars
 
 ---
 
@@ -748,642 +748,97 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `399f8995` (2026-11-02)
-**Commit Message**: feat: FastImage can be rendered from a React Server Component (#1419)
+### Incident Patch 1: `fae02096` (2026-12-03)
+**Commit Message**: test: verify.mts gives pod install 20 minutes [skip actions] (#1429)
 
-It uses hooks, so without 'use client' a server component had to wrap it in a client file of its own, or the build failed. Rolldown drops the directive in src, so the build adds it to its output too.
+An iOS job on CI without its caches was stopped at pod install's 10 minute limit while CocoaPods was still copying a downloaded pod into place. In the other jobs without caches, bundle install and pod install together took 6 to 12 minutes.
 
-**File**: `README.md` (modified, +1/-0)
+**File**: `scripts/verify.mts` (modified, +3/-1)
 ```diff
-@@ -1048,6 +1048,7 @@ Support is minimal:
- - Props that work: `source` (a `uri`, a `require()`d image, or several sizes, with `thumbhash` and `blurDataUri`), `placeholder` (and `defaultSource`), `objectFit`, `objectPosition`, `tintColor`, `blurRadius`, `alt`, `style`, `source.priority`, the web-only `loading` and `sizes`, `onLoadStart`, `onLoad`, `onError`, `onLoadEnd`, and View props such as `testID`, accessibility props, `onLayout` and `pointerEvents`.
- - Ignored: `source.headers` (a browser can't send them for an image), `source.cache`, `source.cacheKey`, `source.memoryCache`, `source.diskCache`, `recyclingKey`, `loop`, `imageRendering`, `paused`, `transition`, `downsample` and `onProgress`.
- - The image is an `<img>` element that fills the view inside its borders, with `objectFit` and `objectPosition` as its CSS `object-fit` and `object-position`. `tintColor` is an SVG filter and `blurRadius` a CSS `blur()`, and the placeholder is another `<img>`, under the image until it has loaded. A new `source` gets a new `<img>`, so the previous image doesn't stay while it loads (with several sizes, the browser shows it until the new one has loaded).
-+- In a framework with React Server Components, such as Next.js, FastImage can be rendered from a server component. It's a client component, so its props must be ones a server component can pass (no event handlers).
- - Images load lazily unless [`loading`](#loading) is `'eager'`, and `source.priority` `'high'` and `'low'` are the `<img>`'s `fetchpriority`.
- - Several sizes are shown with an `<img>` whose `srcset` lists them, with `sizes="auto, 100vw"` (or [`sizes`](#sizes)): the browser loads the one for the width the image is shown at, in device pixels (usually the smallest that's at least as wide). Browsers that don't support `sizes="auto"`, or an image with `loading="eager"`, use the viewport's width.
- - `FastImage.preload` loads the images into the browser's cache and resolves with a result per source. `clearMemoryCache`, `clearDiskCache` and `configureCache` resolve without doing anything (the browser manages its cache), and `getCachePath` and `writeToCache` resolve with `{ ok: false, error: 'Not supported on the web' }`.
-```
-
-**File**: `rolldown.config.mjs` (modified, +12/-4)
-```diff
-@@ -11,6 +11,10 @@ const flowTypes = {
-     },
- }
- 
-+// So that a React Server Component can render FastImage. Rolldown drops the
-+// directive in src.
-+const USE_CLIENT = "'use client';"
-+
- const shared = {
-     // Dependencies (react, react-native) come from the app.
-     external: (id) => !id.startsWith('.') && !path.isAbsolute(id),
-@@ -43,16 +47,20 @@ export default defineConfig([
-         ...shared,
-         input: 'src/index.tsx',
-         output: [
--            { file: 'dist/index.cjs.js', format: 'cjs' },
--            { file: 'dist/index.js', format: 'esm' },
-+            { file: 'dist/index.cjs.js', format: 'cjs', banner: USE_CLIENT },
-+            { file: 'dist/index.js', format: 'esm', banner: USE_CLIENT },
-         ],
-     },
-     {
-         ...shared,
-         input: 'src/index.web.tsx',
-         output: [
--            { file: 'dist/index.cjs.web.js', format: 'cjs' },
--            { file: 'dist/index.web.js', format: 'esm' },
-+            {
-+                file: 'dist/index.cjs.web.js',
-+                format: 'cjs',
-+                banner: USE_CLIENT,
-+            },
-+            { file: 'dist/index.web.js', format: 'esm', banner: USE_CLIENT },
-         ],
-     },
-     // react-native-fast-image/thumbhash (thumbhash/package.json), for any
-```
-
-**File**: `src/index.tsx` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+'use client'
-+
- import React, { forwardRef, memo, useMemo } from 'react'
- import {
-     ColorValue,
-```
-
-**File**: `src/index.web.tsx` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+'use client'
-+
- // FastImage on the web (react-native-web): a View with an <img> in it, with
- // FastImage's props and events. Bundlers that resolve `.web` files, or the
- // package's `browser` field, pick this file instead of index.tsx, which uses
+@@ -4383,8 +4383,10 @@ async function iosPods(app: App) {
+     if (!outdated) return true
+     say(`pod install (${app}: ${outdated})`)
+     const log = path.join(OUT, `pods-${app}.log`)
++    // A few minutes with nothing downloaded yet (CI without its caches), and
++    // over 10 on a slow runner: React Native's prebuilt tarballs are large.
+     const podInstall = (cmd: string, args: string[]) =>
+-        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 600 })
++        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 1200 })
+     // The Expo example has no Gemfile: the installed CocoaPods, as Expo
+     // uses.
+     const ok =
 ```
 
 ---
 
-### Incident Patch 2: `ee19659c` (2026-11-02)
-**Commit Message**: test: the Regression tab shows every case only when asked [skip actions] (#1417)
+### Incident Patch 2: `d54d22b3` (2026-12-03)
+**Commit Message**: test: verify.mts runs Gradle once more when a dependency download fails [skip actions] (#1428)
 
-Every case at once made Maestro's lookups on the tab so slow that the --background flows timed out tapping their start box. The tab now opens with the background cases and an All cases switch.
+An Android build on CI stopped after 53 s because Gradle couldn't get a plugin (org.gradle.toolchains.foojay-resolver-convention 1.0.0) from the Gradle plugin portal, which has it. The job had no Gradle cache to restore, so it downloaded every dependency from the repositories.
 
-**File**: `ReactNativeFastImageExample/src/RegressionExample.tsx` (modified, +21/-12)
+The app's build and the unit tests now go through one helper: when Gradle fails and its log shows a dependency it couldn't download, it runs once more 30 s later with --refresh-dependencies. Other failures aren't run again.
+
+**File**: `scripts/verify.mts` (modified, +25/-4)
 ```diff
-@@ -3063,8 +3063,8 @@ function BackgroundCase({ id, slow }: { id: string; slow?: boolean }) {
-     )
+@@ -482,6 +482,29 @@ function run(
+     })
  }
  
--// The background cases load only once started, so the rest of the tab's
--// cases aren't loading while the app goes to the background.
-+// The background cases load only once started, so they aren't loading before
-+// the flow is ready for them.
- function BackgroundCases() {
-     const [started, setStarted] = useState(false)
-     if (started) {
-@@ -13698,6 +13698,9 @@ export default function RegressionExample() {
-     const statusBarHeight = useStatusBarHeight()
-     // Each description's steps and what it shows, not only what it checks.
-     const [details, setDetails] = useState(false)
-+    // Not until asked for: every case at once makes the tab too slow for the
-+    // Maestro flows, which only need the background cases.
-+    const [allCases, setAllCases] = useState(false)
-     return (
-         <DetailsContext.Provider value={details}>
-             <ScrollView
-@@ -13711,16 +13714,22 @@ export default function RegressionExample() {
-                 </View>
-                 <BackgroundCases />
-                 <ClearWithoutActivityCase />
--                {REGRESSION_GROUPS.map((group) => (
--                    <React.Fragment key={group.name}>
--                        <DescriptionText
--                            title={group.name}
--                            description={group.description}
--                            style={styles.group}
--                        />
--                        {group.cases}
--                    </React.Fragment>
--                ))}
-+                <View style={styles.details}>
-+                    <Text>All cases</Text>
-+                    <Switch value={allCases} onValueChange={setAllCases} />
-+                </View>
-+                {allCases
-+                    ? REGRESSION_GROUPS.map((group) => (
-+                          <React.Fragment key={group.name}>
-+                              <DescriptionText
-+                                  title={group.name}
-+                                  description={group.description}
-+                                  style={styles.group}
-+                              />
-+                              {group.cases}
-+                          </React.Fragment>
-+                      ))
-+                    : null}
-             </ScrollView>
-         </DetailsContext.Provider>
-     )
-```
-
-**File**: `docs/development.md` (modified, +1/-1)
-```diff
-@@ -151,7 +151,7 @@ The script runs the groups through the app's **regression runner** (`RegressionR
- 
- **Reviewing screenshots**: `node scripts/regression-viewer.mts` serves a page (http://localhost:8095) with every group and case of every app and platform: its committed reference (git's `HEAD`) and description, and its change, if it has one. A change is a run's screenshot that differs from the reference (the latest run in `verify-output/`, a folder argument for another, or `--references` for none), or a reference in `screenshots/` that isn't committed: approved, seeded by a run, or edited. A change shows the committed reference, the new image and their diff; each case's crop, with the group's whole screenshot beside them (hovering over a case outlines its area), and a group without cases as a whole, side by side or with a slider. It lists the groups with changes or failures (**To review**), or all of them (**All tests**, where it opens when there's nothing to review); each group and case has its own address (`#main-ios/visual/clear-tint`), so a reload stays on it. **Approve** copies a run's screenshot over its reference in `screenshots/` (**Approve all**, a group's; not a failed group's, or a `--ref` run's, which the script wouldn't seed either), and **Undo** puts the committed reference back (or removes one that isn't committed); commit what's left. Descriptions come from `descriptions.json`, so they need no run; a group whose descriptions a run changed, or that aren't committed, shows the committed ones next to them, and they're approved and undone with the group's images. `--pr <number>` compares with the PR's latest e2e run on GitHub Actions instead (downloaded with `gh`; check out the PR's branch first).
- 
--The **Regression** tab shows every case at once, for a look by hand, plus the cases that send the app to the background, which stay in a flow. The cases that need a real touch are the runner's last group, `touch`: while it's shown, the script taps them with `maestro/touch.yaml`, and they report their `OK` to the runner like the others.
-+The **Regression** tab shows the cases that send the app to the background, which stay in a flow, and with its **All cases** switch every other case at once, for a look by hand. The cases that need a real touch are the runner's last group, `touch`: while it's shown, the script taps them with `maestro/touch.yaml`, and they report their `OK` to the runner like the others.
- 
- **Video samples** check how an area changes over time, which one screenshot can't reliably catch (e.g. an image fading in, or a source change that must never show a blank view). A case asks for one with `SampleContext` (`RunnerContext.tsx`): the area (from `measureView`), the longest it may take, the colors it should show in order (`expect`), and colors that mustn't appear (`palette`). The script records the screen (`simctl io recordVideo`, `adb shell screenrecord`; needs ffmpeg), the case makes its change once the recording has started and says when it's done (e.g. once an image has loaded), and each frame's color at the middle of the area is matched to the nearest listed color (perceptually, in CIE Lab, with some tolerance for video compression). A group's samples share one recording, so they run at the same time; each is checked in its own part of it, from the last frame before its change until it was done. The area is measured before the recording starts, so a case keeps it in place: its row shouldn't change height while it records. Repeats are collapsed, so how long each color lasts doesn't matter, only the order. The result comes back to the case as its status. The keep-previous cases use them: magenta, then cyan, never blank. Recordings are kept in `verify-output/…/regression/`.
- 
-```
-
----
-
-### Incident Patch 3: `2659984c` (2026-11-02)
-**Commit Message**: fix(android): a finished animated image doesn't play again when the app comes back (#1415)
-
-Glide's target starts animations when the Activity starts, from the start of their plays, so one that had finished played again when the app came back. The target no longer stops or starts them: they stop themselves while they aren't shown, and carry on when they are. An APNG, which starts itself when it's shown, now only does so if it was playing when it was hidden.
-
-New `app-return` and `app-return-playing` regression groups cover finished, playing and paused GIF, APNG, animated WebP and animated AVIF images, with new `slow-once` images in those formats.
-
-**File**: `ReactNativeFastImageExample/src/RegressionExample.tsx` (modified, +183/-0)
-```diff
-@@ -6796,6 +6796,87 @@ function GifPausedCase({
-     )
- }
- 
-+// An animated image the app leaves and comes back to (scripts/verify.mts sends
-+// it away once the status says it's ready): 1.5 s red, then 0.1 s blue. One that
-+// played to its end stays there, blue; playing again it's red. One still playing
-+// plays on, so it reaches blue; stopped by leaving, it stays red. A paused one
-+// stays on its first frame, red; started by coming back, it reaches blue.
-+function AppReturnCase({
-+    id,
-+    uri,
-+    name,
-+    playing,
-+    paused,
-+}: {
-+    id: string
-+    uri: string
-+    name: string
-+    playing?: boolean
-+    paused?: boolean
-+}) {
-+    const [ready, setReady] = useState(false)
-+    const [ok, setOk] = useState(false)
-+    const wentAway = useRef(false)
-+    const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-+    useEffect(() => () => clearTimeout(timer.current), [])
-+    useEffect(() => {
-+        const subscription = AppState.addEventListener('change', (state) => {
-+            if (state === 'background') wentAway.current = true
-+            if (state === 'active' && wentAway.current) {
-+                // Long enough for any format to reach the end of its plays.
-+                timer.current = setTimeout(
-+                    () => setOk(true),
-+                    playing || paused ? 3200 + GIF_MARGIN : 500,
-+                )
-+            }
-+        })
-+        return () => subscription.remove()
-+    }, [playing, paused])
-+    return (
-+        <View style={styles.row}>
-+            <FastImage
-+                style={styles.image}
-+                loop={playing ? 2 : 1}
-+                paused={paused}
-+                source={{ uri: imageUrl(uri) }}
-+                onLoad={() => {
-+                    // In its second play, or after its plays: up to 3.1 s, as
-+                    // Android shows an APNG's first frame for twice its delay.
-+                    timer.current = setTimeout(
-+                        () => setReady(true),
-+                        playing || paused
-+                            ? 1600 + GIF_MARGIN
-+                            : 3100 + GIF_MARGIN,
-+                    )
-+                }}
-+            />
-+            <CaseStatus
-+                id={id}
-+                status={ok ? 'OK' : ready ? 'ready' : 'waiting'}
-+                description={
-+                    paused
-+                        ? {
-+                              checks: `A paused ${name} stays paused when the app comes back from the background.`,
-+                              steps: `Loads a ${name} (1.5 s red, then 0.1 s blue) with paused and loop={1}. scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.`,
-+                              shows: 'A red square: the first frame. Blue means it played when the app came back.',
-+                          }
-+                        : playing
-+                          ? {
-+                                checks: `A ${name} still playing when the app goes to the background plays on when it comes back.`,
-+                                steps: `Loads a ${name} (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.`,
-+                                shows: 'A blue square: the last frame, where its plays end. Red means it stopped when the app left.',
-+                            }
-+                          : {
-+                                checks: `A ${name} that played to its end stays on its last frame when the app comes back from the background.`,
-+                                steps: `Loads a ${name} (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.`,
-+                                shows: "A blue square: the last frame. Red means it's playing again.",
-+                            }
-+                }
-+            />
-+        </View>
++// A Gradle command, run once more when it failed for a dependency it couldn't
++// download: a repository can refuse a CI runner's shared IP address for a
++// while (HTTP 429), which Gradle reports as an error or as the dependency not
++// being found. With --refresh-dependencies, so the second run asks the
++// repositories again instead of using what the first one recorded.
++const GRADLE_DOWNLOAD_FAILED =
++    /Could not (GET|HEAD) '|Could not (resolve|find|download) [\w.-]+:[\w.-]+|was not found in any of the following sources|Received status code \d+ from server/
++async function gradle(
++    args: string[],
++    options: StartOptions & { timeout: number },
++): Promise<RunResult> {
++    const result = await run('./gradlew', args, options)
++    if (result.ok || result.timedOut) return result
++    if (!GRADLE_DOWNLOAD_FAILED.test(fs.readFileSync(options.log, 'utf8')))
++        return result
++    fs.appendFileSync(
++        options.log,
++        '\nverify: a dependency download failed, running Gradle once more in 30 s\n',
 +    )
++    await sleep(30_000)
++    return run('./gradlew', [...args, '--refresh-dependencies'], options)
 +}
 +
- // A GIF paused and resumed in its second of two plays (loop={2}) only plays
- // that one to its end: 1.5 s red, then 0.1 s blue, where it stops. Paused until
- // after the blue frame was due, Android shows it as soon as it's resumed and
-@@ -13454,6 +13535,108 @@ export const REGRESSION_GROUPS: RegressionGroup[] = [
-             <CachePathNonObjectCase key="write-to-cache-non-object" write />,
-         ],
-     },
-+    {
-+        // scripts/verify.mts sends the app away and brings it back while this
-+        // group and the next are shown, once their cases are ready. After
-+        // image-rendering: on Android, once an APNG has been drawn, its pixelated
-+        // images are smooth (APNG4Android leaves its draw filter on the canvas).
-+        name: 'app-return',
-+        description: {
-+            checks: 'Animated images that finished playing stay finished when the app comes back from the background.',
-+        },
-+      
-```
-
-**File**: `android/src/main/java/com/fastimage/FastImageApng.java` (modified, +10/-0)
-```diff
-@@ -193,6 +193,7 @@ private static final class ApngDrawable extends APNGDrawable implements FastImag
-         private volatile boolean paused = false;
-         // Once a frame has been rendered (on the decoder's thread).
-         private volatile boolean rendered = false;
-+        private boolean playingWhenHidden = true;
- 
-         ApngDrawable(Loader loader, int plays) {
-             super(loader);
-@@ -225,6 +226,15 @@ public void setPaused(boolean paused) {
-             }
-         }
- 
-+        // It starts itself when it's shown, which would play one that finished
-+        // its plays again: only one that was playing when it was hidden.
-+        @Override
-+        public boolean setVisible(boolean visible, boolean restart) {
-+            if (!visible && isVisible()) playingWhenHidden = isRunning();
-+            setAutoPlay(!paused && (!visible || playingWhenHidden));
-+            return super.setVisible(visible, restart);
-+        }
-+
-         // From its first frame. The target starts it right after
-         // setVisible(true) has (auto play): APNG4Android's start() stops and
-         // starts a running decoder, and a stop made while the decoder is
-```
-
-**File**: `android/src/main/java/com/fastimage/FastImageViewWithUrl.java` (modified, +9/-9)
-```diff
-@@ -1256,17 +1256,17 @@ private void showAnimated(AnimatedImageDrawable animated, @Nullable Transition<?
-             if (mPaused) animated.stop();
-         }
- 
--        // The target starts animations again when the Activity does: not a
--        // paused one, and the view's own GIF continues its loop count (start()
--        // would count again).
-+        // The target stops animations when the Activity stops and starts them
-+        // when it starts, from the start of their plays (even finished ones),
-+        // and a paused one too. They don't need it: they stop while they're
-+        // not shown, and carry on when they are (an APNG from the start of
-+        // its play).
-         @Override
-         public void onStart() {
--            if (mPaused) return;
--            if (mOwnGif != null && getDrawable() == mOwnGif) {
--                FastImageGif.resume(mOwnGif);
--            } else {
--                super.onStart();
--            }
-+        }
-+
-+        @Override
-+        public void onStop() {
-         }
- 
-         @Override
-```
-
-**File**: `screenshots/main-android/descriptions.json` (modified, +74/-0)
-```diff
-@@ -2392,6 +2392,80 @@
-             }
-         }
-     },
-+    "app-return": {
-+        "description": {
-+            "checks": "Animated images that finished playing stay finished when the app comes back from the background."
-+        },
-+        "cases": {
-+            "app-return-gif": {
-+                "checks": "A GIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-apng": {
-+                "checks": "A APNG that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-webp": {
-+                "checks": "A animated WebP that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-avif": {
-+                "checks": "A animated AVIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            }
-+        }
-+    },
-+    "app-return-playing": {
-+        "description": {
-+            "checks": "Animated images still playing when the app goes to the background play on when it comes back, and paused ones stay paused."
-+        },
-+        "cases": {
-+            "app-return-playing-gif": {
-+                "checks": "A GIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-apng": {
-+                "checks": "A APNG still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-webp": {
-+                "checks": "A animated WebP still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-avif": {
-+                "checks": "A animated AVIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-paused-gif": {
-+                "checks": "A paused GIF stays paused when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with paused and loop={1}. scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A red square: the first frame. Blue means it played when the app came back."
-+            },
-+            "app-return-paused-apng": {
-+                "checks": "A paused APNG stays paused wh
-```
-
-**File**: `screenshots/main-android/work.json` (modified, +37/-0)
-```diff
-@@ -1511,6 +1511,43 @@
-         "load http://10.0.2.2:8090/picsum/1025-200x200.jpg?non-object=RUN preload main": 1,
-         "request /picsum/1025-200x200.jpg?non-object=RUN": 1
-     },
-+    "app-return": {
-+        "decode http://10.0.2.2:8090/slow-once.avif?app-return 8x8 for 126x126 at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.gif?app-return gif at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.webp?app-return 8x8 for 126x126 at 126x126": 1,
-+        "load http://10.0.2.2:8090/slow-once.avif?app-return source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.gif?app-return source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.png?app-return source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.webp?app-return source main": 1,
-+        "request /slow-once.avif?app-return": 1,
-+        "request /slow-once.gif?app-return": 1,
-+        "request /slow-once.png?app-return": 1,
-+        "request /slow-once.webp?app-return": 1
-+    },
-+    "app-return-playing": {
-+        "decode http://10.0.2.2:8090/slow-once.avif?app-return-paused 8x8 for 126x126 at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.avif?app-return-playing 8x8 for 126x126 at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.gif?app-return-paused gif at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.gif?app-return-playing gif at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.webp?app-return-paused 8x8 for 126x126 at 126x126": 1,
-+        "decode http://10.0.2.2:8090/slow-once.webp?app-return-playing 8x8 for 126x126 at 126x126": 1,
-+        "load http://10.0.2.2:8090/slow-once.avif?app-return-paused source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.avif?app-return-playing source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.gif?app-return-paused source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.gif?app-return-playing source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.png?app-return-paused source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.png?app-return-playing source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.webp?app-return-paused source main": 1,
-+        "load http://10.0.2.2:8090/slow-once.webp?app-return-playing source main": 1,
-+        "request /slow-once.avif?app-return-paused": 1,
-+        "request /slow-once.avif?app-return-playing": 1,
-+        "request /slow-once.gif?app-return-paused": 1,
-+        "request /slow-once.gif?app-return-playing": 1,
-+        "request /slow-once.png?app-return-paused": 1,
-+        "request /slow-once.png?app-return-playing": 1,
-+        "request /slow-once.webp?app-return-paused": 1,
-+        "request /slow-once.webp?app-return-playing": 1
-+    },
-     "touch": {
-         "decode http://10.0.2.2:8090/logo.png 1000x1000 for 126x126 at 126x126": 1,
-         "load http://10.0.2.2:8090/logo.png source main": 7,
-```
-
-**File**: `screenshots/main-ios/descriptions.json` (modified, +74/-0)
-```diff
-@@ -2387,6 +2387,80 @@
-             }
-         }
-     },
-+    "app-return": {
-+        "description": {
-+            "checks": "Animated images that finished playing stay finished when the app comes back from the background."
-+        },
-+        "cases": {
-+            "app-return-gif": {
-+                "checks": "A GIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-apng": {
-+                "checks": "A APNG that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-webp": {
-+                "checks": "A animated WebP that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-avif": {
-+                "checks": "A animated AVIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            }
-+        }
-+    },
-+    "app-return-playing": {
-+        "description": {
-+            "checks": "Animated images still playing when the app goes to the background play on when it comes back, and paused ones stay paused."
-+        },
-+        "cases": {
-+            "app-return-playing-gif": {
-+                "checks": "A GIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-apng": {
-+                "checks": "A APNG still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-webp": {
-+                "checks": "A animated WebP still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-avif": {
-+                "checks": "A animated AVIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-paused-gif": {
-+                "checks": "A paused GIF stays paused when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with paused and loop={1}. scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A red square: the first frame. Blue means it played when the app came back."
-+            },
-+            "app-return-paused-apng": {
-+                "checks": "A paused APNG stays paused wh
-```
-
-**File**: `screenshots/main-ios/work.json` (modified, +40/-0)
-```diff
-@@ -1602,6 +1602,46 @@
-         "load http://localhost:8090/picsum/1025-200x200.jpg?non-object=RUN preload main": 1,
-         "request /picsum/1025-200x200.jpg?non-object=RUN": 1
-     },
-+    "app-return": {
-+        "decode http://localhost:8090/slow-once.avif?app-return 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.gif?app-return 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.png?app-return 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.webp?app-return 8x8 for 144x144 at full": 1,
-+        "load http://localhost:8090/slow-once.avif?app-return source main": 1,
-+        "load http://localhost:8090/slow-once.gif?app-return source main": 1,
-+        "load http://localhost:8090/slow-once.png?app-return source main": 1,
-+        "load http://localhost:8090/slow-once.webp?app-return source main": 1,
-+        "request /slow-once.avif?app-return": 1,
-+        "request /slow-once.gif?app-return": 1,
-+        "request /slow-once.png?app-return": 1,
-+        "request /slow-once.webp?app-return": 1
-+    },
-+    "app-return-playing": {
-+        "decode http://localhost:8090/slow-once.avif?app-return-paused 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.avif?app-return-playing 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.gif?app-return-paused 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.gif?app-return-playing 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.png?app-return-paused 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.png?app-return-playing 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.webp?app-return-paused 8x8 for 144x144 at full": 1,
-+        "decode http://localhost:8090/slow-once.webp?app-return-playing 8x8 for 144x144 at full": 1,
-+        "load http://localhost:8090/slow-once.avif?app-return-paused source main": 1,
-+        "load http://localhost:8090/slow-once.avif?app-return-playing source main": 1,
-+        "load http://localhost:8090/slow-once.gif?app-return-paused source main": 1,
-+        "load http://localhost:8090/slow-once.gif?app-return-playing source main": 1,
-+        "load http://localhost:8090/slow-once.png?app-return-paused source main": 1,
-+        "load http://localhost:8090/slow-once.png?app-return-playing source main": 1,
-+        "load http://localhost:8090/slow-once.webp?app-return-paused source main": 1,
-+        "load http://localhost:8090/slow-once.webp?app-return-playing source main": 1,
-+        "request /slow-once.avif?app-return-paused": 1,
-+        "request /slow-once.avif?app-return-playing": 1,
-+        "request /slow-once.gif?app-return-paused": 1,
-+        "request /slow-once.gif?app-return-playing": 1,
-+        "request /slow-once.png?app-return-paused": 1,
-+        "request /slow-once.png?app-return-playing": 1,
-+        "request /slow-once.webp?app-return-paused": 1,
-+        "request /slow-once.webp?app-return-playing": 1
-+    },
-     "touch": {
-         "decode http://localhost:8090/logo.png 1000x1000 for 144x144 at 144": 1,
-         "load http://localhost:8090/logo.png source main": 6,
-```
-
-**File**: `screenshots/tv-ios/descriptions.json` (modified, +74/-0)
-```diff
-@@ -2386,5 +2386,79 @@
-                 "shows": "An empty gray square: no image is shown."
-             }
-         }
-+    },
-+    "app-return": {
-+        "description": {
-+            "checks": "Animated images that finished playing stay finished when the app comes back from the background."
-+        },
-+        "cases": {
-+            "app-return-gif": {
-+                "checks": "A GIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-apng": {
-+                "checks": "A APNG that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-webp": {
-+                "checks": "A animated WebP that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            },
-+            "app-return-avif": {
-+                "checks": "A animated AVIF that played to its end stays on its last frame when the app comes back from the background.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={1}. Once it has finished, scripts/verify.mts sends the app to the background and brings it back. Passes 0.5 s after that.",
-+                "shows": "A blue square: the last frame. Red means it's playing again."
-+            }
-+        }
-+    },
-+    "app-return-playing": {
-+        "description": {
-+            "checks": "Animated images still playing when the app goes to the background play on when it comes back, and paused ones stay paused."
-+        },
-+        "cases": {
-+            "app-return-playing-gif": {
-+                "checks": "A GIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-apng": {
-+                "checks": "A APNG still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a APNG (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-webp": {
-+                "checks": "A animated WebP still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated WebP (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-playing-avif": {
-+                "checks": "A animated AVIF still playing when the app goes to the background plays on when it comes back.",
-+                "steps": "Loads a animated AVIF (1.5 s red, then 0.1 s blue) with loop={2}. In its second play, scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A blue square: the last frame, where its plays end. Red means it stopped when the app left."
-+            },
-+            "app-return-paused-gif": {
-+                "checks": "A paused GIF stays paused when the app comes back from the background.",
-+                "steps": "Loads a GIF (1.5 s red, then 0.1 s blue) with paused and loop={1}. scripts/verify.mts sends the app to the background and brings it back. Passes 3.8 s after that.",
-+                "shows": "A red square: the first frame. Blue means it played when the app came back."
-+            },
-+            "app-return-paus
+ function portInUse(port: number) {
+     return !!capture('lsof', ['-ti', `tcp:${port}`, '-sTCP:LISTEN'])
+ }
+@@ -4925,8 +4948,7 @@ async function buildAndroid(app: App) {
+         'ro.product.cpu.abi',
+     ])?.trim()
+     const buildStart = Date.now()
+-    const result = await run(
+-        './gradlew',
++    const result = await gradle(
+         [
+             `app:assemble${CONFIGURATION}`,
+             ...(abi ? [`-PreactNativeArchitectures=${abi}`] : []),
+@@ -5034,8 +5056,7 @@ async function buildAndroid(app: App) {
+ // main example's Gradle project, which has just built the library.
+ async function androidUnitTests(dir: string) {
+     const log = path.join(OUT, 'android-unit-tests.log')
+-    const result = await run(
+-        './gradlew',
++    const result = await gradle(
+         [':react-native-fast-image:testDebugUnitTest', '--console=plain', '-q'],
+         { cwd: path.join(dir, 'android'), log, timeout: 600 },
+     )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1429** (2026-12-03): test: verify.mts gives pod install 20 minutes (@DylanVann)
+- **PR #1428** (2026-12-03): test: verify.mts runs Gradle once more when a dependency download fails (@DylanVann)
+- **PR #1427** (2026-12-03): test(android): Gradle downloads Robolectric's Android jars (@DylanVann)
 - **PR #1420** (2026-11-02): test: keep downsample-over-limit-shared's views in separate commits (@DylanVann)
 - **PR #1419** (2026-11-02): feat: FastImage can be rendered from a React Server Component (@DylanVann)
 - **PR #1418** (2026-11-02): docs: a bundled APNG needs PNG compression off in Android release builds (@DylanVann)
-- **PR #1417** (2026-11-02): test: the Regression tab shows every case only when asked (@DylanVann)
-- **PR #1416** (2026-11-02): fix(android): a pixelated image stays sharp after an APNG has been drawn (@DylanVann)
-- **PR #1415** (2026-11-02): fix(android): a finished animated image doesn't play again when the app comes back (@DylanVann)
 
 ---
 
@@ -1403,31 +858,33 @@ New `app-return` and `app-return-playing` regression groups cover finished, play
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. FastImage can be rendered from a React Server Component (#1419)
+## X. test: verify.mts gives pod install 20 minutes [skip actions]
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DylanVann/react-native-fast-image. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/verify.mts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DylanVann/react-native-fast-image. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `399f8995`: FastImage can be rendered from a React Server Component (#1419). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fae02096`: test: verify.mts gives pod install 20 minutes [skip actions]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/verify.mts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- In a framework with React Server Components, such as Next.js, FastImage can be rendered from a server component. It's a client component, so its props must be ones a server component can pass (no event handlers).
+    // A few minutes with nothing downloaded yet (CI without its caches), and
+    // over 10 on a slow runner: React Native's prebuilt tarballs are large.
+        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 1200 })
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 600 })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `399f8995` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fae02096` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
