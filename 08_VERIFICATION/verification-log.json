@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-LPLY",
-    "timestamp": "2026-12-02T23:08:27.238Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-YI1T",
-    "timestamp": "2026-12-02T23:18:23.969Z",
-    "repository": "joreilly/Confetti",
-    "learningId": "learn-github-joreilly-confetti",
-    "contentHash": "b11091615d577bfd114dd405733273ca17095dc1dff3e9bf21d17508f2fd1dbe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-YKQ9",
     "timestamp": "2026-12-02T23:18:27.441Z",
     "repository": "envoyproxy/envoy",
@@ -7492,6 +7462,36 @@
     "contentHash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-T5G2",
+    "timestamp": "2026-12-04T08:21:47.090Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZBY1",
+    "timestamp": "2026-12-04T08:26:35.449Z",
+    "repository": "Zyphra/ZONOS3-Mini",
+    "learningId": "learn-huggingface-zyphra-zonos3-mini",
+    "contentHash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

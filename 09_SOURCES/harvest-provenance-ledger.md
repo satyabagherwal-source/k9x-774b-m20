@@ -16038,3 +16038,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-04T07:59:48.826Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `694671fb` | Multi-dimensional audit evidence | 2026-12-04T07:59:51.312Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `8290ffe6` | Multi-dimensional audit evidence | 2026-12-04T07:59:59.379Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `0e489fb0` | Multi-dimensional audit evidence | 2026-12-04T08:21:47.095Z |
+| `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-04T08:26:35.453Z |

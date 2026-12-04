@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T15:21:05.657Z",
+  "timestamp": "2026-12-04T08:26:38.768Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-zyphra-zonos3-mini-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-zyphra-zonos3-mini-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T15:21:05.657Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T08:26:38.768Z`  
 > **Learning ID**: `LEARN-EVO-hf-zyphra-zonos3-mini-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-zyphra-zo`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T15:20:52.931Z  
+> **Timestamp**: 2026-12-04T08:26:34.812Z  
 > **Learning ID**: `learn-huggingface-zyphra-zonos3-mini`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Zyphra/ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:20:52.796Z  
+> **Harvest Timestamp**: 2026-12-04T08:21:27.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 238891 downloads | 683 likes
+- **Stars / Engagement**: 286488 downloads | 477 likes
 
 ---
 

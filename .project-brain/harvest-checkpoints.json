@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T07:59:59.388Z",
+  "last_updated": "2026-12-04T08:26:35.462Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
-      "verified_at": "2026-12-03T11:49:09.899Z",
+      "content_hash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
+      "verified_at": "2026-12-04T08:21:47.103Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:49:09.899Z"
+      "last_updated": "2026-12-04T08:21:47.103Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -18621,14 +18621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-mini",
-      "content_hash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
-      "verified_at": "2026-11-29T15:20:53.726Z",
+      "content_hash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
+      "verified_at": "2026-12-04T08:26:35.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T15:20:53.726Z"
+      "last_updated": "2026-12-04T08:26:35.461Z"
     },
     "unovue/reka-ui": {
       "repository": "unovue/reka-ui",

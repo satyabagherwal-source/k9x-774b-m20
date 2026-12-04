@@ -16005,3 +16005,5 @@
 | `CYCLE-20261204-0W9G` | `2026-12-04T07:59:48.820Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`da78a9e3...`) |
 | `CYCLE-20261204-0Y6I` | `2026-12-04T07:59:51.306Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12196` | Yes (`de8494fe...`) |
 | `CYCLE-20261204-14EL` | `2026-12-04T07:59:59.373Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12197` | Yes (`b1de710a...`) |
+| `CYCLE-20261204-T5G2` | `2026-12-04T08:21:47.090Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12198` | Yes (`5dae6ecc...`) |
+| `CYCLE-20261204-ZBY1` | `2026-12-04T08:26:35.449Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`ac638935...`) |

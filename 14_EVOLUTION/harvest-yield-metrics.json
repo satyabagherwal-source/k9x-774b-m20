@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:59:59.384Z",
-  "total_cycles_completed": 15169,
-  "total_learnings_persisted": 15169,
-  "total_rules_promoted": 13219,
+  "last_updated": "2026-12-04T08:26:35.459Z",
+  "total_cycles_completed": 15171,
+  "total_learnings_persisted": 15171,
+  "total_rules_promoted": 13220,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:41:57.576Z",
-      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:52:03.522Z",
-      "repository": "HuggingFaceBio/Carbon-X",
-      "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:52:12.788Z",
       "repository": "zulip/zulip",
@@ -1403,6 +1389,20 @@
       "repository": "aws/aws-cdk",
       "learningId": "learn-github-aws-aws-cdk",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T08:21:47.100Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T08:26:35.459Z",
+      "repository": "Zyphra/ZONOS3-Mini",
+      "learningId": "learn-huggingface-zyphra-zonos3-mini",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

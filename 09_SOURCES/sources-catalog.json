@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "778b2739",
+    "sourceVersion": "0e489fb0",
     "license": "Apache-2.0",
-    "contentHash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
-    "lastHarvestedAt": "2026-12-03T11:49:09.889Z",
+    "contentHash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
+    "lastHarvestedAt": "2026-12-04T08:21:47.095Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -12375,8 +12375,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
     "sourceVersion": "hf-zyphra-zonos3-mini",
     "license": "Open-Source",
-    "contentHash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
-    "lastHarvestedAt": "2026-11-29T15:20:53.715Z",
+    "contentHash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
+    "lastHarvestedAt": "2026-12-04T08:26:35.453Z",
     "learningId": "learn-huggingface-zyphra-zonos3-mini"
   },
   "unovue-reka-ui": {

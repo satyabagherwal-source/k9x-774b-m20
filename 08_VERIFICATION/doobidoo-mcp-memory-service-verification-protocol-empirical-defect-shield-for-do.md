@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "778b2739",
+  "source_version": "0e489fb0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T11:49:10.285Z",
+  "timestamp": "2026-12-04T08:21:47.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `778b2739`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T11:49:10.285Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `0e489fb0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T08:21:47.369Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `778b2739`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `0e489fb0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:49:08.214Z  
+> **Harvest Timestamp**: 2026-12-04T08:21:41.619Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2180 stars
+- **Stars / Engagement**: 2183 stars
 
 ---
 
@@ -2912,11 +2912,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2163** (2026-12-03): **[Bug]: memory_bootstrap_profile declares a project_id parameter that nothing reads**
+  *Symptoms*: ### What happens  `memory_bootstrap_profile` declares a `project_id` parameter ("Optional project scope") in its input schema, at `src/mcp_memory_service/tools/registry.py` line 1350. Nothing reads it. `handle_get_bootstrap_profile` in `server_impl.py` takes `agent_ids`, `task_summary`, `max_tokens` and `budget_tokens` from the arguments and never looks at `project_id`, and the name does not occur anywhere else under `src/mcp_memory_service`.  ``` $ rg -n "project_id" src/mcp_memory_service src/mcp_memory_service/tools/registry.py:1350:                "project_id": { ```  So a caller who passes `project_id` gets the same profile as one who does not, with no warning. The README is honest about it ("profiles are not isolated by project"), the tool schema is not.  ### Expected  The schema should only offer what the handler honours.  ### Suggested fix  Remove `project_id` from the `memory_bootstrap_profile` schema and add a test that fails if the tool declares a property the handler does not read. Clients that still send the argument keep working, since the handler ignores unknown keys.  Real project scoping for bootstrap profiles would be a feature of its own and needs a decision on what identifies a project (a `proj:` tag, a store, something else). That is not part of this issue.  ### Notes for a first-time contributor  - Schema: `src/mcp_memory_service/tools/registry.py`, the `ToolDef` named `memory_bootstrap_profile`. - Handler: `handle_get_bootstrap_profile` in `src/mcp_memo
+
 - **Issue #2143** (2026-11-30): **Repeated oversized edits leave the previous edit's chunks in the store**
   *Symptoms*: ## What happens  On a backend without `update_memory_versioned`, a content edit that exceeds `max_content_length` goes through `_store_unversioned_split_replacement()` in `src/mcp_memory_service/web/api/memories.py`. When the original row survives as chunk 0, a second oversized edit of the same memory leaves the chunks of the first edit in the store. They stay live and searchable, with `chunk_index`, `total_chunks` and an `original_hash` that points at a full text which no longer exists.  Found while handling a review thread on #2129. The split path for edits arrived with that PR (merged as d1ead3b2), so this behaviour came in with it. Before it, on bef18ef5, an oversized edit was not split at all.  *Edited: this paragraph first said the behaviour was not caused by #2129. That was wrong, see the correction in the comments.*  ## Reproduction  Appended to `tests/web/api/test_memories_api.py` (it uses that module's `test_app` and `initialized_storage` fixtures):  ```python @pytest.mark.integration def test_orphan_repro(test_app, initialized_storage, monkeypatch):     from mcp_memory_service.storage.mixins.metadata import MetadataMixin      monkeypatch.delattr(MetadataMixin, "update_memory_versioned", raising=False)     target = test_app.post("/api/memories", json={"content": "target original"})     target_hash = target.json()["content_hash"]     monkeypatch.setattr(         type(initialized_storage), "max_content_length", property(lambda _self: 10)     )     chunks = ["target or
-
-- **Issue #2136** (2026-11-26): **Milvus: a purge between the two count reads reports tombstones as live memories**
-  *Symptoms*: Greptile raised this on #2133 after the merge: https://github.com/doobidoo/mcp-memory-service/pull/2133#discussion_r4702553083. It is right, and the code is on `main` as of 02f525cb.  ## What happens  `count_all_memories()`, `count_memories_by_tag()` and both figures in `get_stats()` compute a live total as  ``` count(*) over the filter  -  tombstones found by a later scan ```  These are two separate reads. If `purge_deleted()` removes the tombstones between them, the first number still contains them and the second no longer finds them, so deleted rows are reported as live. Two tombstones and no live row give a total of 2 next to an empty listing.  The window is small and the next call is correct again, but `memory_list` shows this total next to a page, and the entity rebuild compares it against `get_all_memories_with_store()`.  ## Reproduction  Against Milvus Lite: store two memories, tombstone both, then run `purge_deleted()` between the count's two reads (a wrapper around `_drain_rows` is enough). `count_all_memories()` returns 2, the listing is empty.  ## Fix  Do not subtract. Count the rows whose metadata never mentions `deleted_at` with `count(*)`, and add the rows that mention it and are live anyway (`"deleted_at": null`) from the narrowed scan. Neither read counts a tombstone, so a purge between them cannot inflate the total, and the count stays a `count(*)` instead of a full scan. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2933,884 +2933,306 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97c1a2db` (2026-12-03)
-**Commit Message**: fix(sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2) (#2148)
+### Incident Patch 1: `6565a910` (2026-12-03)
+**Commit Message**: fix(plugin): pin the uvx launcher and keep ensure-server inside the plugin folder (#2193)
 
-* fix(sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2)
+* fix(plugin): pin the uvx launcher and stop reaching outside the plugin folder
 
-Cloudflare stamps a forwarded tag edit (updated_at) and a forwarded delete
-(deleted_at) with the time of the forward. When the forward runs later than
-the spoke's write, the next pull reads the hub's own echo as a newer remote
-change: the drift scan re-applies the edit, and the tombstone can delete a
-memory the spoke re-created before the hub forwarded the delete.
+The Claude plugin directory refuses a launcher without an exact version, and
+a script path that climbs out of the plugin folder.
 
-The pull now skips a tombstone or a newer row when secondary_forwarded holds a
-matching forward of that hash with forwarded_at at or after the stamp. Both
-stamps come from the hub's clock, and forwarded_at is written after the
-secondary acknowledged, so a later change made on D1 by another machine still
-applies.
+- .mcp.json pins mcp-memory-service[sqlite]==13.2.1. A new gate,
+  scripts/ci/check_plugin_mcp_pin.sh, fails when the pin and _version.py
+  differ, so a release has to move both.
+- ensure-server.js no longer tries ../../.venv/bin/python or
+  ../../scripts/server/run_http_server.py. Both exist only in a checkout.
+  MCP_MEMORY_PYTHON covers the development case.
+- plugin.json declares the license and the hosts the plugin reaches.
+- The brain icon from video/public/assets ships as the listing icon.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* docs(changelog): add the fragment for #2193
 
-* refactor(sync): check the forwarded-edit echo before counting drift (#1506)
+* style: restore the final newline in the edited files
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(sync): echo guard uses the forward's in-flight window, batched lookup, fails closed (#1506)
-
-Breaker panel findings: a p
-
-**File**: `changelog.d/1506.fixed.md` (added, +1/-0)
+**File**: `.claude/commands/release.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+- A hybrid hub no longer pulls back what it forwarded to its secondary (#1506, part 2). Cloudflare stamps a forwarded edit or delete with the time of the forward, so the next pull read it as a newer remote change: the drift scan re-applied the edit on the hub, and a forwarded delete could remove a memory a spoke had re-created in the meantime. The pull now skips a row or tombstone whose stamp is not later than the hub's own forward of that hash (`secondary_forwarded`, which now records the window each forward was in flight, migration 024); a later change made on Cloudflare by another machine still applies.
+@@ -7,7 +7,7 @@ Execute the complete release workflow for mcp-memory-service by delegating to th
+ Spawn the `github-release-manager` agent to handle the entire release lifecycle:
+ 
+ 1. **Pre-Release**: List open PRs, merge approved ones, verify CI green on main
+-2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`
++2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`, the `==X.Y.Z` pin in `claude-hooks/.mcp.json` and the plugin version in `claude-hooks/.claude-plugin/plugin.json`
+ 3. **Documentation**: Run `python3 scripts/release/collect_changelog.py` first — it merges the `changelog.d/` fragments every PR left behind into `[Unreleased]` and deletes them. Then retitle `[Unreleased]` in CHANGELOG.md to the new version and leave an empty `## [Unreleased]` heading above it. The README carries no version string and needs no edit. Do **not** add a version line to CLAUDE.md — it was removed on 2026-09-05 in favour of a pointer to CHANGELOG.md, because it was the file that actually got forgotten.
+ 4. **Landing Page**: Update `site/index.html` for MINOR/MAJOR releases only — version badge, What's New cards, test count. Deploys automatically to mcpmemory.services on merge (`.github/workflows/deploy-site.yml`)
+ 5. **Tag**: Annotated tag on the merge commit, pushed **with git** and an explicit refspec:
 ```
 
-**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +36/-2)
+**File**: `.claude/directives/version-management.md` (modified, +15/-2)
 ```diff
-@@ -359,6 +359,21 @@ async def _fetch_secondary_sync_state(secondary) -> Optional[Dict[str, Any]]:
-     return {"live_hashes": live_hashes, "tombstones": tombstones}
+@@ -130,13 +130,25 @@ Then the version files, always bumped together, in one commit:
+    empty `## [Unreleased]` heading above it. The entries move under the version; the
+    heading stays, because the next PR adds its entry there.
+ 4. `uv lock` to update the dependency lock file
++5. `claude-hooks/.mcp.json` — the `mcp-memory-service[sqlite]==X.Y.Z` pin in the uvx
++   arguments. The Claude plugin directory refuses an unpinned launcher, so the plugin
++   names the exact release it starts.
++6. `claude-hooks/.claude-plugin/plugin.json` — bump `version`. Step 5 is a change
++   under `claude-hooks/`, so since the pin exists every service release is also a
++   plugin release.
  
+ `README.md` is no longer on this list. It carried a "Latest Release" section and an
+ inline v11 changelog that had to be hand-edited on every release; both were removed when
+ the README was cut down, and it now links CHANGELOG.md instead. Do not reintroduce a
+ version string there.
  
-+def _without_forwarded_echoes(primary, secondary, tombstones: Dict[str, float]) -> Dict[str, float]:
-+    """Drop the tombstones a hybrid hub wrote on its secondary by forwarding a delete (#1506).
+-Of those four, **only `_version.py` and `pyproject.toml` are covered by a CI gate.**
++Of the first four, **only `_version.py` and `pyproject.toml` are covered by a CI gate.**
++The pin has its own (`scripts/ci/check_plugin_mcp_pin.sh`, in the `plugin-version-check`
++job), and the plugin bump is the gate listed below.
 +
-+    D1 stamps a forwarded delete with the time of the forward, which can be later than a
-+    re-create the hub applied since; applying that tombstone would delete the live row.
-+    """
-+    from .sync.forwarder import forwarded_echoes
-+
-+    echoes = forwarded_echoes(primary, secondary, tombstones, "delete")
-+    if not echoes:
-+        return tombstones
-+    logger.debug("Skipping %s tombstones the hub forwarded itself", len(echoes))
-+    return {h: t for h, t in tombstones.items() if h not in echoes}
-+
-+
- async def _reconcile_remote_tombstones(
-     primary,
-     tombstones: Dict[str, float],
-@@ -718,7 +733,9 @@ async def _load_force_sync_state(
-             remote_tombstones = sync_state['tombstones']
-             conflicts: Set[str] = set()
-             tombstone_counts = await _reconcile_remote_tombstones(
--                self.primary, remote_tombstones, conflicts
-+                self.primary,
-+                _without_forwarded_echoes(self.primary, self.secondary, remote_tombstones),
-+                conflicts,
-             )
-             undelivered_restores = _select_undelivered_restores(
-                 primary_memories, remote_tombstones, conflicts
-@@ -1403,6 +1420,13 @@ async def _periodic_sync(self):
-         except Exception as e:
-             logger.error("Error during periodic sync: %s", _sanitize_log_value(e))
++Between the merge of the release PR and the PyPI upload, the pin on `main` names a
++version that is not published yet, and a plugin installed in that window cannot start
++its MCP server. Tag and publish right after the merge.
  
-+    def _is_forwarded_edit_echo(self, content_hash: str, cf_updated_at: float) -> bool:
-+        from .sync.forwarder import forwarded_echoes
-+
-+        return bool(forwarded_echoes(
-+            self.primary, self.secondary, {content_hash: cf_updated_at}, "edit"
-+        ))
-+
-     async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
-         """
-         Detect and sync memories with divergent metadata between backends.
-@@ -1482,6 +1506,13 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
-                     local_updated_at = local_memory.updated_at or 0
+ `CLAUDE.md` used to carry a "Current Version" line and was the one that actually got
+ forgotten: v11.8.2 shipped without it, nothing failed, and main announced the previous
+@@ -149,7 +161,8 @@ Conditional, and each one is enforced by a CI gate:
+   PATCH (`version-drift-check`, `scripts/ci/check_versions.sh`)
+ - `claude-hooks/.claude-plugin/plugin.json` — required when anything under
+   `claude-hooks/` changed since the last commit that moved the manifest version
+-  (`plugin-version-check`, `scripts/ci/check_plugin_version.sh`)
++  (`plugin-version-check`, `scripts/ci/check_plugin_version.sh`). With the pin in
++  step 5 that is every release.
  
-                     # Allow 1 second tolerance for timestamp precision
-+                    if cf_updated_at - local_updated_at > 1.0 and self._is_forwarded_edit_echo(
-+                        cf_memory.content_hash, cf_updated_at
-+                    ):
-+                        # D1 stamped the hub's own forwarded edit later than the hub's
-+                        # row (#1506): not a remote change, nothing to pull.
-+                        continue
-+
-                     if abs(cf_updated_at - local_updated_at) > 1.0:
-                         stats['drift_detected'] += 1
-                         logger.debug("Drift detected for %s: Cloudflare=%.2f, Local=%.2f", _sanitize_log_value(cf_memory.content_hash[:8]), cf_updated_at, local_updated_at)
-@@ -1809,7 +1840,10 @@ async def _sync_memories_from_cloudflare(
-                     )
-                 else:
-                     tombstone_counts = await _reconcile_remote_tombstones(
--                        self.primary, sync_state['tombstones']
-+                        self.primary,
-+                        _without_forwarded_echoes(
-+                            self.primary, self.secondary, sync_state['tombstones']
-+                        ),
-                     )
- 
-             # Get memory count from both storages to compare
+ Do **not** hand-bump `pyproject-lite.toml`: the publish workflow force-syncs it from
+ `_version.py`, and a manual value there is what left the lite distribution stuck on an
 ```
 
-**File**: `src/mcp_memory_service/storage/migrations/024_add_secondary_forwarded_window.sql` (added, +11/-0)
+**File**: `.github/workflows/ci.yml` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+-- #1506 part 2: the pull-side echo guard needs the window a forward was in flight.
-+-- started_at: written BEFORE the secondary is called (earliest attempt kept), so a
-+-- pull that runs mid-forward, or after a crash between the secondary's ack and the
-+-- hub's record, still recognises the D1 stamp as the hub's own echo.
-+-- acked: 0 while the forward is pending, 1 once the secondary acknowledged.
-+-- While acked = 0, forwarded_at holds the time of the latest attempt.
-+-- Rows written by part 1 (no window recorded) get a 5-minute window before their
-+-- forwarded_at: a single forward takes seconds, so their echoes are still recognised.
-+ALTER TABLE secondary_forwarded ADD COLUMN started_at REAL;
-+ALTER TABLE secondary_forwarded ADD COLUMN acked INTEGER NOT NULL DEFAULT 1;
-+UPDATE secondary_forwarded SET started_at = forwarded_at - 300 WHERE started_at IS NULL;
+@@ -126,6 +126,11 @@ jobs:
+     # users. Missed manually in v11.6.0 (issue #170).
+     - name: Check Claude Code plugin manifest version
+       run: bash scripts/ci/check_plugin_version.sh
++    # claude-hooks/.mcp.json pins the MCP server to an exact version, because the
++    # Claude plugin directory refuses an unpinned uvx launcher. Fails when a
++    # release bumps _version.py and leaves the pin behind.
++    - name: Check plugin MCP server pin matches the service version
++      run: bash scripts/ci/check_plugin_mcp_pin.sh
+ 
+   hooks-config-secrets:
+     runs-on: ubuntu-latest
 ```
 
-**File**: `src/mcp_memory_service/storage/migrations/rollback/024_add_secondary_forwarded_window.down.sql` (added, +8/-0)
+**File**: `changelog.d/2193.fixed.md` (added, +9/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+-- Rollback 024: drop the forward window columns (#1506 part 2). Needs SQLite 3.35+.
-+-- The runner tracks applied migrations in migration_registry, so the deregistration
-+-- below is REQUIRED: if 024 stays registered, the next upgrade skips it, the columns
-+-- stay missing, and every forward fails in _begin. Run the whole file.
-+DELETE FROM migration_registry WHERE version = 24;
-+UPDATE metadata SET value = '23' WHERE key = 'schema_version';
-+ALTER TABLE secondary_forwarded DROP COLUMN acked;
-+ALTER TABLE secondary_forwarded DROP COLUMN started_at;
+@@ -0,0 +1,9 @@
++- **The plugin matched two rules that make the Claude plugin directory refuse a submission (#2193).**
++  `claude-hooks/.mcp.json` started `mcp-memory-service[sqlite]` through uvx without a
++  version, and `ensure-server.js` tried a Python and a server script two levels above
++  the plugin folder, which exist only in a repository checkout. The launcher is pinned
++  to the release now (`==13.2.1`), and a CI gate (`scripts/ci/check_plugin_mcp_pin.sh`)
++  fails when a release bumps the version without the pin. The hook starts only
++  installed commands. **Behaviour change:** a development setup that relied on the hook
++  finding the checkout's `.venv` has to set `MCP_MEMORY_PYTHON`. The plugin also
++  declares its license, the hosts it reaches, and ships a listing icon.
 ```
 
-**File**: `src/mcp_memory_service/storage/sync/forwarder.py` (modified, +103/-5)
+**File**: `claude-hooks/.claude-plugin/plugin.json` (modified, +4/-0)
 ```diff
-@@ -22,6 +22,7 @@
- from __future__ import annotations
- 
- import logging
-+import sqlite3
- import time
- from typing import Any
- 
-@@ -48,6 +49,68 @@ def _row_store(conn, content_hash: str) -> str | None:
-     return row[0] if row else None
- 
- 
-+_ECHO_OPS = {"delete": ("delete",), "edit": ("create", "update", "update_metadata")}
-+_ECHO_CHUNK = 500  # hashes per lookup, under SQLite's bound-parameter limit
-+# How long an unacknowledged forward can still own a D1 stamp, counted from its latest
-+# attempt. It covers a hub that died between the secondary's ack and its own record and
-+# retries on the next sync cycle; after that a pending row stops silencing changes to
-+# its hash.
-+PENDING_ECHO_WINDOW = 3600.0
-+
-+
-+def forwarded_echoes(primary: Any, secondary: Any, stamps: dict[str, float], kind: str) -> set[str]:
-+    """Hashes whose secondary state is only the echo of the hub's own forward.
-+
-+    The pull sees a memory row or a tombstone, not an event, so it cannot tell a spoke
-+    edit the hub forwarded from an edit an outside machine made on D1. D1 stamps the
-+    forwarded write (``updated_at`` on a tag change, ``deleted_at`` on a delete) with
-+    the hub's clock, inside the window ``SecondaryForwarder`` records around the call:
-+    ``started_at`` before the secondary is called, ``forwarded_at`` after it
-+    acknowledged. A stamp inside that window was written by the forward. A forward
-+    still pending (``acked = 0``: in flight, or the hub died between the secondary's
-+    ack and its own record) owns stamps from its first attempt up to
-+    ``PENDING_ECHO_WINDOW`` after its LATEST attempt, so a retry that reaches D1 after
-+    a long outage is covered as well.
-+
-+    ``kind`` is ``"delete"`` (tombstones) or ``"edit"`` (rows newer than the hub's).
-+    Returns an empty set when the hub predates the forward table (no forwarder ran);
-+    any other database error is raised, so a busy database cannot switch the guard off.
-+    """
-+    conn = getattr(primary, "conn", None)
-+    if conn is None or not stamps:
-+        return set()
-+    ops = _ECHO_OPS[kind]
-+    sid = secondary_id_for(secondary)
-+    hashes = list(stamps)
-+    echoes: set[str] = set()
-+    try:
-+        for i in range(0, len(hashes), _ECHO_CHUNK):
-+            echoes |= _echoes_in_chunk(conn, sid, ops, hashes[i:i + _ECHO_CHUNK], stamps)
-+    except sqlite3.OperationalError as exc:
-+        if "no such table" in str(exc) or "no such column" in str(exc):
-+            return set()  # migrations 023/024 not applied: no forwarder ever ran here
-+        raise
-+    return echoes
-+
-+
-+def _echoes_in_chunk(conn, sid: str, ops: tuple[str, ...], chunk: list[str],
-+                     stamps: dict[str, float]) -> set[str]:
-+    """Hashes of one lookup chunk whose D1 stamp falls inside their forward window."""
-+    rows = conn.execute(
-+        "SELECT content_hash, started_at, forwarded_at, acked FROM secondary_forwarded "
-+        f"WHERE secondary_id = ? AND op IN ({','.join('?' * len(ops))}) "
-+        f"AND content_hash IN ({','.join('?' * len(chunk))}) AND started_at IS NOT NULL",
-+        (sid, *ops, *chunk),
-+    ).fetchall()
-+    return {h for h, started_at, forwarded_at, acked in rows
-+            if started_at <= stamps[h] <= _window_end(forwarded_at, acked)}
-+
-+
-+def _window_end(forwarded_at: float, acked: int) -> float:
-+    """Pending: ``forwarded_at`` is the latest attempt (see ``_begin``), padded by the window."""
-+    return forwarded_at if acked else forwarded_at + PENDING_ECHO_WINDOW
-+
-+
- class SecondaryForwarder:
-     """``PushPeerAdapter`` whose peer is the hybrid hub's own secondary backend."""
- 
-@@ -62,6 +125,7 @@ async def push_events(self, events: list[dict[str, Any]]) -> dict[str, Any]:
-         failed = 0
-         for event in events:
-             try:
-+                self._begin(event)
-                 status = await self._forward_one(event)
-             except Exception as exc:  # noqa: BLE001  the cursor must stop at the first failure
-                 logger.warning(
-@@ -150,18 +214,52 @@ async def _forward_create(self, memory: Any, duplicate_is_delivered: bool = True
-             await self._apply_update(memory)
-         return "applied"
- 
-+    def _begin(self, event: dict[str, Any]) -> None:
-+        """Mark the forward as in flight BEFORE the secondary is called.
-+
-+        The pull's echo guard needs the window D1 may stamp in. Writing it first means a
-+        pull that runs mid-forward, or after a crash between the secondary's ack and
-+        ``_record``, still sees the forward. A retry keeps the earliest ``started_at``,
-+        since a crashed attempt may already have stamped D1, and moves ``forwarded_at``
-+        to this attempt: while the row is pending, ``forwarded_at`` is the time of the
-+        latest attempt, and the guard covers ``PENDING_ECHO_WINDOW`` after it.
-+        """
-+        s = _sqlite(self.hybrid)
-+        now = time.time()
-+        with _sync_lock(self.hybrid):
-+            s.conn.execute(
-+ 
+@@ -6,6 +6,10 @@
+     "name": "doobidoo"
+   },
+   "homepage": "https://github.com/doobidoo/mcp-memory-service",
++  "license": "Apache-2.0",
++  "network": {
++    "hosts": ["127.0.0.1", "pypi.org", "files.pythonhosted.org", "chroma-onnx-models.s3.amazonaws.com"]
++  },
+   "mcpServers": "./.mcp.json",
+   "hooks": "./.claude-plugin/hooks.json"
+ }
 ```
 
-**File**: `tests/unit/test_rollback_024_1506.py` (added, +32/-0)
+**File**: `claude-hooks/.mcp.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,32 @@
-+"""Rollback of migration 024 must deregister it (#1506 part 2, Greptile on #2148)."""
-+
-+import sqlite3
-+from pathlib import Path
-+
-+from mcp_memory_service.storage.migration_runner import MigrationRunner
-+
-+MIGRATIONS = Path(__file__).parents[2] / "src" / "mcp_memory_service" / "storage" / "migrations"
-+
-+
-+def test_rollback_024_deregisters_it_so_an_upgrade_restores_the_columns():
-+    """Dropping the columns but leaving 024 in migration_registry made the next
-+    upgrade skip it, and every forward then failed in _begin."""
-+    db = sqlite3.connect(":memory:")
-+    db.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-+    db.execute(
-+        "CREATE TABLE migration_registry "
-+        "(version INTEGER PRIMARY KEY, name TEXT, filename TEXT, applied_at TEXT, checksum TEXT)"
-+    )
-+    db.executescript((MIGRATIONS / "023_add_secondary_forwarded.sql").read_text(encoding="utf-8"))
-+    db.executescript((MIGRATIONS / "024_add_secondary_forwarded_window.sql").read_text(encoding="utf-8"))
-+    db.execute("INSERT INTO migration_registry (version) VALUES (24)")
-+    db.execute("INSERT INTO metadata VALUES ('schema_version', '24')")
-+    db.commit()
-+
-+    down = MIGRATIONS / "rollback" / "024_add_secondary_forwarded_window.down.sql"
-+    db.executescript(down.read_text(encoding="utf-8"))
-+
-+    cols = {r[1] for r in db.execute("PRAGMA table_info(secondary_forwarded)")}
-+    assert not {"acked", "started_at"} & cols
-+    assert 24 not in MigrationRunner(MIGRATIONS)._get_applied_versions(db)
-+    assert db.execute("SELECT value FROM metadata WHERE key='schema_version'").fetchone() == ("23",)
+@@ -2,7 +2,7 @@
+   "mcpServers": {
+     "memory": {
+       "command": "uvx",
+-      "args": ["--from", "mcp-memory-service[sqlite]", "memory", "server"],
++      "args": ["--from", "mcp-memory-service[sqlite]==13.2.1", "memory", "server"],
+       "env": {
+         "MCP_HYBRID_SYNC_OWNER": "http"
+       }
 ```
 
-**File**: `tests/unit/test_secondary_echo_guard_1506.py` (added, +388/-0)
+**File**: `claude-hooks/PLUGIN.md` (modified, +10/-4)
 ```diff
-@@ -0,0 +1,388 @@
-+"""A hub's pull from its secondary must not re-apply what the hub itself forwarded (#1506, part 2).
+@@ -22,11 +22,12 @@ The plugin has two halves, and they are started differently:
+ 
+ | Half | What starts it | What you need |
+ |------|----------------|---------------|
+-| MCP server (the memory tools) | Claude Code, via `uvx --from "mcp-memory-service[sqlite]" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
++| MCP server (the memory tools) | Claude Code, via `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
+ | HTTP server (used by the hooks) | `scripts/ensure-server.js` on SessionStart | `pip install mcp-memory-service`, see [Server lifecycle](#server-lifecycle) |
+ 
+ `uvx` fetches the package into its own environment, so the MCP half needs no
+-Python setup. The two halves are installed separately and share one database:
++Python setup. The version is pinned in `.mcp.json` to the release the plugin
++shipped with, so the MCP server moves to a new version when the plugin updates. The two halves are installed separately and share one database:
+ keep them on the same version.
+ 
+ The first start downloads the package and the embedding model. Claude Code
+@@ -70,14 +71,19 @@ On SessionStart the plugin runs `scripts/ensure-server.js`, which:
+ 1. Probes `GET /api/health` on the configured endpoint
+ 2. If unreachable, tries (in order):
+    - `memory server --http` (CLI entry point, works from any directory if `mcp-memory-service` is pip-installed)
+-   - `python -m mcp_memory_service.cli.main server --http` (module form)
+-   - `python scripts/server/run_http_server.py` (dev-mode fallback, requires repo checkout as cwd)
++   - `python -m mcp_memory_service.cli.main server --http` (module form), with
++     `MCP_MEMORY_PYTHON` if set, then `python3`, then `python`
+ 3. Polls for health for up to 10 seconds
+ 
+ The script never blocks session start — all failure paths exit 0 with a
+ warning on stderr. Logs go to `~/.mcp-memory-service/http.log` (fallback:
+ `/tmp/mcp-memory-service-http.log` if the preferred location is unwritable).
+ 
++The script starts only commands installed on the machine. It no longer looks
++for a `.venv` or a server script in a repository checkout around the plugin
++folder; to run the server from a checkout, set `MCP_MEMORY_PYTHON` to that
++checkout's Python.
 +
-+Part 1 forwards spoke events to the secondary. D1 stamps the forwarded write with its
-+own clock (``updated_at`` on an edit that changes tags, ``deleted_at`` on a delete), so
-+the secondary's copy looks NEWER than the hub's row whenever the forward ran later than
-+the spoke's write. The pull then reads the hub's own echo as a remote change:
-+
-+* edit:   the drift scan sees ``cf.updated_at > local.updated_at`` and writes it back
-+* delete: the tombstone is newer than a re-create the spoke made before the hub
-+          forwarded the delete, so the pull deletes the live re-created row
-+* create: hash dedup already covers it, pinned so all three op types are covered
-+
-+The forward is delayed by moving the hub's clock (D1 stamps and ``forwarded_at``),
-+not by sleeping.
-+"""
-+
-+import shutil
-+import tempfile
-+import time as _time
-+
-+import pytest
-+import pytest_asyncio
-+
-+from mcp_memory_service.storage import cloudflare as cloudflare_module
-+from mcp_memory_service.storage import hybrid as hybrid_module
-+from mcp_memory_service.storage.sync import forwarder as forwarder_module
-+from mcp_memory_service.storage.sync.forwarder import forward_to_secondary
-+from tests.unit.test_cloudflare_store_scope import _FakeD1, cloudflare_storage, d1  # noqa: F401
-+from tests.unit.test_secondary_forwarder_1506 import (  # noqa: F401
-+    _build_hub,
-+    _hub_applies_spoke_log,
-+    _memory,
-+    _spoke_writes_reach_hub,
-+    spoke,
-+)
-+
-+FORWARD_LAG = 30.0  # seconds between the spoke's write and the hub forwarding it
-+
-+
-+@pytest.fixture(autouse=True)
-+def _eventlog_on(monkeypatch):
-+    monkeypatch.setenv("MCP_SYNC_EVENTLOG", "on")
-+    # Set only when the configured backend is hybrid; the test process is not.
-+    monkeypatch.setattr(hybrid_module.app_config, "HYBRID_DRIFT_BATCH_SIZE", 100, raising=False)
-+
-+
-+@pytest_asyncio.fixture
-+async def hub(cloudflare_storage, d1):  # noqa: F811
-+    await cloudflare_storage._initialize_d1_schema()
-+    tmp = tempfile.mkdtemp(prefix="mcp-test-echo-")
-+    hub = _build_hub(tmp, cloudflare_storage)
-+    await hub.primary.initialize()
-+    hub.sync_service.drift_check_enabled = True
-+    assert await forward_to_secondary(hub) is not None
-+    yield hub
-+    await hub.primary.close()
-+    shutil.rmtree(tmp, ignore_errors=True)
-+
-+
-+class _LaggedClock:
-+    """Stands in for the ``time`` module inside cloudflare.py: D1 stamps a later time."""
-+
-+    def __getattr__(self, name):
-+        return getattr(_time, name)
-+
-+    @staticmethod
-+    def time():
-+        return _time.time() + FORWARD_LAG
-+
-+
-+async def _forward_late(hub, monkeypatch):
-+    # One clock on the hub: D1 stamps and ``forwarded_at`` both run FORWARD_LAG ahead.
-+    for module in (cloudflare_module, forwarder_module):
-+        monkeypatch.setattr(module, "time", _LaggedClock())
-+    try:
-+        result = await forward_to_secondary(hub)
-+    finally:
-+        for module in (cloudflare_module, forwarder_module):
-+            monkeypatch.setattr(module, "time", _time)
-+    assert result.events_failed == 0
-+    return result
-+
-+
-+def _hub_seq(hub):
-+    return hub.primary.conn.execute("SELECT COALESCE(MAX(seq), 0) FROM sync_events").fetchone()[0]
-+
-+
-+async def _pull(hub):
-+    """Both pull paths a hybrid hub runs against its secondary."""
-+    await hub._sync_memories_from_cloudflare(
-+        sync_type="manual", broadcast_sse=False, enable_drift_check=False
-+    )
-+    hub.sync_service.last_drift_check_time = _time.time() - 3600
-+    return await hub.sync_service._detect_and_sync_drift()
-+
-+
-+@pytest.mark.asyncio
-+async def test_forwarded_create_is_not_applied_again_on_pull(hub, spoke, d1, monkeypatch):  # noqa: F811
-+    memory = _memory("A spoke created this; the hub forwarded it late.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await _forward_late(hub, monkeypatch)
-+    seq = _hub_seq(hub)
-+
-+    stats = await _pull(hub)
-+
-+    assert stats["checked"] >= 1, stats  # the drift scan really looked at the row
-+    assert stats["synced"] == 0
-+    assert _hub_seq(hub) == seq  # the pull wrote nothing on the hub
-+
-+
-+@pytest.mark.asyncio
-+async def test_forwarded_edit_is_not_applied_again_on_pull(hub, spoke, d1, monkeypatch):  # noqa: F811
-+    memory = _memory("A spoke retagged this; the hub forwarded the edit late.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+    ok, msg = await spoke.update_memory_metadata(memory.content_hash, {"tags": ["spoke", "edited"]})
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+    local_before = await hub.primary.get_by_hash(memory.content_hash)
-+    await _forward_late(hub, monkeypatch)
-+    seq = _hub_seq(hub)
-+
-+    stats = await _pull(hub)
-+
-+    assert stats["checked"] >= 1, stats
-+    assert stats["synced"] == 0
-+    assert _hub_seq(hub) == seq  # no second update_metadata event fanned out t
+ Set `ENSURE_SERVER_NO_SPAWN=1` to disable the spawn path (probe-only mode).
+ 
+ ## Saving a session on purpose
 ```
 
----
-
-### Incident Patch 2: `07c1c2d8` (2026-12-03)
-**Commit Message**: fix(sync): prevent metadata echoes after hybrid drift reconciliation (#2189)
-
-* fix(sync): preserve timestamps on metadata drift pushes
-
-* docs(changelog): name the drift fix fragment after its PR
-
-**File**: `changelog.d/2189.fixed.md` (added, +1/-0)
+**File**: `claude-hooks/scripts/ensure-server.js` (modified, +5/-12)
 ```diff
-@@ -0,0 +1 @@
-+- **Prevent duplicate metadata edits after hybrid drift reconciliation (#1506).** A hub records the exact arrival timestamp it sends to Cloudflare for each drift write. Other hubs can discover delayed edits, and a failed write cannot hide a subsequent peer edit.
-```
-
-**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +21/-4)
-```diff
-@@ -33,10 +33,11 @@
- from typing import List, Dict, Any, Sequence, Set, Tuple, Optional
- from collections import deque
- from dataclasses import dataclass
--from datetime import date, datetime
-+from datetime import date, datetime, timezone
+@@ -115,22 +115,15 @@ function spawnServer() {
+     }
  
- from .base import MemoryStorage, recreate_kwargs
- from .sqlite_vec import SqliteVecMemoryStorage
-+from .sync.forwarder import record_drift_edit
- from ..models.memory import Memory, MemoryQueryResult
- from ..compat import _sanitize_log_value
- 
-@@ -147,6 +148,7 @@ class SyncOperation:
-     # secondary files it there too. None (an operation built without one) keeps the
-     # previous call, which lands in the secondary's default store.
-     store: Optional[str] = None
-+    track_drift_edit: bool = False
- 
-     def __post_init__(self):
-         if self.timestamp is None:
-@@ -1307,10 +1309,24 @@ async def _process_single_operation(self, operation: SyncOperation):
-                 else:
-                     normalized_updates = operation.updates
- 
-+                preserve_timestamps = operation.preserve_timestamps
-+                if operation.track_drift_edit:
-+                    # Give D1 a fresh arrival timestamp and record that exact value
-+                    # before sending it, even if the acknowledgement is lost.
-+                    stamp = time.time()
-+                    record_drift_edit(
-+                        self.primary, self.secondary, operation.content_hash, stamp
-+                    )
-+                    normalized_updates = {
-+                        **normalized_updates,
-+                        'updated_at': stamp,
-+                        'updated_at_iso': datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
-+                    }
-+                    preserve_timestamps = False
-                 success, message = await self.secondary.update_memory_metadata(
-                     operation.content_hash,
-                     normalized_updates,
--                    preserve_timestamps=operation.preserve_timestamps
-+                    preserve_timestamps=preserve_timestamps,
-                 )
-                 if not success:
-                     raise Exception(f"Update operation failed: {message}")
-@@ -1543,7 +1559,7 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
-                                 logger.info("[DRY RUN] Would sync metadata from Cloudflare → local: %s", _sanitize_log_value(cf_memory.content_hash[:8]))
-                                 stats['synced'] += 1
-                         else:
--                            # Local is newer - update Cloudflare
-+                            # Track the D1 write without hiding its arrival from peers.
-                             if not dry_run:
-                                 operation = SyncOperation(
-                                     operation='update',
-@@ -1552,7 +1568,8 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
-                                         'tags': local_memory.tags,
-                                         'memory_type': local_memory.memory_type,
-                                         'metadata': local_memory.metadata,
--                                    }
-+                                    },
-+                                    track_drift_edit=True,
-                                 )
-                                 await self.enqueue_operation(operation)
-                                 stats['synced'] += 1
-```
-
-**File**: `src/mcp_memory_service/storage/sync/forwarder.py` (modified, +64/-40)
-```diff
-@@ -25,6 +25,7 @@
- import sqlite3
- import time
- from typing import Any
-+from uuid import uuid4
- 
- from ..mixins.base import _sanitize_log_value
- from .apply import _sqlite, _sync_lock
-@@ -49,7 +50,11 @@ def _row_store(conn, content_hash: str) -> str | None:
-     return row[0] if row else None
- 
- 
--_ECHO_OPS = {"delete": ("delete",), "edit": ("create", "update", "update_metadata")}
-+_DRIFT_EDIT = "drift_update"
-+_ECHO_OPS = {
-+    "delete": ("delete",),
-+    "edit": ("create", "update", "update_metadata", _DRIFT_EDIT),
-+}
- _ECHO_CHUNK = 500  # hashes per lookup, under SQLite's bound-parameter limit
- # How long an unacknowledged forward can still own a D1 stamp, counted from its latest
- # attempt. It covers a hub that died between the secondary's ack and its own record and
-@@ -64,7 +69,7 @@ def forwarded_echoes(primary: Any, secondary: Any, stamps: dict[str, float], kin
-     The pull sees a memory row or a tombstone, not an event, so it cannot tell a spoke
-     edit the hub forwarded from an edit an outside machine made on D1. D1 stamps the
-     forwarded write (``updated_at`` on a tag change, ``deleted_at`` on a delete) with
--    the hub's clock, inside the window ``SecondaryForwarder`` records around the call:
-+    the hub's clock, inside the window recorded around the call:
-     ``started_at`` before the secondary is called, ``forwarded_at`` after it
-     acknowledged. A stamp inside that window was written by the forward. A forward
-     still pending (``acked = 0``: in flight, or the hub died between the secondary's
-@@ -97,20 +102,72 @@ def _echoes_in_chunk(conn, sid: str, ops: tuple[str, ...], chunk: list[str],
-                      stamps: dict[str, float]) -> set[str]:
-     """Hashes of one lookup chunk whose D1 stamp falls inside their forward window."""
-     rows = conn.execute(
--        "SELECT content_hash, started_at, forwarded_at, acked FROM secondary_forwarded "
-+        "SELECT content_hash, op, started_at, forwarded_at, acked FROM secondary_forwarded "
-         f"WHERE secondary_id = ? AND op IN ({','.join('?' * len(ops))}) "
-         f"AND content_hash IN ({','.join('?' * len(chunk))}) AND started_at IS NOT NULL",
-         (sid, *ops, *chunk),
-     ).fetchall()
--    return {h for h, started_at, forwarded_at, acked in rows
--            if started_at <= stamps[h] <= _window_end(forwarded_at, acked)}
-+    # Drift writes match only the timestamp they sent, even without an ack.
-+    return {
-+        h for h, op, started_at, forwarded_at, acked in rows
-+        if started_at <= stamps[h] <= (
-+            started_at if op == _DRIFT_EDIT else _window_end(forwarded_at, acked)
-+        )
-+    }
- 
- 
- def _window_end(forwarded_at: float, acked: int) -> float:
-     """Pending: ``forwarded_at`` is the latest attempt (see ``_begin``), padded by the window."""
-     return forwarded_at if acked else forwarded_at + PENDING_ECHO_WINDOW
- 
- 
-+def _record_write_window(
-+    primary: Any,
-+    secondary_id: str,
-+    event: dict[str, Any],
-+    *,
-+    acked: bool,
-+    stamp: float | None = None,
-+) -> None:
-+    """Retain the first attempt and use the latest attempt or acknowledgement as the end."""
-+    now = time.time() if stamp is None else stamp
-+    with _sync_lock(primary):
-+        primary.conn.execute(
-+            """
-+            INSERT INTO secondary_forwarded
-+                (secondary_id, agent_id, event_id, content_hash, op, forwarded_at,
-+                 started_at, acked)
-+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-+            ON CONFLICT (secondary_id, agent_id, event_id) DO UPDATE SET
-+                started_at = CASE WHEN excluded.acked THEN started_at
-+                    ELSE MIN(COALESCE(started_at, excluded.started_at), excluded.started_at)
-+                END,
-+                forwarded_at = excluded.forwarded_at,
-+                acked = excluded.acked
-+            """,
-+            (
-+                secondary_id, event.get("agent_id") or "unknown", event["event_id"],
-+                event["content_hash"], event["op"], now, now, acked,
-+            ),
-+        )
-+        primary.conn.commit()
-+
-+
-+def record_drift_edit(
-+    primary: Any, secondary: Any, content_hash: str, stamp: float
-+) -> None:
-+    """Record the exact D1 timestamp before sending a drift edit."""
-+    event = {
-+        "agent_id": "hybrid-drift",
-+        "event_id": uuid4().hex,
-+        "content_hash": content_hash,
-+        "op": _DRIFT_EDIT,
-+    }
-+    _record_write_window(
-+        primary, secondary_id_for(secondary), event, acked=False, stamp=stamp
-+    )
-+
-+
- class SecondaryForwarder:
-     """``PushPeerAdapter`` whose peer is the hybrid hub's own secondary backend."""
- 
-@@ -224,44 +281,11 @@ def _begin(self, event: dict[str, Any]) -> None:
-         to this attempt: while the row is pending, ``forwarded_at`` is the time of the
-         latest attempt, and the guard covers ``PENDING_ECHO_WINDOW`` after it.
-         """
--        s = _sqlite(self.hybrid)
--        now = time.time()
--        with _sync_lo
-```
-
-**File**: `tests/unit/test_secondary_echo_guard_1506.py` (modified, +105/-9)
-```diff
-@@ -14,7 +14,9 @@
- not by sleeping.
- """
- 
-+import pathlib
- import shutil
-+import sqlite3
- import tempfile
- import time as _time
- 
-@@ -57,6 +59,15 @@ async def hub(cloudflare_storage, d1):  # noqa: F811
-     shutil.rmtree(tmp, ignore_errors=True)
- 
- 
-+@pytest_asyncio.fixture
-+async def other_hub(cloudflare_storage, tmp_path):  # noqa: F811
-+    peer = _build_hub(tmp_path, cloudflare_storage)
-+    await peer.primary.initialize()
-+    peer.sync_service.drift_check_enabled = True
-+    yield peer
-+    await peer.primary.close()
-+
-+
- class _LaggedClock:
-     """Stands in for the ``time`` module inside cloudflare.py: D1 stamps a later time."""
- 
-@@ -156,6 +167,100 @@ def time():
-         return _time.time() + 2 * FORWARD_LAG
- 
- 
-+@pytest.mark.asyncio
-+async def test_drift_push_before_forward_does_not_echo_on_pull(
-+    hub, other_hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
-+):
-+    memory = _memory("A spoke retagged this before the hub's periodic drift check.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+    _hub_applies_spoke_log(spoke, other_hub)
-+    edited_at = int(_time.time() + FORWARD_LAG / 2)
-+    tags = ["spoke", "edited-before-forward"]
-+    ok, msg = await spoke.update_memory_metadata(
-+        memory.content_hash,
-+        {
-+            "tags": tags,
-+            "updated_at": edited_at,
-+            "updated_at_iso": _time.strftime(
-+                "%Y-%m-%dT%H:%M:%SZ", _time.gmtime(edited_at)
-+            ),
-+        },
-+        preserve_timestamps=False,
-+    )
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+    seq = _hub_seq(hub)
-+
-+    # Drift writes the edit to D1 before the scheduled forward opens its window.
-+    stats = await _pull(hub)
-+    assert stats["synced"] == 1
-+    operation = hub.sync_service.operation_queue.get_nowait()
-+    with monkeypatch.context() as patch:
-+        patch.setattr(cloudflare_module, "time", _LaggedClock())
-+        patch.setattr(hybrid_module, "time", _LaggedClock())
-+        await hub.sync_service._process_single_operation(operation)
-+    remote = await cloudflare_storage.get_by_hash(memory.content_hash)
-+    assert set(remote.tags) == set(tags)
-+    await _forward_late(hub, monkeypatch)
-+
-+    # The other hub scanned after the edit was made but before D1 received it.
-+    other_hub.sync_service.last_drift_check_time = edited_at + 1
-+    peer_stats = await other_hub.sync_service._detect_and_sync_drift()
-+    assert peer_stats["synced"] == 1
-+    peer_memory = await other_hub.primary.get_by_hash(memory.content_hash)
-+    assert set(peer_memory.tags) == set(tags)
-+
-+    stats = await _pull(hub)
-+
-+    assert stats["checked"] >= 1
-+    assert _hub_seq(hub) == seq
-+    assert remote.updated_at > edited_at + 1
-+
-+
-+@pytest.mark.asyncio
-+async def test_failed_drift_write_does_not_hide_a_later_peer_edit(
-+    hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
-+):
-+    memory = _memory("The hub loses its connection before sending a metadata update.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+    edited_at = int(_time.time() + FORWARD_LAG / 2)
-+    ok, msg = await spoke.update_memory_metadata(
-+        memory.content_hash,
-+        {"tags": ["local-edit"], "updated_at": edited_at},
-+        preserve_timestamps=False,
-+    )
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+    stats = await _pull(hub)
-+    assert stats["synced"] == 1
-+
-+    async def unavailable(*args, **kwargs):
-+        raise OSError("D1 unreachable")
-+
-+    operation = hub.sync_service.operation_queue.get_nowait()
-+    with monkeypatch.context() as patch:
-+        patch.setattr(cloudflare_storage, "_retry_request", unavailable)
-+        patch.setattr(forwarder_module, "time", _LaggedClock())
-+        patch.setattr(hybrid_module, "time", _LaggedClock())
-+        with pytest.raises(Exception, match="D1 unreachable"):
-+            await hub.sync_service._process_single_operation(operation)
-+
-+    with monkeypatch.context() as patch:
-+        patch.setattr(cloudflare_module, "time", _LaterClock())
-+        ok, msg = await cloudflare_storage.update_memory_metadata(
-+            memory.content_hash, {"tags": ["peer-edit"]}
-+        )
-+    assert ok, msg
-+
-+    stats = await _pull(hub)
-+
-+    assert stats["synced"] == 1
-+    local = await hub.primary.get_by_hash(memory.content_hash)
-+    assert local.tags == ["peer-edit"]
-+
-+
- @pytest.mark.asyncio
- async def test_outside_edit_on_the_secondary_after_a_forward_still_applies(
-     hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
-@@ -226,8 +331,6 @@ def _crash(self, event):
- 
- 
- def test_a_busy_database_does_not_switch_the_guard_off(cloudflare_storage):  # noqa: F811
--    import sqlite3
+     try {
+-        const pythonCandidates = [
+-            process.env.MCP_MEMORY_PYTHON,
+-            path.join(__dirname, '..', '..', '.venv', 'bin', 'python'),
+-            'python3',
+-            'python',
+-        ].filter(Boolean);
 -
-     class _Busy:
-         def execute(self, *args):
-             raise sqlite3.OperationalError("database is locked")
-@@ -240,9 +343,6 @@ class _Primary:
+-        const pythonInvocations = [
+-            ['-m', 'mcp_memory_service.cli.main', 'server', '--http'],
+-            [path.join(__dirname, '..', '..', 'scripts', 'server', 'run_http_server.py')],
+-        ];
++        // Only commands the user has installed. An installed plugin is its own
++        // folder and nothing else, so no candidate may point outside it: a
++        // developer who wants the checkout's venv sets MCP_MEMORY_PYTHON.
++        const pythonCandidates = [process.env.MCP_MEMORY_PYTHON, 'python3', 'python'].filter(Boolean);
  
+         const candidates = [
+             // memory CLI entry point (installed by pip install mcp-memory-service)
+             ['memory', ['server', '--http']],
+-            ...pythonCandidates.flatMap((python) => pythonInvocations.map((args) => [python, args])),
++            ...pythonCandidates.map((python) => [python, ['-m', 'mcp_memory_service.cli.main', 'server', '--http']]),
+         ];
  
- def test_migration_024_gives_part_1_rows_a_window(
+         for (const [command, args] of candidates) {
 ```
 
 ---
 
-### Incident Patch 3: `8753fbbd` (2026-12-02)
-**Commit Message**: fix(analytics): apply the period of /api/analytics/tag-usage (#2188)
+### Incident Patch 2: `e411b172` (2026-12-03)
+**Commit Message**: fix(tools): drop unused project_id from memory_bootstrap_profile schema (#2163) (#2192)
 
-period=week|month was echoed back but every memory in the store was
-counted. Keep the memories created in the last 7 or 30 days, as
-/top-tags does. Also put #2185 in its changelog fragment.
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2185.fixed.md` (modified, +1/-1)
+**File**: `changelog.d/2163.fixed.md` (added, +5/-0)
 ```diff
-@@ -1,4 +1,4 @@
--- **The activity heatmap shaded quiet days as if they were the busiest (#PR_NUMBER).**
-+- **The activity heatmap shaded quiet days as if they were the busiest (#2185).**
-   `/api/analytics/activity-heatmap` graded each day against the highest count seen so
-   far while walking the window oldest first, so the first active day was always level
-   4, and any day before the peak was graded against a smaller maximum. A day with one
+@@ -0,0 +1,5 @@
++- **`memory_bootstrap_profile` advertised a `project_id` argument that did nothing (#2163, Iamgs05).**
++  The tool schema offered `project_id` as an "Optional project scope", but
++  `handle_get_bootstrap_profile` never read it, so callers believed they were getting a
++  project-scoped profile when every profile is global. The parameter is gone from the
++  schema; clients that still send it get the same profile as before instead of an error.
 ```
 
-**File**: `changelog.d/2188.fixed.md` (added, +6/-0)
+**File**: `src/mcp_memory_service/tools/registry.py` (modified, +0/-4)
 ```diff
-@@ -0,0 +1,6 @@
-+- **`/api/analytics/tag-usage` ignored its `period` parameter (#2188, fixes #2187).**
-+  The endpoint documents `period=week|month|all` and echoed the value back, but always
-+  counted the tags of every memory in the store, so `period=week` returned the
-+  all-time numbers. `week` and `month` now keep only the memories created in the last
-+  7 and 30 days, and `total_memories` (the percentage base) counts the same set. `all`,
-+  the default the dashboard uses, is unchanged.
+@@ -1361,10 +1361,6 @@ class ToolDef:
+                     "minItems": 1,
+                     "description": "Agent identifiers",
+                 },
+-                "project_id": {
+-                    "type": "string",
+-                    "description": "Optional project scope",
+-                },
+                 "task_summary": {
+                     "type": "string",
+                     "description": "Optional task context",
 ```
 
-**File**: `src/mcp_memory_service/web/api/analytics.py` (modified, +4/-0)
+**File**: `tests/test_bootstrap_profile.py` (modified, +34/-3)
 ```diff
-@@ -580,6 +580,10 @@ async def get_tag_usage_analytics(
-     """
-     try:
-         memories = await storage.get_all_memories(store=resolve_store(store))
-+        days = {"week": 7, "month": 30}.get(period)
-+        if days is not None:
-+            cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
-+            memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
-         tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
-         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
-         total_memories = len(memories)
-```
-
-**File**: `tests/web/api/test_analytics_tag_usage_period.py` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+"""/api/analytics/tag-usage counts only the memories of the requested period.
+@@ -132,16 +132,47 @@ async def test_bootstrap_profile_multi_agent(self):
+         assert len(text) > 50  # Not empty
+ 
+     @pytest.mark.asyncio
+-    async def test_bootstrap_profile_with_project_filter(self):
+-        """Profile can be scoped to a specific project."""
++    async def test_bootstrap_profile_still_accepts_legacy_project_id(self):
++        """Callers that still send project_id keep working (#2163).
 +
-+The ``period`` query parameter (week, month, all) was echoed back in the
-+response but never applied, so ``period=week`` returned the all-time counts.
-+"""
++        The argument was never read, so it is no longer advertised in the
++        schema. Older clients that pass it must still get a normal profile
++        instead of an error.
++        """
+         server = MemoryServer()
+         result = await server.handle_call_tool("memory_bootstrap_profile", {
+             "agent_ids": ["kiro"],
+             "project_id": "mir",
+         })
+-        # Should not error
+         assert isinstance(result, list)
+         assert len(result) > 0
++        assert "profile" in result[0].text.lower()
 +
-+from datetime import datetime, timedelta, timezone
++    def test_bootstrap_profile_schema_only_declares_arguments_the_handler_reads(self):
++        """Every schema property must be read by the handler (#2163).
 +
-+import pytest
++        memory_bootstrap_profile used to advertise project_id ("Optional
++        project scope") although handle_get_bootstrap_profile never looked at
++        it, so callers believed they were getting a project-scoped profile.
++        """
++        import inspect
++        import re
 +
-+from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+from mcp_memory_service.utils.hashing import generate_content_hash
-+from mcp_memory_service.web.api.analytics import get_tag_usage_analytics
++        from mcp_memory_service.server_impl import MemoryServer as ServerImpl
++        from mcp_memory_service.tools.registry import TOOL_REGISTRY
 +
++        tool = next(t for t in TOOL_REGISTRY if t.name == "memory_bootstrap_profile")
++        declared = set(tool.input_schema["properties"])
 +
-+async def _store(storage, days_ago, tag, index):
-+    created_at = (datetime.now(timezone.utc) - timedelta(days=days_ago)).timestamp()
-+    content = f"tag usage memory {tag} #{index}"
-+    memory = Memory(
-+        content=content,
-+        content_hash=generate_content_hash(content),
-+        tags=[tag],
-+        created_at=created_at,
-+    )
-+    success, message = await storage.store(memory)
-+    assert success, message
++        source = inspect.getsource(ServerImpl.handle_get_bootstrap_profile)
++        read = set(re.findall(r"""arguments(?:\.get\(|\[)\s*["'](\w+)["']""", source))
 +
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    "period, expected_counts, expected_total",
-+    [
-+        ("week", {"recent": 2}, 2),
-+        ("month", {"recent": 2, "this-month": 1}, 3),
-+        ("all", {"recent": 2, "this-month": 1, "old": 3}, 6),
-+    ],
-+)
-+async def test_tag_usage_counts_only_the_requested_period(
-+    temp_db_path, period, expected_counts, expected_total
-+):
-+    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
-+    await storage.initialize()
-+    try:
-+        for index in range(2):
-+            await _store(storage, 1, "recent", index)
-+        await _store(storage, 20, "this-month", 0)
-+        for index in range(3):
-+            await _store(storage, 200, "old", index)
-+
-+        response = await get_tag_usage_analytics(
-+            period=period, limit=20, store="default", storage=storage, user=None
++        unread = declared - read
++        assert not unread, (
++            f"memory_bootstrap_profile declares {sorted(unread)} but "
++            "handle_get_bootstrap_profile never reads them"
 +        )
-+
-+        assert {item.tag: item.count for item in response.tags} == expected_counts
-+        assert response.total_memories == expected_total
-+        assert response.period == period
-+    finally:
-+        await storage.close()
++        assert tool.input_schema["required"] == ["agent_ids"]
+ 
+     @pytest.mark.asyncio
+     async def test_bootstrap_profile_has_version_and_metadata(self):
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2196** (2026-12-03): chore(ci): add ty type check with a baseline, report-only (@doobidoo)
+- **PR #2193** (2026-12-03): fix(plugin): pin the uvx launcher and keep ensure-server inside the plugin folder (@doobidoo)
+- **PR #2192** (2026-12-03): fix(tools): drop unused project_id from memory_bootstrap_profile schema (@Iamgs05)
 - **PR #2191** (2026-12-03): fix(sync): prevent hybrid drift from reviving deleted memories (@doobidoo)
 - **PR #2190** (2026-12-03): chore(release): v13.2.1 (@doobidoo)
 - **PR #2189** (2026-12-03): fix(sync): prevent metadata echoes after hybrid drift reconciliation (@doobidoo)
-- **PR #2188** (2026-12-02): fix(analytics): apply the period of /api/analytics/tag-usage (@goul4rt)
-- **PR #2185** (2026-12-02): fix(analytics): grade activity heatmap days against the busiest day of the window (@goul4rt)
-- **PR #2184** (2026-12-02): fix(plugin): start the MCP server with uvx and stop pinning the hybrid backend (@doobidoo)
 
 ---
 
@@ -3830,31 +3252,31 @@ counted. Keep the memories created in the last 7 or 30 days, as
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506,
+## X. plugin): pin the uvx launcher and keep ensure-server inside the plugin folder
 
 **RULE**:
-When implementing operations in `changelog.d/1506.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/commands/release.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97c1a2db`: sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6565a910`: plugin): pin the uvx launcher and keep ensure-server inside the plugin folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/1506.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/commands/release.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- A hybrid hub no longer pulls back what it forwarded to its secondary (#1506, part 2). Cloudflare stamps a forwarded edit or delete with the time of the forward, so the next pull read it as a newer remote change: the drift scan re-applied the edit on the hub, and a forwarded delete could remove a memory a spoke had re-created in the meantime. The pull now skips a row or tombstone whose stamp is not later than the hub's own forward of that hash (`secondary_forwarded`, which now records the window each forward was in flight, migration 024); a later change made on Cloudflare by another machine still applies.
+2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`, the `==X.Y.Z` pin in `claude-hooks/.mcp.json` and the plugin version in `claude-hooks/.claude-plugin/plugin.json`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97c1a2db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6565a910` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
