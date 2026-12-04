@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "35f4a6e5",
+    "sourceVersion": "82ba6c36",
     "license": "BSD-3-Clause",
-    "contentHash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
-    "lastHarvestedAt": "2026-12-04T05:55:19.313Z",
+    "contentHash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
+    "lastHarvestedAt": "2026-12-04T13:36:00.982Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "46126df7",
+    "sourceVersion": "62a7fe7c",
     "license": "NOASSERTION",
-    "contentHash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
-    "lastHarvestedAt": "2026-12-03T07:16:04.153Z",
+    "contentHash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
+    "lastHarvestedAt": "2026-12-04T13:35:51.294Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -12605,8 +12605,8 @@
     "sourceUrl": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
     "sourceVersion": "hf-abiray-minimax-h3-image-gguf",
     "license": "Open-Source",
-    "contentHash": "6ae6c1fe50920b2c73305411191d390a0f1a99702d24fc78774ee934fc0d418b",
-    "lastHarvestedAt": "2026-11-29T18:38:24.800Z",
+    "contentHash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
+    "lastHarvestedAt": "2026-12-04T13:35:48.179Z",
     "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf"
   },
   "tencent-loopforge": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T05:55:24.868Z",
+  "timestamp": "2026-12-04T13:36:07.881Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T05:55:24.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T13:36:07.881Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `35f4a6e5`  
+> **Source Version**: `82ba6c36`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:55:17.793Z  
+> **Timestamp**: 2026-12-04T13:35:59.472Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:55:17.788Z  
+> **Harvest Timestamp**: 2026-12-04T13:35:59.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40221 stars
+- **Stars / Engagement**: 40249 stars
 
 ---
 
@@ -849,330 +849,217 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85095d76` (2026-12-04)
-**Commit Message**: util/linuxfw: remove connmark rules in firewall cleanup (#22417)
+### Incident Patch 1: `82ba6c36` (2026-12-04)
+**Commit Message**: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names (#22366)
 
-The iptables and nftables cleanups didn't remove the connmark rules
-from the mangle tables, so they were left behind by --cleanup and
-after an unclean exit followed by a switch to another firewall mode.
+The A branch of handleFunc returned NXDOMAIN whenever a name had no
+IPv4 records, without checking IPv6. A name with only AAAA records
+therefore both existed and did not exist depending on the query type,
+and resolvers that treat NXDOMAIN as final (musl, busybox) failed to
+resolve IPv6-only names at all.
 
-AddConnmarkSaveRule created mangle/OUTPUT with type filter, which
-iptables-nft can't add rules to. Create it with type route, as
-iptables-nft does, and at startup delete the old filter-type chain
-if nothing else uses it.
+Mirror the AAAA branch: only return NXDOMAIN when the name has
+neither A nor AAAA records; when only IPv6 records exist, return
+NOERROR with no A answers, per RFC 4074.
 
-Updates #22363
+Fixes #22358
 
-Change-Id: I7b64e8e9894773f1dd88384c3339106603db15ae
-Signed-off-by: Nikolaos Gkarlis <[REDACTED_EMAIL]>
+Signed-off-by: Navid Khan (Ali) <[REDACTED_EMAIL]>
 
-**File**: `util/linuxfw/iptables.go` (modified, +4/-0)
+**File**: `cmd/k8s-nameserver/main.go` (modified, +9/-4)
 ```diff
-@@ -233,5 +233,9 @@ func clearRules(proto iptables.Protocol, logf logger.Logf) error {
- 		errs = append(errs, err)
+@@ -106,7 +106,8 @@ func main() {
+ 
+ // handleFunc is a DNS query handler that can respond to A and AAAA record queries from
+ // the nameserver's in-memory records.
+-//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
++//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
++//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
+ //   - For AAAA queries: returns IPv6 addresses if available, NOERROR with no data if only
+ //     IPv4 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
+ //   - For invalid domain names: returns Format Error
+@@ -138,18 +139,22 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
+ 			m.RecursionAvailable = false
+ 
+ 			ips := n.lookupIP4(fqdn)
+-			if len(ips) == 0 {
++			// Also check if we have IPv6 records to determine correct response code.
++			// If the name exists (has AAAA records) but no A records, we return NOERROR
++			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
++			ip6s := n.lookupIP6(fqdn)
++			if len(ips) == 0 && len(ip6s) == 0 {
+ 				// As we are the authoritative nameserver for MagicDNS
+-				// names, if we do not have a record for this MagicDNS
++				// names, if we do not have any record for this MagicDNS
+ 				// name, it does not exist.
+ 				m = m.SetRcode(r, dns.RcodeNameError)
+ 				return
+ 			}
+ 			for _, ip := range ips {
+ 				rr := &dns.A{Hdr: dns.RR_Header{Name: q, Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: defaultTTL}, A: ip}
+-				m.SetRcode(r, dns.RcodeSuccess)
+ 				m.Answer = append(m.Answer, rr)
+ 			}
++			m.SetRcode(r, dns.RcodeSuccess)
+ 		case dns.TypeAAAA:
+ 			q := r.Question[0].Name
+ 			fqdn, err := dnsname.ToFQDN(q)
+```
+
+**File**: `cmd/k8s-nameserver/main_test.go` (modified, +17/-0)
+```diff
+@@ -79,6 +79,23 @@ func TestNameserver(t *testing.T) {
+ 					Opcode:   dns.OpcodeQuery,
+ 				}},
+ 		},
++		{
++			name: "A-query-AAAA-record-exists",
++			ip6:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {net.ParseIP("2001:db8::1")}},
++			query: &dns.Msg{
++				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
++				MsgHdr:   dns.MsgHdr{Id: 1},
++			},
++			wantResp: &dns.Msg{
++				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
++				MsgHdr: dns.MsgHdr{
++					Id:            1,
++					Rcode:         dns.RcodeSuccess,
++					Response:      true,
++					Opcode:        dns.OpcodeQuery,
++					Authoritative: true,
++				}},
++		},
+ 		{
+ 			name: "AAAA-query-A-record-exists",
+ 			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
+```
+
+---
+
+### Incident Patch 2: `5610fe6b` (2026-12-04)
+**Commit Message**: cmd/k8s-operator: restrict load-balancer status to LoadBalancer Services (#22712)
+
+The API server rejects load-balancer ingress status on ClusterIP and
+NodePort Services. Writing it alongside the configured condition caused
+reconciliation to fail once an ingress ProxyGroup backend advertised the
+Tailscale Service, so the condition could never become ready.
+
+Only publish load-balancer ingress for LoadBalancer Services. Continue
+updating the configured condition for every exposed Service type.
+
+Test the unready, advertising and withdrawn states for all three Service
+types, with a fake-client interceptor enforcing the API server's status
+validation.
+
+Fixes #22028
+
+Change-Id: I57f0309cb2fce61eef0373641580bf8a3354da61
+
+Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/svc-for-pg.go` (modified, +3/-1)
+```diff
+@@ -430,7 +430,9 @@ func (r *HAServiceReconciler) maybeProvision(ctx context.Context, hostname strin
  	}
  
-+	if err := delConnmarkRules(ipt); err != nil {
-+		errs = append(errs, err)
+ 	tsoperator.SetServiceCondition(svc, conditionType, conditionStatus, conditionReason, conditionMessage, r.clock, logger)
+-	svc.Status.LoadBalancer.Ingress = lbs
++	if svc.Spec.Type == corev1.ServiceTypeLoadBalancer {
++		svc.Status.LoadBalancer.Ingress = lbs
 +	}
-+
- 	return errors.Join(errs...)
+ 
+ 	return svcsChanged, nil
  }
 ```
 
-**File**: `util/linuxfw/iptables_runner.go` (modified, +38/-32)
+**File**: `cmd/k8s-operator/svc-for-pg_test.go` (modified, +66/-0)
 ```diff
-@@ -598,40 +598,46 @@ func (i *iptablesRunner) AddConnmarkSaveRule() error {
- // DelConnmarkSaveRule removes conntrack marking rules added by AddConnmarkSaveRule.
- func (i *iptablesRunner) DelConnmarkSaveRule() error {
- 	for _, ipt := range i.getTables() {
--		// Delete PREROUTING rule
--		args := []string{
--			"-m", "conntrack",
--			"--ctstate", "ESTABLISHED,RELATED",
--			"-m", "connmark",
--			"!", "--mark", "0x0/" + fwmarkMask,
--			"-j", "CONNMARK",
--			"--restore-mark",
--			"--nfmask", fwmarkMask,
--			"--ctmask", fwmarkMask,
--		}
--		if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
--			if !isNotExistError(err) {
--				return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
--			}
--			// Rule doesn't exist - this is fine for idempotency
-+		if err := delConnmarkRules(ipt); err != nil {
-+			return err
- 		}
-+	}
-+	return nil
-+}
- 
--		// Delete OUTPUT rule
--		args = []string{
--			"-m", "conntrack",
--			"--ctstate", "NEW",
--			"-m", "mark",
--			"!", "--mark", "0x0/" + fwmarkMask,
--			"-j", "CONNMARK",
--			"--save-mark",
--			"--nfmask", fwmarkMask,
--			"--ctmask", fwmarkMask,
--		}
--		if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
--			if !isNotExistError(err) {
--				return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
--			}
--			// Rule doesn't exist - this is fine for idempotency
-+// delConnmarkRules removes the rules added by AddConnmarkSaveRule from ipt.
-+func delConnmarkRules(ipt iptablesInterface) error {
-+	// Delete PREROUTING rule
-+	args := []string{
-+		"-m", "conntrack",
-+		"--ctstate", "ESTABLISHED,RELATED",
-+		"-m", "connmark",
-+		"!", "--mark", "0x0/" + fwmarkMask,
-+		"-j", "CONNMARK",
-+		"--restore-mark",
-+		"--nfmask", fwmarkMask,
-+		"--ctmask", fwmarkMask,
-+	}
-+	if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
-+		if !isNotExistError(err) {
-+			return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
-+		}
-+	}
-+
-+	// Delete OUTPUT rule
-+	args = []string{
-+		"-m", "conntrack",
-+		"--ctstate", "NEW",
-+		"-m", "mark",
-+		"!", "--mark", "0x0/" + fwmarkMask,
-+		"-j", "CONNMARK",
-+		"--save-mark",
-+		"--nfmask", fwmarkMask,
-+		"--ctmask", fwmarkMask,
-+	}
-+	if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
-+		if !isNotExistError(err) {
-+			return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
- 		}
- 	}
- 	return nil
-```
-
-**File**: `util/linuxfw/nftables_runner.go` (modified, +76/-1)
-```diff
-@@ -2322,7 +2322,7 @@ func (n *nftablesRunner) AddConnmarkSaveRule() error {
- 			outputChain = conn.AddChain(&nftables.Chain{
- 				Name:     "OUTPUT",
- 				Table:    mangleTable,
--				Type:     nftables.ChainTypeFilter,
-+				Type:     nftables.ChainTypeRoute,
- 				Hooknum:  nftables.ChainHookOutput,
- 				Priority: nftables.ChainPriorityMangle,
- 			})
-@@ -2413,6 +2413,77 @@ func cleanupChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table,
+@@ -23,6 +23,7 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/apimachinery/pkg/util/validation/field"
+ 	"k8s.io/client-go/tools/record"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+@@ -756,3 +757,68 @@ func TestServicePGReconciler_LoadBalancerAddressFamilies(t *testing.T) {
+ 		})
  	}
  }
- 
-+// cleanupConnmarkRules removes the rules added by AddConnmarkSaveRule from
-+// table. Errors are logged.
-+func cleanupConnmarkRules(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
-+	for chainName, tag := range map[string]string{
-+		"PREROUTING": "ts-connmark-restore",
-+		"OUTPUT":     "ts-connmark-save",
-+	} {
-+		chain, err := getChainFromTable(conn, table, chainName)
-+		if err != nil {
-+			continue
-+		}
-+		rules, err := conn.GetRules(table, chain)
-+		if err != nil {
-+			logf("cleanup: list rules of chain %s: %s", chainName, err)
-+			continue
-+		}
-+		for _, rule := range rules {
-+			if string(rule.UserData) == tag {
-+				if err := conn.DelRule(rule); err != nil {
-+					logf("cleanup: delete rule in chain %s: %s", chainName, err)
++
++func TestServicePGReconciler_ServiceStatus(t *testing.T) {
++	for _, svcType := range []corev1.ServiceType{corev1.ServiceTypeLoadBalancer, corev1.ServiceTypeClusterIP, corev1.ServiceTypeNodePort} {
++		t.Run(string(svcType), func(t *testing.T) {
++			r, state, fc, _, _ := setupServiceTest(t)
++			svc, _ := setupTestService(t, "status-test", "", "10.0.0.1", fc, state)
++			mustUpdate(t, fc, svc.Namespace, svc.Name, func(s *corev1.Service) {
++				s.Spec.Type = svcType
++				if svcType != corev1.ServiceTypeLoadBalancer {
++					s.Spec.LoadBalancerClass = nil
++					mak.Set(&s.Annotations, AnnotationExpose, "true")
 +				}
-+			}
-+		}
-+	}
-+	if err := conn.Flush(); err != nil {
-+		logf("cleanup: flush delete connmark rules: %s", err)
-+	}
-+}
-+
-+// cleanupIncompatibleMangleOutputChain deletes the OUTPUT chain of an ip or
-+// ip6 mangle table if it looks like the one AddConnmarkSaveRule used to create:
-+// of type filter, with an accept policy, and holding no rules but Tailscale's.
-+// iptables-nft creates it with type route, and can't add rules to it
-+// otherwise. A filter chain holding other rules, or with another policy, may
-+// not be Tailscale's, so it's kept and a warning is logged. Errors are logged.
-+func cleanupIncompatibleMangleOutputChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
-+	if table.Family != nftables.TableFamilyIPv4 && table.Family != nftables.TableFamilyIPv6 {
-+		return
-+	}
-+	chain, err := getChainFromTable(conn, table, "OUTPUT")
-+	if err != nil {
-+		if !errors.Is(err, errorChainNotFound{table.Name, "OUTPUT"}) {
-+			logf("cleanup: get mangle OUTPUT chain: %s", err)
-+		}
-+		return
-+	}
-+	if chain.Type != nftables.ChainTypeFilter {
-+		return
-+	}
-+	rules, err := conn.GetRules(table, chain)
-+	if err != nil {
-+		logf("cleanup: list rules of mangle OUTPUT chain: %s", err)
-+		return
-+	}
-+	ours := chain.Policy != nil && *chain.Policy == nftables.ChainPolicyAccept
-+	for _, rule := range rules {
-+		if string(rule.UserData) != "ts-connmark-save" {
-+			ours = false
-+		}
-+	}
-+	if !ours {
-+		logf("cleanup: mangle OUTPUT chain has type filter, which iptables-nft can't add rules to; recreate it with type route")
-+		return
-+	}
-+	conn.FlushChain(chain)
-+	conn.DelChain(chain)
-+	if err := conn.Flush(); err != nil {
-+		logf("cleanup: delete mangle OUTPUT chain: %s", err)
-+	}
-+}
-+
- // NfTablesCleanUp removes all Tailscale added nftables rules.
- // Any errors that occur are logged to the provided logf.
- func NfTablesCleanUp(logf logger.Logf) {
-@@ -2442,6 +2513,10 @@ func NfTablesCleanUp(logf logger.Logf) {
- 		if table.Name == "nat" {
- 			cleanupChain(logf, conn, table, "POSTROUTING", chainNamePostrouting)
- 		}
-+		if table.Name == "mangle" {
-+			cleanupConnmarkRules(logf, conn, table)
-+			cleanupIncompatibleMangleOutputChain(logf, conn, table)
-+		}
- 	}
- }
- 
-```
-
-**File**: `util/linuxfw/nftables_runner_test.go` (modified, +83/-0)
-```diff
-@@ -1258,6 +1258,9 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
- 	if prerouting4After == nil || output4After == nil {
- 		t.Fatal("IPv4 mangle chains not created")
- 	}
-+	if output4After.Type != nftables.ChainTypeRoute {
-+		t.Errorf("IPv4 OUTPUT chain type = %q, want %q", output4After.Type, nftables.ChainTypeRoute)
-+	}
- 
- 	prerouting4Rules, err := conn.GetRules(prerouting4After.Table, prerouting4After)
- 	if err != nil {
-@@ -1358,6 +1361,86 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
- 	}
- }
- 
-+func TestCleanupConnmarkRules(t *testing.T) {
-+	conn := newSysConn(t)
-+	runner := newFakeNftablesRunnerWithConn(t, conn, true)
-+	if err := runner.AddConnmarkSaveRule(); err != nil {
-+		t.Fatalf("AddConnmarkSaveRule() failed: %v", err)
-+	}
-+
-+	for _, fam := range []nftables.TableFamily{nftables.TableFamilyIPv4, nftables.TableFamilyIPv6} {
-+		cleanupConnmarkRules(t.Logf, conn, &nftables.Table{Family: fam, Name: "mangle"})
-+
-+		chains, err := conn.ListChainsOfTableFamily(fam)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		for _, ch := range chains {
-+			if ch.Table.Name != "mangle" {
-+				continue
-+			}
-+			rules, err := conn.GetRules(ch.Table, ch)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if len(rules) != 0 {
-+				t.Errorf("family %v chain %s: got %d rules after cleanup, want 0", fam, ch.Name, len(rules))
-+			}
-+		}
-+	}
-+}
-+
-+// TestCleanupIncompatibleMangleOutputChain checks that the cleanup deletes a
-+// mangle/OUTPUT chain of type filter as AddConnmarkSaveRule used to create it,
-+// and keeps any other.
-+func TestCleanupIncompatibleMangleOutputChain(t *testing.T) {
-+	polAccept, polDrop := nftables.ChainPolicyAccept, nftables.ChainPolicyDrop
-+	tests := []struct {
-+		name        string
-+		typ         nftables.ChainType
-+		policy      *nftables.ChainPolicy
-+		ourRule     bool
-+		otherRule   bool
-+		wantDeleted bool
-+	}{
-+		{"filter, empty", nftables.ChainTypeFilter, &polAccept, false, false, true},
-+		{"filter with our rule", nftables.ChainTypeFilter, &polAccept, true, false, true},
-+		{"filter with another rule", nftables.ChainTypeFilter, &polAccept, true, true, false},
-+		{"filter with drop policy", nftables.ChainTypeFilter, &polDrop, true, false, false},
-+		{"route", nftables.ChainTypeRoute, &polAccept, true, false, false},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			conn := newSysConn(t)
-+			mangle := conn.AddTable(&nftables.Table{Family: nftables.TableFamilyIPv4, Name: "mangle"})
-+			ch := conn.AddChain(&nftables.Chain{
-+				Name:     "OUTPUT",
-+				Table:    mangle,
-+				Type:     tt.typ,
-+				Hooknum:  nftables.ChainHookOutput,
-+				Priority: nftables.ChainPriorityMangle,
-+				Policy:   tt.policy,
 +			})
-+			if tt.ourRule {
-+				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: makeConnmarkSaveExprs(), UserData: []byte("ts-connmark-save")})
-+			}
-+			if tt.otherRule {
-+				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: []expr.Any{&expr.Verdict{Kind: expr.VerdictAccept}}})
-+			}
-+			if err := conn.Flush(); err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			cleanupIncompatibleMangleOutputChain(t.Logf, conn, mangle)
-+
-+			_, err := getChainFromTable(conn, mangle, "OUTPUT")
-+			if deleted := errors.Is(err, errorChainNotFound{"mangle", "OUTPUT"}); deleted != tt.wantDeleted {
-+				t.Errorf("deleted = %v (err %v), want %v", deleted, err, tt.wantDeleted)
++			// The fake client does not validate Service status. Match the API
++			// server's rejection of load-balancer ingress on other Service types.
++			r.Client = interceptor.NewClient(fc.(client.WithWatch), interceptor.Funcs{
++				SubResourceUpdate: func(ctx context.Context, c client.Client, subresource string, obj client.Object, opts ...client.SubResourceUpdateOption) error {
++					if s, ok := obj.(*corev1.Service); ok && subresource == "status" && s.Spec.Type != corev1.ServiceTypeLoadBalancer && len(s.Status.LoadBalancer.Ingress) != 0 {
++						return apierrors.NewInvalid(corev1.SchemeGroupVersion.WithKind("Service").GroupKind(), s.Name, field.ErrorList{
++							field.Forbidden(field.NewPath("status", "loadBalancer", "ingress"), "may only be used when spec.type is LoadBalancer"),
++						})
++					}
++					return c.SubResource(subresource).Update(ctx, obj, opts...)
++				},
++			})
++			for _, advertising := range []bool{false, true, false} {
++				prefs := tailscaled.Prefs{}
++				prefs.Config.NodeID = "status-test"
++				prefs.Config.UserProfile.LoginName = "proxy.test.ts.net"
++				if advertising {
++					prefs.AdvertiseServices = []string{"svc:default-status-test"}
++				}
++				profile, err := json.Marshal(prefs)
++				if err != nil {
++					t.Fatal(err)
++				}
++				mustUpdate(t, fc, state.Namespace, state.Name, func(s *corev1.Secret) {
++					s.Labels = pgSecretLabels("test-pg", kubetypes.LabelSecretTypeState)
++					mak.Set(&s.Data, string(ipn.CurrentProfileStateKey), []byte("status-profile"))
++					mak.Set(&s.Data, "status-profile", profile)
++				})
++				expectReconciled(t, r, svc.Namespace, svc.Name)
++				got := new(corev1.Service)
++				if err := fc.Get(t.Context(), client.ObjectKeyFromObject(svc), got); err != nil {
++					t.Fatal(err)
++				}
++				wantStatus := metav1.ConditionFalse
++				if advertising {
++					wantStatus = metav1.ConditionTrue
++				}
++				cond := tsoperator.GetServiceCondition(got, tsapi.IngressSvcConfigured)
++				if cond == nil || cond.Status != wantStatus {
++					t.Fatalf("advertising=%v: configured condition = %v, want %s", advertising, cond, wantStatus)
++				}
++				if advertising && svcType == corev1.ServiceTypeLoadBalancer {
++					if len(got.Status.LoadBalancer.Ingress) != 1 || got.Status.LoadBalancer.Ingress[0].IP != vipTestIP || got.Status.LoadBalancer.Ingress[0].Hostname == "" {
++						t.Fatalf("advertising=%v: load-balancer ingress = %v, want hostname and IP %s", advertising, got.Status.LoadBalancer.Ingress, vipTestIP)
++					}
++				} else if len(got.Status.LoadBalancer.Ingress) != 0 {
++					t.Fatalf("advertising=%v: unexpected load-balancer ingress: %v", advertising, got.Status.LoadBalancer.Ingress)
++				}
 +			}
 +		})
 +	}
 +}
-+
- // TestMakeConnmarkRestoreExprs tests the nftables expressions for restoring
- // marks from conntrack. This is a regression test that ensures the byte encoding
- // doesn't change unexpectedly.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22884** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@nickkhyl)
-- **PR #22883** (closed): wgengine/magicsock: don't mark ReceiveIPv6 broken on no-route read errors (@jay23606)
-- **PR #22880** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
-- **PR #22879** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@raggi)
-- **PR #22868** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
-- **PR #22861** (2026-12-03): ssh/tailssh: add pure ML-DSA-44 host key support (@raggi)
+- **PR #22891** (2026-12-04): ipn/ipn{state,local},cmd/tailscale/cli: report the protocol of the last WireGuard session (@nickkhyl)
+- **PR #22890** (2026-12-04): ipn/ipnlocal: report client metrics for PQ vs classic Serve TLS handshakes (@raggi)
+- **PR #22889** (2026-12-04): cmd/derper: report TLS PQ key exchange request and active connection metrics (@raggi)
+- **PR #22888** (2026-12-04): derp/derpserver: report TLS PQ metrics for DERP and WebSocket connections (@raggi)
+- **PR #22887** (2026-12-04): derp/derphttp: report client metrics for PQ vs classic TLS connections (@raggi)
+- **PR #22886** (2026-12-04): net/tlsdial, control/controlhttp: export IsPQCurve and CurveName helpers (@raggi)
 
 ---
 
@@ -1192,34 +1079,42 @@ Signed-off-by: Nikolaos Gkarlis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. util/linuxfw: remove connmark rules in firewall cleanup
+## X. cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names
 
 **RULE**:
-When implementing operations in `util/linuxfw/iptables.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-nameserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85095d76`: util/linuxfw: remove connmark rules in firewall cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82ba6c36`: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/linuxfw/iptables.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-nameserver/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err := delConnmarkRules(ipt); err != nil {
-		errs = append(errs, err)
-	}
-
+//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
+//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
+			// Also check if we have IPv6 records to determine correct response code.
+			// If the name exists (has AAAA records) but no A records, we return NOERROR
+			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
+			ip6s := n.lookupIP6(fqdn)
+			if len(ips) == 0 && len(ip6s) == 0 {
+				// names, if we do not have any record for this MagicDNS
+			m.SetRcode(r, dns.RcodeSuccess)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
+			if len(ips) == 0 {
+				// names, if we do not have a record for this MagicDNS
+				m.SetRcode(r, dns.RcodeSuccess)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85095d76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82ba6c36` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

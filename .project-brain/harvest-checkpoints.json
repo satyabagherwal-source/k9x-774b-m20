@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T13:21:45.099Z",
+  "last_updated": "2026-12-04T13:36:00.993Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
-      "verified_at": "2026-12-04T05:55:19.322Z",
+      "content_hash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
+      "verified_at": "2026-12-04T13:36:00.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:55:19.322Z"
+      "last_updated": "2026-12-04T13:36:00.992Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
-      "verified_at": "2026-12-03T07:16:04.163Z",
+      "content_hash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
+      "verified_at": "2026-12-04T13:35:51.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:16:04.163Z"
+      "last_updated": "2026-12-04T13:35:51.304Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -19011,14 +19011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "content_hash": "6ae6c1fe50920b2c73305411191d390a0f1a99702d24fc78774ee934fc0d418b",
-      "verified_at": "2026-11-29T18:38:24.808Z",
+      "content_hash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
+      "verified_at": "2026-12-04T13:35:48.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:38:24.808Z"
+      "last_updated": "2026-12-04T13:35:48.189Z"
     },
     "Tencent/LoopForge": {
       "repository": "Tencent/LoopForge",

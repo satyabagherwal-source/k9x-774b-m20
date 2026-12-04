@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:21:45.095Z",
-  "total_cycles_completed": 15198,
-  "total_learnings_persisted": 15198,
-  "total_rules_promoted": 13246,
+  "last_updated": "2026-12-04T13:36:00.988Z",
+  "total_cycles_completed": 15201,
+  "total_learnings_persisted": 15201,
+  "total_rules_promoted": 13248,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:11:46.222Z",
-      "repository": "callstack/react-native-paper",
-      "learningId": "learn-github-callstack-react-native-paper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:11:48.838Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:11:55.216Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:22:20.624Z",
       "repository": "LiquidAI/LFM3-1.7B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T13:21:45.095Z",
       "repository": "trailbaseio/trailbase",
       "learningId": "learn-github-trailbaseio-trailbase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:35:48.186Z",
+      "repository": "Abiray/MiniMax-H3-Image-GGUF",
+      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:35:51.301Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:36:00.988Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

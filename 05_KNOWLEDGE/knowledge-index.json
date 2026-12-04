@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T13:22:28.657Z",
+  "last_updated": "2026-12-04T13:36:08.657Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30338,
+  "total_items": 30342,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "35f4a6e5",
-      "content_hash": "53c5aaebbd8d76e59be5e6bea1339b56a60df04f0b67a3e88b2811bb44c7d685",
+      "source_version": "82ba6c36",
+      "content_hash": "1bb4ee9cfff19559e0cec94241b77cfb980dd22ba874e45e71a795579dddecd9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:55:19.999Z"
+      "persisted_at": "2026-12-04T13:36:01.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "35f4a6e5",
-      "content_hash": "f204ac2293b6dbe3aa52f05c467a2224d7872d141fa1125da745d3aeb69db8ab",
+      "source_version": "82ba6c36",
+      "content_hash": "120d642f13a0d866dc39d0a891124347a9977a226294b2abfe502018c597df1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:55:20.308Z"
+      "persisted_at": "2026-12-04T13:36:01.920Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226285,8 +226285,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "35f4a6e5",
-      "content_hash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
+      "source_version": "82ba6c36",
+      "content_hash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226554,6 +226554,11 @@
           "number": 12185,
           "title": "util/linuxfw: remove connmark rules in firewall cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12225,
+          "title": "cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226561,7 +226566,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:55:18.925Z",
+      "verified_at": "2026-12-04T13:36:00.618Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226652,9 +226657,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a237372c3d54547e33eb1b93d60681c1c360ed1c6962a2865dc7053bc6cf02d",
+      "content_hash": "185fa2552e8e8291fa8b0b6fb24a675ed04ea11b3ed13a3b4cf5c457a15b54f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:55:25.311Z"
+      "persisted_at": "2026-12-04T13:36:08.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226664,9 +226669,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc11ba8b41a492a24053385308a82d8ca752c5416bfe4027ea2f96ec05b0cf44",
+      "content_hash": "c79f1f5a24ef006ee6bb0001ceb128bcca470f9ac4d003be4bd8721e6ea5ca12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:55:25.581Z"
+      "persisted_at": "2026-12-04T13:36:08.657Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -228597,8 +228602,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "46126df7",
-      "content_hash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
+      "source_version": "62a7fe7c",
+      "content_hash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -228686,6 +228691,11 @@
           "number": 11933,
           "title": "[QueryEngineV2] Seek and check LIKE prefixes in invocation index reads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12224,
+          "title": "[Storage] Read a missing span context or trace id as no trace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228693,7 +228703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:16:03.793Z",
+      "verified_at": "2026-12-04T13:35:50.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228787,10 +228797,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "46126df7",
-      "content_hash": "bbabab39d4225a1defc6e060f4ae80db56efb0aaedde0a151d5e925713af30ac",
+      "source_version": "62a7fe7c",
+      "content_hash": "dce5e44653f979038bfeaaf6a76117347bc42b11af5dcdb2184c188a0cfa25d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:16:04.808Z"
+      "persisted_at": "2026-12-04T13:35:51.986Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -228811,10 +228821,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "46126df7",
-      "content_hash": "4151dc0e02f7efe78abf27619aee9b546be8440f04d2ecd365339a3e6b45b1ae",
+      "source_version": "62a7fe7c",
+      "content_hash": "b4c065c660d0e4d4b1b02048c3910f08c78ae9a81bf6873d70c74377227cde59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:05.135Z"
+      "persisted_at": "2026-12-04T13:35:52.247Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -228824,9 +228834,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "765a0e88d0c0cf7ab78615e099626f5329c00ebc21a18d36291b4d40877e82ec",
+      "content_hash": "33c045a4cbfa16967d5a8a5b975c2028d718dfa04357299bfca2cbf44b79d1eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:16:15.527Z"
+      "persisted_at": "2026-12-04T13:36:06.207Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -228848,9 +228858,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4f641fa85da8903b38800be6ee4b88b531dee1a456d77a4bcfd436e4eeb7297",
+      "content_hash": "67299de197a5406fdc7d4bae4a9f211afd1b3099365180e793497aaef24ee722",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:15.782Z"
+      "persisted_at": "2026-12-04T13:36:06.471Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -254569,7 +254579,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "6ae6c1fe50920b2c73305411191d390a0f1a99702d24fc78774ee934fc0d418b",
+      "content_hash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
       "dossier_path": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "promoted_rules": [],
@@ -254578,7 +254588,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:38:24.534Z",
+      "verified_at": "2026-12-04T13:35:47.760Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254595,9 +254605,9 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "7d749b603a4501792ba56ed0a42f7701acebcd93b672b85d1464a761544f7dcc",
+      "content_hash": "4af2476719c38fefcc9fc31b7bf3d8c4e5152099e9eeceb00244cfe8c930a482",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T18:38:25.056Z"
+      "persisted_at": "2026-12-04T13:35:48.507Z"
     },
     "learn-huggingface-xiaomi-research-xiaomi-ocr-0": {
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
@@ -254775,9 +254785,9 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab6b4075e20bc2b15b8d608f20f31d9b6a14d7c0e9d3e721b60c10ac87e0174a",
+      "content_hash": "13d4533f25779583a17d60f2f2312ba3fa484f9e2f2dcfa978b598dfcab11ddd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T18:38:45.713Z"
+      "persisted_at": "2026-12-04T13:36:07.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i",
@@ -420337,6 +420347,58 @@
       "content_hash": "4061579d8e27d4715d769f3c09be10735116d9e3225bbeb1366b9bead4cdb6c0",
       "domain_letter": "F",
       "persisted_at": "2026-12-04T13:22:26.265Z"
+    },
+    "rule-12224": {
+      "learning_id": "rule-12224",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12224,
+      "title": "[Storage] Read a missing span context or trace id as no trace",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "62a7fe7c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:35:50.922Z"
+    },
+    "candidate_directive-storage-read-a-missing-span-context-or-trace-id-as-no-trace": {
+      "item_id": "candidate_directive-storage-read-a-missing-span-context-or-trace-id-as-no-trace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1CYR-storage-read-a-missing-span-context-or-trace-id-as-no-trace.md",
+      "title": "[Storage] Read a missing span context or trace id as no trace",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e1bc61fade61f884e148b25254bf76e7fb62a1ebcd653d12836925dd256fa65",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:36:05.866Z"
+    },
+    "rule-12225": {
+      "learning_id": "rule-12225",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12225,
+      "title": "cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "82ba6c36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:36:00.618Z"
+    },
+    "candidate_directive-cmd-k8s-nameserver-return-noerror-for-a-queries-on-ipv6-only-names": {
+      "item_id": "candidate_directive-cmd-k8s-nameserver-return-noerror-for-a-queries-on-ipv6-only-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1EMZ-cmd-k8s-nameserver-return-noerror-for-a-queries-on-ipv6-only-names.md",
+      "title": "cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fc147e043f0c8d43069e33e5702bef098f911815b6f5f8dbff84841e6595a15",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:36:08.028Z"
     }
   },
   "ai-builder-brain": {

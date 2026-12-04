@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:22:27.996Z",
+  "last_updated": "2026-12-04T13:36:08.028Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105703,6 +105703,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8F6BF0-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-1CYR",
+      "directive_title": "[Storage] Read a missing span context or trace id as no trace",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1CYR-storage-read-a-missing-span-context-or-trace-id-as-no-trace.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1EMZ",
+      "directive_title": "cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1EMZ-cmd-k8s-nameserver-return-noerror-for-a-queries-on-ipv6-only-names.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-76DA6A",
+      "directive_title": "[Storage] Read a missing span context or trace id as no trace",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-76DA6A--storage-read-a-missing-span-context-or-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-6295A7",
+      "directive_title": "cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6295A7-cmd-k8s-nameserver-return-noerror-for-a-.md",
       "staged_date": "2026-12-04"
     }
   ]

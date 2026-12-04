@@ -16076,3 +16076,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-04T13:21:29.961Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `b818849a` | Multi-dimensional audit evidence | 2026-12-04T13:21:45.088Z |
 | `learn-dom-f-76a6a9b7` | `project://trailbaseio-trailbase` | `b818849a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md` | 2026-12-04T13:22:25.564Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-12-04T13:35:48.179Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `62a7fe7c` | Multi-dimensional audit evidence | 2026-12-04T13:35:51.294Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `82ba6c36` | Multi-dimensional audit evidence | 2026-12-04T13:36:00.982Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "46126df7",
+  "source_version": "62a7fe7c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T07:16:04.481Z",
+  "timestamp": "2026-12-04T13:35:51.652Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `46126df7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T07:16:04.481Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `62a7fe7c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T13:35:51.652Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from restatedev/restate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:16:02.478Z  
+> **Harvest Timestamp**: 2026-12-04T13:35:49.771Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4772 stars
+- **Stars / Engagement**: 4781 stars
 
 ---
 
@@ -1625,13 +1625,13 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6163** (2026-12-04): **`restatectl nodes remove` refusal prints a literal `{node_id}` placeholder**
+  *Symptoms*: ## Summary  `restatectl nodes remove` correctly refuses to remove a node that is still unsafe to disable (exit code 1), but the top-level error line carries an uninterpolated placeholder instead of the node id:  ``` Error: It is not safe to disable node {node_id}   ├─ log server cannot be disabled because it is in read-write state ```  The underlying cause below it is formatted correctly, which makes the missing interpolation easy to spot — and makes the refusal line the only place that should have named the node, naming nothing. The same literal appears for every refusal reason, for every node id, and with `--json`.  ## Environment  - `restatectl` 1.8.1 (`restatectl 1.8.1 (20efb1b aarch64-apple-darwin)`) - `restate-server` v1.8.1, commit `20efb1b` (release binary, single node,   default configuration, auto-provisioned) - Reproduced on macOS; this is CLI-side message construction, platform   independent - Upstream `main` still contains the same line (checked 2026-12-04), so this   is not specific to the 1.8.1 release  ## Reproduction  Start a node and read its id:  ```bash D=$(mktemp -d /tmp/restate-r10.XXXXXX) restate-server --no-logo --listen-mode tcp --base-dir "$D" >"$D/server.log" 2>&1 & SERVER=$!  until restatectl nodes list >"$D/nodes.txt" 2>/dev/null && grep -q 'N[0-9]' "$D/nodes.txt"; do   sleep 0.3 done ID=$(grep -oE 'N[0-9]+' "$D/nodes.txt" | head -1) ```  Remove it while it is still a read-write log server:  ```bash NO_COLOR=1 restatectl nodes remove --nodes "$ID"
+
 - **Issue #6102** (2026-11-30): **V2 returns wrong LIMIT pages during index backfill**
   *Symptoms*: ORDER BY created_at LIMIT 50 skips rows until backfill finishes (repro up to 1.15M rows). Pushed-down limit is applied to unsorted fallback batches before sorting. Opt-in feature.
   **Post-Mortem & Fix Analysis**:
   >  <!-- PULLFROG_DIVIDER_DO_NOT_REMOVE_PLZ --> <sup><a href="https://pullfrog.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pullfrog.com/logos/frog-squircle-18px.png"><img src="https://pullfrog.com/logos/frog-green-full-18px.png" width="9px" height="9px" style="vertical-align: middle; " alt="Pullfrog"></picture></a>&nbsp;&nbsp;｜ [Build this ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=build) ｜ [Make a plan ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=plan)</sup>
-
-- **Issue #6066** (2026-11-28): **Journal v2 feature flag is enabled at partition processor open instead of at a log position**
-  *Symptoms*: ## Problem  `PersistedFeatures::journal_v2` decides whether the state machine creates journal v2 or journal v1 entries (`state_machine/mod.rs:853`, `state_machine/mod.rs:1378`). All replicas must flip it at the same log position. Today it can be flipped when a partition processor opens its store, based on node-local state, so two replicas applying the same record can take different branches.  ## How the flag is flipped outside the log  When a processor is created, `Fsm::verify_and_run_migrations` turns the flag on and persists it if the stored `min_restate_version` is at least 1.6.0:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/worker/src/partition/processor/fsm.rs#L132-L146  `min_restate_version` is not only set by version barriers. Enabling a storage feature at store open raises it as well, and storage features are node-local:  https://github.com/restatedev/restate/blob/954797e4a36cf146ab4261cf0b6622375d1f5ae6/crates/partition-store/src/features.rs#L350-L358  Whether a storage feature is enabled depends on the local store (for example `is_store_empty`, `partition_store.rs:733`) and on local configuration. So the input to the on-open flip differs between replicas, and the flip itself happens at whatever LSN the replica had applied when it was opened.  ## Consequences  - **Replica rebuilt from the log.** A replica that starts with an empty store on a partition whose log predates the switch to journal v2 flips the flag at open and
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1648,546 +1648,723 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42aca28d` (2026-12-02)
-**Commit Message**: [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads
+### Incident Patch 1: `1c277c7a` (2026-12-03)
+**Commit Message**: [Storage] Read a missing span context or trace id as no trace
 
-A query of `sys_invocation_status` or `sys_invocation` with a condition such
-as `scope LIKE 'tenant-%'` read an entry index without it: the index read
-only learned of comparisons, so it fetched every status in range for the
-query to drop most of them. On mk02, the newest page of a scope prefix's
-invocations timed out after 180 s.
+Every stored span context carries its trace id as a protobuf `bytes`
+field, and writers fill it with all 16 bytes even when there is no
+trace. Untraced invocations, the usual case without tracing, so store
+20 bytes for nothing: the span context field, its 18-byte body, and the
+16 zero bytes in it. That's once in their status, once in each call or
+send command, and once in inbox, outbox and timer entries.
 
-Now a top-level `LIKE 'p%'`, or `starts_with(column, 'p')`, on the service,
-the handler, the object key, the scope, the caller's service or the limit key
-reaches the index read:
+Readers rejected a trace id of anything but exactly 16 bytes and a
+missing span context, so writers can't leave them out while a replica
+might run, or roll back to, a release that requires them. This change
+only relaxes the readers; writers keep storing both.
 
-- **The service**, which the keys hold, is sought:
-  `target_service_name LIKE 'Coun%'` reads only the keys of the services
-  starting with `Coun` in each hour, as listing those services would.
-- **The others**, which the keys' values hold, are checked on each key before
-  its status is fetched, as comparisons on them already are. NULL starts with
-  no prefix, not even `''`.
+- `try_bytes_into_trace_id` accepts 16 bytes or none, reading none as
+  `TraceId::INVALID`, and names the length it got otherwise. Span
+  contexts, linked span relations and the lazy invocation status
+  reader all decode through it.
+- `span_context_or_empty` reads a missing span context as
+  `ServiceInvocationSpanContext::empty()` for invocation statuses,
+  service invocations, journal v2 call and send commands, and journal
+  v1 call results. The lazy status read
 
-Only what a scan of the stats tables already reads as a prefix qualifies: a
-literal followed by one `%`, case-sensitive and not negated. A prefix inside
-an OR stays the query's to check, and the query still checks every condition
-on the 
-
-**File**: `crates/distributed-datafusion/src/access/pinned_choices.rs` (modified, +8/-3)
+**File**: `crates/storage-api/proto/dev/restate/storage/v1/domain.proto` (modified, +8/-0)
 ```diff
-@@ -381,13 +381,18 @@ async fn each_table_chooses_its_index_reads_as_today() {
-         ("SELECT id WHERE created_at >= T1 ORDER BY id ASC NULLS LAST LIMIT 5",
-             "entry_by_status_created/1, entry_by_created/1"),
-         // Any rows: an index whose read the conditions narrow, in no order,
--        // without a bound. The creation index narrows by service or time; since
--        // a time, the status index's keys alone come first, as they hold the
--        // IDs, but not `canonical_id`.
-+        // without a bound. The creation index narrows by service, or a prefix
-+        // of it, or time, not by what its values hold; since a time, the
-+        // status index's keys alone come first, as they hold the IDs, but not
-+        // `canonical_id`.
-         ("SELECT id LIMIT 5",
-             "scan"),
-         ("SELECT id WHERE target_service_name = 'Utils' LIMIT 5",
-             "entry_by_created/1"),
-+        ("SELECT id WHERE target_service_name LIKE 'Util%' LIMIT 5",
-+            "entry_by_created/1"),
-+        ("SELECT id WHERE scope LIKE 'tenant-%' LIMIT 5",
-+            "scan"),
-         ("SELECT id WHERE created_at >= T1 LIMIT 5",
-             "entry_by_status_created/1, entry_by_created/1"),
-         ("SELECT id, canonical_id WHERE created_at >= T1 LIMIT 5",
-```
-
-**File**: `crates/distributed-datafusion/src/tables/invocation_status/tests.rs` (modified, +7/-1)
-```diff
-@@ -1589,13 +1589,19 @@ async fn covered_queries_read_the_entry_indexes_keys_alone() {
-             assert!(metric(&read, "entry_index_statuses") > Some(0), "{read}");
-             // With a column only the statuses hold, the conditions on what the
-             // creation index's values hold still apply to each key before its
--            // status is fetched: only the matching invocations' are.
-+            // status is fetched: only the matching invocations' are. So do
-+            // prefixes, which a read seeks of the service its keys hold.
-             for condition in [
-                 "invoked_by_service_name = 'Edge'",
-                 "scope >= 'ten' AND scope < 'teo'",
-                 "limit_key IN ('tenant/eu', 'other')",
-                 "target_service_name = 'Counter' AND target_service_key IN ('k2', 'k5', 'k11')",
-                 "scope IS NULL AND invoked_by_service_name IS NULL",
-+                "scope LIKE 'ten%'",
-+                "invoked_by_service_name LIKE 'Ed%'",
-+                "starts_with(limit_key, 'tenant/')",
-+                "target_service_name LIKE 'Coun%'",
-+                "target_service_name LIKE 'C%' AND target_service_key LIKE 'k1%'",
-             ] {
-                 let sql = format!(
-                     "SELECT id, modified_at FROM sys_invocation_status WHERE {condition} \
-```
-
-**File**: `crates/partition-store/src/index/binding.rs` (modified, +8/-0)
-```diff
-@@ -361,6 +361,14 @@ impl<C: FieldPredicateCodec> PrepareKeyColumn<C::Literal> for ColumnField<C> {
-     ) -> crate::Result<Option<PreparedFieldPredicate>> {
-         C::try_prepare_value(predicate, literals)
-     }
-+
-+    fn prepare_prefix(
-+        &self,
-+        prefix: &str,
-+        literals: &mut Vec<u8>,
-+    ) -> crate::Result<Option<PreparedFieldPredicate>> {
-+        C::try_prepare_prefix(prefix, literals)
-+    }
+@@ -390,7 +390,13 @@ message ServiceInvocationResponseSink {
+   }
  }
  
- /// A bucket field, as a binding passes it to a view's hooks: its codec and the
++// Since v1.8.2, readers take a missing field of this type as an empty span
++// context. Writers still store every span context, even an empty one, and may
++// leave it out only on partitions held to v1.8.2 or newer. See the TODO(v1.9)
++// in protobuf_types.rs.
+ message SpanContext {
++  // 16 bytes, or none for no trace since v1.8.2. Writers still store no trace
++  // as 16 zero bytes, under the same rule as a missing span context.
+   bytes trace_id = 1;
+   uint64 span_id = 2;
+   uint32 trace_flags = 3;
+@@ -399,12 +405,14 @@ message SpanContext {
+   optional SpanRelation span_relation = 6;
+ }
+ 
++// Reads only the trace id of a stored SpanContext.
+ message SpanContextLite { bytes trace_id = 1; }
+ 
+ message SpanRelation {
+   message Parent { uint64 span_id = 1; }
+ 
+   message Linked {
++    // Same encoding as SpanContext.trace_id.
+     bytes trace_id = 1;
+     uint64 span_id = 2;
+   }
 ```
 
-**File**: `crates/partition-store/src/invocation_status_table/entry_index_read.rs` (modified, +172/-38)
+**File**: `crates/storage-api/src/protobuf_types.rs` (modified, +320/-44)
 ```diff
-@@ -157,19 +157,32 @@ const LIMITS: OrderedRunsLimits = OrderedRunsLimits {
- const WINDOW: usize = INVOCATION_STATUS_MULTI_GET_BATCH_SIZE.get();
- const KEY_LEN: usize = InvocationStatusKey::serialized_length_fixed();
+@@ -486,14 +486,14 @@ pub mod v1 {
+                             PreFlightInvocationArgument::Input(PreFlightInvocationInput {
+                                 argument,
+                                 headers,
+-                                span_context: expect_or_fail!(span_context)?.try_into()?,
++                                span_context: span_context_or_empty(span_context)?,
+                             })
+                         } else {
+                             PreFlightInvocationArgument::Journal(PreFlightInvocationJournal {
+                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
+                                     length: journal_length,
+                                     commands,
+-                                    span_context: expect_or_fail!(span_context)?.try_into()?,
++                                    span_context: span_context_or_empty(span_context)?,
+                                 },
+                                 pinned_deployment: derive_pinned_deployment(
+                                     deployment_id,
+@@ -536,14 +536,14 @@ pub mod v1 {
+                             PreFlightInvocationArgument::Input(PreFlightInvocationInput {
+                                 argument,
+                                 headers,
+-                                span_context: expect_or_fail!(span_context)?.try_into()?,
++                                span_context: span_context_or_empty(span_context)?,
+                             })
+                         } else {
+                             PreFlightInvocationArgument::Journal(PreFlightInvocationJournal {
+                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
+                                     length: journal_length,
+                                     commands,
+-                                    span_context: expect_or_fail!(span_context)?.try_into()?,
++                                    span_context: span_context_or_empty(span_context)?,
+                                 },
+                                 pinned_deployment: derive_pinned_deployment(
+                                     deployment_id,
+@@ -592,7 +592,7 @@ pub mod v1 {
+                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
+                                     length: journal_length,
+                                     commands,
+-                                    span_context: expect_or_fail!(span_context)?.try_into()?,
++                                    span_context: span_context_or_empty(span_context)?,
+                                 },
+                                 pinned_deployment: derive_pinned_deployment(
+                                     deployment_id,
+@@ -636,8 +636,7 @@ pub mod v1 {
+                                             crate::invocation_status_table::JournalMetadata {
+                                                 length: journal_length,
+                                                 commands,
+-                                                span_context: expect_or_fail!(span_context)?
+-                                                    .try_into()?,
++                                                span_context: span_context_or_empty(span_context)?,
+                                             },
+                                         pinned_deployment: derive_pinned_deployment(
+                                             deployment_id,
+@@ -673,7 +672,7 @@ pub mod v1 {
+                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
+                                     length: journal_length,
+                                     commands,
+-                                    span_context: expect_or_fail!(span_context)?.try_into()?,
++                                    span_context: span_context_or_empty(span_context)?,
+                                 },
+                                 pinned_deployment: derive_pinned_deployment(
+                                     deployment_id,
+@@ -717,7 +716,7 @@ pub mod v1 {
+                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
+                                     length: journal_length,
+                                     commands,
+-                                    span_context: expect_or_fail!(span_context)?.try_into()?,
++                                    span_context: span_context_or_empty(span_context)?,
+                                 },
+                                 pinned_deployment: derive_pinned_deployment(
+                                     deployment_id,
+@@ -1734,11 +1733,7 @@ pub mod v1 {
+                         .ok_or_else(|| ConversionError::missing_field("invocation_target"))?,
+                 )?;
  
--/// The conditions of `selection` on `column`, which `take` takes out of their
--/// clauses.
-+/// A condition on a column whose value an index key's value holds.
-+#[derive(Clone)]
-+enum ValueCondition<V> {
-+    /// A comparison, a list or a NULL check.
-+    Is(ValuePredicate<V>),
-+    /// A literal prefix of a `#[starts_with]` column, such as `LIKE 'p%'`,
-+    /// which NULL never meets.
-+    StartsWith(ReString),
-+}
-+
-+/// The conditions of `selection` on `column`: those `take` takes out of their
-+/// clauses, and the column's prefixes.
- fn conditions<'a, T: SelectionSchema, V: Clone + 'a>(
-     selection: &'a Selection<T>,
-     column: T::Column,
-     take: impl Fn(&'a T::Clause) -> Option<&'a ValuePredicate<V>>,
--) -> Box<[ValuePredicate<V>]> {
-+) -> Box<[ValueCondition<V>]> {
-     match selection {
-         Selection::Predicates(predicates) => predicates
-             .for_column(column)
-             .iter()
--            .filter_map(take)
--            .cloned()
-+            .filter_map(|clause| match take(clause) {
-+                Some(predicate) => Some(ValueCondition::Is(predicate.clone())),
-+                None => T::starts_with_prefix(clause)
-+                    .map(|prefix| ValueCondition::StartsWith(prefix.into())),
-+            })
-             .collect(),
-         Selection::All | Selection::Empty => Box::default(),
-     }
-@@ -532,11 +545,11 @@ impl EntryIndexRead {
- /// `Edge`.
- #[derive(Clone)]
- struct EntryConditions {
--    handlers: Box<[ValuePredicate<ReString>]>,
--    scopes: Box<[ValuePredicate<Option<ReString>>]>,
--    service_keys: Box<[ValuePredicate<Option<ReString>>]>,
--    callers: Box<[ValuePredicate<Option<ReString>>]>,
--    limit_keys: Box<[ValuePredicate<Option<ReString>>]>,
-+    handlers: Box<[ValueCondition<ReString>]>,
-+    scopes: Box<[ValueCondition<Option<ReString>>]>,
-+    service_keys: Box<[ValueCondition<Option<ReString>>]>,
-+    callers: Box<[ValueCondition<Option<ReString>>]>,
-+    limit_keys: Box<[ValueCondition<Option<ReString>>]>,
-     partition_keys: PartitionKeyFilter,
- }
- 
-@@ -571,8 +584,8 @@ impl EntryConditions {
-     /// The conditions of a read of a status index, on the handler and the
-     /// scope, which its values hold.
-     fn of_target(
--        handlers: Box<[ValuePredicate<ReString>]>,
--        scopes: Box<[ValuePredicate<Option<ReString>>]>,
-+        handlers: Box<[ValueCondition<ReString>]>,
-+        scopes: Box<[ValueCondition<Option<ReString>>]>,
-     ) -> Self {
-         Self {
-             handlers,
-@@ -604,15 +617,15 @@ impl EntryConditions {
-             if !self
-                 .handlers
-                 .iter()
--                .all(|predicate| holds(predicate, handler))
-+                .all(|condition| holds(condition, handler))
-             {
-                 return Ok(false);
-             }
-         }
--        let all = |predicates: &[ValuePredicate<Option<ReString>>], value: Option<&str>| {
--            predicates
-+        let all = |conditions: &[ValueCondition<Option<ReString>>], value: Option<&str>| {
-+            conditions
-                 .iter()
--                .all(|predicate| holds_nullable(predicate, value))
-+                .all(|condition| holds_nullable(condition, value))
-         };
-         if !all(&self.scopes, target.scope) {
-             return Ok(false);
-@@ -631,11 +644,11 @@ impl EntryConditions {
-     /// their `Arc` included.
-     fn retained_bytes(&self) -> usize {
-         let nullable = |value: &Option<ReString>| value.as_ref().map_or(0, |value| value.len());
--        let nullable_heap = |predicates: &[ValuePredicate<Option<ReString>>]| {
--            std::mem::size_of_val(predicates)
--                + predicates
-+        let nullable_heap = |conditions: &[ValueCondition<Option<ReString>>]| {
-+            std::mem::size_of_val(conditions)
-+                + conditions
-                     .iter()
--                    .map(|predicate| predicate_heap(predicate, nullable))
-+                    .map(|condition| condition_heap(condition, nullable))
-                     .sum::<usize>()
-         };
-         std::mem::size_of::<Self>()
-@@ -644,7 +657,7 @@ impl EntryConditions {
-             + self
-                 .handlers
-                 .iter()
--                .map(|predicate| predicate_heap(predicate, |value: &ReString| value.len()))
-+                .map(|condition| condition_heap(condition, |value: &ReString| value.len()))
-                 .sum::<usize>()
-             + nullable_heap(&self.scopes)
-             + nullable_heap(&self.service_keys)
-@@ -654,8 +667,12 @@ impl EntryConditions {
-     }
- }
- 
--/// Whether `value` meets `predicate`.
--fn holds(predicate: &ValuePredicate<ReString>, value: &str) -> bool {
-+/// Whether `value` meets `condition`.
-+fn holds(condition: &ValueCondition<ReStr
-```
-
-**File**: `crates/storage-query-api/src/schema/analysis_tests.rs` (modified, +95/-0)
-```diff
-@@ -701,3 +701,98 @@ fn lanes_are_chosen_per_alternative() {
-         assert_eq!((&read[..], &union[..]), (expected, expected), "{sql}");
-     }
- }
-+
-+/// A top-level `LIKE 'p%'`, or `starts_with`, on a column both the table and
-+/// an index view declare `#[starts_with]` reaches the index read, in its union
-+/// and in every alternative, as the prefix a scan of the table reads: only a
-+/// literal followed by one `%` (`compile`'s tests cover escapes). One inside an
-+/// OR, a negated or case-insensitive one, and any other pattern stay the
-+/// query's to check.
-+#[test]
-+fn index_restrictions_carry_top_level_prefixes() {
-+    use crate::schema::index::index_restriction;
-+    use crate::tables::index::EntryByCreated;
-+    use crate::tables::invocation_status::InvocationStatus;
-+
-+    // The prefixes of a selection, by column.
-+    fn prefixes(selection: &Selection<EntryByCreated>) -> Vec<(&'static str, String)> {
-+        let Selection::Predicates(predicates) = selection else {
-+            return Vec::new();
-+        };
-+        EntryByCreated::COLUMNS
-+            .iter()
-+            .flat_map(|&column| {
-+                predicates
-+                    .for_column(column)
-+                    .iter()
-+                    .filter_map(move |clause| {
-+                        let prefix = EntryByCreated::starts_with_prefix(clause)?;
-+                        Some((EntryByCreated::tag(column), prefix.to_owned()))
-+                    })
-+            })
-+            .collect()
-+    }
-+    // The prefixes of the union and of each alternative of a read for `sql`,
-+    // as the optimizer plans it: coerced, with its casts of literals folded.
-+    let schema = DFSchema::try_from(InvocationStatus::arrow_schema().as_ref().clone()).unwrap();
-+    let context = SessionContext::new();
-+    let simplifier = ExprSimplifier::new(
-+        SimplifyContext::builder()
-+            .with_schema(Arc::new(schema.clone()))
-+            .build(),
-+    );
-+    let carried = |sql: &str| {
-+        let expr = context.parse_sql_expr(sql, &schema).unwrap();
-+        let expr = simplifier.simplify(simplifier.coerce(expr, &schema).unwrap());
-+        let filter = context
-+            .create_physical_expr(expr.unwrap(), &schema)
-+            .unwrap();
-+        let restriction = index_restriction::<EntryByCreated>(&[filter])
-+            .unwrap()
-+            .unwrap();
-+        let alternatives: Vec<_> = restriction.alternatives().iter().map(prefixes).collect();
-+        (prefixes(restriction.union()), alternatives)
-+    };
-+    let owned = |pairs: &[(&'static str, &str)]| -> Vec<(&'static str, String)> {
-+        pairs
-+            .iter()
-+            .map(|(column, prefix)| (*column, prefix.to_string()))
-+            .collect()
-+    };
-+
-+    let scope = owned(&[("scope", "tenant-")]);
-+    assert_eq!(
-+        carried("scope LIKE 'tenant-%'"),
-+        (scope.clone(), vec![scope.clone()])
-+    );
-+    let both = owned(&[
-+        ("target_service_name", "Coun"),
-+        ("invoked_by_service_name", "Ed"),
-+    ]);
-+    assert_eq!(
-+        carried("starts_with(target_service_name, 'Coun') AND invoked_by_service_name LIKE 'Ed%'"),
-+        (both.clone(), vec![both])
-+    );
-+    // Every alternative of a conjoined OR is within the prefix.
-+    assert_eq!(
-+        carried("scope LIKE 'tenant-%' AND (target_handler_name = 'a' OR limit_key = 'b')"),
-+        (scope.clone(), vec![scope.clone(), scope])
-+    );
-+
-+    for sql in [
-+        "scope LIKE 'tenant-%' OR target_handler_name = 'a'",
-+        "scope NOT LIKE 'tenant-%'",
-+        "scope ILIKE 'tenant-%'",
-+        "scope LIKE 'tenant_%'",
-+        "scope LIKE 'ten%ant%'",
-+        "scope LIKE 'tenant-%a'",
-+        "scope LIKE 'tenant-'",
-+        "lower(scope) LIKE 'tenant-%'",
-+    ] {
-+        let (union, alternatives) = carried(sql);
-+        assert!(
-+            union.is_empty() && alternatives.iter().all(Vec::is_empty),
-+            "{sql}: {union:?} {alternatives:?}"
-+        );
-+    }
-+}
-```
-
-**File**: `crates/storage-query-api/src/schema/index.rs` (modified, +47/-2)
-```diff
-@@ -100,7 +100,7 @@ use datafusion::physical_plan::PhysicalExpr;
- 
- use super::LogicalSchema;
- use crate::SelectionSchema;
--use crate::selection::{Selection, ValuePredicate, static_conjuncts};
-+use crate::selection::{Selection, ValuePredicate, parse_clause, static_conjuncts};
- 
- pub mod lane;
- 
-@@ -388,6 +388,17 @@ pub trait PrepareKeyColumn<T> {
-         predicate: &ValuePredicate<T>,
-         literals: &mut Vec<u8>,
-     ) -> Result<Option<Self::Prepared>, Self::Error>;
-+
-+    /// The condition on the field's bytes for a literal prefix of the column,
-+    /// a `#[starts_with]` clause; `None` if the field's codec can't seek one,
-+    /// which the caller then keeps to check on each row.
-+    fn prepare_prefix(
-+        &self,
-+        _prefix: &str,
-+        _literals: &mut Vec<u8>,
-+    ) -> Result<Option<Self::Prepared>, Self::Error> {
-+        Ok(None)
-+    }
- }
- 
- /// A stored key field derived from a column of native type `T`, such as the hour
-@@ -448,7 +459,8 @@ pub fn index_alternatives<I: IndexSchema>(
- pub fn index_restriction<I: IndexSchema>(
-     filters: &[Arc<dyn PhysicalExpr>],
- ) -> anyhow::Result<Option<IndexRestriction<I>>> {
--    Ok(IndexRestriction::new(index_alternatives::<I>(filters)?))
-+    Ok(IndexRestriction::new(index_alternatives::<I>(filters)?)
-+        .map(|restriction| restriction.with_prefixes(filters)))
- }
- 
- /// A query's restriction on index view `I`, from its predicate on the primary
-@@ -505,6 +517,39 @@ impl<I: SelectionSchema> IndexRestriction<I> {
-     }
- }
- 
-+impl<I: IndexSchema> IndexRestriction<I> {
-+    /// Adds the literal prefixes the query's conjuncts require of a column, such
-+    /// as `scope LIKE 'tenant-%'`, to the union and to every alternative, as
-+    /// [`compile`](crate::selection::compile) reads them: one trailing `%`, no
-+    /// `_`, case-sensitive, not negated, or `starts_with(column, 'tenant-')`.
-+    /// Domains hold values, not prefixes, so they come from the primary's
-+    /// clauses, for a column both the primary and the index declare
-+    /// `#[starts_with]`. A prefix inside an OR stays the caller's to check.
-+    fn with_prefixes(mut self, filters: &[Arc<dyn PhysicalExpr>]) -> Self {
-+        for conjunct in static_conjuncts(filters) {
-+            let Some(clause) = parse_clause::<I::Primary>(&conjunct) else {
-+                continue;
-+            };
-+            let Some(prefix) = I::Primary::starts_with_prefix(&clause) else {
-+                continue;
-+            };
-+            let Some(column) =
-+                I::Primary::sql_name(I::Primary::column(&clause)).and_then(I::column_from_sql)
-+            else {
-+                continue;
-+            };
-+            for selection in
-+                std::iter::once(&mut self.union).chain(self.alternatives.iter_mut().flatten())
-+            {
-+                if let Some(clause) = I::starts_with_clause(column, prefix) {
-+                    *selection = std::mem::replace(selection, Selection::All).and(clause);
-+                }
-+            }
-+        }
-+        self
-+    }
-+}
-+
- /// The restriction of a query of one alternative, `selection`, such as one
- /// without OR: both its union and its only alternative.
- impl<I: SelectionSchema> From<Selection<I>> for IndexRestriction<I> {
-```
-
-**File**: `crates/storage-query-api/src/schema/macros.rs` (modified, +14/-4)
-```diff
-@@ -500,7 +500,7 @@ macro_rules! define_schema {
-                     literals: &mut ::std::vec::Vec<u8>,
-                     ($($crate::define_schema!(@clause_pattern $kinds),)*): ($($crate::define_schema!(@clause_type [<$schema:camel>] $kinds),)*),
-                 ) -> ::core::result::Result<::core::option::Option<O>, E> {
--                    $($crate::define_schema! { @clause_arm [<$schema:camel Clause>] clause literals $kinds })*
-+                    $($crate::define_schema! { @clause_arm [<$schema:camel>] clause literals $kinds })*
-                     Ok(None)
-                 }
- 
-@@ -552,14 +552,24 @@ macro_rules! define_schema {
-         }
-     };
-     (@clause_type $schema:ident $kind:tt) => { impl ::core::marker::Sized };
--    (@clause_arm $clause:ident $value:ident $literals:ident (column $field:ident)) => {
-+    (@clause_arm $schema:ident $value:ident $literals:ident (column $field:ident)) => {
-         $crate::schema::__private::paste! {
--            if let $clause::[<$field:camel>](predicate) = $value {
-+            if let [<$schema Clause>]::[<$field:camel>](predicate) = $value {
-                 return $crate::schema::index::PrepareKeyColumn::prepare(&$field, predicate, $literals);
-             }
-+            // A `#[starts_with]` column's prefix, which the field's codec may seek.
-+            if let ::core::option::Option::Some(prefix) =
-+                <$schema as $crate::SelectionSchema>::starts_with_prefix($value)
-+                && ::core::matches!(
-+                    <$schema as $crate::SelectionSchema>::column($value),
-+                    [<$schema Column>]::[<$field:camel>]
-+                )
-+            {
-+                return $crate::schema::index::PrepareKeyColumn::prepare_prefix(&$field, prefix, $literals);
-+            }
-         }
-     };
--    (@clause_arm $clause:ident $value:ident $literals:ident $kind:tt) => {};
-+    (@clause_arm $schema:ident $value:ident $literals:ident $kind:tt) => {};
-     (@bucket_pattern (bucket $field:ident $column:ident)) => { $field };
-     (@bucket_pattern $kind:tt) => { _ };
-     (@bucket_type $schema:ident (bucket $field:ident $column:ident)) => {
-```
-
-**File**: `crates/storage-query-api/src/tables/index.rs` (modified, +12/-0)
-```diff
-@@ -135,18 +135,24 @@ crate::define_schema! {
-         primary: invocation_status::InvocationStatus,
-         columns {
-             /// The invoked service.
-+            #[starts_with]
-             target_service_name => DataType::LargeUtf8,
-             /// The invoked handler.
-+            #[starts_with]
-             target_handler_name => DataType::LargeUtf8,
-             /// The invocation's scope. Like the handler and the next three
-             /// columns, each key's value holds it, so a read checks a condition
-             /// on it before it fetches the invocation's status.
-+            #[starts_with]
-             scope => DataType::Utf8,
-             /// The virtual object's key or the workflow's ID.
-+            #[starts_with]
-             target_service_key => DataType::LargeUtf8,
-             /// The service of the invocation that invoked this one.
-+            #[starts_with]
-             invoked_by_service_name => DataType::LargeUtf8,
-             /// The invocation's limit key.
-+            #[starts_with]
-             limit_key => DataType::Utf8,
-             /// When the invocation was created. The index keeps its full
-             /// timestamp; this column compares at millisecond precision.
-@@ -206,10 +212,13 @@ crate::define_schema! {
-             /// Whether a completed invocation succeeded or failed.
-             completion_result => DataType::Utf8,
-             /// The invoked service.
-+            #[starts_with]
-             target_service_name => DataType::LargeUtf8,
-             /// The invoked handler, held in each key's value.
-+            #[starts_with]
-             target_handler_name => DataType::LargeUtf8,
-             /// The invocation's scope, held in each key's value too.
-+            #[starts_with]
-             scope => DataType::Utf8,
-             /// When the invocation was created. The index keeps its full
-             /// timestamp; this column compares at millisecond precision.
-@@ -262,10 +271,13 @@ crate::define_schema! {
-             /// Whether a completed invocation succeeded or failed.
-             completion_result => DataType::Utf8,
-             /// The invoked service.
-+            #[starts_with]
-             target_service_name => DataType::LargeUtf8,
-             /// The invoked handler, held in each key's value.
-+            #[starts_with]
-             target_handler_name => DataType::LargeUtf8,
-             /// The invocation's scope, held in each key's value too.
-+            #[starts_with]
-             scope => DataType::Utf8,
-             /// When the invocation's entry entered its stage. The index keeps
-             /// its full timestamp; this column compares at millisecond
+-                let span_context =
+-                    restate_types::invocation::ServiceInvocationSpanContext::try_from(
+-               
 ```
 
 ---
 
-### Incident Patch 2: `d5efcb9a` (2026-12-02)
-**Commit Message**: [UI] Updating Restate UI to v1.1.11 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.11/ui-v1.1.11.tar
+### Incident Patch 2: `3f94a815` (2026-12-03)
+**Commit Message**: [QueryEngineV2] Serve a plain ORDER BY on never-NULL key columns in key order
 
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -9433,8 +9433,8 @@ dependencies = [
- 
- [[package]]
- name = "restate-web-ui"
--version = "1.1.10"
--source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10#aa9712c91ecfd8a3e0b294ba346f9a33776fdcca"
-+version = "1.1.11"
-+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.11#743c66910652d3f706de4bc3c0be444569c5d471"
- 
- [[package]]
- name = "restate-worker"
+A key-ordered read returns its rows in key order, NULLs first, and declared
+only that order. A plain `ORDER BY` puts NULLs last. The schema shows key
+columns such as `partition_key` as nullable, so DataFusion didn't treat the
+two orders as the same, and this query sorted every invocation:
+
+```sql
+SELECT partition_key, id FROM sys_invocation_status
+ORDER BY partition_key LIMIT 10
 ```
 
-**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
+With `ORDER BY partition_key NULLS FIRST`, it read 10 rows per partition.
+`partition_key` isn't the only affected column: the same happened to any key
+order that starts with never-NULL columns, such as `service_name` in the
+statistics tables.
+
+## Changes
+- An order term records whether its column is never NULL, that is, whether
+  the column's native type isn't an `Option`. Index orders already work this
+  way. The flag travels to workers with the order. Orders from an older
+  coordinator don't carry it, and those reads behave as before.
+- A key-ordered read also declares each order with NULLs last on its
+  never-NULL columns. The copy stops before the order's first function of
+  the ID: SQL can't name those functions, and th
+
+**File**: `crates/distributed-datafusion/src/access.rs` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
- restate-types = { workspace = true }
- restate-util-string = { workspace = true }
- restate-wal-protocol = { workspace = true }
--restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.10", tag = "v1.1.10" }
-+restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.11", tag = "v1.1.11" }
+@@ -497,7 +497,7 @@ fn rebuilt<V: ViewBinding, R: ViewReader<V>>() -> Vec<PrimaryColumnOf<V>> {
  
- ahash = { workspace = true }
- anyhow = { workspace = true }
+ /// Whether `column` can hold NULL: its native type takes a NULL literal, which
+ /// only an `Option` does ([`SelectionValue`]).
+-fn takes_null<S: SelectionSchema>(column: S::Column) -> bool {
++pub(crate) fn takes_null<S: SelectionSchema>(column: S::Column) -> bool {
+     struct Null;
+     impl ValuePredicateBuilder for Null {
+         fn build<V: SelectionValue>(self) -> Option<ValuePredicate<V>> {
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/partition_read_tests.rs` (modified, +8/-3)
+```diff
+@@ -1074,13 +1074,18 @@ async fn lanes_merge_their_partitions_and_bound_each_read() {
+             .unwrap_or(value.len());
+         value[..digits].parse().unwrap()
+     };
+-    // Key order is `partition_key` with NULLs first, as key-ordered reads declare
+-    // it.
++    // `partition_key` is never NULL, so key order holds wherever a query puts
++    // NULLs.
+     for (sql, source) in [
+         (
+             "SELECT id FROM sys_invocation_status ORDER BY created_at DESC LIMIT 3",
+             "IndexScanExec",
+         ),
++        (
++            "SELECT partition_key, id FROM sys_invocation_status \
++             ORDER BY partition_key LIMIT 3",
++            "TableScanExec",
++        ),
+         (
+             "SELECT partition_key, id FROM sys_invocation_status \
+              ORDER BY partition_key NULLS FIRST LIMIT 3",
+@@ -1122,7 +1127,7 @@ async fn lanes_merge_their_partitions_and_bound_each_read() {
+     // Every row, merged in key order, and the newest of an index page past an
+     // OFFSET.
+     for sql in [
+-        "SELECT partition_key, id FROM sys_invocation_status ORDER BY partition_key NULLS FIRST",
++        "SELECT partition_key, id FROM sys_invocation_status ORDER BY partition_key",
+         "SELECT id FROM sys_invocation_status ORDER BY created_at DESC LIMIT 4 OFFSET 7",
+         "SELECT COUNT(*) FROM sys_invocation_status",
+     ] {
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/partition_reads.rs` (modified, +16/-4)
+```diff
+@@ -120,7 +120,10 @@ impl PartitionReadExec {
+ 
+     /// The orders of each lane's rows: the template's own. A lane of one storage
+     /// partition keeps all of them; a lane of several merges its partitions by the
+-    /// first, the only one that then holds, as DataFusion's own merge does.
++    /// first, which then holds, as DataFusion's own merge does. So do the orders
++    /// that differ from it, or from its start, only in where NULLs go: a template
++    /// declares those only on columns that are never NULL, as a key-ordered read
++    /// does, so they're the same order of rows.
+     fn lane_orderings(
+         input: &Arc<dyn ExecutionPlan>,
+         lanes: usize,
+@@ -130,9 +133,18 @@ impl PartitionReadExec {
+         if properties.output_partitioning().partition_count() != 1 {
+             return Vec::new();
+         }
+-        let orderings = properties.equivalence_properties().oeq_class().iter();
+-        let kept = if lanes == partitions { usize::MAX } else { 1 };
+-        orderings.take(kept).cloned().collect()
++        let orderings = properties.equivalence_properties().oeq_class();
++        let Some(first) = orderings.first().filter(|_| lanes != partitions) else {
++            return orderings.iter().cloned().collect();
++        };
++        let same_rows = |ordering: &&LexOrdering| {
++            ordering.len() <= first.len()
++                && ordering.iter().zip(first.iter()).all(|(sort, merged)| {
++                    sort.expr.eq(&merged.expr)
++                        && sort.options.descending == merged.options.descending
++                })
++        };
++        orderings.iter().filter(same_rows).cloned().collect()
+     }
+ 
+     fn properties(
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/source.rs` (modified, +43/-16)
+```diff
+@@ -244,6 +244,7 @@ impl SourceDescriptor {
+             let terms = self.ordering.iter().map(|column| SourceTerm {
+                 column: column.clone(),
+                 function: None,
++                never_null: false,
+             });
+             return SourceOrders(vec![SourceOrder {
+                 terms: terms.collect(),
+@@ -1229,6 +1230,12 @@ fn filtered(
+ /// emits it, for a JOIN that merges on it, and otherwise on the function of the ID
+ /// where the read projects the ID. Never both: an order that ties neither, such as
+ /// the key field's then the function's, would make a merge evaluate the function.
++///
++/// Keys sort NULL first. Where an order starts with columns that are never NULL,
++/// it's also declared with NULLs last on them, right after itself: the same rows
++/// in the same order, as a plain `ORDER BY partition_key`, which puts NULLs last,
++/// spells it. That copy ends before the order's first function, which SQL can't
++/// name; a JOIN, which merges on it, asks for NULLs first.
+ fn key_orderings(orders: &SourceOrders, schema: &Schema) -> Vec<Vec<PhysicalSortExpr>> {
+     let ordering = |order: &SourceOrder, key_fields: bool| -> Vec<PhysicalSortExpr> {
+         order
+@@ -1250,22 +1257,42 @@ fn key_orderings(orders: &SourceOrders, schema: &Schema) -> Vec<Vec<PhysicalSort
+             })
+             .collect()
+     };
+-    orders
+-        .0
+-        .iter()
+-        .map(|order| {
+-            let key_fields = order.terms.iter().any(|term| {
+-                term.function
+-                    .as_deref()
+-                    .and_then(OrderFunction::from_name)
+-                    .is_some_and(|function| {
+-                        schema.index_of(&function.key_field(&term.column)).is_ok()
+-                    })
+-            });
+-            ordering(order, key_fields)
+-        })
+-        .filter(|ordering| !ordering.is_empty())
+-        .collect()
++    let nulls_last = |order: &SourceOrder, ordering: &[PhysicalSortExpr]| {
++        let columns = order
++            .terms
++            .iter()
++            .take_while(|term| term.function.is_none());
++        let copy: Vec<_> = columns
++            .zip(ordering)
++            .map(|(term, sort)| PhysicalSortExpr {
++                expr: Arc::clone(&sort.expr),
++                options: SortOptions {
++                    nulls_first: !term.never_null,
++                    ..sort.options
++                },
++            })
++            .collect();
++        copy.iter()
++            .any(|sort| !sort.options.nulls_first)
++            .then_some(copy)
++    };
++    let mut orderings = Vec::new();
++    for order in &orders.0 {
++        let key_fields = order.terms.iter().any(|term| {
++            term.function
++                .as_deref()
++                .and_then(OrderFunction::from_name)
++                .is_some_and(|function| schema.index_of(&function.key_field(&term.column)).is_ok())
++        });
++        let ordering = ordering(order, key_fields);
++        if ordering.is_empty() {
++            continue;
++        }
++        let copy = nulls_last(order, &ordering);
++        orderings.push(ordering);
++        orderings.extend(copy);
++    }
++    orderings
+ }
+ 
+ /// Sorts the `rows` that match `predicate` with the query's memory pool. The
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/source_tests.rs` (modified, +39/-12)
+```diff
+@@ -640,8 +640,9 @@ async fn compact_partition_templates_preserve_keys_statistics_and_codec() {
+ 
+ /// Every lane keeps its template's order: a lane of one storage partition keeps
+ /// all of its orders, a lane that merges several keeps the first, which it
+-/// merges by. The order is the template's actual output order: remapped through
+-/// a projection, gone with the ordered column. Rewrites recompute it.
++/// merges by, and its copy with NULLs last on a column that is never NULL. The
++/// order is the template's actual output order: remapped through a projection,
++/// gone with the ordered column. Rewrites recompute it.
+ #[test]
+ fn partition_reads_keep_template_order_in_every_lane() {
+     use datafusion::arrow::datatypes::{DataType, Field};
+@@ -695,16 +696,18 @@ fn partition_reads_keep_template_order_in_every_lane() {
+         }),
+         Vec::new(),
+     );
+-    // A key-ordered scan that delivers two orders.
+-    let order = |column: &str| SourceOrder {
++    // A key-ordered scan that delivers two orders, the first on a column that is
++    // never NULL.
++    let order = |column: &str, never_null| SourceOrder {
+         terms: vec![SourceTerm {
+             column: column.into(),
+             function: None,
++            never_null,
+         }],
+     };
+     let keys = source(
+         SourceWork::TableScan(reads()),
+-        vec![order("id"), order("created_at")],
++        vec![order("id", true), order("created_at", false)],
+     );
+     let column = |name: &str, index| ProjectionExpr::new(Arc::new(Column::new(name, index)), name);
+     let swapped: Arc<dyn ExecutionPlan> = Arc::new(
+@@ -722,8 +725,13 @@ fn partition_reads_keep_template_order_in_every_lane() {
+         (&index, 2, 2, vec![newest]),
+         (&swapped, 4, 3, vec!["created_at@0 DESC NULLS LAST"]),
+         (&without, 3, 3, vec![]),
+-        (&keys, 3, 3, vec!["id@0 ASC", "created_at@1 ASC"]),
+-        (&keys, 2, 2, vec!["id@0 ASC"]),
++        (
++            &keys,
++            3,
++            3,
++            vec!["id@0 ASC", "id@0 ASC NULLS LAST", "created_at@1 ASC"],
++        ),
++        (&keys, 2, 2, vec!["id@0 ASC", "id@0 ASC NULLS LAST"]),
+     ] {
+         let reads: Arc<dyn ExecutionPlan> = Arc::new(
+             PartitionReadExec::new(vec![Arc::clone(template)], parallelism, None).unwrap(),
+@@ -1147,6 +1155,9 @@ async fn partition_reads_filter_before_emitting_only_without_a_fetch() {
+ /// A key-ordered read declares each order of its source up to the first term it
+ /// doesn't project or whose function it doesn't know, an order of several terms
+ /// as one ordering; workers that predate orders get the first of plain columns.
++/// An order that starts with columns that are never NULL is also declared with
++/// NULLs last on them, up to its first function; one on a column that can be
++/// NULL isn't.
+ #[test]
+ fn key_ordered_reads_declare_their_orders() {
+     use datafusion::arrow::datatypes::{DataType, Field};
+@@ -1156,6 +1167,7 @@ fn key_ordered_reads_declare_their_orders() {
+     let term = |column: &str, function: Option<&str>| SourceTerm {
+         column: column.into(),
+         function: function.map(Into::into),
++        never_null: column != "name",
+     };
+     let orders = SourceOrders(vec![
+         SourceOrder {
+@@ -1167,6 +1179,9 @@ fn key_ordered_reads_declare_their_orders() {
+         SourceOrder {
+             terms: vec![term("id", Some("unknown")), term("index", None)],
+         },
++        SourceOrder {
++            terms: vec![term("name", None)],
++        },
+     ]);
+     let field = |name: &str| match name {
+         "partition_key" => Field::new(name, DataType::UInt64, false),
+@@ -1177,21 +1192,33 @@ fn key_ordered_reads_declare_their_orders() {
+         (
+             &["partition_key", "id", "index"][..],
+             vec![
+-                vec!["partition_key@0"],
+-                vec!["invocation_id(id@1)", "index@2"],
++                vec!["partition_key@0 ASC"],
++                vec!["partition_key@0 ASC NULLS LAST"],
++                vec!["invocation_id(id@1) ASC", "index@2 ASC"],
+             ],
+         ),
+         (
+             &["id", "partition_key"],
+-            vec![vec!["partition_key@1"], vec!["invocation_id(id@0)"]],
++            vec![
++                vec!["partition_key@1 ASC"],
++                vec!["partition_key@1 ASC NULLS LAST"],
++                vec!["invocation_id(id@0) ASC"],
++            ],
++        ),
++        (
++            &["name", "partition_key"],
++            vec![
++                vec!["partition_key@1 ASC"],
++                vec!["partition_key@1 ASC NULLS LAST"],
++                vec!["name@0 ASC"],
++            ],
+         ),
+-        (&["index", "partition_key"], vec![vec!["partition_key@1"]]),
+         (&["index"], vec![]),
+     ] {
+         let schema = Schema::new(columns.iter().map(|name| field(name)).collect::<Vec<_>>());
+         let orderings: Vec<Vec<String>> = key_orderings(&orders, &schema)
+             .iter()
+-            .map(|ordering| ordering.iter
+```
+
+**File**: `crates/distributed-datafusion/src/source_registry.rs` (modified, +8/-1)
+```diff
+@@ -30,7 +30,7 @@ use restate_util_string::ReString;
+ use restate_worker_api::ProcessorsManagerHandle;
+ 
+ use crate::QuerySource;
+-use crate::access::{DeclaredIndex, PinnedKeys, SelectPrimary};
++use crate::access::{DeclaredIndex, PinnedKeys, SelectPrimary, takes_null};
+ use crate::placement::PartitionPlacement;
+ use crate::sharding::PartitionSource;
+ use crate::table_providers::{Scan, ScanPartition};
+@@ -414,6 +414,10 @@ pub(crate) struct SourceTerm {
+     pub(crate) column: String,
+     #[bilrost(2)]
+     pub(crate) function: Option<String>,
++    /// Whether a column term's column is never NULL, so that the order holds
++    /// wherever a query puts NULLs.
++    #[bilrost(3)]
++    pub(crate) never_null: bool,
+ }
+ 
+ /// `T::ORDERS` on `T`'s SQL columns. A column term must name one of them, and a
+@@ -438,6 +442,8 @@ fn orders<T: PartitionSource>() -> SourceOrders {
+             SourceTerm {
+                 column: column.to_owned(),
+                 function: None,
++                never_null: T::Schema::column_from_sql(column)
++                    .is_some_and(|column| !takes_null::<T::Schema>(column)),
+             }
+         }
+         OrderTerm::Function(function) => {
+@@ -453,6 +459,7 @@ fn orders<T: PartitionSource>() -> SourceOrders {
+             SourceTerm {
+                 column: name.to_owned(),
+                 function: Some(function.name().to_owned()),
++                never_null: false,
+             }
+         }
+     };
+```
+
+---
+
+### Incident Patch 3: `37929c78` (2026-12-03)
+**Commit Message**: [Worker] Turn byte offsets on once a partition requires v1.8.2 anyway
+
+Byte offsets require v1.8.2, and they only change what replicas record
+from then on: tracking starts at the barrier that enables it, with no
+migration. Once a barrier holds every replica of a partition to v1.8.2,
+enabling them costs no further rollback, so they should ride along on it
+like `vq_lifecycle_refined` and preflight termination retention, instead
+of waiting for v1.9.0 or `experimental-enable-byte-offsets`.
+
+- `PartitionFeatureChange::rides_along` is now true for
+  `EnableByteOffsets`. Byte offsets ship in v1.8.2, the release their
+  minimum version names.
+- A partition whose elected leader has indexes enabled, or that enables
+  another v1.8.2 feature such as the invocation status output blob, now
+  turns byte offsets on in the same barrier. The option and v1.9.0 still
+  turn them on as before.
+- Config docs and release notes say so.
+
+Tests:
+- `changes_ride_along_once_replicas_are_held_to_their_version`: byte
+  offsets ride along with another queued v1.8.2 change, an earlier one,
+  or a barrier at v1.8.2, and not when they are enabled or queued
+  already, nor twice.
+- `features_ride_along_with_existing_
+
+**File**: `crates/types/src/config/common.rs` (modified, +3/-2)
+```diff
+@@ -1211,8 +1211,9 @@ experimental! {
+     ///
+     /// When enabled, partitions track how far they have applied their log and written their
+     /// partition store in bytes, next to their applied LSN. A partition turns them on when it
+-    /// next elects a leader with this option enabled. Leaders running v1.9.0 or newer turn them
+-    /// on regardless of this option, once every worker node in the cluster runs v1.9.0 or newer.
++    /// next elects a leader with this option enabled. Any leader turns them on regardless of this
++    /// option once the partition requires v1.8.2 anyway, for example for indexes, and leaders
++    /// running v1.9.0 or newer once every worker node in the cluster runs v1.9.0 or newer.
+     ///
+     /// Only enable once all nodes run v1.8.2 or newer. Once a partition has enabled it, it stays
+     /// enabled even if this option is removed.
+```
+
+**File**: `crates/types/src/partitions/features.rs` (modified, +1/-1)
+```diff
+@@ -158,6 +158,7 @@ impl PartitionFeatureChange {
+     pub fn rides_along(self) -> bool {
+         match self {
+             Self::EnablePreflightInvocationTerminationRetention
++            | Self::EnableByteOffsets
+             | Self::EnableVqLifecycleRefined => true,
+             // These still need their own enablement decision.
+             Self::EnableJournalV2
+@@ -166,7 +167,6 @@ impl PartitionFeatureChange {
+             | Self::EnableVqueuesSkipCompleted
+             | Self::EnableInconsistentStateMutationCleanup
+             | Self::EnablePreflightSignalRecording
+-            | Self::EnableByteOffsets
+             | Self::EnableInvocationStatusOutputBlob
+             | Self::RetireJournalV1 => false,
+         }
+```
+
+**File**: `crates/worker-api/src/processor/features.rs` (modified, +27/-1)
+```diff
+@@ -292,16 +292,30 @@ mod tests {
+         ] {
+             assert_eq!(riding, [EnablePreflightInvocationTerminationRetention]);
+         }
+-        // An earlier barrier, this barrier's changes, or this barrier's own version.
++        // An earlier barrier, this barrier's changes, or this barrier's own version. Byte offsets
++        // ride along too, unless they are enabled or queued already.
+         for riding in [
+             with_byte_offsets.riding_along(&[], None),
+             defaults.riding_along(&[EnableByteOffsets], None),
++        ] {
++            assert_eq!(
++                riding,
++                [
++                    EnablePreflightInvocationTerminationRetention,
++                    EnableVqLifecycleRefined
++                ]
++            );
++        }
++        for riding in [
++            features(&[EnableVqueues, EnableInvocationStatusOutputBlob]).riding_along(&[], None),
++            defaults.riding_along(&[EnableInvocationStatusOutputBlob], None),
+             defaults.riding_along(&[], Some(&RESTATE_VERSION_1_8_2)),
+         ] {
+             assert_eq!(
+                 riding,
+                 [
+                     EnablePreflightInvocationTerminationRetention,
++                    EnableByteOffsets,
+                     EnableVqLifecycleRefined
+                 ]
+             );
+@@ -318,6 +332,18 @@ mod tests {
+                 )
+                 .is_empty()
+         );
++        assert!(
++            defaults
++                .riding_along(
++                    &[
++                        EnablePreflightInvocationTerminationRetention,
++                        EnableByteOffsets,
++                        EnableVqLifecycleRefined
++                    ],
++                    None
++                )
++                .is_empty()
++        );
+         let enabled = features(&[
+             EnableByteOffsets,
+             EnablePreflightInvocationTerminationRetention,
+```
+
+**File**: `crates/worker/src/partition/leadership/mod.rs` (modified, +14/-4)
+```diff
+@@ -1342,6 +1342,7 @@ mod tests {
+ 
+     /// Both an earlier partition feature and the index registry's local version floor cause
+     /// the next leader to propose the riding features, even with no other changes queued.
++    /// Byte offsets ride along with the index registry's floor.
+     #[rstest]
+     #[case::byte_offsets(false)]
+     #[case::index_registry(true)]
+@@ -1452,12 +1453,21 @@ mod tests {
+             .into_typed::<VersionBarrierCommand>()
+             .into_inner()
+             .unwrap();
++        let expected: &[PartitionFeatureChange] = if indexes {
++            &[
++                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention,
++                PartitionFeatureChange::EnableByteOffsets,
++                PartitionFeatureChange::EnableVqLifecycleRefined,
++            ]
++        } else {
++            &[
++                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention,
++                PartitionFeatureChange::EnableVqLifecycleRefined,
++            ]
++        };
+         assert_eq!(
+             barrier.feature_changes,
+-            [
+-                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention.id(),
+-                PartitionFeatureChange::EnableVqLifecycleRefined.id(),
+-            ]
++            expected.iter().map(|c| c.id()).collect::<Vec<_>>()
+         );
+         assert_eq!(barrier.version, *restate_types::RESTATE_VERSION_1_8_2);
+         // Proposing alone must not change the local FSM. Once the barrier is applied,
+```
+
+**File**: `release-notes/unreleased/indexes.md` (modified, +4/-3)
+```diff
+@@ -88,9 +88,10 @@ serving while they are built.
+   processing the partition. Turning the option off does not lower the minimum or allow those
+   replicas to roll back to an older version.
+ - At that leader election, the partition also automatically enables
+-  [retention for invocations terminated before execution](automatic-preflight-termination-retention.md)
+-  and [refined VQueue lifecycle tracking](vq-lifecycle-refined.md). Both stay enabled after indexes
+-  are turned off.
++  [retention for invocations terminated before execution](automatic-preflight-termination-retention.md),
++  [byte offsets](partition-byte-offsets.md) and
++  [refined VQueue lifecycle tracking](vq-lifecycle-refined.md). All three stay enabled after
++  indexes are turned off.
+ 
+ ### Migration Guidance
+ 
+```
+
+**File**: `release-notes/unreleased/partition-byte-offsets-by-default.md` (modified, +4/-2)
+```diff
+@@ -7,7 +7,9 @@
+ Partition leaders running v1.9.0 or newer turn byte-offset tracking on automatically once every
+ worker node in the cluster runs v1.9.0 or newer. Each partition turns it on the next time it elects
+ a leader after that, for example when its leader's node restarts. Disabled worker nodes don't
+-count. In v1.8.2, it remains opt-in through `experimental-enable-byte-offsets = true`.
++count. In v1.8.2, a partition turns it on by itself only once it requires v1.8.2 anyway, for
++example because its leader has indexes enabled; otherwise it remains opt-in through
++`experimental-enable-byte-offsets = true`.
+ 
+ ### Why This Matters
+ 
+@@ -20,7 +22,7 @@ enabled.
+   `false`, once every worker node runs v1.9.0 or newer.
+ - While a worker node still runs an older version, tracking isn't turned on automatically, so a
+   cluster that is being upgraded to v1.9 can still roll back to any v1.8 release, unless you
+-  enabled `experimental-enable-byte-offsets`.
++  enabled `experimental-enable-byte-offsets` or a partition already requires v1.8.2.
+ - Once enabled, tracking stays enabled and the partition requires Restate v1.8.2 or newer.
+ 
+ ### Migration Guidance
+```
+
+**File**: `release-notes/unreleased/partition-byte-offsets.md` (modified, +4/-1)
+```diff
+@@ -27,7 +27,10 @@ Partition snapshots record them, as of the snapshot's applied LSN, in the same f
+ `byte_offsets_base_lsn` is the same, for example to estimate how much of the log lies between
+ the snapshot and the replica.
+ 
+-To turn byte offsets on, upgrade all nodes to v1.8.2 or newer, then enable:
++At leader election, a partition turns them on automatically when its existing or proposed minimum
++Restate version is v1.8.2 or newer, for example because its elected leader has indexes enabled.
++The minimum then applies to every replica of the partition, so turning byte offsets on costs no
++further rollback. To turn them on everywhere, upgrade all nodes to v1.8.2 or newer, then enable:
+ 
+ ```toml
+ experimental-enable-byte-offsets = true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6150** (2026-12-03): Prefer post-quantum key exchange explicitly (@pcholakov)
-- **PR #6148** (2026-12-02): [QueryEngineV2] Read an index for a LIMIT without checking its span or sorting (@AhmedSoliman)
-- **PR #6147** (2026-12-02): [Restate UI] Update to v1.1.11 (@restatedev-web-ui[bot])
-- **PR #6144** (2026-12-02): [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads (@AhmedSoliman)
-- **PR #6143** (2026-12-02): Bump pin-project-lite to 0.2.19 (0.2.17 yanked) (@claude[bot])
-- **PR #6142** (2026-12-02): [Worker] Enable self-proposer congestion control by default (@MohamedBassem)
+- **PR #6165** (2026-12-04): [Invoker] Only suspend invocations eagerly after 200 ms of idling (@MohamedBassem)
+- **PR #6164** (2026-12-04): fix: literal {node_id} placeholder in restatectl nodes remove refusal (@lsytj0413)
+- **PR #6160** (2026-12-04): [Storage] Read a missing span context or trace id as no trace (@AhmedSoliman)
+- **PR #6159** (2026-12-03): [ci] Move the e2e main pin to the enabled preemption tests (@MohamedBassem)
+- **PR #6157** (2026-12-03): [QueryEngineV2] Read an ordered index when a condition names a stage twice (@AhmedSoliman)
+- **PR #6156** (2026-12-03): [QueryEngineV2] Merge a partition's layouts in key order, and let a Top-K stop reading (@AhmedSoliman)
 
 ---
 
@@ -2207,40 +2384,38 @@ on the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads
+## X. [Storage] Read a missing span context or trace id as no trace
 
 **RULE**:
-When implementing operations in `crates/distributed-datafusion/src/access/pinned_choices.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/storage-api/proto/dev/restate/storage/v1/domain.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42aca28d`: [QueryEngineV2] Seek and check LIKE prefixes in invocation index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c277c7a`: [Storage] Read a missing span context or trace id as no trace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/distributed-datafusion/src/access/pinned_choices.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/storage-api/proto/dev/restate/storage/v1/domain.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // without a bound. The creation index narrows by service, or a prefix
-        // of it, or time, not by what its values hold; since a time, the
-        // status index's keys alone come first, as they hold the IDs, but not
-        // `canonical_id`.
-        ("SELECT id WHERE target_service_name LIKE 'Util%' LIMIT 5",
-            "entry_by_created/1"),
-        ("SELECT id WHERE scope LIKE 'tenant-%' LIMIT 5",
-            "scan"),
+// Since v1.8.2, readers take a missing field of this type as an empty span
+// context. Writers still store every span context, even an empty one, and may
+// leave it out only on partitions held to v1.8.2 or newer. See the TODO(v1.9)
+// in protobuf_types.rs.
+  // 16 bytes, or none for no trace since v1.8.2. Writers still store no trace
+  // as 16 zero bytes, under the same rule as a missing span context.
+// Reads only the trace id of a stored SpanContext.
+    // Same encoding as SpanContext.trace_id.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // without a bound. The creation index narrows by service or time; since
-        // a time, the status index's keys alone come first, as they hold the
-        // IDs, but not `canonical_id`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42aca28d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c277c7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

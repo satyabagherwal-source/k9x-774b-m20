@@ -16043,3 +16043,6 @@
 | `CYCLE-20261204-IL44` | `2026-12-04T13:21:29.956Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`ab4b8bc2...`) |
 | `CYCLE-20261204-IWSB` | `2026-12-04T13:21:45.083Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12223` | Yes (`71b5c1ec...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:22:25.564Z` | `trailbaseio-trailbase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-76A6A9B7` [Domain F] | Yes (`1b511ead...`) |
+| `CYCLE-20261204-0ZBI` | `2026-12-04T13:35:48.174Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`24ec3b95...`) |
+| `CYCLE-20261204-11Q1` | `2026-12-04T13:35:51.289Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12224` | Yes (`ddb14d7d...`) |
+| `CYCLE-20261204-1975` | `2026-12-04T13:36:00.977Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12225` | Yes (`636add4d...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T13:22:28.354Z",
+  "last_updated": "2026-12-04T13:36:08.391Z",
   "total_records": 3316,
   "domains": {
     "A": {
@@ -9203,8 +9203,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "53c5aaebbd8d76e59be5e6bea1339b56a60df04f0b67a3e88b2811bb44c7d685",
-      "created_at": "2026-12-04T05:55:19.999Z"
+      "content_hash": "1bb4ee9cfff19559e0cec94241b77cfb980dd22ba874e45e71a795579dddecd9",
+      "created_at": "2026-12-04T13:36:01.596Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14230,8 +14230,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "0a237372c3d54547e33eb1b93d60681c1c360ed1c6962a2865dc7053bc6cf02d",
-      "created_at": "2026-12-04T05:55:25.311Z"
+      "content_hash": "185fa2552e8e8291fa8b0b6fb24a675ed04ea11b3ed13a3b4cf5c457a15b54f5",
+      "created_at": "2026-12-04T13:36:08.391Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -14774,8 +14774,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "bbabab39d4225a1defc6e060f4ae80db56efb0aaedde0a151d5e925713af30ac",
-      "created_at": "2026-12-03T07:16:04.808Z"
+      "content_hash": "dce5e44653f979038bfeaaf6a76117347bc42b11af5dcdb2184c188a0cfa25d3",
+      "created_at": "2026-12-04T13:35:51.986Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -14851,8 +14851,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "765a0e88d0c0cf7ab78615e099626f5329c00ebc21a18d36291b4d40877e82ec",
-      "created_at": "2026-12-03T07:16:15.527Z"
+      "content_hash": "33c045a4cbfa16967d5a8a5b975c2028d718dfa04357299bfca2cbf44b79d1eb",
+      "created_at": "2026-12-04T13:36:06.207Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -22105,8 +22105,8 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-research-knowledge-intelligence-abiray-minimax-h.md",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "content_hash": "7d749b603a4501792ba56ed0a42f7701acebcd93b672b85d1464a761544f7dcc",
-      "created_at": "2026-11-29T18:38:25.056Z"
+      "content_hash": "4af2476719c38fefcc9fc31b7bf3d8c4e5152099e9eeceb00244cfe8c930a482",
+      "created_at": "2026-12-04T13:35:48.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants",
@@ -22183,8 +22183,8 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-learnings-research-knowledge-intelligence-hf-abi.md",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
-      "content_hash": "ab6b4075e20bc2b15b8d608f20f31d9b6a14d7c0e9d3e721b60c10ac87e0174a",
-      "created_at": "2026-11-29T18:38:45.713Z"
+      "content_hash": "13d4533f25779583a17d60f2f2312ba3fa484f9e2f2dcfa978b598dfcab11ddd",
+      "created_at": "2026-12-04T13:36:07.098Z"
     },
     "DOM-D-29746EF6": {
       "record_id": "DOM-D-29746EF6",

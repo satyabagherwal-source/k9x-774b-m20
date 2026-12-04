@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T13:21:48.907Z",
-    "lastVerified": "2026-12-04T13:21:48.907Z",
+    "lastChecked": "2026-12-04T13:36:04.732Z",
+    "lastVerified": "2026-12-04T13:36:04.732Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -304,8 +304,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T12:31:02.990Z",
-    "lastVerified": "2026-12-04T12:31:02.990Z",
+    "lastChecked": "2026-12-04T13:35:59.555Z",
+    "lastVerified": "2026-12-04T13:35:59.555Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2108,14 +2108,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:55:17.788Z",
-    "lastVerified": "2026-12-04T05:55:17.788Z",
+    "lastChecked": "2026-12-04T13:35:59.467Z",
+    "lastVerified": "2026-12-04T13:35:59.467Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
+    "contentHash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4359,9 +4359,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-03T14:19:24.176Z",
+    "lastChecked": "2026-12-04T13:35:57.052Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-03T14:19:24.176Z"
+    "lastVerified": "2026-12-04T13:35:57.052Z"
   },
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
@@ -5864,9 +5864,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-03T15:46:47.124Z",
+    "lastChecked": "2026-12-04T13:35:52.187Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-03T15:46:47.124Z"
+    "lastVerified": "2026-12-04T13:35:52.187Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -6764,9 +6764,9 @@
   "tangshimin-mujing": {
     "name": "MuJing",
     "officialUrl": "https://github.com/tangshimin/MuJing",
-    "lastChecked": "2026-12-02T03:43:23.189Z",
+    "lastChecked": "2026-12-04T13:35:49.664Z",
     "revisionIdentifier": "9ca8c14e",
-    "lastVerified": "2026-12-02T03:43:23.189Z"
+    "lastVerified": "2026-12-04T13:35:49.664Z"
   },
   "temporalio-temporal": {
     "name": "temporalio/temporal",
@@ -7202,14 +7202,14 @@
     "officialUrl": "https://github.com/restatedev/restate",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:16:02.478Z",
-    "lastVerified": "2026-12-03T07:16:02.478Z",
+    "lastChecked": "2026-12-04T13:35:49.771Z",
+    "lastVerified": "2026-12-04T13:35:49.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-restatedev-restate",
-    "contentHash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
+    "contentHash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14178,6 +14178,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
     "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-abiray-minimax-h3-image-gguf": {
+    "name": "Abiray/MiniMax-H3-Image-GGUF",
+    "officialUrl": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T13:35:47.135Z",
+    "lastVerified": "2026-12-04T13:35:47.135Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
+    "contentHash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
