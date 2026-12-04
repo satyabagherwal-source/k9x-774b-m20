@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T19:08:35.188Z",
-    "lastVerified": "2026-12-04T19:08:35.188Z",
+    "lastChecked": "2026-12-04T19:31:19.911Z",
+    "lastVerified": "2026-12-04T19:31:19.911Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-03T20:03:19.213Z",
+    "lastChecked": "2026-12-04T19:31:08.963Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-03T20:03:19.213Z"
+    "lastVerified": "2026-12-04T19:31:08.963Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -222,9 +222,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T18:25:21.782Z",
+    "lastChecked": "2026-12-04T19:31:16.489Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T18:25:21.782Z"
+    "lastVerified": "2026-12-04T19:31:16.489Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1781,22 +1781,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T12:30:58.003Z",
-    "lastVerified": "2026-12-04T12:30:58.003Z",
+    "lastChecked": "2026-12-04T19:31:14.826Z",
+    "lastVerified": "2026-12-04T19:31:14.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
+    "contentHash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fff1b4bb"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -5836,9 +5835,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-03T18:36:46.284Z",
+    "lastChecked": "2026-12-04T19:31:13.974Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-03T18:36:46.284Z"
+    "lastVerified": "2026-12-04T19:31:13.974Z"
   },
   "xudong-huang-may": {
     "name": "Xudong-Huang/may",
@@ -7973,9 +7972,9 @@
   "kotlin-kmp-production-sample": {
     "name": "kmp-production-sample",
     "officialUrl": "https://github.com/Kotlin/kmp-production-sample",
-    "lastChecked": "2026-12-02T07:22:24.710Z",
+    "lastChecked": "2026-12-04T19:31:06.615Z",
     "revisionIdentifier": "b0bed628",
-    "lastVerified": "2026-12-02T07:22:24.710Z"
+    "lastVerified": "2026-12-04T19:31:06.615Z"
   },
   "imsnif-diskonaut": {
     "name": "diskonaut",
@@ -8255,12 +8254,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tokio-rs-tokio": {
-    "name": "tokio-rs/tokio",
+    "name": "tokio",
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T12:09:24.898Z",
-    "lastVerified": "2026-12-03T12:09:24.898Z",
+    "lastChecked": "2026-12-04T19:31:01.511Z",
+    "lastVerified": "2026-12-04T19:31:01.511Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
@@ -8269,7 +8268,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d64421a1"
   },
   "hf-liquidai-lfm2.5-24b-a2b": {
     "name": "LiquidAI/LFM2.5-24B-A2B",
@@ -14637,6 +14637,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-radixark-daisyrose-27b",
     "contentHash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thejagstudio-tessera-small": {
+    "name": "thejagstudio/tessera-small",
+    "officialUrl": "https://huggingface.co/thejagstudio/tessera-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T19:31:03.998Z",
+    "lastVerified": "2026-12-04T19:31:03.998Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "e59800cf067551ed2e23ed6392b4577c6c6629658698b56ccc0749f3a0d185f7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -16121,3 +16121,5 @@
 | `CYCLE-20261204-WQGQ` | `2026-12-04T19:08:25.466Z` | `stakater/Reloader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12261` | Yes (`87e16f5a...`) |
 | `CYCLE-20261204-WT53` | `2026-12-04T19:08:28.935Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12275` | Yes (`8a4578a5...`) |
 | `CYCLE-20261204-WVAO` | `2026-12-04T19:08:31.728Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12276` | Yes (`10328133...`) |
+| `CYCLE-20261204-PVDK` | `2026-12-04T19:31:04.856Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | Yes (`e59800cf...`) |
+| `CYCLE-20261204-Q48X` | `2026-12-04T19:31:16.353Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12277` | Yes (`39b4bc24...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T19:08:38.453Z",
+  "last_updated": "2026-12-04T19:31:23.002Z",
   "total_records": 3339,
   "domains": {
     "A": {
@@ -26125,8 +26125,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "989e49bf24eb563e68ee303a00343bf607c1cfb2db739c20a367885ab4f76b93",
-      "created_at": "2026-12-04T00:32:54.385Z"
+      "content_hash": "1afbba676d90109c0e158bbef41122bdde8b830a925e22b0f0e775e041b62ecd",
+      "created_at": "2026-12-04T19:31:16.910Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26143,8 +26143,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "1ed0105027cc97235566b0304c4c9bbbf0af8779eb0586588936cf36db394c43",
-      "created_at": "2026-12-04T00:33:03.430Z"
+      "content_hash": "c9cd3fe95afc72729c2d623b6f70ac2f2a76451a3d41a7ab2bbfe1855c8fd16c",
+      "created_at": "2026-12-04T19:31:21.603Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",
@@ -36469,8 +36469,8 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-research-knowledge-intelligence-thejagstudio-tesse.md",
       "repository": "thejagstudio/tessera-small",
-      "content_hash": "2588ac9b9597eb8d4498621b2965090c95e20ec0d4a0b05475b7250929806268",
-      "created_at": "2026-11-27T19:52:10.044Z"
+      "content_hash": "5af02665a4b8a32e45975a82f9fd9003f2ef2de8f08d8d9d06a1f29bc62d4db3",
+      "created_at": "2026-12-04T19:31:05.150Z"
     },
     "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -36529,8 +36529,8 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-learnings-research-knowledge-intelligence-hf-theja.md",
       "repository": "hf-thejagstudio-tessera-small-learnings",
-      "content_hash": "faa1357c705db13efa223ac667cd5ef664736614eafa0d24a3db52d79e17b662",
-      "created_at": "2026-11-27T19:52:31.305Z"
+      "content_hash": "ffafcd8e39f4d27fd24267e08db7d85cc899cf4c54c46111d07d5d6e45c9267b",
+      "created_at": "2026-12-04T19:31:20.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants",
@@ -47286,8 +47286,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3cef80092765b1624b723053c324f156e727aa54284983ac4045ec45883310f9",
-      "created_at": "2026-12-04T15:19:10.619Z"
+      "content_hash": "bee6a3dc7702498450e1c34c1b0faa9f909b3a8d9b98fcba7ae4fe3e408494ce",
+      "created_at": "2026-12-04T19:31:23.002Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

@@ -16154,3 +16154,5 @@ Every entry in this ledger must capture:
 | `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `83a6848c` | Multi-dimensional audit evidence | 2026-12-04T19:08:25.471Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `2b0b5654` | Multi-dimensional audit evidence | 2026-12-04T19:08:28.941Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `aee911d0` | Multi-dimensional audit evidence | 2026-12-04T19:08:31.733Z |
+| `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-04T19:31:04.861Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `8d7d8498` | Multi-dimensional audit evidence | 2026-12-04T19:31:16.358Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T19:08:31.742Z",
+  "last_updated": "2026-12-04T19:31:16.368Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
-      "verified_at": "2026-12-04T00:32:53.871Z",
+      "content_hash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
+      "verified_at": "2026-12-04T19:31:16.367Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:32:53.871Z"
+      "last_updated": "2026-12-04T19:31:16.367Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -19566,14 +19566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thejagstudio-tessera-small",
-      "content_hash": "6a083e43fa8a87625256ddb8c25555b209c9aba385bbd1b73f5ce8bf5b6210e4",
-      "verified_at": "2026-11-27T19:52:09.833Z",
+      "content_hash": "e59800cf067551ed2e23ed6392b4577c6c6629658698b56ccc0749f3a0d185f7",
+      "verified_at": "2026-12-04T19:31:04.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T19:52:09.833Z"
+      "last_updated": "2026-12-04T19:31:04.871Z"
     },
     "rocketride-org/rocketride-server": {
       "repository": "rocketride-org/rocketride-server",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T19:08:31.739Z",
-  "total_cycles_completed": 15270,
-  "total_learnings_persisted": 15270,
-  "total_rules_promoted": 13301,
+  "last_updated": "2026-12-04T19:31:16.364Z",
+  "total_cycles_completed": 15272,
+  "total_learnings_persisted": 15272,
+  "total_rules_promoted": 13302,
   "history": [
-    {
-      "timestamp": "2026-12-04T01:28:14.178Z",
-      "repository": "LiquidAI/d1-2B",
-      "learningId": "learn-huggingface-liquidai-d1-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T01:28:22.315Z",
-      "repository": "keybase/client",
-      "learningId": "learn-github-keybase-client",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T01:38:10.531Z",
       "repository": "SulphurAI/Sulphur-3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T19:08:31.739Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:31:04.868Z",
+      "repository": "thejagstudio/tessera-small",
+      "learningId": "learn-huggingface-thejagstudio-tessera-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:31:16.364Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T19:08:38.213Z",
+  "last_updated": "2026-12-04T19:31:22.748Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102589,11 +102589,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-PWVV",
+      "id": "CD-Q96G",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PWVV-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q96G-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -106724,6 +106724,35 @@
       "source_repo": "astral-sh-ruff",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5A67D1--ty-reuse-narrowing-constraints-across-s.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-Q83F",
+      "directive_title": "Update cosign/v3 -> v4",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q83F-update-cosign-v3-v4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-B539EF",
+      "directive_title": "Update cosign/v3 -> v4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sigstore-cosign",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B539EF-update-cosign-v3-v4.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-4E0EF9",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4E0EF9-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-04"
     }
   ]

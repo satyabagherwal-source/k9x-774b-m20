@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "fff1b4bb",
+    "sourceVersion": "8d7d8498",
     "license": "Apache-2.0",
-    "contentHash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
-    "lastHarvestedAt": "2026-12-04T00:32:53.863Z",
+    "contentHash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
+    "lastHarvestedAt": "2026-12-04T19:31:16.358Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -12985,8 +12985,8 @@
     "sourceUrl": "https://huggingface.co/thejagstudio/tessera-small",
     "sourceVersion": "hf-thejagstudio-tessera-small",
     "license": "Open-Source",
-    "contentHash": "6a083e43fa8a87625256ddb8c25555b209c9aba385bbd1b73f5ce8bf5b6210e4",
-    "lastHarvestedAt": "2026-11-27T19:52:09.825Z",
+    "contentHash": "e59800cf067551ed2e23ed6392b4577c6c6629658698b56ccc0749f3a0d185f7",
+    "lastHarvestedAt": "2026-12-04T19:31:04.861Z",
     "learningId": "learn-huggingface-thejagstudio-tessera-small"
   },
   "rocketride-org-rocketride-server": {

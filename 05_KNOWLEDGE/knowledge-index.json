@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T19:08:38.661Z",
+  "last_updated": "2026-12-04T19:31:23.262Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30485,
+  "total_items": 30487,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d3cd6fc7277776f8fe85ab8f789e6175971d0f6500150542a9f2c91218036c9",
+      "content_hash": "8db5d6fd00966cd7b4d9ce5465de278f092ebb09c470f19877bd16ada703ae17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:19:10.882Z"
+      "persisted_at": "2026-12-04T19:31:23.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -272728,8 +272728,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "fff1b4bb",
-      "content_hash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
+      "source_version": "8d7d8498",
+      "content_hash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -272817,6 +272817,11 @@
           "number": 12135,
           "title": "Return signature and attestation read errors when writing a layout",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12277,
+          "title": "Update cosign/v3 -> v4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272824,7 +272829,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:32:53.570Z",
+      "verified_at": "2026-12-04T19:31:16.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272866,10 +272871,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "fff1b4bb",
-      "content_hash": "989e49bf24eb563e68ee303a00343bf607c1cfb2db739c20a367885ab4f76b93",
+      "source_version": "8d7d8498",
+      "content_hash": "1afbba676d90109c0e158bbef41122bdde8b830a925e22b0f0e775e041b62ecd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T00:32:54.385Z"
+      "persisted_at": "2026-12-04T19:31:16.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -272878,10 +272883,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "fff1b4bb",
-      "content_hash": "216ffc787dfdc4bc950db76ca919a1dad0919eecb771ac160512aebc64559dd5",
+      "source_version": "8d7d8498",
+      "content_hash": "428913112d73e75c9555c816ad0b0bbd5bf2cd56f16712d5b2ec870921fa2042",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:32:54.617Z"
+      "persisted_at": "2026-12-04T19:31:17.156Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -272927,9 +272932,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ed0105027cc97235566b0304c4c9bbbf0af8779eb0586588936cf36db394c43",
+      "content_hash": "c9cd3fe95afc72729c2d623b6f70ac2f2a76451a3d41a7ab2bbfe1855c8fd16c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T00:33:03.430Z"
+      "persisted_at": "2026-12-04T19:31:21.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -272939,9 +272944,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "79d5acf1dae2e411c30b9f3fe0a9c89625511d62d71013bca6a5b51a47d49b3c",
+      "content_hash": "34685a669a4cbc65260fb18e988be212efc4a24b3414e7c8c721253bf5120733",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:33:03.656Z"
+      "persisted_at": "2026-12-04T19:31:21.845Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -314153,7 +314158,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "6a083e43fa8a87625256ddb8c25555b209c9aba385bbd1b73f5ce8bf5b6210e4",
+      "content_hash": "e59800cf067551ed2e23ed6392b4577c6c6629658698b56ccc0749f3a0d185f7",
       "dossier_path": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "promoted_rules": [],
@@ -314162,7 +314167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T19:52:09.588Z",
+      "verified_at": "2026-12-04T19:31:04.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314179,9 +314184,9 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "repository": "thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "2588ac9b9597eb8d4498621b2965090c95e20ec0d4a0b05475b7250929806268",
+      "content_hash": "5af02665a4b8a32e45975a82f9fd9003f2ef2de8f08d8d9d06a1f29bc62d4db3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T19:52:10.044Z"
+      "persisted_at": "2026-12-04T19:31:05.150Z"
     },
     "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password": {
       "item_id": "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password",
@@ -314267,9 +314272,9 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "repository": "hf-thejagstudio-tessera-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "faa1357c705db13efa223ac667cd5ef664736614eafa0d24a3db52d79e17b662",
+      "content_hash": "ffafcd8e39f4d27fd24267e08db7d85cc899cf4c54c46111d07d5d6e45c9267b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T19:52:31.305Z"
+      "persisted_at": "2026-12-04T19:31:20.414Z"
     },
     "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384": {
       "item_id": "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384",
@@ -364947,9 +364952,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cef80092765b1624b723053c324f156e727aa54284983ac4045ec45883310f9",
+      "content_hash": "bee6a3dc7702498450e1c34c1b0faa9f909b3a8d9b98fcba7ae4fe3e408494ce",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T15:19:10.619Z"
+      "persisted_at": "2026-12-04T19:31:23.002Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -415525,13 +415530,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PWVV-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q96G-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c44c1a8f49a7dfe73981744b589879abfd7c23dffd4b4e975bfd5ffc35e01e88",
+      "content_hash": "1c5dc59a2b32d5896e95910030c0dd8fd9cdf60f64ef04d12156050f030644e0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T15:19:10.273Z"
+      "persisted_at": "2026-12-04T19:31:22.748Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",
@@ -422495,6 +422500,32 @@
       "content_hash": "6c6c920ced6e715a50ce3e581a9514f7463f8627c9d95a8aa81fff04adf48111",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T19:08:32.019Z"
+    },
+    "rule-12277": {
+      "learning_id": "rule-12277",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12277,
+      "title": "Update cosign/v3 -> v4",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "8d7d8498",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:31:16.037Z"
+    },
+    "candidate_directive-update-cosign-v3-v4": {
+      "item_id": "candidate_directive-update-cosign-v3-v4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q83F-update-cosign-v3-v4.md",
+      "title": "Update cosign/v3 -> v4",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b02c34dba8746cd221abef593d188de9fe0f1be8db24f0ccb3df573eb12005bd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T19:31:21.339Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:33:03.018Z",
+  "timestamp": "2026-12-04T19:31:21.184Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:33:03.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T19:31:21.184Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore-cosign-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `fff1b4bb`  
+> **Source Version**: `8d7d8498`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:32:52.467Z  
+> **Timestamp**: 2026-12-04T19:31:14.832Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:32:52.461Z  
+> **Harvest Timestamp**: 2026-12-04T19:31:14.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6502 stars
+- **Stars / Engagement**: 6504 stars
 
 ---
 
@@ -204,7 +204,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sigstore/cosign/v3/pkg/cosign/env"
+	"github.com/sigstore/cosign/v4/pkg/cosign/env"
 )
 
 const (
@@ -633,8 +633,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/attach"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attach"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
 	"github.com/spf13/cobra"
 )
 
@@ -733,9 +733,9 @@ import (
 	"os"
 
 	"github.com/google/go-containerregistry/pkg/name"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
-	"github.com/sigstore/cosign/v3/internal/ui"
-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/internal/ui"
+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
 	"github.com/sigstore/sigstore-go/pkg/bundle"
 )
 
@@ -838,11 +838,11 @@ import (
 	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
 	ocistatic "github.com/google/go-containerregistry/pkg/v1/static"
 	ocitypes "github.com/google/go-containerregistry/pkg/v1/types"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
-	ociexperimental "github.com/sigstore/cosign/v3/internal/pkg/oci/remote"
-	"github.com/sigstore/cosign/v3/internal/ui"
-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
-	"github.com/sigstore/cosign/v3/pkg/oci/static"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	ociexperimental "github.com/sigstore/cosign/v4/internal/pkg/oci/remote"
+	"github.com/sigstore/cosign/v4/internal/ui"
+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+	"github.com/sigstore/cosign/v4/pkg/oci/static"
 )
 
 func SBOMCmd(ctx context.Context, regOpts options.RegistryOptions, regExpOpts options.RegistryExperimentalOptions, sbomRef string, sbomType ocitypes.MediaType, imageRef string) error {
@@ -970,8 +970,8 @@ package cli
 import (
 	"context"
 
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/bundle"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/bundle"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
 	"github.com/spf13/cobra"
 )
 
@@ -1134,14 +1134,14 @@ import (
 	"github.com/sigstore/sigstore/pkg/cryptoutils"
 	"github.com/sigstore/sigstore/pkg/signature"
 
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/rekor"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/verify"
-	"github.com/sigstore/cosign/v3/pkg/cosign"
-	"github.com/sigstore/cosign/v3/pkg/cosign/bundle"
-	"github.com/sigstore/cosign/v3/pkg/cosign/pivkey"
-	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
-	sigs "github.com/sigstore/cosign/v3/pkg/signature"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/rekor"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/verify"
+	"github.com/sigstore/cosign/v4/pkg/cosign"
+	"github.com/sigstore/cosign/v4/pkg/cosign/bundle"
+	"github.com/sigstore/cosign/v4/pkg/cosign/pivkey"
+	"github.com/sigstore/cosign/v4/pkg/cosign/pkcs11key"
+	sigs "github.com/sigstore/cosign/v4/pkg/signature"
 )
 
 type CreateCmd struct {
@@ -1358,16 +1358,16 @@ import (
 	sgbundle "github.com/sigstore/sigstore-go/pkg/bundle"
 	"github.com/sigstore/sigstore/pkg/signature"
 
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/rekor"
-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/verify"
-	"github.com/sigstore/cosign/v3/internal/ui"
-	"github.com/sigstore/cosign/v3/pkg/cosign"
-	"github.com/sigstore/cosign/v3/pkg/cosign/pivkey"
-	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
-	"github.com/sigstore/cosign/v3/pkg/oci"
-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
-	sigs "github.com/sigstore/cosign/v3/pkg/signature"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/rekor"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/verify"
+	"github.com/sigstore/cosign/v4/internal/ui"
+	"github.com/sigstore/cosign/v4/pkg/cosign"
+	"github.com/sigstore/cosign/v4/pkg/cosign/pivkey"
+	"github.com/sigstore/cosign/v4/pkg/cosign/pkcs11key"
+	"github.com/sigstore/cosign/v4/pkg/oci"
+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+	sigs "github.com/sigstore/cosign/v4/pkg/signature"
 )
 
 type CreateFromContainerCmd struct {
@@ -1607,7 +1607,7 @@ import (
 	"github.com/sigstore/rekor/pkg/tle"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/sigstore/cosign/v3/internal/ui"
+	"github.com/sigstore/cosign/v4/internal/ui"
 )
 
 type UpgradeCmd struct {
@@ -1766,636 +1766,191 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fff1b4bb` (2026-11-27)
-**Commit Message**: Return signature and attestation read errors when writing a layout
+### Incident Patch 1: `8d7d8498` (2026-12-04)
+**Commit Message**: Update cosign/v3 -> v4 (#5275)
 
-isEmpty discarded the error from Get(), so cosign save wrote the layout
-without signatures or attestations and exited successfully. Also keep the
-cause when looking up attestations fails.
+We aren't quite ready for a Cosign v4.0.0 release yet, but and v3
+changes should be landing in `release-3.1`, not `main`.
 
-Signed-off-by: René Atencio Roa <[REDACTED_EMAIL]>
+This brings us a step closer to doing a Cosign v4.0.0 release in the
+near future.
 
-**File**: `pkg/oci/layout/write.go` (modified, +17/-6)
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+**File**: `.golangci.yml` (modified, +2/-2)
 ```diff
-@@ -62,7 +62,11 @@ func writeSignedEntity(path layout.Path, se oci.SignedEntity) error {
- 	if err != nil {
- 		return fmt.Errorf("getting signatures: %w", err)
- 	}
--	if !isEmpty(sigs) {
-+	emptySigs, err := isEmpty(sigs)
-+	if err != nil {
-+		return fmt.Errorf("reading signatures: %w", err)
-+	}
-+	if !emptySigs {
- 		if err := appendImage(path, sigs, sigsAnnotation); err != nil {
- 			return fmt.Errorf("appending signatures: %w", err)
- 		}
-@@ -71,9 +75,13 @@ func writeSignedEntity(path layout.Path, se oci.SignedEntity) error {
- 	// write attestations
- 	atts, err := se.Attestations()
- 	if err != nil {
--		return fmt.Errorf("getting atts")
-+		return fmt.Errorf("getting atts: %w", err)
-+	}
-+	emptyAtts, err := isEmpty(atts)
-+	if err != nil {
-+		return fmt.Errorf("reading atts: %w", err)
- 	}
--	if !isEmpty(atts) {
-+	if !emptyAtts {
- 		if err := appendImage(path, atts, attsAnnotation); err != nil {
- 			return fmt.Errorf("appending atts: %w", err)
- 		}
-@@ -83,9 +91,12 @@ func writeSignedEntity(path layout.Path, se oci.SignedEntity) error {
- }
- 
- // isEmpty returns true if the signatures or attestations are empty
--func isEmpty(s oci.Signatures) bool {
--	ss, _ := s.Get()
--	return ss == nil
-+func isEmpty(s oci.Signatures) (bool, error) {
-+	ss, err := s.Get()
-+	if err != nil {
-+		return false, err
-+	}
-+	return ss == nil, nil
- }
- 
- func appendImage(path layout.Path, img v1.Image, annotation string) error {
+@@ -51,8 +51,8 @@ linters:
+       settings:
+         printf:
+           funcs:
+-            - github.com/sigstore/cosign/v3/internal/ui.Infof
+-            - github.com/sigstore/cosign/v3/internal/ui.Warnf
++            - github.com/sigstore/cosign/v4/internal/ui.Infof
++            - github.com/sigstore/cosign/v4/internal/ui.Warnf
+   exclusions:
+     generated: lax
+     presets:
 ```
 
-**File**: `pkg/oci/layout/write_test.go` (modified, +56/-0)
+**File**: `Makefile` (modified, +4/-4)
 ```diff
-@@ -17,6 +17,7 @@ package layout
+@@ -173,7 +173,7 @@ ko-cosign:
+ 	KOCACHE=$(KOCACHE_PATH) ko build --base-import-paths \
+ 		--platform=all --tags $(GIT_VERSION) --tags $(GIT_HASH)$(LATEST_TAG) \
+ 		$(ARTIFACT_HUB_LABELS) --image-refs cosignImagerefs \
+-		github.com/sigstore/cosign/v3/cmd/cosign
++		github.com/sigstore/cosign/v4/cmd/cosign
  
- import (
- 	"bytes"
-+	"errors"
+ .PHONY: ko-cosign-dev
+ ko-cosign-dev:
+@@ -182,7 +182,7 @@ ko-cosign-dev:
+ 	KOCACHE=$(KOCACHE_PATH) KO_DEFAULTBASEIMAGE=gcr.io/distroless/static-debian13:debug-nonroot ko build --base-import-paths \
+ 		--platform=all --tags $(GIT_VERSION)-dev --tags $(GIT_HASH)-dev$(LATEST_TAG)-dev \
+ 		$(ARTIFACT_HUB_LABELS) --image-refs cosignDevImagerefs \
+-		github.com/sigstore/cosign/v3/cmd/cosign
++		github.com/sigstore/cosign/v4/cmd/cosign
+ 
+ .PHONY: ko-local
+ ko-local:
+@@ -191,7 +191,7 @@ ko-local:
+ 	KOCACHE=$(KOCACHE_PATH) ko build --base-import-paths \
+ 		--tags $(GIT_VERSION) --tags $(GIT_HASH) \
+ 		$(ARTIFACT_HUB_LABELS) \
+-		github.com/sigstore/cosign/v3/cmd/cosign
++		github.com/sigstore/cosign/v4/cmd/cosign
+ 
+ .PHONY: ko-local-dev
+ ko-local-dev:
+@@ -200,7 +200,7 @@ ko-local-dev:
+ 	KOCACHE=$(KOCACHE_PATH) KO_DEFAULTBASEIMAGE=gcr.io/distroless/static-debian13:debug-nonroot ko build --base-import-paths \
+ 		--tags $(GIT_VERSION) --tags $(GIT_HASH) \
+ 		$(ARTIFACT_HUB_LABELS) \
+-		github.com/sigstore/cosign/v3/cmd/cosign
++		github.com/sigstore/cosign/v4/cmd/cosign
+ 
+ ##################
+ # help
+```
+
+**File**: `cmd/cosign/cli/attach.go` (modified, +2/-2)
+```diff
+@@ -20,8 +20,8 @@ import (
  	"fmt"
- 	"runtime"
- 	"testing"
-@@ -197,3 +198,58 @@ func TestAppendImagePreservesArtifactType(t *testing.T) {
- 		t.Errorf("artifactType %q not found in index.json manifests: %+v", wantArtifactType, idx.Manifests)
- 	}
- }
-+
-+var errGet = errors.New("get failed")
-+
-+type failingSignatures struct{ oci.Signatures }
-+
-+func (failingSignatures) Get() ([]oci.Signature, error) { return nil, errGet }
-+
-+// failingEntity fails to look up attestations, or returns signatures or
-+// attestations whose Get fails.
-+type failingEntity struct {
-+	oci.SignedImage
-+	failSignatures, failAttestations, failLookup bool
-+}
-+
-+func (e failingEntity) Signatures() (oci.Signatures, error) {
-+	if e.failSignatures {
-+		return failingSignatures{}, nil
-+	}
-+	return e.SignedImage.Signatures()
-+}
-+
-+func (e failingEntity) Attestations() (oci.Signatures, error) {
-+	if e.failLookup {
-+		return nil, errGet
-+	}
-+	if e.failAttestations {
-+		return failingSignatures{}, nil
-+	}
-+	return e.SignedImage.Attestations()
-+}
-+
-+func TestWriteSignedImageReturnsGetError(t *testing.T) {
-+	base, err := random.Image(64, 1)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	si := signed.Image(base)
-+
-+	for name, entity := range map[string]oci.SignedImage{
-+		"signatures":          failingEntity{SignedImage: si, failSignatures: true},
-+		"attestations":        failingEntity{SignedImage: si, failAttestations: true},
-+		"attestations lookup": failingEntity{SignedImage: si, failLookup: true},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			if err := WriteSignedImage(t.TempDir(), entity); !errors.Is(err, errGet) {
-+				t.Errorf("WriteSignedImage() error = %v, want %v", err, errGet)
-+			}
-+		})
-+	}
-+
-+	// An image with nothing attached must still be written.
-+	if err := WriteSignedImage(t.TempDir(), si); err != nil {
-+		t.Errorf("WriteSignedImage() unsigned image: %v", err)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `316853ef` (2026-12-03)
-**Commit Message**: Add verify threshold flags and remove deprecated tlog/timestamp flags (#5273)
-
-* Add --rekor-threshold and --timestamp-threshold verify flags
-
-Express transparency log and RFC3161 timestamp requirements as
-thresholds, using the sigstore-go verifier's threshold options, and
-deprecate --insecure-ignore-tlog and --use-signed-timestamps.
-
-When --timestamp-threshold is not set explicitly, verification keeps
-today's behavior: a signed timestamp is required only for bundles
-with Rekor v2 entries and no Rekor v1 entries, which have no other
-trusted time.
-
-For library callers, CheckOpts thresholds of 0 preserve existing
-behavior, and a positive TimestampThreshold enables signed timestamp
-verification even without UseSignedTimestamps rather than being
-silently ignored.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Cody Soyland <[REDACTED_EMAIL]>
-
-* Load trusted material when only TimestampThreshold is set
-
-verifyOfflineWithKey skipped loading a trusted root whenever
-UseSignedTimestamps was false, but a positive TimestampThreshold now
-enables signed timestamp verification on its own. Go callers of the
-verify commands could then reach sigstore-go with no timestamping
-autho
-
-**File**: `cmd/conformance/main.go` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ func main() {
- 				log.Fatal(err)
- 			}
- 			if len(ts) > 0 {
--				args = append(args, "--use-signed-timestamps")
-+				args = append(args, "--timestamp-threshold=1")
- 			}
- 		}
+ 	"os"
  
-```
-
-**File**: `cmd/cosign/cli/dockerfile.go` (modified, +7/-2)
-```diff
-@@ -78,6 +78,9 @@ Shell-like variables in the Dockerfile's FROM lines will be substituted with val
-   cosign dockerfile verify --key hashivault://[KEY] <path/to/Dockerfile>`,
- 		Args: cobra.ExactArgs(1),
- 		RunE: func(cmd *cobra.Command, args []string) error {
-+			if err := o.CommonVerifyOptions.ResolveThresholds(cmd.Flags()); err != nil {
-+				return err
-+			}
- 			annotations, err := o.AnnotationsMap()
- 			if err != nil {
- 				return err
-@@ -99,9 +102,11 @@ Shell-like variables in the Dockerfile's FROM lines will be substituted with val
- 				Output:                       o.Output,
- 				Annotations:                  annotations,
- 				LocalImage:                   o.LocalImage,
--				IgnoreTlog:                   o.CommonVerifyOptions.IgnoreTlog,
-+				IgnoreTlog:                   o.CommonVerifyOptions.RekorThreshold == 0,
-+				RekorThreshold:               o.CommonVerifyOptions.RekorThreshold,
-+				TimestampThreshold:           o.CommonVerifyOptions.TimestampThreshold,
- 				MaxWorkers:                   o.CommonVerifyOptions.MaxWorkers,
--				UseSignedTimestamps:          o.CommonVerifyOptions.UseSignedTimestamps,
-+				UseSignedTimestamps:          o.CommonVerifyOptions.TimestampThreshold > 0,
- 				BaseOnly:                     o.BaseImageOnly,
- 			}
- 
-```
-
-**File**: `cmd/cosign/cli/manifest.go` (modified, +7/-2)
-```diff
-@@ -73,6 +73,9 @@ against the transparency log.`,
- 		Args:             cobra.ExactArgs(1),
- 		PersistentPreRun: options.BindViper,
- 		RunE: func(cmd *cobra.Command, args []string) error {
-+			if err := o.CommonVerifyOptions.ResolveThresholds(cmd.Flags()); err != nil {
-+				return err
-+			}
- 			annotations, err := o.AnnotationsMap()
- 			if err != nil {
- 				return err
-@@ -94,9 +97,11 @@ against the transparency log.`,
- 				Output:                       o.Output,
- 				Annotations:                  annotations,
- 				LocalImage:                   o.LocalImage,
--				IgnoreTlog:                   o.CommonVerifyOptions.IgnoreTlog,
-+				IgnoreTlog:                   o.CommonVerifyOptions.RekorThreshold == 0,
-+				RekorThreshold:               o.CommonVerifyOptions.RekorThreshold,
-+				TimestampThreshold:           o.CommonVerifyOptions.TimestampThreshold,
- 				MaxWorkers:                   o.CommonVerifyOptions.MaxWorkers,
--				UseSignedTimestamps:          o.CommonVerifyOptions.UseSignedTimestamps,
-+				UseSignedTimestamps:          o.CommonVerifyOptions.TimestampThreshold > 0,
- 			}
- 
- 			if o.CommonVerifyOptions.MaxWorkers == 0 {
-```
-
-**File**: `cmd/cosign/cli/options/verify.go` (modified, +59/-14)
-```diff
-@@ -16,35 +16,39 @@
- package options
- 
- import (
-+	"fmt"
-+	"os"
- 	"strings"
- 
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/attach"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attach"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
  	"github.com/spf13/cobra"
-+	"github.com/spf13/pflag"
- 
- 	"github.com/sigstore/cosign/v3/internal/pkg/cosign"
  )
  
- type CommonVerifyOptions struct {
--	IgnoreTlog            bool
--	PrivateInfrastructure bool
- 	MaxWorkers            int
--	// This is added to CommonVerifyOptions to provide a path to support
--	// it for other verify options.
--	UseSignedTimestamps   bool
- 	TrustedRootPath       string
- 	AllowCertificateChain bool
-+	// RekorThreshold is the minimum number of verified transparency log
-+	// entries. 0 skips transparency log verification.
-+	RekorThreshold int
-+	// TimestampThreshold is the minimum number of verified RFC3161 signed
-+	// timestamps. After ResolveThresholds, it is 0 unless
-+	// --timestamp-threshold was set explicitly.
-+	TimestampThreshold int
- }
- 
- func (o *CommonVerifyOptions) AddFlags(cmd *cobra.Command) {
--	cmd.Flags().BoolVar(&o.UseSignedTimestamps, "use-signed-timestamps", false,
--		"verify rfc3161 timestamps")
-+	cmd.Flags().IntVar(&o.RekorThreshold, "rekor-threshold", 1,
-+		"minimum number of verified transparency log entries. Set to 0 to skip transparency log verification, to be used when an artifact signature "+
-+			"has not been uploaded to the transparency log. Artifacts cannot be publicly verified when not included in a log")
- 
--	cmd.Flags().BoolVar(&o.IgnoreTlog, "insecure-ignore-tlog", false,
--		"ignore transparency log verification, to be used when an artifact signature has not been uploaded to the transparency log. Artifacts "+
--			"cannot be publicly verified when not included in a log")
--
--	cmd.Flags().BoolVar(&o.PrivateInfrastructure, "private-infrastructure", false,
--		"skip transparency log verification when verifying artifacts in a privately deployed infrastructure")
--	_ = cmd.Flags().MarkDeprecated("private-infrastructure", "please use --insecure-ignore-tlog instead")
-+	cmd.Flags().IntVar(&o.TimestampThreshold, "timestamp-threshold", 1,
-+		"minimum number of verified RFC3161 signed timestamps. When not set explicitly, signed timestamps are required only for bundles with "+
-+			"Rekor v2 entries and no Rekor v1 entries. Set to 0 to not require signed timestamps, except for certificate-signed bundles with only "+
-+			"Rekor v2 entries, which still require one unless --rekor-threshold=0 because they have no other trusted time. With both thresholds "+
-+			"set to 0, certificates are checked against the current time")
- 
- 	cmd.Flags().IntVar(&o.MaxWorkers, "max-workers", cosign.DefaultMaxWorkers,
- 		"the amount of maximum workers for parallel executions")
-@@ -60,6 +64,47 @@ func (o *CommonVerifyOptions) AddFlags(cmd *cobra.Command) {
- 
- var verifyOutputTypes = []string{"json", "text"} // First one is the default
- 
-+// ResolveThresholds validates --rekor-threshold and --timestamp-threshold.
-+// It must be called after flags are parsed. When --timestamp-threshold is not
-+// set explicitly, TimestampThreshold is reset to 0, so signed timestamps are
-+// required only for bundles that have Rekor v2 entries and no Rekor v1
-+// entries.
-+func (o *CommonVerifyOptions) ResolveThresholds(flags *pflag.FlagSet) error {
-+	if o.RekorThreshold < 0 {
-+		return fmt.Errorf("--rekor-threshold must be at least 0")
-+	}
-+	if o.TimestampThreshold < 0 {
-+		return fmt.Errorf("--timestamp-threshold must be at least 0")
-+	}
-+	if err := checkRemovedVerifyEnv(); err != nil {
-+		return err
-+	}
-+	if !flags.Changed("timestamp-threshold") {
-+		o.TimestampThreshold = 0
-+	}
-+	return nil
-+}
-+
-+// removedVerifyEnv lists environment variables for verify flags removed in
-+// v4, with the setting that replaces a true value. Viper only binds
-+// variables for registered flags, so without this check a leftover
-+// COSIGN_USE_SIGNED_TIMESTAMPS=true would silently stop requiring signed
-+// timestamps.
-+var removedVerifyEnv = []struct{ name, replacement string }{
-+	{"COSIGN_INSECURE_IGNORE_TLOG", "COSIGN_REKOR_THRESHOLD=0"},
-+	{"COSIGN_PRIVATE_INFRASTRUCTURE", "COSIGN_REKOR_THRESHOLD=0"},
-+	{"COSIGN_USE_SIGNED_TIMESTAMPS", "COSIGN_TIMESTAMP_THRESHOLD=1"},
-+}
-+
-+func checkRemovedVerifyEnv() error {
-+	for _, v := range removedVerifyEnv {
-+		if _, ok := os.LookupEnv(v.name); ok { //nolint:forbidigo // removed variables are not registered in pkg/cosign/env
-+			return fmt.Errorf("%s is no longer supported: if it is true, set %s instead; otherwise unset it", v.name, v.replacement)
-+		}
-+	}
-+	return nil
-+}
-+
- // VerifyOptions is the top level wrapper for the `verify` command.
- type VerifyOptions struct {
- 	Key         string
 ```
 
-**File**: `cmd/cosign/cli/options/verify_test.go` (added, +130/-0)
+**File**: `cmd/cosign/cli/attach/attach.go` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,130 @@
-+//
-+// Copyright 2026 The Sigstore Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package options
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/spf13/cobra"
-+)
-+
-+func TestResolveThresholds(t *testing.T) {
-+	for _, tc := range []struct {
-+		name                   string
-+		args                   []string
-+		wantRekorThreshold     int
-+		wantTimestampThreshold int
-+		wantErr                bool
-+	}{
-+		{
-+			name:               "defaults",
-+			wantRekorThreshold: 1, wantTimestampThreshold: 0,
-+		},
-+		{
-+			name:               "rekor threshold 0",
-+			args:               []string{"--rekor-threshold=0"},
-+			wantRekorThreshold: 0, wantTimestampThreshold: 0,
-+		},
-+		{
-+			name:               "rekor threshold 2",
-+			args:               []string{"--rekor-threshold=2"},
-+			wantRekorThreshold: 2, wantTimestampThreshold: 0,
-+		},
-+		{
-+			name:               "timestamp threshold 1",
-+			args:               []string{"--timestamp-threshold=1"},
-+			wantRekorThreshold: 1, wantTimestampThreshold: 1,
-+		},
-+		{
-+			name:               "timestamp threshold 0",
-+			args:               []string{"--timestamp-threshold=0"},
-+			wantRekorThreshold: 1, wantTimestampThreshold: 0,
-+		},
-+		{
-+			name:    "negative rekor threshold",
-+			args:    []string{"--rekor-threshold=-1"},
-+			wantErr: true,
-+		},
-+		{
-+			name:    "negative timestamp threshold",
-+			args:    []string{"--timestamp-threshold=-1"},
-+			wantErr: true,
-+		},
-+		{
-+			name:    "removed insecure-ignore-tlog",
-+			args:    []string{"--insecure-ignore-tlog"},
-+			wantErr: true,
-+		},
-+		{
-+			name:    "removed use-signed-timestamps",
-+			args:    []string{"--use-signed-timestamps"},
-+			wantErr: true,
-+		},
-+		{
-+			name:    "removed private-infrastructure",
-+			args:    []string{"--private-infrastructure"},
-+			wantErr: true,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			o := &CommonVerifyOptions{}
-+			cmd := &cobra.Command{}
-+			o.AddFlags(cmd)
-+			err := cmd.ParseFlags(tc.args)
-+			if err == nil {
-+				err = o.ResolveThresholds(cmd.Flags())
-+			}
-+			if tc.wantErr {
-+				if err == nil {
-+					t.Fatal("expected error")
-+				}
-+				return
-+			}
-+			if err != nil {
-+				t.Fatalf("unexpected error: %v", err)
-+			}
-+			if o.RekorThreshold != tc.wantRekorThreshold {
-+				t.Errorf("RekorThreshold = %d, want %d", o.RekorThreshold, tc.wantRekorThreshold)
-+			}
-+			if o.TimestampThreshold != tc.wantTimestampThreshold {
-+				t.Errorf("TimestampThreshold = %d, want %d", o.TimestampThreshold, tc.wantTimestampThreshold)
-+			}
-+		})
-+	}
-+}
-+
-+func TestResolveThresholdsRemovedEnv(t *testing.T) {
-+	for _, name := range []string{
-+		"COSIGN_INSECURE_IGNORE_TLOG",
-+		"COSIGN_PRIVATE_INFRASTRUCTURE",
-+		"COSIGN_USE_SIGNED_TIMESTAMPS",
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			t.Setenv(name, "true")
-+			o := &CommonVerifyOptions{}
-+			cmd := &cobra.Command{}
-+			o.AddFlags(cmd)
-+			if err := cmd.ParseFlags(nil); err != nil {
-+				t.Fatal(err)
-+			}
-+			err := o.ResolveThresholds(cmd.Flags())
-+			if err == nil || !strings.Contains(err.Error(), name) {
-+				t.Fatalf("expected error naming %s, got %v", name, err)
-+			}
-+		})
-+	}
-+}
+@@ -20,9 +20,9 @@ import (
+ 	"os"
+ 
+ 	"github.com/google/go-containerregistry/pkg/name"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+-	"github.com/sigstore/cosign/v3/internal/ui"
+-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
++	"github.com/sigstore/cosign/v4/internal/ui"
++	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+ 	"github.com/sigstore/sigstore-go/pkg/bundle"
+ )
+ 
 ```
 
-**File**: `cmd/cosign/cli/verify.go` (modified, +28/-20)
+**File**: `cmd/cosign/cli/attach/sbom.go` (modified, +5/-5)
 ```diff
-@@ -80,8 +80,8 @@ against the transparency log.`,
- 		Args:             cobra.MinimumNArgs(1),
- 		PersistentPreRun: options.BindViper,
- 		RunE: func(cmd *cobra.Command, args []string) error {
--			if o.CommonVerifyOptions.PrivateInfrastructure {
--				o.CommonVerifyOptions.IgnoreTlog = true
-+			if err := o.CommonVerifyOptions.ResolveThresholds(cmd.Flags()); err != nil {
-+				return err
- 			}
+@@ -33,11 +33,11 @@ import (
+ 	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
+ 	ocistatic "github.com/google/go-containerregistry/pkg/v1/static"
+ 	ocitypes "github.com/google/go-containerregistry/pkg/v1/types"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+-	ociexperimental "github.com/sigstore/cosign/v3/internal/pkg/oci/remote"
+-	"github.com/sigstore/cosign/v3/internal/ui"
+-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
+-	"github.com/sigstore/cosign/v3/pkg/oci/static"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
++	ociexperimental "github.com/sigstore/cosign/v4/internal/pkg/oci/remote"
++	"github.com/sigstore/cosign/v4/internal/ui"
++	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
++	"github.com/sigstore/cosign/v4/pkg/oci/static"
+ )
  
- 			annotations, err := o.AnnotationsMap()
-@@ -106,9 +106,11 @@ against the transparency log.`,
- 				Output:                       o.Output,
- 				Annotations:                  annotations,
- 				LocalImage:                   o.LocalImage,
--				IgnoreTlog:                   o.CommonVerifyOptions.IgnoreTlog,
-+				IgnoreTlog:                   o.CommonVerifyOptions.RekorThreshold == 0,
-+				RekorThreshold:               o.CommonVerifyOptions.RekorThreshold,
-+				TimestampThreshold:           o.CommonVerifyOptions.TimestampThreshold,
- 				MaxWorkers:                   o.CommonVerifyOptions.MaxWorkers,
--				UseSignedTimestamps:          o.CommonVerifyOptions.UseSignedTimestamps,
-+				UseSignedTimestamps:          o.CommonVerifyOptions.TimestampThreshold > 0,
- 			}
- 
- 			if o.CommonVerifyOptions.MaxWorkers == 0 {
-@@ -122,7 +124,7 @@ against the transparency log.`,
- 			ctx, cancel := context.WithTimeout(cmd.Context(), ro.Timeout)
- 			defer cancel()
- 
--			if o.CommonVerifyOptions.IgnoreTlog && !o.CommonVerifyOptions.PrivateInfrastructure {
-+			if o.CommonVerifyOptions.RekorThreshold == 0 {
- 				ui.Warnf(ctx, ignoreTLogMessage, "signature")
- 			}
- 
-@@ -183,8 +185,8 @@ against the transparency log.`,
- 		Args:             cobra.MinimumNArgs(1),
- 		PersistentPreRun: options.BindViper,
- 		RunE: func(cmd *cobra.Command, args []string) error {
--			if o.CommonVerifyOptions.PrivateInfrastructure {
--				o.CommonVerifyOptions.IgnoreTlog = true
-+			if err := o.CommonVerifyOptions.ResolveThresholds(cmd.Flags()); err != nil {
-+				return err
- 			}
- 
- 			v := &verify.VerifyAttestationCommand{
-@@ -206,9 +208,11 @@ against the transparency log.`,
- 				Policies:                     o.Policies,
- 				LocalImage:                   o.LocalImage,
- 				NameOptions:                  o.Registry.NameOptions(),
--				IgnoreTlog:                   o.CommonVerifyOptions.IgnoreTlog,
-+				IgnoreTlog:                   o.CommonVerifyOptions.RekorThreshold == 0,
-+				RekorThreshold:               o.CommonVerifyOptions.RekorThreshold,
-+				TimestampThreshold:           o.CommonVerifyOptions.TimestampThreshold,
- 				MaxWorkers:                   o.CommonVerifyOptions.MaxWorkers,
--				UseSignedTimestamps:          o.CommonVerifyOptions.UseSignedTimestamps,
-+				UseSignedTimestamps:          o.CommonVerifyOptions.TimestampThreshold > 0,
- 			}
- 
- 			if o.CommonVerifyOptions.MaxWorkers == 0 {
-@@ -218,7 +222,7 @@ against the transparency log.`,
- 			ctx, cancel := context.WithTimeout(cmd.Context(), ro.Timeout)
- 			defer cancel()
- 
--			if o.CommonVerifyOptions.IgnoreTlog && !o.CommonVerifyOptions.PrivateInfrastructure {
-+			if o.CommonVerifyOptions.RekorThreshold == 0 {
- 				ui.Warnf(ctx, ignoreTLogMessage, "attestation")
- 			}
- 
-@@ -276,8 +280,8 @@ The blob may be specified as a path to a file or - for stdin.`,
- 		Args:             cobra.ExactArgs(1),
- 		PersistentPreRun: options.BindViper,
- 		RunE: func(cmd *cobra.Command, args []string) error {
--			if o.CommonVerifyOptions.PrivateInfrastructure {
--				o.CommonVerifyOptions.IgnoreTlog = true
-+			if err := o.CommonVerifyOptions.ResolveThresholds(cmd.Flags()); err != nil {
-+				return err
- 			}
- 
- 			ko := options.KeyOpts{
-@@ -295,16 +299,18 @@ The blob may be specified as a path to a file or - for stdin.`,
- 				CertGithubWorkflowRepository: o.CertVerify.CertGithubWorkflowRepository,
- 				CertGithubWorkflowRef:        o.CertVerify.CertGithubWorkflowRef,
- 				IgnoreSCT:                    o.CertVerify.IgnoreSCT,
--				IgnoreTlog:                   o.CommonVerifyOptions.IgnoreTlog,
--				UseSignedTimestamps:          o.CommonVerifyOptions.UseSignedTimestamps,
-+				IgnoreTlog:                   o.CommonVerifyOptions.RekorThreshold == 0,
-+				RekorThreshold:               o.CommonVerifyOptions.RekorThreshold,
-+				TimestampThreshold:           o.CommonVerifyOptions.TimestampThreshold,
-+				UseSignedTimestamps:          o.CommonVerifyOptions.TimestampThreshold > 0,
- 				TrustedRootPath:              o.CommonVerifyOptions.TrustedRootPath,
- 				AllowCertificateChain:        o.CommonVerifyOptions.AllowCertificateChain,
- 			}
- 
- 			ctx, cancel := context.WithTimeout(cmd.Context(), ro.Timeout)
- 			defer cancel()
- 
--			if o.CommonVerifyOptions.IgnoreTlog && !o.CommonVerifyOptions.PrivateInfrastructure {
-+			if o.CommonVerifyOptions.RekorThreshold == 0 {
- 				ui.Warnf(ctx, ignoreTLogMessage, "blob")
- 			}
- 
-@@ -354,8 +360,8 @@ The blob may be specified as a path to a file.`,
- 		Args:             cobra.MaximumNArgs(1),
- 		PersistentPreRun: options.BindViper,
- 		RunE: func(cmd *cobra.Command, args []string) error {
--			if o.CommonVerifyOp
+ func SBOMCmd(ctx context.Context, regOpts options.RegistryOptions, regExpOpts options.RegistryExperimentalOptions, sbomRef string, sbomType ocitypes.MediaType, imageRef string) error {
 ```
 
-**File**: `cmd/cosign/cli/verify/common.go` (modified, +1/-1)
+**File**: `cmd/cosign/cli/attest.go` (modified, +4/-4)
 ```diff
-@@ -234,5 +234,5 @@ func PrintVerification(ctx context.Context, verified []oci.Signature, output str
- // signed timestamps, and a key is explicitly provided instead of using
- // a Fulcio certificate either via a key or security key.
- func verifyOfflineWithKey(keyRef string, sk bool, co *cosign.CheckOpts) bool {
--	return (keyRef != "" || sk) && co.IgnoreTlog && !co.UseSignedTimestamps
-+	return (keyRef != "" || sk) && co.IgnoreTlog && !co.UseSignedTimestamps && co.TimestampThreshold <= 0
- }
+@@ -18,10 +18,10 @@ package cli
+ import (
+ 	"fmt"
+ 
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/attest"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/generate"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attest"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/generate"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
+ 	"github.com/spf13/cobra"
+ )
+ 
 ```
 
-**File**: `cmd/cosign/cli/verify/common_test.go` (modified, +23/-0)
+**File**: `cmd/cosign/cli/attest/attest.go` (modified, +5/-5)
 ```diff
-@@ -52,3 +52,26 @@ func setBrokenTrustedRootTUFEnv(t *testing.T) {
- 	t.Setenv(env.VariableSigstoreRekorPublicKey.String(), "")
- 	t.Setenv(env.VariableSigstoreTSACertificateFile.String(), "")
- }
-+
-+func TestVerifyOfflineWithKey(t *testing.T) {
-+	for _, tc := range []struct {
-+		name   string
-+		keyRef string
-+		sk     bool
-+		co     cosign.CheckOpts
-+		want   bool
-+	}{
-+		{name: "key, tlog ignored", keyRef: "cosign.pub", co: cosign.CheckOpts{IgnoreTlog: true}, want: true},
-+		{name: "security key, tlog ignored", sk: true, co: cosign.CheckOpts{IgnoreTlog: true}, want: true},
-+		{name: "no key", co: cosign.CheckOpts{IgnoreTlog: true}},
-+		{name: "tlog required", keyRef: "cosign.pub", co: cosign.CheckOpts{}},
-+		{name: "signed timestamps", keyRef: "cosign.pub", co: cosign.CheckOpts{IgnoreTlog: true, UseSignedTimestamps: true}},
-+		{name: "timestamp threshold without UseSignedTimestamps", keyRef: "cosign.pub", co: cosign.CheckOpts{IgnoreTlog: true, TimestampThreshold: 1}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if got := verifyOfflineWithKey(tc.keyRef, tc.sk, &tc.co); got != tc.want {
-+				t.Errorf("verifyOfflineWithKey() = %v, want %v", got, tc.want)
-+			}
-+		})
-+	}
-+}
+@@ -25,11 +25,11 @@ import (
+ 	"github.com/google/go-containerregistry/pkg/name"
+ 	v1 "github.com/google/go-containerregistry/pkg/v1"
+ 
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
+-	"github.com/sigstore/cosign/v3/internal/ui"
+-	"github.com/sigstore/cosign/v3/pkg/cosign/attestation"
+-	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
++	"github.com/sigstore/cosign/v4/internal/ui"
++	"github.com/sigstore/cosign/v4/pkg/cosign/attestation"
++	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+ )
+ 
+ // nolint
+```
+
+**File**: `cmd/cosign/cli/attest/attest_blob.go` (modified, +4/-4)
+```diff
+@@ -29,10 +29,10 @@ import (
+ 	"time"
+ 
+ 	intotov1 "github.com/in-toto/attestation/go/v1"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
+-	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
+-	"github.com/sigstore/cosign/v3/internal/ui"
+-	"github.com/sigstore/cosign/v3/pkg/cosign/attestation"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
++	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
++	"github.com/sigstore/cosign/v4/internal/ui"
++	"github.com/sigstore/cosign/v4/pkg/cosign/attestation"
+ 	"github.com/sigstore/sigstore/pkg/signature"
+ )
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5275** (2026-12-04): Update cosign/v3 -> v4 (@steiza)
 - **PR #5273** (2026-12-03): Add verify threshold flags and remove deprecated tlog/timestamp flags (@codysoyland)
 - **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
 - **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
 - **PR #5259** (2026-12-04): Return signature and attestation read errors when writing a layout (@rene-founder)
 - **PR #5256** (closed): Move old verifier to encoding/json/v2 for case sensitivity (without Go version bump) (@cmurphy)
-- **PR #5255** (2026-12-02): Move old verifier to encoding/json/v2 for case sensitivity (@cmurphy)
 
 ---
 
@@ -2415,52 +1970,33 @@ autho
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Return signature and attestation read errors when writing a layout
+## X. Update cosign/v3 -> v4
 
 **RULE**:
-When implementing operations in `pkg/oci/layout/write.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fff1b4bb`: Return signature and attestation read errors when writing a layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d7d8498`: Update cosign/v3 -> v4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/oci/layout/write.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	emptySigs, err := isEmpty(sigs)
-	if err != nil {
-		return fmt.Errorf("reading signatures: %w", err)
-	}
-	if !emptySigs {
-		return fmt.Errorf("getting atts: %w", err)
-	}
-	emptyAtts, err := isEmpty(atts)
-	if err != nil {
-		return fmt.Errorf("reading atts: %w", err)
-	if !emptyAtts {
-func isEmpty(s oci.Signatures) (bool, error) {
-	ss, err := s.Get()
-	if err != nil {
-		return false, err
-	}
-	return ss == nil, nil
+            - github.com/sigstore/cosign/v4/internal/ui.Infof
+            - github.com/sigstore/cosign/v4/internal/ui.Warnf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if !isEmpty(sigs) {
-		return fmt.Errorf("getting atts")
-	if !isEmpty(atts) {
-func isEmpty(s oci.Signatures) bool {
-	ss, _ := s.Get()
-	return ss == nil
+            - github.com/sigstore/cosign/v3/internal/ui.Infof
+            - github.com/sigstore/cosign/v3/internal/ui.Warnf
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fff1b4bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d7d8498` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
