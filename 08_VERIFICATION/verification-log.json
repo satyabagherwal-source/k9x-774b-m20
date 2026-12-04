@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-3RXC",
-    "timestamp": "2026-12-02T21:30:31.584Z",
-    "repository": "yshrsmz/BuildKonfig",
-    "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-3ZNG",
-    "timestamp": "2026-12-02T21:30:41.596Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-GG1L",
     "timestamp": "2026-12-02T21:40:22.713Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7460,36 @@
     "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
     "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-DTV5",
+    "timestamp": "2026-12-04T06:45:53.393Z",
+    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+    "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-DUVN",
+    "timestamp": "2026-12-04T06:45:54.707Z",
+    "repository": "Xudong-Huang/may",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

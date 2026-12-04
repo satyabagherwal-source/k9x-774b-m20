@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T01:55:03.621Z",
+  "timestamp": "2026-12-04T06:46:05.201Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xudong-huang-may-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xudong-huang-may-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T01:55:03.621Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T06:46:05.201Z`  
 > **Learning ID**: `LEARN-EVO-xudong-huang-may-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xudong-huang-may-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source**: github ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
-> **Source Version**: `cc8fdfa5`  
+> **Source Version**: `a0525541`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:54:47.581Z  
+> **Timestamp**: 2026-12-04T06:45:54.017Z  
 > **Learning ID**: `learn-github-xudong-huang-may`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:54:47.287Z  
+> **Harvest Timestamp**: 2026-12-04T06:45:54.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2093,167 +2093,117 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc8fdfa5` (2026-11-27)
-**Commit Message**: feat: add JoinHandle::is_finished and deprecate is_done
-
-Mirror std::thread::JoinHandle::is_finished so the join handle exposes the
-standard name. Keep is_done as a deprecated alias for backwards
-compatibility and migrate the internal callers. Add a schedule-independent
-test for the new API.
+### Incident Patch 1: `a0525541` (2026-12-03)
+**Commit Message**: docs: update io_uring docs for the rcu_cell 1.3.4 bump
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `src/cqueue.rs` (modified, +1/-1)
+**File**: `CHANGES.md` (modified, +4/-0)
 ```diff
-@@ -402,7 +402,7 @@ impl Drop for Cqueue {
- 
-         // first cancel all the select coroutines if they are running
-         for join in self.selectors.lock().unwrap().iter().flatten() {
--            if !join.is_done() {
-+            if !join.is_finished() {
-                 unsafe { join.coroutine().cancel() };
-             }
-         }
-```
-
-**File**: `src/join.rs` (modified, +15/-1)
-```diff
-@@ -92,9 +92,23 @@ impl<T> JoinHandle<T> {
-         &self.co
-     }
- 
-+    /// Returns `true` if the coroutine has finished running its main function.
-+    ///
-+    /// This is `true` when the coroutine has finished or has been terminated.
-+    /// It returns `false` while the coroutine is still running.
-+    ///
-+    /// This may return `true` even if the handle has not been
-+    /// [joined](JoinHandle::join); joining will not block in that case.
-+    pub fn is_finished(&self) -> bool {
-+        !self.join.state.load(Ordering::Acquire)
-+    }
+@@ -1,3 +1,7 @@
++## Unreleased
 +
-     /// return true if the coroutine is finished
-+    ///
-+    /// Equivalent to `is_finished`.
-+    #[deprecated(since = "0.3.53", note = "use `is_finished` instead")]
-     pub fn is_done(&self) -> bool {
--        !self.join.state.load(Ordering::Acquire)
-+        self.is_finished()
-     }
++* update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
++
+ ## v0.3.53
  
-     /// block until the coroutine is done
+ This release adds the completion-based `io_uring` I/O backend for Linux and regular-file access through `CoIo`.
 ```
 
-**File**: `src/scoped.rs` (modified, +1/-1)
+**File**: `docs/io_uring_plan.md` (modified, +9/-6)
 ```diff
-@@ -296,7 +296,7 @@ impl<T> ScopedJoinHandle<'_, T> {
-     /// Checks if the associated coroutine has finished.
-     pub fn is_finished(&self) -> bool {
-         match &*self.inner.lock() {
--            JoinState::Running(handle) => handle.is_done(),
-+            JoinState::Running(handle) => handle.is_finished(),
-             JoinState::Joined => true,
-         }
-     }
+@@ -61,16 +61,18 @@ compile time, not a conditional inside the epoll selector.
+ ```toml
+ [target.'cfg(target_os = "linux")'.dependencies]
+ io-uring = { version = "0.7.16", optional = true }
+-rcu_cell = { version = "=1.2.5", optional = true }
++rcu_cell = { version = "1.3.4", optional = true }
+ 
+ [features]
+ io_uring = ["dep:io-uring", "dep:rcu_cell"]
+ ```
+ 
+ `rcu_cell` provides the lock-free active-request slot (see section 4.2). It
+ requires Rust 1.84 and 64-bit targets; both apply to the io_uring backend's
+-supported Linux targets. The version is pinned exactly because `rcu_cell`
+-1.3.x changed the `RcuWeak` API the backend uses.
++supported Linux targets. The backend clears the slot with
++`RcuWeak::compare_exchange_raw`, added in `rcu_cell` 1.3.4: it compares by the
++request address and takes the new `Weak` by value, so no `unsafe` block and no
++exact `1.2.5` pin are needed.
+ 
+ - Feature is additive and opt-in. `cargo build --features io_uring` compiles
+   the ring layer; a default Linux build selects the epoll backend. The
+@@ -197,9 +199,10 @@ pub struct EventData {
+   no-op. There is no kernel registration, no `io_flag`, no `publish_co`.
+   `RcuWeak` gives wait-free reads and lockless writes, so submission and
+   completion never block each other on this slot; the slot holds only a `Weak`
+-  (no cycle). Clearing a completed request uses `RcuWeak::compare_exchange`
+-  (rcu_cell 1.2.5), so it atomically removes only its own registration and can
+-  never clear a newer wait.
++  (no cycle). Clearing a completed request uses
++  `RcuWeak::compare_exchange_raw` (`rcu_cell` 1.3.4), comparing against the
++  request address and swapping in `Weak::new()`, so it atomically removes only
++  its own registration and can never clear a newer wait.
+ - Each `EventData` keeps a clone of `IoData`'s `Arc<IoState>`, so a completion
+   can clear the active slot when it still points at the completing request.
+   A second slow-path wait swaps in its own request, marks the previous one
 ```
 
-**File**: `src/sync/mpmc.rs` (modified, +2/-2)
+---
+
+### Incident Patch 2: `2d17af98` (2026-12-03)
+**Commit Message**: :pencil: bump rcu_cell to 1.3.4 and windows_sys to 0.101
+
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -475,11 +475,11 @@ mod tests {
-         unsafe { h.coroutine().cancel() };
+@@ -47,10 +47,10 @@ libc = "0.2"
  
-         let start = Instant::now();
--        while !h.is_done() && start.elapsed() < Duration::from_secs(2) {
-+        while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
-             thread::sleep(Duration::from_millis(1));
-         }
-         assert!(
--            h.is_done(),
-+            h.is_finished(),
-             "cancel did not wake a coroutine blocked in recv()"
-         );
-         assert!(h.join().is_err());
+ [target.'cfg(target_os = "linux")'.dependencies]
+ io-uring = { version = "0.7.16", optional = true }
+-rcu_cell = { version = "=1.2.5", optional = true }
++rcu_cell = { version = "1.3.4", optional = true }
+ 
+ [target.'cfg(windows)'.dependencies.windows-sys]
+-version = "0.61"
++version = "0.101"
+ features = [
+     "Win32_Foundation",
+     "Win32_Networking_WinSock",
 ```
 
-**File**: `src/sync/spsc.rs` (modified, +6/-6)
+**File**: `src/io/sys/linux_uring/event.rs` (modified, +4/-12)
 ```diff
-@@ -971,11 +971,11 @@ mod tests {
+@@ -13,7 +13,7 @@
+ use std::io;
+ use std::os::fd::{AsFd, AsRawFd, BorrowedFd, RawFd};
+ use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU8, Ordering};
+-use std::sync::Arc;
++use std::sync::{Arc, Weak};
  
-         // bounded wait: without cancellation support join() would block
-         let start = Instant::now();
--        while !h.is_done() && start.elapsed() < Duration::from_secs(2) {
-+        while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
-             thread::sleep(Duration::from_millis(1));
-         }
-         assert!(
--            h.is_done(),
-+            h.is_finished(),
-             "cancel did not wake a coroutine blocked in recv()"
-         );
-         drop(tx);
-@@ -1000,10 +1000,10 @@ mod tests {
-         running.store(false, Ordering::Release);
+ use rcu_cell::RcuWeak;
  
-         let start = Instant::now();
--        while !h.is_done() && start.elapsed() < Duration::from_secs(2) {
-+        while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
-             thread::sleep(Duration::from_millis(1));
-         }
--        assert!(h.is_done(), "cancel before parking hung");
-+        assert!(h.is_finished(), "cancel before parking hung");
-         drop(tx);
-         assert!(h.join().is_err());
-     }
-@@ -1025,10 +1025,10 @@ mod tests {
-             drop(tx);
- 
-             let start = Instant::now();
--            while !h.is_done() && start.elapsed() < Duration::from_secs(2) {
-+            while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
-                 thread::sleep(Duration::from_millis(1));
-             }
--            assert!(h.is_done(), "recv() did not observe the disconnect");
-+            assert!(h.is_finished(), "recv() did not observe the disconnect");
-             assert!(h.join().unwrap().is_err());
-         }
-     }
-```
-
-**File**: `tests/lib.rs` (modified, +25/-0)
-```diff
-@@ -50,6 +50,31 @@ fn cancel_coroutine() {
+@@ -88,17 +88,9 @@ impl IoState {
+     /// The compare-and-take is atomic, so a concurrent replacement can never
+     /// be removed by the old request's completion.
+     pub(crate) fn clear_active(&self, req: &EventData) {
+-        // SAFETY: the returned pointer is only inspected for success/failure;
+-        // the exchange releases the old weak reference, so it must not be
+-        // dereferenced or turned back into a `Weak`.
+-        let _ = unsafe {
+-            self.active.compare_exchange(
+-                req as *const EventData,
+-                None,
+-                Ordering::AcqRel,
+-                Ordering::Acquire,
+-            )
+-        };
++        let _ =
++            self.active
++                .compare_exchange_raw(req, Weak::new(), Ordering::AcqRel, Ordering::Acquire);
      }
  }
  
-+#[test]
-+fn join_handle_is_finished() {
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::sync::Arc;
-+
-+    let done = Arc::new(AtomicBool::new(false));
-+    let d = done.clone();
-+    let j = go!(move || {
-+        while !d.load(Ordering::SeqCst) {
-+            yield_now();
-+        }
-+        42
-+    });
-+
-+    // the coroutine cannot finish until `done` is set
-+    assert!(!j.is_finished());
-+    done.store(true, Ordering::SeqCst);
-+
-+    while !j.is_finished() {
-+        yield_now();
-+    }
-+    // a finished handle can still be joined and yields the result
-+    assert_eq!(j.join().unwrap(), 42);
-+}
-+
- #[test]
- #[cfg(feature = "io_cancel")]
- fn cancel_io_coroutine() {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2282,31 +2232,34 @@ Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add JoinHandle::is_finished and deprecate is_done
+## X. docs: update io_uring docs for the rcu_cell 1.3.4 bump
 
 **RULE**:
-When implementing operations in `src/cqueue.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc8fdfa5`: add JoinHandle::is_finished and deprecate is_done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a0525541`: docs: update io_uring docs for the rcu_cell 1.3.4 bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cqueue.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            if !join.is_finished() {
+## Unreleased
+
+* update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if !join.is_done() {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc8fdfa5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a0525541` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:35:29.571Z",
-  "total_cycles_completed": 15150,
-  "total_learnings_persisted": 15150,
+  "last_updated": "2026-12-04T06:45:54.776Z",
+  "total_cycles_completed": 15152,
+  "total_learnings_persisted": 15152,
   "total_rules_promoted": 13210,
   "history": [
-    {
-      "timestamp": "2026-12-03T18:47:39.693Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:57:23.892Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T18:57:25.957Z",
       "repository": "cachix/devenv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T06:35:29.571Z",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:45:53.405Z",
+      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:45:54.776Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

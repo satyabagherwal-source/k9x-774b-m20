@@ -4,22 +4,22 @@
 {
   "source_repository": "Xudong-Huang/may",
   "source_url": "https://github.com/Xudong-Huang/may",
-  "source_version": "c0aeba74",
+  "source_version": "a0525541",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T03:32:49.763Z",
+  "timestamp": "2026-12-04T06:45:55.047Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xudong-huang-may",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `c0aeba74`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T03:32:49.763Z`  
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `a0525541`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T06:45:55.047Z`  
 > **Learning ID**: `learn-github-xudong-huang-may`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Xudong-Huang/may` (Commit: `c0aeba74`)
+- **Target Repository**: `Xudong-Huang/may` (Commit: `a0525541`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:32:47.739Z  
+> **Harvest Timestamp**: 2026-12-04T06:45:54.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2076,676 +2076,116 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4d1a986` (2026-11-17)
-**Commit Message**: test: soak worker event-loop panic restart
-
-- add a test-only event-loop panic injection point and a scheduler restart
-  counter
-- inject five panics, wake every shard, assert each worker restarts, then
-  verify coroutine scheduling and a full io_uring round trip still work
-- record the completed robustness checks in the plan
+### Incident Patch 1: `a0525541` (2026-12-03)
+**Commit Message**: docs: update io_uring docs for the rcu_cell 1.3.4 bump
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `CHANGES.md` (modified, +4/-0)
+```diff
+@@ -1,3 +1,7 @@
++## Unreleased
++
++* update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
++
+ ## v0.3.53
+ 
+ This release adds the completion-based `io_uring` I/O backend for Linux and regular-file access through `CoIo`.
+```
 
 **File**: `docs/io_uring_plan.md` (modified, +9/-6)
 ```diff
-@@ -450,7 +450,9 @@ point is M4.
- - `cargo test --features io_uring` and feature-combination matrix.
- - **Status:** `WaitIo` and the waker race fix are implemented and stress-tested;
-   `tests/io_uring_stress.rs` adds single-worker timer-starvation and
--  connection-soak scenarios. CQ-overflow and worker-panic tests remain TODO.
-+  connection-soak scenarios, a ring unit test covers completion-queue
-+  overflow, and a scheduler unit test injects event-loop panics and verifies
-+  the worker restart path keeps coroutine scheduling and io_uring I/O alive.
- - **Review:** stress-test logs and any residual unsafe invariants.
- 
- ### M8 — docs and CI
-@@ -470,11 +472,12 @@ point is M4.
- 
- - Harness and results (section 6), committed as
-   `docs/io_uring_benchmark.md` + script.
--- **Status:** `benches/io_backend_compare.sh` and
--  `docs/io_uring_benchmark.md` added; loopback results recorded for echo
--  ping-pong (epoll 1.023M vs io_uring 0.906M req/s) and connection churn
--  (22.4k vs 22.1k req/s), same epoll client, 8 workers/100 connections.
--  Idle fan-out and latency percentile workloads remain TODO.
-+- **Status:** `benches/io_backend_compare.sh`, `latency_client` and
-+  `idle_client` added; `docs/io_uring_benchmark.md` records echo ping-pong
-+  (epoll 1.023M vs io_uring 0.906M req/s), connection churn (22.4k vs
-+  22.1k req/s), low-concurrency latency (parity), and idle fan-out server CPU
-+  (io_uring −18% at 5,000 connections). CQ-overflow and worker-restart soak
-+  cases remain unmeasured.
- - **Review:** methodology, raw data, interpretation, follow-up list.
- 
- ## 6. Test plan
-```
-
-**File**: `src/io/event_loop.rs` (modified, +23/-1)
-```diff
-@@ -8,11 +8,25 @@ const IO_POLLS_MAX: usize = 1024;
- /// Single threaded IO event loop.
- pub struct EventLoop {
-     selector: Selector,
-+    /// Test-only fault injection: the next event-loop round panics once, so
-+    /// the scheduler's worker catch/restart path can be exercised.
-+    #[cfg(test)]
-+    panic_next: std::sync::atomic::AtomicBool,
- }
- 
- impl EventLoop {
-     pub fn new(io_workers: usize) -> io::Result<EventLoop> {
--        Selector::new(io_workers).map(|selector| EventLoop { selector })
-+        Selector::new(io_workers).map(|selector| EventLoop {
-+            selector,
-+            #[cfg(test)]
-+            panic_next: std::sync::atomic::AtomicBool::new(false),
-+        })
-+    }
-+
-+    #[cfg(test)]
-+    pub(crate) fn inject_panic(&self) {
-+        self.panic_next
-+            .store(true, std::sync::atomic::Ordering::Release);
-     }
- 
-     /// Keep spinning the event loop indefinitely, and notify the handler whenever
-@@ -31,6 +45,14 @@ impl EventLoop {
-         let timeout_ns = 1_000_000_000; // 1s
- 
-         loop {
-+            #[cfg(test)]
-+            if self
-+                .panic_next
-+                .swap(false, std::sync::atomic::Ordering::AcqRel)
-+            {
-+                panic!("injected worker event-loop panic");
-+            }
-+
-             // Disarm the in-flight wakeup flag just before deciding whether
-             // to block. A `true` result means a producer may have coalesced
-             // its push into a wakeup we already consumed, so drain the global
-```
-
-**File**: `src/scheduler.rs` (modified, +76/-0)
-```diff
-@@ -32,6 +32,11 @@ cfg_if::cfg_if! {
- // thread id, only workers are normal ones
- thread_local! { pub static WORKER_ID: Cell<usize> = const { Cell::new(usize::MAX) }; }
- 
-+/// Number of times a worker event loop panicked and was restarted. Only
-+/// compiled for the library's unit tests; used by the restart soak test.
-+#[cfg(test)]
-+pub(crate) static WORKER_RESTARTS: AtomicUsize = AtomicUsize::new(0);
-+
- // the timer holds a per-wait handle, since in the select implementation
- // another event may try to consume the coroutine while the timer thread does
- type TimerThread = timeout_list::TimerThread<WaitCo>;
-@@ -144,6 +149,8 @@ fn init_scheduler() {
-                         "worker thread {} panicked, restarting: {:?}",
-                         id, panic_info
-                     );
-+                    #[cfg(test)]
-+                    WORKER_RESTARTS.fetch_add(1, Ordering::Relaxed);
-                     // continue the loop to restart the event loop
-                 } else {
-                     // normal exit (should not happen as event_loop.run is infinite)
-@@ -495,4 +502,73 @@ impl Scheduler {
-     pub fn get_selector(&self) -> &Selector {
-         self.event_loop.get_selector()
-     }
-+
-+    /// Test-only: make the next event-loop round panic so the worker restart
-+    /// path in `init_scheduler` is exercised.
-+    #[cfg(test)]
-+    pub(crate) fn inject_worker_panic(&self) {
-+        self.event_loop.inject_panic();
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::io::{Read, Write};
-+    use std::sync::mpsc;
-+    use std::time::Instant;
-+
-+    /// Inject event-loop panics and verify each worker is restarted. Afterwards
-+    /// both coroutine scheduling and io_uring I/O must keep working.
-+    #[test]
-+    fn worker_panic_restarts_and_io_keeps_working() {
-+        let scheduler = get_scheduler();
-+        let mut baseline = WORKER_RESTARTS.load(Ordering::Acquire);
-+
-+        for round in 0..5 {
-+            scheduler.inject_worker_panic();
-+            // A worker may be blocked in the selector; wake every shard so the
-+            // next loop round observes the injected panic.
-+            for id in 0..scheduler.workers {
-+                scheduler.get_selector().wakeup(id);
-+            }
-+
-+            let deadline = Instant::now() + Duration::from_secs(2);
-+            while WORKER_RESTARTS.load(Ordering::Acquire) == baseline {
-+                assert!(
-+                    Instant::now() < deadline,
-+                    "worker did not restart after injected panic {round}"
-+                );
-+                thread::sleep(Duration::from_millis(1));
-+            }
-+            baseline = WORKER_RESTARTS.load(Ordering::Acquire);
-+        }
-+
-+        // Coroutine scheduling still works.
-+        let join = crate::go!(|| {
-+            for _ in 0..100 {
-+                crate::coroutine::yield_now();
-+            }
-+            7
-+        });
-+        assert_eq!(join.join().unwrap(), 7);
-+
-+        // And a full io_uring round trip still works on the restarted workers.
-+        let (tx, rx) = mpsc::channel();
-+        let join = crate::go!(move || {
-+            let listener = crate::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
-+            tx.send(listener.local_addr().unwrap()).unwrap();
-+            let (mut stream, _) = listener.accept().unwrap();
-+            stream.write_all(b"pong").unwrap();
-+        });
-+        let addr = rx.recv().unwrap();
-+        let mut client = std::net::TcpStream::connect(addr).unwrap();
-+        client
-+            .set_read_timeout(Some(Duration::from_secs(3)))
-+            .unwrap();
-+        let mut buf = [0u8; 4];
-+        client.read_exact(&mut buf).unwrap();
-+        assert_eq!(&buf, b"pong");
-+        join.join().unwrap();
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `48b489c2` (2026-11-17)
-**Commit Message**: feat: switch linux io backend to io_uring
-
-- add the 12 TCP/UDP/Unix-domain completion adapters and CoIo, cancel and
-  WaitIo implementations for the io_uring backend
-- select sys/linux_uring as the Linux backend when the io_uring feature is
-  enabled and remove the temporary epoll bridge
-- use rcu_cell 1.2.5 RcuWeak::compare_exchange for the active-request slot
-- add integration tests for TCP/UDP/Unix I/O, timeouts, plain-thread I/O,
-  SplitIo, CoIo and WaitIo waker races
-- add the epoll-vs-io_uring benchmark script, first results doc and
-  user-facing feature documentation
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ libc = "0.2"
- 
- [target.'cfg(target_os = "linux")'.dependencies]
- io-uring = { version = "0.7.16", optional = true }
--rcu_cell = { version = "1.2.4", optional = true }
-+rcu_cell = { version = "1.2.5", optional = true }
- 
- [target.'cfg(windows)'.dependencies.windows-sys]
- version = "0.61"
-```
-
-**File**: `README.md` (modified, +27/-0)
-```diff
-@@ -74,6 +74,33 @@ fn main() {
- 
- ----------
- 
-+## Linux I/O backends
-+
-+Linux builds can use either the readiness-based epoll backend or the
-+completion-based io_uring backend:
-+
-+* **epoll** (default for a release build): `cargo build --no-default-features
-+  --features "io_cancel io_timeout work_steal"`.
-+* **io_uring**: `cargo build --features io_uring`. On this development branch the
-+  feature is part of the default feature set, so a plain `cargo build` selects
-+  io_uring on Linux. Before releasing, decide whether it stays enabled by
-+  default or returns to opt-in.
-+
-+The io_uring backend requires Linux 5.11+ (`IORING_FEAT_EXT_ARG`); the wakeup
-+poll uses the 5.13+ multishot form when available and falls back to one-shot
-+re-arming on 5.11–5.12. It also requires Rust 1.84+ while the feature is enabled
-+(`rcu_cell`). If ring creation is not permitted (old kernel, restricted
-+container), scheduler initialization fails with a clear error; use the epoll
-+feature set above instead.
-+
-+The submission-queue size can be set before the scheduler starts:
-+
-+```rust
-+may::config().set_io_uring_ring_entries(2048);
-+```
-+
-+----------
-+
- ## More examples
- 
- ### The CPU heavy load examples
-```
-
-**File**: `benches/io_backend_compare.sh` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+#!/usr/bin/env bash
-+#
-+# Compare the Linux epoll and io_uring backends with the same echo client.
-+#
-+# The client is always built with the epoll backend so only the server backend
-+# varies. Results are written to stdout as a small Markdown table and as CSV.
-+#
-+# Usage:
-+#   benches/io_backend_compare.sh [port] [workers] [connections] [seconds] [runs]
-+#
-+# The io_uring server needs a kernel/container where io_uring is permitted.
-+
-+set -euo pipefail
-+
-+cd "$(dirname "$0")/.."
-+
-+PORT="${1:-18080}"
-+WORKERS="${2:-8}"
-+CONNECTIONS="${3:-200}"
-+SECONDS_PER_RUN="${4:-8}"
-+RUNS="${5:-3}"
-+PAYLOAD=100
-+CLIENT_WORKERS="$WORKERS"
-+URING_TARGET="${URING_TARGET:-target}"
-+EPOLL_TARGET="${EPOLL_TARGET:-target/bench-epoll}"
-+CSV="${CSV:-/tmp/may_io_backend_compare.csv}"
-+
-+log() { printf '%s\n' "$*" >&2; }
-+
-+build() {
-+    log "building io_uring server (default features)"
-+    cargo build --release --example echo --target-dir "$URING_TARGET" >/dev/null
-+
-+    log "building epoll server/client"
-+    cargo build --release --no-default-features \
-+        --features "io_cancel io_timeout work_steal" \
-+        --example echo --example echo_client --target-dir "$EPOLL_TARGET" >/dev/null
-+}
-+
-+wait_for_port() {
-+    local port=$1
-+    for _ in $(seq 1 100); do
-+        if (echo >"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
-+            return 0
-+        fi
-+        sleep 0.05
-+    done
-+    return 1
-+}
-+
-+run_once() {
-+    local backend=$1
-+    local server=$2
-+    local run=$3
-+
-+    local server_log
-+    server_log=$(mktemp)
-+    "$server" -t "$WORKERS" -p "$PORT" >"$server_log" 2>&1 &
-+    local server_pid=$!
-+    # shellcheck disable=SC2064
-+    trap "kill $server_pid 2>/dev/null || true; rm -f $server_log" RETURN
-+
-+    if ! wait_for_port "$PORT"; then
-+        log "server $backend did not start; log:"
-+        cat "$server_log" >&2
-+        return 1
-+    fi
-+
-+    # Warm up, then measure.
-+    "$EPOLL_TARGET/release/examples/echo_client" \
-+        -c "$CONNECTIONS" -l "$PAYLOAD" -t "$CLIENT_WORKERS" \
-+        -d 1 -a "127.0.0.1:$PORT" >/dev/null 2>&1 || true
-+
-+    local output
-+    output=$("$EPOLL_TARGET/release/examples/echo_client" \
-+        -c "$CONNECTIONS" -l "$PAYLOAD" -t "$CLIENT_WORKERS" \
-+        -d "$SECONDS_PER_RUN" -a "127.0.0.1:$PORT" 2>&1 | tail -n 3)
-+    local speed
-+    speed=$(printf '%s\n' "$output" | sed -n 's/.*Speed: \([0-9]*\) request\/sec.*/\1/p' | head -n1)
-+
-+    kill "$server_pid" 2>/dev/null || true
-+    wait "$server_pid" 2>/dev/null || true
-+    trap - RETURN
-+    rm -f "$server_log"
-+
-+    if [[ -z "$speed" ]]; then
-+        log "could not parse client output for $backend run $run:"
-+        printf '%s\n' "$output" >&2
-+        return 1
-+    fi
-+    printf '%s,%s,%s\n' "$backend" "$run" "$speed" >>"$CSV"
-+    printf '%s\n' "$speed"
-+}
-+
-+build
-+: >"$CSV"
-+
-+log "workload: workers=$WORKERS connections=$CONNECTIONS payload=$PAYLOAD time=${SECONDS_PER_RUN}s runs=$RUNS"
-+
-+for backend in epoll io_uring; do
-+    if [[ "$backend" == epoll ]]; then
-+        server="$EPOLL_TARGET/release/examples/echo"
-+    else
-+        server="$URING_TARGET/release/examples/echo"
-+    fi
-+    for run in $(seq 1 "$RUNS"); do
-+        speed=$(run_once "$backend" "$server" "$run")
-+        log "$backend run $run: $speed req/s"
-+    done
-+done
-+
-+printf '\n| backend | runs | median req/s |\n|---|---:|---:|\n'
-+for backend in epoll io_uring; do
-+    median=$(
-+        awk -F, -v backend="$backend" '$1 == backend { print $3 }' "$CSV" |
-+            sort -n |
-+            awk '{ a[NR] = $1 } END { if (NR % 2) print a[(NR + 1) / 2]; else print int((a[NR / 2] + a[NR / 2 + 1]) / 2) }'
-+    )
-+    printf '| %s | %s | %s |\n' "$backend" "$RUNS" "$median"
-+done
-+printf '\nraw data: %s\n' "$CSV"
-```
-
-**File**: `docs/bench/io_backend_compare.csv` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+epoll,1,1035657
-+epoll,2,1036697
-+epoll,3,1040995
-+io_uring,1,913820
-+io_uring,2,917738
-+io_uring,3,915809
-```
-
-**File**: `docs/io_uring_benchmark.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# epoll vs io_uring — first comparison
-+
-+Status: preliminary. This is the tight ping-pong workload; churn, idle
-+fan-out and latency-percentile workloads described in the plan are not
-+implemented yet.
-+
-+## Environment
-+
-+- CPU: Intel Core i7-12700K, 20 logical CPUs (1 thread/core reported)
-+- Kernel: `5.15.0-139-generic` (io_uring 5.15, EXT_ARG present, multishot wake
-+  poll present)
-+- Rust: release profile (`lto = true`), nightly toolchain in this workspace
-+- Client and server: same machine, loopback
-+
-+## Workload
-+
-+- `examples/echo.rs` server, 8 workers, 200 persistent connections, 100-byte
-+  payload, 5 seconds per run, 3 runs, 1 s warm-up.
-+- The client is always the **epoll** build
-+  (`--no-default-features --features "io_cancel io_timeout work_steal"`), so only
-+  the server backend varies.
-+- Epoll server and io_uring server are separate release builds.
-+
-+## Result (median of 3 runs)
-+
-+| backend | median request/s | relative |
-+|---|---:|---:|
-+| epoll | 1,036,697 | — |
-+| io_uring (v1) | 915,809 | −11.7% |
-+
-+Raw data: [docs/bench/io_backend_compare.csv](bench/io_backend_compare.csv).
-+
-+Reproduce:
-+
-+```sh
-+benches/io_backend_compare.sh 18081 8 200 5 3
-+```
-+
-+## Interpretation
-+
-+The io_uring backend is currently slower on this tight ping-pong echo workload.
-+Both backends perform the same application-level work per message, but:
-+
-+- The epoll design usually gets the data in the first non-blocking `read`, then
-+  writes it, so an echo message costs at most two syscalls and often fewer
-+  scheduling round-trips.
-+- The io_uring design submits one SQE and enters the kernel per blocked
-+  operation (`io_uring_enter` with `min_complete = 0`), then processes a CQE
-+  round later. There is also the active-request bookkeeping and completion
-+  wakeup. May's one-operation-per-coroutine model does not create the batches
-+  that normally make io_uring cheaper than a syscall per operation.
-+
-+This is the expected trade-off, not a correctness issue. It means the next
-+optimisations should target batching rather than micro-tuning the dispatch
-+loop:
-+
-+1. Defer submission and let the owning worker enter once with several SQEs.
-+2. Consider multishot accept/recv where the API allows it.
-+3. Measure connection churn and idle fan-out, where io_uring's lack of
-+   `epoll_ctl(ADD/DEL)` should favour it.
-+4. Measure per-message latency percentiles; throughput alone under-reports the
-+   completion hop's effect on tail latency.
-+
-+No conclusion should be drawn about workloads other than this loopback echo
-+case until those measurements are added.
-```
-
-**File**: `docs/io_uring_plan.md` (modified, +48/-34)
-```diff
-@@ -1,7 +1,7 @@
- # Linux `io_uring` backend — implementation plan
- 
--Status: **M2 implemented, pending review** — M0/M1 committed as `104d17c`;
--latest changes are uncommitted (branch `feat/io-uring`)
-+Status: **M3/M4 implemented and active; M5/M6 and `WaitIo` landed** — M0/M1
-+committed as `104d17c`, M2 as `27af31f`; latest changes uncommitted
- 
- ## 1. Goal and scope
- 
-@@ -58,7 +58,7 @@ compile time, not a conditional inside the epoll selector.
+@@ -61,16 +61,18 @@ compile time, not a conditional inside the epoll selector.
  ```toml
  [target.'cfg(target_os = "linux")'.dependencies]
  io-uring = { version = "0.7.16", optional = true }
--rcu_cell = { version = "1.2.4", optional = true }
-+rcu_cell = { version = "1.2.5", optional = true }
+-rcu_cell = { version = "=1.2.5", optional = true }
++rcu_cell = { version = "1.3.4", optional = true }
  
  [features]
  io_uring = ["dep:io-uring", "dep:rcu_cell"]
-@@ -92,21 +92,18 @@ pub(crate) mod sys;
+ ```
  
- The new tree lives under `src/io/sys/linux_uring/`: a top-level `sys` backend
- peer to `sys/unix` (epoll/kqueue) and `sys/windows` (IOCP), with its logical
--module root at `io::sys`.
--
--During bring-up, `linux_uring/mod.rs` re-exports the existing epoll tree
--(`epoll_bridge`) so the crate keeps running while the ring layer and, later,
--the completion adapters are built. The module name is already `sys` in both
--configurations; M4 replaces the bridge with the real `EventData`/`Selector`/
--adapter modules and removes the temporary `allow(dead_code)` on `ring`.
-+module root at `io::sys`. The temporary epoll bridge used during M1–M3 has been
-+removed; the tree now exports the real `EventData`, `Selector`, adapters and
-+`WaitIo` implementation.
+ `rcu_cell` provides the lock-free active-request slot (see section 4.2). It
+ requires Rust 1.84 and 64-bit targets; both apply to the io_uring backend's
+-supported Linux targets. The version is pinned exactly because `rcu_cell`
+-1.3.x changed the `RcuWeak` API the backend uses.
++supported Linux targets. The backend clears the slot with
++`RcuWeak::compare_exchange_raw`, added in `rcu_cell` 1.3.4: it compares by the
++request address and takes the new `Weak` by value, so no `unsafe` block and no
++exact `1.2.5` pin are needed.
  
- ### New files
- 
- | File | Responsibility |
- |---|---|
--| `linux_uring/mod.rs` | `EventData`, `IoData`, `add_socket`/`mod_socket`/`del_socket`, `co_io_result`, `from_nix_error`, timer type aliases, `co_try!` |
-+| `linux_uring/mod.rs` | module glue, `submit_co!`, `add_socket`/`mod_socket`, re-exports |
-+| `linux_uring/event.rs` | `EventData`, `IoData`, `IoState` (`RcuWeak` active slot), cancel reasons, timers, `co_io_result`, shard selection |
- | `linux_uring/ring.rs` | one `IoUring` per worker; SQE push+submit; `io_uring_enter` wait; eventfd wakeup `PollAdd`; CQ drain; thread-safety wrapper |
--| `linux_uring/selector.rs` | sharded `Selector`: `new/select/wakeup/add_fd/mod_fd/del_fd/add_io_timer`, completion dispatch, wakeup re-arm, EINTR/timeout handling |
-+| `linux_uring/selector.rs` | sharded `Selector`: `select`, `submit`, `begin_request`, `cancel_request`, completion dispatch, io timers |
- | `linux_uring/co_io.rs` | `CoIo<T>` (same public surface as today, completion-based readers/writers) |
- | `linux_uring/cancel.rs` | `CancelIoData` / `CancelIoImpl` using `IORING_OP_ASYNC_CANCEL` |
- | `linux_uring/wait_io.rs` | `WaitIo` / `WaitIoWaker` using `IORING_OP_POLL_ADD` |
-@@ -196,11 +193,9 @@ pub struct EventData {
+ - Feature is additive and opt-in. `cargo build --features io_uring` compiles
+   the ring layer; a default Linux build selects the epoll backend. The
+@@ -197,9 +199,10 @@ pub struct EventData {
    no-op. There is no kernel registration, no `io_flag`, no `publish_co`.
    `RcuWeak` gives wait-free reads and lockless writes, so submission and
    completion never block each other on this slot; the slot holds only a `Weak`
--  (no cycle), and clearing a request checks the weak pointer before taking it.
--  The check-then-take is not one atomic operation; a concurrent replacement can
--  only degrade the misuse diagnostic, never memory safety.
--  TODO(rcu_cell): replace it with `RcuWeak::compare_exchange` once that method
--  exists, making the clear atomic.
-+  (no cycle). Clearing a completed request uses `RcuWeak::compare_exchange`
-+  (rcu_cell 1.2.5), so it atomically removes only its own registration and can
-+  never clear a newer wait.
+-  (no cycle). Clearing a completed request uses `RcuWeak::compare_exchange`
+-  (rcu_cell 1.2.5), so it atomically removes only its own registration and can
+-  never clear a newer wait.
++  (no cycle). Clearing a completed request uses
++  `RcuWeak::compare_exchange_raw` (`rcu_cell` 1.3.4), comparing against the
++  request address and swapping in `Weak::new()`, so it atomically removes only
++  its own registration and can never clear a newer wait.
  - Each `EventData` keeps a clone of `IoData`'s `Arc<IoState>`, so a completion
    can clear the active slot when it still points at the completing request.
    A second slow-path wait swaps in its own request, marks the previous one
-@@ -382,7 +377,7 @@ point is M4.
-   (Linux + feature only), with invalid-value handling.
- - Unit tests: submit/complete a `Nop` or `Read` on a pipe, wakeup round-trip,
-   timeout round-trip, thread-safety smoke test (submit from two threads).
--- **Status:** implemented and unit-tested; pending review.
-+- **Status:** implemented and unit-tested; committed as `104d17c`.
- - **Review:** unsafe/thread-safety rationale, locking, error handling.
- 
- ### M2 — request state and selector core
-@@ -392,16 +387,13 @@ point is M4.
- - `linux_uring/selector.rs`: sharded selector, `select`, completion dispatch,
-   timer list, `sleep_until`, wakeup, `begin_request` concurrent-wait detection,
-   `cancel_request`.
--- `co_io.rs` is deferred to M4: it implements the crate's active `AsIoData` and
--  therefore cannot compile while the epoll bridge is still selected.
-+- `co_io.rs` landed with the M4 switch (it implements the crate's active
-+  `AsIoData`, which was not available while the epoll bridge was selected).
- - **Review:** `select` ordering, completion lifetime, timer integration.
--- **Status:** implemented and unit-tested; pending review.
--- Compile state: `linux_uring` is already selected as `sys`, but its `mod.rs`
--  still re-exports the `epoll_bridge`. The new 
-```
-
-**File**: `src/io/README.txt` (modified, +7/-1)
-```diff
-@@ -1,3 +1,9 @@
- I/O event loop implementations
- 
--currently support Linux, MacOs and Windows
-+Linux:
-+  - epoll: readiness based (sys/unix, selected without the io_uring feature)
-+  - io_uring: completion based (sys/linux_uring, selected with the io_uring
-+    feature; enabled by default on the feat/io-uring development branch)
-+
-+macOS/BSD: kqueue (sys/unix)
-+Windows: IOCP (sys/windows)
-```
-
-**File**: `src/io/sys/linux_uring/cancel.rs` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+use std::io;
-+use std::sync::Arc;
-+
-+use super::event::{EventData, CANCEL_USER};
-+use crate::cancel::CancelIo;
-+use crate::scheduler::get_scheduler;
-+use crate::sync::AtomicOption;
-+
-+// Keeps the pending `EventData` alive via `Arc`; the cancellation completion
-+// resumes the coroutine only after the kernel has stopped touching its buffers.
-+pub struct CancelIoData {
-+    ev_data: Arc<EventData>,
-+}
-+
-+impl CancelIoData {
-+    pub fn new(ev_data: &Arc<EventData>) -> Self {
-+        CancelIoData {
-+            ev_data: ev_data.clone(),
-+        }
-+    }
-+
-+    pub fn cancel(&self) -> io::Result<()> {
-+        // Claim the reason before submitting. If the request is not submitted
-+        // yet, `Selector::cancel_request` is a no-op and the adapter finishes
-+        // the cancellation after its submission (`Selector::submit`). The
-+        // fence pairs with `submit`'s set_submitted + fence + reason check.
-+        self.ev_data.mark_cancel_reason(CANCEL_USER);
-+        std::sync::atomic::fence(std::sync::atomic::Ordering::SeqCst);
-+        get_scheduler().get_selector().cancel_request(&self.ev_data)
-+    }
-+}
-+
-+pub struct CancelIoImpl(AtomicOption<CancelIoData>);
-+
-+impl CancelIo for CancelIoImpl {
-+    type Data = CancelIoData;
-+
-+    fn new() -> Self {
-+        CancelIoImpl(AtomicOption::none())
-+    }
-+
-+    fn set(&self, data: CancelIoData) {
-+        self.0.store(data);
-+    }
-+
-+    fn clear(&self) {
-+        self.0.take();
-+    }
-+
-+    fn cancel(&self) -> bool {
-+        // A successful `AsyncCancel` submission means the request's own
-+        // completion will resume the coroutine, so the cancel is handled. On
-+        // submission failure the coroutine stays parked until its natural
-+        // completion; the cancel bit still makes `yield_back` raise Cancel.
-+        self.0.take().is_some_and(|d| d.cancel().is_ok())
-+    }
-+}
 ```
 
 ---
 
-### Incident Patch 3: `4f9ecb51` (2026-11-17)
-**Commit Message**: test: allow the io_uring stress test without io_timeout
+### Incident Patch 2: `2d17af98` (2026-12-03)
+**Commit Message**: :pencil: bump rcu_cell to 1.3.4 and windows_sys to 0.101
 
-The starvation scenario needs set_read_timeout, so gate it on the feature
-and keep the connection soak compiling in an io_uring-only build.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `tests/io_uring_stress.rs` (modified, +7/-3)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -6,9 +6,7 @@
- //! and connection-soak cases need. Keep this file to one test so the scheduler
- //! is initialized once with one worker.
+@@ -47,10 +47,10 @@ libc = "0.2"
  
--use std::io::{ErrorKind, Read, Write};
--use std::sync::mpsc;
--use std::time::Duration;
-+use std::io::{Read, Write};
+ [target.'cfg(target_os = "linux")'.dependencies]
+ io-uring = { version = "0.7.16", optional = true }
+-rcu_cell = { version = "=1.2.5", optional = true }
++rcu_cell = { version = "1.3.4", optional = true }
  
- #[macro_use]
- extern crate may;
-@@ -34,13 +32,19 @@ fn timer_starvation_and_connection_soak() {
-     // Must run before any may API initializes the scheduler.
-     may::config().set_workers(1);
+ [target.'cfg(windows)'.dependencies.windows-sys]
+-version = "0.61"
++version = "0.101"
+ features = [
+     "Win32_Foundation",
+     "Win32_Networking_WinSock",
+```
+
+**File**: `src/io/sys/linux_uring/event.rs` (modified, +4/-12)
+```diff
+@@ -13,7 +13,7 @@
+ use std::io;
+ use std::os::fd::{AsFd, AsRawFd, BorrowedFd, RawFd};
+ use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU8, Ordering};
+-use std::sync::Arc;
++use std::sync::{Arc, Weak};
  
-+    #[cfg(feature = "io_timeout")]
-     timer_starvation();
-     connection_soak();
+ use rcu_cell::RcuWeak;
+ 
+@@ -88,17 +88,9 @@ impl IoState {
+     /// The compare-and-take is atomic, so a concurrent replacement can never
+     /// be removed by the old request's completion.
+     pub(crate) fn clear_active(&self, req: &EventData) {
+-        // SAFETY: the returned pointer is only inspected for success/failure;
+-        // the exchange releases the old weak reference, so it must not be
+-        // dereferenced or turned back into a `Weak`.
+-        let _ = unsafe {
+-            self.active.compare_exchange(
+-                req as *const EventData,
+-                None,
+-                Ordering::AcqRel,
+-                Ordering::Acquire,
+-            )
+-        };
++        let _ =
++            self.active
++                .compare_exchange_raw(req, Weak::new(), Ordering::AcqRel, Ordering::Acquire);
+     }
  }
- 
- /// A short io timeout must fire even while the same (single) shard is parked
- /// on a much later deadline from another request.
-+#[cfg(feature = "io_timeout")]
- fn timer_starvation() {
-+    use std::io::ErrorKind;
-+    use std::sync::mpsc;
-+    use std::time::Duration;
-+
-     let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
-     let addr = listener.local_addr().unwrap();
  
 ```
 
@@ -2775,44 +2215,34 @@ Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: soak worker event-loop panic restart
+## X. docs: update io_uring docs for the rcu_cell 1.3.4 bump
 
 **RULE**:
-When implementing operations in `docs/io_uring_plan.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4d1a986`: test: soak worker event-loop panic restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a0525541`: docs: update io_uring docs for the rcu_cell 1.3.4 bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/io_uring_plan.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  connection-soak scenarios, a ring unit test covers completion-queue
-  overflow, and a scheduler unit test injects event-loop panics and verifies
-  the worker restart path keeps coroutine scheduling and io_uring I/O alive.
-- **Status:** `benches/io_backend_compare.sh`, `latency_client` and
-  `idle_client` added; `docs/io_uring_benchmark.md` records echo ping-pong
-  (epoll 1.023M vs io_uring 0.906M req/s), connection churn (22.4k vs
-  22.1k req/s), low-concurrency latency (parity), and idle fan-out server CPU
-  (io_uring −18% at 5,000 connections). CQ-overflow and worker-restart soak
-  cases remain unmeasured.
+## Unreleased
+
+* update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  connection-soak scenarios. CQ-overflow and worker-panic tests remain TODO.
-- **Status:** `benches/io_backend_compare.sh` and
-  `docs/io_uring_benchmark.md` added; loopback results recorded for echo
-  ping-pong (epoll 1.023M vs io_uring 0.906M req/s) and connection churn
-  (22.4k vs 22.1k req/s), same epoll client, 8 workers/100 connections.
-  Idle fan-out and latency percentile workloads remain TODO.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4d1a986` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a0525541` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

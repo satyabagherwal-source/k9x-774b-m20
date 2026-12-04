@@ -16018,3 +16018,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T06:35:27.250Z |
 | `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-04T06:35:29.566Z |
 | `learn-dom-d-6d928793` | `project://hf-qwen-qwen4-35b-a3b-fp8` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | 2026-12-04T06:36:09.801Z |
+| `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-04T06:45:53.398Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `a0525541` | Multi-dimensional audit evidence | 2026-12-04T06:45:54.713Z |

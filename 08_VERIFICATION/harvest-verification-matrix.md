@@ -15985,3 +15985,5 @@
 | `CYCLE-20261204-0EQ7` | `2026-12-04T06:35:27.247Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`db5ccf7e...`) |
 | `CYCLE-20261204-0GII` | `2026-12-04T06:35:29.562Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`0864967f...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T06:36:09.801Z` | `hf-qwen-qwen4-35b-a3b-fp8` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6D928793` [Domain D] | Yes (`8d86b0a3...`) |
+| `CYCLE-20261204-DTV5` | `2026-12-04T06:45:53.393Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`7841ca1b...`) |
+| `CYCLE-20261204-DUVN` | `2026-12-04T06:45:54.707Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xudong-huang-may-learnings.md` | Yes (`56b6afc8...`) |

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-tencent-q`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T12:31:37.232Z  
+> **Timestamp**: 2026-12-04T06:45:52.728Z  
 > **Learning ID**: `learn-huggingface-tencent-qwen3-8-27b-dspine-b16`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16](https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T12:26:35.439Z  
+> **Harvest Timestamp**: 2026-12-04T06:45:52.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9157 downloads | 283 likes
+- **Stars / Engagement**: 14286 downloads | 217 likes
 
 ---
 

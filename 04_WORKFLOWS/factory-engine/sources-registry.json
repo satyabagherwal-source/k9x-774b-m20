@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T06:35:41.359Z",
-    "lastVerified": "2026-12-04T06:35:41.359Z",
+    "lastChecked": "2026-12-04T06:46:04.850Z",
+    "lastVerified": "2026-12-04T06:46:04.850Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,8 +123,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T06:05:00.491Z",
-    "lastVerified": "2026-12-04T06:05:00.491Z",
+    "lastChecked": "2026-12-04T06:46:04.841Z",
+    "lastVerified": "2026-12-04T06:46:04.841Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -279,8 +279,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T02:14:12.484Z",
-    "lastVerified": "2026-12-04T02:14:12.484Z",
+    "lastChecked": "2026-12-04T06:45:59.844Z",
+    "lastVerified": "2026-12-04T06:45:59.844Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -3051,9 +3051,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-03T10:07:35.561Z",
+    "lastChecked": "2026-12-04T06:46:02.368Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-03T10:07:35.561Z"
+    "lastVerified": "2026-12-04T06:46:02.368Z"
   },
   "orf-gping": {
     "name": "orf/gping",
@@ -4473,9 +4473,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-03T11:48:59.322Z",
+    "lastChecked": "2026-12-04T06:45:57.472Z",
     "revisionIdentifier": "8b1be250",
-    "lastVerified": "2026-12-03T11:48:59.322Z"
+    "lastVerified": "2026-12-04T06:45:57.472Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -5397,9 +5397,9 @@
   "rcbyr-keen-slider": {
     "name": "keen-slider",
     "officialUrl": "https://github.com/rcbyr/keen-slider",
-    "lastChecked": "2026-12-02T00:05:41.009Z",
+    "lastChecked": "2026-12-04T06:45:54.981Z",
     "revisionIdentifier": "520c757a",
-    "lastVerified": "2026-12-02T00:05:41.009Z"
+    "lastVerified": "2026-12-04T06:45:54.981Z"
   },
   "aquasecurity-tfsec": {
     "name": "tfsec",
@@ -5812,14 +5812,14 @@
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:32:47.739Z",
-    "lastVerified": "2026-12-03T03:32:47.739Z",
+    "lastChecked": "2026-12-04T06:45:54.011Z",
+    "lastVerified": "2026-12-04T06:45:54.011Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "196277d14821c7f5c76f7dc7e521ad6492e195d4eb15f1b63369688d20ff1c9a",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "contentHash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13778,6 +13778,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
     "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-qwen3.8-27b-dspine-b16": {
+    "name": "tencent/Qwen3.8-27B-DSpine-b16",
+    "officialUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T06:45:52.633Z",
+    "lastVerified": "2026-12-04T06:45:52.633Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+    "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
