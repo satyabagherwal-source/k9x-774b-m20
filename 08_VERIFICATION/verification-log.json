@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-V7NA",
-    "timestamp": "2026-12-02T14:23:57.814Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-9GFJ",
-    "timestamp": "2026-12-02T14:35:02.383Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-E9HJ",
-    "timestamp": "2026-12-02T14:38:46.663Z",
-    "repository": "LibreChat-AI/LibreChat",
-    "learningId": "learn-github-librechat-ai-librechat",
-    "contentHash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-PN8Q",
     "timestamp": "2026-12-02T14:47:37.706Z",
     "repository": "Automattic/harper",
@@ -7492,6 +7447,51 @@
     "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZJIX",
+    "timestamp": "2026-12-04T02:22:50.265Z",
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZSY8",
+    "timestamp": "2026-12-04T02:23:02.480Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZVME",
+    "timestamp": "2026-12-04T02:23:05.942Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

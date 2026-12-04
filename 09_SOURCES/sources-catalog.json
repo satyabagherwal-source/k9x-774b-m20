@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "f1f6673e",
+    "sourceVersion": "0d8a85ff",
     "license": "AGPL-3.0",
-    "contentHash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
-    "lastHarvestedAt": "2026-12-03T06:33:41.572Z",
+    "contentHash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
+    "lastHarvestedAt": "2026-12-04T02:23:02.484Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "1b8162dc",
+    "sourceVersion": "ab5e6adb",
     "license": "NOASSERTION",
-    "contentHash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
-    "lastHarvestedAt": "2026-12-03T05:15:25.990Z",
+    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
+    "lastHarvestedAt": "2026-12-04T02:23:05.946Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
-    "lastHarvestedAt": "2026-11-29T05:28:21.353Z",
+    "contentHash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
+    "lastHarvestedAt": "2026-12-04T02:22:50.269Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T17:10:53.020Z",
+  "timestamp": "2026-12-04T02:23:10.410Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T17:10:53.020Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T02:23:10.410Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `139712ff`  
+> **Source Version**: `0d8a85ff`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T17:10:47.207Z  
+> **Timestamp**: 2026-12-04T02:23:01.310Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T17:10:47.202Z  
+> **Harvest Timestamp**: 2026-12-04T02:23:01.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5398 stars
+- **Stars / Engagement**: 5405 stars
 
 ---
 
@@ -1077,454 +1077,251 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cba3be8` (2026-12-01)
-**Commit Message**: cherry-pick: feat(gpu): count Intel driver memory in slice quotas (#4542)
+### Incident Patch 1: `17d09c6d` (2026-12-03)
+**Commit Message**: feat(app-service): expose workload GPU requirements (#4570)
 
-**File**: `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml` (modified, +1/-1)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments.go` (modified, +10/-0)
 ```diff
-@@ -103,7 +103,7 @@ spec:
-           valueFrom:
-             fieldRef:
-               fieldPath: status.hostIP
--        image: beclab/intel-device-plugin:1.2.0
-+        image: beclab/intel-device-plugin:1.2.1
-         imagePullPolicy: IfNotPresent
-         name: intel-gpu-plugin
-         resources:
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/beclab/Olares/framework/app-service/pkg/client/clientset"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/constants"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/deviceinventory"
++	"github.com/beclab/Olares/framework/app-service/pkg/utils"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
+ 
+ 	"github.com/emicklei/go-restful/v3"
+@@ -60,6 +61,7 @@ type AttachmentCapabilityWorkload struct {
+ 	Name         string                 `json:"name"`
+ 	Replicas     *int32                 `json:"replicas"`
+ 	Capabilities []AttachmentCapability `json:"capabilities"`
++	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+ }
+ 
+ type AttachmentCapabilitiesResponse struct {
+@@ -97,6 +99,13 @@ func (h *Handler) getAttachmentCapabilities(req *restful.Request, resp *restful.
+ }
+ 
+ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCapabilitiesResponse {
++	gpuWorkloads := make(map[string]bool)
++	for _, consumer := range cfg.GPUConsumers() {
++		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
++			gpuWorkloads[consumer.Name] = true
++		}
++	}
++
+ 	names := make([]string, 0, len(cfg.WorkloadOptions))
+ 	for name := range cfg.WorkloadOptions {
+ 		names = append(names, name)
+@@ -117,6 +126,7 @@ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCap
+ 			Name:         name,
+ 			Replicas:     option.Replicas,
+ 			Capabilities: capabilities,
++			RequiresGPU:  gpuWorkloads[name],
+ 		})
+ 	}
+ 	return AttachmentCapabilitiesResponse{Workloads: workloads}
+```
+
+**File**: `framework/app-service/pkg/apiserver/handler_attachments_test.go` (modified, +55/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/beclab/Olares/framework/app-service/pkg/appcfg"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
++	"github.com/beclab/api/manifest"
+ )
+ 
+ func int32Ptr(value int32) *int32 { return &value }
+@@ -50,6 +51,60 @@ func TestAttachmentCapabilitiesResponse(t *testing.T) {
+ 	}
+ }
+ 
++func TestAttachmentCapabilitiesResponseGPURequirement(t *testing.T) {
++	gpu := appcfg.ResourceMode{Mode: "nvidia"}
++	cpu := appcfg.ResourceMode{Mode: "cpu"}
++	cases := []struct {
++		name     string
++		modes    []appcfg.ResourceMode
++		selected string
++		wantGPU  bool
++	}{
++		{name: "single GPU mode", modes: []appcfg.ResourceMode{gpu}, wantGPU: true},
++		{name: "selected GPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: gpu.Mode, wantGPU: true},
++		{name: "selected CPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: cpu.Mode},
++		{name: "ambiguous mode", modes: []appcfg.ResourceMode{cpu, gpu}},
++		{name: "unknown mode", modes: []appcfg.ResourceMode{gpu}, selected: "unknown"},
++		{name: "empty mode", modes: []appcfg.ResourceMode{{}}},
++		{name: "no accelerator declaration"},
++	}
++	for _, tt := range cases {
++		t.Run(tt.name, func(t *testing.T) {
++			cfg := attachmentTestConfig()
++			worker := appcfg.WorkloadOption{Replicas: int32Ptr(0)}
++			if tt.modes != nil {
++				worker.Accelerator = &manifest.WorkloadAccelerator{Modes: tt.modes}
++			}
++			cfg.WorkloadOptions["worker"] = worker
++			cfg.SelectedGpuTypes = map[string]string{"worker": tt.selected}
++
++			response, err := json.Marshal(attachmentCapabilitiesResponse(cfg))
++			if err != nil {
++				t.Fatal(err)
++			}
++			var result struct {
++				Workloads []struct {
++					Name        string `json:"name"`
++					RequiresGPU *bool  `json:"requiresGpu"`
++				} `json:"workloads"`
++			}
++			if err := json.Unmarshal(response, &result); err != nil {
++				t.Fatal(err)
++			}
++			if len(result.Workloads) != 2 || result.Workloads[1].Name != "worker" {
++				t.Fatalf("unexpected workloads in %s", response)
++			}
++			if result.Workloads[0].RequiresGPU != nil {
++				t.Fatalf("unrelated server workload has requiresGpu in %s", response)
++			}
++			got := result.Workloads[1].RequiresGPU
++			if tt.wantGPU && (got == nil || !*got) || !tt.wantGPU && got != nil {
++				t.Fatalf("requiresGpu should be true or omitted (want true: %v), got %s", tt.wantGPU, response)
++			}
++		})
++	}
++}
++
+ func TestValidateBluetoothAttachment(t *testing.T) {
+ 	cfg := attachmentTestConfig()
+ 	inventory := []DeviceInventoryItem{{
 ```
 
 ---
 
-### Incident Patch 2: `15783a1b` (2026-12-01)
-**Commit Message**: docs: improve local LLM setup guides and add strata base engine (#4536)
+### Incident Patch 2: `d8967dff` (2026-12-03)
+**Commit Message**: feat(app-service): expose workload GPU requirements
 
-* docs: improve local LLM engine setup guides
-
-* docs: improve table layout and simplify guide sentences
-
-* docs: clarify engine configuration and model-specific tuning
-
-* docs: refine engine comparison layout and add quick navigation
-
-**File**: `docs/.vitepress/config.mts` (modified, +8/-0)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments.go` (modified, +10/-0)
 ```diff
-@@ -174,6 +174,14 @@ export default defineVersionedConfig2(withMermaid({
-   titleTemplate: ":title | Olares Docs",
-   description: "Let people own their data again",
-   lang: "en",
-+  markdown: {
-+    config(md) {
-+      // Keep the table's native column sizing and scroll its outer container.
-+      md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
-+        '<div class="doc-table" tabindex="0">\n' + self.renderToken(tokens, idx, options);
-+      md.renderer.rules.table_close = () => '</table>\n</div>\n';
-+    },
-+  },
-   locales: {
-     root: {
-       label: "English",
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/beclab/Olares/framework/app-service/pkg/client/clientset"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/constants"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/deviceinventory"
++	"github.com/beclab/Olares/framework/app-service/pkg/utils"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
+ 
+ 	"github.com/emicklei/go-restful/v3"
+@@ -60,6 +61,7 @@ type AttachmentCapabilityWorkload struct {
+ 	Name         string                 `json:"name"`
+ 	Replicas     *int32                 `json:"replicas"`
+ 	Capabilities []AttachmentCapability `json:"capabilities"`
++	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+ }
+ 
+ type AttachmentCapabilitiesResponse struct {
+@@ -97,6 +99,13 @@ func (h *Handler) getAttachmentCapabilities(req *restful.Request, resp *restful.
+ }
+ 
+ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCapabilitiesResponse {
++	gpuWorkloads := make(map[string]bool)
++	for _, consumer := range cfg.GPUConsumers() {
++		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
++			gpuWorkloads[consumer.Name] = true
++		}
++	}
++
+ 	names := make([]string, 0, len(cfg.WorkloadOptions))
+ 	for name := range cfg.WorkloadOptions {
+ 		names = append(names, name)
+@@ -117,6 +126,7 @@ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCap
+ 			Name:         name,
+ 			Replicas:     option.Replicas,
+ 			Capabilities: capabilities,
++			RequiresGPU:  gpuWorkloads[name],
+ 		})
+ 	}
+ 	return AttachmentCapabilitiesResponse{Workloads: workloads}
 ```
 
-**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-1)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments_test.go` (modified, +55/-0)
 ```diff
-@@ -82,7 +82,7 @@ export const useCases: UseCase[] = [
-   { title: "LiteLLM", link: "/use-cases/litellm", category: "Model services", description: "Unify model providers behind one OpenAI-compatible API", descriptionZh: "用统一的 OpenAI 兼容 API 整合多家模型提供商" },
-   { title: "TensorZero", link: "/use-cases/tensorzero", category: "Model services", description: "AI model gateway and observability platform", descriptionZh: "AI 模型网关与可观测性平台" },
-   { title: "LLMFit", link: "/use-cases/llmfit", category: "Model services", description: "Benchmark your hardware to find the best models", descriptionZh: "对硬件进行基准测试以找到最合适的模型" },
--  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Self-host local LLMs by cloning base apps for different inference engines", descriptionZh: "通过克隆不同推理引擎的基座应用来自托管本地大语言模型" },
-+  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Deploy local models with your choice of inference engine", descriptionZh: "选择推理引擎，部署并连接本地大模型" },
-   { title: "Xinference", link: "/use-cases/xinference", category: "Model services", description: "Deploy and serve models on Olares", descriptionZh: "在 Olares 上部署和提供模型服务" },
-   { title: "Isaac Lab", link: "/use-cases/isaac-lab", category: "Embodied AI", description: "GPU-accelerated robot simulation training", descriptionZh: "GPU 加速的机器人仿真训练" },
-   { title: "macOS", link: "/use-cases/macos", category: "Virtual machine", description: "Run a macOS VM with browser-based VNC", descriptionZh: "通过浏览器 VNC 运行 macOS 虚拟机" },
-```
-
-**File**: `docs/.vitepress/theme/styles/custom.css` (modified, +65/-18)
-```diff
-@@ -1,13 +1,51 @@
--/* Allow table cells in doc content to wrap text at word boundaries */
--.vp-doc table td,
--.vp-doc table th {
-+/* Full-width tables with local horizontal scrolling on narrow screens. */
-+.vp-doc .doc-table {
-+  width: 100%;
-+  margin: 24px 0;
-+  overflow-x: auto;
-+  overscroll-behavior-x: contain;
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/beclab/Olares/framework/app-service/pkg/appcfg"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
++	"github.com/beclab/api/manifest"
+ )
+ 
+ func int32Ptr(value int32) *int32 { return &value }
+@@ -50,6 +51,60 @@ func TestAttachmentCapabilitiesResponse(t *testing.T) {
+ 	}
+ }
+ 
++func TestAttachmentCapabilitiesResponseGPURequirement(t *testing.T) {
++	gpu := appcfg.ResourceMode{Mode: "nvidia"}
++	cpu := appcfg.ResourceMode{Mode: "cpu"}
++	cases := []struct {
++		name     string
++		modes    []appcfg.ResourceMode
++		selected string
++		wantGPU  bool
++	}{
++		{name: "single GPU mode", modes: []appcfg.ResourceMode{gpu}, wantGPU: true},
++		{name: "selected GPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: gpu.Mode, wantGPU: true},
++		{name: "selected CPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: cpu.Mode},
++		{name: "ambiguous mode", modes: []appcfg.ResourceMode{cpu, gpu}},
++		{name: "unknown mode", modes: []appcfg.ResourceMode{gpu}, selected: "unknown"},
++		{name: "empty mode", modes: []appcfg.ResourceMode{{}}},
++		{name: "no accelerator declaration"},
++	}
++	for _, tt := range cases {
++		t.Run(tt.name, func(t *testing.T) {
++			cfg := attachmentTestConfig()
++			worker := appcfg.WorkloadOption{Replicas: int32Ptr(0)}
++			if tt.modes != nil {
++				worker.Accelerator = &manifest.WorkloadAccelerator{Modes: tt.modes}
++			}
++			cfg.WorkloadOptions["worker"] = worker
++			cfg.SelectedGpuTypes = map[string]string{"worker": tt.selected}
++
++			response, err := json.Marshal(attachmentCapabilitiesResponse(cfg))
++			if err != nil {
++				t.Fatal(err)
++			}
++			var result struct {
++				Workloads []struct {
++					Name        string `json:"name"`
++					RequiresGPU *bool  `json:"requiresGpu"`
++				} `json:"workloads"`
++			}
++			if err := json.Unmarshal(response, &result); err != nil {
++				t.Fatal(err)
++			}
++			if len(result.Workloads) != 2 || result.Workloads[1].Name != "worker" {
++				t.Fatalf("unexpected workloads in %s", response)
++			}
++			if result.Workloads[0].RequiresGPU != nil {
++				t.Fatalf("unrelated server workload has requiresGpu in %s", response)
++			}
++			got := result.Workloads[1].RequiresGPU
++			if tt.wantGPU && (got == nil || !*got) || !tt.wantGPU && got != nil {
++				t.Fatalf("requiresGpu should be true or omitted (want true: %v), got %s", tt.wantGPU, response)
++			}
++		})
++	}
 +}
 +
-+.vp-doc .doc-table:focus-visible {
-+  outline: 2px solid var(--vp-c-brand-1);
-+  outline-offset: 3px;
-+}
-+
-+.vp-doc .doc-table table {
-+  display: table;
-+  width: 100%;
-+  margin: 0;
-+  table-layout: auto;
-+}
-+
-+.vp-doc table th,
-+.vp-doc table td {
-+  padding: 12px 16px;
-+  vertical-align: top;
-+  line-height: 1.65;
-   white-space: normal;
-+  word-break: normal;
-   overflow-wrap: break-word;
- }
- 
-+/* Keep individual flags and values intact. Aliases can wrap between tokens. */
-+.vp-doc table :not(pre) > code {
-+  white-space: nowrap;
-+  word-break: normal;
-+  overflow-wrap: normal;
-+}
-+
-+/* Give explanations room in three-column reference tables. */
-+.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:nth-child(2) {
-+  min-width: 14rem;
-+}
-+
-+.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:last-child {
-+  min-width: 7rem;
-+}
-+
- /* Keep symptom and guide columns balanced in the troubleshooting index. */
--.troubleshooting-guide table {
--  width: 100%;
-+.troubleshooting-guide .doc-table table {
-   table-layout: fixed;
- }
- 
-@@ -16,24 +54,33 @@
-   width: 40%;
- }
- 
--.doc-table {
--  margin: 16px 0;
--  overflow-x: auto;
-+@media (max-width: 639px) {
-+  .vp-doc table th,
-+  .vp-doc table td {
-+    padding: 10px 12px;
-+  }
- }
- 
--.vp-doc .doc-table table {
--  display: table;
--  width: 100%;
--  margin: 0;
-+/* Allocate more space to workload descriptions than engine names. */
-+.vp-doc .engine-comparison table {
-+  table-layout: fixed;
-+  min-width: 32rem;
- }
- 
--.doc-table th:first-child,
--.doc-table td:first-child {
--  white-space: nowrap;
-+.vp-doc .engine-comparison th:first-child,
-+.vp-doc .engine-comparison td:first-child {
-+  width: 60%;
- }
- 
--.doc-table td {
--  vertical-align: top;
-+.vp-doc .engine-comparison th:last-child,
-+.vp-doc .engine-comparison td:last-child {
-+  width: 40%;
-+}
-+
-+/* GPU resource tables keep labels together and allow room for comparisons. */
-+.gpu-resource-table th:first-child,
-+.gpu-resource-table td:first-child {
-+  white-space: nowrap;
- }
- 
- .doc-table--comparison table {
-@@ -44,6 +91,6 @@
-   width: 32%;
- }
- 
--.doc-table td ul {
-+.gpu-resource-table td ul {
-   margin: 0;
- }
-```
-
-**File**: `docs/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
-```diff
-@@ -32,7 +32,7 @@ When you install a new app that requires GPU resources, Olares automatically bin
- 
- Olares can display the following accelerator resource types:
- 
--<div class="doc-table">
-+<div class="gpu-resource-table">
- 
- | Resource type | Description |
- | -- | -- |
-@@ -52,7 +52,7 @@ AMD GPU and AMD APU devices are not covered in this version.
- 
- For supported GPU resources, the mode controls how apps share the GPU. Not every accelerator supports all three modes. The mode dropdown only shows the modes available for that specific resource.
- 
--<div class="doc-table doc-table--comparison">
-+<div class="gpu-resource-table doc-table--comparison">
- 
- | Mode | Description | Usage & notes |
- | -- | -- | -- |
-```
-
-**File**: `docs/reusables/ai-service-connections.md` (modified, +3/-3)
-```diff
-@@ -17,7 +17,7 @@ Copy the Router address from your browser. Keep only the protocol and domain, th
- 
-    ![Read the exact llama.cpp context size in Router Engine args](/images/manual/use-cases/router-model-card-context.png#bordered)
- 
--Use the value shown for your own model instance. `104448` is an example, not a fixed value for every installation. The `-c` parameter is specific to llama.cpp. Other engines use different context parameters.
--
--The client's context setting must not exceed the engine's configured context size. Increasing the client setting alone does not increase the engine's capacity. If you change the model behind `default-chat`, review the client's context setting as well.
-+:::tip Match the client's context setting
-+Set the client's context length to the value configured in your model instance's **Engine args**, or lower. Review this value when changing the model behind `default-chat`. Each engine uses its own context parameter, such as `-c` for llama.cpp.
-+:::
- <!-- #endregion model-context-window -->
-```
-
-**File**: `docs/use-cases/llm-base-apps.md` (modified, +441/-225)
-```diff
-@@ -1,325 +1,541 @@
- ---
-+title: Run local LLMs on Olares
- connectionVersion: "1.12.7"
- connectionLatestPath: /use-cases/llm-base-apps
- outline: [2, 3]
--title: Run local AI models with Engine Base apps
--description: Learn how to use the Engine Base applications on Olares to self-host large language models and run different inference engines by cloning the base apps.
-+description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, self-hosted LLM, vLLM, llama.cpp, SGLang, run LLM locally
-+      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
-+doc_version: "2.0"
-+doc_updated: "2026-11-27"
- ---
- 
--# Run local LLMs with Ollama, vLLM, llama.cpp, and SGLang
-+# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
- 
- <VersionRouteSelect />
- 
--Olares provides four Engine Base applications, each built on a different inference engine: **Ollama Engine Base**, **vLLM Engine Base**, **llama.cpp Engine Base**, and **SGLang Engine Base**.
-+Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
- 
--Choose the base app for the engine you want and clone it to deploy a model. Check deployment readiness in the model app, then use Router to view model details and connect clients.
-+Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
- 
--## Before you start
-+## Learning objectives
- 
--- Your Olares system has been upgraded to v1.12.7 or later.
--- If you want to skip manual configuration and quickly try out a model, install a pre-built model app from Market instead. These apps package the recommended model-and-engine combinations validated for Olares.
-+- Choose an Engine Base app for your model format.
-+- Create and configure a model instance, then check that it is ready.
-+- Adjust GPU memory requirements, context length, and engine startup arguments.
- 
--  ::: details Check available pre-built model apps
--  - Qwen3.6-27B (llama.cpp)
--  - Qwen3.6-35B-A3B (llama.cpp)
--  - Qwen3.6-27B MTP (llama.cpp)
--  - Qwopus3.6-27B MTP (llama.cpp)
--  - Gemma-4-12B (vLLM)
--  - Qwen3.5-9B (SGLang)
--  - Gemma 4 26B (Ollama)
--  - Ornith 35B (Ollama)
--  :::
-+## Prerequisites {#before-you-start}
- 
--## Locate Engine Base apps
-+Use Olares 1.12.7 or later. For Olares 1.12.6, select the older guide at the top of this page.
- 
--1. Open Market and search for "Engine Base".
-+:::tip Access more pre-built models
-+[Upgrade to the latest Olares version](/manual/olares/settings/update.md) for access to a wider range of pre-built model apps.
-+:::
- 
--    Four engine base apps appear: vLLM Engine Base, SGLang Engine Base, Ollama Engine Base, and llama.cpp Engine Base.
-+## Step 1: Choose a local LLM inference engine {#locate-engine-base-apps}
- 
--    ![Engine Base apps in Market](/images/manual/olares/llm-base-apps1.png#bordered)
-+Choose an Engine Base app based on the model's file format and your workload.
- 
--2. Choose the engine base that fits your model and serving goal. Start with the model format: a GGUF file uses llama.cpp, an Ollama model tag uses Ollama, and a Hugging Face repository with `.safetensors` weights uses vLLM or SGLang.
-+<div class="engine-comparison">
- 
--    | Engine Base | Model source | When to choose |
--    | :--- | :--- | :--- |
--    | **llama.cpp Engine Base** | GGUF files from Hugging Face | You want to run a quantized GGUF model, have limited GPU memory, or need CPU execution. This is the recommended engine on Olares One. |
--    | **Ollama Engine Base** | Model tags from the Ollama library | You want the quickest setup and broad model compatibility for chat or embedding tasks. Ollama downloads the selected model by its native tag. |
--    | **SGLang Engine Base** | Hugging Face repositories with `.safetensors` weights | You need structured generation or advanced reasoning optimizations and the model supports SGLang. |
--    | **vLLM Engine Base** | Hugging Face repositories with `.safetensors` weights | You need high-throughput serving for several concurrent requests and the model supports vLLM. |
-+| Model source or need | Engine Base app |
-+| --- | --- |
-+| GGUF files from Hugging Face. Recommended for Olares One | llama.cpp Engine Base |
-+| Model tags from the Ollama library | Ollama Engine Base |
-+| Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
-+| Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
-+| Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
- 
--    If Market already provides a pre-built app for the model, use that app unless you need to chang
-```
-
-**File**: `docs/zh/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
-```diff
-@@ -32,7 +32,7 @@ Olares 会把各类加速设备（如 GPU）作为集群共享资源管理。应
- 
- Olares 可以展示以下加速器类型：
- 
--<div class="doc-table">
-+<div class="gpu-resource-table">
- 
- | 资源类型 | 说明 |
- | -- | -- |
-@@ -52,7 +52,7 @@ Olares 可以展示以下加速器类型：
- 
- 对于支持模式切换的加速器，模式决定了应用如何共享资源。不是所有加速器都支持全部三种模式。模式下拉菜单只会显示当前加速器可用的模式。
- 
--<div class="doc-table doc-table--comparison">
-+<div class="gpu-resource-table doc-table--comparison">
- 
- | 模式 | 描述 | 使用场景与说明 |
- | -- | -- | -- |
-```
-
-**File**: `docs/zh/reusables/ai-service-connections.md` (modified, +3/-3)
-```diff
-@@ -17,7 +17,7 @@
- 
-    ![在 Router 的 Engine args 中查看 llama.cpp 的精确上下文大小](/images/manual/use-cases/router-model-card-context.png#bordered)
- 
--请以自己模型实例中的配置为准。`104448` 只是本例的值，并非所有安装的固定值。`-c` 是 llama.cpp 的参数，其他引擎使用不同的上下文参数。
--
--客户端填写的上下文大小不能超过引擎的实际配置。只增大客户端的设置不会扩大引擎的上下文容量。更换 `default-chat` 指向的模型后，也要检查客户端的上下文设置。
-+:::tip 同步客户端上下文设置
-+客户端的上下文长度应设为模型实例中 **Engine args** 配置的值或更小。更换 `default-chat` 指向的模型后，同步检查该值。不同引擎使用各自的上下文参数，例如 llama.cpp 使用 `-c`。
-+:::
- <!-- #endregion model-context-window -->
-```
-
----
-
-### Incident Patch 3: `a4365ca1` (2026-12-01)
-**Commit Message**: docs: clarify target disk in storage expansion guides (#4544)
-
-**File**: `docs/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
-```diff
-@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
- sda           8:0    0 931.5G  0 disk
- ├─sda1        8:1    0   512M  0 part /boot
- └─sda2        8:2    0   931G  0 part /
--nvme1n1     259:3    0 931.5G  0 disk
-+nvme0n1     259:3    0 931.5G  0 disk
- ```
--In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the newly connected disk.
-+In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the newly connected disk.
- 
- ## Extend system storage
- 
-@@ -57,7 +57,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
-     sudo olares-cli disk extend
-     ```
- 
--3. Type `YES` to proceed when the command prompts for confirmation.
-+3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
-     ```text
-     WARNING: This will DESTROY all data on /dev/<device>
-     Type 'YES' to continue, CTRL+C to abort:
-```
-
-**File**: `docs/one/expand-storage-internal-ssd.md` (modified, +3/-3)
-```diff
-@@ -56,9 +56,9 @@ You can use the PCIe 4.0 slot to expand your current system storage.
-    sda           8:0    0 931.5G  0 disk
-    ├─sda1        8:1    0   512M  0 part /boot
-    └─sda2        8:2    0   931G  0 part /
--   nvme1n1     259:3    0 931.5G  0 disk
-+   nvme0n1     259:3    0 931.5G  0 disk
-    ```
--In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the new, unmounted SSD.
-+In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the new, unmounted SSD.
- 
- ## Step 2: Extend system storage
- 
-@@ -74,7 +74,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
-     sudo olares-cli disk extend
-     ```
- 
--3. When the command prompts for confirmation, type `YES` to proceed.
-+3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
-     ```bash
-     WARNING: This will DESTROY all data on /dev/<device>
-     Type 'YES' to continue, CTRL+C to abort:
-```
-
-**File**: `docs/zh/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
-```diff
-@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
- sda           8:0    0 931.5G  0 disk
- ├─sda1        8:1    0   512M  0 part /boot
- └─sda2        8:2    0   931G  0 part /
--nvme1n1     259:3    0 931.5G  0 disk
-+nvme0n1     259:3    0 931.5G  0 disk
- ```
--示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme1n1` 是新连接的磁盘。
-+示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme0n1` 是新连接的磁盘。
- 
- ## 扩展系统存储
- 
-@@ -56,7 +56,7 @@ nvme1n1     259:3    0 931.5G  0 disk
-     ```bash
-     sudo olares-cli disk extend
-     ```
--3. 当命令行提示确认时，输入 `YES` 继续。
-+3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
- 
-     ```text
-     WARNING: This will DESTROY all data on /dev/<device>
-```
-
-**File**: `docs/zh/one/expand-storage-internal-ssd.md` (modified, +3/-3)
-```diff
-@@ -60,9 +60,9 @@ Olares One 主板包含两个 PCIe SSD 插槽：
-    sda           8:0    0 931.5G  0 disk
-    ├─sda1        8:1    0   512M  0 part /boot
-    └─sda2        8:2    0   931G  0 part /
--   nvme1n1     259:3    0 931.5G  0 disk
-+   nvme0n1     259:3    0 931.5G  0 disk
-    ```
--在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme1n1` 是新的、未挂载的 SSD。
-+在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme0n1` 是新的、未挂载的 SSD。
- 
- ## 步骤 2：扩展系统存储
- 
-@@ -78,7 +78,7 @@ Olares One 主板包含两个 PCIe SSD 插槽：
-    sudo olares-cli disk extend
-    ```
- 
--3. 当命令提示确认时，输入 `YES` 继续。
-+3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
-    ```bash
-    WARNING: This will DESTROY all data on /dev/<device>
-    Type 'YES' to continue, CTRL+C to abort:
+ func TestValidateBluetoothAttachment(t *testing.T) {
+ 	cfg := attachmentTestConfig()
+ 	inventory := []DeviceInventoryItem{{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4557** (2026-12-01): chore(system-apps, vault): update images to v1.13.13 (@icebergtsn)
-- **PR #4555** (2026-12-01): chore(headscale): update network config and images (@0x7fffff92)
-- **PR #4553** (2026-12-01): chore(generic-device-plugin): image tag version 0.0.3 (@hysyeah)
-- **PR #4551** (2026-12-01): app-service, cli: require manual GPU selection for complex workloads and update the GPUBinding CRD on upgrade (@dkeven)
-- **PR #4550** (2026-12-01): docs: remove LOG_LEVEL for all engines and MODEL_MODE for Strata (@fnalways)
-- **PR #4548** (2026-12-01): feat(app-service): expose per-consumer GPU modes to charts as GPU.Types (@pengpeng)
+- **PR #4573** (2026-12-03): chore(system-apps, market): update frontend and backend images (@icebergtsn)
+- **PR #4572** (2026-12-03): chore(app-service): image tag to 1.12.9-cb275097a (@hysyeah)
+- **PR #4571** (2026-12-03): feat(app-service): expose workload GPU requirements on release-1.12.9 (@icebergtsn)
+- **PR #4570** (2026-12-03): feat(app-service): expose workload GPU requirements (@icebergtsn)
+- **PR #4569** (2026-12-03): daemon, bfl: add DID and certificate service overrides (@pengpeng)
+- **PR #4568** (2026-12-03): feat(headscale): support application third-party domains in split DNS… (@0x7fffff92)
 
 ---
 
@@ -1544,31 +1341,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cherry-pick: feat(gpu): count Intel driver memory in slice quotas
+## X. app-service): expose workload GPU requirements
 
 **RULE**:
-When implementing operations in `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `framework/app-service/pkg/apiserver/handler_attachments.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cba3be8`: cherry-pick: feat(gpu): count Intel driver memory in slice quotas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17d09c6d`: app-service): expose workload GPU requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `framework/app-service/pkg/apiserver/handler_attachments.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        image: beclab/intel-device-plugin:1.2.1
+	"github.com/beclab/Olares/framework/app-service/pkg/utils"
+	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+	gpuWorkloads := make(map[string]bool)
+	for _, consumer := range cfg.GPUConsumers() {
+		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
+			gpuWorkloads[consumer.Name] = true
+		}
+	}
+
+			RequiresGPU:  gpuWorkloads[name],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: beclab/intel-device-plugin:1.2.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cba3be8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17d09c6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

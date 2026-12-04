@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:14:19.654Z",
+  "last_updated": "2026-12-04T02:23:11.583Z",
   "directives": [
     {
       "id": "CD-001",
@@ -103976,6 +103976,57 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DD452A-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-ZT6U",
+      "directive_title": "expose workload GPU requirements",
+      "source_repo": "beclab/Olares",
+      "source_commit": "0d8a85ff",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZT6U-expose-workload-gpu-requirements.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZZZ3",
+      "directive_title": "Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZZZ3-override-vulnerable-cross-spawn-ws-and-websocket-driver-and-enable-grouped-dep.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4C2B40",
+      "directive_title": "Forensic Learning Record (Deep Inspection): AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4C2B40-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-ZZ5Q",
+      "directive_title": "app-service): expose workload GPU requirements",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZZ5Q-app-service-expose-workload-gpu-requirements.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DFA5A6",
+      "directive_title": "Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DFA5A6-override-vulnerable-cross-spawn-ws-and-w.md",
       "staged_date": "2026-12-04"
     }
   ]

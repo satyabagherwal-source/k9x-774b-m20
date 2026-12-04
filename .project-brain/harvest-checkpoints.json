@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T02:14:06.132Z",
+  "last_updated": "2026-12-04T02:23:05.953Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
-      "verified_at": "2026-12-03T06:33:41.580Z",
+      "content_hash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
+      "verified_at": "2026-12-04T02:23:02.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:33:41.580Z"
+      "last_updated": "2026-12-04T02:23:02.491Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
-      "verified_at": "2026-12-03T05:15:26.001Z",
+      "content_hash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
+      "verified_at": "2026-12-04T02:23:05.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:15:26.001Z"
+      "last_updated": "2026-12-04T02:23:05.953Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
-      "verified_at": "2026-11-29T05:28:21.362Z",
+      "content_hash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
+      "verified_at": "2026-12-04T02:22:50.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:28:21.362Z"
+      "last_updated": "2026-12-04T02:22:50.276Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",

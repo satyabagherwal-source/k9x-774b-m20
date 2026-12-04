@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T02:14:20.994Z",
+  "last_updated": "2026-12-04T02:23:12.072Z",
   "total_verified_learnings": 9208,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30122,
+  "total_items": 30127,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213048,8 +213048,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "1b8162dc",
-      "content_hash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
+      "source_version": "ab5e6adb",
+      "content_hash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213117,6 +213117,11 @@
           "number": 11918,
           "title": "databases failing to load on missing `st_view_param`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12154,
+          "title": "Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213124,7 +213129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:15:25.620Z",
+      "verified_at": "2026-12-04T02:23:05.649Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213166,10 +213171,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "1b8162dc",
-      "content_hash": "494724ed335478d4581b982531ea86d081564a5f4178c0254152d27669083a07",
+      "source_version": "ab5e6adb",
+      "content_hash": "dde2368662ff8f57d7563fbdf1f40df6c9ea725f37be5b5ee0e7b03349e20312",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T05:15:26.682Z"
+      "persisted_at": "2026-12-04T02:23:06.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb",
@@ -213178,10 +213183,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "1b8162dc",
-      "content_hash": "1ce77520fb43b8b8741a106d8778e54b9561fe8212c9f2332db975e6b095cad3",
+      "source_version": "ab5e6adb",
+      "content_hash": "f368befbdf431c941ba14abc82cae5c850551ed50a6821204c618777e88ae854",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:26.996Z"
+      "persisted_at": "2026-12-04T02:23:06.674Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -231320,8 +231325,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "f1f6673e",
-      "content_hash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
+      "source_version": "0d8a85ff",
+      "content_hash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -231394,6 +231399,11 @@
           "number": 11771,
           "title": "stop app watcher from requeueing orphaned items",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12153,
+          "title": "expose workload GPU requirements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231401,7 +231411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T06:33:41.306Z",
+      "verified_at": "2026-12-04T02:23:02.239Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231429,10 +231439,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "f1f6673e",
-      "content_hash": "283f987f7648cbaa7953e63bd13988c48047d55f8a419308389dd1ca71c15efd",
+      "source_version": "0d8a85ff",
+      "content_hash": "ecdb1e12f2a2a13198aebd35d17fcb2c87df646deb7a28ad9f1ea3450dd88424",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:33:41.817Z"
+      "persisted_at": "2026-12-04T02:23:03.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -231441,10 +231451,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "f9075b79",
-      "content_hash": "a65d57891a5e5453878c75246489b125f22fbfa0458cc1428bc616a241f9a182",
+      "source_version": "0d8a85ff",
+      "content_hash": "aef3fcb01a9a7682edbd3449f0ff4424816cc8c74544c236e1760125d95b9730",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:55:25.335Z"
+      "persisted_at": "2026-12-04T02:23:03.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -231478,9 +231488,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "075080cc1bf4e8f38178f406b63a6aab7db08e4e1a478e7fc795b66c105791d4",
+      "content_hash": "a8dbba92c9671c3ebb918fdf48b1dd24de7ab5fc9bb9f7b9f4a3247d073566f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:34:16.169Z"
+      "persisted_at": "2026-12-04T02:23:10.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -231490,9 +231500,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f6bb5095df964672947d145c8463bfc99996fbb0026a05d0ab3512fcb6177e0",
+      "content_hash": "db1f210114d1176167f9df26bdf85fd1be45b18a4c49b7171bc9c84f3f56b7e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:10:53.635Z"
+      "persisted_at": "2026-12-04T02:23:11.024Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -257903,7 +257913,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
+      "content_hash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -257912,7 +257922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:28:21.054Z",
+      "verified_at": "2026-12-04T02:22:50.002Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257929,9 +257939,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "0dfdb51ab136b439a7df279b94e5c63d6d286f56b73be17a68e8d372f3c801f1",
+      "content_hash": "a9ffbedc9e493c0b799c90d87b008b3302341d99eb2e216bbcd07ef069dbbafc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T05:28:21.601Z"
+      "persisted_at": "2026-12-04T02:22:50.525Z"
     },
     "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run": {
       "item_id": "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run",
@@ -257953,9 +257963,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d476f198ca08aaa89b40cb75bda1e481cff24d6005e17d98f31193b1f4c8ed28",
+      "content_hash": "682b68ec434bbb27a69621cd420153a2242ad502780309d71289dda7071820ea",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T05:28:38.779Z"
+      "persisted_at": "2026-12-04T02:23:09.860Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -288261,9 +288271,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc6cdc1d58c5909a1b949e0737a5180ec93a61dccd54204cb3f53bd8e5d6ba8c",
+      "content_hash": "81b057bc3a460cad6e7ac8dc8a9e565fff41ea3c8e89044330096e1db26b3b91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:34.663Z"
+      "persisted_at": "2026-12-04T02:23:12.072Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -307442,9 +307452,9 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfa6e2adb66623fcd15b19cce69a65ec8a4673d82cde4eacbe4036ffd78c6ebb",
+      "content_hash": "fec2e7c6481c01ed79dfe01e2233f821f44daa4913d40ff388a21ce221d723f6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T05:15:34.341Z"
+      "persisted_at": "2026-12-04T02:23:11.871Z"
     },
     "rule-9388": {
       "learning_id": "rule-9388",
@@ -417163,6 +417173,70 @@
       "content_hash": "fdbcafd0f74ebf35673c6463466da16eba8044718960fe54c4287573e460f16e",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T02:04:32.868Z"
+    },
+    "rule-12153": {
+      "learning_id": "rule-12153",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12153,
+      "title": "expose workload GPU requirements",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "0d8a85ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T02:23:02.239Z"
+    },
+    "candidate_directive-expose-workload-gpu-requirements": {
+      "item_id": "candidate_directive-expose-workload-gpu-requirements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT6U-expose-workload-gpu-requirements.md",
+      "title": "expose workload GPU requirements",
+      "repository": "beclab/Olares",
+      "source_version": "0d8a85ff",
+      "content_hash": "3afab87d76dccf55bd03f3adba951485b711f65ffba95997faca72ece50049a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T02:23:02.791Z"
+    },
+    "rule-12154": {
+      "learning_id": "rule-12154",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12154,
+      "title": "Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "ab5e6adb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T02:23:05.649Z"
+    },
+    "candidate_directive-override-vulnerable-cross-spawn-ws-and-websocket-driver-and-enable-grouped-dep": {
+      "item_id": "candidate_directive-override-vulnerable-cross-spawn-ws-and-websocket-driver-and-enable-grouped-dep",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZZZ3-override-vulnerable-cross-spawn-ws-and-websocket-driver-and-enable-grouped-dep.md",
+      "title": "Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "522b1cb92bb28955efec29d12ac64e1c267509d81a959eed99bbd184b1ab1629",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T02:23:11.583Z"
+    },
+    "candidate_directive-app-service-expose-workload-gpu-requirements": {
+      "item_id": "candidate_directive-app-service-expose-workload-gpu-requirements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZZ5Q-app-service-expose-workload-gpu-requirements.md",
+      "title": "app-service): expose workload GPU requirements",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "316c32c0b48fe28f7c0e31a91e4ff4eb4be000a6c9b4089cdde54d7d7ff98e9c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T02:23:10.526Z"
     }
   },
   "ai-builder-brain": {

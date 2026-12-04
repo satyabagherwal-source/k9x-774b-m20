@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T02:14:17.492Z",
-    "lastVerified": "2026-12-04T02:14:17.492Z",
+    "lastChecked": "2026-12-04T02:23:09.381Z",
+    "lastVerified": "2026-12-04T02:23:09.381Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -303,8 +303,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T01:38:22.041Z",
-    "lastVerified": "2026-12-04T01:38:22.041Z",
+    "lastChecked": "2026-12-04T02:23:01.891Z",
+    "lastVerified": "2026-12-04T02:23:01.891Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -367,9 +367,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-03T21:32:36.430Z",
+    "lastChecked": "2026-12-04T02:22:56.895Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-03T21:32:36.430Z"
+    "lastVerified": "2026-12-04T02:22:56.895Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1091,14 +1091,14 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T05:15:24.234Z",
-    "lastVerified": "2026-12-03T05:15:24.234Z",
+    "lastChecked": "2026-12-04T02:23:04.729Z",
+    "lastVerified": "2026-12-04T02:23:04.729Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "c60cc2a1ab1880f092d0bc8aea1ccc0dfb6c541f6a380e8ed3d94637042a1c78",
+    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2913,14 +2913,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T06:33:40.681Z",
-    "lastVerified": "2026-12-03T06:33:40.681Z",
+    "lastChecked": "2026-12-04T02:23:01.307Z",
+    "lastVerified": "2026-12-04T02:23:01.307Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3794,9 +3794,9 @@
   "react-native-image-picker-react-native-image-picker": {
     "name": "react-native-image-picker",
     "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
-    "lastChecked": "2026-12-01T19:39:42.733Z",
+    "lastChecked": "2026-12-04T02:22:52.034Z",
     "revisionIdentifier": "61c0cd41",
-    "lastVerified": "2026-12-01T19:39:42.733Z"
+    "lastVerified": "2026-12-04T02:22:52.034Z"
   },
   "go-chassis-go-chassis": {
     "name": "go-chassis",
@@ -4168,9 +4168,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-12-02T23:18:13.057Z",
+    "lastChecked": "2026-12-04T02:22:46.923Z",
     "revisionIdentifier": "c262c330",
-    "lastVerified": "2026-12-02T23:18:13.057Z"
+    "lastVerified": "2026-12-04T02:22:46.923Z"
   },
   "hf-black-forest-labs-flux.1-schnell": {
     "name": "black-forest-labs/FLUX.1-schnell",
@@ -13263,6 +13263,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
     "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {
+    "name": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T02:22:49.579Z",
+    "lastVerified": "2026-12-04T02:22:49.579Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

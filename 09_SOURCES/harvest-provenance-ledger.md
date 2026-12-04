@@ -15945,3 +15945,6 @@ Every entry in this ledger must capture:
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `d452de6d` | Multi-dimensional audit evidence | 2026-12-04T02:04:17.240Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e56d9c0c` | Multi-dimensional audit evidence | 2026-12-04T02:04:26.632Z |
 | `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-04T02:14:06.123Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T02:22:50.269Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `0d8a85ff` | Multi-dimensional audit evidence | 2026-12-04T02:23:02.484Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `ab5e6adb` | Multi-dimensional audit evidence | 2026-12-04T02:23:05.946Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:14:20.994Z",
+  "last_updated": "2026-12-04T02:23:11.871Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -11055,8 +11055,8 @@
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "494724ed335478d4581b982531ea86d081564a5f4178c0254152d27669083a07",
-      "created_at": "2026-12-03T05:15:26.682Z"
+      "content_hash": "dde2368662ff8f57d7563fbdf1f40df6c9ea725f37be5b5ee0e7b03349e20312",
+      "created_at": "2026-12-04T02:23:06.471Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -15662,8 +15662,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "283f987f7648cbaa7953e63bd13988c48047d55f8a419308389dd1ca71c15efd",
-      "created_at": "2026-12-03T06:33:41.817Z"
+      "content_hash": "ecdb1e12f2a2a13198aebd35d17fcb2c87df646deb7a28ad9f1ea3450dd88424",
+      "created_at": "2026-12-04T02:23:03.080Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -15722,8 +15722,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "075080cc1bf4e8f38178f406b63a6aab7db08e4e1a478e7fc795b66c105791d4",
-      "created_at": "2026-12-03T06:34:16.169Z"
+      "content_hash": "a8dbba92c9671c3ebb918fdf48b1dd24de7ab5fc9bb9f7b9f4a3247d073566f8",
+      "created_at": "2026-12-04T02:23:10.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -23205,8 +23205,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-research-knowledg.md",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "content_hash": "0dfdb51ab136b439a7df279b94e5c63d6d286f56b73be17a68e8d372f3c801f1",
-      "created_at": "2026-11-29T05:28:21.601Z"
+      "content_hash": "a9ffbedc9e493c0b799c90d87b008b3302341d99eb2e216bbcd07ef069dbbafc",
+      "created_at": "2026-12-04T02:22:50.525Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore",
@@ -23214,8 +23214,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-learnings-researc.md",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
-      "content_hash": "d476f198ca08aaa89b40cb75bda1e481cff24d6005e17d98f31193b1f4c8ed28",
-      "created_at": "2026-11-29T05:28:38.779Z"
+      "content_hash": "682b68ec434bbb27a69621cd420153a2242ad502780309d71289dda7071820ea",
+      "created_at": "2026-12-04T02:23:09.860Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -34549,8 +34549,8 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-learnings-architecture-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "bfa6e2adb66623fcd15b19cce69a65ec8a4673d82cde4eacbe4036ffd78c6ebb",
-      "created_at": "2026-12-03T05:15:34.341Z"
+      "content_hash": "fec2e7c6481c01ed79dfe01e2233f821f44daa4913d40ff388a21ce221d723f6",
+      "created_at": "2026-12-04T02:23:11.871Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants",

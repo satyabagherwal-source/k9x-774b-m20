@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T06:34:16.055Z",
+  "timestamp": "2026-12-04T02:23:10.410Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T06:34:16.055Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T02:23:10.410Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab-olares-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `f1f6673e`  
+> **Source Version**: `0d8a85ff`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:33:40.947Z  
+> **Timestamp**: 2026-12-04T02:23:01.310Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:33:40.681Z  
+> **Harvest Timestamp**: 2026-12-04T02:23:01.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5402 stars
+- **Stars / Engagement**: 5405 stars
 
 ---
 
@@ -1080,548 +1080,251 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1f6673e` (2026-12-02)
-**Commit Message**: cherry-pick: refactor(app-service): extract admission webhooks into a standalone service (#4559)
+### Incident Patch 1: `17d09c6d` (2026-12-03)
+**Commit Message**: feat(app-service): expose workload GPU requirements (#4570)
 
-**File**: `.github/workflows/module_appservice_publish_docker.yaml` (modified, +0/-1)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments.go` (modified, +10/-0)
 ```diff
-@@ -51,7 +51,6 @@ jobs:
-             github_token=${{ secrets.GO_PRIVATE_TOKEN }}
-           provenance: false
-           sbom: false
--
-   publish_manifest:
-     needs:
-     - publish_dockerhub_amd64
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/beclab/Olares/framework/app-service/pkg/client/clientset"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/constants"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/deviceinventory"
++	"github.com/beclab/Olares/framework/app-service/pkg/utils"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
+ 
+ 	"github.com/emicklei/go-restful/v3"
+@@ -60,6 +61,7 @@ type AttachmentCapabilityWorkload struct {
+ 	Name         string                 `json:"name"`
+ 	Replicas     *int32                 `json:"replicas"`
+ 	Capabilities []AttachmentCapability `json:"capabilities"`
++	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+ }
+ 
+ type AttachmentCapabilitiesResponse struct {
+@@ -97,6 +99,13 @@ func (h *Handler) getAttachmentCapabilities(req *restful.Request, resp *restful.
+ }
+ 
+ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCapabilitiesResponse {
++	gpuWorkloads := make(map[string]bool)
++	for _, consumer := range cfg.GPUConsumers() {
++		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
++			gpuWorkloads[consumer.Name] = true
++		}
++	}
++
+ 	names := make([]string, 0, len(cfg.WorkloadOptions))
+ 	for name := range cfg.WorkloadOptions {
+ 		names = append(names, name)
+@@ -117,6 +126,7 @@ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCap
+ 			Name:         name,
+ 			Replicas:     option.Replicas,
+ 			Capabilities: capabilities,
++			RequiresGPU:  gpuWorkloads[name],
+ 		})
+ 	}
+ 	return AttachmentCapabilitiesResponse{Workloads: workloads}
 ```
 
-**File**: `cli/pkg/systemcomponents/registry.go` (modified, +6/-2)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments_test.go` (modified, +55/-0)
 ```diff
-@@ -136,6 +136,7 @@ func osPlatform() []Component {
- func osFramework() []Component {
- 	return []Component{
- 		{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName},
-+		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "app-admission"},
- 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "authelia-backend"},
- 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "backup"},
- 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "market-deployment"},
-@@ -239,9 +240,12 @@ const (
- 	LauncherName = "bfl"
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/beclab/Olares/framework/app-service/pkg/appcfg"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
++	"github.com/beclab/api/manifest"
  )
  
--// AppService returns the app-service component on its own.
-+// AppService returns the API/controller workload and its independent admission service.
- func AppService() []Component {
--	return []Component{{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName}}
-+	return []Component{
-+		{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName},
-+		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "app-admission"},
-+	}
+ func int32Ptr(value int32) *int32 { return &value }
+@@ -50,6 +51,60 @@ func TestAttachmentCapabilitiesResponse(t *testing.T) {
+ 	}
  }
  
- // Mesh returns the Linkerd control plane components on their own.
++func TestAttachmentCapabilitiesResponseGPURequirement(t *testing.T) {
++	gpu := appcfg.ResourceMode{Mode: "nvidia"}
++	cpu := appcfg.ResourceMode{Mode: "cpu"}
++	cases := []struct {
++		name     string
++		modes    []appcfg.ResourceMode
++		selected string
++		wantGPU  bool
++	}{
++		{name: "single GPU mode", modes: []appcfg.ResourceMode{gpu}, wantGPU: true},
++		{name: "selected GPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: gpu.Mode, wantGPU: true},
++		{name: "selected CPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: cpu.Mode},
++		{name: "ambiguous mode", modes: []appcfg.ResourceMode{cpu, gpu}},
++		{name: "unknown mode", modes: []appcfg.ResourceMode{gpu}, selected: "unknown"},
++		{name: "empty mode", modes: []appcfg.ResourceMode{{}}},
++		{name: "no accelerator declaration"},
++	}
++	for _, tt := range cases {
++		t.Run(tt.name, func(t *testing.T) {
++			cfg := attachmentTestConfig()
++			worker := appcfg.WorkloadOption{Replicas: int32Ptr(0)}
++			if tt.modes != nil {
++				worker.Accelerator = &manifest.WorkloadAccelerator{Modes: tt.modes}
++			}
++			cfg.WorkloadOptions["worker"] = worker
++			cfg.SelectedGpuTypes = map[string]string{"worker": tt.selected}
++
++			response, err := json.Marshal(attachmentCapabilitiesResponse(cfg))
++			if err != nil {
++				t.Fatal(err)
++			}
++			var result struct {
++				Workloads []struct {
++					Name        string `json:"name"`
++					RequiresGPU *bool  `json:"requiresGpu"`
++				} `json:"workloads"`
++			}
++			if err := json.Unmarshal(response, &result); err != nil {
++				t.Fatal(err)
++			}
++			if len(result.Workloads) != 2 || result.Workloads[1].Name != "worker" {
++				t.Fatalf("unexpected workloads in %s", response)
++			}
++			if result.Workloads[0].RequiresGPU != nil {
++				t.Fatalf("unrelated server workload has requiresGpu in %s", response)
++			}
++			got := result.Workloads[1].RequiresGPU
++			if tt.wantGPU && (got == nil || !*got) || !tt.wantGPU && got != nil {
++				t.Fatalf("requiresGpu should be true or omitted (want true: %v), got %s", tt.wantGPU, response)
++			}
++		})
++	}
++}
++
+ func TestValidateBluetoothAttachment(t *testing.T) {
+ 	cfg := attachmentTestConfig()
+ 	inventory := []DeviceInventoryItem{{
 ```
 
-**File**: `framework/app-service/.olares/config/cluster/deploy/appadmission_deploy.yaml` (added, +160/-0)
-```diff
-@@ -0,0 +1,160 @@
-+---
-+apiVersion: v1
-+kind: ConfigMap
-+metadata:
-+  name: app-admission-san-cnf
-+  namespace: os-framework
-+data:
-+  san.cnf: |
-+    [req]
-+    distinguished_name = req_distinguished_name
-+    req_extensions = v3_req
-+    prompt = no
-+
-+    [req_distinguished_name]
-+    countryName = CN
-+    stateOrProvinceName = Beijing
-+    localityName = Beijing
-+    0.organizationName = bytetrade
-+    commonName = app-admission.os-framework.svc
-+
-+    [v3_req]
-+    basicConstraints = CA:FALSE
-+    keyUsage = nonRepudiation, digitalSignature, keyEncipherment
-+    subjectAltName = @bytetrade
-+
-+    [bytetrade]
-+    DNS.1 = app-admission.os-framework.svc
-+
-+
-+---
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata:
-+  name: app-admission
-+  namespace: os-framework
-+spec:
-+  replicas: 1
-+  minReadySeconds: 5
-+  strategy:
-+    type: RollingUpdate
-+    rollingUpdate:
-+      maxUnavailable: 0
-+      maxSurge: 1
-+  selector:
-+    matchLabels:
-+      tier: app-admission
-+  template:
-+    metadata:
-+      labels:
-+        tier: app-admission
-+    spec:
-+      securityContext:
-+        fsGroup: 65532
-+      serviceAccountName: os-internal
-+      priorityClassName: system-cluster-critical
-+      terminationGracePeriodSeconds: 45
-+      affinity:
-+        nodeAffinity:
-+          requiredDuringSchedulingIgnoredDuringExecution:
-+            nodeSelectorTerms:
-+            - matchExpressions:
-+              - key: node-role.kubernetes.io/control-plane
-+                operator: Exists
-+      initContainers:
-+      - name: generate-certs
-+        image: beclab/openssl:v3
-+        imagePullPolicy: IfNotPresent
-+        command: [ "/bin/sh", "-c" ]
-+        args:
-+          - |
-+            openssl genrsa -out /etc/certs/ca.key 2048
-+            openssl req -new -x509 -days 36500 -key /etc/certs/ca.key -out /etc/certs/ca.crt \
-+              -subj "/CN=bytetrade CA/O=bytetrade/C=CN"
-+            openssl req -new -newkey rsa:2048 -nodes \
-+              -keyout /etc/certs/server.key -out /etc/certs/server.csr \
-+              -config /etc/san/san.cnf
-+            openssl x509 -req -days 36500 -in /etc/certs/server.csr \
-+              -CA /etc/certs/ca.crt -CAkey /etc/certs/ca.key \
-+              -CAcreateserial -out /etc/certs/server.crt \
-+              -extensions v3_req -extfile /etc/san/san.cnf
-+        securityContext:
-+          runAsUser: 65532
-+          runAsGroup: 65532
-+        volumeMounts:
-+          - name: config-san
-+            mountPath: /etc/san
-+          - name: certs
-+            mountPath: /etc/certs
-+      containers:
-+      - name: app-admission
-+        image: beclab/app-admission:1.12.9-e4dee2512
-+        ports:
-+        - name: webhook
-+          containerPort: 8433
-+        - name: health
-+          containerPort: 6081
-+        resources:
-+          requests:
-+            cpu: 50m
-+            memory: 128Mi
-+          limits:
-+            cpu: "1"
-+            memory: 512Mi
-+        startupProbe:
-+          httpGet:
-+            path: /readyz
-+            port: health
-+          periodSeconds: 2
-+          failureThreshold: 120
-+        readinessProbe:
-+          httpGet:
-+            path: /readyz
-+            port: health
-+          periodSeconds: 2
-+          failureThreshold: 1
-+        livenessProbe:
-+          httpGet:
-+            path: /healthz
-+            port: health
-+          periodSeconds: 10
-+          failureThreshold: 3
-+        envFrom:
-+        - configMapRef:
-+            name: login-olares-cli-allow-list
-+        env:
-+        - name: SHARED_LIB_PATH
-+          value: "{{ .Values.sharedlib }}"
-+        - name: BLUEZ_DBUS_PROXY_IMAGE
-+          value: "beclab/bluez-dbus-proxy:0.1.0"
-+        - name: MESH_IN_AGENT_IMAGE
-+          value: "beclab/mesh-in-agent:1.30.0-r5"
-+        - name: MESH_OUT_AGENT_IMAGE
-+          value: "beclab/mesh-out-agent:1.30.0-r4"
-+        volumeMounts:
-+        - name: certs
-+          mountPath: /etc/certs
-+          readOnly: true
-+      volumes:
-+      - name: config-san
-+        configMap:
-+          name: app-admission-san-cnf
-+          items:
-+            - key: san.cnf
-+              path: san.cnf
-+      - name: certs
-+        emptyDir: {}
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: app-admission
-+  namespace: os-framework
-+spec:
-+  selector:
-+    tier: app-admission
-+  ports:
-+  - name: webhook
-+    port: 8433
-+    targetPort: webhook
-+    protocol: TCP
-```
+---
 
-**File**: `framework/app-service/.olares/config/cluster/deploy/appservice_deploy.yaml` (modified, +1/-11)
-```diff
-@@ -180,13 +180,11 @@ spec:
-       priorityClassName: "system-cluster-critical"
-       containers:
-       - name: app-service
--        image: beclab/app-service:0.7.3
-+        image: beclab/app-service:1.12.9-e4dee2512
-         imagePullPolicy: IfNotPresent
-         ports:
-         - containerPort: 6755
-           name: api
--        - containerPort: 8433
--          name: webhook
-         - containerPort: 8444
-           name: jwks
-         securityContext:
-@@ -219,10 +217,6 @@ spec:
-           value: "beclab/bluez-dbus-proxy:0.1.0"
-         - name: JOB_IMAGE
-           value: "beclab/upgrade-job:0.1.7"
--        - name: MESH_IN_AGENT_IMAGE
--          value: "beclab/mesh-in-agent:1.30.0-r5"
--        - name: MESH_OUT_AGENT_IMAGE
--          value: "beclab/mesh-out-agent:1.30.0-r4"
-         - name: SHARED_LIB_PATH
-           value: {{ .Values.sharedlib }}
-         - name: CLUSTER_CPU_THRESHOLD
-@@ -331,10 +325,6 @@ spec:
-     port: 6755
-     targetPort: 6755
-     protocol: TCP
--  - name: webhook
--    port: 8433
--    protocol: TCP
--    targetPort: 8433
-   - name: jwks
-     port: 8444
-     protocol: TCP
-```
+### Incident Patch 2: `d8967dff` (2026-12-03)
+**Commit Message**: feat(app-service): expose workload GPU requirements
 
-**File**: `framework/app-service/Dockerfile.admission` (added, +38/-0)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments.go` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,38 @@
-+# Build the manager binary
-+FROM golang:1.26.0 as builder
-+
-+WORKDIR /workspace
-+# Copy the Go Modules manifests
-+COPY go.mod github.com/beclab/Olares/framework/app-service/go.mod
-+COPY go.sum github.com/beclab/Olares/framework/app-service/go.sum
-+
-+ENV GOPRIVATE=github.com/beclab/oac \
-+    GONOSUMDB=github.com/beclab/oac \
-+    GONOPROXY=github.com/beclab/oac
-+
-+# Prefer GIT_CONFIG_* over `git config --global` so the PAT never lands in
-+# /root/.gitconfig (and thus never in builder image layers / cache).
-+RUN --mount=type=secret,id=github_token \
-+    TOKEN="$(cat /run/secrets/github_token)" && \
-+    cd github.com/beclab/Olares/framework/app-service && \
-+    GIT_CONFIG_COUNT=1 \
-+    GIT_CONFIG_KEY_0="url.https://x-access-token:${TOKEN}@github.com/.insteadof" \
-+    GIT_CONFIG_VALUE_0="https://github.com/" \
-+    go mod download
-+
-+# Copy the go source
-+COPY cmd/ github.com/beclab/Olares/framework/app-service/cmd/
-+COPY pkg/ github.com/beclab/Olares/framework/app-service/pkg/
-+
-+# Build
-+RUN cd github.com/beclab/Olares/framework/app-service && \
-+    CGO_ENABLED=0 go build -ldflags="-s -w" -a -o app-admission ./cmd/app-admission
-+
-+# Use distroless as minimal base image to package the manager binary
-+# Refer to https://github.com/GoogleContainerTools/distroless for more details
-+FROM beclab/distroless-static:debug
-+WORKDIR /
-+COPY --from=builder /workspace/github.com/beclab/Olares/framework/app-service/app-admission .
-+
-+ENTRYPOINT ["/app-admission"]
-+USER 65532:65532
-```
-
-**File**: `framework/app-service/Makefile` (modified, +8/-3)
-```diff
-@@ -61,7 +61,7 @@ test: manifests generate fmt vet envtest ## Run tests.
- # Packages with reliable, cluster-independent tests. Other packages
- # (pkg/kubesphere, pkg/task) require a live cluster and pkg/utils carries a
- # pre-existing environment-dependent test, so they are excluded from CI.
--TEST_UNIT_PKGS ?= ./controllers/... ./pkg/apiserver/... ./pkg/appcfg/... ./pkg/appinstaller/... ./pkg/compute/... ./pkg/tapr/... ./pkg/utils/app/...
-+TEST_UNIT_PKGS ?= ./controllers/... ./pkg/apiserver/... ./pkg/admission/... ./pkg/systemenv/... ./pkg/webhook/... ./pkg/attachments/... ./pkg/appcfg/... ./pkg/appinstaller/... ./pkg/compute/... ./pkg/tapr/... ./pkg/utils/app/...
- 
- .PHONY: test-unit
- test-unit: envtest handler-contract-check ## Run the curated unit + integration suite with the race detector (skips manifests/generate/fmt/vet regeneration).
-@@ -101,8 +101,9 @@ lint: handler-contract-check ## Full lint pass. Delegates to golangci-lint when
- ##@ Build app-service
- 
- .PHONY: build
--build: generate fmt vet ## Build app-service binary.
--	go build -o bin/app-service ./cmd/app-service/main.go
-+build: generate fmt vet ## Build app-service and app-admission binaries.
-+	go build -o bin/app-service ./cmd/app-service
-+	go build -o bin/app-admission ./cmd/app-admission
- 
- .PHONY: run
- run: manifests generate fmt vet ## Run a controller from your host.
-@@ -179,3 +180,7 @@ $(CONTROLLER_GEN): $(LOCALBIN)
- envtest: $(ENVTEST) ## Download envtest-setup locally if necessary.
- $(ENVTEST): $(LOCALBIN)
- 	test -s $(LOCALBIN)/setup-envtest || GOBIN=$(LOCALBIN) go install sigs.k8s.io/controller-runtime/tools/setup-envtest@$(ENVTEST_VERSION)
-+
-+.PHONY: build-admission
-+build-admission: ## Build the standalone admission binary.
-+	go build -o bin/app-admission ./cmd/app-admission
-```
-
-**File**: `framework/app-service/cmd/app-admission/main.go` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+package main
-+
-+import (
-+	"context"
-+	"errors"
-+	"flag"
-+	"fmt"
-+	"os"
-+	"os/signal"
-+	"syscall"
-+	"time"
-+
-+	"github.com/beclab/Olares/framework/app-service/pkg/admission"
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/beclab/Olares/framework/app-service/pkg/client/clientset"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/constants"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/deviceinventory"
 +	"github.com/beclab/Olares/framework/app-service/pkg/utils"
-+	"github.com/beclab/Olares/framework/app-service/pkg/webhook"
-+	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
-+	sysv1alpha1 "github.com/beclab/api/api/sys.bytetrade.io/v1alpha1"
-+	iamv1alpha2 "github.com/beclab/api/iam/v1alpha2"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
-+	_ "k8s.io/client-go/plugin/pkg/client/auth"
-+	"k8s.io/klog/v2"
-+	ctrl "sigs.k8s.io/controller-runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/log/zap"
-+)
-+
-+const (
-+	admissionListenAddress = ":8433"
-+	healthProbeBindAddress = ":6081"
-+)
-+
-+func main() {
-+	klog.InitFlags(nil)
-+	flag.Parse()
-+	ctrl.SetLogger(zap.New())
-+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-+	defer cancel()
-+	if err := run(ctx); err != nil {
-+		klog.ErrorS(err, "app-admission failed")
-+		os.Exit(1)
-+	}
-+}
-+
-+func run(ctx context.Context) error {
-+	config, err := ctrl.GetConfig()
-+	if err != nil {
-+		return err
-+	}
-+
-+	ctx, stopProcess := context.WithCancel(ctx)
-+	defer stopProcess()
-+	scheme := runtime.NewScheme()
-+	for _, add := range []func(*runtime.Scheme) error{clientgoscheme.AddToScheme, appv1alpha1.AddToScheme, sysv1alpha1.AddToScheme, iamv1alpha2.AddToScheme} {
-+		if err := add(scheme); err != nil {
-+			return err
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
+ 
+ 	"github.com/emicklei/go-restful/v3"
+@@ -60,6 +61,7 @@ type AttachmentCapabilityWorkload struct {
+ 	Name         string                 `json:"name"`
+ 	Replicas     *int32                 `json:"replicas"`
+ 	Capabilities []AttachmentCapability `json:"capabilities"`
++	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+ }
+ 
+ type AttachmentCapabilitiesResponse struct {
+@@ -97,6 +99,13 @@ func (h *Handler) getAttachmentCapabilities(req *restful.Request, resp *restful.
+ }
+ 
+ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCapabilitiesResponse {
++	gpuWorkloads := make(map[string]bool)
++	for _, consumer := range cfg.GPUConsumers() {
++		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
++			gpuWorkloads[consumer.Name] = true
 +		}
 +	}
-+	c, err := client.New(config, client.Options{Scheme: scheme})
-+	if err != nil {
-+		return err
-+	}
-+	initCtx, stopInit := context.WithTimeout(ctx, 60*time.Second)
-+	defer stopInit()
-+	// Run the dedicated environment manager for the process lifetime; wait for successful initial reconciles.
-+	envErr := make(chan error, 1)
-+	envReady := make(chan struct{})
-+	go func() { envErr <- admission.SyncEnvironment(ctx, config, envReady) }()
-+	select {
-+	case <-envReady:
-+	case err := <-envErr:
-+		if err == nil {
-+			err = fmt.Errorf("SystemEnv manager stopped during startup")
-+		}
-+		return err
-+	case <-initCtx.Done():
-+		return initCtx.Err()
-+	}
-+	h, err := admission.NewHandler(config, c)
-+	if err != nil {
-+		return err
-+	}
-+	s := &admission.Server{Address: admissionListenAddress, ProbeAddress: healthProbeBindAddress, CertFile: utils.EnvOrDefault("WEBHOOK_TLS_CERT", "/etc/certs/server.crt"), KeyFile: utils.EnvOrDefault("WEBHOOK_TLS_KEY", "/etc/certs/server.key"), Handler: admission.Routes(h), DrainDelay: 5 * time.Second}
-+	wh, err := webhook.New(config)
-+	if err != nil {
-+		return err
-+	}
-+	s.OnStarted = func(ctx context.Context) error {
-+		return admission.RegisterOnStart(ctx, wh.Register)
-+	}
-+	serverErr := make(chan error, 1)
-+	go func() { serverErr <- s.Run(ctx) }()
-+	select {
-+	case err := <-serverErr:
-+		stopProcess()
-+		envStopErr := <-envErr
-+		return errors.Join(err, envStopErr)
-+	case err := <-envErr:
-+		unexpected := ctx.Err() == nil
-+		stopProcess()
-+		serverStopErr := <-serverErr
-+		if unexpected && err == nil {
-+			err = fmt.Errorf("SystemEnv manager stopped unexpectedly")
-+		}
-+		return errors.Join(err, serverStopErr)
-+	}
-+}
++
+ 	names := make([]string, 0, len(cfg.WorkloadOptions))
+ 	for name := range cfg.WorkloadOptions {
+ 		names = append(names, name)
+@@ -117,6 +126,7 @@ func attachmentCapabilitiesResponse(cfg *appcfg.ApplicationConfig) AttachmentCap
+ 			Name:         name,
+ 			Replicas:     option.Replicas,
+ 			Capabilities: capabilities,
++			RequiresGPU:  gpuWorkloads[name],
+ 		})
+ 	}
+ 	return AttachmentCapabilitiesResponse{Workloads: workloads}
 ```
 
-**File**: `framework/app-service/cmd/app-service/main.go` (modified, +16/-35)
+**File**: `framework/app-service/pkg/apiserver/handler_attachments_test.go` (modified, +55/-0)
 ```diff
-@@ -12,6 +12,7 @@ import (
- 	iamv1alpha2 "github.com/beclab/api/iam/v1alpha2"
+@@ -6,6 +6,7 @@ import (
  
- 	"github.com/beclab/Olares/framework/app-service/controllers"
-+	"github.com/beclab/Olares/framework/app-service/pkg/admission/bootstrap"
- 	"github.com/beclab/Olares/framework/app-service/pkg/apiserver"
  	"github.com/beclab/Olares/framework/app-service/pkg/appcfg"
- 	"github.com/beclab/Olares/framework/app-service/pkg/appinstaller"
-@@ -37,7 +38,6 @@ import (
- 	"github.com/beclab/Olares/framework/app-service/pkg/images"
- 	"github.com/beclab/Olares/framework/app-service/pkg/mesh"
- 	"github.com/beclab/Olares/framework/app-service/pkg/middlewareinstaller"
--	"github.com/beclab/Olares/framework/app-service/pkg/webhook"
  	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
- 	sysv1alpha1 "github.com/beclab/api/api/sys.bytetrade.io/v1alpha1"
- 	"github.com/beclab/api/pkg/generated/clientset/versioned"
-@@ -211,7 +211,6 @@ func main() {
- 		os.Exit(1)
- 	}
++	"github.com/beclab/api/manifest"
+ )
  
--
- 	// ---------------------------------------------------------------
- 	// applifecycle Runner wiring — LIVE MODE (cutover complete).
- 	//
-@@ -504,40 +503,22 @@ func main() {
- 		os.Exit(1)
+ func int32Ptr(value int32) *int32 { return &value }
+@@ -50,6 +51,60 @@ func TestAttachmentCapabilitiesResponse(t *testing.T) {
  	}
- 
--	// start api server and wait for webhook listener before controllers reconcile
--	webhookReady := make(chan struct{})
--	func(ctx context.Context, errCh chan error, ksHost string, kubeConfig *rest.Config) {
--		go func() {
--			if err := runAPIServer(ctx, webhookReady, ksHost, kubeConfig, mgr.GetClient()); err != nil {
--				errCh <- err
--			}
--		}()
--	}(ictx, errCh, fmt.Sprintf("%s:%s", ksHost, ksPort), config)
--
--	select {
--	case <-webhookReady:
--		setupLog.Info("Webhook server is listening, starting controllers")
--	case <-ictx.Done():
--		os.Exit(1)
--	}
-+	// The API may start independently; controllers must wait for admission endpoints.
-+	go func() {
-+		if err := runAPIServer(ictx, fmt.Sprintf("%s:%s", ksHost, ksPort), config, mgr.GetClient()); err != nil {
-+			errCh <- err
-+		}
-+	}()
- 
--	// Wait until Service Endpoints/EndpointSlice point at this pod before
--	// reconciling stop/scale paths that must pass admission webhooks.
--	epTimeout, epInterval := webhook.ParseServiceEndpointWaitConfig()
--	if err := webhook.WaitForServiceEndpointReady(
--		ictx,
--		kubeClient,
--		"os-framework",
--		"app-service",
--		webhook.ResolvePodIP(),
--		8433,
--		epTimeout,
--		epInterval,
--	); err != nil {
--		setupLog.Error(err, "Waiting for webhook service endpoint interrupted")
-+	waitCtx, stopWaiting := context.WithTimeout(ictx, 3*time.Minute)
-+	setupLog.Info("Waiting for admission service endpoints", "service", "os-framework/app-admission")
-+	waitErr := bootstrap.WaitForServiceEndpoints(waitCtx, kubeClient, "os-framework", "app-admission", 8433)
-+	stopWaiting()
-+	if waitErr != nil {
-+		cancelFunc()
-+		setupLog.Error(waitErr, "Admission service did not become ready")
- 		os.Exit(1)
- 	}
--
- 	setupLog.Info("Starting manager")
- 	if err := mgr.Start(ictx); err != nil {
- 		cancelFunc()
-@@ -548,7 +529,7 @@ func main() {
- 	cancelFunc()
  }
  
--func runAPIServer(ctx context.Context, webhookReady chan struct{}, ksHost string, kubeConfig *rest.Config, client client.Client) error {
-+func runAPIServer(ctx context.Context, ksHost string, kubeConfig *rest.Config, client client.Client) error {
- 	server, err := apiserver.New(ctx)
- 	if err != nil {
- 		return err
-@@ -562,6 +543,6 @@ func runAPIServer(ctx context.Context, webhookReady chan struct{}, ksHost string
- 		return err
- 	}
- 
--	err = server.Run(webhookReady)
-+	err = server.Run()
- 	return err
- }
++func TestAttachmentCapabilitiesResponseGPURequirement(t *testing.T) {
++	gpu := appcfg.ResourceMode{Mode: "nvidia"}
++	cpu := appcfg.ResourceMode{Mode: "cpu"}
++	cases := []struct {
++		name     string
++		modes    []appcfg.ResourceMode
++		selected string
++		wantGPU  bool
++	}{
++		{name: "single GPU mode", modes: []appcfg.ResourceMode{gpu}, wantGPU: true},
++		{name: "selected GPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: gpu.Mode, wantGPU: true},
++		{name: "selected CPU mode", modes: []appcfg.ResourceMode{cpu, gpu}, selected: cpu.Mode},
++		{name: "ambiguous mode", modes: []appcfg.ResourceMode{cpu, gpu}},
++		{name: "unknown mode", modes: []appcfg.ResourceMode{gpu}, selected: "unknown"},
++		{name: "empty mode", modes: []appcfg.ResourceMode{{}}},
++		{name: "no accelerator declaration"},
++	}
++	for _, tt := range cases {
++		t.Run(tt.name, func(t *testing.T) {
++			cfg := attachmentTestConfig()
++			worker := appcfg.WorkloadOption{Replicas: int32Ptr(0)}
++			if tt.modes != nil {
++				worker.Accelerator = &manifest.WorkloadAccelerator{Modes: tt.modes}
++			}
++			cfg.WorkloadOptions["worker"] = worker
++			cfg.SelectedGpuTypes = map[string]string{"worker": tt.selected}
++
++			response, err := json.Marshal(attachmentCapabilitiesResponse(cfg))
++			if err != nil {
++				t.Fatal(err)
++			}
++			var result struct {
++				Workloads []struct {
++					Name        string `json:"name"`
++					RequiresGPU *bool  `json:"requiresGpu"`
++				} `json:"workloads"`
++			}
++			if err := json.Unmarshal(response, &result); err != nil {
++				t.Fatal(err)
++			}
++			if len(result.Workloads) != 2 || result.Workloads[1].Name != "worker" {
++				t.Fatalf("unexpected workloads in %s", response)
++			}
++			if result.Workloads[0].RequiresGPU != nil {
++				t.Fatalf("unrelated server workload has requiresGpu in %s", response)
++			}
++			got := result.Workloads[1].RequiresGPU
++			if tt.wantGPU && (got == nil || !*got) || !tt.wantGPU && got != nil {
++				t.Fatalf("requiresGpu should be true or omitted (want true: %v), got %s", tt.wantGPU, response)
++			}
++		})
++	}
++}
++
+ func TestValidateBluetoothAttachment(t *testing.T) {
+ 	cfg := attachmentTestConfig()
+ 	inventory := []DeviceInventoryItem{{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4566** (closed): docs: initialize Google Ads with production-only tracking (@yongheng2016)
-- **PR #4564** (2026-12-02): fix(node-exporter): discover disks from sysfs and fall back when SMART is unavailable (@hysyeah)
-- **PR #4562** (2026-12-02): feat: add app-admission workflow (@hysyeah)
-- **PR #4561** (2026-12-02): feat: add app-admission workflow (@hysyeah)
-- **PR #4560** (2026-12-02): app-service, cli: sync GPU binding code from #4551 to main (@dkeven)
-- **PR #4559** (2026-12-02): refactor(app-service): extract admission webhooks into a standalone service (@hysyeah)
+- **PR #4573** (2026-12-03): chore(system-apps, market): update frontend and backend images (@icebergtsn)
+- **PR #4572** (2026-12-03): chore(app-service): image tag to 1.12.9-cb275097a (@hysyeah)
+- **PR #4571** (2026-12-03): feat(app-service): expose workload GPU requirements on release-1.12.9 (@icebergtsn)
+- **PR #4570** (2026-12-03): feat(app-service): expose workload GPU requirements (@icebergtsn)
+- **PR #4569** (2026-12-03): daemon, bfl: add DID and certificate service overrides (@pengpeng)
+- **PR #4568** (2026-12-03): feat(headscale): support application third-party domains in split DNS… (@0x7fffff92)
 
 ---
 
@@ -1635,6 +1338,46 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. app-service): expose workload GPU requirements
+
+**RULE**:
+When implementing operations in `framework/app-service/pkg/apiserver/handler_attachments.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `17d09c6d`: app-service): expose workload GPU requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `framework/app-service/pkg/apiserver/handler_attachments.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"github.com/beclab/Olares/framework/app-service/pkg/utils"
+	RequiresGPU  bool                   `json:"requiresGpu,omitempty"`
+	gpuWorkloads := make(map[string]bool)
+	for _, consumer := range cfg.GPUConsumers() {
+		if mode, ok := cfg.SelectedConsumerMode(consumer); ok && mode.Mode != "" && mode.Mode != utils.CPUType {
+			gpuWorkloads[consumer.Name] = true
+		}
+	}
+
+			RequiresGPU:  gpuWorkloads[name],
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `17d09c6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

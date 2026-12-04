@@ -15912,3 +15912,6 @@
 | `CYCLE-20261204-BOPF` | `2026-12-04T02:04:17.235Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12151` | Yes (`c0d42579...`) |
 | `CYCLE-20261204-BVYB` | `2026-12-04T02:04:26.627Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12152` | Yes (`6148d6cf...`) |
 | `CYCLE-20261204-OB3A` | `2026-12-04T02:14:06.118Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`18e6f45a...`) |
+| `CYCLE-20261204-ZJIX` | `2026-12-04T02:22:50.265Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`b02319ff...`) |
+| `CYCLE-20261204-ZSY8` | `2026-12-04T02:23:02.480Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12153` | Yes (`fbf3eecf...`) |
+| `CYCLE-20261204-ZVME` | `2026-12-04T02:23:05.942Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12154` | Yes (`debf5c6e...`) |
