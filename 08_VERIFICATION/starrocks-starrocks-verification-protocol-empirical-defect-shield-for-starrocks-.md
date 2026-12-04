@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "0777e710",
+  "source_version": "aee911d0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T18:26:57.950Z",
+  "timestamp": "2026-12-04T19:08:32.018Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `0777e710`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:26:57.950Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `aee911d0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T19:08:32.018Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `0777e710`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `aee911d0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:26:56.575Z  
+> **Harvest Timestamp**: 2026-12-04T19:08:30.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12313 stars
+- **Stars / Engagement**: 12320 stars
 
 ---
 
@@ -1825,585 +1825,635 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b48618c9` (2026-12-03)
-**Commit Message**: [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes the type (#85338)
+### Incident Patch 1: `6ec2e9c9` (2026-12-04)
+**Commit Message**: [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics with their locks (#85414)
 
-Signed-off-by: stephen <[REDACTED_EMAIL]>
-Signed-off-by: stephen <[REDACTED_EMAIL]>
-Co-authored-by: stephen <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java` (modified, +13/-0)
-```diff
-@@ -170,6 +170,19 @@ public List<OptExpression> transform(OptExpression input, OptimizerContext conte
-                     newFn = DecimalV3FunctionAnalyzer.rectifyAggregationFunction(
-                             (AggregateFunction) newFn, oldFn.getArgs()[0], oldFn.getReturnType());
-                 }
-+                // The lookup above accepts a match reached through an implicit cast, so a non-null
-+                // result does not mean array_agg_distinct actually supports this argument. JSON is
-+                // implicitly castable to BOOLEAN, and BOOLEAN is the first entry of NUMERIC_TYPES, so a
-+                // JSON argument resolves to array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. Rewriting to
-+                // that would leave the aggregation returning ARRAY<BOOLEAN> while the column ref it
-+                // replaces still carries ARRAY<JSON>, which the plan validator rejects. Keep
-+                // array_distinct(array_agg(x)) instead: it answers correctly for these types.
-+                // Checked after the decimal rectification above, which is what aligns the return type
-+                // for decimals.
-+                if (!newFn.getReturnType().matchesType(oldFn.getReturnType())) {
-+                    replaceMap.put(entry.getKey(), entry.getValue());
-+                    continue;
-+                }
-                 CallOperator newCall = new CallOperator(newFn.getFunctionName().getFunction(), newFn.getReturnType(),
-                         entry.getValue().getArguments(), newFn);
-                 ColumnRefOperator oldCol = entry.getKey();
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/ArrayDistinctAfterAggTest.java` (modified, +60/-0)
-```diff
-@@ -50,4 +50,64 @@ public void testArrayDistinctAfterAggWithPredicate() throws Exception {
-         sqlPlan = getFragmentPlan(sql);
-         assertNotContains(sqlPlan, "array_agg_distinct");
-     }
-+
-+    /**
-+     * array_agg_distinct is registered for numeric, string, date and time only -- see
-+     * FunctionSet.registerBuiltinArrayAggDistinctFunction. The rule already handles "no such overload"
-+     * by leaving the aggregation alone, but the lookup uses IS_NONSTRICT_SUPERTYPE_OF, which accepts a
-+     * match reached through an implicit cast. JSON casts to BOOLEAN, so the lookup returned the BOOLEAN
-+     * overload instead of null: the rule then built a CallOperator returning ARRAY<BOOLEAN> while the
-+     * ColumnRefOperator it rewrote kept the original ARRAY<JSON>, and the plan failed validation with
-+     *
-+     *   Invalid plan: ... the type of arg N: array_agg_distinct is defined as ARRAY&lt;JSON&gt;,
-+     *   but the actual type is ARRAY&lt;BOOLEAN&gt;
-+     *
-+     * Declining the rewrite is not merely a way to avoid the crash: array_distinct answers correctly
-+     * for JSON. It buckets on the serialized bytes and falls back to JSON's own comparison on a hash
-+     * collision, and velocypack normalizes member order and numeric form as parse_json builds a value.
-+     */
-+    @Test
-+    public void testSkipRewriteWhenTheOverloadWouldChangeTheResultType() throws Exception {
-+        String sql = "select array_distinct(array_agg(v_json)) from tjson group by v_int";
-+        String plan = getFragmentPlan(sql);
-+        assertNotContains(plan, "array_agg_distinct");
-+        assertCContains(plan, "array_agg");
-+
-+        sql = "select array_length(array_distinct(array_agg(v_json))) from tjson group by v_int";
-+        plan = getFragmentPlan(sql);
-+        assertNotContains(plan, "array_agg_distinct");
-+
-+        // The predicate path goes through the same rewrite.
-+        sql = "select array_distinct(array_agg(v_json)) from tjson group by v_int having "
-+                + "array_length(array_distinct(array_agg(v_json))) > 1";
-+        plan = getFragmentPlan(sql);
-+        assertNotContains(plan, "array_agg_distinct");
-+
-+        // A type array_agg_distinct really does support still gets the rewrite. Grouping by the JSON
-+        // column is not an option here -- JSON cannot be a group-by key at all -- so this control uses
-+        // the same shape the tests above it use.
-+        sql = "select array_distinct(array_agg(v_int)) from tjson group by v_int";
-+        plan = getFragmentPlan(sql);
-+        assertCContains(plan, "array_agg_distinct");
-+    }
-+
-+    /**
-+     * The return-type check guarding the rewrite above must stay narrow: every type
-+     * array_agg_distinct is actually registered for resolves to an overload returning the same
-+     * ARRAY<T> array_agg returns, so none of them lose the optimization. Type.matchesType is what
-+     * keeps this true for the near misses -- it ignores nullability, string length and decimal
-+     * precision, and only decimal scale has to agree.
-+     */
-+    @Test
-+    public void testRewriteStillAppliesToEverySupportedArgumentType() throws Exception {
-+        String[] columns = {"t1a", "t1b", "t1c", "t1d", "t1e", "t1f", "id_datetime", "id_date", "id_decimal"};
-+        for (String column : columns) {
-+            String sql = String.format("select array_distinct(array_agg(%s)) from test_all_type group by t1b", column);
-+            assertCContains(getFragmentPlan(sql), "array_agg_distinct");
-+        }
-+
-+        String sql = "select array_distinct(array_agg(id_bool)) from test_bool group by t1b";
-+        assertCContains(getFragmentPlan(sql), "array_agg_distinct");
-+    }
-+
- }
-```
-
-**File**: `test/sql/test_json/R/test_json_array_agg_distinct_type` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+-- name: test_json_array_agg_distinct_type
-+create table t (k int, g int, j json) duplicate key(k)
-+  distributed by hash(k) buckets 1 properties("replication_num"="1");
-+-- result:
-+-- !result
-+insert into t values
-+  (1, 1, parse_json('{"a":1}')),
-+  (2, 1, parse_json('{"a":1}')),
-+  (3, 1, parse_json('{"a":2}')),
-+  (4, 2, parse_json('[1,2]')),
-+  (5, 2, parse_json('[1,2]')),
-+  (6, 3, null),
-+  (7, 3, parse_json('{"a":1}')),
-+  (8, 4, parse_json('{"b":9}'));
-+-- result:
-+-- !result
-+select g, array_length(d) as cnt,
-+       array_contains(d, parse_json('{"a":1}')) as has_a1,
-+       array_contains(d, parse_json('{"a":2}')) as has_a2,
-+       array_contains(d, parse_json('[1,2]')) as has_arr,
-+       array_contains(d, null) as has_null
-+from (select g, array_distinct(array_agg(j)) d from t group by g) x order by g;
-+-- result:
-+1	2	1	1	0	0
-+2	1	0	0	1	0
-+3	2	1	0	0	1
-+4	1	0	0	0	0
-+-- !result
-+select g, array_distinct(array_agg(j)) from t where g in (2, 4) group by g order by g;
-+-- result:
-+2	['[1, 2]']
-+4	['{"b": 9}']
-+-- !result
-+select g from t group by g having array_length(array_distinct(array_agg(j))) > 1 order by g;
-+-- result:
-+1
-+3
-+-- !result
-+function: assert_explain_not_contains('select g, array_distinct(array_agg(j)) from t group by g', 'array_agg_distinct')
-+-- result:
-+None
-+-- !result
-+function: assert_explain_contains('select g, array_distinct(array_agg(k)) from t group by g', 'array_agg_distinct')
-+-- result:
-+None
-+-- !result
-+select g, array_length(array_distinct(array_agg(k))) as cnt from t group by g order by g;
-+-- result:
-+1	3
-+2	2
-+3	2
-+4	1
-+-- !result
-```
-
-**File**: `test/sql/test_json/T/test_json_array_agg_distinct_type` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+-- name: test_json_array_agg_distinct_type
-+-- ArrayDistinctAfterAggRule rewrites array_distinct(array_agg(x)) into array_agg_distinct(x). The
-+-- overload lookup uses IS_NONSTRICT_SUPERTYPE_OF, which accepts a match reached through an implicit
-+-- cast, so it did not return null for JSON: JSON casts to BOOLEAN and BOOLEAN is the first entry of
-+-- NUMERIC_TYPES, so the lookup handed back array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. The rule
-+-- then built that call while the column ref it replaced still carried ARRAY<JSON>, and the query died
-+-- in plan validation with "the type of arg N: array_agg_distinct is defined as ARRAY<JSON>, but the
-+-- actual type is ARRAY<BOOLEAN>". The rule now declines the rewrite when the overload would change the
-+-- result type, which leaves array_distinct(array_agg(x)) in place. That form answers correctly for
-+-- JSON: it buckets on the serialized bytes and falls back to JSON's own comparison on a hash
-+-- collision, and velocypack normalizes member order and numeric form when parse_json builds a value.
-+create table t (k int, g int, j json) duplicate key(k)
-+  distributed by hash(k) buckets 1 properties("replication_num"="1");
-+insert into t values
-+  (1, 1, parse_json('{"a":1}')),
-+  (2, 1, parse_json('{"a":1}')),
-+  (3, 1, parse_json('{"a":2}')),
-+  (4, 2, parse_json('[1,2]')),
-+  (5, 2, parse_json('[1,2]')),
-+  (6, 3, null),
-+  (7, 3, parse_json('{"a":1}')),
-+  (8, 4, parse_json('{"b":9}'));
-+-- The query that used to fail outright, and it has to deduplicate rather than merely run. array_agg
-+-- gives its elements no defined order, so the contents are asserted with array_length and
-+-- array_contains instead of by writing the array out.
-+select g, array_length(d) as cnt,
-+       array_contains(d, parse_json('{"a":1}')) as has_a1,
-+       array_contains(d, parse_json('{"a":2}')) as has_a2,
-+       array_contains(d, parse_json('[1,2]')) as has_arr,
-+       array_contains(d, null) as has_null
-+from (select g, array_distinct(array_agg(j)) d from t group by g) x order by g;
-+-- A one-element result has no order to depend on, so these two can be written out directly.
-+select g, array_distinct(array_agg(j)) from t where g in (2, 4) group by g order by g;
-+-- The predicate side goes through the same rewrite as the projection.
-+select g from t group by g having array_length(array_distinct(array_agg(j))) > 1 order by g;
-+-- This is the plan change the fix makes: for JSON the aggregation keeps array_agg with array_distinct
-+-- above it, because no array_agg_distinct overload can return ARRAY<JSON>.
-+function: assert_explain_not_contains('select g, array_distinct(array_agg(j)) from t group by g', 'array_agg_distinct')
-+-- The guard has to stay narrow: a type array_agg_distinct really is registered for still gets the
-+-- rewrite, and still answers the same.
-+function: assert_explain_contains('select g, array_distinct(array_agg(k)) from t group by g', 'array_agg_distinct')
-+select g, array_length(array_distinct(array_agg(k))) as cnt from t group by g order by g;
-```
-
----
-
-### Incident Patch 2: `0777e710` (2026-12-03)
-**Commit Message**: [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (#85328)
-
-Signed-off-by: meegoo <[REDACTED_EMAIL]>
-Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: stdpain <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 
-**File**: `be/src/data_sink/tablet/olap_table_sink.cpp` (modified, +18/-7)
+**File**: `be/src/compute_env/result/buffer_control_block.h` (modified, +5/-1)
 ```diff
-@@ -785,12 +785,23 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
-     DCHECK(chunk->num_rows() > 0);
-     size_t num_rows = chunk->num_rows();
-     size_t serialize_size = serde::ProtobufChunkSerde::max_serialized_size(*chunk);
-+    // This call resends the chunk of the last call, which returned EAgain to wait for the partitions it requested.
-+    // That call already converted and validated the chunk, and the validation rewrote it: _validate_data replaced
-+    // the nullable column of each NOT NULL slot with its data column, so the chunk no longer shows which rows held a
-+    // NULL there. Validating it again would let those rows through with whatever value lies under the NULL, and log
-+    // the errors of the other failed rows twice. Keep the first validation and go on from the partition lookup, as
-+    // the blocking path does once the partitions exist.
-+    const bool resend = _has_automatic_partition;
+@@ -109,11 +109,15 @@ class BufferControlBlock {
  
-     {
-         SCOPED_TIMER(_ts_profile->prepare_data_timer);
-         {
-             SCOPED_RAW_TIMER(&_convert_batch_ns);
--            if (!_output_expr_ctxs.empty()) {
-+            if (resend) {
-+                if (!_output_expr_ctxs.empty()) {
-+                    chunk = _output_chunk.get();
-+                }
-+            } else if (!_output_expr_ctxs.empty()) {
-                 _output_chunk = std::make_unique<Chunk>();
-                 for (size_t i = 0; i < _output_expr_ctxs.size(); ++i) {
-                     ASSIGN_OR_RETURN(ColumnPtr tmp, _output_expr_ctxs[i]->evaluate(chunk));
-@@ -816,19 +827,19 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
-             DCHECK_EQ(chunk->get_slot_id_to_index_map().size(), _output_tuple_desc->slots().size());
+     const TUniqueId& fragment_id() const { return _fragment_id; }
+ 
++    // _query_statistics is read under _lock by get_batch / close / cancel on RPC and timer threads, so it is
++    // replaced under the same lock. The previous statistics are released after unlocking.
+     void set_query_statistics(std::shared_ptr<QueryStatistics> statistics) {
+-        _query_statistics = std::move(statistics);
++        std::unique_lock<std::mutex> l(_lock);
++        _query_statistics.swap(statistics);
+     }
+ 
+     void update_num_written_rows(int64_t num_rows) {
++        std::unique_lock<std::mutex> l(_lock);
+         // _query_statistics may be null when the result sink init failed
+         // or some other failure.
+         // and the number of written rows is only needed when all things go well.
+```
+
+**File**: `be/src/runtime/query_statistics.cpp` (modified, +12/-12)
+```diff
+@@ -124,16 +124,15 @@ void QueryStatistics::to_pb(PQueryStatistics* statistics) {
+         for (const auto& [plan_node_id, counters] : _per_scan_stats_items) {
+             per_scan_counters_to_pb(plan_node_id, counters, statistics->add_per_scan_stats_items());
          }
- 
--        {
--            SCOPED_TIMER(_ts_profile->alloc_auto_increment_timer);
--            RETURN_IF_ERROR(_fill_auto_increment_id(chunk));
--        }
+-    }
 -
--        {
-+        if (!resend) {
-+            {
-+                SCOPED_TIMER(_ts_profile->alloc_auto_increment_timer);
-+                RETURN_IF_ERROR(_fill_auto_increment_id(chunk));
-+            }
-             SCOPED_RAW_TIMER(&_validate_data_ns);
-             if (_flexible_partial_update) {
-                 RETURN_IF_ERROR(_resolve_flexible_column_sets(chunk));
-             }
-             _validate_selection.assign(num_rows, VALID_SEL_OK);
-             _validate_data(state, chunk);
-         }
-+        DCHECK_EQ(_validate_selection.size(), num_rows);
-         {
-             uint32_t num_rows_after_validate = SIMD::count_nonzero(_validate_selection);
-             std::vector<int> invalid_row_indexs;
-```
-
-**File**: `be/src/data_sink/tablet/olap_table_sink.h` (modified, +2/-0)
-```diff
-@@ -308,6 +308,8 @@ class OlapTableSink : public AsyncDataSink {
-     std::vector<std::vector<std::string>> _partition_not_exist_row_values;
-     bool _enable_automatic_partition = false;
-     bool _dynamic_overwrite = false;
-+    // A nonblocking send returned EAgain to wait for the partitions it requested. The next send is the resend of its
-+    // chunk, which that send already validated.
-     bool _has_automatic_partition = false;
-     std::atomic<bool> _is_automatic_partition_running = false;
-     Status _automatic_partition_status;
-```
-
-**File**: `be/test/data_sink/tablet/olap_table_sink_test.cpp` (modified, +209/-0)
-```diff
-@@ -39,6 +39,7 @@
- #include "compute_env/global_dict/fragment_dict_state.h"
- #include "compute_env/load_path/base_load_path_mgr.h"
- #include "exec/exec_env.h"
-+#include "exprs/expr_executor.h"
- #include "runtime/chunk_helper.h"
- #include "runtime/descriptor_helper.h"
- #include "runtime/descriptors.h"
-@@ -640,6 +641,214 @@ TEST_F(OlapTableSinkFlexibleTest, prepare_fails_without_column_params) {
-     EXPECT_EQ(nullptr, FlexiblePartialUpdateRegistry::instance()->get(_txn_id));
- }
- 
-+// Automatic partition: a chunk with rows whose partition the table lacks makes the nonblocking send request the
-+// partition and return EAgain, and OlapTableSinkOperator sends the same chunk again once the partition exists. The
-+// first send already validated the chunk, and in doing so replaced the nullable column of each NOT NULL slot with
-+// its data column, so the chunk no longer shows which rows held a NULL there.
-+class OlapTableSinkAutomaticPartitionTest : public OlapTableSinkTest {
-+public:
-+    void SetUp() override {
-+        OlapTableSinkTest::SetUp();
-+        _desc_tbl = _build_automatic_partition_descriptor_table();
-+        _data_sink = _build_automatic_partition_data_sink();
-+    }
-+
-+protected:
-+    // Output slot index of each column.
-+    enum { kK = 0, kP, kV, kS };
-+
-+    // k BIGINT NOT NULL (the key), p INT NOT NULL (the partition column), v INT NOT NULL, s VARCHAR(3) NULL.
-+    static TDescriptorTable _build_automatic_partition_descriptor_table() {
-+        TDescriptorTableBuilder dtb;
-+        TTupleDescriptorBuilder tuple_builder;
-+        tuple_builder.add_slot(
-+                TSlotDescriptorBuilder().type(TYPE_BIGINT).column_name("k").column_pos(0).nullable(false).build());
-+        tuple_builder.add_slot(
-+                TSlotDescriptorBuilder().type(TYPE_INT).column_name("p").column_pos(1).nullable(false).build());
-+        tuple_builder.add_slot(
-+                TSlotDescriptorBuilder().type(TYPE_INT).column_name("v").column_pos(2).nullable(false).build());
-+        tuple_builder.add_slot(TSlotDescriptorBuilder()
-+                                       .type(TYPE_VARCHAR)
-+                                       .length(3)
-+                                       .column_name("s")
-+                                       .column_pos(3)
-+                                       .nullable(true)
-+                                       .build());
-+        tuple_builder.build(&dtb);
-+        return dtb.desc_tbl();
-+    }
-+
-+    // Range partitioned on p, and no partition yet: FE sends only the shadow partition of automatic partition,
-+    // which takes no row.
-+    TDataSink _build_automatic_partition_data_sink() {
-+        TDataSink data_sink = _build_data_sink();
-+        TOlapTableSink& table_sink = data_sink.olap_table_sink;
-+        table_sink.keys_type = TKeysType::PRIMARY_KEYS;
-+        table_sink.schema.indexes[0].columns = {"k", "p", "v", "s"};
-+        TOlapTablePartitionParam& partition = table_sink.partition;
-+        partition.distributed_columns = {"k"};
-+        partition.__set_partition_columns({"p"});
-+        partition.__set_enable_automatic_partition(true);
-+        partition.partitions[0].__set_is_shadow_partition(true);
-+        return data_sink;
-+    }
-+
-+    static TExprNode _int_literal(int32_t value) {
-+        TExprNode node;
-+        node.node_type = TExprNodeType::INT_LITERAL;
-+        node.num_children = 0;
-+        node.type = TypeDescriptor(TYPE_INT).to_thrift();
-+        node.__set_is_nullable(false);
-+        TIntLiteral literal;
-+        literal.value = value;
-+        node.__set_int_literal(literal);
-+        return node;
-+    }
-+
-+    // The partition FE creates for the request: [0, 100) on p, in the tablet of the shadow partition.
-+    TOlapTablePartition _created_partition() const {
-+        TOlapTablePartition partition;
-+        partition.id = 1;
-+        partition.indexes = _data_sink.olap_table_sink.partition.partitions[0].indexes;
-+        partition.__set_start_keys({_int_literal(0)});
-+        partition.__set_end_keys({_int_literal(100)});
-+        return partition;
-+    }
-+
-+    // The chunk the sink is given, every column nullable as the scanner of a load makes them
-+    // (FileScanner::materialize). Every row goes to p = 1, which no partition takes yet:
-+    //   row 0: (1, 1, 10, "a")
-+    //   row 1: (NULL, 1, 20, "b")  a NULL key
-+    //   row 2: (3, 1, NULL, "c")   a NULL in NOT NULL v
-+    //   row 3: (4, 1, 40, "long")  a string too long for VARCHAR(3)
-+    //   row 4: (5, 1, 50, NULL)
-+    static ChunkPtr _build_chunk(const std::vector<SlotDescriptor*>& slots) {
-+        auto chunk = std::make_shared<Chunk>();
-+        auto k = ColumnHelper::create_column(slots[kK]->type(), true);
-+        k->append_datum(Datum(int64_t(1)));
-+        k->append_nulls(1);
-+        for (int64_t v : {3, 4, 5}) {
-+            k->append_datum(Datum(v));
+-    for (const auto& [node_id, exec_stats_item] : _exec_stats_items) {
+-        auto new_exec_stats_item = statistics->add_node_exec_stats_items();
+-        new_exec_stats_item->set_node_id(node_id);
+-        new_exec_stats_item->set_push_rows(exec_stats_item->push_rows);
+-        new_exec_stats_item->set_pull_rows(exec_stats_item->pull_rows);
+-        new_exec_stats_item->set_index_filter_rows(exec_stats_item->index_filter_rows);
+-        new_exec_stats_item->set_rf_filter_rows(exec_stats_item->rf_filter_rows);
+-        new_exec_stats_item->set_pred_filter_rows(exec_stats_item->pred_filter_rows);
++        for (const auto& [node_id, exec_stats_item] : _exec_stats_items) {
++            auto new_exec_stats_item = statistics->add_node_exec_stats_items();
++            new_exec_stats_item->set_node_id(node_id);
++            new_exec_stats_item->set_push_rows(exec_stats_item->push_rows);
++            new_exec_stats_item->set_pull_rows(exec_stats_item->pull_rows);
++            new_exec_stats_item->set_index_filter_rows(exec_stats_item->index_filter_rows);
++            new_exec_stats_item->set_rf_filter_rows(exec_stats_item->rf_filter_rows);
++            new_exec_stats_item->set_pred_filter_rows(exec_stats_item->pred_filter_rows);
 +        }
-+        chunk->append_column(std::move(k), slots[kK]->id());
-+
-+        auto p = ColumnHelper::create_column
-```
-
-**File**: `test/sql/test_automatic_partition/R/test_automatic_partition_resend` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+-- name: test_automatic_partition_resend_keeps_null_filtered
-+create database db_${uuid0};
-+-- result:
-+-- !result
-+use db_${uuid0};
-+-- result:
-+-- !result
-+CREATE TABLE t_key (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+CREATE TABLE t_strict (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+CREATE TABLE t_val (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+INSERT INTO t_key VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
-+-- result:
-+-- !result
-+INSERT INTO t_strict VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
-+-- result:
-+-- !result
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_key/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+-- result:
-+0
-+Success
-+FINISHED	3	2	1
-+-- !result
-+select * from t_key order by dt, k1;
-+-- result:
-+0	2026-12-02 00:00:00	999	orig
-+2	2026-12-02 00:00:00	30	c
-+1	2026-12-03 00:00:00	10	a
-+-- !result
-+function: print_query_columns("show partitions from t_key", "PartitionName")
-+-- result:
-+p20261202
-+p20261203
-+-- !result
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_strict/_stream_load); printf '%s' "$r" | jq -r '.Status, (.Message | contains("data quality issue"))'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+-- result:
-+0
-+Fail
-+true
-+CANCELLED	3	2	1
-+-- !result
-+select * from t_strict order by dt, k1;
-+-- result:
-+0	2026-12-02 00:00:00	999	orig
-+-- !result
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n2,2026-12-03 00:00:00,\\N,b\n3,2026-12-03 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_val/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+-- result:
-+0
-+Success
-+FINISHED	3	2	1
-+-- !result
-+select * from t_val order by dt, k1;
-+-- result:
-+1	2026-12-03 00:00:00	10	a
-+3	2026-12-03 00:00:00	30	c
-+-- !result
-+drop database db_${uuid0} force;
-+-- result:
-+-- !result
-```
-
-**File**: `test/sql/test_automatic_partition/T/test_automatic_partition_resend` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+-- name: test_automatic_partition_resend_keeps_null_filtered
-+-- A Merge Commit load runs on the pipeline engine and its plan has no output exprs, so the tablet sink validates the
-+-- chunk in place. When one chunk holds a row whose partition does not exist yet and a row with a NULL in a NOT NULL
-+-- column, the sink requests the partition and gets the same chunk again once it exists: the NULL row must stay
-+-- filtered on that second send, not be written with the value under the NULL.
-+create database db_${uuid0};
-+use db_${uuid0};
-+CREATE TABLE t_key (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+CREATE TABLE t_strict (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+CREATE TABLE t_val (k1 BIGINT NOT NULL, dt DATETIME NOT NULL, v1 BIGINT NOT NULL, v2 VARCHAR(32) NULL) PRIMARY KEY (k1, dt) PARTITION BY date_trunc('day', dt) DISTRIBUTED BY HASH(k1) BUCKETS 2 PROPERTIES ("replication_num" = "1");
-+INSERT INTO t_key VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
-+INSERT INTO t_strict VALUES (0, '2026-12-02 00:00:00', 999, 'orig');
-+
-+-- Row 1 needs the new partition p20261203. Row 2 has a NULL key, which would become 0 and overwrite the existing row.
-+-- Each load prints its status, then its own state and scan / sink / filtered rows, looked up by the label it returns
-+-- once the state is final. The commands sit in { ...; }: SQL-Tester takes a leading name= as a variable to set.
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_key/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+select * from t_key order by dt, k1;
-+function: print_query_columns("show partitions from t_key", "PartitionName")
-+
-+-- The same load with the default max_filter_ratio 0 fails on the data quality check, for the one filtered row, and
-+-- leaves the existing row as it was.
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n\\N,2026-12-02 00:00:00,20,b\n2,2026-12-02 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_strict/_stream_load); printf '%s' "$r" | jq -r '.Status, (.Message | contains("data quality issue"))'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+select * from t_strict order by dt, k1;
-+
-+-- A NULL in the NOT NULL value column, all rows in the new partition p20261203.
-+shell: { r=$(printf '1,2026-12-03 00:00:00,10,a\n2,2026-12-03 00:00:00,\\N,b\n3,2026-12-03 00:00:00,30,c' | curl -s --location-trusted -u root: -X PUT -H "Expect:100-continue" -H "enable_merge_commit:true" -H "merge_commit_async:false" -H "merge_commit_interval_ms:1000" -H "merge_commit_parallel:1" -H "max_filter_ratio:1" -H "column_separator:," --data-binary @- ${url}/api/db_${uuid0}/t_val/_stream_load); printf '%s' "$r" | jq -r '.Status'; l=$(printf '%s' "$r" | jq -r '.Label'); for i in $(seq 1 30); do s=$(${mysql_cmd} -Ne "select STATE, SCAN_ROWS, SINK_ROWS, FILTERED_ROWS from information_schema.loads where LABEL = '$l'"); case "$s" in FINISHED*|CANCELLED*) break;; esac; sleep 1; done; printf '%s\n' "$s"; }
-+select * from t_val order by dt, k1;
-+drop database db_${uuid0} force;
-```
-
----
-
-### Incident Patch 3: `05a9ed12` (2026-12-03)
-**Commit Message**: [Enhancement] Skip building polygons for GEOGRAPHY ST_Length (#85284)
-
-Signed-off-by: trueeyu <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `be/src/geo/geo_measurements.cpp` (modified, +5/-0)
-```diff
-@@ -241,6 +241,11 @@ StatusOr<long double> spherical_measurement_impl(const WkbGeometry& geometry, Ge
-         return static_cast<long double>(line.length_meters());
      }
-     case WkbGeometryType::POLYGON: {
-+        // A polygon has no length (OGC). spherical_measurement has already validated the whole
-+        // geometry, so building the polygon could not fail here and would only be thrown away.
-+        if (kind == GeoMeasurementKind::LENGTH) {
-+            return 0;
-+        }
-         GeoPolygon polygon;
-         if (spherical_polygon(geometry, &polygon) != GEO_PARSE_OK) {
-             return Status::InvalidArgument("Invalid GEOGRAPHY POLYGON");
-```
-
-**File**: `be/test/exprs/geography_functions_test.cpp` (modified, +41/-0)
-```diff
-@@ -3223,6 +3223,47 @@ TEST_F(geographyFunctionsTest, nativeGeographySphericalCallersMatchConstructedVa
-     EXPECT_GT(rejected, 0);
  }
  
-+TEST_F(geographyFunctionsTest, nativeGeographyLengthSkipsPolygonComponents) {
-+    gflags::FlagSaver restore_flags;
-+    FLAGS_s2debug = false;
-+    // Each case pairs a geometry with the line-only geometry that has the same length.
-+    const std::pair<const char*, const char*> cases[] = {
-+            {"POLYGON ((0 0, 2 0, 1 2, 0 0))", "LINESTRING EMPTY"},
-+            {"POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0), (2 2, 4 2, 4 4, 2 4, 2 2))", "LINESTRING EMPTY"},
-+            {"MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 0, 11 2, 10 0)))", "LINESTRING EMPTY"},
-+            {"GEOMETRYCOLLECTION (POLYGON ((0 0, 2 0, 1 2, 0 0)), LINESTRING (0 0, 1 1))", "LINESTRING (0 0, 1 1)"},
-+            {"GEOMETRYCOLLECTION (MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 0, 11 2, 10 0))), "
-+             "MULTILINESTRING ((0 0, 1 1), (5 5, 6 7)))",
-+             "MULTILINESTRING ((0 0, 1 1), (5 5, 6 7))"},
-+    };
-+    for (const auto& [text, lines_text] : cases) {
-+        SCOPED_TRACE(text);
-+        WkbGeometry geometry, lines;
-+        ASSERT_TRUE(WkbCodec::parse_wkt(text, &geometry).ok());
-+        ASSERT_TRUE(WkbCodec::parse_wkt(lines_text, &lines).ok());
-+        auto length = spherical_measurement(geometry, GeoMeasurementKind::LENGTH);
-+        ASSERT_TRUE(length.ok()) << length.status();
-+        auto expected = spherical_measurement(lines, GeoMeasurementKind::LENGTH);
-+        ASSERT_TRUE(expected.ok()) << expected.status();
-+        EXPECT_EQ(*expected, *length);
-+        // Area still builds the polygon components.
-+        auto area = spherical_measurement(geometry, GeoMeasurementKind::AREA);
-+        ASSERT_TRUE(area.ok()) << area.status();
-+        EXPECT_GT(*area, 0);
+@@ -193,10 +192,10 @@ void QueryStatistics::clear() {
+     read_local_cnt = 0;
+     read_remote_cnt = 0;
+     transmitted_bytes = 0;
+-    _stats_items.clear();
+-    _exec_stats_items.clear();
+     {
+         std::lock_guard l(_lock);
++        _stats_items.clear();
++        _exec_stats_items.clear();
+         _ai_statistics.reset();
+         _per_scan_stats_items.clear();
+     }
+@@ -252,6 +251,7 @@ void QueryStatistics::add_stats_item(QueryStatisticsItemPB& stats_item) {
+ 
+ void QueryStatistics::add_exec_stats_item(uint32_t node_id, int64_t push, int64_t pull, int64_t pred_filter,
+                                           int64_t index_filter, int64_t rf_filter) {
++    std::lock_guard l(_lock);
+     update_exec_stats_item(node_id, push, pull, pred_filter, index_filter, rf_filter);
+ }
+ 
+```
+
+**File**: `be/src/runtime/query_statistics.h` (modified, +3/-2)
+```diff
+@@ -89,11 +89,13 @@ class QueryStatistics {
+     void clear();
+ 
+ private:
++    // Requires _lock.
+     void update_stats_item(int64_t table_id, int64_t scan_rows, int64_t scan_bytes);
+ 
+     // Requires _lock.
+     void update_per_scan_stats_item(int32_t plan_node_id, const ScanAuditCounters& counters);
+ 
++    // Requires _lock.
+     void update_exec_stats_item(uint32_t node_id, int64_t push, int64_t pull, int64_t pred_filter, int64_t index_filter,
+                                 int64_t rf_filter);
+ 
+@@ -132,10 +134,9 @@ class QueryStatistics {
+                   rf_filter_rows(rf_filter) {}
+     };
+     SpinLock _lock;
+-    // Protected by _lock; no payload is allocated for queries without AI tasks.
++    // The members below are protected by _lock. No AI payload is allocated for queries without AI tasks.
+     std::unique_ptr<AIExecutionStatistics> _ai_statistics;
+     std::unordered_map<int64_t, std::shared_ptr<ScanStats>> _stats_items;
+-    // Protected by _lock.
+     std::unordered_map<int32_t, ScanAuditCounters> _per_scan_stats_items;
+     std::unordered_map<uint32_t, std::shared_ptr<NodeExecStats>> _exec_stats_items;
+ };
+```
+
+**File**: `be/test/compute_env/buffer_control_block_test.cpp` (modified, +51/-0)
+```diff
+@@ -18,9 +18,13 @@
+ #include <gtest/gtest.h>
+ #include <pthread.h>
+ 
++#include <atomic>
+ #include <future>
++#include <thread>
++#include <vector>
+ 
+ #include "gen_cpp/InternalService_types.h"
++#include "runtime/query_statistics.h"
+ 
+ namespace starrocks {
+ 
+@@ -78,6 +82,53 @@ TEST_F(BufferControlBlockTest, get_add_after_cancel) {
+     ASSERT_FALSE(control_block.get_batch(&get_result).ok());
+ }
+ 
++// The result sink hands the final statistics to the control block while RPC and timer threads read them under
++// the block lock (RB-1284). Replacing them without that lock races with the readers and with another writer, and a
++// torn shared_ptr assignment releases the statistics twice.
++TEST_F(BufferControlBlockTest, query_statistics_replaced_concurrently) {
++    auto control_block = std::make_shared<BufferControlBlock>(TUniqueId(), 1024);
++    ASSERT_TRUE(control_block->init().ok());
++
++    constexpr int kWriters = 4;
++    constexpr int kRounds = 20000;
++    std::vector<std::shared_ptr<QueryStatistics>> statistics;
++    for (int i = 0; i < kWriters; ++i) {
++        statistics.emplace_back(std::make_shared<QueryStatistics>());
 +    }
-+    // Invalid polygon components are still rejected by the up-front validation, with the same message.
-+    for (const auto* text : {"POLYGON ((0 0, 2 2, 0 2, 2 0, 0 0))",
-+                             "MULTIPOLYGON (((0 0, 2 0, 1 2, 0 0)), ((10 0, 12 2, 10 2, 12 0, 10 0)))",
-+                             "GEOMETRYCOLLECTION (POLYGON ((0 0, 2 2, 0 2, 2 0, 0 0)), LINESTRING (0 0, 1 1))"}) {
-+        SCOPED_TRACE(text);
-+        WkbGeometry geometry;
-+        ASSERT_TRUE(WkbCodec::parse_wkt(text, &geometry).ok());
-+        auto length = spherical_measurement(geometry, GeoMeasurementKind::LENGTH);
-+        ASSERT_FALSE(length.ok());
-+        EXPECT_EQ("Measurement requires a valid GEOGRAPHY", length.status().message());
++    std::atomic<bool> stop{false};
++    std::thread reader([&] {
++        while (!stop) {
++            control_block->update_num_written_rows(1);
++        }
++    });
++    std::vector<std::thread> writers;
++    for (int i = 0; i < kWriters; ++i) {
++        writers.emplace_back([&, i] {
++            for (int round = 0; round < kRounds; ++round) {
++                control_block->set_query_statistics(statistics[i]);
++                control_block->update_num_written_rows(round);
++            }
++        });
++    }
++    for (auto& writer : writers) {
++        writer.join();
++    }
++    stop = true;
++    reader.join();
++
++    // Exactly one of the statistics is still held by the block, each of the others only by the test.
++    long held = 0;
++    for (const auto& s : statistics) {
++        held += s.use_count() - 1;
++    }
++    EXPECT_EQ(1, held);
++    control_block->cancel();
++    control_block.reset();
++    for (const auto& s : statistics) {
++        EXPECT_EQ(1, s.use_count());
 +    }
 +}
 +
- TEST_F(geographyFunctionsTest, nativeGeographySingleRingValidityWrappers) {
-     gflags::FlagSaver restore_flags;
-     FLAGS_s2debug = false;
+ void* cancel_thread(void* param) {
+     auto* control_block = static_cast<BufferControlBlock*>(param);
+     sleep(1);
+```
+
+**File**: `be/test/runtime/query_statistics_test.cpp` (modified, +44/-0)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ #include <gtest/gtest.h>
+ 
++#include <atomic>
+ #include <limits>
+ #include <thread>
+ 
+@@ -198,6 +199,49 @@ TEST_F(QueryStatisticsTest, AIStatisticsConcurrentMergeDoesNotLoseTasks) {
+     EXPECT_EQ(2 * kTasks, pb.ai_statistics().request_count());
+ }
+ 
++// add_exec_stats_item, to_pb and merge run on different threads for the same statistics (RB-1284). Without
++// _lock around the node exec stats map, concurrent inserts and iteration corrupt it.
++TEST_F(QueryStatisticsTest, ExecStatsConcurrentAddMergeAndReadDoNotLoseRows) {
++    QueryStatistics source;
++    QueryStatistics destination;
++    constexpr int kNodes = 64;
++    constexpr int kRounds = 200;
++    std::atomic<bool> done{false};
++    std::thread producer([&] {
++        for (int round = 0; round < kRounds; ++round) {
++            for (int node = 0; node < kNodes; ++node) {
++                source.add_exec_stats_item(round * kNodes + node, 1, 2, 0, 0, 0);
++                destination.add_exec_stats_item(node, 1, 0, 0, 0, 0);
++            }
++        }
++        done = true;
++    });
++    std::thread reader([&] {
++        while (!done) {
++            PQueryStatistics pb;
++            destination.to_pb(&pb);
++            source.to_pb(&pb);
++        }
++    });
++    while (!done) {
++        destination.merge(0, source);
++    }
++    producer.join();
++    reader.join();
++    destination.merge(0, source);
++
++    PQueryStatistics pb;
++    destination.to_pb(&pb);
++    int64_t push_rows = 0;
++    int64_t pull_rows = 0;
++    for (const auto& item : pb.node_exec_stats_items()) {
++        push_rows += item.push_rows();
++        pull_rows += item.pull_rows();
++    }
++    EXPECT_EQ(2 * kNodes * kRounds, push_rows);
++    EXPECT_EQ(2 * kNodes * kRounds, pull_rows);
++}
++
+ TEST_F(QueryStatisticsTest, AIStatisticsUsageRequiresValidTokenAndCoveragePair) {
+     QueryStatistics statistics;
+     PQueryStatistics invalid;
+```
+
+---
+
+### Incident Patch 2: `aee911d0` (2026-12-04)
+**Commit Message**: [BugFix] Count a server-side prepared statement as an access to the Iceberg table (#85812)
+
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +7/-1)
+```diff
+@@ -254,7 +254,13 @@ public Table getTable(ConnectContext connectContext, String dbName, String table
+             return delegate.getTable(connectContext, dbName, tableName);
+         }
+ 
+-        if (ConnectContext.get() == null || ConnectContext.get().getCommand() == MysqlCommand.COM_QUERY) {
++        // The background refresh keeps a table in its round only while this time is within
++        // background_refresh_metadata_time_secs_since_last_access_secs, so every user statement that reads the
++        // table has to record it. That includes a server-side prepared statement, which reaches the FE as
++        // COM_STMT_EXECUTE rather than COM_QUERY.
++        ConnectContext context = ConnectContext.get();
++        if (context == null || context.getCommand() == MysqlCommand.COM_QUERY
++                || context.getCommand() == MysqlCommand.COM_STMT_EXECUTE) {
+             tableLatestAccessTime.put(icebergTableName, System.currentTimeMillis());
+         }
+         evictIfMetadataLost(icebergTableName);
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +29/-0)
+```diff
+@@ -28,6 +28,7 @@
+ import com.starrocks.connector.exception.StarRocksConnectorException;
+ import com.starrocks.connector.iceberg.CachingIcebergCatalog.IcebergTableName;
+ import com.starrocks.connector.iceberg.rest.IcebergRESTCatalog;
++import com.starrocks.mysql.MysqlCommand;
+ import com.starrocks.qe.ConnectContext;
+ import com.starrocks.qe.SessionVariable;
+ import com.starrocks.utframe.UtFrameUtils;
+@@ -813,6 +814,34 @@ Table get(ConnectContext c, String db, String tbl) {
+         Assertions.assertSame(reloadedTable, tableCache.getIfPresent(key));
+     }
+ 
++    // A table read only through server-side prepared statements must count as accessed, otherwise every
++    // background refresh round invalidates it (and the next query loads it again).
++    @Test
++    public void testPreparedStatementMarksTableAccessed(@Mocked IcebergCatalog delegate) throws Exception {
++        Table t = createBaseTableWithManifests(1, 1);
++        new Expectations() {
++            {
++                delegate.getTable((ConnectContext) any, "db1", "t1");
++                result = t;
++            }
++        };
++        ConnectContext ctx = new ConnectContext();
++        ctx.setCommand(MysqlCommand.COM_STMT_EXECUTE);
++        ctx.setThreadLocalInfo();
++        ExecutorService es = Executors.newFixedThreadPool(2);
++        try {
++            CachingIcebergCatalog catalog = new CachingIcebergCatalog(CATALOG_NAME, delegate,
++                    DEFAULT_CATALOG_PROPERTIES, es);
++            catalog.getTable(ctx, "db1", "t1");
++            Map<IcebergTableName, Long> accessTimes = Deencapsulation.getField(catalog, "tableLatestAccessTime");
++            Assertions.assertTrue(accessTimes.containsKey(new IcebergTableName("db1", "t1")),
++                    "COM_STMT_EXECUTE did not record the table access");
++        } finally {
++            ConnectContext.remove();
++            es.shutdownNow();
++        }
++    }
++
+     // The background refresh reads the cached table past its refreshAfterWrite interval. That read must not start
+     // Caffeine's own reload: the reload would replace the entry under the refresh, which then loses its
+     // compare-and-replace and drops the table from the cache (and from the next background round).
+```
+
+---
+
+### Incident Patch 3: `0f1d1a54` (2026-12-04)
+**Commit Message**: [BugFix] Keep CTE producer columns dict-encoded when only a consumer column must be decoded (#85822)
+
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/DecodeCollector.java` (modified, +70/-0)
+```diff
+@@ -183,6 +183,12 @@ public class DecodeCollector extends OptExpressionVisitor<DecodeInfo, DecodeInfo
+     private final UnionDictionaryManager unionDictionaryManager;
+ 
+     private final Map<Integer, DecodeInfo> cteDecodeInfo = Maps.newHashMap();
++    // CTE consume's DecodeInfo, per CTE id
++    private final Map<Integer, List<DecodeInfo>> cteConsumeDecodeInfos = Maps.newHashMap();
++    // CTE consumer string column -> the producer column it reads
++    private final Map<Integer, Integer> cteConsumerToProducerColumns = Maps.newHashMap();
++    // CTE producer string columns decoded at the CTE produce, because a consumer column can't stay encoded
++    private final ColumnRefSet cteProduceDecodeColumns = new ColumnRefSet();
+ 
+     // operators which are the children of Match operator
+     private final ColumnRefSet matchChildren = new ColumnRefSet();
+@@ -251,9 +257,19 @@ private void fillDisableStringColumns() {
+         // a = upper(b) b = upper(c)
+         // a -> set(b, c)
+ 
++        // A producer column whose dictionary is merged into a UNION ALL dictionary can't be decoded at the CTE produce
++        // alone (the other UNION branches would stay encoded): keep its consumer -> producer edges in the closure.
++        Set<Integer> mergedUnionDictColumns = unionDictionaryManager.getMergedDictColumnIds();
++        cteConsumerToProducerColumns.values().removeIf(producer ->
++                mergedUnionDictColumns.contains(unionDictionaryManager.getSourceDictionaryColumnId(producer)));
++
+         Map<Integer, Set<Integer>> dependencyStringIds = Maps.newHashMap();
+         // build dependencies from project exprs
+         this.stringRefToDefineExprMap.forEach((k, v) -> {
++            // CTE consumer -> producer edges are resolved by disableCTEConsumerColumns
++            if (cteConsumerToProducerColumns.containsKey(k)) {
++                return;
++            }
+             for (ColumnRefOperator columnRef : v.getColumnRefs()) {
+                 dependencyStringIds.computeIfAbsent(columnRef.getId(), x -> Sets.newHashSet());
+                 final int cid = columnRef.getId();
+@@ -307,6 +323,57 @@ private void fillDisableStringColumns() {
+         for (int columnId : disableRewriteStringColumns.getColumnIds()) {
+             unionFind.getEquivGroup(columnId).forEach(disableRewriteStringColumns::union);
+         }
++        disableCTEConsumerColumns(unionFind);
++    }
++
++    // A CTE consumer column only copies its producer column. If the producer column is disabled, the consumer
++    // column is disabled too. If only the consumer column is disabled (e.g. it is a shuffle join key), keep the
++    // producer column encoded inside the CTE and decode it at the CTE produce; then every consumer of that
++    // producer column reads strings.
++    private void disableCTEConsumerColumns(UnionFind<Integer> unionFind) {
++        boolean changed = true;
++        while (changed) {
++            changed = false;
++            for (Map.Entry<Integer, Integer> entry : cteConsumerToProducerColumns.entrySet()) {
++                int consumer = entry.getKey();
++                int producer = entry.getValue();
++                if (disableRewriteStringColumns.contains(producer) || cteProduceDecodeColumns.contains(producer)) {
++                    if (!disableRewriteStringColumns.contains(consumer)) {
++                        disableRewriteStringColumns.union(consumer);
++                        unionFind.getEquivGroup(consumer).forEach(disableRewriteStringColumns::union);
++                        changed = true;
++                    }
++                } else if (disableRewriteStringColumns.contains(consumer)) {
++                    cteProduceDecodeColumns.union(producer);
++                    changed = true;
++                }
++            }
++        }
++    }
++
++    private void decodeAtCTEProduce() {
++        cteDecodeInfo.forEach((cteId, produceInfo) -> {
++            ColumnRefSet decodeColumns = produceInfo.outputStringColumns.clone();
++            decodeColumns.intersect(cteProduceDecodeColumns);
++            if (decodeColumns.isEmpty()) {
++                return;
++            }
++            produceInfo.decodeStringColumns.union(decodeColumns);
++            produceInfo.inputStringColumns.except(decodeColumns);
++            produceInfo.outputStringColumns.except(decodeColumns);
++            // the consumer columns of a decoded producer column read strings
++            ColumnRefSet decodedConsumerColumns = new ColumnRefSet();
++            cteConsumerToProducerColumns.forEach((consumer, producer) -> {
++                if (decodeColumns.contains(producer)) {
++                    decodedConsumerColumns.union(consumer);
++                }
++            });
++            for (DecodeInfo consumeInfo : cteConsumeDecodeInfos.getOrDefault(cteId, List.of())) {
++                consumeInfo.inputStringColumns.except(decodeColumns);
++                consumeInfo.usedStringColumns.except(decodeColumns);
++                consumeInfo.outputStringColumns.ex
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/UnionDictionaryManager.java` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ private static ImmutableMap<ByteBuffer, Integer> mergeDictionaryData(List<Immuta
+         return builder.build();
+     }
+ 
+-    private Integer getSourceDictionaryColumnId(Integer cid) {
++    Integer getSourceDictionaryColumnId(Integer cid) {
+         if (globalDicts.containsKey(cid)) {
+             return cid;
+         }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/LowCardinalityTest2.java` (modified, +57/-7)
+```diff
+@@ -1829,7 +1829,7 @@ public void testCTEWithDecode() throws Exception {
+             String sql = "with v1 as( select S_ADDRESS a, count(*) b from supplier group by S_ADDRESS) " +
+                     "select x1.a, x1.b from v1 x1 join v1 x2 on x1.a=x2.a";
+             String plan = getThriftPlan(sql);
+-            Assertions.assertFalse(
++            Assertions.assertTrue(
+                     plan.contains("query_global_dicts:[TGlobalDict(columnId:28, strings:[6D 6F 63 6B], ids:[1]"));
+         } finally {
+             connectContext.getSessionVariable().setCboCteReuse(cboCteReuse);
+@@ -3405,16 +3405,16 @@ CTE AS T1 JOIN CTE AS T2 USING (C_DEPT)
+                   """;
+         String plan = getVerboseExplain(sql);
+         assertContains(plan, "  Global Dict Exprs:\n" +
+-                "    36: DictDefine(35: c_user, [upper(<place-holder>)])\n" +
+-                "    37: DictDefine(35: c_user, [<place-holder>])\n" +
++                "    37: DictDefine(35: c_user, [upper(<place-holder>)])\n" +
++                "    38: DictDefine(35: c_user, [<place-holder>])\n" +
+                 "\n" +
+-                "  10:Decode\n" +
+-                "  |  <dict id 36> : <string id 34>\n" +
++                "  11:Decode\n" +
++                "  |  <dict id 37> : <string id 34>\n" +
+                 "  |  cardinality: 1\n" +
+                 "  |  \n" +
+-                "  9:Project\n" +
++                "  10:Project\n" +
+                 "  |  output columns:\n" +
+-                "  |  36 <-> DictDefine([37: c_user, INT, true], [upper[(<place-holder>); args: VARCHAR; result: " +
++                "  |  37 <-> DictDefine([38: c_user, INT, true], [upper[(<place-holder>); args: VARCHAR; result: " +
+                 "VARCHAR; args nullable: true; result nullable: true]])\n" +
+                 "  |  cardinality: 1", plan);
+     }
+@@ -3639,4 +3639,54 @@ WITH T1 AS ( SELECT C_USER, C_DEPT FROM low_card_t1) [MATERIALIZED]
+                 "  |  predicates: DictDecode(16: c_user, [<place-holder> = 'str'])\n" +
+                 "  |  cardinality: 1", plan);
+     }
++
++    // A CTE whose consumers are self-joined with a shuffle join on its string columns (TPC-DS Q47/Q57 shape):
++    // the shuffle join decodes the consumer columns, but that must not stop the CTE producer from keeping the
++    // columns dict-encoded through its aggregate and analytic functions.
++    @Test
++    public void testCTEConsumerShuffleJoinKeepsProducerEncoded() throws Exception {
++        String sql = """
++                WITH v1 AS (
++                  SELECT c_dept, c_user, d_date, sum(cpc) s,
++                    avg(sum(cpc)) OVER (PARTITION BY c_dept, c_user) avg_s,
++                    rank() OVER (PARTITION BY c_dept, c_user ORDER BY d_date) rn
++                  FROM low_card_t1
++                  GROUP BY c_dept, c_user, d_date
++                )
++                SELECT /*+ SET_VAR(cbo_cte_reuse=true, cbo_cte_reuse_rate_v2=0) */
++                  v1.c_dept, v1.c_user, v1.s, v2.s, v3.s
++                FROM v1 JOIN [shuffle] v1 v2
++                  ON v1.c_dept = v2.c_dept AND v1.c_user = v2.c_user AND v1.rn = v2.rn + 1
++                JOIN [shuffle] v1 v3
++                  ON v1.c_dept = v3.c_dept AND v1.c_user = v3.c_user AND v1.rn = v3.rn - 1
++                ORDER BY v1.c_dept, v1.c_user
++                LIMIT 100
++                """;
++        String plan = getFragmentPlan(sql);
++        assertContains(plan, "  6:Decode\n" +
++                "  |  <dict id 59> : <string id 2>\n" +
++                "  |  <dict id 60> : <string id 3>\n" +
++                "  |  \n" +
++                "  5:Project");
++        assertContains(plan, "  3:ANALYTIC\n" +
++                "  |  functions: [, rank(), ]\n" +
++                "  |  partition by: 60: c_dept, 59: c_user");
++        assertContains(plan, "  |  analytic partition by: 60: c_dept, 59: c_user");
++        assertContains(plan, "  |  group by: 60: c_dept, 59: c_user, 1: d_date");
++    }
++
++    // A CTE consumer column that is decoded at the CTE produce must not leave the other UNION ALL branch, whose
++    // dictionary was merged with the producer column, dict-encoded.
++    @Test
++    public void testCTEProduceDecodeWithUnionMergedDict() throws Exception {
++        String sql = """
++                WITH v AS (SELECT S_ADDRESS FROM supplier GROUP BY S_ADDRESS)
++                SELECT /*+ SET_VAR(cbo_cte_reuse=true, cbo_cte_reuse_rate_v2=0) */ u.S_ADDRESS
++                FROM (SELECT S_ADDRESS FROM v UNION ALL SELECT S_ADDRESS FROM supplier) u
++                JOIN [shuffle] v b ON u.S_ADDRESS = b.S_ADDRESS
++                """;
++        // plan validation rejects a UNION whose branches disagree on the column type
++        getVerboseExplain(sql);
++        getThriftPlan(sql);
++    }
+ }
+```
+
+**File**: `test/sql/test_iceberg/R/test_iceberg_row_id_multi_row_group` (modified, +3/-3)
+```diff
+@@ -58,13 +58,13 @@ select id, _row_id from rowid_multi_rg where id in (0, 99, 100, 101, 1499, 1500,
+ 1600	1600
+ 2999	2999
+ -- !result
++drop table rowid_multi_rg force;
++-- result:
++-- !result
+ shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
+ -- result:
+ 0
+ 
+--- !result
+-drop table rowid_multi_rg force;
+--- result:
+ -- !result
+ set catalog default_catalog;
+ -- result:
+```
+
+**File**: `test/sql/test_iceberg/R/test_iceberg_shredding_variant_query` (modified, +5/-5)
+```diff
+@@ -345,17 +345,17 @@ WHERE city IN ('city_1', 'city_3')
+ ORDER BY id;
+ -- result:
+ 1003	city_3	130
+--- !result
+-shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
+--- result:
+-0
+-
+ -- !result
+ drop table test_shredding_variant force;
+ -- result:
+ -- !result
+ drop table test_noshredding_variant force;
+ -- result:
++-- !result
++shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
++-- result:
++0
++
+ -- !result
+ set catalog default_catalog;
+ -- result:
+```
+
+**File**: `test/sql/test_iceberg/R/test_iceberg_variant_virtual_column_rewrite` (modified, +3/-3)
+```diff
+@@ -375,13 +375,13 @@ order by updated_at;
+ 2024-01-01 03:00:00
+ 2024-01-01 04:00:00
+ -- !result
++drop table test_variant_virtual_column force;
++-- result:
++-- !result
+ shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_variant_virtual_column_rewrite/${uuid0}/ > /dev/null
+ -- result:
+ 0
+ 
+--- !result
+-drop table test_variant_virtual_column force;
+--- result:
+ -- !result
+ set catalog default_catalog;
+ -- result:
+```
+
+**File**: `test/sql/test_iceberg/T/test_iceberg_row_id_multi_row_group` (modified, +3/-2)
+```diff
+@@ -36,8 +36,9 @@ set new_planner_optimize_timeout = 30000;
+ select count(*), count(distinct _row_id), min(_row_id), max(_row_id) from rowid_multi_rg;
+ select id, _row_id from rowid_multi_rg where id in (0, 99, 100, 101, 1499, 1500, 1599, 1600, 2999) order by id;
+ 
+-shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
+-
++-- Cleanup: drop the table before removing its storage. The hadoop catalog keeps the metadata under the
++-- warehouse, so a drop after the removal fails once the table is no longer cached in the FE.
+ drop table rowid_multi_rg force;
++shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
+ set catalog default_catalog;
+ drop catalog iceberg_rowid_${uuid0};
+```
+
+**File**: `test/sql/test_iceberg/T/test_iceberg_shredding_variant_query` (modified, +3/-3)
+```diff
+@@ -281,10 +281,10 @@ WHERE city IN ('city_1', 'city_3')
+   AND get_variant_int(data, '$.profile.metrics.views') > 115
+ ORDER BY id;
+ 
+--- Cleanup environment
+-shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
+-
++-- Cleanup: drop the tables before removing their storage. The hadoop catalog keeps the metadata under the
++-- warehouse, so a drop after the removal fails once the table is no longer cached in the FE.
+ drop table test_shredding_variant force;
+ drop table test_noshredding_variant force;
++shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
+ set catalog default_catalog;
+ drop catalog iceberg_shredding_test_${uuid0};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85565** (closed): Feature/78128 sse c 4.1.7 (@aleskanderl)
-- **PR #85564** (2026-12-03): [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (backport #85328) (@mergify[bot])
-- **PR #85563** (2026-12-03): [BugFix] Keep the first validation when the tablet sink resends a chunk after creating partitions (backport #85328) (@mergify[bot])
-- **PR #85559** (2026-12-03): [BugFix] Ignore loading tasks of a previous broker load attempt (backport #85133) (backport #85199) (@mergify[bot])
-- **PR #85558** (2026-12-03): [BugFix] Honor the timezone header in merge commit and parallel transaction stream loads (backport #85170) (backport #85191) (@mergify[bot])
-- **PR #85557** (2026-12-03): [BugFix] Grow page builder buffers with the page instead of reserving a full page up front (backport #85167) (backport #85194) (@mergify[bot])
+- **PR #85846** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
+- **PR #85845** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
+- **PR #85844** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
+- **PR #85840** (2026-12-04): [Enhancement] Count range-table INSERTs whose query the pre-split sampler cannot read (backport #85821) (@mergify[bot])
+- **PR #85839** (2026-12-04): [BugFix] Keep CTE producer columns dict-encoded when only a consumer column must be decoded (backport #85822) (@mergify[bot])
+- **PR #85838** (2026-12-04): [BugFix] Propagate tablet creation errors to FE (backport #85770) (@mergify[bot])
 
 ---
 
@@ -2423,43 +2473,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t
+## X. [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics w
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/compute_env/result/buffer_control_block.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b48618c9`: [BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes the type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ec2e9c9`: [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics with their locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/ArrayDistinctAfterAggRule.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/result/buffer_control_block.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                // The lookup above accepts a match reached through an implicit cast, so a non-null
-                // result does not mean array_agg_distinct actually supports this argument. JSON is
-                // implicitly castable to BOOLEAN, and BOOLEAN is the first entry of NUMERIC_TYPES, so a
-                // JSON argument resolves to array_agg_distinct(BOOLEAN) -> ARRAY<BOOLEAN>. Rewriting to
-                // that would leave the aggregation returning ARRAY<BOOLEAN> while the column ref it
-                // replaces still carries ARRAY<JSON>, which the plan validator rejects. Keep
-                // array_distinct(array_agg(x)) instead: it answers correctly for these types.
-                // Checked after the decimal rectification above, which is what aligns the return type
-                // for decimals.
-                if (!newFn.getReturnType().matchesType(oldFn.getReturnType())) {
-                    replaceMap.put(entry.getKey(), entry.getValue());
-                    continue;
-                }
+    // _query_statistics is read under _lock by get_batch / close / cancel on RPC and timer threads, so it is
+    // replaced under the same lock. The previous statistics are released after unlocking.
+        std::unique_lock<std::mutex> l(_lock);
+        _query_statistics.swap(statistics);
+        std::unique_lock<std::mutex> l(_lock);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        _query_statistics = std::move(statistics);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b48618c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ec2e9c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

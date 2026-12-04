@@ -1,95 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-AI6S",
-    "timestamp": "2026-12-03T06:55:37.876Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-O9IG",
-    "timestamp": "2026-12-03T07:06:19.816Z",
-    "repository": "medialab/xan",
-    "learningId": "learn-github-medialab-xan",
-    "contentHash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-0SDW",
-    "timestamp": "2026-12-03T07:16:04.148Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "c92814b84282a31fa9375fb30dee1eaf2384f23c56d959b70ec616f44847d36e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-0U9P",
-    "timestamp": "2026-12-03T07:16:06.589Z",
-    "repository": "miso-belica/jusText",
-    "learningId": "learn-github-miso-belica-justext",
-    "contentHash": "4aabbb1fb994f75ca15d6335f8082bd55e7e981a8934ae99a27932959c9e727b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-0WSZ",
-    "timestamp": "2026-12-03T07:16:09.875Z",
-    "repository": "wzh4869/AppPorts",
-    "learningId": "learn-github-wzh4869-appports",
-    "contentHash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-ESO9",
-    "timestamp": "2026-12-03T07:26:57.705Z",
-    "repository": "scrapinghub/dateparser",
-    "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "52973b9f6f080faa69cb4fcf4958171ea136f84c0de980885b7b676be3d4bc5b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-EU6I",
     "timestamp": "2026-12-03T07:26:59.658Z",
     "repository": "mikelikesdesign/SwiftUI-experiments",
@@ -7490,6 +7400,96 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WIMW",
+    "timestamp": "2026-12-04T19:08:15.320Z",
+    "repository": "RadixArk/DaisyRose-27B",
+    "learningId": "learn-huggingface-radixark-daisyrose-27b",
+    "contentHash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WKVF",
+    "timestamp": "2026-12-04T19:08:18.219Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WOXS",
+    "timestamp": "2026-12-04T19:08:23.488Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WQGQ",
+    "timestamp": "2026-12-04T19:08:25.466Z",
+    "repository": "stakater/Reloader",
+    "learningId": "learn-github-stakater-reloader",
+    "contentHash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WT53",
+    "timestamp": "2026-12-04T19:08:28.935Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WVAO",
+    "timestamp": "2026-12-04T19:08:31.728Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

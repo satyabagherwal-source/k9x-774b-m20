@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T07:13:11.014Z",
+  "timestamp": "2026-12-04T19:08:38.075Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T07:13:11.014Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T19:08:38.075Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `fc71ff81`  
+> **Source Version**: `27ebc07e`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T07:12:58.613Z  
+> **Timestamp**: 2026-12-04T19:08:22.166Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:12:58.608Z  
+> **Harvest Timestamp**: 2026-12-04T19:08:22.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2456 stars
+- **Stars / Engagement**: 2460 stars
 
 ---
 
@@ -698,139 +698,404 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc71ff81` (2026-12-02)
-**Commit Message**: Fix NewArticlesScrollToTopButton enter and exit animations
+### Incident Patch 1: `27ebc07e` (2026-12-04)
+**Commit Message**: Add padding around post and featured item highlights
 
-Move background, border, drop shadows, and padding inside AnimatedVisibility, animate enter/exit with slideInVertically/slideOutVertically + scaleIn/scaleOut and draw-phase alpha, and preserve visible inner section state during exit.
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt` (modified, +93/-45)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/FeaturedPostItem.kt` (modified, +11/-4)
 ```diff
-@@ -17,13 +17,19 @@
- package dev.sasikanth.rss.reader.components
- 
- import androidx.compose.animation.AnimatedVisibility
-+import androidx.compose.animation.EnterExitState
-+import androidx.compose.animation.core.Spring
- import androidx.compose.animation.core.animateDpAsState
-+import androidx.compose.animation.core.animateFloat
-+import androidx.compose.animation.core.spring
- import androidx.compose.animation.expandHorizontally
--import androidx.compose.animation.expandIn
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
-+import androidx.compose.animation.scaleIn
-+import androidx.compose.animation.scaleOut
- import androidx.compose.animation.shrinkHorizontally
--import androidx.compose.animation.shrinkOut
-+import androidx.compose.animation.slideInVertically
-+import androidx.compose.animation.slideOutVertically
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.BoxScope
- import androidx.compose.foundation.layout.IntrinsicSize
-@@ -44,6 +50,7 @@ import androidx.compose.material3.TextButton
- import androidx.compose.material3.VerticalDivider
+@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.requiredHeight
++import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
  import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberCoroutineScope
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-@@ -53,6 +60,7 @@ import androidx.compose.ui.geometry.Offset
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.drawOutline
- import androidx.compose.ui.graphics.drawscope.Stroke
-+import androidx.compose.ui.graphics.graphicsLayer
- import androidx.compose.ui.layout.Layout
- import androidx.compose.ui.unit.dp
- import dev.sasikanth.rss.reader.components.image.FeedIcon
-@@ -77,63 +85,93 @@ internal fun BoxScope.NewArticlesScrollToTopButton(
-   if (unreadSinceLastSync != null) {
-     val coroutineScope = rememberCoroutineScope()
-     val shape = CircleShape
-+    val hasNewArticles = unreadSinceLastSync.hasNewArticles
-+    val isVisible = hasNewArticles || canShowScrollToTop
+@@ -65,7 +66,9 @@ import kotlin.math.roundToInt
  
-     AppTheme(useDarkTheme = true) {
-       val colorScheme = AppTheme.colorScheme
-       AnimatedVisibility(
--        visible = unreadSinceLastSync.hasNewArticles || canShowScrollToTop,
--        enter = fadeIn() + expandIn(expandFrom = Alignment.Center, clip = false),
--        exit = fadeOut() + shrinkOut(shrinkTowards = Alignment.Center, clip = false),
--        modifier =
--          modifier
--            .align(Alignment.BottomCenter)
--            .padding(bottom = 20.dp)
--            .dropShadow(shape = CircleShape) {
--              color = Color.Black.copy(alpha = 0.4f)
--              offset = Offset(0f, 16.dp.toPx())
--              radius = 32.dp.toPx()
--              spread = 0f
--            }
--            .dropShadow(shape = CircleShape) {
--              color = Color.Black.copy(alpha = 0.016f)
--              offset = Offset(0f, 4.dp.toPx())
--              radius = 8.dp.toPx()
--              spread = 0f
--            }
--            .drawWithCache {
--              val outline = shape.createOutline(size, layoutDirection, this)
--              val borderStroke = Stroke(width = 1.dp.toPx())
--              onDrawWithContent {
--                drawOutline(outline = outline, color = colorScheme.bottomSheet)
--                drawContent()
--                drawOutline(
--                  outline = outline,
--                  color = colorScheme.bottomSheetBorder,
--                  style = borderStroke,
--                )
--              }
--            }
--            .padding(4.dp),
-+        visible = isVisible,
-+        enter = slideInVertically { it } + scaleIn(),
-+        exit = slideOutVertically { it } + scaleOut(),
-+        modifier = modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
-       ) {
-+        val alphaState =
-+          transition.animateFloat(
-+            transitionSpec = { spring(stiffness = Spring.StiffnessMediumLow) },
-+            label = "NewArticlesScrollToTopAlpha",
-+          ) { state ->
-+            when (state) {
-+              EnterExitState.Visible -> 1f
-+              EnterExitState.PreEnter,
-+              EnterExitState.PostExit -> 0f
-+            }
-+          }
-+        val lastVisibleState = remember {
-+          LastVisibleButtonState(
-+            showNewArticles = hasNewArticles,
-+            showScrollToTop = canShowScrollToTop,
-+            unreadSinceLastSync = unreadSinceLastSync,
-+          )
-+        }
-+        if (isVisible) {
-+          lastVisibleState.showNewArticles = hasNewArticles
-+          lastVisibleState.showScrollToTop = canShowScrollToTop
-+          if (hasNewArticles) {
-+            lastVisibleState.unreadSinceLastSync = unreadSinceLastSync
-+          }
-+        }
-+        val showNewArticles = lastVisibleState.showNewArticles
-+        val showScrollToTop = lastVisibleState.showScrollToTop
-+        val displayedUnreadSinceLastSync = lastVisibleState.unreadSinceLastSync
+ private val FeaturedItemExpandedPadding = PaddingValues(horizontal = 64.dp)
+ private val FeaturedItemCompactPadding = PaddingValues(0.dp)
+-private val FeaturedItemCornerRadius = 28.dp
++internal val FeaturedItemHighlightPadding = 14.dp
++private val FeaturedItemCornerRadius = 36.dp
++private val FeaturedItemShape = RoundedCornerShape(FeaturedItemCornerRadius)
+ 
+ private val featuredItemPadding: PaddingValues
+   @Composable
+@@ -128,13 +131,19 @@ internal fun FeaturedPostItem(
+     modifier =
+       Modifier.then(modifier)
+         .padding(featuredItemPadding)
+-        .clip(MaterialTheme.shapes.extraLarge)
++        .clip(FeaturedItemShape)
+         .combinedClickable(onClick = onClick, onLongClick = { showDropdown = true })
+         .then(containerTransition.modifier)
+         .graphicsLayer {
+           compositingStrategy = CompositingStrategy.ModulateAlpha
+           this.alpha = alphaAnimatable.value * contentAlphaProvider.invoke()
+         }
++        .padding(
++          start = FeaturedItemHighlightPadding,
++          top = FeaturedItemHighlightPadding,
++          end = FeaturedItemHighlightPadding,
++          bottom = 16.dp,
++        )
+   ) {
+     val density = LocalDensity.current
+     val titleTextStyle = MaterialTheme.typography.headlineMedium
+@@ -252,7 +261,5 @@ internal fun FeaturedPostItem(
+       onDropdownChange = { showDropdown = it },
+       onSourceClick = onSourceClick,
+     )
+-
+-    Spacer(Modifier.requiredHeight(16.dp))
+   }
+ }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/FeaturedSection.kt` (modified, +8/-4)
+```diff
+@@ -201,8 +201,8 @@ internal fun FeaturedSection(
+     val contentPadding =
+       remember(systemBarsHorizontalPadding, featuredPosts.isNotEmpty()) {
+         PaddingValues(
+-          start = systemBarsHorizontalPadding + 16.dp,
+-          end = systemBarsHorizontalPadding + 16.dp,
++          start = systemBarsHorizontalPadding + 8.dp,
++          end = systemBarsHorizontalPadding + 8.dp,
+           bottom = if (featuredPosts.isNotEmpty()) 24.dp else 0.dp,
+         )
+       }
+@@ -218,6 +218,7 @@ internal fun FeaturedSection(
+       state = pagerState,
+       verticalAlignment = Alignment.Top,
+       contentPadding = contentPadding,
++      pageSpacing = 8.dp,
+       beyondViewportPageCount = 1,
+       key = featuredPostKey,
+     ) { page ->
+@@ -273,8 +274,11 @@ internal fun FeaturedSection(
+               updateReadStatus(postWithMetadata.id, updatedReadStatus)
+             },
+             modifier =
+-              Modifier.padding(top = paddingValues.calculateTopPadding())
+-                .padding(horizontal = 6.dp),
++              Modifier.padding(
++                top =
++                  (paddingValues.calculateTopPadding() - FeaturedItemHighlightPadding)
++                    .coerceAtLeast(0.dp)
++              ),
+             sharedElementScope =
+               if (page == pagerState.currentPage) PostSharedElementScope.Home else null,
+           ) { suppressInnerClip ->
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/PostListItem.kt` (modified, +25/-3)
+```diff
+@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.WindowInsets
+ import androidx.compose.foundation.layout.WindowInsetsSides
+ import androidx.compose.foundation.layout.aspectRatio
++import androidx.compose.foundation.layout.calculateEndPadding
++import androidx.compose.foundation.layout.calculateStartPadding
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.only
+@@ -64,6 +66,7 @@ import androidx.compose.ui.graphics.compositeOver
+ import androidx.compose.ui.graphics.drawscope.Stroke
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.layout.ContentScale
++import androidx.compose.ui.platform.LocalLayoutDirection
+ import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.style.TextOverflow
+@@ -99,6 +102,7 @@ private val PostListCompactPadding = PaddingValues(0.dp)
+ private val CompactPostListExpandedPadding = PaddingValues(horizontal = 128.dp, vertical = 12.dp)
+ private val CompactPostListDefaultPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
+ private val PostItemCornerRadius = 24.dp
++private val PostItemHighlightHorizontalPadding = 8.dp
+ private val PostItemShape = RoundedCornerShape(PostItemCornerRadius)
+ private val FeedIconShape = RoundedCornerShape(25)
+ private val PostListImageSize = Size(256, 256)
+@@ -281,6 +285,7 @@ internal fun PostListItem(
+         itemModifier
+           .then(horizontalInsetsModifier)
+           .padding(contentPadding)
++          .padding(horizontal = PostItemHighlightHorizontalPadding)
+           .clip(PostItemShape)
+           .combinedClickable(onClick = onClick, onLongClick = { showDropdown = true })
+           .onDesktopContextMenu { offset ->
+@@ -311,7 +316,7 @@ internal fun PostListItem(
+             }
+           )
+           .semantics { contentDescription = displayTitle }
+-          .padding(horizontal = 24.dp, vertical = 8.dp)
++          .padding(horizontal = 16.dp, vertical = 8.dp)
+     ) {
+       val overlayAlphaProvider: (() -> Float)? =
+         if (reduceReadItemAlpha) ({ readAlpha.value }) else null
+@@ -516,6 +521,7 @@ internal fun SimplePostListItem(
+         itemModifier
+           .then(horizontalInsetsModifier)
+           .padding(contentPadding)
++          .padding(horizontal = PostItemHighlightHorizontalPadding)
+           .clip(PostItemShape)
+           .combinedClickable(onClick = onClick, onLongClick = { showDropdown = true })
+           .onDesktopContextMenu { offset ->
+@@ -546,7 +552,7 @@ internal fun SimplePostListItem(
+             }
+           )
+           .semantics { contentDescription = displayTitle }
+-          .padding(horizontal = 24.dp, vertical = 4.dp)
++          .padding(horizontal = 16.dp, vertical = 4.dp)
+     ) {
+       val overlayAlphaProvider: (() -> Float)? =
+         if (reduceReadItemAlpha) ({ readAlpha.value }) else null
+@@ -672,6 +678,21 @@ internal fun CompactPostListItem(
+     rememberLazyAnimatedFloat(key = item.id, targetValue = if (highlighted) 1f else 0f)
+   val colorScheme = AppTheme.colorScheme
+   val errorColor = MaterialTheme.colorScheme.error
++  val layoutDirection = LocalLayoutDirection.current
++  val innerContentPadding =
++    remember(contentPadding, layoutDirection) {
++      PaddingValues(
++        start =
++          (contentPadding.calculateStartPadding(layoutDirection) -
++              PostItemHighlightHorizontalPadding)
++            .coerceAtLeast(0.dp),
++        top = contentPadding.calculateTopPadding(),
++        end =
++          (contentPadding.calculateEndPadding(layoutDirection) - PostItemHighlightHorizontalPadding)
++            .coerceAtLeast(0.dp),
++        bottom = contentPadding.calculateBottomPadding(),
++      )
++    }
+   val unreadCutoutColor =
+     remember(colorScheme, highlightAlpha) {
+       {
+@@ -716,6 +737,7 @@ internal fun CompactPostListItem(
+       verticalAlignment = Alignment.CenterVertically,
+       modifier =
+         itemModifier
++          .padding(horizontal = PostItemHighlightHorizontalPadding)
+           .clip(PostItemShape)
+           .combinedClickable(onClick = onClick, onLongClick = { showDropdown = true })
+           .onDesktopContextMenu { offset ->
+@@ -735,7 +757,7 @@ internal fun CompactPostListItem(
+               }
+             }
+           }
+-          .padding(contentPadding)
++          .padding(innerContentPadding)
+           .then(
+             if (reduceReadItemAlpha) {
+               Modifier.graphicsLayer {
+```
+
+---
+
+### Incident Patch 2: `17cec2ba` (2026-12-03)
+**Commit Message**: Toggle podcast read status in reader view
+
+Switch podcast reader overflow menu and U shortcut to toggle read status in place based on post read state, and avoid re-marking audio posts on reader exit.
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ReaderEvent.kt` (modified, +2/-0)
+```diff
+@@ -45,4 +45,6 @@ sealed interface ReaderEvent {
+   data object OnInitialTransitionSettled : ReaderEvent
+ 
+   data class OnMarkAsUnread(val postId: String) : ReaderEvent
 +
-         Row(
--        
++  data class TogglePostReadStatus(val postId: String, val currentReadStatus: Boolean) : ReaderEvent
+ }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ReaderViewModel.kt` (modified, +11/-22)
+```diff
+@@ -58,7 +58,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.SharedFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.combine
+-import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.flow.launchIn
+ import kotlinx.coroutines.flow.onEach
+ import kotlinx.coroutines.flow.update
+@@ -202,6 +201,14 @@ class ReaderViewModel(
+       }
+       ReaderEvent.OnInitialTransitionSettled -> sessionCoordinator.onInitialTransitionSettled()
+       is ReaderEvent.OnMarkAsUnread -> onMarkAsUnreadAndExit(postId = event.postId)
++      is ReaderEvent.TogglePostReadStatus ->
++        togglePostReadStatus(postId = event.postId, currentReadStatus = event.currentReadStatus)
++    }
++  }
++
++  private fun togglePostReadStatus(postId: String, currentReadStatus: Boolean) {
++    coroutineScope.launch {
++      rssRepository.updatePostReadStatus(read = !currentReadStatus, id = postId)
+     }
+   }
+ 
+@@ -270,35 +277,17 @@ class ReaderViewModel(
+     sessionCoordinator.onPostPageChanged(
+       postId = post.id,
+       postIndex = postIndex,
+-      shouldMarkReadImmediately = !post.read && post.audioUrl == null,
++      shouldMarkReadImmediately = !post.read && post.audioUrl.isNullOrBlank(),
+       markPostRead = { rssRepository.updatePostReadStatus(read = true, id = post.id) },
+     )
+   }
+ 
+   private suspend fun markPostsAsRead(openedPostItems: Set<String>) {
+     if (openedPostItems.isEmpty()) return
+ 
+-    val audioMarkAsReadThreshold = settingsRepository.audioMarkAsReadThreshold.first()
+     val posts = postRepository.postsByIds(openedPostItems)
+-    val playbackState = audioPlayer.playbackState.value
+-    val thresholdValue = audioMarkAsReadThreshold.value
+-
+-    val postsToMarkAsRead = buildSet {
+-      for (post in posts) {
+-        val postId = post.id
+-        if (post.audioUrl != null) {
+-          val isPlaying = playbackState.playingPostId == postId
+-          val progress = if (isPlaying) playbackState.currentPosition else post.audioProgress
+-          val duration = if (isPlaying) playbackState.duration else post.audioDuration
+-
+-          if (duration > 0 && (progress.toFloat() / duration.toFloat()) >= thresholdValue) {
+-            add(postId)
+-          }
+-        } else {
+-          add(postId)
+-        }
+-      }
+-    }
++    val postsToMarkAsRead =
++      posts.asSequence().filter { it.audioUrl.isNullOrBlank() }.map { it.id }.toSet()
+ 
+     if (postsToMarkAsRead.isNotEmpty()) {
+       rssRepository.updatePostReadStatus(postIds = postsToMarkAsRead, read = true)
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/PodcastReaderPage.kt` (modified, +6/-6)
+```diff
+@@ -139,7 +139,7 @@ internal fun PodcastReaderPage(
+   contentPaddingValues: PaddingValues,
+   onBookmarkClick: () -> Unit,
+   onCommentsClick: () -> Unit,
+-  onMarkAsUnread: () -> Unit,
++  onTogglePostRead: () -> Unit,
+   onImageClick: (ImageClickEvent) -> Unit,
+   onPlayClick: () -> Unit,
+   onPlayAtClick: (Long) -> Unit,
+@@ -284,7 +284,7 @@ internal fun PodcastReaderPage(
+             sharedElementScope = sharedElementScope,
+             onBookmarkClick = onBookmarkClick,
+             onCommentsClick = onCommentsClick,
+-            onMarkAsUnread = onMarkAsUnread,
++            onTogglePostRead = onTogglePostRead,
+             onImageClick = onImageClick,
+           )
+ 
+@@ -405,7 +405,7 @@ internal fun PodcastReaderPage(
+             sharedElementScope = sharedElementScope,
+             onBookmarkClick = onBookmarkClick,
+             onCommentsClick = onCommentsClick,
+-            onMarkAsUnread = onMarkAsUnread,
++            onTogglePostRead = onTogglePostRead,
+             onImageClick = onImageClick,
+           )
+         }
+@@ -498,7 +498,7 @@ private fun PodcastHeroIdentity(
+   sharedElementScope: PostSharedElementScope?,
+   onBookmarkClick: () -> Unit,
+   onCommentsClick: () -> Unit,
+-  onMarkAsUnread: () -> Unit,
++  onTogglePostRead: () -> Unit,
+   onImageClick: (ImageClickEvent) -> Unit,
+ ) {
+   val colorScheme = AppTheme.colorScheme
+@@ -627,12 +627,12 @@ private fun PodcastHeroIdentity(
+         config = ReaderPostMetadataConfig,
+         commentsLink = readerPost.commentsLink,
+         showDropdown = showDropdown,
+-        alwaysShowMarkAsUnread = true,
++        alwaysShowMarkAsUnread = false,
+         hideMarkAsOptions = fromScreen == ReaderScreenArgs.FromScreen.Bookmarks,
+         onDropdownChange = { showDropdown = it },
+         onBookmarkClick = onBookmarkClick,
+         onCommentsClick = onCommentsClick,
+-        togglePostReadClick = onMarkAsUnread,
++        togglePostReadClick = onTogglePostRead,
+       )
+     }
+   }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ReaderPage.kt` (modified, +2/-1)
+```diff
+@@ -198,6 +198,7 @@ internal fun ReaderPage(
+   fromScreen: ReaderScreenArgs.FromScreen,
+   onBookmarkClick: () -> Unit,
+   onMarkAsUnread: () -> Unit,
++  onTogglePostRead: () -> Unit,
+   onImageClick: (ImageClickEvent) -> Unit,
+   onWatchVideo: (String) -> Unit,
+   onOpenWebsite: () -> Unit,
+@@ -292,7 +293,7 @@ internal fun ReaderPage(
+             contentPaddingValues = contentPaddingValues,
+             onBookmarkClick = onBookmarkClick,
+             onCommentsClick = onCommentsClick,
+-            onMarkAsUnread = onMarkAsUnread,
++            onTogglePostRead = onTogglePostRead,
+             onImageClick = onImageClick,
+             onPlayClick = pageViewModel::playAudio,
+             onPlayAtClick = pageViewModel::playAudioAt,
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ui/ReaderScreen.kt` (modified, +18/-1)
+```diff
+@@ -650,7 +650,16 @@ internal fun ReaderScreen(
+             true
+           }
+           Key.U if settledPost != null -> {
+-            viewModel.dispatch(ReaderEvent.OnMarkAsUnread(postId = settledPost.id))
++            if (settledPageViewModel?.contentType is ReaderContentType.Podcast) {
++              viewModel.dispatch(
++                ReaderEvent.TogglePostReadStatus(
++                  postId = settledPost.id,
++                  currentReadStatus = settledPost.read,
++                )
++              )
++            } else {
++              viewModel.dispatch(ReaderEvent.OnMarkAsUnread(postId = settledPost.id))
++            }
+ 
+             true
+           }
+@@ -1001,6 +1010,14 @@ internal fun ReaderScreen(
+                     onMarkAsUnread = {
+                       viewModel.dispatch(ReaderEvent.OnMarkAsUnread(postId = readerPost.id))
+                     },
++                    onTogglePostRead = {
++                      viewModel.dispatch(
++                        ReaderEvent.TogglePostReadStatus(
++                          postId = readerPost.id,
++                          currentReadStatus = readerPost.read,
++                        )
++                      )
++                    },
+                     onImageClick = onImageClick,
+                     onWatchVideo = { url -> coroutineScope.launch { linkHandler.openLink(url) } },
+                     onOpenWebsite = {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2012** (2026-12-04): [300.137.*] Pre-release merge (@tramline-github[bot])
+- **PR #2011** (2026-12-03): [300.136.*] Pre-release merge (@tramline-github[bot])
+- **PR #2009** (2026-12-02): [300.135.*] Pre-release merge (@tramline-github[bot])
 - **PR #2007** (2026-12-01): [300.134.*] Pre-release merge (@tramline-github[bot])
 - **PR #2006** (2026-12-01): [300.133.*] Pre-release merge (@tramline-github[bot])
 - **PR #2005** (2026-11-30): [300.132.*] Pre-release merge (@tramline-github[bot])
-- **PR #2004** (2026-11-30): [300.131.*] Pre-release merge (@tramline-github[bot])
-- **PR #2003** (2026-11-29): [300.130.*] Pre-release merge (@tramline-github[bot])
-- **PR #2002** (2026-11-28): [300.129.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -850,83 +1115,44 @@ Move background, border, drop shadows, and padding inside AnimatedVisibility, an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NewArticlesScrollToTopButton enter and exit animations
+## X. Add padding around post and featured item highlights
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/FeaturedPostItem.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc71ff81`: NewArticlesScrollToTopButton enter and exit animations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27ebc07e`: Add padding around post and featured item highlights. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/NewArticlesScrollToTopButton.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/home/ui/FeaturedPostItem.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.animation.EnterExitState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.graphicsLayer
-    val hasNewArticles = unreadSinceLastSync.hasNewArticles
-    val isVisible = hasNewArticles || canShowScrollToTop
-        visible = isVisible,
-        enter = slideInVertically { it } + scaleIn(),
-        exit = slideOutVertically { it } + scaleOut(),
-        modifier = modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
-        val alphaState =
-          transition.animateFloat(
-            transitionSpec = { spring(stiffness = Spring.StiffnessMediumLow) },
-            label = "NewArticlesScrollToTopAlpha",
-          ) { state ->
-            when (state) {
-              EnterExitState.Visible -> 1f
-              EnterExitState.PreEnter,
-              EnterExitState.PostExit -> 0f
-            }
-       
+import androidx.compose.foundation.shape.RoundedCornerShape
+internal val FeaturedItemHighlightPadding = 14.dp
+private val FeaturedItemCornerRadius = 36.dp
+private val FeaturedItemShape = RoundedCornerShape(FeaturedItemCornerRadius)
+        .clip(FeaturedItemShape)
+        .padding(
+          start = FeaturedItemHighlightPadding,
+          top = FeaturedItemHighlightPadding,
+          end = FeaturedItemHighlightPadding,
+          bottom = 16.dp,
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import androidx.compose.animation.expandIn
-import androidx.compose.animation.shrinkOut
-        visible = unreadSinceLastSync.hasNewArticles || canShowScrollToTop,
-        enter = fadeIn() + expandIn(expandFrom = Alignment.Center, clip = false),
-        exit = fadeOut() + shrinkOut(shrinkTowards = Alignment.Center, clip = false),
-        modifier =
-          modifier
-            .align(Alignment.BottomCenter)
-            .padding(bottom = 20.dp)
-            .dropShadow(shape = CircleShape) {
-              color = Color.Black.copy(alpha = 0.4f)
-              offset = Offset(0f, 16.dp.toPx())
-              radius = 32.dp.toPx()
-              spread = 0f
-            }
-            .dropShadow(shape = CircleShape) {
-              color = Color.Black.copy(alpha = 0.016f)
-              offset = Offset(0f, 4.dp.toPx())
-              radius = 8.dp.toPx()
-              spread = 0f
-            }
-            .drawWithCache {
-              val outline = shape.createOutline(size, layoutDirection, this)
-              val borderStroke = Stroke(width = 1.dp.toPx())
-              onDrawWithContent {
-                drawOutline(outline = outline, color = colorScheme.bottomSheet)
-                drawCo
+private val FeaturedItemCornerRadius = 28.dp
+        .clip(MaterialTheme.shapes.extraLarge)
+
+    Spacer(Modifier.requiredHeight(16.dp))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc71ff81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27ebc07e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

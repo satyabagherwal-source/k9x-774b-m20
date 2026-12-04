@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T18:58:45.622Z",
+  "last_updated": "2026-12-04T19:08:38.661Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30477,
+  "total_items": 30485,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213781,8 +213781,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "90d96641",
-      "content_hash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
+      "source_version": "2b0b5654",
+      "content_hash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213945,6 +213945,11 @@
           "number": 12214,
           "title": "BooleanBlock::from_expanded_blocks sets degree",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12275,
+          "title": "finish migration of addition tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213952,7 +213957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T12:13:02.345Z",
+      "verified_at": "2026-12-04T19:08:28.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213994,10 +213999,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "90d96641",
-      "content_hash": "57e15a3f75be38ad4e987b04e12b045a4e37caedf97b5260bdd44538d35be709",
+      "source_version": "2b0b5654",
+      "content_hash": "7982dcc5c9aa11a0a5a32791bf3324a1110537d03f547f6e140c3e811f7b89f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T12:13:03.455Z"
+      "persisted_at": "2026-12-04T19:08:29.482Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214006,10 +214011,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "90d96641",
-      "content_hash": "6851f8b91bb4e36e1f2de03a41d0b4e2288e4e3ac8f461158f9dd8afbc195e11",
+      "source_version": "2b0b5654",
+      "content_hash": "33a66ef7e91d58b3a9588d4caf5d07041774430a285d7bacdd140c711db932e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:13:03.780Z"
+      "persisted_at": "2026-12-04T19:08:29.692Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -238755,8 +238760,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "f535755a",
-      "content_hash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
+      "source_version": "b5e6cc28",
+      "content_hash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -238814,6 +238819,11 @@
           "number": 11986,
           "title": "[ty] Build use-def maps for stub functions on demand",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12273,
+          "title": "[ty] Reuse narrowing constraints across short-circuit branches",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238821,7 +238831,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:59:34.589Z",
+      "verified_at": "2026-12-04T19:08:17.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238875,10 +238885,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "f535755a",
-      "content_hash": "8792b5ac18cb856748ca30fd00b1bccd5daa150ad68f0e265da05fe0a40896b5",
+      "source_version": "b5e6cc28",
+      "content_hash": "107621ffe4c002740fc621898551c799ecf20969226b139910ec76e3a9ff00dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:59:35.846Z"
+      "persisted_at": "2026-12-04T19:08:18.954Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -238993,9 +239003,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "d67b353416d56174000de47a31eec469f3a104d518f745a6b2602dec6ce6ee66",
+      "content_hash": "c54f62b2c945e67b2ab58f27f252734abda270144fee2fe7b5bc2a60a1da75c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:59:45.648Z"
+      "persisted_at": "2026-12-04T19:08:36.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -239174,8 +239184,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "0777e710",
-      "content_hash": "11e8bc2bfa9bc2afca754d65f3ea635273b81d46601db133a0fcd6afb52fecb9",
+      "source_version": "aee911d0",
+      "content_hash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -239278,6 +239288,11 @@
           "number": 12070,
           "title": "[BugFix] Do not rewrite array_distinct(array_agg(x)) when the overload changes t",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12276,
+          "title": "[BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239285,7 +239300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:26:57.452Z",
+      "verified_at": "2026-12-04T19:08:31.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239327,10 +239342,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "0777e710",
-      "content_hash": "c598792c866546c5b1ff965b406114a07fbacebb2957a2ab921225f933c7109d",
+      "source_version": "aee911d0",
+      "content_hash": "e17510719ce9a71c793cee88b8dfb2b6cc9fafada47f5093c8d8b7c2a658d9a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:26:58.200Z"
+      "persisted_at": "2026-12-04T19:08:32.242Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -239339,10 +239354,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "0777e710",
-      "content_hash": "13eab1cf8126479f13f9dc4a94e4d31d8ceab639bcf304bf86aac64c4ef4db19",
+      "source_version": "aee911d0",
+      "content_hash": "ea7a2b1714bcba2ccc8d8a0d8d61d8d81f93c08a440c34c8bbb1632bfe19f481",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:26:58.398Z"
+      "persisted_at": "2026-12-04T19:08:32.459Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -266050,10 +266065,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "f535755a",
-      "content_hash": "c8d59289456cc157dc4848030904d4bc766778506e58be14fcb282c1b55d949d",
+      "source_version": "b5e6cc28",
+      "content_hash": "ff4a68248b16d21dcf5167a784f4ed27c4259b634907017b71303e93a1bf6f10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:59:35.582Z"
+      "persisted_at": "2026-12-04T19:08:18.728Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -266063,9 +266078,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "e24299ee855b544ba67b1254c8ab217c7b5dea0ecdee3713a71620fe08afa958",
+      "content_hash": "6da7f2847da20cc219d48ca8378e62a840dc9447a53194ec0fda555782724737",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:59:45.397Z"
+      "persisted_at": "2026-12-04T19:08:36.657Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -268361,8 +268376,8 @@
       "slug": "stakater-reloader",
       "platform": "github",
       "source_url": "https://github.com/stakater/Reloader",
-      "source_version": "35ca482b",
-      "content_hash": "67ce5517893a540a17de99b33e245ed3a10324d5046b9549c112c2cf0303d00a",
+      "source_version": "83a6848c",
+      "content_hash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
       "dossier_path": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "promoted_rules": [
@@ -268385,6 +268400,11 @@
           "number": 10472,
           "title": "add \"We're hiring\" link to careers page",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12261,
+          "title": "add Oreon IT to ADOPTERS.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268392,7 +268412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T06:39:21.994Z",
+      "verified_at": "2026-12-04T19:08:25.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268446,10 +268466,10 @@
       "relative_path": "08_VERIFICATION/stakater-reloader-verification-protocol-empirical-defect-shield-for-stakater-rel.md",
       "title": "Verification Protocol: Empirical Defect Shield for stakater/Reloader",
       "repository": "stakater/Reloader",
-      "source_version": "35ca482b",
-      "content_hash": "b71a825dbdd7e2ec684b44cb3333e5a5dc3d199d1b431be9800199d75d8b0d3a",
+      "source_version": "83a6848c",
+      "content_hash": "6065d5152ea7e3301d0f0fbb5cbaff401ae68f7cce88c983e1f023ea6fc8575b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T06:39:22.777Z"
+      "persisted_at": "2026-12-04T19:08:26.171Z"
     },
     "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
@@ -287703,10 +287723,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stakater-reloader-architecture-intelligence-stakater-reloader-core-invariants.md",
       "title": "Architecture Intelligence: stakater/Reloader Core Invariants",
       "repository": "stakater/Reloader",
-      "source_version": "35ca482b",
-      "content_hash": "44ab90eff6a1725830f133416dd210bb6374cb595f9e8aea24f759f4153750a5",
+      "source_version": "83a6848c",
+      "content_hash": "e5168b30126a4f8ba1bc14f9ae0114c2ffa9d3555fd09b87788ba426bd88d47d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T06:39:22.601Z"
+      "persisted_at": "2026-12-04T19:08:25.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sensenova-sensenova-loop-9b-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sensenova-sensenova-loop-9b-learnings-core-in",
@@ -298221,8 +298241,8 @@
       "slug": "msasikanth-twine",
       "platform": "github",
       "source_url": "https://github.com/msasikanth/twine",
-      "source_version": "fc71ff81",
-      "content_hash": "2981b4a9ad3e908c83941752cc34e0d0f26a8719d957baf7ffaa7580984ba2e0",
+      "source_version": "27ebc07e",
+      "content_hash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
       "dossier_path": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "promoted_rules": [
@@ -298255,6 +298275,11 @@
           "number": 11729,
           "title": "NewArticlesScrollToTopButton enter and exit animations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12274,
+          "title": "Add padding around post and featured item highlights",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298262,7 +298287,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:12:59.600Z",
+      "verified_at": "2026-12-04T19:08:23.230Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298380,10 +298405,10 @@
       "relative_path": "08_VERIFICATION/msasikanth-twine-verification-protocol-empirical-defect-shield-for-msasikanth-tw.md",
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth/twine",
       "repository": "msasikanth/twine",
-      "source_version": "fc71ff81",
-      "content_hash": "a8851112312ee829564e0663ec50a69cf875893d7d8043d8b6e7f358bacb917c",
+      "source_version": "27ebc07e",
+      "content_hash": "bbdeabb6cf00ad8fbce8264f531a2e72c5f44c826641defd6a9d7ab534d20b02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:13:00.523Z"
+      "persisted_at": "2026-12-04T19:08:24.223Z"
     },
     "candidate_directive-dual-identity-token-index-disambiguation": {
       "item_id": "candidate_directive-dual-identity-token-index-disambiguation",
@@ -298465,9 +298490,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth-twine-learnings",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b0f9a90c1e955338305bbf02efa633ba70b352df119fd71a51e86246beb1a29",
+      "content_hash": "df3e66851fa2df42ac0077e947b4ff32e1d80518fd1d40d2f334760ef739f543",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:13:11.567Z"
+      "persisted_at": "2026-12-04T19:08:38.661Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -307068,7 +307093,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "a440c86ee656d3327b205d49815d76e2caf76b9e543f37627f3176dc250b9915",
+      "content_hash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
       "dossier_path": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "promoted_rules": [],
@@ -307077,7 +307102,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T04:45:17.733Z",
+      "verified_at": "2026-12-04T19:08:15.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307094,9 +307119,9 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "repository": "RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "7dd126ba9683e28b025b05c9e63ae8dbde527cde2d4ef5651c6a4ad09c11b160",
+      "content_hash": "a43e169681f55868a41bb811624bc62344c5a54d71e25a80cf9de65438e91be4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:45:18.268Z"
+      "persisted_at": "2026-12-04T19:08:15.576Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria",
@@ -307106,9 +307131,9 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "repository": "hf-radixark-daisyrose-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b3ee85a9feb42a4e32e690ae4894b56f60be75b49c51967ae3e9ccb4710e48b",
+      "content_hash": "a909aea4e31bd6c75b8b0c2531e5f9cf5a55cc599115e009ac8e6b43062582d9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:45:32.604Z"
+      "persisted_at": "2026-12-04T19:08:37.394Z"
     },
     "rule-9369": {
       "learning_id": "rule-9369",
@@ -352862,10 +352887,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "repository": "msasikanth/twine",
-      "source_version": "58f61d0f",
-      "content_hash": "5ce88fb7962baf83e282ea48b2bd10fe3cdec8180e280b5a34d02be67b37a3e4",
+      "source_version": "27ebc07e",
+      "content_hash": "072f9a4d5ace04f05bfe0fdfac1bd1e104e2dd7cd783f6b9a85ca403dd9d19a3",
       "domain_letter": "J",
-      "persisted_at": "2026-11-29T23:00:48.954Z"
+      "persisted_at": "2026-12-04T19:08:24.002Z"
     },
     "rule-10433": {
       "learning_id": "rule-10433",
@@ -352939,9 +352964,9 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "32e51411f333700b51bfe488ce5682c8370d7609d4f374667d1a8c8e18887bc6",
+      "content_hash": "ae4fde6b103a055090d10d5b3b64dde651da099254d8f62eb25a50d4bad32649",
       "domain_letter": "J",
-      "persisted_at": "2026-11-30T22:35:28.370Z"
+      "persisted_at": "2026-12-04T19:08:38.453Z"
     },
     "rule-10435": {
       "learning_id": "rule-10435",
@@ -421894,27 +421919,27 @@
       "learning_id": "rule-12261",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12261,
-      "title": "Add Oreon IT to ADOPTERS.md",
-      "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "85fd9255",
+      "title": "add Oreon IT to ADOPTERS.md",
+      "source_url": "https://github.com/stakater/Reloader",
+      "source_version": "83a6848c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T17:52:21.180Z"
+      "verified_at": "2026-12-04T19:08:25.200Z"
     },
     "candidate_directive-add-oreon-it-to-adopters-md": {
       "item_id": "candidate_directive-add-oreon-it-to-adopters-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6X2U-add-oreon-it-to-adopters-md.md",
-      "title": "Add Oreon IT to ADOPTERS.md",
-      "repository": "k3s-io/k3s",
-      "source_version": "85fd9255",
-      "content_hash": "5ae316f481f6d80571f43bb185471c746ef24b70d35631b0be56acae581b589c",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQO7-add-oreon-it-to-adopters-md.md",
+      "title": "add Oreon IT to ADOPTERS.md",
+      "repository": "stakater/Reloader",
+      "source_version": "83a6848c",
+      "content_hash": "506dffdb0af9306e8ed00bcb2e0814c2848bce1369837ab77d54da59f4bdd0eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:52:21.751Z"
+      "persisted_at": "2026-12-04T19:08:25.736Z"
     },
     "rule-12262": {
       "learning_id": "rule-12262",
@@ -422366,6 +422391,110 @@
       "content_hash": "dd61373c15b7e280846ab6646bd4be40ab7a14b23961f341804a173b93a77731",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T18:58:42.696Z"
+    },
+    "rule-12273": {
+      "learning_id": "rule-12273",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12273,
+      "title": "[ty] Reuse narrowing constraints across short-circuit branches",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "b5e6cc28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:08:17.955Z"
+    },
+    "candidate_directive-ty-reuse-narrowing-constraints-across-short-circuit-branches": {
+      "item_id": "candidate_directive-ty-reuse-narrowing-constraints-across-short-circuit-branches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WYWV-ty-reuse-narrowing-constraints-across-short-circuit-branches.md",
+      "title": "[ty] Reuse narrowing constraints across short-circuit branches",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8261eb1628bc5a43c1e32173e815d6f6d4cf994cb521c448aed4e963ad9c9092",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T19:08:36.419Z"
+    },
+    "rule-12274": {
+      "learning_id": "rule-12274",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12274,
+      "title": "Add padding around post and featured item highlights",
+      "source_url": "https://github.com/msasikanth/twine",
+      "source_version": "27ebc07e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:08:23.230Z"
+    },
+    "candidate_directive-add-padding-around-post-and-featured-item-highlights": {
+      "item_id": "candidate_directive-add-padding-around-post-and-featured-item-highlights",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X0AT-add-padding-around-post-and-featured-item-highlights.md",
+      "title": "Add padding around post and featured item highlights",
+      "repository": "msasikanth-twine-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5515a59dd647cf2ee8a7df37c1e067fa1b1bed8ac3cbbafe89a9fbc598401269",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-04T19:08:38.213Z"
+    },
+    "rule-12275": {
+      "learning_id": "rule-12275",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12275,
+      "title": "finish migration of addition tests",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "2b0b5654",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:08:28.662Z"
+    },
+    "candidate_directive-finish-migration-of-addition-tests": {
+      "item_id": "candidate_directive-finish-migration-of-addition-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTD5-finish-migration-of-addition-tests.md",
+      "title": "finish migration of addition tests",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "2b0b5654",
+      "content_hash": "0aa99e3fe6855a0bb281c855b88540a85ef7f02e1c110f98d94f007e2dc4b1f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T19:08:29.229Z"
+    },
+    "rule-12276": {
+      "learning_id": "rule-12276",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12276,
+      "title": "[BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics w",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "aee911d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:08:31.465Z"
+    },
+    "candidate_directive-bugfix-guard-the-result-statistics-of-buffercontrolblock-and-querystatistics-w": {
+      "item_id": "candidate_directive-bugfix-guard-the-result-statistics-of-buffercontrolblock-and-querystatistics-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVIN-bugfix-guard-the-result-statistics-of-buffercontrolblock-and-querystatistics-w.md",
+      "title": "[BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics w",
+      "repository": "StarRocks/starrocks",
+      "source_version": "aee911d0",
+      "content_hash": "6c6c920ced6e715a50ce3e581a9514f7463f8627c9d95a8aa81fff04adf48111",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T19:08:32.019Z"
     }
   },
   "ai-builder-brain": {

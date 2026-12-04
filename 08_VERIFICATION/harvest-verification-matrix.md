@@ -16115,3 +16115,9 @@
 | `CYCLE-20261204-JXPJ` | `2026-12-04T18:58:28.327Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`1fda472a...`) |
 | `CYCLE-20261204-JZZU` | `2026-12-04T18:58:31.290Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12271` | Yes (`111bdcb1...`) |
 | `CYCLE-20261204-K50J` | `2026-12-04T18:58:37.795Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12272` | Yes (`763ee992...`) |
+| `CYCLE-20261204-WIMW` | `2026-12-04T19:08:15.320Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | Yes (`09662fac...`) |
+| `CYCLE-20261204-WKVF` | `2026-12-04T19:08:18.219Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12273` | Yes (`585f044c...`) |
+| `CYCLE-20261204-WOXS` | `2026-12-04T19:08:23.488Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12274` | Yes (`d786e6c1...`) |
+| `CYCLE-20261204-WQGQ` | `2026-12-04T19:08:25.466Z` | `stakater/Reloader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12261` | Yes (`87e16f5a...`) |
+| `CYCLE-20261204-WT53` | `2026-12-04T19:08:28.935Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12275` | Yes (`8a4578a5...`) |
+| `CYCLE-20261204-WVAO` | `2026-12-04T19:08:31.728Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12276` | Yes (`10328133...`) |

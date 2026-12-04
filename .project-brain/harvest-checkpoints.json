@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T18:58:37.812Z",
+  "last_updated": "2026-12-04T19:08:31.742Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "d0ea8677e897eacdc4ecb29047d677708e9d68ea29b2dc13853d7dad115116d3",
-      "verified_at": "2026-12-04T12:13:02.768Z",
+      "content_hash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
+      "verified_at": "2026-12-04T19:08:28.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T12:13:02.768Z"
+      "last_updated": "2026-12-04T19:08:28.949Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "11e8bc2bfa9bc2afca754d65f3ea635273b81d46601db133a0fcd6afb52fecb9",
-      "verified_at": "2026-12-03T18:26:57.704Z",
+      "content_hash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
+      "verified_at": "2026-12-04T19:08:31.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:26:57.704Z"
+      "last_updated": "2026-12-04T19:08:31.741Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -9861,14 +9861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stakater-reloader",
-      "content_hash": "67ce5517893a540a17de99b33e245ed3a10324d5046b9549c112c2cf0303d00a",
-      "verified_at": "2026-11-25T06:39:22.217Z",
+      "content_hash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
+      "verified_at": "2026-12-04T19:08:25.479Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:39:22.217Z"
+      "last_updated": "2026-12-04T19:08:25.479Z"
     },
     "amir1376/ab-download-manager": {
       "repository": "amir1376/ab-download-manager",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "4ba884ba0360f6afb6844164c0e561aaf2184ae31b94440ffd793cfb962bd257",
-      "verified_at": "2026-12-03T11:59:34.966Z",
+      "content_hash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
+      "verified_at": "2026-12-04T19:08:18.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:59:34.966Z"
+      "last_updated": "2026-12-04T19:08:18.232Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "2981b4a9ad3e908c83941752cc34e0d0f26a8719d957baf7ffaa7580984ba2e0",
-      "verified_at": "2026-12-02T07:12:59.859Z",
+      "content_hash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
+      "verified_at": "2026-12-04T19:08:23.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:12:59.859Z"
+      "last_updated": "2026-12-04T19:08:23.501Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",
@@ -19536,14 +19536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-radixark-daisyrose-27b",
-      "content_hash": "a440c86ee656d3327b205d49815d76e2caf76b9e543f37627f3176dc250b9915",
-      "verified_at": "2026-11-27T04:45:18.040Z",
+      "content_hash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
+      "verified_at": "2026-12-04T19:08:15.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:45:18.040Z"
+      "last_updated": "2026-12-04T19:08:15.333Z"
     },
     "xevrion/hatchzip": {
       "repository": "xevrion/hatchzip",

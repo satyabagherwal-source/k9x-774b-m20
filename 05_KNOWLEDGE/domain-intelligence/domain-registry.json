@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T18:58:45.287Z",
+  "last_updated": "2026-12-04T19:08:38.453Z",
   "total_records": 3339,
   "domains": {
     "A": {
@@ -11188,8 +11188,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "57e15a3f75be38ad4e987b04e12b045a4e37caedf97b5260bdd44538d35be709",
-      "created_at": "2026-12-04T12:13:03.455Z"
+      "content_hash": "7982dcc5c9aa11a0a5a32791bf3324a1110537d03f547f6e140c3e811f7b89f9",
+      "created_at": "2026-12-04T19:08:29.482Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -17900,8 +17900,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "c598792c866546c5b1ff965b406114a07fbacebb2957a2ab921225f933c7109d",
-      "created_at": "2026-12-03T18:26:58.200Z"
+      "content_hash": "e17510719ce9a71c793cee88b8dfb2b6cc9fafada47f5093c8d8b7c2a658d9a4",
+      "created_at": "2026-12-04T19:08:32.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -25038,8 +25038,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "c8d59289456cc157dc4848030904d4bc766778506e58be14fcb282c1b55d949d",
-      "created_at": "2026-12-03T11:59:35.582Z"
+      "content_hash": "ff4a68248b16d21dcf5167a784f4ed27c4259b634907017b71303e93a1bf6f10",
+      "created_at": "2026-12-04T19:08:18.728Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25047,8 +25047,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "e24299ee855b544ba67b1254c8ab217c7b5dea0ecdee3713a71620fe08afa958",
-      "created_at": "2026-12-03T11:59:45.397Z"
+      "content_hash": "6da7f2847da20cc219d48ca8378e62a840dc9447a53194ec0fda555782724737",
+      "created_at": "2026-12-04T19:08:36.657Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -29382,8 +29382,8 @@
       "title": "Architecture Intelligence: stakater/Reloader Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stakater-reloader-architecture-intelligence-stakater-reloader-core-invariants.md",
       "repository": "stakater/Reloader",
-      "content_hash": "44ab90eff6a1725830f133416dd210bb6374cb595f9e8aea24f759f4153750a5",
-      "created_at": "2026-11-25T06:39:22.601Z"
+      "content_hash": "e5168b30126a4f8ba1bc14f9ae0114c2ffa9d3555fd09b87788ba426bd88d47d",
+      "created_at": "2026-12-04T19:08:25.960Z"
     },
     "DOM-D-66A27B84": {
       "record_id": "DOM-D-66A27B84",
@@ -34400,8 +34400,8 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-research-knowledge-intelligence-radixark-daisyrose-27b.md",
       "repository": "RadixArk/DaisyRose-27B",
-      "content_hash": "7dd126ba9683e28b025b05c9e63ae8dbde527cde2d4ef5651c6a4ad09c11b160",
-      "created_at": "2026-11-27T04:45:18.268Z"
+      "content_hash": "a43e169681f55868a41bb811624bc62344c5a54d71e25a80cf9de65438e91be4",
+      "created_at": "2026-12-04T19:08:15.576Z"
     },
     "DOM-D-14D059C0": {
       "record_id": "DOM-D-14D059C0",
@@ -34451,8 +34451,8 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-learnings-research-knowledge-intelligence-hf-radixark-.md",
       "repository": "hf-radixark-daisyrose-27b-learnings",
-      "content_hash": "7b3ee85a9feb42a4e32e690ae4894b56f60be75b49c51967ae3e9ccb4710e48b",
-      "created_at": "2026-11-27T04:45:32.604Z"
+      "content_hash": "a909aea4e31bd6c75b8b0c2531e5f9cf5a55cc599115e009ac8e6b43062582d9",
+      "created_at": "2026-12-04T19:08:37.394Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -44694,8 +44694,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "4d11db54773feb0ca5ac4fce7f292bc5e6fb595eb894e3f0fb7488ea3c4c4679",
-      "created_at": "2026-11-30T22:35:16.648Z"
+      "content_hash": "072f9a4d5ace04f05bfe0fdfac1bd1e104e2dd7cd783f6b9a85ca403dd9d19a3",
+      "created_at": "2026-12-04T19:08:24.002Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -44754,8 +44754,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "32e51411f333700b51bfe488ce5682c8370d7609d4f374667d1a8c8e18887bc6",
-      "created_at": "2026-11-30T22:35:28.370Z"
+      "content_hash": "ae4fde6b103a055090d10d5b3b64dde651da099254d8f62eb25a50d4bad32649",
+      "created_at": "2026-12-04T19:08:38.453Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",

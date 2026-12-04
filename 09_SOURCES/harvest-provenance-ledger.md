@@ -16148,3 +16148,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-04T18:58:28.332Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `f6b2faf8` | Multi-dimensional audit evidence | 2026-12-04T18:58:31.295Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `1a966bc4` | Multi-dimensional audit evidence | 2026-12-04T18:58:37.800Z |
+| `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-04T19:08:15.325Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `b5e6cc28` | Multi-dimensional audit evidence | 2026-12-04T19:08:18.223Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `27ebc07e` | Multi-dimensional audit evidence | 2026-12-04T19:08:23.493Z |
+| `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `83a6848c` | Multi-dimensional audit evidence | 2026-12-04T19:08:25.471Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `2b0b5654` | Multi-dimensional audit evidence | 2026-12-04T19:08:28.941Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `aee911d0` | Multi-dimensional audit evidence | 2026-12-04T19:08:31.733Z |
