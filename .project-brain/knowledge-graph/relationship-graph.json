@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T12:48:56.328Z",
+  "updated_at": "2026-12-04T13:22:25.561Z",
   "statistics": {
-    "total_nodes": 722,
-    "total_edges": 283,
+    "total_nodes": 723,
+    "total_edges": 284,
     "domain_distribution": {
       "D": 417,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 51,
       "L": 12,
       "G": 1,
-      "F": 40,
+      "F": 41,
       "B": 5,
       "E": 2,
       "I": 17,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 276,
+      "CONSTRAINED_BY_ARCHITECTURE": 277,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -16113,6 +16113,29 @@
       ],
       "created_at": "2026-12-04T12:48:56.328Z",
       "updated_at": "2026-12-04T12:48:56.328Z"
+    },
+    "DOM-F-76A6A9B7": {
+      "id": "DOM-F-76A6A9B7",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Bring admin UI's refined color scheme back to the auth UI.",
+      "summary": "Prevents defects observed in production commit `12ed10b9`: Bring admin UI's refined color scheme back to the auth UI.. Unvalidated execution -> When implementing operations in `crates/assets/js/bindings/src/ChangePasswordRequest.ts`, engineers MUST enforce rigorous boundary validatio",
+      "confidence": 0.79,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://trailbaseio-trailbase/trailbaseio-trailbase-learnings.md",
+        "source_version": "b818849a",
+        "observed_at": "2026-12-04T13:21:43.569Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (trailbaseio-trailbase)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-04T13:22:25.560Z",
+      "updated_at": "2026-12-04T13:22:25.560Z"
     }
   },
   "edges": [
@@ -18945,6 +18968,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-6D928793 [D] with Domain M",
       "created_at": "2026-12-04T06:36:09.798Z"
+    },
+    {
+      "id": "EDGE-A5B059E23E48",
+      "sourceId": "DOM-F-76A6A9B7",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-76A6A9B7 [F] with Domain G",
+      "created_at": "2026-12-04T13:22:25.561Z"
     }
   ]
 }

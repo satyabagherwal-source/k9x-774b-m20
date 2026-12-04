@@ -16040,3 +16040,6 @@
 | `CYCLE-20261204-Z7NM` | `2026-12-04T13:06:26.050Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`1c2aa22e...`) |
 | `CYCLE-20261204-ZGTY` | `2026-12-04T13:06:37.942Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12221` | Yes (`23b98de2...`) |
 | `CYCLE-20261204-ZJTT` | `2026-12-04T13:06:41.825Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12222` | Yes (`dc3954f8...`) |
+| `CYCLE-20261204-IL44` | `2026-12-04T13:21:29.956Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`ab4b8bc2...`) |
+| `CYCLE-20261204-IWSB` | `2026-12-04T13:21:45.083Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12223` | Yes (`71b5c1ec...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:22:25.564Z` | `trailbaseio-trailbase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-76A6A9B7` [Domain F] | Yes (`1b511ead...`) |

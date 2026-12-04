@@ -16073,3 +16073,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-04T13:06:26.055Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `f4e72ae5` | Multi-dimensional audit evidence | 2026-12-04T13:06:37.947Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `cf83ed2d` | Multi-dimensional audit evidence | 2026-12-04T13:06:41.831Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-04T13:21:29.961Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `b818849a` | Multi-dimensional audit evidence | 2026-12-04T13:21:45.088Z |
+| `learn-dom-f-76a6a9b7` | `project://trailbaseio-trailbase` | `b818849a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md` | 2026-12-04T13:22:25.564Z |

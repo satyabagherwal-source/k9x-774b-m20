@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T13:06:45.371Z",
-    "lastVerified": "2026-12-04T13:06:45.371Z",
+    "lastChecked": "2026-12-04T13:21:48.907Z",
+    "lastVerified": "2026-12-04T13:21:48.907Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T12:13:02.685Z",
+    "lastChecked": "2026-12-04T13:21:41.103Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T12:13:02.685Z"
+    "lastVerified": "2026-12-04T13:21:41.103Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2024,8 +2024,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:45:12.354Z",
-    "lastVerified": "2026-12-04T05:45:12.354Z",
+    "lastChecked": "2026-12-04T13:21:36.214Z",
+    "lastVerified": "2026-12-04T13:21:36.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -4306,12 +4306,12 @@
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T14:10:20.077Z",
-    "lastVerified": "2026-12-03T14:10:20.077Z",
+    "lastChecked": "2026-12-04T13:21:43.564Z",
+    "lastVerified": "2026-12-04T13:21:43.564Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
-    "contentHash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
+    "contentHash": "71b5c1ec4877843faa60c403903d9185c6bf3c3956f8ff93b8965ba8939dc9ca",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -5796,12 +5796,12 @@
     "lastVerified": "2026-12-04T07:49:57.882Z"
   },
   "checkmarx-kics": {
-    "name": "Checkmarx/kics",
+    "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
     "sourceType": "github",
     "technology": "Open Policy Agent",
-    "lastChecked": "2026-12-03T15:36:02.105Z",
-    "lastVerified": "2026-12-03T15:36:02.105Z",
+    "lastChecked": "2026-12-04T13:21:33.804Z",
+    "lastVerified": "2026-12-04T13:21:33.804Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-checkmarx-kics",
@@ -5810,7 +5810,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "021a21ff"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -6687,9 +6688,9 @@
   "onejs-one": {
     "name": "one",
     "officialUrl": "https://github.com/onejs/one",
-    "lastChecked": "2026-12-02T03:34:42.222Z",
+    "lastChecked": "2026-12-04T13:21:31.248Z",
     "revisionIdentifier": "5fdd2055",
-    "lastVerified": "2026-12-02T03:34:42.222Z"
+    "lastVerified": "2026-12-04T13:21:31.248Z"
   },
   "opentofu-opentofu": {
     "name": "opentofu/opentofu",
@@ -7131,12 +7132,12 @@
     "revisionIdentifier": "d3c825a9"
   },
   "medialab-xan": {
-    "name": "medialab/xan",
+    "name": "xan",
     "officialUrl": "https://github.com/medialab/xan",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:06:18.125Z",
-    "lastVerified": "2026-12-03T07:06:18.125Z",
+    "lastChecked": "2026-12-04T13:21:26.124Z",
+    "lastVerified": "2026-12-04T13:21:26.124Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-medialab-xan",
@@ -7145,7 +7146,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ff61d3d4"
   },
   "hf-google-embeddinggemma-2": {
     "name": "google/embeddinggemma-2",
@@ -14159,6 +14161,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b",
     "contentHash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-conceptcountry-qwen-concept-27b": {
+    "name": "ConceptCountry/qwen-concept-27b",
+    "officialUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T13:21:29.037Z",
+    "lastVerified": "2026-12-04T13:21:29.037Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

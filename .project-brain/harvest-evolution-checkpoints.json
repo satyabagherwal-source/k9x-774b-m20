@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:06:48.846Z",
+  "last_updated": "2026-12-04T13:22:28.935Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T11:53:09.784Z",
+      "processed_at": "2026-12-04T13:22:27.417Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -528,9 +528,9 @@
       "staged_for_review": 1
     },
     "trailbaseio-trailbase-learnings.md": {
-      "processed_at": "2026-11-27T20:10:09.746Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-04T13:22:25.565Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "scrapy-scrapy-learnings.md": {
       "processed_at": "2026-12-03T00:18:24.497Z",
@@ -2803,7 +2803,7 @@
       "staged_for_review": 1
     },
     "hf-conceptcountry-qwen-concept-27b-learnings.md": {
-      "processed_at": "2026-11-29T18:30:23.851Z",
+      "processed_at": "2026-12-04T13:21:49.110Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7641,
-  "total_canonical_promoted": 718,
-  "total_staged_for_review": 5762
+  "total_dossiers_evaluated": 7644,
+  "total_canonical_promoted": 719,
+  "total_staged_for_review": 5763
 }

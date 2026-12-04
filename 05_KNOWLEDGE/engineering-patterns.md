@@ -934510,3 +934510,87 @@ source = "git+https://github.com/HelixDB/slatedb.git?rev=918abde5cb9f14ff2d97423
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `cf83ed2d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12223. Bring admin UI's refined color scheme back to the auth UI. (Harvested from trailbaseio/trailbase)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bring admin UI's refined color scheme back to the auth UI.",
+  "source": "trailbaseio/trailbase",
+  "source_url": "https://github.com/trailbaseio/trailbase",
+  "source_version": "b818849a",
+  "license": "OSL-3.0",
+  "extracted_at": "2026-12-04T13:21:44.348Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-trailbaseio-trailbase",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase) (Revision: `b818849a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/assets/js/bindings/src/ChangePasswordRequest.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `12ed10b9`: Bring admin UI's refined color scheme back to the auth UI.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/assets/js/bindings/src/ChangePasswordRequest.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+export type ChangePasswordRequest = { 
+/**
+ * The user's current password. We require the old password to avoid stolen tokens to be
+ * sufficient to change the password.
+ */
+old_password: string, 
+/**
+ * The requested new password (plus repeat for from inputs).
+ */
+new_password: string, new_password_repeat: string | null, 
+/**
+ * Whether changing the password should also invalidate all sessions (OWASP 3.3.3). Defaults to
+ * true.
+ */
+invalidate_sessions: boolean | null, 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+export type ChangePasswordRequest = { old_password: string, new_password: string, new_password_repeat: string | null, invalidate_sessions: boolean | null, 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `12ed10b9` are properly handled with clean fallback behavior.

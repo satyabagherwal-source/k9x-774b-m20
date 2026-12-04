@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:06:41.837Z",
-  "total_cycles_completed": 15196,
-  "total_learnings_persisted": 15196,
-  "total_rules_promoted": 13245,
+  "last_updated": "2026-12-04T13:21:45.095Z",
+  "total_cycles_completed": 15198,
+  "total_learnings_persisted": 15198,
+  "total_rules_promoted": 13246,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:11:35.647Z",
-      "repository": "RecursiveSI/flint-v1.1",
-      "learningId": "learn-huggingface-recursivesi-flint-v1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:11:38.245Z",
-      "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:11:46.222Z",
       "repository": "callstack/react-native-paper",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T13:06:41.837Z",
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:21:29.968Z",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:21:45.095Z",
+      "repository": "trailbaseio/trailbase",
+      "learningId": "learn-github-trailbaseio-trailbase",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T13:06:41.840Z",
+  "last_updated": "2026-12-04T13:21:45.099Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
-      "verified_at": "2026-12-03T14:10:21.069Z",
+      "content_hash": "71b5c1ec4877843faa60c403903d9185c6bf3c3956f8ff93b8965ba8939dc9ca",
+      "verified_at": "2026-12-04T13:21:45.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:10:21.069Z"
+      "last_updated": "2026-12-04T13:21:45.098Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -18981,14 +18981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "content_hash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
-      "verified_at": "2026-11-29T18:30:09.487Z",
+      "content_hash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
+      "verified_at": "2026-12-04T13:21:29.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:30:09.487Z"
+      "last_updated": "2026-12-04T13:21:29.972Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B-NVFP4": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",

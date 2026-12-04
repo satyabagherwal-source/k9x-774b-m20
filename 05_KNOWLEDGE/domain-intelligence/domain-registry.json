@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T13:06:48.413Z",
-  "total_records": 3315,
+  "last_updated": "2026-12-04T13:22:28.354Z",
+  "total_records": 3316,
   "domains": {
     "A": {
       "total": 32,
@@ -1300,7 +1300,7 @@
       ]
     },
     "F": {
-      "total": 143,
+      "total": 144,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1444,7 +1444,8 @@
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
         "DOM-F-64AEA0A4",
         "DOM-F-D3B6077B",
-        "DOM-F-AC60EF3F"
+        "DOM-F-AC60EF3F",
+        "DOM-F-76A6A9B7"
       ]
     },
     "G": {
@@ -10048,8 +10049,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "08646f191e3c0178813196a666a1f3342137a1cf87d6a18dc08d2fb01017a13f",
-      "created_at": "2026-12-04T11:53:10.700Z"
+      "content_hash": "233760d0d77a0b99f5b509db9c9377b7fe42e3dbf7fa75ea78e7a1f74c4d2198",
+      "created_at": "2026-12-04T13:22:28.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19761,8 +19762,8 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-research-knowledge-intelligence-conceptcountr.md",
       "repository": "ConceptCountry/qwen-concept-27b",
-      "content_hash": "ba2d63a87a67041df0775896f76ff4dcb62c83129f661987fc3f273f7cda4c9b",
-      "created_at": "2026-11-29T18:30:09.725Z"
+      "content_hash": "619195a001d5a8b88bcf1f6db51349528801760fe0c443b2e679fedc6b24f324",
+      "created_at": "2026-12-04T13:21:30.298Z"
     },
     "DOM-E-5B37AC18": {
       "record_id": "DOM-E-5B37AC18",
@@ -19818,8 +19819,8 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
-      "content_hash": "f1f675484b5c5420acfad3fcc0cac5de460e1ef3f00850c222ecee257b48ac64",
-      "created_at": "2026-11-29T18:30:24.117Z"
+      "content_hash": "7774fdf2a7029ffaf42893614150c13d8b477b362021fc958b36af3c92f6b4d5",
+      "created_at": "2026-12-04T13:21:49.478Z"
     },
     "DOM-D-CE38AA18": {
       "record_id": "DOM-D-CE38AA18",
@@ -33173,8 +33174,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "49f228e3fb438bb6f466e7a042fdf252e8021d47951ccd75d109cea90c566cc3",
-      "created_at": "2026-12-03T14:10:21.574Z"
+      "content_hash": "2525a43540952bdf865f6ddfedced056a26d750e210025ecf91f76fa8f90f6fe",
+      "created_at": "2026-12-04T13:21:45.763Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
@@ -33224,8 +33225,8 @@
       "title": "Architecture Intelligence: trailbaseio-trailbase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-learnings-architecture-intelligence-trailbaseio-trailbase-.md",
       "repository": "trailbaseio-trailbase-learnings",
-      "content_hash": "1ab9f9e0e63781c2542cbba5b2166563fac0d676e3ca4ef7a8917992c3bee9da",
-      "created_at": "2026-11-27T20:10:10.426Z"
+      "content_hash": "385cfe982993d1a9366fae819e331ffd9f03385e851e2c923dc6acc1e35a695a",
+      "created_at": "2026-12-04T13:22:26.697Z"
     },
     "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants",
@@ -57183,6 +57184,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T12:48:56.296Z"
+    },
+    "DOM-F-76A6A9B7": {
+      "record_id": "DOM-F-76A6A9B7",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Bring admin UI's refined color scheme back to the auth UI.",
+      "content": "When implementing operations in `crates/assets/js/bindings/src/ChangePasswordRequest.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1b511ead2a8c82e996c9e3e1a5431468d4143f06b727358582969bcda2ef3ef1",
+      "summary": "Prevents defects observed in production commit `12ed10b9`: Bring admin UI's refined color scheme back to the auth UI.. Unvalidated execution -> When implementing operations in `crates/assets/js/bindings/src/ChangePasswordRequest.ts`, engineers MUST enforce rigorous boundary validatio",
+      "provenance": {
+        "source_uri": "project://trailbaseio-trailbase/trailbaseio-trailbase-learnings.md",
+        "source_version": "b818849a",
+        "observed_at": "2026-12-04T13:21:43.569Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (trailbaseio-trailbase)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of trailbaseio-trailbase"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.79,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T13:22:25.516Z"
     }
   }
 }

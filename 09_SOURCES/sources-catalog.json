@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "9fb6f7ab",
+    "sourceVersion": "b818849a",
     "license": "OSL-3.0",
-    "contentHash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
-    "lastHarvestedAt": "2026-12-03T14:10:21.061Z",
+    "contentHash": "71b5c1ec4877843faa60c403903d9185c6bf3c3956f8ff93b8965ba8939dc9ca",
+    "lastHarvestedAt": "2026-12-04T13:21:45.088Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {
@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
-    "lastHarvestedAt": "2026-11-29T18:30:09.478Z",
+    "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
+    "lastHarvestedAt": "2026-12-04T13:21:29.961Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {
