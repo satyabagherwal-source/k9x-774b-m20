@@ -4,17 +4,17 @@
 {
   "source_repository": "SimonSchubert/LinuxCommandLibrary",
   "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-  "source_version": "53f8709f",
+  "source_version": "960f7d19",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T23:57:15.898Z",
+  "timestamp": "2026-12-04T20:57:11.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-simonschubert-linuxcommandlibrary",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `53f8709f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T23:57:15.898Z`  
+> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `960f7d19`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:57:11.367Z`  
 > **Learning ID**: `learn-github-simonschubert-linuxcommandlibrary`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:57:14.957Z  
+> **Harvest Timestamp**: 2026-12-04T20:57:10.372Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 2M+ app downloads, 500k+ monthly website visitors, Linux basics, tips and formatted man pages
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2148 stars
+- **Stars / Engagement**: 2160 stars
 
 ---
 
@@ -1091,7 +1091,7 @@ object ContentFormatter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9eee110` (2026-11-28)
+### Incident Patch 1: `28f71be9` (2026-12-03)
 **Commit Message**: Auto-fix: lintFix and refresh Paparazzi screenshots [skip ci]
 
 

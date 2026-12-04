@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T20:40:23.997Z",
+  "last_updated": "2026-12-04T20:57:51.658Z",
   "total_verified_learnings": 9220,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30534,
+  "total_items": 30539,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240768,8 +240768,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "b4631394",
-      "content_hash": "de4f299097442ebd9ce121088c987d9b777a0130412107bac026151a45168d8a",
+      "source_version": "33480b97",
+      "content_hash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -240847,6 +240847,11 @@
           "number": 12002,
           "title": "[C++][Parquet] Restore a fast path for null-free dictionary-encoded BY",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12292,
+          "title": "[C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240854,7 +240859,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:07:08.177Z",
+      "verified_at": "2026-12-04T20:57:06.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240896,10 +240901,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "b4631394",
-      "content_hash": "ca9e9570cc6c8a993d6389eef1a5a189c4c96689e38ecfc9f5d219939fa05387",
+      "source_version": "33480b97",
+      "content_hash": "80847977e8067a7e91246977e3badcb75139f0a18519d6aba44e2767d74fa2d6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T13:07:08.941Z"
+      "persisted_at": "2026-12-04T20:57:07.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -240908,10 +240913,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "b4631394",
-      "content_hash": "3851b161e33db9cbd38f5435bad3e7ce3ce02b7399029ca635ae355113b6af2d",
+      "source_version": "33480b97",
+      "content_hash": "d10e50f18fc3e6c6f1cda2751e9c72dbbc5a2bad8947f069432e5a4eea5df579",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:07:09.138Z"
+      "persisted_at": "2026-12-04T20:57:07.609Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -241096,9 +241101,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "3eb0c7d6865011b3a9f5ffbd62f6c47dd94a803e7ac7e16922e4eec1a4a1556e",
+      "content_hash": "a2efcc674a661233d68b15f679dd4f84f960f485c2eafea7aad28a7e0461a9cb",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T13:07:26.707Z"
+      "persisted_at": "2026-12-04T20:57:18.261Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -241108,9 +241113,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bf521512b0c5e33c7c7427217994b630166d05a27aed83bd8d50ec58d1cc4a6",
+      "content_hash": "15fd753c33605e58299c9a7d31412957300f907ce5e01afd3fd267a25e4f96d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:07:26.909Z"
+      "persisted_at": "2026-12-04T20:57:18.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -253270,8 +253275,8 @@
       "slug": "simonschubert-linuxcommandlibrary",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-      "source_version": "53f8709f",
-      "content_hash": "4c8d85bcb634f1bf359d0c6c6bdb33e0595c1b1e34c4412d74d2c140963ed90a",
+      "source_version": "960f7d19",
+      "content_hash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "promoted_rules": [
@@ -253316,7 +253321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:57:15.365Z",
+      "verified_at": "2026-12-04T20:57:10.775Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308326,10 +308331,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "source_version": "53f8709f",
-      "content_hash": "8d381406975eefc65e1eee0571bb32d6ec4a42ce5aa7795e085c31dff7fe945c",
+      "source_version": "960f7d19",
+      "content_hash": "8df95304f29f46efa63360debaa25eb2266fc279edfb6f3d4e15ade2a611bce8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:57:15.901Z"
+      "persisted_at": "2026-12-04T20:57:11.371Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona",
@@ -308403,9 +308408,9 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a0d5996610771ba151fae6ff5889f8f6299710cbbf09e2dc250a2c31f4f6bfe",
+      "content_hash": "e1ffcd83f0210a76e2e0237ceaf493f7f5519606908b75794772cb257813e48a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:58:05.401Z"
+      "persisted_at": "2026-12-04T20:57:51.658Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist",
@@ -316490,7 +316495,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
       "source_version": "hf-microsoft-aion-1.0-instruct-2.3b",
-      "content_hash": "95e1047f0f91d51cb1b91157591d9dd6216a84a90eaa8766f4529281b89583b4",
+      "content_hash": "f828d869150beaffad266523f2612e7aefac632af01b2cfe7c0e014f75cf0192",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md",
       "promoted_rules": [],
@@ -316499,7 +316504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:12:50.063Z",
+      "verified_at": "2026-12-04T20:57:04.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316516,9 +316521,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Aion-1.0-Instruct-2.3B Core Invariants",
       "repository": "microsoft/Aion-1.0-Instruct-2.3B",
       "source_version": "hf-microsoft-aion-1.0-instruct-2.3b",
-      "content_hash": "7f788738d7554aecf2201a45e7e3265af87cb293cb6f30cdd468a248fa446fae",
+      "content_hash": "45228b19f49318bdafa1bfedd9cec6cb9e7de8464deff77f3ee36a0629df5720",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T23:12:50.636Z"
+      "persisted_at": "2026-12-04T20:57:05.594Z"
     },
     "rule-9575": {
       "learning_id": "rule-9575",
@@ -316578,9 +316583,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-aion-1.0-instruct-2.3b-learnings Core Invariants",
       "repository": "hf-microsoft-aion-1.0-instruct-2.3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "038b7794422d8c02f9243fc345037f04190e1d79a160345a22fe445e5e3ff54f",
+      "content_hash": "5148e1b48b62c8da9fc133e0d664c3b653aa2bfab5d4429dba18d3adafa8b1a3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T23:13:03.430Z"
+      "persisted_at": "2026-12-04T20:57:19.073Z"
     },
     "rule-9576": {
       "learning_id": "rule-9576",
@@ -326802,8 +326807,8 @@
       "slug": "kube-rs-kube",
       "platform": "github",
       "source_url": "https://github.com/kube-rs/kube",
-      "source_version": "d7ae199c",
-      "content_hash": "91911c98963c0f258891dfc078fe7ab62d6982d5335b3c583553382317f39b45",
+      "source_version": "ca441a45",
+      "content_hash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
       "dossier_path": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "promoted_rules": [
@@ -326851,6 +326856,11 @@
           "number": 12104,
           "title": "wake all readers waiting on a store's readiness",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12293,
+          "title": "close idle connections without further requests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326858,7 +326868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:11:48.551Z",
+      "verified_at": "2026-12-04T20:57:13.486Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326912,10 +326922,10 @@
       "relative_path": "08_VERIFICATION/kube-rs-kube-verification-protocol-empirical-defect-shield-for-kube-rs-kube.md",
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs/kube",
       "repository": "kube-rs/kube",
-      "source_version": "d7ae199c",
-      "content_hash": "f4c8ba62d84d6f81ea8c195b470a9dc6b0605100eef12a0739adfb0f24521044",
+      "source_version": "ca441a45",
+      "content_hash": "a514cdb37ed5e41fff9967613d32bc42581db1bba5be7553dd8f0af575d9b9a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:11:49.592Z"
+      "persisted_at": "2026-12-04T20:57:14.618Z"
     },
     "rule-9816": {
       "learning_id": "rule-9816",
@@ -346786,10 +346796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "repository": "kube-rs/kube",
-      "source_version": "d7ae199c",
-      "content_hash": "891e224ab2a0307bc88db5d56240b2cf1876f789fe986fc3462fe77bca713fe2",
+      "source_version": "ca441a45",
+      "content_hash": "e14b0d3381390703529c280f8f052b21318133bf8d0639f55a587cf732e3795b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:11:49.363Z"
+      "persisted_at": "2026-12-04T20:57:14.374Z"
     },
     "rule-10286": {
       "learning_id": "rule-10286",
@@ -423272,6 +423282,70 @@
       "content_hash": "becf850f805dddb2753981ce92c844a25276866514cf694bb40537092130d8c3",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T20:40:23.409Z"
+    },
+    "rule-12292": {
+      "learning_id": "rule-12292",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12292,
+      "title": "[C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "33480b97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T20:57:06.460Z"
+    },
+    "candidate_directive-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop": {
+      "item_id": "candidate_directive-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SIKI-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop.md",
+      "title": "[C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop",
+      "repository": "apache/arrow",
+      "source_version": "33480b97",
+      "content_hash": "b052e12a7a09973ac8db3da0f99018c038328bc5a4383eef0a01c89364755114",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T20:57:07.075Z"
+    },
+    "rule-12293": {
+      "learning_id": "rule-12293",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12293,
+      "title": "close idle connections without further requests",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "ca441a45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T20:57:13.486Z"
+    },
+    "candidate_directive-close-idle-connections-without-further-requests": {
+      "item_id": "candidate_directive-close-idle-connections-without-further-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SNZX-close-idle-connections-without-further-requests.md",
+      "title": "close idle connections without further requests",
+      "repository": "kube-rs/kube",
+      "source_version": "ca441a45",
+      "content_hash": "b31abc7da1143443cfb706fb972d9cb3b84b9fe4a2192961f1c8a2433e3f1fd1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T20:57:14.113Z"
+    },
+    "candidate_directive-gh-55939-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop": {
+      "item_id": "candidate_directive-gh-55939-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQZG-gh-55939-c-parquet-keep-chunk-rollover-out-of-the-byte_array-append-loop.md",
+      "title": "GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3af2f3e73df3ec53f3e7f04a5ddba394f7b04a5d1c7d3a221faeec5723f20cc0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T20:57:17.981Z"
     }
   },
   "ai-builder-brain": {

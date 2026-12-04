@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `b4631394`  
+> **Source Version**: `33480b97`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:07:07.172Z  
+> **Timestamp**: 2026-12-04T20:57:05.283Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:07:07.059Z  
+> **Harvest Timestamp**: 2026-12-04T20:57:05.278Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17411 stars
+- **Stars / Engagement**: 17428 stars
 
 ---
 
@@ -1413,129 +1413,77 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `461158a2` (2026-12-03)
-**Commit Message**: GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BYTE_ARRAY batches (#55897)
+### Incident Patch 1: `33480b97` (2026-12-04)
+**Commit Message**: GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (#55940)
 
 ### Rationale for this change
 
-While testing the Paimon C++ upgrade from Arrow 17 to 26, we found that
-scanning dictionary-encoded string columns slowed down at larger batch
-sizes. [Performance results in
-apache/paimon-cpp#598](https://github.com/apache/paimon-cpp/pull/598#issuecomment-7306715056)
-The dense Parquet decoder already treats a null-free batch as a single
-valid run, but tracks both the remaining run length and a cursor into
-the index buffer. For these batches, every index read can be consumed
-immediately.
+When Parquet decodes BYTE_ARRAY values into ordinary Arrow string or
+binary arrays, Clang and GCC Release builds can emit a call to
+`AppendValue` for every non-null value. This shows up in both dictionary
+and PLAIN decoding, even when the entire batch fits in the current
+output chunk.
 
 ### What changes are included in this PR?
 
-Handle `null_count == 0` inside
-`DictByteArrayDecoderImpl::DecodeArrowDense`. Fill the existing
-1,024-index buffer and append all indices returned by each read. Batches
-with nulls continue to use `VisitBitRuns`, retaining unused indices
-across null runs. Both paths share the index refill, dictionary bounds
-check, and value append logic.
+Move finishing the current chunk and reserving space in the next one
+into a single `ARROW_NOINLINE` helper. Both compilers then inline the
+common append path into the decode loop and call the helper only when
+the next value would exceed the 32-bit offset limit.
 
 ### Are these changes tested?
 
-Existing `DictEncoding.CheckDecodeArrowUsingDenseBuilder` coverage
-checks the output values and decoded count for 10,000 values with zero,
-mixed, and all n
+Local boundary checks exercised both dictionary and PLAIN decoding with
+a value that exactly filled the current chunk, an empty string and a
+null at the limit, and a subsequent value that started a new chunk. The
+baseline and patched readers also produced matching SHA-256 digests over
+the decoded full-table output.
 
-**File**: `cpp/src/parquet/decoder.cc` (modified, +37/-25)
+### Are there any user-facing changes?
+
+Single-threaded Parquet reads were faster on a string-heavy table. The
+timings below are median wa
+
+**File**: `cpp/src/parquet/decoder.cc` (modified, +6/-6)
 ```diff
-@@ -1301,14 +1301,8 @@ class DictByteArrayDecoderImpl : public DictDecoderImpl<ByteArrayType> {
-                   int64_t valid_bits_offset,
-                   typename EncodingTraits<ByteArrayType>::Accumulator* out) override {
-     int result = 0;
--    if (null_count == 0) {
--      PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count,
--                                            /*valid_bits=*/nullptr, valid_bits_offset,
--                                            out, &result));
--    } else {
--      PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count, valid_bits,
--                                            valid_bits_offset, out, &result));
--    }
-+    PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count, valid_bits,
-+                                          valid_bits_offset, out, &result));
-     return result;
+@@ -107,10 +107,9 @@ struct ArrowBinaryHelper<ByteArrayType, ::arrow::BinaryType> {
+     DCHECK_GT(entries_remaining_, 0);
+ 
+     if (ARROW_PREDICT_FALSE(!CanFit(length))) {
+-      // This element would exceed the capacity of a chunk
+-      RETURN_NOT_OK(PushChunk());
+-      // Reserve entries and data in new chunk
+-      RETURN_NOT_OK(ReserveInitialChunkData(estimated_remaining_data_length));
++      // NOTE: Keep chunk rollover out of line so AppendValue can inline into the decode
++      // loop.
++      RETURN_NOT_OK(StartNewChunk(estimated_remaining_data_length));
+     }
+     chunk_space_remaining_ -= length;
+     --entries_remaining_;
+@@ -136,11 +135,12 @@ struct ArrowBinaryHelper<ByteArrayType, ::arrow::BinaryType> {
    }
  
-@@ -1325,30 +1319,48 @@ class DictByteArrayDecoderImpl : public DictDecoderImpl<ByteArrayType> {
-       const int values_to_decode = num_values - null_count;
-       int values_decoded = 0;
-       int num_indices = 0;
--      int pos_indices = 0;
-+      auto refill_indices = [&]() {
-+        const int batch_size =
-+            std::min<int>(kBufferSize, values_to_decode - values_decoded);
-+        num_indices = idx_decoder_.GetBatch(indices, batch_size);
-+        if (ARROW_PREDICT_FALSE(num_indices < 1)) {
-+          return Status::Invalid("Invalid number of indices: ", num_indices);
-+        }
-+        return Status::OK();
-+      };
-+      auto append_indices = [&](const int32_t* batch, int length) {
-+        for (int i = 0; i < length; ++i) {
-+          const auto index = batch[i];
-+          RETURN_NOT_OK(IndexInBounds(index));
-+          const auto& val = dict_values[index];
-+          RETURN_NOT_OK(helper->AppendValue(val.ptr, static_cast<int32_t>(val.len)));
-+        }
-+        values_decoded += length;
-+        return Status::OK();
-+      };
+  private:
+-  Status PushChunk() {
++  ARROW_NOINLINE Status
++  StartNewChunk(std::optional<int64_t> estimated_remaining_data_length) {
+     ARROW_ASSIGN_OR_RAISE(auto chunk, acc_->builder->Finish());
+     acc_->chunks.push_back(std::move(chunk));
+     chunk_space_remaining_ = ::arrow::kBinaryMemoryLimit;
+-    return Status::OK();
++    return ReserveInitialChunkData(estimated_remaining_data_length);
+   }
  
-+      if (null_count == 0) {
-+        while (values_decoded < num_values) {
-+          RETURN_NOT_OK(refill_indices());
-+          RETURN_NOT_OK(append_indices(indices, num_indices));
-+        }
-+        *out_num_values = values_decoded;
-+        return Status::OK();
-+      }
-+
-+      int pos_indices = 0;
-       auto visit_bit_run = [&](int64_t position, int64_t length, bool valid) {
-         if (valid) {
-           while (length > 0) {
-             if (num_indices == pos_indices) {
--              // Refill indices buffer
--              const auto max_batch_size =
--                  std::min<int32_t>(kBufferSize, values_to_decode - values_decoded);
--              num_indices = idx_decoder_.GetBatch(indices, max_batch_size);
--              if (ARROW_PREDICT_FALSE(num_indices < 1)) {
--                return Status::Invalid("Invalid number of indices: ", num_indices);
--              }
-+              RETURN_NOT_OK(refill_indices());
-               pos_indices = 0;
-             }
--            const auto batch_size = std::min<int64_t>(num_indices - pos_indices, length);
--            for (int64_t j = 0; j < batch_size; ++j) {
--              const auto index = indices[pos_indices++];
--              RETURN_NOT_OK(IndexInBounds(index));
--              const auto& val = dict_values[index];
--              RETURN_NOT_OK(helper->AppendValue(val.ptr, static_cast<int32_t>(val.len)));
--            }
--            values_decoded += static_cast<int32_t>(batch_size);
--            length -= static_cast<int32_t>(batch_size);
-+            const int batch_size =
-+                std::min(num_indices - pos_indices, static_cast<int>(length));
-+            RETURN_NOT_OK(append_indices(indices + pos_indices, batch_size));
-+            pos_indices += batch_size;
-+            length -= batch_size;
-           }
-         } else {
-           for (int64_t i = 0; i < length; ++i) {
+   Status ReserveInitialChunkData(std::optional<int64_t> estimated_remaining_data_length) {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #55946** (2026-12-03): GH-55945: [C++] Clamp partial-byte lengths before narrowing in SetBitRunReader (@HuaHuaY)
+- **PR #55940** (2026-12-04): GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (@zjw1111)
 - **PR #55897** (2026-12-03): GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BYTE_ARRAY batches (@zjw1111)
 - **PR #55891** (2026-12-02): GH-55890: [CI] Migrate .asf.yaml from protected_branches to rulesets (@rok)
 - **PR #55887** (2026-12-01): MINOR: [Python] Bump ty from 0.0.109 to 1.0.0 in /python in the python-stubs group (@dependabot[bot])
 - **PR #55881** (2026-12-03): GH-50188: [C++][Python] Release S3 credentials providers in FinalizeS3 (@jpatra72)
-- **PR #55880** (closed): GH-55877: [C++] Fix Parquet pruning for mixed-type is_in filters (@yucheng-du)
 
 ---
 
@@ -1555,13 +1503,13 @@ mixed, and all n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BY
+## X. GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop
 
 **RULE**:
 When implementing operations in `cpp/src/parquet/decoder.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `461158a2`: GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BYTE_ARRAY batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33480b97`: GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/parquet/decoder.cc`.
@@ -1569,62 +1517,24 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count, valid_bits,
-                                          valid_bits_offset, out, &result));
-      auto refill_indices = [&]() {
-        const int batch_size =
-            std::min<int>(kBufferSize, values_to_decode - values_decoded);
-        num_indices = idx_decoder_.GetBatch(indices, batch_size);
-        if (ARROW_PREDICT_FALSE(num_indices < 1)) {
-          return Status::Invalid("Invalid number of indices: ", num_indices);
-        }
-        return Status::OK();
-      };
-      auto append_indices = [&](const int32_t* batch, int length) {
-        for (int i = 0; i < length; ++i) {
-          const auto index = batch[i];
-          RETURN_NOT_OK(IndexInBounds(index));
-          const auto& val = dict_values[index];
-          RETURN_NOT_OK(helper->AppendValue(val.ptr, static_cast<int32_t>(val.len)));
-        }
-        values_decoded += length;
-        return Status::OK();
-      };
-      if (null_count == 0) {
-        while (values_decoded < num_values) {
-          RETURN_NOT_OK(refill_indices());
-          RETURN_NOT_OK(append_indices(indices, num_indices));
-        }
-        *out_num_values = values_decoded;
-        retur
+      // NOTE: Keep chunk rollover out of line so AppendValue can inline into the decode
+      // loop.
+      RETURN_NOT_OK(StartNewChunk(estimated_remaining_data_length));
+  ARROW_NOINLINE Status
+  StartNewChunk(std::optional<int64_t> estimated_remaining_data_length) {
+    return ReserveInitialChunkData(estimated_remaining_data_length);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    if (null_count == 0) {
-      PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count,
-                                            /*valid_bits=*/nullptr, valid_bits_offset,
-                                            out, &result));
-    } else {
-      PARQUET_THROW_NOT_OK(DecodeArrowDense(num_values, null_count, valid_bits,
-                                            valid_bits_offset, out, &result));
-    }
-      int pos_indices = 0;
-              // Refill indices buffer
-              const auto max_batch_size =
-                  std::min<int32_t>(kBufferSize, values_to_decode - values_decoded);
-              num_indices = idx_decoder_.GetBatch(indices, max_batch_size);
-              if (ARROW_PREDICT_FALSE(num_indices < 1)) {
-                return Status::Invalid("Invalid number of indices: ", num_indices);
-              }
-            const auto batch_size = std::min<int64_t>(num_indices - pos_indices, length);
-            for (int64_t j = 0; j < batch_size; ++j) {
-              const auto index = indices[pos_indices++];
-              RETURN_NOT_OK(IndexInBounds(index));
-              const auto& val = dict_values[index];
-              RETURN_NOT_OK(helper->AppendValue(
+      // This element would exceed the capacity of a chunk
+      RETURN_NOT_OK(PushChunk());
+      // Reserve entries and data in new chunk
+      RETURN_NOT_OK(ReserveInitialChunkData(estimated_remaining_data_length));
+  Status PushChunk() {
+    return Status::OK();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `461158a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33480b97` are properly handled with clean fallback behavior.

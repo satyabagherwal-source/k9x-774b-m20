@@ -16150,3 +16150,8 @@
 | `CYCLE-20261204-5HBR` | `2026-12-04T20:39:12.375Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12291` | Yes (`b071f6fa...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:39:46.620Z` | `hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0B0F6B5F` [Domain D] | Yes (`269c5a11...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:40:22.103Z` | `hf-paddlepaddle-paddleocr-vl-1.8` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-30DE7831` [Domain D] | Yes (`ec33cd36...`) |
+| `CYCLE-20261204-SH71` | `2026-12-04T20:57:05.293Z` | `microsoft/Aion-1.0-Instruct-2.3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md` | Yes (`f828d869...`) |
+| `CYCLE-20261204-SIBZ` | `2026-12-04T20:57:06.767Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12292` | Yes (`b87a43cb...`) |
+| `CYCLE-20261204-SLNL` | `2026-12-04T20:57:11.073Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | Yes (`8caa8ff1...`) |
+| `CYCLE-20261204-SNRA` | `2026-12-04T20:57:13.798Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12293` | Yes (`fb8f9cb1...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:57:50.936Z` | `simonschubert-linuxcommandlibrary` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6C9D3464` [Domain D] | Yes (`f5ea3f21...`) |

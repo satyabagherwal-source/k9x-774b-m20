@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T20:40:22.100Z",
+  "updated_at": "2026-12-04T20:57:50.932Z",
   "statistics": {
-    "total_nodes": 734,
+    "total_nodes": 735,
     "total_edges": 285,
     "domain_distribution": {
-      "D": 424,
+      "D": 425,
       "M": 1,
       "H": 152,
       "J": 23,
@@ -16379,6 +16379,28 @@
       ],
       "created_at": "2026-12-04T20:40:22.100Z",
       "updated_at": "2026-12-04T20:40:22.100Z"
+    },
+    "DOM-D-6C9D3464": {
+      "id": "DOM-D-6C9D3464",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): SimonSchubert/LinuxCommandLibrary",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://simonschubert-linuxcommandlibrary/simonschubert-linuxcommandlibrary-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:57:19.322Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (simonschubert-linuxcommandlibrary)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T20:57:50.932Z",
+      "updated_at": "2026-12-04T20:57:50.932Z"
     }
   },
   "edges": [

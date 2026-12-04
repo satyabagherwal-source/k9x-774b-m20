@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T20:40:23.711Z",
-  "total_records": 3355,
+  "last_updated": "2026-12-04T20:57:51.658Z",
+  "total_records": 3356,
   "domains": {
     "A": {
       "total": 32,
@@ -94,7 +94,7 @@
       ]
     },
     "D": {
-      "total": 1213,
+      "total": 1214,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1308,7 +1308,8 @@
         "DOM-D-0B0F6B5F",
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
         "DOM-D-30DE7831",
-        "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-"
+        "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-",
+        "DOM-D-6C9D3464"
       ]
     },
     "E": {
@@ -18333,8 +18334,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "ca9e9570cc6c8a993d6389eef1a5a189c4c96689e38ecfc9f5d219939fa05387",
-      "created_at": "2026-12-03T13:07:08.941Z"
+      "content_hash": "80847977e8067a7e91246977e3badcb75139f0a18519d6aba44e2767d74fa2d6",
+      "created_at": "2026-12-04T20:57:07.359Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -18351,8 +18352,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "3eb0c7d6865011b3a9f5ffbd62f6c47dd94a803e7ac7e16922e4eec1a4a1556e",
-      "created_at": "2026-12-03T13:07:26.707Z"
+      "content_hash": "a2efcc674a661233d68b15f679dd4f84f960f485c2eafea7aad28a7e0461a9cb",
+      "created_at": "2026-12-04T20:57:18.261Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -34653,8 +34654,8 @@
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "content_hash": "8d381406975eefc65e1eee0571bb32d6ec4a42ce5aa7795e085c31dff7fe945c",
-      "created_at": "2026-11-29T23:57:15.901Z"
+      "content_hash": "8df95304f29f46efa63360debaa25eb2266fc279edfb6f3d4e15ade2a611bce8",
+      "created_at": "2026-12-04T20:57:11.371Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-",
@@ -34662,8 +34663,8 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-learnings-technical-construction-intelligence-.md",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
-      "content_hash": "1a0d5996610771ba151fae6ff5889f8f6299710cbbf09e2dc250a2c31f4f6bfe",
-      "created_at": "2026-11-29T23:58:05.401Z"
+      "content_hash": "e1ffcd83f0210a76e2e0237ceaf493f7f5519606908b75794772cb257813e48a",
+      "created_at": "2026-12-04T20:57:51.658Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-core-invariants",
@@ -37127,8 +37128,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Aion-1.0-Instruct-2.3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-aion-1-0-instruct-2-3b-research-knowledge-intelligence-microsoft-ai.md",
       "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-      "content_hash": "7f788738d7554aecf2201a45e7e3265af87cb293cb6f30cdd468a248fa446fae",
-      "created_at": "2026-11-27T23:12:50.636Z"
+      "content_hash": "45228b19f49318bdafa1bfedd9cec6cb9e7de8464deff77f3ee36a0629df5720",
+      "created_at": "2026-12-04T20:57:05.594Z"
     },
     "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-learnings-core-in": {
       "record_id": "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-learnings-core-in",
@@ -37187,8 +37188,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-aion-1.0-instruct-2.3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-aion-1-0-instruct-2-3b-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-microsoft-aion-1.0-instruct-2.3b-learnings",
-      "content_hash": "038b7794422d8c02f9243fc345037f04190e1d79a160345a22fe445e5e3ff54f",
-      "created_at": "2026-11-27T23:13:03.430Z"
+      "content_hash": "5148e1b48b62c8da9fc133e0d664c3b653aa2bfab5d4429dba18d3adafa8b1a3",
+      "created_at": "2026-12-04T20:57:19.073Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-core-invariants",
@@ -43416,8 +43417,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "891e224ab2a0307bc88db5d56240b2cf1876f789fe986fc3462fe77bca713fe2",
-      "created_at": "2026-12-03T21:11:49.363Z"
+      "content_hash": "e14b0d3381390703529c280f8f052b21318133bf8d0639f55a587cf732e3795b",
+      "created_at": "2026-12-04T20:57:14.374Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -57947,6 +57948,48 @@
       "repository": "hf-paddlepaddle-paddleocr-vl-1.8-learnings",
       "content_hash": "6b90446fddd4fde392c8f7e828efac66389b8b70e69c0c5f6dd1322d910d247c",
       "created_at": "2026-12-04T20:40:22.553Z"
+    },
+    "DOM-D-6C9D3464": {
+      "record_id": "DOM-D-6C9D3464",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SimonSchubert/LinuxCommandLibrary",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://github.com/SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary))  \n> **Source Version**: `960f7d19`  \n> **License**: Apache-2.0",
+      "content_hash": "f5ea3f216273ecf443858c3b36384dcf94f81c64cb4e5f2fd30c6a5331ebe5bc",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git",
+      "provenance": {
+        "source_uri": "project://simonschubert-linuxcommandlibrary/simonschubert-linuxcommandlibrary-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:57:19.322Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (simonschubert-linuxcommandlibrary)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of simonschubert-linuxcommandlibrary"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T20:57:50.886Z"
     }
   }
 }

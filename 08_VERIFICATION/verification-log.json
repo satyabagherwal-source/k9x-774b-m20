@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-DDF7",
-    "timestamp": "2026-12-03T09:17:49.747Z",
-    "repository": "liftbridge-io/liftbridge",
-    "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "dba6cc6206026a9f10a136bbd9c4c0946bcdd0ad48716fa85bb0c56c4ccbb68c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DES7",
-    "timestamp": "2026-12-03T09:17:51.511Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DFSN",
-    "timestamp": "2026-12-03T09:17:52.823Z",
-    "repository": "TanStack/router",
-    "learningId": "learn-github-tanstack-router",
-    "contentHash": "015b4cdb97449e89cb6375ead71aad7037c197c071f4008510848e1c61a96082",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DJ6T",
-    "timestamp": "2026-12-03T09:17:57.221Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-PLXC",
     "timestamp": "2026-12-03T09:27:20.640Z",
     "repository": "TanStack/query",
@@ -7490,6 +7430,66 @@
     "repository": "olric-data/olric",
     "learningId": "learn-github-olric-data-olric",
     "contentHash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SH71",
+    "timestamp": "2026-12-04T20:57:05.293Z",
+    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
+    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
+    "contentHash": "f828d869150beaffad266523f2612e7aefac632af01b2cfe7c0e014f75cf0192",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SIBZ",
+    "timestamp": "2026-12-04T20:57:06.767Z",
+    "repository": "apache/arrow",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SLNL",
+    "timestamp": "2026-12-04T20:57:11.073Z",
+    "repository": "SimonSchubert/LinuxCommandLibrary",
+    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+    "contentHash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SNRA",
+    "timestamp": "2026-12-04T20:57:13.798Z",
+    "repository": "kube-rs/kube",
+    "learningId": "learn-github-kube-rs-kube",
+    "contentHash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

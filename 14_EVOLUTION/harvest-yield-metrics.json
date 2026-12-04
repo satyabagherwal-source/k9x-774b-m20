@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:39:12.386Z",
-  "total_cycles_completed": 15294,
-  "total_learnings_persisted": 15294,
-  "total_rules_promoted": 13316,
+  "last_updated": "2026-12-04T20:57:13.812Z",
+  "total_cycles_completed": 15298,
+  "total_learnings_persisted": 15298,
+  "total_rules_promoted": 13318,
   "history": [
-    {
-      "timestamp": "2026-12-04T03:02:57.285Z",
-      "repository": "microsoft/Mage-VL-Cowork",
-      "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T03:13:23.059Z",
-      "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T03:13:36.905Z",
-      "repository": "SeaQL/sea-orm",
-      "learningId": "learn-github-seaql-sea-orm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T03:23:22.304Z",
-      "repository": "moonshotai/Kimi-K3.1-Pro",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T03:23:32.370Z",
       "repository": "skyhook-io/radar",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T20:39:12.386Z",
       "repository": "olric-data/olric",
       "learningId": "learn-github-olric-data-olric",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:57:05.306Z",
+      "repository": "microsoft/Aion-1.0-Instruct-2.3B",
+      "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:57:06.778Z",
+      "repository": "apache/arrow",
+      "learningId": "learn-github-apache-arrow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:57:11.085Z",
+      "repository": "SimonSchubert/LinuxCommandLibrary",
+      "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:57:13.812Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

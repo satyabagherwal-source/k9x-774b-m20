@@ -16183,3 +16183,8 @@ Every entry in this ledger must capture:
 | `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `a0cb2922` | Multi-dimensional audit evidence | 2026-12-04T20:39:12.380Z |
 | `learn-dom-d-0b0f6b5f` | `project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-04T20:39:46.620Z |
 | `learn-dom-d-30de7831` | `project://hf-paddlepaddle-paddleocr-vl-1.8` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | 2026-12-04T20:40:22.103Z |
+| `learn-huggingface-microsoft-aion-1-0-instruct-2-3b` | `https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-04T20:57:05.299Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `33480b97` | Multi-dimensional audit evidence | 2026-12-04T20:57:06.772Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `960f7d19` | Multi-dimensional audit evidence | 2026-12-04T20:57:11.079Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `ca441a45` | Multi-dimensional audit evidence | 2026-12-04T20:57:13.804Z |
+| `learn-dom-d-6c9d3464` | `project://simonschubert-linuxcommandlibrary` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | 2026-12-04T20:57:50.936Z |
