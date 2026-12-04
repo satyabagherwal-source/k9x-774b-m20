@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T12:48:58.363Z",
+  "timestamp": "2026-12-04T19:41:26.215Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T12:48:58.363Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T19:41:26.215Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `71321daa`  
+> **Source Version**: `ab12a30f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T12:45:29.013Z  
+> **Timestamp**: 2026-12-04T19:41:14.933Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T12:45:28.844Z  
+> **Harvest Timestamp**: 2026-12-04T19:41:14.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25963 stars
+- **Stars / Engagement**: 25962 stars
 
 ---
 
@@ -1285,11 +1285,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50485** (2026-12-04): **cilium-cli: Fix sysdump panic without network driver CRDs**
-  *Symptoms*: cilium sysdump panics on any cluster without the Cilium network driver CRDs:    panic: runtime error: invalid memory address or nil pointer dereference   [...]   /go/src/github.com/cilium/cilium/cilium-cli/sysdump/sysdump.go:2292 +0x153  The network driver task ignores a NotFound error from each list call and then passes the nil list to WriteYAML. Since 5c4833896459 ("k8s: register network driver CRDs only when enabled"), most CI clusters have no network driver CRDs.  The panic stops the whole sysdump. The panic also stops a cilium connectivity test that collects a sysdump on failure, before the test removes its policies. CI jobs that collect a sysdump then fail, for example the scheduled tests-ces-migrate runs on main.  This commit skips a resource when its list returns NotFound and writes the other files as before. We also replace the six copies of the list-and-write code with one loop.  Fixes: 870bc8a56a8b ("network driver: add network driver CRD collection to sysdump")  This PR was prepared with AIL:3. I personally checked a sysdump of a kind cluster without the network driver CRDs, before and after this PR. 
+- **Issue #50503** (2026-12-04): **DONOTMERGE: test commit**
+  *Symptoms*: https://github.com/cilium/cilium/pull/50414 test PR
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
-- **Issue #50483** (2026-12-04): **v1.19: ci: use versioned Ubuntu 24 runner variables**
-  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [x] All commits are signed off. See the section [Developer’s Certificate of Origin] - [x] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Thanks for contributing!  <!-- Description of change -->  Adapt #49623 for v1.19, where CI uses Ubuntu 24.04.  Use `UBUNTU_2404_AMD64_4CPU_16GB` for standard jobs and `UBUNTU_2404_AMD64_NV_4CPU_16GB` for Little VM Helper jobs and their cache-key jobs. Keep `ubuntu-24.04` as the fallback for both variables. Route Runtime dispatch to the same runner as scheduled tests and use nested virtualization for the ztunnel conformance test. Set Go lint's `GOTMPDIR` to `RUNNER_TEMP` for runners with a tmpfs-backed `/tmp`.  Validation: actionlint 1.7.12 with Cilium's ShellCheck settings passed. Checked all 23 job mappings and ran the Go lint environment step locally. GitHu
+- **Issue #50498** (2026-12-04): **ci: Raise Go cache build timeout to 30 minutes**
+  *Symptoms*: Raise the cap to give unusually slow builds more time.  e.g.  - https://github.com/cilium/cilium/actions/runs/39420512330/job/118619990443 - https://github.com/cilium/cilium/actions/runs/28929714912/job/85825579623 
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1306,233 +1310,162 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `122fcc03` (2026-12-04)
-**Commit Message**: cilium-cli: Fix sysdump panic without network driver CRDs
+### Incident Patch 1: `af171c58` (2026-12-04)
+**Commit Message**: ci: Raise Go cache build timeout to 30 minutes
 
-cilium sysdump panics on any cluster without the Cilium network driver
-CRDs:
+Raise the cap to give unusually slow builds more time.
 
-  panic: runtime error: invalid memory address or nil pointer dereference
-  [...]
-  /go/src/github.com/cilium/cilium/cilium-cli/sysdump/sysdump.go:2292 +0x153
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
-The network driver task ignores a NotFound error from each list call
-and then passes the nil list to WriteYAML. Since 5c4833896459 ("k8s:
-register network driver CRDs only when enabled"), most CI clusters
-have no network driver CRDs.
-
-The panic stops the whole sysdump. The panic also stops a cilium
-connectivity test that collects a sysdump on failure, before the test
-removes its policies. CI jobs that collect a sysdump then fail, for
-example the scheduled tests-ces-migrate runs on main.
-
-This commit skips a resource when its list returns NotFound and writes
-the other files as before. We also replace the six copies of the
-list-and-write code with one loop.
-
-This commit was prepared with AIL:3. I personally checked a sysdump of
-a kind cluster without the network driver CRDs, before and after this
-commit.
-
-Fixes: 870bc8a56a8b ("network driver: add network driver CRD collection to sysdump")
-Sig
-
-**File**: `cilium-cli/sysdump/sysdump.go` (modified, +21/-76)
+**File**: `.github/workflows/build-go-caches.yaml` (modified, +1/-1)
 ```diff
-@@ -2280,82 +2280,27 @@ func (c *Collector) networkDriverTask() Task {
- 		Description: "Collecting Cilium Network Driver information",
- 		Quick:       true,
- 		Task: func(ctx context.Context) error {
--			nodeCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "cilium.io",
--				Resource: "ciliumnetworkdrivernodeconfigs",
--				Version:  "v2alpha1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "nodeconfigs"), nodeCfgs); err != nil {
--				return err
--			}
--
--			clusterCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "cilium.io",
--				Resource: "ciliumnetworkdriverclusterconfigs",
--				Version:  "v2alpha1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "clusterconfigs"), clusterCfgs); err != nil {
--				return err
--			}
--
--			resourceSlices, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "resource.k8s.io",
--				Resource: "resourceslices",
--				Version:  "v1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceslices"), resourceSlices); err != nil {
--				return err
--			}
--
--			deviceClasses, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "resource.k8s.io",
--				Resource: "deviceclasses",
--				Version:  "v1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "deviceclasses"), deviceClasses); err != nil {
--				return err
--			}
--
--			resourceClaims, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "resource.k8s.io",
--				Resource: "resourceclaims",
--				Version:  "v1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceclaims"), resourceClaims); err != nil {
--				return err
--			}
--
--			resourceClaimTemplates, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
--				Group:    "resource.k8s.io",
--				Resource: "resourceclaimtemplates",
--				Version:  "v1",
--			}, nil, metav1.ListOptions{})
--			if err != nil && !k8sErrors.IsNotFound(err) {
--				return err
--			}
--
--			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceclaimTemplates"), resourceClaimTemplates); err != nil {
--				return err
-+			for _, r := range []struct {
-+				gvr  schema.GroupVersionResource
-+				name string
-+			}{
-+				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}, "nodeconfigs"},
-+				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"}, "clusterconfigs"},
-+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"}, "resourceslices"},
-+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"}, "deviceclasses"},
-+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"}, "resourceclaims"},
-+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"}, "resourceclaimTemplates"},
-+			} {
-+				list, err := c.Client.ListUnstructured(ctx, r.gvr, nil, metav1.ListOptions{})
-+				if k8sErrors.IsNotFound(err) {
-+					continue
-+				}
-+				if err != nil {
-+					return err
-+				}
-+				if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, r.name), list); err != nil {
-+					return err
-+				}
- 			}
- 
- 			return nil
+@@ -30,7 +30,7 @@ jobs:
+     # A pull request can run its own workflow under the cleaner's name.
+     if: github.event_name != 'workflow_run' || contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event)
+     runs-on: ${{ vars.UBUNTU_2604_AMD64_4CPU_16GB || 'ubuntu-26.04' }}
+-    timeout-minutes: 20
++    timeout-minutes: 30
+     strategy:
+       matrix:
+         include:
 ```
 
-**File**: `cilium-cli/sysdump/sysdump_test.go` (modified, +70/-0)
+---
+
+### Incident Patch 2: `59ea7645` (2026-12-04)
+**Commit Message**: loadbalancer: start script timeouts after acquiring a parallel slot
+
+The shared deadline included time spent waiting for a parallel slot.
+On a busy runner, a script could start with too little time left for
+reflector relists and retries.
+
+Give each script its own 10-second timeout after it acquires a slot.
+
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+
+**File**: `pkg/loadbalancer/tests/script_test.go` (modified, +44/-31)
 ```diff
-@@ -388,6 +388,76 @@ func TestCollectCiliumV2OrV2Alpha1Resource(t *testing.T) {
- 	}
- }
+@@ -87,38 +87,51 @@ func testScript(t *testing.T) {
+ 	// Set the node name
+ 	nodeTypes.SetName("testnode")
  
-+func TestNetworkDriverTask(t *testing.T) {
-+	nodeConfigs := schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}
-+	gvrs := []schema.GroupVersionResource{
-+		nodeConfigs,
-+		{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"},
-+		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"},
-+		{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"},
-+		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"},
-+		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"},
-+	}
-+	notServed := func() map[schema.GroupVersionResource]listResult {
-+		lists := map[schema.GroupVersionResource]listResult{}
-+		for _, gvr := range gvrs {
-+			lists[gvr] = listResult{err: errors.NewNotFound(gvr.GroupResource(), "")}
-+		}
-+		return lists
-+	}
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+-	scripttest.Test(t,
+-		ctx,
+-		func(t testing.TB, args []string) *script.Engine {
+-			var opts []hivetest.LogOption
+-			if *debug {
+-				opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
+-				logging.SetLogLevel(slog.LevelDebug)
++	files, err := filepath.Glob("testdata/*.txtar")
++	require.NoError(t, err)
++	require.NotEmpty(t, files, "no script testdata")
 +
-+	tests := []struct {
-+		name      string
-+		lists     map[schema.GroupVersionResource]listResult
-+		wantFiles []string
-+	}{
-+		{
-+			name:  "no resource is served",
-+			lists: notServed(),
-+		},
-+		{
-+			name: "only node configs are served",
-+			lists: func() map[schema.GroupVersionResource]listResult {
-+				lists := notServed()
-+				list := &unstructured.UnstructuredList{}
-+				list.SetAPIVersion(nodeConfigs.GroupVersion().String())
-+				list.SetKind("CiliumNetworkDriverNodeConfigList")
-+				lists[nodeConfigs] = listResult{list: list}
-+				return lists
-+			}(),
-+			wantFiles: []string{"ciliumnetworkdriver-nodeconfigs-<ts>.yaml"},
-+		},
-+	}
++	for _, file := range files {
++		t.Run(filepath.Base(file), func(t *testing.T) {
++			// Keep interactive debugging sequential, as in scripttest.Test.
++			if f := flag.Lookup("scripttest.break"); f == nil || f.Value.String() != "true" {
++				t.Parallel()
+ 			}
+-			log := hivetest.Logger(t, opts...)
+-			conds := map[string]script.Cond{
+-				"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
+-			}
+-			rt := &scriptRuntime{
+-				t:        t,
+-				log:      log,
+-				baseArgs: append([]string(nil), args...),
+-				workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
+-			}
+-			rt.engine = &script.Engine{
+-				Conds:            conds,
+-				RetryInterval:    20 * time.Millisecond,
+-				MaxRetryInterval: 500 * time.Millisecond,
+-			}
+-			require.NoError(t, rt.recreate(), "create initial hive")
+-			return rt.engine
+-		},
+-		[]string{
+-			/* empty environment */
+-		}, "testdata/*.txtar")
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			client := &fakeClient{
-+				nodeList: &corev1.NodeList{
-+					Items: []corev1.Node{{ObjectMeta: metav1.ObjectMeta{Name: "node-a"}}},
-+				},
-+				lists: tt.lists,
-+			}
-+			options := Options{
-+				OutputFileName: "my-sysdump-<ts>",
-+				Writer:         io.Discard,
-+			}
-+			collector, err := NewCollector(client, options, &nopHooks{}, time.Now())
-+			assert.NoError(t, err)
-+
-+			assert.NoError(t, collector.networkDriverTask().Task(context.Background()))
-+
-+			for _, name := range []string{"nodeconfigs", "clusterconfigs", "resourceslices", "deviceclasses", "resourceclaims", "resourceclaimTemplates"} {
-+				file := fmt.Sprintf(ciliumNetworkDriverFileName, name)
-+				if slices.Contains(tt.wantFiles, file) {
-+					assert.FileExists(t, collector.AbsoluteTempPath(file))
-+				} else {
-+					assert.NoFileExists(t, collector.AbsoluteTempPath(file))
-+				}
-+			}
++			// Start the timeout after acquiring a parallel slot so each script
++			// has the full budget for startup and retries.
++			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++			t.Cleanup(cancel)
++			scripttest.Test(t, ctx, newScriptEngine, []string{
++				/* empty environment */
++			}, file, scripttest.NoParallel)
 +		})
 +	}
 +}
 +
- func TestListCiliumEndpointSlices(t *testing.T) {
- 	assert := assert.New(t)
- 	client := &fakeClient{}
++func newScriptEngine(t testing.TB, args []string) *script.Engine {
++	var opts []hivetest.LogOption
++	if *debug {
++		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
++		logging.SetLogLevel(slog.LevelDebug)
++	}
++	log := hivetest.Logger(t, opts...)
++	conds := map[string]script.Cond{
++		"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
++	}
++	rt := &scriptRuntime{
++		t:        t,
++		log:      log,
++		baseArgs: append([]string(nil), args...),
++		workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
++	}
++	rt.engine = &script.Engine{
++		Conds:            conds,
++		RetryInterval:    20 * time.Millisecond,
++		MaxRetryInterval: 500 * time.Millisecond,
++	}
++	require.NoError(t, rt.recreate(), "create initial hive")
++	return rt.engine
+ }
+ 
+ // scriptRuntime owns the application instance used by a single script. Recreating
+```
+
+---
+
+### Incident Patch 3: `b8656bd1` (2026-12-04)
+**Commit Message**: images: update cilium-{runtime,builder}
+
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
+\ No newline at end of file
+```
+
+**File**: `images/cilium/Dockerfile` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ 
+ ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50503** (closed): DONOTMERGE: test commit (@Artyop)
+- **PR #50498** (2026-12-04): ci: Raise Go cache build timeout to 30 minutes (@mhofstetter)
+- **PR #50492** (2026-12-04):  loadbalancer: start script timeouts after acquiring a parallel slot (@mhofstetter)
+- **PR #50488** (closed): Test #50486 (@giorio94)
+- **PR #50486** (2026-12-04): ci: Authenticate image pulls in scheduled scale-100 runs (@utaal)
 - **PR #50485** (2026-12-04): cilium-cli: Fix sysdump panic without network driver CRDs (@aanm)
-- **PR #50483** (2026-12-04): v1.19: ci: use versioned Ubuntu 24 runner variables (@bogdankrasko)
-- **PR #50471** (closed): [v1.18] minor fixes in the development process tooling (@kaworu)
-- **PR #50470** (closed): [v1.19] minor fixes in the development process tooling (@kaworu)
-- **PR #50469** (closed): [v1.20] minor fixes in the development process tooling (@kaworu)
-- **PR #50468** (2026-12-03): bpf: tests: cleanup of tc_redirect files and introduce missing test permutations (v2) (@ajmmm)
 
 ---
 
@@ -1552,86 +1485,31 @@ Sig
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cilium-cli: Fix sysdump panic without network driver CRDs
+## X. ci: Raise Go cache build timeout to 30 minutes
 
 **RULE**:
-When implementing operations in `cilium-cli/sysdump/sysdump.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-go-caches.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `122fcc03`: cilium-cli: Fix sysdump panic without network driver CRDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af171c58`: ci: Raise Go cache build timeout to 30 minutes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-cli/sysdump/sysdump.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-go-caches.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			for _, r := range []struct {
-				gvr  schema.GroupVersionResource
-				name string
-			}{
-				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}, "nodeconfigs"},
-				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"}, "clusterconfigs"},
-				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"}, "resourceslices"},
-				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"}, "deviceclasses"},
-				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"}, "resourceclaims"},
-				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"}, "resourceclaimTemplates"},
-			} {
-				list, err := c.Client.ListUnstructured(ctx, r.gvr, nil, metav1.ListOptions{})
-				if k8sErrors.IsNotFound(err) {
-					continue
-				}
-				if err != nil {
-					return err
-				}
-				if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, r.name), list); err != nil {
-					return err
-				}
+    timeout-minutes: 30
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			nodeCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
-				Group:    "cilium.io",
-				Resource: "ciliumnetworkdrivernodeconfigs",
-				Version:  "v2alpha1",
-			}, nil, metav1.ListOptions{})
-			if err != nil && !k8sErrors.IsNotFound(err) {
-				return err
-			}
-
-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "nodeconfigs"), nodeCfgs); err != nil {
-				return err
-			}
-
-			clusterCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
-				Group:    "cilium.io",
-				Resource: "ciliumnetworkdriverclusterconfigs",
-				Version:  "v2alpha1",
-			}, nil, metav1.ListOptions{})
-			if err != nil && !k8sErrors.IsNotFound(err) {
-				return err
-			}
-
-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "clusterconfigs"), clusterCfgs); err != nil {
-				return err
-			}
-
-			resourceSlices, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
-				Group:    "resource.k8s.io",
-				Resource: "resourceslices",
-				Version:  "v1",
-			}, nil, metav1.ListOptions{})
-			if err != nil && !k8sErrors.IsNotFound(err) {
-				return err
-			}
-
-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceslices"), resourc
+    timeout-minutes: 20
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `122fcc03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af171c58` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

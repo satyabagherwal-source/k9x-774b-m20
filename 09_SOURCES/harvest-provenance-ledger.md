@@ -16156,3 +16156,8 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `aee911d0` | Multi-dimensional audit evidence | 2026-12-04T19:08:31.733Z |
 | `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-04T19:31:04.861Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `8d7d8498` | Multi-dimensional audit evidence | 2026-12-04T19:31:16.358Z |
+| `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-04T19:41:01.733Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `05c7ade8` | Multi-dimensional audit evidence | 2026-12-04T19:41:06.530Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ab12a30f` | Multi-dimensional audit evidence | 2026-12-04T19:41:16.390Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f54bb65f` | Multi-dimensional audit evidence | 2026-12-04T19:41:18.548Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8b60208e` | Multi-dimensional audit evidence | 2026-12-04T19:41:19.567Z |

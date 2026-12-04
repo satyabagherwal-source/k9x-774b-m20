@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4aa81721",
+    "sourceVersion": "8b60208e",
     "license": "Apache-2.0",
-    "contentHash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
-    "lastHarvestedAt": "2026-12-04T16:06:42.764Z",
+    "contentHash": "6cf4cdd02e343e9a41547142585a96a90b5a88aea54e1a67e815dda9eeddcccb",
+    "lastHarvestedAt": "2026-12-04T19:41:19.567Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "71321daa",
+    "sourceVersion": "ab12a30f",
     "license": "Apache-2.0",
-    "contentHash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
-    "lastHarvestedAt": "2026-12-04T12:45:30.276Z",
+    "contentHash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
+    "lastHarvestedAt": "2026-12-04T19:41:16.390Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "f161acfb",
+    "sourceVersion": "f54bb65f",
     "license": "NOASSERTION",
-    "contentHash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
-    "lastHarvestedAt": "2026-12-03T18:47:39.685Z",
+    "contentHash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
+    "lastHarvestedAt": "2026-12-04T19:41:18.548Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "eb788fcf",
+    "sourceVersion": "05c7ade8",
     "license": "NOASSERTION",
-    "contentHash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
-    "lastHarvestedAt": "2026-12-03T12:19:25.181Z",
+    "contentHash": "70a7c63809b00f833e5094a70e181012e2d518b4012cdd86349d4a533ccea478",
+    "lastHarvestedAt": "2026-12-04T19:41:06.530Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -13005,8 +13005,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clairic",
     "sourceVersion": "hf-cloudflare-clairic",
     "license": "Open-Source",
-    "contentHash": "a747855b5063fce1007623401110baf33ff208022f878323884edc4a77d4c315",
-    "lastHarvestedAt": "2026-11-27T21:38:53.282Z",
+    "contentHash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
+    "lastHarvestedAt": "2026-12-04T19:41:01.733Z",
     "learningId": "learn-huggingface-cloudflare-clairic"
   },
   "kianuni-erosion-cn": {

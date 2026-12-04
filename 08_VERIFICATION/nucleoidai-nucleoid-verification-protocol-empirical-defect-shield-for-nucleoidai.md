@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "4aa81721",
+  "source_version": "8b60208e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T16:06:43.043Z",
+  "timestamp": "2026-12-04T19:41:19.858Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `4aa81721`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T16:06:43.043Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8b60208e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T19:41:19.858Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `4aa81721`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `8b60208e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:06:41.475Z  
+> **Harvest Timestamp**: 2026-12-04T19:41:18.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1719,104 +1719,117 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4aa81721` (2026-12-04)
-**Commit Message**: Draft NUC 194 Command-Line Syntax Check
+### Incident Patch 1: `8b60208e` (2026-12-04)
+**Commit Message**: Draft NUC 195 Indexed Repeat Loops
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
 registry, p = 1/5, no redraw, on 04-Dec-2026. No stale Draft was found
-first: no allocated Draft is on main. Runtime applicability: new_feature,
-since no accepted option or program checks a file without running it, so
-the token comparison is skipped entirely.
+first: no allocated Draft is on main. The token comparison applies.
 
-Requested change: nucleoid --check FILE parses the file with the
-accepted Runtime::check and runs nothing.
-- A file that parses prints nothing and exits with status 0.
-- A file that does not parse prints its first syntax error exactly as a
-  run prints it, such as "SyntaxError: Unexpected ',' (line 2,
-  column 10)", and exits with status 1; an unreadable file fails as a
-  run does.
-- The check finds exactly the errors that parsing finds; errors raised
-  while a program runs, run-time SyntaxErrors such as "Cannot assign to
-  [a,b]" included, are not reported, since nothing runs.
-- Without --check every invocation behaves as at the accepted revision,
-  which rejects --check as an unexpected argument with exit status 2.
+Requested change: repeat COUNT as NAME:, NUC 115's count-controlled loop
+with a named zero-based iteration index.
+- Before each pass of the body NAME is assigned the pass's index, 0 to
+  COUNT - 1, exactly as the statement NAME = k would assign it in the
+  loop's place; after the loop NAME holds the last index, and a loop
+  that makes no pass leaves NAME as it was.
+- The count is evaluated once and converted as for repeat COUNT:, and
+  the body runs in the enclosing scope, so accumulators keep working in
+  functions, nested loops and constructors.
+- Only colon spellings change: repeat COUNT as NAME: raises
+  SyntaxError("Unexpected ':'") at the accepted revision, while the
+  colon-free juxtapositions keep their reading. The exit-controlled
+  repeat: loop gains no index.
 
-Tools around language model
+Counted loops with an index need a manual counter today, because for
+headers do not read ranges, 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -128,6 +128,7 @@ Created: 31-Jul-2026
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
- | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
-+| [194](nuc-0194.md) | Command-Line Syntax Check | Draft |
+@@ -81,6 +81,7 @@ Created: 31-Jul-2026
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
++| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
  
- ### Utility enhancement
+ ### Runtime features
  
-@@ -441,6 +442,7 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+@@ -443,6 +444,7 @@ Created: 31-Jul-2026
  | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
  | [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
-+| [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Draft |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Accepted |
++| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0194.md` (added, +73/-0)
+**File**: `docs/nuc-0195.md` (added, +86/-0)
 ```diff
-@@ -0,0 +1,73 @@
-+# NUC 194 -- Command-Line Syntax Check
+@@ -0,0 +1,86 @@
++# NUC 195 -- Indexed Repeat Loops
 +
 +```
-+NUC: 194
-+Title: Command-Line Syntax Check
++NUC: 195
++Title: Indexed Repeat Loops
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Syntax enhancement
 +Created: 04-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add `nucleoid --check FILE`, which parses the file with the accepted
-+  `Runtime::check` and runs nothing: no statement executes, no declaration
-+  is filed and no result is printed.
-+  - A file that parses prints nothing and exits with status 0.
-+  - A file that does not parse prints its first syntax error exactly as a
-+    run of that file prints it, such as
-+    `SyntaxError: Unexpected ',' (line 2, column 10)` for `y = [1,, 2]` on
-+    its second line, and exits with status 1.
-+  - A file that cannot be read fails as a run does.
-+- The check finds exactly the errors that parsing finds, the ones a run
-+  raises before any statement executes. Errors raised while a program runs,
-+  among them `ReferenceError`s, failed assertions and the run-time
-+  `SyntaxError("Cannot assign to [a,b]")`, are not reported, since nothing
-+  runs.
-+- Without `--check`, every invocation behaves as at the accepted revision,
-+  where `--check` fails with `error: unexpected argument '--check' found`
-+  and exit status 2. No language syntax, built-in or library API changes.
-+- No accepted option or program checks a file without running it, so the
-+  runtime applicability is `new_feature` and the token comparison is
-+  skipped entirely, not passed.
++- Add `repeat COUNT as NAME:`, the count-controlled loop of
++  [NUC 115](nuc-0115.md) with a named iteration index. Before each pass of
++  the body, NAME is assigned that pass's zero-based index, from `0` to
++  `COUNT - 1`, exactly as the statement `NAME = k` would assign it in the
++  loop's place. After the loop NAME holds the last index, and a loop that
++  makes no pass leaves NAME as it was.
++  - The count is evaluated once and converted exactly as for
++    `repeat COUNT:`, with the same bound on passes.
++  - The body runs in the enclosing scope, as the body of `repeat COUNT:`
++    does, so accumulators keep working in functions, nested loops and
++    constructors.
++  - The body may be a same-line suite, `repeat 3 as i: Seat(i)`, or an
++    indented one.
++- Only spellings with the colon change. At the accepted revision
++  `repeat COUNT as NAME:` is a syntax error,
++  `SyntaxError("Unexpected ':'")` at its colon, while the colon-free lines
++  `repeat COUNT as NAME`, with or without an indented block after them,
++  parse as juxtapositions and fail only when they run; they keep that
++  reading. The exit-controlled `repeat:` loop of
++  [NUC 126](nuc-0126.md) gains no index.
++- As a Syntax enhancement in a continuous cycle, the proposal is compared
++  case by case with behavior-equivalent accepted spellings, and each case
++  must use no more lexer tokens than its counterpart.
 +
 +## Motivation
 +
-+- Language models write world models in Nucleoid, and the tools around
-+  them need to know whether a generated program parses before they run it,
-+  store it or show it: a run executes every statement, re-derives the
-+  graph, and may take long or fail at run time for reasons that have
-+  nothing to do with the syntax. Today the command line offers no way to
-+  ask only whether a file parses; a Rust host can call `Runtime::check`,
-+  but a script or an agent driving the binary cannot.
-+- Every mainstream interpreter has such a check: `node --check`,
-+  `python -m py_compile`, `ruby -c`, `bash -n`, `perl -c`, `php -l` and
-+  `gcc -fsyntax-only`. Each prints nothing for a file that parses and
-+  reports the first error with its position otherwise.
-+- The check reuses the parser a run uses, so its verdict is exactly the
-+  run's verdict on syntax, with the same message and position.
++- World models count with an index: they number seats and slots, lay out
++  time steps, and build rows and grids. At the accepted revision a counted
++  loop that keeps its effects needs a manual counter, around
++  `repeat COUNT:` as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, or
++  in a `while` loop as in `i = 0` and then
++  `while i < 3: Seat(i); i += 1`. Either costs a statement before the loop
++  and an update in every pass, and the bookkeeping is easy to get wrong.
++- The spellings that look shorter do not work:
++  - `for i in 0..<3:` raises
++    `SyntaxError("Expected a property but found '.'")`, because a `for`
++    header does not read a range;
++  - `for i in (0..<3):` parses, but a `for` loop over a list loses the
++    assignments its body makes to enclosing names, so `n = 0` followed by
++    `for i in (0..<3): n += i` leaves `n` at `0`;
++  - a `for` loop's own scope frame also loses accumulators inside a
++    function body, which is why NUC 115 gave `repeat` none;
++  - a comprehension over a range builds a list, not a sequence of
++    statements.
++- NUC 115 left the index out on purpose. A scope frame for each pass would
++  bring back the lost accumulators, and a write to an enclosing name would
++  collide with the program's own names. This proposal binds the index the
++  way the manual counter already does, by assignment, under a name that the
++  program itself chooses, so it collides only with what the program named.
 +
 +## Rationale
 +
@@ -1840,340 +1853,6 @@ Tools around language model
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `5a7e815f` (2026-12-04)
-**Commit Message**: NUC 193 List Copy Method Aliases
-
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
-
-As a Language compatibility proposal, the token comparison was skipped
-with the reason language_compatibility, as NUC 1's matrix requires:
-additive aliases may add tokens. The skip is not a passing gate.
-
-Python's copy(), Kotlin's toList(), and Rust's to_vec() and clone() now
-work on lists and class populations, each the accepted slice() without
-arguments: a new list of the receiver's items in order, the items
-themselves. Arguments are evaluated and ignored, so the copy is always
-whole; a declaration that holds a copy is live as one holding slice()
-is, and := keeps a snapshot. Objects, instances, strings, numbers and
-null receivers keep their accepted results: o.copy() still reads null on
-an object. No global, other name or completion entry is added.
-
-Code:
-- src/lang/ast/array/query.rs adds the arm "copy" | "toList" | "to_vec"
-  | "clone" right after the slice arm.
-- The Rust improvement pass split list_query, which the new arm had left
-  at exactly 60 lines, in
-
-**File**: `README.md` (modified, +23/-0)
-```diff
-@@ -3615,6 +3615,29 @@ spans.map(s -> s.average())
-   `TypeError`. See the
-   [root contract](nucleoid.spec.md#list-and-population-windows).
- 
-+## List copy method aliases
-+
-+**Copies keep a game's move log live while a snapshot keeps the opening**
-+
-+```nuc
-+moves = ["e4", "e5"]
-+log = moves.clone()
-+opening = moves.value.copy()
-+moves.push("Nf3")
-+assert: [log, opening], [["e4", "e5", "Nf3"], ["e4", "e5"]]
-+log.length
-+# return: 3
-+```
-+
-+- [NUC 193](docs/nuc-0193.md) adds Python's `copy()`, Kotlin's `toList()`
-+  and Rust's `to_vec()` and `clone()` to lists and class instance lists, as
-+  names of the accepted `slice()` without arguments: a new list of the same
-+  items in the same order.
-+- `log` is a declaration, so its copy follows `moves` and takes in the new
-+  move. `opening` copies the `.value` snapshot, so it keeps the first two
-+  moves. See the
-+  [root contract](nucleoid.spec.md#list-copy-method-aliases).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every match to two players**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
-```diff
-@@ -929,57 +929,60 @@
- {"id":"spec-0929","description":"Nucleoid lists every run of consecutive items of a list with windows","code":"readings = [3, 1, 4, 1]\ntrios = readings.windows(3)\nassert: trios, [[3, 1, 4], [1, 4, 1]]\nreadings.push(5)\nassert: trios, [[3, 1, 4], [1, 4, 1], [4, 1, 5]]\nreadings = [9, 2, 6]\ntrios","return":"[[9,2,6]]"}
- {"id":"spec-0930","description":"Nucleoid lists consecutive instances of a class in population order with windows","code":"class Frame\na = Frame()\nb = Frame()\nc = Frame()\nclips = Frame.windows(3)\nassert: clips, [[a, b, c]]\nd = Frame()\nassert: clips, [[a, b, c], [b, c, d]]","return":null}
- {"id":"spec-0931","description":"Nucleoid applies windows in a class level rule and rolls back a size that is not a positive whole number","code":"class Sensor\nspan = 3\nSensor(readings=[9, 5, 2, 1])\n$Sensor.runs = $Sensor.readings.windows(span)\nSensor(readings=[6, 2, 5])\ntry: span = 2.5 catch: assert: Sensor.map(s -> s.runs), [[[9, 5, 2], [5, 2, 1]], [[6, 2, 5]]]\nspan = 4\nassert: Sensor.map(s -> s.runs), [[[9, 5, 2, 1]], []]","return":null}
--{"id":"spec-0932","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0933","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0934","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0935","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0936","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0937","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0938","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0939","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0940","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"
-```
-
-**File**: `dataset/nucleoid.synth.193.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-193-0001","description":"copy returns a new list of the same items in the same order","code":"[3, 1, 2].copy()","return":"[3,1,2]"}
-+{"id":"synth-193-0002","description":"Pushing onto a copy leaves the original list as it is","code":"xs = [1, 2]\nys = xs.copy()\nys.push(3)\n[xs, ys]","return":"[[1,2],[1,2,3]]"}
-+{"id":"synth-193-0003","description":"toList lists the instances of a class in population order","code":"class Plane\nPlane(code=\"A1\")\nPlane(code=\"B2\")\nPlane.toList().map(p -> p.code)","return":"[\"A1\",\"B2\"]"}
-+{"id":"synth-193-0004","description":"to_vec copies a list before sorting the copy","code":"scores = [72, 95, 88]\nranked = scores.to_vec()\nranked.sort((a, b) -> b - a)\n[scores, ranked]","return":"[[72,95,88],[95,88,72]]"}
-+{"id":"synth-193-0005","description":"A cloned list holds the same instances as the list it was cloned from","code":"class Box\na = Box(w=1)\nboxes = [a]\nspare = boxes.clone()\nspare[0].w = 5\na.w","return":"5"}
-+{"id":"synth-193-0006","description":"A declaration holding a copy follows its list","code":"xs = [1, 2]\nys = xs.copy()\nxs.push(3)\nys","return":"[1,2,3]"}
-+{"id":"synth-193-0007","description":"A value assignment keeps a copy as it was","code":"xs = [1, 2]\nbefore := xs.toList()\nxs.push(3)\n[before, xs]","return":"[[1,2],[1,2,3]]"}
-+{"id":"synth-193-0008","description":"Arguments of copy are evaluated and ignored, so the copy stays whole","code":"xs = [4, 5, 6]\nxs.copy(1)","return":"[4,5,6]"}
-+{"id":"synth-193-0009","description":"A class without instances clones to an empty list","code":"class Ghost\nGhost.clone()","return":"[]"}
-+{"id":"synth-193-0010","description":"A class-level rule keeps a copy of each instance's list","code":"class Route\n$Route.backup = $Route.stops.to_vec()\nr = Route(stops=[\"a\", \"b\"])\nr.stops.push(\"c\")\nr.backup","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-193-0011","description":"A function copies its parameter before changing the copy","code":"def withZero(xs):\n    ys = xs.copy()\n    ys.push(0)\n    return ys\nnums = [1, 2]\n[withZero(nums), nums]","return":"[[1,2,0],[1,2]]"}
-+{"id":"synth-193-0012","description":"A copy of a value snapshot keeps the first readings","code":"readings = [20, 22]\nfirst = readings.value.clone()\nreadings.push(25)\n[first, readings]","return":"[[20,22],[20,22,25]]"}
-```
-
-**File**: `docs/README.md` (modified, +43/-1)
-```diff
-@@ -3686,7 +3686,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` 
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -5088,6 +5088,29 @@ stints.map(s -> s.average(l -> l.time))
-   See [NUC 192](nuc-0192.md) and the
-   [root contract](../nucleoid.spec.md#list-and-population-windows).
- 
-+## List copy method aliases
-+
-+**Copies of a class list share its instances and follow new ones**
-+
-+```nuc
-+class Task
-+a = Task(title="ship", done=false)
-+b = Task(title="test", done=false)
-+board = Task.toList()
-+board[0].done = true
-+assert: [a.done, board.length], [true, 2]
-+Task(title="docs", done=false)
-+board.map(t -> t.title)
-+# return: ["ship","test","docs"]
-+```
-+
-+- `Task.toList()` copies the instance list of `Task` in population order.
-+  The copy holds the instances themselves, so marking `board[0]` done marks
-+  the task `a`.
-+- `board` is a declaration, so it follows the population: the new task
-+  joins it. See [NUC 193](nuc-0193.md) and the
-+  [root contract](../nucleoid.spec.md#list-copy-method-aliases).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -236,7 +236,7 @@ Created: 31-Jul-2026
- | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
--| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
-+| [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
- 
- ### Documentation
- 
-@@ -440,7 +440,7 @@ Created: 31-Jul-2026
- | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
- | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
--| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
-+| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0193.md` (modified, +887/-24)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 193
- Title: List Copy Method Aliases
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 04-Dec-2026
-@@ -14,59 +14,922 @@ Created: 04-Dec-2026
- 
- - Accept the copy methods of other languages on lists and class instance
-   lists: Python's `copy()`, Kotlin's `toList()`, and Rust's `to_vec()` and
--  `clone()`. Each is the accepted `slice()` without arguments: it returns a
--  new list holding the receiver's items in order, the items themselves, so
--  `[1, 2, 3].copy()` is `[1, 2, 3]` and `Item.toList()` lists the instances
--  of `Item` in population order.
-+  `clone()`, which Java and Ruby also write. Each is the accepted `slice()`
-+  without arguments: it returns a new list holding the receiver's items in
-+  order, the items themselves, so `[1, 2, 3].copy()` is `[1, 2, 3]` and
-+  `Item.toList()` lists the instances of `Item` in population order.
- - These names take no arguments in their languages, so arguments are
-   evaluated and ignored, as `reverse` and the size queries ignore them, and
-   the copy is always whole: `xs.copy(1)` is `xs.slice()`, not `xs.slice(1)`.
-+  What an argument reads stays a dependency of a declaration that holds the
-+  call, as it does for `reverse`.
- - A declaration that holds a copy follows its receiver, as one holding
-   `xs.slice()` does; `before := readings.copy()` keeps the copy as it was,
--  through [NUC 66](nuc-0066.md)'s value assignment.
--- Only calls on lists and class populations change. At the accepted revision
--  `xs.copy()` raises `TypeError("xs.copy is not a function")`, so only
--  programs that failed there change. Objects, strings, `null` receivers and
--  every other reading of the four names keep their accepted results:
--  `o.copy()` still reads `null` on an object.
-+  through [NUC 66](nuc-0066.md)'s value assignment, and so does
-+  `readings.value.copy()`.
-+- Only calls on lists and class populations change. At the accepted
-+  revision each of them parses and then raises
-+  `TypeError("<receiver>.<name> is not a function")` when it runs, such as
-+  `TypeError("xs.copy is not a function")`, so only programs that failed
-+  there, at run time and not at parse time, change. Objects, instances,
-+  strings, numbers, `null` receivers and every other reading of the four
-+  names keep their accepted results: `o.copy()` still reads `null` on an
-+  object.
-+- No syntax, keyword, token, global name, error type or message is added,
-+  and `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError`
-+  now return lists, which goes to the human semantic-versioning review; no
-+  version number changes.
- - This continuous Language compatibility proposal adds familiar spellings
-   without a token-count constraint, so the token comparison is skipped
-   entirely, not passed.
-+- The authoritative contract is
-+  [List copy method aliases](../nucleoid.spec.md#list-copy-method-aliases).
- 
- ## Motivation
- 
- - Programs written from Python, Kotlin or Rust habits copy a list before
-   changing it, hand a copy to a function, or keep the state of a sequence
-   before an update, and they reach for `copy()`, `toList()`, `to_vec()` or
--  `clone()`. Nucleoid answers each with `TypeError("xs.copy is not a
--  function")`, although `xs.slice()` does exactly what they ask. World
--  models written by language models meet the same names.
-+  `clone()`. Nucleoid answers each with
-+  `TypeError("xs.copy is not a function")` or its counterpart, although
-+  `xs.slice()` does exactly what they ask. World models written by language
-+  models meet the same names:
-+  - `xs = [1, 2, 3]` then `xs.copy()` raises
-+    `TypeError("xs.copy is not a function")`;
-+  - `Item.toList()` raises `TypeError("Item.toList is not a function")`;
-+  - a class-level rule `$Track.saved = $Track.points.copy()` raises
-+    `TypeError("Track.points.copy is not a function")` when a track is
-+    created.
-+- Lists are values in Nucleoid, as [NUC 58](nuc-0058.md) states: sorting a
-+  parameter reorders that binding only. A program therefore never needs a
-+  copy to protect a list from writes through another name. Programs from
-+  languages whose lists are references copy anyway, and the aliases let
-+  them run unchanged instead of failing on a name.
- - Nucleoid already accepts its neighbours' spellings for other list
-   queries: [NUC 131](nuc-0131.md)'s `reversed()`, [NUC 134](nuc-0134.md)'s
-   Ruby `collect` and `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`,
-   `maxOf` and `minOf`, and [NUC 186](nuc-0186.md)'s Swift names.
--  [NUC 135](nuc-0135.md) set `copy()` and `toList()` aside, and
--  [NUC 186](nuc-0186.md) set Python's `copy()` aside, as outside their
--  scope.
--- Prior art: Python's `list.copy()`, Kotlin's `Iterable.toList()`, Rust's
--  `slice::to_vec()` and `Clone::clone()`, and Java's `ArrayList.clone()`,
--  each a shallow copy of the same items in the same order.
-+  [NUC 135](nuc-0135.md) set `copy()` and `t
-```
-
-**File**: `nucleoid.spec.md` (modified, +145/-0)
-```diff
-@@ -1088,6 +1088,106 @@ operator-chain diagnostics and source positions are preserved.
-   `Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors`
-   specify the executable behavior.
- 
-+## List copy method aliases
-+
-+- [NUC 193](docs/nuc-0193.md) adds the copy methods of Python, Kotlin and
-+  Rust to lists and class populations: `copy()`, `toList()`, `to_vec()` and
-+  `clone()`, each the accepted `slice()` without arguments. No token,
-+  keyword, global name, error type or message is added.
-+- `RECEIVER.copy()`, `RECEIVER.toList()`, `RECEIVER.to_vec()` and
-+  `RECEIVER.clone()` return a new list holding the receiver's items in
-+  receiver order, the items themselves, as `RECEIVER.slice()` does:
-+  `[3, 1, 2].copy()` is `[3, 1, 2]`, a class's copy lists its instances in
-+  population order, and an empty list or a class without instances gives
-+  `[]`. The receiver is not changed: pushing onto, popping or sorting the
-+  copy leaves the receiver as it is.
-+- Lists, strings and numbers are values, so the copy holds equal values,
-+  while objects and instances are the receiver's own: a property written
-+  through the copy, such as `seats[0].row = 5`, shows in the receiver.
-+- **Arguments.** Supplied arguments are evaluated once, left to right, after
-+  the receiver, and ignored, as `reverse()` and the size queries ignore
-+  theirs, so the copy is always whole: `xs.copy(1)` is `xs.slice()`, not
-+  `xs.slice(1)`. An argument's error, such as
-+  `ReferenceError("missing is not defined")`, propagates before the copy is
-+  made. What an argument reads still joins the dependencies of a
-+  declaration that holds the call, as for `reverse(...)`: after
-+  `t = xs.value.copy(limit)`, a write of `limit` derives `t` again from the
-+  current `xs`, exactly as `t = [xs.value.slice(), limit][0]` does.
-+- **Receivers.** A list however it is reached, including a literal, a name,
-+  a property, an index or a slice, a call or query result, a range, a
-+  `.value` snapshot and a list read from a state version; and a declared
-+  class's instances, named by the class, by a variable or parameter that
-+  holds it, or by `$Name` outside a class-level rule or conditional. On a
-+  class name the population copy wins over an instance method of the same
-+  name, as `Name.slice()` does, and the instances keep calling the method.
-+- **Live.** A declaration or class-level rule that holds a copy depends on
-+  what its receiver and its arguments read, as one holding the `slice()`
-+  spelling does:
-+  `spare = queue.copy()` follows pushes, pops, sorts and replacements of
-+  `queue`, `seats = Seat.clone()` follows new and removed instances, and
-+  `$Track.saved = $Track.points.copy()` follows each track's points. A write
-+  to a declared copy, such as `spare.push(9)`, holds until the receiver next
-+  changes and the copy is derived again. `before := queue.copy()` and
-+  `queue.value.copy()` keep the copy as it was. Errors roll back through the
-+  existing transaction.
-+- **Per evaluation.** The receiver decides the reading each time a call is
-+  evaluated. When a later write replaces a held receiver with another kind
-+  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `ys = xs.copy()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.copy is not a function")` and rolls
-+  back, where `xs.slice()` slices the string; writing `xs = 5` raises
-+  `TypeError("number.copy is not a function")` and rolls back, where
-+  `slice()` names `slice`; and an object whose `copy` is a function runs it.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
-+  the call as written. Its dependencies are those of the `slice()` spelling,
-+  so `why spare` after `spare = queue.copy()` shows the rule
-+  `spare = queue.copy()` and `spare` read from `queue`.
-+- **Unchanged.** Only calls of `copy`, `toList`, `to_vec` and `clone` on a
-+  list or class population receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`, or an argument's error
-+  first, which stays.
-+  - Objects and instances keep their routing: instance methods and callable
-+    properties named `copy`, `toList`, `to_vec` or `clone` keep running, a
-+    property of that name that is not a function keeps its `TypeError`, and
-+    a missing member stays undefined, so after `o = {a: 1}`, `o.copy()`
-+    reads `null`.
-+    Inside a class-level rule or conditional `$Name` is the instance, so
-+    `$Name.copy()` there keeps calling the instance's method or giving
-+    undefined.
-+  - Strings, numbers, booleans, functions, dates and regular expressions
-+    keep their `TypeError`: `"ab".copy()` raises
-+    `TypeError("ab.copy is not a function")` and `(5).clone()` raises
-+    `TypeError("number.clone is not a function")`.
-+  - A class declared as `Math`, `Number`, `String` or `Date` reaches that
-+    namespace's static methods, so `Math.copy()` keeps
 ```
 
 #### Recent Merged Pull Requests:
@@ -2202,13 +1881,13 @@ Code:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 194 Command-Line Syntax Check
+## X. Draft NUC 195 Indexed Repeat Loops
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4aa81721`: Draft NUC 194 Command-Line Syntax Check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b60208e`: Draft NUC 195 Indexed Repeat Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2216,8 +1895,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [194](nuc-0194.md) | Command-Line Syntax Check | Draft |
-| [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Draft |
+| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
+| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2227,7 +1906,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4aa81721` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b60208e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

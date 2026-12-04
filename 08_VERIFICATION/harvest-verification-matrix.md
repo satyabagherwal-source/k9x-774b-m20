@@ -16123,3 +16123,8 @@
 | `CYCLE-20261204-WVAO` | `2026-12-04T19:08:31.728Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12276` | Yes (`10328133...`) |
 | `CYCLE-20261204-PVDK` | `2026-12-04T19:31:04.856Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | Yes (`e59800cf...`) |
 | `CYCLE-20261204-Q48X` | `2026-12-04T19:31:16.353Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12277` | Yes (`39b4bc24...`) |
+| `CYCLE-20261204-2NXC` | `2026-12-04T19:41:01.728Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md` | Yes (`1387e651...`) |
+| `CYCLE-20261204-2RML` | `2026-12-04T19:41:06.525Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12278` | Yes (`70a7c638...`) |
+| `CYCLE-20261204-2Z8G` | `2026-12-04T19:41:16.384Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12279` | Yes (`12801074...`) |
+| `CYCLE-20261204-30WE` | `2026-12-04T19:41:18.542Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12280` | Yes (`5428af79...`) |
+| `CYCLE-20261204-31OQ` | `2026-12-04T19:41:19.562Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12281` | Yes (`6cf4cdd0...`) |

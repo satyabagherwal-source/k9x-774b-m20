@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T19:31:23.262Z",
+  "last_updated": "2026-12-04T19:41:26.869Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30487,
+  "total_items": 30495,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "71321daa",
-      "content_hash": "5aaf1604722fe4194e011ecd3bee00438e740f76e3fd3f474f26e7ba5c0deb40",
+      "source_version": "ab12a30f",
+      "content_hash": "d8dbdfb27a3fdf2ecd1cf17deeae08af256066018fbfa2f16e0f8d509cf6c726",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T12:45:30.823Z"
+      "persisted_at": "2026-12-04T19:41:16.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "71321daa",
-      "content_hash": "4e0f86665591a34df1ff32e4c08a10510188a7410cb40410d891ed43dfc9199d",
+      "source_version": "ab12a30f",
+      "content_hash": "19fc0845f61c0db7021adc29d3487e6723fad8132a465c701a09b125feb9f79b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:45:31.035Z"
+      "persisted_at": "2026-12-04T19:41:17.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "da2e753d11e34600580b4b1fdda9e37407e0503dbf4e1febf09fa4c3e0894c1a",
+      "content_hash": "ca56bad0b23c7bfb19400ff8ab297c9305c9cf583cf0ff10a94689d0c6b53954",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T12:48:58.748Z"
+      "persisted_at": "2026-12-04T19:41:26.616Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "587868cb3dddff729c7732a186c14223bded653abdc5c7e65583cbef0d26b2e6",
+      "content_hash": "173a39f46f82bc1fb3fbf36acfb69237081a953ba388b339789ca2de0abda974",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:48:58.999Z"
+      "persisted_at": "2026-12-04T19:41:26.869Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214777,8 +214777,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "71321daa",
-      "content_hash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
+      "source_version": "ab12a30f",
+      "content_hash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215021,6 +215021,11 @@
           "number": 12216,
           "title": "Fix sysdump panic without network driver CRDs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12279,
+          "title": "Raise Go cache build timeout to 30 minutes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215028,7 +215033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T12:45:29.950Z",
+      "verified_at": "2026-12-04T19:41:16.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234356,10 +234361,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bf9b0e2a",
-      "content_hash": "745629384d1844456bbde99097bc61b28ecf82ea6cceaae7eb882088ca868b05",
+      "source_version": "8b60208e",
+      "content_hash": "857c3c61b2beba1acc1d596fa55a30672825be3461df54cfcb664b204037962f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T10:40:04.611Z"
+      "persisted_at": "2026-12-04T19:41:20.105Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -234368,10 +234373,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4aa81721",
-      "content_hash": "62e83914df485803e16b95018cf4f2ed423fce1c1eeeb620c7193b33799acee5",
+      "source_version": "8b60208e",
+      "content_hash": "2267c7402c6f507d75faac3d4c576482ad69b95363b6abf3a261c48512752a7b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:06:43.562Z"
+      "persisted_at": "2026-12-04T19:41:20.346Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239494,8 +239499,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "eb788fcf",
-      "content_hash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
+      "source_version": "05c7ade8",
+      "content_hash": "70a7c63809b00f833e5094a70e181012e2d518b4012cdd86349d4a533ccea478",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -239568,6 +239573,11 @@
           "number": 11989,
           "title": "fix races in worker, terminal, retry, WebSocket and database tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12278,
+          "title": "Remove the nested event loop from plugins, preloads and inspector",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239575,7 +239585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:19:24.886Z",
+      "verified_at": "2026-12-04T19:41:06.225Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239603,10 +239613,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "eb788fcf",
-      "content_hash": "7eb110c7f9b78fb535fcb366d9cf8402ab0c362947386f239a7a5941c6d711f2",
+      "source_version": "05c7ade8",
+      "content_hash": "0f94870ac3403ec5c0f4cd4297b864fc0849b46042fcd2f05ba27380981025ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:25.962Z"
+      "persisted_at": "2026-12-04T19:41:07.326Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -239667,9 +239677,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "f237f044f63291d6b3a18b4ef1dfdd16bd6b7297b2dd7836c7da4108047a6fd6",
+      "content_hash": "90759abb31e597e839ef0acb33257ddcf9c2e8c3a626e9aa4684d5576f01299e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:33.245Z"
+      "persisted_at": "2026-12-04T19:41:24.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -240432,8 +240442,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "ce602dd7",
-      "content_hash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
+      "source_version": "f54bb65f",
+      "content_hash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -240526,6 +240536,11 @@
           "number": 11842,
           "title": "[#33726] DocDB: Write pipelining: release in-memory row locks at early apply",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12280,
+          "title": "[#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespac",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240533,7 +240548,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T21:50:10.739Z",
+      "verified_at": "2026-12-04T19:41:18.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240599,10 +240614,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "f161acfb",
-      "content_hash": "5d85e140670133b90cade58ed985cdac3f2fe825d1dc992b5110f7498d528c0b",
+      "source_version": "f54bb65f",
+      "content_hash": "62ff9e1b52323cb62786386e0eade2e6e1ce03c401ee3df2194e706436545b16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:47:40.592Z"
+      "persisted_at": "2026-12-04T19:41:19.356Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -266456,10 +266471,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "eb788fcf",
-      "content_hash": "383f7587d70c9f6f305e9c48b86de66d56189ebc88d3daa0053b0816e3d8462e",
+      "source_version": "05c7ade8",
+      "content_hash": "0008746adc65d0bf106518e9c558267b93cd6d195580746ce8101b973abd1084",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:26.178Z"
+      "persisted_at": "2026-12-04T19:41:07.541Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -266481,9 +266496,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "b853d4c7f54f23a8911e1ad499dfc80d61310df7043b37653adffb422db68861",
+      "content_hash": "c8bbb7586d2b5faef6c4486e158b4a141bff0419169a96f6d63a00821b2284f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:33.448Z"
+      "persisted_at": "2026-12-04T19:41:24.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -283454,10 +283469,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0d493382",
-      "content_hash": "e2421d52b66e9e8e117d6610c241f2ad0ccf0a74a2ca34172bdf88f860cdf308",
+      "source_version": "f54bb65f",
+      "content_hash": "04cf5a9195be45fbfa3bb2b694a116dc3a5bebaffaf00cec912963ae7c2edc15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:16:22.809Z"
+      "persisted_at": "2026-12-04T19:41:19.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -314998,7 +315013,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clairic",
       "source_version": "hf-cloudflare-clairic",
-      "content_hash": "a747855b5063fce1007623401110baf33ff208022f878323884edc4a77d4c315",
+      "content_hash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
       "promoted_rules": [],
@@ -315007,7 +315022,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:38:52.985Z",
+      "verified_at": "2026-12-04T19:41:01.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315024,9 +315039,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clairic Core Invariants",
       "repository": "Cloudflare/clairic",
       "source_version": "hf-cloudflare-clairic",
-      "content_hash": "a1892b3eefc4ea7373708dff75dda737a7b26048a8a8807bc5c021329142b476",
+      "content_hash": "cc1739eb3bd9e9f8a81e1fd2531ec51c651af4bd0c878b636ee8bea6fc4f6926",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T21:38:53.516Z"
+      "persisted_at": "2026-12-04T19:41:02.009Z"
     },
     "rule-9550": {
       "learning_id": "rule-9550",
@@ -315124,9 +315139,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clairic-learnings Core Invariants",
       "repository": "hf-cloudflare-clairic-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2cbc054cdefb1d103140ba5fcdcf581052d5a31922003ddef9f63b613f2819a",
+      "content_hash": "0f9b28fe9ad58f3fa47c1e5b9c6dcd98548a96cba5fe14326a4c6847c9b7a029",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T21:39:12.961Z"
+      "persisted_at": "2026-12-04T19:41:25.445Z"
     },
     "rule-9552": {
       "learning_id": "rule-9552",
@@ -361214,10 +361229,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "eb788fcf",
-      "content_hash": "1ec185a9717232d4518a795917193a53a242b4cc265db279017d3e0bce57ae49",
+      "source_version": "05c7ade8",
+      "content_hash": "78e416beb8c4ea4d2737bfc36b1c2addb1a446ec7bbd03758b984f41f8d325da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:25.721Z"
+      "persisted_at": "2026-12-04T19:41:07.080Z"
     },
     "rule-10642": {
       "learning_id": "rule-10642",
@@ -361279,9 +361294,9 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "894e56eaf16067ed50b0cc2baddfa98c573ae9c82dff975690b8b7eab0ea54a5",
+      "content_hash": "575dde496d2b102a6c4683ee34a9ee972f791cf309fb7619582605759955f3a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:33.017Z"
+      "persisted_at": "2026-12-04T19:41:24.436Z"
     },
     "rule-10644": {
       "learning_id": "rule-10644",
@@ -422526,6 +422541,108 @@
       "content_hash": "b02c34dba8746cd221abef593d188de9fe0f1be8db24f0ccb3df573eb12005bd",
       "domain_letter": "I",
       "persisted_at": "2026-12-04T19:31:21.339Z"
+    },
+    "rule-12278": {
+      "learning_id": "rule-12278",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12278,
+      "title": "Remove the nested event loop from plugins, preloads and inspector",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "05c7ade8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:41:06.225Z"
+    },
+    "candidate_directive-remove-the-nested-event-loop-from-plugins-preloads-and-inspector": {
+      "item_id": "candidate_directive-remove-the-nested-event-loop-from-plugins-preloads-and-inspector",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-358M-remove-the-nested-event-loop-from-plugins-preloads-and-inspector.md",
+      "title": "Remove the nested event loop from plugins, preloads and inspector",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f71fa53e93f246aac3f042da25e2075e9a4c608040d549bc96b1b360322e24a5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T19:41:24.170Z"
+    },
+    "rule-12279": {
+      "learning_id": "rule-12279",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12279,
+      "title": "Raise Go cache build timeout to 30 minutes",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "ab12a30f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:41:16.083Z"
+    },
+    "candidate_directive-raise-go-cache-build-timeout-to-30-minutes": {
+      "item_id": "candidate_directive-raise-go-cache-build-timeout-to-30-minutes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZGN-raise-go-cache-build-timeout-to-30-minutes.md",
+      "title": "Raise Go cache build timeout to 30 minutes",
+      "repository": "cilium/cilium",
+      "source_version": "ab12a30f",
+      "content_hash": "640dc952e172e69bd65a74f2a8d8d178a1503a771b9d3a6ff70a081513779f1b",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T19:41:16.680Z"
+    },
+    "rule-12280": {
+      "learning_id": "rule-12280",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12280,
+      "title": "[#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespac",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "f54bb65f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:41:18.243Z"
+    },
+    "candidate_directive-33918-docdb-fix-org-yb-pgsql-testpgregresstablespaces-testpgregresstablespac": {
+      "item_id": "candidate_directive-33918-docdb-fix-org-yb-pgsql-testpgregresstablespaces-testpgregresstablespac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3155-33918-docdb-fix-org-yb-pgsql-testpgregresstablespaces-testpgregresstablespac.md",
+      "title": "[#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespac",
+      "repository": "yugabyte/yugabyte-db",
+      "source_version": "f54bb65f",
+      "content_hash": "7b5c61f2427e4ba5512e41dc2f99f9a2b76927ba6f05a6acfb2e8a381999f29a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T19:41:18.861Z"
+    },
+    "candidate_directive-draft-nuc-195-indexed-repeat-loops": {
+      "item_id": "candidate_directive-draft-nuc-195-indexed-repeat-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-31WV-draft-nuc-195-indexed-repeat-loops.md",
+      "title": "Draft NUC 195 Indexed Repeat Loops",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "8b60208e",
+      "content_hash": "3eb06e782b7a4e5288a24fd887f8e657dcb51f12d6b7f97008bbff511076cade",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T19:41:19.859Z"
+    },
+    "candidate_directive-ci-raise-go-cache-build-timeout-to-30-minutes": {
+      "item_id": "candidate_directive-ci-raise-go-cache-build-timeout-to-30-minutes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36XQ-ci-raise-go-cache-build-timeout-to-30-minutes.md",
+      "title": "ci: Raise Go cache build timeout to 30 minutes",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8111db100b333959b6ed473a12e9bd2118eb5a348b445b1a6890d9fcc0a74467",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T19:41:26.370Z"
     }
   },
   "ai-builder-brain": {

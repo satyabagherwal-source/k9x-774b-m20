@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T19:31:16.368Z",
+  "last_updated": "2026-12-04T19:41:19.577Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
-      "verified_at": "2026-12-04T16:06:42.771Z",
+      "content_hash": "6cf4cdd02e343e9a41547142585a96a90b5a88aea54e1a67e815dda9eeddcccb",
+      "verified_at": "2026-12-04T19:41:19.576Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:06:42.771Z"
+      "last_updated": "2026-12-04T19:41:19.576Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
-      "verified_at": "2026-12-04T12:45:30.283Z",
+      "content_hash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
+      "verified_at": "2026-12-04T19:41:16.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T12:45:30.283Z"
+      "last_updated": "2026-12-04T19:41:16.398Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
-      "verified_at": "2026-12-03T18:47:39.697Z",
+      "content_hash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
+      "verified_at": "2026-12-04T19:41:18.556Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:47:39.697Z"
+      "last_updated": "2026-12-04T19:41:18.556Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "cb3f5bff22745cab738f53fdd49beed0432dd8b66c55e3c0b8d30a91a1f3f06a",
-      "verified_at": "2026-12-03T12:19:25.189Z",
+      "content_hash": "70a7c63809b00f833e5094a70e181012e2d518b4012cdd86349d4a533ccea478",
+      "verified_at": "2026-12-04T19:41:06.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:19:25.189Z"
+      "last_updated": "2026-12-04T19:41:06.539Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",
@@ -19596,14 +19596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clairic",
-      "content_hash": "a747855b5063fce1007623401110baf33ff208022f878323884edc4a77d4c315",
-      "verified_at": "2026-11-27T21:38:53.291Z",
+      "content_hash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
+      "verified_at": "2026-12-04T19:41:01.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T21:38:53.291Z"
+      "last_updated": "2026-12-04T19:41:01.742Z"
     },
     "Kianuni/Erosion-CN": {
       "repository": "Kianuni/Erosion-CN",

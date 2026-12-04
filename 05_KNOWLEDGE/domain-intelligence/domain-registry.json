@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T19:31:23.002Z",
+  "last_updated": "2026-12-04T19:41:26.616Z",
   "total_records": 3339,
   "domains": {
     "A": {
@@ -9082,8 +9082,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "5aaf1604722fe4194e011ecd3bee00438e740f76e3fd3f474f26e7ba5c0deb40",
-      "created_at": "2026-12-04T12:45:30.823Z"
+      "content_hash": "d8dbdfb27a3fdf2ecd1cf17deeae08af256066018fbfa2f16e0f8d509cf6c726",
+      "created_at": "2026-12-04T19:41:16.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9100,8 +9100,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "da2e753d11e34600580b4b1fdda9e37407e0503dbf4e1febf09fa4c3e0894c1a",
-      "created_at": "2026-12-04T12:48:58.748Z"
+      "content_hash": "ca56bad0b23c7bfb19400ff8ab297c9305c9cf583cf0ff10a94689d0c6b53954",
+      "created_at": "2026-12-04T19:41:26.616Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -16418,8 +16418,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "745629384d1844456bbde99097bc61b28ecf82ea6cceaae7eb882088ca868b05",
-      "created_at": "2026-12-04T10:40:04.611Z"
+      "content_hash": "857c3c61b2beba1acc1d596fa55a30672825be3461df54cfcb664b204037962f",
+      "created_at": "2026-12-04T19:41:20.105Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -28290,8 +28290,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "e2421d52b66e9e8e117d6610c241f2ad0ccf0a74a2ca34172bdf88f860cdf308",
-      "created_at": "2026-12-02T01:16:22.809Z"
+      "content_hash": "04cf5a9195be45fbfa3bb2b694a116dc3a5bebaffaf00cec912963ae7c2edc15",
+      "created_at": "2026-12-04T19:41:19.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -36736,8 +36736,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clairic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clairic-research-knowledge-intelligence-cloudflare-clairic-core-in.md",
       "repository": "Cloudflare/clairic",
-      "content_hash": "a1892b3eefc4ea7373708dff75dda737a7b26048a8a8807bc5c021329142b476",
-      "created_at": "2026-11-27T21:38:53.516Z"
+      "content_hash": "cc1739eb3bd9e9f8a81e1fd2531ec51c651af4bd0c878b636ee8bea6fc4f6926",
+      "created_at": "2026-12-04T19:41:02.009Z"
     },
     "domain_intelligence-technical-construction-intelligence-rocketride-org-rocketride-server-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rocketride-org-rocketride-server-core-invari",
@@ -36805,8 +36805,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clairic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clairic-learnings-research-knowledge-intelligence-hf-cloudflare-cl.md",
       "repository": "hf-cloudflare-clairic-learnings",
-      "content_hash": "f2cbc054cdefb1d103140ba5fcdcf581052d5a31922003ddef9f63b613f2819a",
-      "created_at": "2026-11-27T21:39:12.961Z"
+      "content_hash": "0f9b28fe9ad58f3fa47c1e5b9c6dcd98548a96cba5fe14326a4c6847c9b7a029",
+      "created_at": "2026-12-04T19:41:25.445Z"
     },
     "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -46713,8 +46713,8 @@
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "1ec185a9717232d4518a795917193a53a242b4cc265db279017d3e0bce57ae49",
-      "created_at": "2026-12-03T12:19:25.721Z"
+      "content_hash": "78e416beb8c4ea4d2737bfc36b1c2addb1a446ec7bbd03758b984f41f8d325da",
+      "created_at": "2026-12-04T19:41:07.080Z"
     },
     "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -46722,8 +46722,8 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-learnings-quality-verification-intelligence-oven-sh-bun-learnings-co.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "894e56eaf16067ed50b0cc2baddfa98c573ae9c82dff975690b8b7eab0ea54a5",
-      "created_at": "2026-12-03T12:19:33.017Z"
+      "content_hash": "575dde496d2b102a6c4683ee34a9ee972f791cf309fb7619582605759955f3a4",
+      "created_at": "2026-12-04T19:41:24.436Z"
     },
     "DOM-D-439581EA": {
       "record_id": "DOM-D-439581EA",
