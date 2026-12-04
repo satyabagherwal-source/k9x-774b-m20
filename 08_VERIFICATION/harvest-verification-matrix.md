@@ -16105,3 +16105,8 @@
 | `CYCLE-20261204-VCAI` | `2026-12-04T18:11:21.210Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12264` | Yes (`7d911878...`) |
 | `CYCLE-20261204-VET0` | `2026-12-04T18:11:24.468Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12265` | Yes (`75be6174...`) |
 | `CYCLE-20261204-VIDI` | `2026-12-04T18:11:29.094Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12266` | Yes (`440c3b27...`) |
+| `CYCLE-20261204-D3QR` | `2026-12-04T18:25:09.939Z` | `akhaliq/MiniMax-H3-Image-Character-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md` | Yes (`98a1c3f2...`) |
+| `CYCLE-20261204-D6LK` | `2026-12-04T18:25:13.640Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12267` | Yes (`7ddc1530...`) |
+| `CYCLE-20261204-D9HF` | `2026-12-04T18:25:17.379Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12268` | Yes (`37ed6f63...`) |
+| `CYCLE-20261204-DBAE` | `2026-12-04T18:25:19.718Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`accfaff0...`) |
+| `CYCLE-20261204-DGI7` | `2026-12-04T18:25:26.479Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12269` | Yes (`8b0f5c39...`) |

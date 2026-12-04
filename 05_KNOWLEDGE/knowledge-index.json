@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T18:11:37.058Z",
+  "last_updated": "2026-12-04T18:25:33.789Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30459,
+  "total_items": 30470,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222481,13 +222481,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7OCI-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DBJ9-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
-      "source_version": "HEAD",
-      "content_hash": "52777a06910edd41db82510b65021cb979616359bce625eaf8dab3f993bb45b3",
+      "repository": "fabio-rovai/open-ontologies",
+      "source_version": "dfb8fd6a",
+      "content_hash": "7089ea523a960482e69bad5e0328add8fbbb866947464524c15d215d488fb06c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T18:05:16.675Z"
+      "persisted_at": "2026-12-04T18:25:20.041Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -237055,8 +237055,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "2bd04a25",
-      "content_hash": "16cc0fd757be50d9c5b08f772b36503cfd28f6008388d73adbd57272c59c6f9c",
+      "source_version": "9d3f750b",
+      "content_hash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -237154,6 +237154,11 @@
           "number": 11978,
           "title": "don't panic on `)` in an `@layer` prelude",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12267,
+          "title": "shared semantic infrastructure",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237161,7 +237166,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:24:00.440Z",
+      "verified_at": "2026-12-04T18:25:13.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237215,10 +237220,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "2bd04a25",
-      "content_hash": "a2f19665f7fdaf1e960248aa02700e89a2837e7bc54c79180f079349d3e52165",
+      "source_version": "9d3f750b",
+      "content_hash": "47f7384aa37eb4bcbd13a5fb96cf3a1df363514d1013a15b063d2f149bd8cf47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:01.925Z"
+      "persisted_at": "2026-12-04T18:25:14.452Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -237431,9 +237436,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "2033c731cdc1ab80bb56e1f6d8016986df405a8f6b7e39e2dc1fabf01dfd4fb2",
+      "content_hash": "368221de3492fd1461fa68e368d6edbfaaa2b626d75ee47f8105c743044328bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:23.408Z"
+      "persisted_at": "2026-12-04T18:25:31.990Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -238189,8 +238194,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "7b96570b",
-      "content_hash": "49b8480bd282c77b2e4843f60389af00d1b907503aae63df10368ecb68692659",
+      "source_version": "849b588b",
+      "content_hash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -238293,6 +238298,11 @@
           "number": 12062,
           "title": "Run Flyway migration tests on shared test databases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12269,
+          "title": "Accelerate spatial join build geometries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238300,7 +238310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:54:15.106Z",
+      "verified_at": "2026-12-04T18:25:26.152Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238342,10 +238352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "7b96570b",
-      "content_hash": "c40ba9f00d288f02a8895c775216aad87e9bd05cd8c5567488ea503ca0617611",
+      "source_version": "849b588b",
+      "content_hash": "b1ca8f5c2befa3ec5c33dbea0276166124ba1ba288454179471336ac54888442",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:54:16.112Z"
+      "persisted_at": "2026-12-04T18:25:27.068Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -238354,10 +238364,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "7b96570b",
-      "content_hash": "4e59c9e255d3a218237129e88b4b9d76bbba6e69916a6a1ca4ac69668b66195f",
+      "source_version": "849b588b",
+      "content_hash": "a23390254756ed5fd98a1c06abcf1161741dc869ff483b3e575f45dd3e200d63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:54:16.431Z"
+      "persisted_at": "2026-12-04T18:25:27.327Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -246193,14 +246203,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "4a27eafb",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "dfb8fd6a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T18:05:03.484Z"
+      "verified_at": "2026-12-04T18:25:19.390Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -259616,8 +259626,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "f955d267",
-      "content_hash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
+      "source_version": "dfb8fd6a",
+      "content_hash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -259667,7 +259677,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:16:50.018Z",
+      "verified_at": "2026-12-04T18:25:19.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259709,10 +259719,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "f955d267",
-      "content_hash": "4112ae5c9a6f0096f9c91174c1787ac5daedc6286441efdbec15148d14351c10",
+      "source_version": "dfb8fd6a",
+      "content_hash": "90b399abfe8f4bd4fe4355de35180d633cb9fda815b64dd0709d2c39fef67ca3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T19:16:50.821Z"
+      "persisted_at": "2026-12-04T18:25:20.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -259721,10 +259731,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "f955d267",
-      "content_hash": "96f8f71e7585785021cdd0fef4d86d89f4f94acac8d0fc2940628c068949e781",
+      "source_version": "dfb8fd6a",
+      "content_hash": "9d03fd6bc8bd42c03b3bb0628c6c23effafd4a0c1929fb0a4586b422e37e1d72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:16:51.023Z"
+      "persisted_at": "2026-12-04T18:25:20.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -305183,7 +305193,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "4f7ef1b33de7aec3c802a6cae1ea91e7f66c78bbb4e27f5c28bd845d62dca2e1",
+      "content_hash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "promoted_rules": [],
@@ -305192,7 +305202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:24:29.204Z",
+      "verified_at": "2026-12-04T18:25:09.611Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305209,9 +305219,9 @@
       "title": "Research & Knowledge Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "f0af07c6085547024d2ce95c3e861e24efb25db02e7bfc6eda834093dcf7d2c8",
+      "content_hash": "b44ac1ea1d84b56bbf3b58276f40efdfd2ba50b99b5d2b881a9c47ab3e16e0dd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:24:29.732Z"
+      "persisted_at": "2026-12-04T18:25:10.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn",
@@ -305221,9 +305231,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "53d1f6bd318e2835e663bc190d25267ec64dfb4162e307a1ec54988224cf00b4",
+      "content_hash": "8d6c6c170fba81052834dc003755e0ce9c68f295e0f2f9b4d3c58c73d7efbdd6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:24:42.895Z"
+      "persisted_at": "2026-12-04T18:25:32.583Z"
     },
     "rule-9323": {
       "learning_id": "rule-9323",
@@ -401928,14 +401938,19 @@
       "slug": "erkamyaman-unslop-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/unslop-anything",
-      "source_version": "45e97c36",
-      "content_hash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
+      "source_version": "8d86d9b6",
+      "content_hash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "promoted_rules": [
         {
           "number": 11725,
           "title": "catch Flutter SweepGradient and SwiftUI EllipticalGradient",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12268,
+          "title": "apply the identifier check to every space-less buzzword",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -401944,7 +401959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:54:15.586Z",
+      "verified_at": "2026-12-04T18:25:17.061Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -401998,10 +402013,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "45e97c36",
-      "content_hash": "84d54698781528eba596b1c1e8ab476b3b539a776e2a44eba18f6445194042eb",
+      "source_version": "8d86d9b6",
+      "content_hash": "425d6b296ea17dbb64de8e64628c75932d215b1a0b1a8a7d36ba0b545e4eef16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:54:16.669Z"
+      "persisted_at": "2026-12-04T18:25:18.180Z"
     },
     "rule-11726": {
       "learning_id": "rule-11726",
@@ -402061,9 +402076,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ae6714a1222e46e8e14376956e34ad28ae29628f7dc4898105fff1458c14a07",
+      "content_hash": "0796d318c9d4c2aee0efe593bf1b60b0ef6fe7223776a7cb4b545dfa46cc3caf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:54:31.012Z"
+      "persisted_at": "2026-12-04T18:25:33.789Z"
     },
     "rule-11727": {
       "learning_id": "rule-11727",
@@ -422108,6 +422123,144 @@
       "content_hash": "06fb83610d22632d7629cb781379562fe158c4d06c93655510320f3da7246a83",
       "domain_letter": "K",
       "persisted_at": "2026-12-04T18:11:34.711Z"
+    },
+    "rule-12267": {
+      "learning_id": "rule-12267",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12267,
+      "title": "shared semantic infrastructure",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "9d3f750b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:25:13.337Z"
+    },
+    "candidate_directive-shared-semantic-infrastructure": {
+      "item_id": "candidate_directive-shared-semantic-infrastructure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DKCC-shared-semantic-infrastructure.md",
+      "title": "shared semantic infrastructure",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffe97230d2a59a624723b190253a88c370a6ae95b48bd30911f701ece54e84fc",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T18:25:31.453Z"
+    },
+    "domain_intelligence-product-intelligence-biomejs-biome-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-biomejs-biome-product-intelligence-biomejs-biome-core-invariants.md",
+      "title": "Product Intelligence: biomejs/biome Core Invariants",
+      "repository": "biomejs/biome",
+      "source_version": "9d3f750b",
+      "content_hash": "a85afbdba32c01592ac4c437187d24f4910b42e2359bfef7f97cc91a2d45ea28",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T18:25:14.206Z"
+    },
+    "rule-12268": {
+      "learning_id": "rule-12268",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12268,
+      "title": "apply the identifier check to every space-less buzzword",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "8d86d9b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:25:17.061Z"
+    },
+    "candidate_directive-apply-the-identifier-check-to-every-space-less-buzzword": {
+      "item_id": "candidate_directive-apply-the-identifier-check-to-every-space-less-buzzword",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D9PS-apply-the-identifier-check-to-every-space-less-buzzword.md",
+      "title": "apply the identifier check to every space-less buzzword",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "8d86d9b6",
+      "content_hash": "886e0c34878701900c4dfce5647edb2a361a2e16357f8df5869653769cf20e6a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:25:17.684Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-quality-verification-intelligence-erkamyaman-unslop-a.md",
+      "title": "Quality & Verification Intelligence: erkamyaman/unslop-anything Core Invariants",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "8d86d9b6",
+      "content_hash": "bbe4c540ecd3cf95f8136e8d9b84dd88874ced51d37f45e37c117990a433c477",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:25:17.941Z"
+    },
+    "rule-12269": {
+      "learning_id": "rule-12269",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12269,
+      "title": "Accelerate spatial join build geometries",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "849b588b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:25:26.152Z"
+    },
+    "candidate_directive-accelerate-spatial-join-build-geometries": {
+      "item_id": "candidate_directive-accelerate-spatial-join-build-geometries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DGR0-accelerate-spatial-join-build-geometries.md",
+      "title": "Accelerate spatial join build geometries",
+      "repository": "trinodb/trino",
+      "source_version": "849b588b",
+      "content_hash": "0c2af9c2dacb983c6e87e7fc1716d85f84ffcb71611ac017cc1ee30c88195e26",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T18:25:26.801Z"
+    },
+    "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-biomejs-biome-learnings-product-intelligence-biomejs-biome-learnings-core-invari.md",
+      "title": "Product Intelligence: biomejs-biome-learnings Core Invariants",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b411ebb91c158bcdf95fea603c313826dee786668b64ec37b50b1f2eb901d69",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T18:25:31.734Z"
+    },
+    "candidate_directive-detect-apply-the-identifier-check-to-every-space-less-buzzword": {
+      "item_id": "candidate_directive-detect-apply-the-identifier-check-to-every-space-less-buzzword",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DLQC-detect-apply-the-identifier-check-to-every-space-less-buzzword.md",
+      "title": "detect): apply the identifier check to every space-less buzzword",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "568b480b14d8a0552019ae0bc9c33b05958ef4fa99392cafe5ab155418f2009c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:25:33.256Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-learnings-core-inva": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-learnings-quality-verification-intelligence-erkamyama.md",
+      "title": "Quality & Verification Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8069bd7b0573c933670fbbc584e0245fbec0ee1cd24ab9b38b717d25588c8fb5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:25:33.533Z"
     }
   },
   "ai-builder-brain": {

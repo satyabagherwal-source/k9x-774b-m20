@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T18:11:29.111Z",
+  "last_updated": "2026-12-04T18:25:26.494Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "49b8480bd282c77b2e4843f60389af00d1b907503aae63df10368ecb68692659",
-      "verified_at": "2026-12-03T17:54:15.484Z",
+      "content_hash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
+      "verified_at": "2026-12-04T18:25:26.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:54:15.484Z"
+      "last_updated": "2026-12-04T18:25:26.494Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "16cc0fd757be50d9c5b08f772b36503cfd28f6008388d73adbd57272c59c6f9c",
-      "verified_at": "2026-12-03T11:24:00.828Z",
+      "content_hash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
+      "verified_at": "2026-12-04T18:25:13.655Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:24:00.828Z"
+      "last_updated": "2026-12-04T18:25:13.655Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
-      "verified_at": "2026-12-03T19:16:50.265Z",
+      "content_hash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
+      "verified_at": "2026-12-04T18:25:19.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:16:50.265Z"
+      "last_updated": "2026-12-04T18:25:19.733Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -19476,14 +19476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "4f7ef1b33de7aec3c802a6cae1ea91e7f66c78bbb4e27f5c28bd845d62dca2e1",
-      "verified_at": "2026-11-27T00:24:29.497Z",
+      "content_hash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
+      "verified_at": "2026-12-04T18:25:09.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T00:24:29.497Z"
+      "last_updated": "2026-12-04T18:25:09.953Z"
     },
     "inworld/voice-isolator": {
       "repository": "inworld/voice-isolator",
@@ -21036,14 +21036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-unslop-anything",
-      "content_hash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
-      "verified_at": "2026-12-02T06:54:15.907Z",
+      "content_hash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
+      "verified_at": "2026-12-04T18:25:17.394Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:54:15.907Z"
+      "last_updated": "2026-12-04T18:25:17.394Z"
     },
     "alesha-pro/Looped-Qwen3.8-Flash-Next": {
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",

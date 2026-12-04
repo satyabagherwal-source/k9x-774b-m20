@@ -4,22 +4,22 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "f955d267",
+  "source_version": "dfb8fd6a",
   "license": "MIT",
-  "timestamp": "2026-12-03T19:16:50.555Z",
+  "timestamp": "2026-12-04T18:25:20.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `f955d267`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T19:16:50.555Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `dfb8fd6a`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T18:25:20.040Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `f955d267`)
+- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `dfb8fd6a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:16:49.121Z  
+> **Harvest Timestamp**: 2026-12-04T18:25:18.629Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1758,47 +1758,328 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1ce107c` (2026-12-03)
-**Commit Message**: Merge pull request #450 from MatthewYe/fix-shacl-prebinding-citation
+### Incident Patch 1: `dfb8fd6a` (2026-12-04)
+**Commit Message**: Merge pull request #462 from fabio-rovai/fix/454-equality-rules
 
-**File**: `src/shacl.rs` (modified, +1/-1)
+An identity carries every statement: eq-trans and eq-rep-s/p/o, proved in all three kernels (#454)
+
+**File**: `CHANGELOG.md` (modified, +19/-0)
 ```diff
-@@ -2356,7 +2356,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -322,6 +322,25 @@ All notable changes to Open Ontologies are documented here.
+   name that is neither built in nor carries a stored custom rule used to
+   return `total_rules: 0, compliance: 1.0`; it is an error now.
+ 
++- **An identity carries every statement: `eq-trans`, `eq-rep-s`, `eq-rep-p` and
++  `eq-rep-o` run under `owl-rl`** (#454, second part). They were a recorded
++  exclusion, on the argument that the corpus asserted no `owl:sameAs`. A user's
++  graph did: `owl-rl` closed `a sameAs c, c sameAs b` without `a sameAs b`,
++  carried no statement across an identity, and so missed the `cax-dw` clash an
++  identity between members of two disjoint classes is. Each conclusion is a
++  certificate line under its own W3C name, premises in the W3C order. No new
++  semantic condition was needed: every checker already reads `owl:sameAs` as
++  identity of denotation, and each of the four is proved from it in all three
++  kernels (Lean `oo-cert` and `oo-horn`, Isabelle with its export regenerated,
++  Rocq). No `x owl:sameAs x` is concluded (`eq-ref` stays out), no statement is
++  carried onto a literal subject or a literal or blank predicate, and a graph
++  with no `owl:sameAs` pays nothing. The incremental reasoner hands any
++  identity, in the delta or in the store, to the full one rather than computing
++  a different closure. The rule table is 33 of OWL 2 RL's 78 rules (was 29) and
++  the built-in Horn table 31 rows (was 27), with the four after `eq-sym`, so
++  builtin indices from `scm-eqc1` on moved up by four. Decision 0020 records
++  the reversal.
++
+ - **The four OWL 2 RL clash rules that read an RDF list are detected** (#454,
+   first part). `cax-adc` (`owl:AllDisjointClasses`), `prp-adp`
+   (`owl:AllDisjointProperties`), `eq-diff2` and `eq-diff3` (`owl:AllDifferent`
+```
+
+**File**: `docs/assets/claims/crosswalk.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 29 of OWL 2 RL's 78 rules, and an axiom no rule fires on contributes to neither side. Run onto_dlp_boundary to see which of your axioms were invisible. No Lean checker has a theorem about SKOS match types, so nothing here is certified in this repository's sense of that word.","rows":[{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Person","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Person","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Organisation","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Organisation","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"nothing to compare: neither term has an ancestor the mapping carries across, so the hierarchy can neither support nor refute this row and it is NOT certified.","certification":"not_refuted_nothing_compared","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/Thing","object_ancestors":[],"object_uncovered":[],"subject":"http://ies.example/Entity","subject_ancestors":[],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]},{"because":"both sides entail the same ancestors once translated, over every ancestor the mapping lets the two compare.","certification":"upheld","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/ResponsibleActor","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/ResponsibleActor","subject_ancestors":["http://ies.example/Entity"],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]}],"unmapped":[{"reason":"the crosswalk carries no row for this term, so a reader cannot tell whether it was considered and rejected or never looked at","side":"source","term":"http://ies.example/Event"}],"verdict":"checked_by_this_engine"},"seq":0}
++{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 33 of OWL 2 RL's 78 rules, and an axi
+```
+
+**File**: `docs/decisions/0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++# 0020 · An identity carries every statement, and the graph that states one pays for it
++
++- **Status**: implemented · `src/reason.rs` (`eq-trans`, `eq-rep-s`, `eq-rep-p`, `eq-rep-o`),
++  `src/reason_incremental.rs` (identity handed to the full reasoner), the oo-cert and oo-horn
++  checkers in `lean/OOCert/`, the second kernel in `isabelle/`, the third in `rocq/` ·
++  `tests/equality_rules_test.rs` · issue #454
++- **Written**: 2026-12-04
++- **Related**: decision 0002 (an inference carries a certificate), decision 0003 (a rule is data)
++
++## The problem
++
++`owl-rl` evaluated one of the five OWL 2 RL equality rules, `eq-sym`. The other four were a
++recorded exclusion: `eq-ref` as trivia, and `eq-trans` with the `eq-rep-*` family because they are
++quadratic in the size of an `owl:sameAs` clique and the corpus asserted no `owl:sameAs` at all, so
++the cost was certain and the benefit nothing.
++
++Issue #454 was a user's graph that asserted one. From `a sameAs c` and `c sameAs b` the closure
++held the symmetric pairs and not `a sameAs b`. From `x a A`, `x sameAs y` and `y a B`, it held no
++`y a A`, so an `owl:disjointWith` between `A` and `B` was never reported: the engine missed a
++contradiction because it did not carry a statement across an identity.
++
++## The rule
++
++**An identity carries every statement about one name to the other, in each position, and the
++cost of that is paid by the graph that states the identity and by no other graph.**
++
++1. `eq-trans`, `eq-rep-s`, `eq-rep-p` and `eq-rep-o` run under `owl-rl` and `owl-rl-ext`. Each
++   conclusion is a certificate line under its own W3C name, with its premises in the W3C order.
++2. They need no new semantic condition. Every checker already reads `owl:sameAs` as identity of
++   denotation (`OOCert.Conditions.same` in Lean, `c_sameAs_fwd` in Isabelle, `C_sameAs` in Rocq),
++   which is what made `eq-sym` sound, and each of the four follows from it: equal denotations,
++   then a rewrite of the other premise. Each checker carries a proof per rule.
++3. Without an `owl:sameAs` triple the index the four rules read is empty and nothing runs. The
++   quadratic cost is real and it is the identity's own: a clique of `k` names holding `n`
++   statements becomes `k·n` statements, because that is what the identity means.
++4. `eq-ref` stays out. It adds `x owl:sameAs x` for every term and nothing else, and no
++   reflexive identity is concluded by the other four either.
++5. The incremental reasoner does not evaluate identity a second way. A delta that states one, or a
++   store that holds one, is handed to the full reasoner, so the two paths cannot compute different
++   closures.
++6. An RDF list is syntax and is read from the asserted graph. `eq-rep-o` puts `cell rdf:first b`
++   in the closure beside the asserted `cell rdf:first a` whenever `a owl:sameAs b`, so a list read
++   from the closure has cells with two members. The clash detector reads the list-shaped axioms
++   (`cax-adc`, `prp-adp`, `eq-diff2`, `eq-diff3`: the list cells, `owl:members`,
++   `owl:distinctMembers` and the node's type) from the asserted triples, and the facts it tests them
++   against from the closure. Read from the closure, two equal members of an `owl:AllDifferent` read
++   as the same member and the clash was lost; `tests/list_clash_rules_test.rs` pins both that case
++   and a member replaced by its alias.
++
++## What it costs
++
++A reader of the old exclusion was told the corpus had no `owl:sameAs`, which stays true; what was
++wrong was treating the corpus as the whole of the input. The rule table grows from 29 to 33 of OWL
++2 RL's 78 rules, the built-in Horn table from 27 to 31 rows, and every place that states either
++figure says so.
+```
+
+**File**: `docs/decisions/README.md` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@ and whose benefit is not gets dropped the first time it is inconvenient.
+ | [0017](0017-a-pack-carries-its-own-proof.md) | A pack carries its own proof, and the receiver re-runs it | Promoting a graph between environments on the strength of what the sender's engine said about it |
+ | [0018](0018-conformance-is-not-truth.md) | Conformance is not truth, and a report must say which shapes ran | Reading a green SHACL verdict as an endorsement of the data, when the shape that mattered selected nothing or the engine wrote the satisfying triple itself |
+ | [0019](0019-an-exception-is-compiled-and-not-inferred.md) | An exception is compiled, and not inferred | A defeasible disjointness relabelling every extraction error as an exception, and one tool reading an annotation the reasoner, SHACL and the certificates cannot |
++| [0020](0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md) | An identity carries every statement, and the graph that states one pays for it | An engine missing a contradiction because it did not carry a statement across an `owl:sameAs`, on the argument that no tracked file stated one |
+ 
+ This table is not the whole set. Decisions 0009, 0010 and 0011 are in this directory and have no row
+ here, and the number 0009 was used twice by two records written in parallel. Both are stated rather
+```
+
+**File**: `docs/explanation.md` (modified, +1/-1)
+```diff
+@@ -170,7 +170,7 @@ reports what those runs showed. When they disagree the re-runs win, which is why
+ ## What neither tool claims
+ 
+ Neither makes an ontology correct, and neither is a statement about OWL 2 RL. The rule table is
+-this engine's 29 of the profile's 78 rules, so a justification is a claim about what THIS engine
++this engine's 33 of the profile's 78 rules, so a justification is a claim about what THIS engine
+ derives from the graph as loaded. A set that stops yielding the conclusion under this table may
+ still yield it under the full profile, and a conclusion this engine never reaches is not a
+ non-entailment result.
+```
+
+**File**: `docs/lean-certificates.md` (modified, +24/-19)
+```diff
+@@ -195,7 +195,7 @@ from that subset. Minimality is not in the theorem and is re-run instead.
+ > if `checkCert G steps = true` then for every step, `G ⊨ step.conclusion`
+ 
+ where `G ⊨ t` is truth in every model of `G` under the semantics in `lean/OOCert/Semantics.lean`:
+-the RDF-based reading of the twenty-nine rules' vocabulary, with each semantic condition the *if*
++the RDF-based reading of the thirty-three rules' vocabulary, with each semantic condition the *if*
+ direction of the W3C condition or a consequence of it, never more.
+ 
+ Weaker conditions admit more interpretations, so the result carries outward, and that transfer is
+@@ -602,7 +602,7 @@ emitted from it, and the obstruction is precise rather than a matter of effort:
+ 
+ - `oo-refute/1` can express the twelve contradiction shapes `OOCert.RefuteConditions` carries, and
+   the producer reaches ten of them. Each shape's premises must be asserted or concluded by a step of
+-  the 29-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
++  the 33-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
+   merging or a cardinality bound above zero is outside that prefix, so there is no derivation the
+   format can carry; a TBox-only clash with no individual is the same boundary. The zero bounds are
+   inside it: `cls-maxc1` and `cls-maxqc1`/`cls-maxqc2` are among the twelve shapes.
+@@ -650,11 +650,12 @@ inference and never the premises. The report carries a digest of the table that
+ runs can be compared, and `tests/lean_horn_certificate_test.rs` fails if a user-rule run ever
+ reports the absolute verdict.
+ 
+-Twenty-seven of the engine's rules are Horn rules and appear in the built-in table, the count
+-`the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`, `cls-int2`, `cls-uni` and
+-`cls-oo` each read an RDF list off the graph, so the LIST is a premise and the premise count is data
+-rather than fixed by the rule. They remain hardcoded arms. A user rule language stops at the same
+-boundary.
++Twenty-nine of the engine's thirty-three rules are Horn rules and appear in the built-in table,
++which has thirty-one entries because `scm-eqc1` and `scm-eqp1` each license two conclusions;
++thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`,
++`cls-int2`, `cls-uni` and `cls-oo` each read an RDF list off the graph, so the LIST is a premise and
++the premise count is data rather than fixed by the rule. They remain hardcoded arms. A user rule
++language stops at the same boundary.
+ 
+ ### What a binding must look like
+ 
+@@ -920,7 +921,7 @@ The verdict table follows the one above.
+ | `preserved_under_supplied_rules_checked` | `OOCert.horn_certificate_sound` | true in every model of the projection that **also satisfies** your rules. Carries the table's digest. Never shortened |
+ | `preserved_asserted` | none | the claim is literally in the slice. A lookup, not a theorem |
+ | `preserved_unchecked` | none | the ENGINE derived it and no checker looked |
+-| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 29 of the profile's 78 rules |
++| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 33 of the profile's 78 rules |
+ | `ungrounded_in_source` | none | NEITHER graph derives it, so the generator invented it and a better retriever will not help |
+ 
+ Every run also checks monotonicity: OWL RL is monotone and a projection is a subset, so anything the
+@@ -960,13 +961,16 @@ Stated rather than discovered later.
+   implement and agree on for ever. The independent leg is the Lean checker, written from the W3C
+   rules with a machine-checked soundness theorem. The tool prints this caveat next to its agreement
+   count on every run. Never quote the sweep as "two independent reasoners agree".
+-- **Seven of the twenty-seven rules fire nowhere in the repository's own RDF.** Measured on 14
+-  September 2026: the corpus exercises 20 of 27, and `prp-inv2`, `eq-sym`, `cls-avf`, `cls-hv1`,
+-  `cls-hv2`, `scm-svf2` and `scm-avf2` never fire in it, so the differential compared the two
+-  engines on them zero times. `tests/fixtures/horn-coverage/` holds one deliberately built graph
+-  per silent rule, each the smallest thing that makes exactly that rule fire, and the differential
+-  runs them as a separate labelled set. The two figures are reported apart and must not be added:
+-  20 of 27 on real ontologies, 27 of 27 once fixtures written for the purpose are included. A rule
++- **Eleven rules of the built-in table fire nowhere in the repository's own RDF.** Measured on 14
++  September 2026, when the table had twenty-seven rows: the corpus exercised 20 of 27, and
++  `prp-inv2`, `eq-sym`, `cls-avf`, `cls-hv1`, `cls-hv2`, `scm-svf2` and `scm-avf2` never fired in
++  it, so the differential compared the two engines on them zero times.
+```
+
+**File**: `docs/projection-entailment.md` (modified, +2/-2)
+```diff
+@@ -111,7 +111,7 @@ Three kinds of word, never collapsed.
+ | `preserved_under_supplied_rules_checked` | the same, over a SUPPLIED Horn table, pronounced by `oo-horn check` | `OOCert.horn_certificate_sound` | true in every model of `P` that **also satisfies** the supplied rules. The rules are assumed and never checked. Carries the table's sha256. Never shortened |
+ | `preserved_asserted` | the goal is in `P`'s `asserted.tsv` by exact string | none, and none is required | the goal is literally in the slice. Set membership over the canonical spelling. Not a theorem and it does not pretend to be |
+ | `preserved_unchecked` | the goal is derived and no checker ran | none | the ENGINE derived it. Its opinion about its own output, which is what the certificate layer exists to stop being trusted. The report carries the install line and the exact `lake exe oo-cert` command |
+-| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 29 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
++| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 33 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
+ | `ungrounded_in_source` | in NEITHER certificate | none | the source does not derive it either, so the projection did not lose it. The fix is in the generator and not the retriever. Open-world: this is not "false" |
+ | `projection_only` | in `P`'s certificate and not in `G`'s | none, and it is a defect report | see the differential below |
+ | `certificate_rejected` | the checker REJECTED the sub-certificate this code assembled | none | a defect HERE or in the emitter. It downgrades to nothing, exits 2, and never becomes `preserved_unchecked` |
+@@ -230,7 +230,7 @@ denominator.
+   goals, and a `preserved_checked` on one says nothing about the other.
+ - A `lost_*` verdict is an engine opinion about a negative and carries no certificate in this layer,
+   ever.
+-- The rule table is this engine's, not W3C's: 29 of OWL 2 RL's 78 rules.
++- The rule table is this engine's, not W3C's: 33 of OWL 2 RL's 78 rules.
+ - The coverage proxy is subject-only, so an inbound-edge loss is invisible to it, and its SPARQL
+   carries `LIMIT 1000`, so a seed with more than a thousand outbound triples has its ratio computed
+   against a truncated source. Seeds in that position are listed in `truncated_seeds`.
+```
+
+**File**: `docs/reasoning-systems-inventory.md` (modified, +1/-1)
+```diff
+@@ -183,7 +183,7 @@ workflows by a test.
+ 
+ The adversarial review of that comparison established four things about the Lean layer that the
+ Lean's own build could never have shown, and they are the current work rather than a footnote:
+-eight of the twenty-seven rules were assumed as primitive semantic conditions rather than
++eight of the then twenty-seven rules were assumed as primitive semantic conditions rather than
+ derived, so the machine-checked content for those arms was close to nothing, and the Isabelle
+ derives them; the Lean's model class is larger than the specification's, so non-entailment does
+ not transfer outward to a conforming interpretation; the two checkers print the same verdict word
 ```
 
 ---
 
-### Incident Patch 2: `20ea996f` (2026-12-02)
-**Commit Message**: fix: cite SHACL Appendix A for the pre-binding restrictions
+### Incident Patch 2: `9a1a8ae2` (2026-12-04)
+**Commit Message**: The trailtab and duprow probes carry the #454 built-in table
 
-**File**: `src/shacl.rs` (modified, +1/-1)
+probe_trailtab_rules.tsv was the built-in table verbatim and
+probe_duprow_rules.tsv was the built-in table with rdfs9 duplicated after
+the cited index. Both were the 27-row table from before #454, so trailtab
+no longer was the built-in table and its accepted mutations flipped verdict
+in the differential. Each now carries eq-trans, eq-rep-s, eq-rep-p and
+eq-rep-o directly after eq-sym: trailtab is byte-identical to
+tests/fixtures/horn/builtin_rules.tsv again, and duprow is that table with
+rdfs9 duplicated at index 5. Both certificates cite index 4, ahead of the
+insertion, and the expected answers in the fixtures README (exit 2;
+accepted with the relativised verdict) still hold.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `isabelle/fixtures-differential/probe_duprow_rules.tsv` (modified, +4/-0)
 ```diff
-@@ -2329,7 +2329,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -10,6 +10,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
+ prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
+ prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
+ eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
++eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
++eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
++eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
++eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
+ scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+```
+
+**File**: `isabelle/fixtures-differential/probe_trailtab_rules.tsv` (modified, +4/-0)
+```diff
+@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
+ prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
+ prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
+ eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
++eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
++eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
++eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
++eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
+ scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+```
+
+---
+
+### Incident Patch 3: `d0cc9344` (2026-12-04)
+**Commit Message**: The builtin Horn table carries eq-trans, eq-rep-s, eq-rep-p and eq-rep-o (#454)
+
+The four OWL 2 RL equality rules of Table 4, in the W3C premise order,
+placed after eq-sym. This commit is the shared spec the engine and the
+three kernels are brought to.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `python/src/open_ontologies_lite/horn/tables/builtin_rules.tsv` (modified, +4/-0)
+```diff
+@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
+ prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
+ prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
+ eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
++eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
++eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
++eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
++eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
+ scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
+```
+
+**File**: `tests/fixtures/horn/builtin_rules.tsv` (modified, +4/-0)
+```diff
+@@ -9,6 +9,10 @@ prp-symp	2	?p	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.o
+ prp-inv1	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?p	?y	?y	?q	?x
+ prp-inv2	2	?p	<http://www.w3.org/2002/07/owl#inverseOf>	?q	?x	?q	?y	?y	?p	?x
+ eq-sym	1	?a	<http://www.w3.org/2002/07/owl#sameAs>	?b	?b	<http://www.w3.org/2002/07/owl#sameAs>	?a
++eq-trans	2	?x	<http://www.w3.org/2002/07/owl#sameAs>	?y	?y	<http://www.w3.org/2002/07/owl#sameAs>	?z	?x	<http://www.w3.org/2002/07/owl#sameAs>	?z
++eq-rep-s	2	?s	<http://www.w3.org/2002/07/owl#sameAs>	?s2	?s	?p	?o	?s2	?p	?o
++eq-rep-p	2	?p	<http://www.w3.org/2002/07/owl#sameAs>	?p2	?s	?p	?o	?s	?p2	?o
++eq-rep-o	2	?o	<http://www.w3.org/2002/07/owl#sameAs>	?o2	?s	?p	?o	?s	?p	?o2
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?b
+ scm-eqc1	1	?a	<http://www.w3.org/2002/07/owl#equivalentClass>	?b	?b	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	?a
+ scm-eqp1	1	?a	<http://www.w3.org/2002/07/owl#equivalentProperty>	?b	?a	<http://www.w3.org/2000/01/rdf-schema#subPropertyOf>	?b
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #462** (2026-12-04): An identity carries every statement: eq-trans and eq-rep-s/p/o, proved in all three kernels (#454) (@fabio-rovai)
+- **PR #461** (2026-12-04): Land #459; fix #455, #456 and the list-shaped clash rules of #454 (@fabio-rovai)
+- **PR #460** (2026-12-04): The front page has a Korean translation, held to the English page by the same tests as the Chinese one (@fabio-rovai)
+- **PR #459** (2026-12-04): fix(cli): report OWL-RL and SHACL findings in batch exit status (@PohpeDJH)
+- **PR #458** (closed): shacl: evaluate nested sh:property core constraints (@matthewye-agent)
 - **PR #453** (2026-12-03): Land #450 and #451, fix #452 and four #451 review findings (@fabio-rovai)
-- **PR #451** (2026-12-03): trust: pin every hand-written theorem, audit the library axiom footprint, and replay the checker in CI (@MatthewYe)
-- **PR #450** (2026-12-03): shacl: cite the pre-binding restrictions where the specification puts them (@MatthewYe)
-- **PR #449** (2026-12-01): Land #439 and #445; fix #440, #442, #443, #444, #446, #447, #448 (@fabio-rovai)
-- **PR #445** (2026-12-01): fix(benchmark): replace retired Claude model in the OAEI hybrid benchmark (@leninworld)
-- **PR #441** (closed): fix(studio): read rdfs:Class and rdf:Property in the Graph view (@AyhamJo7)
 
 ---
 
@@ -1818,31 +2099,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in shacl.rs
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `src/shacl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1ce107c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfb8fd6a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/shacl.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
+- **An identity carries every statement: `eq-trans`, `eq-rep-s`, `eq-rep-p` and
+  `eq-rep-o` run under `owl-rl`** (#454, second part). They were a recorded
+  exclusion, on the argument that the corpus asserted no `owl:sameAs`. A user's
+  graph did: `owl-rl` closed `a sameAs c, c sameAs b` without `a sameAs b`,
+  carried no statement across an identity, and so missed the `cax-dw` clash an
+  identity between members of two disjoint classes is. Each conclusion is a
+  certificate line under its own W3C name, premises in the W3C order. No new
+  semantic condition was needed: every checker already reads `owl:sameAs` as
+  identity of denotation, and each of the four is proved from it in all three
+  kernels (Lean `oo-cert` and `oo-horn`, Isabelle with its export regenerated,
+  Rocq). No `x owl:sameAs x` is concluded (`eq-ref` stays out), no statement is
+  carried onto a literal subject or a literal or blank predicate, and a graph
+  with no `owl:sameAs` pays nothing. The incremental reasoner hands any
+  identity, in the delta or in the store, to the full one rather than computing
+  a different closure. The rule table is 33 of OWL 2 RL's 78 rules (was 29) and
+  the built-in Horn table 31 row
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1ce107c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfb8fd6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

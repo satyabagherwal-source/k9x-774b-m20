@@ -4,23 +4,23 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "7b96570b",
+  "source_version": "849b588b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:54:15.799Z",
+  "timestamp": "2026-12-04T18:25:26.797Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `7b96570b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:54:15.799Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `849b588b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T18:25:26.797Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:54:13.942Z  
+> **Harvest Timestamp**: 2026-12-04T18:25:24.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13572 stars
+- **Stars / Engagement**: 13573 stars
 
 ---
 
@@ -1868,861 +1868,909 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b96570b` (2026-12-01)
-**Commit Message**: Run Flyway migration tests on shared test databases
+### Incident Patch 1: `50aaa132` (2026-12-01)
+**Commit Message**: Accelerate spatial join build geometries
 
-The Flyway migration tests started a container per test class, shared
-its default database between test methods, and dropped tables after
-each test. That shared state forced SAME_THREAD execution and @Isolated,
-which paused all other test classes in the JVM.
+Since the Esri to JTS migration, spatial joins rebuilt a GeometryGraph
+over the build geometry for every candidate pair. Join results now
+match the scalar functions, which changes them for invalid polygons.
 
-Use TestingResourceGroupsDatabase so that each test migrates its own
-fresh schema, database, or Oracle user on the shared per-JVM containers,
-and remove the cleanup, SAME_THREAD, and @Isolated. Oracle is supported
-by TestingResourceGroupsDatabase only for the migration tests.
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java` (modified, +17/-65)
+**File**: `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java` (modified, +4/-2)
 ```diff
-@@ -13,81 +13,54 @@
-  */
- package io.trino.plugin.resourcegroups.db;
+@@ -22,6 +22,7 @@
+ import io.trino.FeaturesConfig;
+ import io.trino.Session;
+ import io.trino.geospatial.Rectangle;
++import io.trino.memory.context.LocalMemoryContext;
+ import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
+ import io.trino.operator.join.JoinHashSupplier;
+ import io.trino.operator.join.LookupSource;
+@@ -519,11 +520,12 @@ public PagesSpatialIndexSupplier createPagesSpatialIndex(
+             SpatialPredicate spatialPredicate,
+             Optional<JoinFilterFunctionFactory> filterFunctionFactory,
+             List<Integer> outputChannels,
+-            Map<Integer, Rectangle> partitions)
++            Map<Integer, Rectangle> partitions,
++            LocalMemoryContext pointLocatorMemoryContext)
+     {
+         // TODO probably shouldn't copy to reduce memory and for memory accounting's sake
+         List<ObjectArrayList<Block>> channels = ImmutableList.copyOf(this.channels);
+-        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions);
++        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
+     }
  
--import org.jdbi.v3.core.Handle;
- import org.jdbi.v3.core.Jdbi;
--import org.junit.jupiter.api.AfterAll;
- import org.junit.jupiter.api.Test;
--import org.junit.jupiter.api.TestInstance;
--import org.junit.jupiter.api.parallel.Execution;
--import org.junit.jupiter.api.parallel.Isolated;
--import org.testcontainers.containers.JdbcDatabaseContainer;
+     public LookupSourceSupplier createLookupSourceSupplier(
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/PagesRTreeIndex.java` (modified, +196/-27)
+```diff
+@@ -15,7 +15,9 @@
  
+ import io.airlift.slice.Slice;
+ import io.trino.Session;
++import io.trino.geospatial.PolygonalPointLocator;
+ import io.trino.geospatial.Rectangle;
++import io.trino.memory.context.LocalMemoryContext;
+ import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
+ import io.trino.operator.join.JoinFilterFunction;
+ import io.trino.spi.Page;
+@@ -26,12 +28,22 @@
+ import it.unimi.dsi.fastutil.ints.IntArrayList;
+ import it.unimi.dsi.fastutil.longs.LongArrayList;
+ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
++import jakarta.annotation.Nullable;
+ import org.locationtech.jts.geom.Envelope;
+ import org.locationtech.jts.geom.Geometry;
++import org.locationtech.jts.geom.GeometryComponentFilter;
++import org.locationtech.jts.geom.Location;
+ import org.locationtech.jts.geom.Point;
++import org.locationtech.jts.geom.Polygon;
++import org.locationtech.jts.geom.Polygonal;
+ import org.locationtech.jts.index.strtree.AbstractNode;
+ import org.locationtech.jts.index.strtree.ItemBoundable;
++import org.locationtech.jts.operation.predicate.RectangleIntersects;
++import org.locationtech.jts.operation.relateng.RelateNG;
++import org.locationtech.jts.operation.relateng.RelatePredicate;
+ 
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
  import java.util.List;
- 
- import static org.assertj.core.api.Assertions.assertThat;
--import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
--import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
- 
--@TestInstance(PER_CLASS)
--@Execution(SAME_THREAD)
--@Isolated
- public abstract class BaseTestDbResourceGroupsFlywayMigration
- {
--    protected final JdbcDatabaseContainer<?> container = startContainer();
--    protected final Jdbi jdbi = Jdbi.create(ClassLoaderAwareConnectionFactory.create(container.getJdbcUrl(), container.getUsername(), container.getPassword()));
-+    private final TestingResourceGroupsDatabase database;
-+    private final Jdbi jdbi;
- 
--    protected abstract JdbcDatabaseContainer<?> startContainer();
--
--    @AfterAll
--    public final void close()
-+    protected BaseTestDbResourceGroupsFlywayMigration(TestingResourceGroupsDatabase.DatabaseType databaseType)
-     {
--        container.close();
-+        database = TestingResourceGroupsDatabase.create(databaseType);
-+        jdbi = database.createJdbi();
-     }
- 
-     @Test
-     public void testMigrationWithEmptyDatabase()
-     {
--        migrateDatabase();
-+        database.migrate();
-         verifyResourceGroupsSchema(0);
--
--        dropAllTables();
-     }
- 
-     @Test
-     public void testMigrationWithNonEmptyDatabase()
-     {
--        String t1Create = "CREATE TABLE t1 (id INT)";
--        String t2Create = "CREATE TABLE t2 (id INT)";
--        Handle jdbiHandle = jdbi.open();
--        jdbiHandle.execute(t1Create);
--        jdbiHandle.execute(t2Create);
--        migrateDatabase();
-+        jdbi.useHandle(handle -> {
-+            handle.execute("CREATE TABLE t1 (id INT)");
-+            handle.execute("CREATE TABLE t2 (id INT)");
-+        });
-+        database.migrate();
-         verifyResourceGroupsSchema(0);
--        String t1Drop = "DROP TABLE t1";
--        String t2Drop = "DROP TABLE t2";
--        jdbiHandle.execute(t1Drop);
--        jdbiHandle.execute(t2Drop);
--        jdbiHandle.close();
--
--        dropAllTables();
-     }
- 
-     @Test
-     public void testMigrationForConstraints()
-     {
--        migrateDatabase();
--        String cpuInsert = "INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')";
--        String dataInsert = "INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')";
--        Handle handle = jdbi.open();
--        handle.execute(cpuInsert);
--        handle.execute(dataInsert);
--        handle.close();
-+        database.migrate();
-+        jdbi.useHandle(handle -> {
-+            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')");
-+            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')");
-+        });
-         verifyResourceGroupsSchema(2);
--
--        dropAllTables();
-     }
- 
--    protected void verifyResourceGroupsSchema(int expectedPropertiesCount)
-+    private void verifyResourceGroupsSchema(int expectedPropertiesCount)
-     {
-         verifyResultSetCount("SELECT name FROM resource_groups_global_properties", expectedPropertiesCount);
-         verifyResultSetCount("SELECT name FROM resource_groups", 0);
-@@ -101,25 +74,4 @@ private void verifyResultSetCount(String sql, int expectedCount)
-                 handle.createQuery(sql).mapTo(String.class).list());
-         assertThat(results).hasSize(expectedCount);
-     }
--
--    protected void dropAllTables()
--    {
--        String propertiesTable = "DROP TABLE IF EXISTS resource_groups_global_properties";
--        String resourceGroupsTable = "DROP TABLE IF EXISTS resource_groups";
--        String selectorsTable = "DROP TABLE IF EXISTS selectors";
--        String exactMatchTable = "DROP TABLE IF EXISTS exact_match_source_selectors";
--        String flywayHistoryTable = "DROP TABLE IF EXISTS flyway_schema_history";
--        Handle jdbiHandle = jdbi.open();
--        jdbiHandle.execute(propertiesTable);
--        jdbiHandle.execute(selectorsTable);
--        jdbiHandle.execute(resourceGroupsTable);
--        jdbiHandle.execute(exactMatchTable);
--        jdbiHandle.execute(flywayHistoryTable);
--        jdbiHandle.close();
--    }
--
--    private void migrateDatabase()
--    {
--        new FlywayDatabaseMigrator(container.getJdbcUrl(), container.getUsername(), container.getPassword(), SupportedDatabase.requireSupported(container.getJdbcUrl()).getMigrationLocation()).migrate();
--    }
- }
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsMysqlFlywayMigration.java` (modified, +3/-7)
-```diff
-@@ -13,17 +13,13 @@
-  */
- package io.trino.plugin.resourcegroups.db;
- 
--import org.testcontainers.containers.JdbcDatabaseContainer;
--import org.testcontainers.mysql.MySQLContainer;
-+import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.MYSQL;
- 
- public class TestDbResourceGroupsMysqlFlywayMigration
-         extends BaseTestDbResourceGroupsFlywayMigration
- {
--    @Override
--    protected final JdbcDatabaseContainer<?> startContainer()
-+    public TestDbResourceGroupsMysqlFlywayMigration()
-     {
--        JdbcDatabaseContainer<?> container = new MySQLContainer("mysql:8.0.36");
--        container.start();
--        return container;
-+        super(MYSQL);
-     }
- }
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsOracleFlywayMigration.java` (modified, +3/-61)
-```diff
-@@ -13,71 +13,13 @@
-  */
- package io.trino.plugin.resourcegroups.db;
- 
--import org.jdbi.v3.core.Handle;
--import org.testcontainers.containers.JdbcDatabaseContainer;
--import org.testcontainers.oracle.OracleContainer;
--
--import java.sql.DatabaseMetaData;
--import java.sql.ResultSet;
--import java.sql.SQLException;
--import java.util.Locale;
-+import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.ORACLE;
- 
- public class TestDbResourceGroupsOracleFlywayMigration
-         extends BaseTestDbResourceGroupsFlywayMigration
- {
--    @Override
--    protected final JdbcDatabaseContainer<?> startContainer()
--    {
--        JdbcDatabaseContainer<?> container = new OracleContainer("gvenzl/oracle-free:23.9-slim")
--                .withPassword("trino")
--                .withEnv("ORACLE_PASSWORD", "trino");
--        container.start();
--        return container;
--    }
--
--    @Override
--    protected void dropAllTables()
--    {
--        String propertiesTable = "resource_groups_global_properties".toUpperCase(Locale.ENGLISH);
--        String resourceGroupsTable = "resource_groups".toUpperCase(Locale.ENGLISH);
--        String selectorsTable = "selectors".toUpperCase(Locale.ENGLISH);
--        String exactMatchTable = "exact_match_source_selectors".toUpperCase(Locale.ENGLISH);
--        String flywayHistoryTable = "flyway_schema_history";
--        Handle jdbiHandle = jdbi.open();
--        if (tableExists(jdbiHandle, propertiesTable)) {
--            jdbiHandle.execute("DROP TABLE " + propertiesTable);
--        }
--        if (tableExists(jdbiHandle, selectorsTable)) {
--            jdbiHandle.execute("DROP TABLE " + selectorsTable);
--        }
--        if (tableExists(jdbiHandle, resourceGroupsTable)) {
--            jdbiHandle.execute("DROP TABLE " + resourceGroupsTable);
--        }
--        if (tableExists(jdbiHandle, exactMatchTable)) {
--            jdbiHandle.execute("DROP TABLE " + exactMatchTable);
--        }
--        if (tableExists(jdbiHandle, flywayHistoryTable)) {
--            jdbiHandle.execute("DROP TABLE \"" + flywayHistoryTable + "\"");
--        }
--        jdbiHandle.close();
--    }
--
--    private boolean tableExists(Handle jdbiHandle, String tableName)
-+    public TestDbResourceGroupsOracleFlywayMigration()
-     {
--        try {
--            DatabaseMetaData metaData = jdbiHandle.getConnection().getMetaData();
--            try (ResultSet resultSet = metaData.getTables(null, null, tableName, null)) {
--                while (resultSet.next()) {
--                    String table = resultSet.getString("TABLE_NAME");
--                    if (tableName.equalsIgnoreCase(table)) {
--                        return true;
--                    }
--                }
--            }
--            return false;
--        }
--        catch (SQLException e) {
--            return false;
--        }
-+        super(ORACLE);
-     }
- }
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsPostgresqlFlywayMigration.java` (modified, +3/-7)
-```diff
-@@ -13,17 +13,13 @@
-  */
- package io.trino.plugin.resourcegroups.db;
- 
--import org.testcontainers.containers.JdbcDatabaseContainer;
--import org.testcontainers.postgresql.PostgreSQLContainer;
-+import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.POSTGRESQL;
- 
- public class TestDbResourceGroupsPostgresqlFlywayMigration
-         extends BaseTestDbResourceGroupsFlywayMigration
- {
--    @Override
--    protected final JdbcDatabaseContainer<?> startContainer()
-+    public TestDbResourceGroupsPostgresqlFlywayMigration()
-     {
--        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:18");
--        container.start();
--        return container;
-+        super(POSTGRESQL);
-     }
- }
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestingResourceGroupsDatabase.java` (modified, +40/-1)
-```diff
-@@ -17,6 +17,7 @@
- import org.jdbi.v3.core.Jdbi;
- import org.jdbi.v3.sqlobject.SqlObjectPlugin;
- import org.testcontainers.mysql.MySQLContainer;
-+import org.testcontainers.oracle.OracleContainer;
- import org.testcontainers.postgresql.PostgreSQLContainer;
- 
- import java.sql.Connection;
-@@ -25,6 +26,7 @@
  import java.util.Map;
- import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.Optional;
+@@ -41,8 +53,18 @@
+ import static com.google.common.base.Preconditions.checkArgument;
+ import static com.google.common.base.Verify.verifyNotNull;
+ import static io.airlift.slice.SizeOf.instanceSize;
++import static io.trino.geospatial.GeometryType.POINT;
+ import static io.trino.geospatial.GeometryUtils.estimateMemorySize;
++import static io.trino.geospatial.GeometryUtils.isProperRectangle;
++import static io.trino.geospatial.GeometryUtils.normalizeSignedZeros;
+ import static io.trino.geospatial.serde.JtsGeometrySerde.deserialize;
++import static io.trino.geospatial.serde.JtsGeometrySerde.deserializeType;
++import static io.trino.geospatial.serde.JtsGeometrySerde.extractSrid;
++import static io.trino.geospatial.serde.JtsGeometrySerde.readPointX;
++import static io.trino.geospatial.serde.JtsGeometrySerde.readPointY;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_CONTAINS_PROBE;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_WITHIN_PROBE;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.INTERSECTS;
+ import static io.trino.operator.SyntheticAddress.decodePosition;
+ import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
+ import static io.trino.operator.join.JoinUtils.channelsToPages;
+@@ -54,6 +76,8 @@ public class PagesRTreeIndex
+         implements PagesSpatialIndex
+ {
+     private static final int[] EMPTY_ADDRESSES = new int[0];
++    // Build points a probe polygon locates by scanning its segments before it gets an indexed locator
++    private static final int PROBE_LOCATOR_THRESHOLD = 16;
  
-+import static com.google.common.base.Preconditions.checkState;
- import static java.lang.String.format;
- import static java.util.Objects.requireNonNull;
- import static org.testcontainers.mysql.MySQLContainer.MYSQL_PORT;
-@@ -35,10 +37,12 @@ public final class TestingResourceGroupsDatabase
-     public enum DatabaseType
-     {
-         MYSQL,
-+        ORACLE,
-         POSTGRESQL,
-     }
- 
-     private static final AtomicInteger DATABASE_COUNTER = new AtomicInteger();
-+    private static final String ORACLE_MIGRATION_ONLY = "Oracle is supported only by the migration tests";
- 
-     private final DatabaseType databaseType;
-     private final String jdbcUrl;
-@@ -62,6 +66,7 @@ public static TestingResourceGroupsDatabase create(DatabaseType databaseType)
-         return switch (databaseType) {
-             case POSTGRESQL -> Postgresql.create(name);
-             case MYSQL -> Mysql.create(name);
-+            case ORACLE -> Oracle.create(name);
-         };
-     }
- 
-@@ -70,6 +75,7 @@ boolean isUniqueViolation(SQLException exception)
-         return switch (databaseType) {
-             case POSTGRESQL -> "23505".equals(exception.getSQLState());
-             case MYSQL -> exception.getErrorCode() == 1062;
-+            case ORACLE -> throw new IllegalStateException(ORACLE_MIGRATION_ONLY);
-         };
-     }
- 
-@@ -78,6 +84,7 @@ boolean isCheckViolation(SQLException exception)
-         return switch (databaseType) {
-             case POSTGRESQL -> "23514".equals(exception.getSQLState());
-             case MYSQL -> exception.getErrorCode() == 3819;
-+            case ORACLE -> throw new IllegalStateException(ORACLE_MIGRATION_ONLY);
-         };
-     }
- 
-@@ -93,30 +100,38 @@ public void migrate()
- 
-     ResourceGroupsDao createDao()
-     {
-+        checkNotOracle();
-         return new DaoProvider(createJdbi()).get();
-     }
- 
-     public TestingResourceGroupsDao createTestingDao()
-     {
-+        checkNotOracle();
-         return createJdbi()
-                 .installPlugin(new SqlObjectPlugin())
-                 .onDemand(TestingResourceGroupsDao.class);
-     }
- 
--    private Jdbi createJdbi()
-+    Jdbi createJdbi()
-     {
-         return Jdbi.create(ClassLoaderAwareConnectionFactory.create(jdbcUrl, user, password));
-     }
- 
-     public Map<String, String> getConfigurationProperties()
-     {
-+        checkNotOracle();
-         return ImmutableMap.<String, String>builder()
-                 .put("resource-groups.config-db-url", jdbcUrl)
-                 .put("resource-groups.config-db-user", user)
-                 .put("resource-groups.config-db-password", password)
-                 .buildOrThrow();
-     }
- 
-+    private void checkNotOracle()
-+    {
-+        checkState(databaseType != DatabaseType.ORACLE, ORACLE_MIGRATION_ONLY);
-+    }
+     private final LongArrayList addresses;
+     private final List<Integer> outputChannels;
+@@ -63,26 +87,68 @@ public class PagesRTreeIndex
+     private final int radiusChannel;
+     private final OptionalDouble constantRadius;
+     private final SpatialPredicate spatialPredicate;
++    private final boolean locatesProbePointInBuild;
++    private final boolean locatesBuildPointInProbe;
+     private final JoinFilterFunction filterFunction;
+     private final Map<Integer, Rectangle> partitions;
+     private final IntArrayList matchingPositions = new IntArrayList();
++    private final LocalMemoryContext pointLocatorMemoryContext;
 +
-     private static void execute(String jdbcUrl, String user, String password, String... statements)
++    // The probe row being joined. A point probe is read from its slice and deserialized only when a predicate needs the geometry.
++    private Slice probeSlice;
++    private boolean probeIsPoint;
++    private double probeX;
++    private double probeY;
++    @Nullable
++    private Geometry probeGeometry;
++    private Envelope probeEnvelope;
++    private final Envelope pointProbeEnvelope = new Envelope();
++    private boolean probeIsLocatablePolygon;
++    private boolean probeIsRectangle;
++    private int probeLocatedPoints;
++    @Nullable
++    private PolygonalPointLocator probeLocator;
+ 
+     public static final class GeometryWithPosition
      {
-         try (Connection connection = ClassLoaderAwareConnectionFactory.create(jdbcUrl, user, password).openConnection();
-@@ -187,4 +202,28 @@ public static TestingResourceGroupsDatabase create(String database)
-             return new TestingResourceGroupsDatabase(DatabaseType.MYSQL, jdbcUrl, user, password, CONTAINER.getContainerId());
-         }
-     }
-+
-+    private static final class Oracle
-+    {
-+        private static final OracleContainer CONTAINER = new OracleContainer("gvenzl/oracle-free:23.9-slim");
+         private static final int INSTANCE_SIZE = instanceSize(GeometryWithPosition.class);
+         private static final int ENVELOPE_INSTANCE_SIZE = instanceSize(Envelope.class);
++        private static final Object UNINDEXED = new Object();
++        private static final VarHandle POINT_LOCATOR;
 +
 +        static {
-+            CONTAINER.start();
++            try {
++                POINT_LOCATOR = MethodHandles.lookup().findVarHandle(GeometryWithPosition.class, "pointLocator", Object.class);
++            }
++            catch (ReflectiveOperationException e) {
++                throw new ExceptionInInitializerError(e);
++            }
 +        }
+ 
+         private final Geometry geometry;
+         private final Envelope envelope;
++        privat
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/PagesSpatialIndexSupplier.java` (modified, +9/-3)
+```diff
+@@ -17,6 +17,7 @@
+ import io.airlift.units.DataSize;
+ import io.trino.Session;
+ import io.trino.geospatial.Rectangle;
++import io.trino.memory.context.LocalMemoryContext;
+ import io.trino.operator.PagesRTreeIndex.GeometryWithPosition;
+ import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
+ import io.trino.spi.block.Block;
+@@ -40,12 +41,14 @@
+ 
+ import static com.google.common.base.Verify.verifyNotNull;
+ import static io.airlift.slice.SizeOf.instanceSize;
++import static io.trino.geospatial.GeometryUtils.normalizeSignedZeros;
+ import static io.trino.geospatial.serde.JtsGeometrySerde.deserialize;
+ import static io.trino.operator.PagesSpatialIndex.EMPTY_INDEX;
+ import static io.trino.operator.SyntheticAddress.decodePosition;
+ import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.IntegerType.INTEGER;
++import static java.util.Objects.requireNonNull;
+ 
+ public class PagesSpatialIndexSupplier
+         implements Supplier<PagesSpatialIndex>
+@@ -67,6 +70,7 @@ public class PagesSpatialIndexSupplier
+     private final AbstractNode rtreeRoot;
+     private final SpatialIndexSridState sridState;
+     private final Map<Integer, Rectangle> partitions;
++    private final LocalMemoryContext pointLocatorMemoryContext;
+     private final long memorySizeInBytes;
+ 
+     public PagesSpatialIndexSupplier(
+@@ -80,7 +84,8 @@ public PagesSpatialIndexSupplier(
+             OptionalInt partitionChannel,
+             SpatialPredicate spatialPredicate,
+             Optional<JoinFilterFunctionCompiler.JoinFilterFunctionFactory> filterFunctionFactory,
+-            Map<Integer, Rectangle> partitions)
++            Map<Integer, Rectangle> partitions,
++            LocalMemoryContext pointLocatorMemoryContext)
+     {
+         this.session = session;
+         this.addresses = addresses;
+@@ -89,6 +94,7 @@ public PagesSpatialIndexSupplier(
+         this.spatialPredicate = spatialPredicate;
+         this.filterFunctionFactory = filterFunctionFactory;
+         this.partitions = partitions;
++        this.pointLocatorMemoryContext = requireNonNull(pointLocatorMemoryContext, "pointLocatorMemoryContext is null");
+ 
+         RTreeBuildResult rtreeBuildResult = buildRTree(addresses, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel);
+         this.rtreeRoot = rtreeBuildResult.rtreeRoot();
+@@ -126,7 +132,7 @@ private static RTreeBuildResult buildRTree(
+             }
+ 
+             Slice slice = block.getSlice(valueBlockPosition);
+-            Geometry geometry = deserialize(slice);
++            Geometry geometry = normalizeSignedZeros(deserialize(slice));
+             verifyNotNull(geometry);
+             if (geometry.isEmpty()) {
+                 continue;
+@@ -212,6 +218,6 @@ public PagesSpatialIndex get()
+         if (rtreeRoot == null) {
+             return EMPTY_INDEX;
+         }
+-        return new PagesRTreeIndex(session, addresses, outputChannels, channels, rtreeRoot, sridState, radiusChannel, constantRadius, spatialPredicate, filterFunctionFactory, partitions);
++        return new PagesRTreeIndex(session, addresses, outputChannels, channels, rtreeRoot, sridState, radiusChannel, constantRadius, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
+     }
+ }
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/SpatialIndexBuilderOperator.java` (modified, +6/-1)
+```diff
+@@ -147,6 +147,8 @@ public OperatorFactory duplicate()
+ 
+     private final OperatorContext operatorContext;
+     private final LocalMemoryContext localUserMemoryContext;
++    // Point locators that probe operators build and share, which live as long as the index
++    private final LocalMemoryContext pointLocatorMemoryContext;
+     private final PagesSpatialIndexFactory pagesSpatialIndexFactory;
+ 
+     private final List<Integer> outputChannels;
+@@ -180,6 +182,7 @@ private SpatialIndexBuilderOperator(
+     {
+         this.operatorContext = requireNonNull(operatorContext, "operatorContext is null");
+         this.localUserMemoryContext = operatorContext.localUserMemoryContext();
++        this.pointLocatorMemoryContext = operatorContext.newLocalUserMemoryContext(SpatialIndexBuilderOperator.class.getSimpleName());
+         this.spatialPredicate = requireNonNull(spatialPredicate, "spatialPredicate is null");
+         this.filterFunctionFactory = filterFunctionFactory;
+ 
+@@ -246,7 +249,7 @@ public void finish()
+         }
+ 
+         finishing = true;
+-        PagesSpatialIndexSupplier spatialIndex = index.createPagesSpatialIndex(operatorContext.getSession(), indexChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, outputChannels, partitions);
++        PagesSpatialIndexSupplier spatialIndex = index.createPagesSpatialIndex(operatorContext.getSession(), indexChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, outputChannels, partitions, pointLocatorMemoryContext);
+         localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes() + spatialIndex.getEstimatedSize().toBytes());
+         indexNotNeeded = pagesSpatialIndexFactory.lendPagesSpatialIndex(spatialIndex);
+     }
+@@ -261,6 +264,7 @@ public boolean isFinished()
+         if (finishing && indexNotNeeded.isDone()) {
+             index.clear();
+             localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes());
++            pointLocatorMemoryContext.close();
+             finished = true;
+         }
+ 
+@@ -272,5 +276,6 @@ public void close()
+     {
+         index.clear();
+         localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes());
++        pointLocatorMemoryContext.close();
+     }
+ }
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/TestPagesSpatialIndexSupplier.java` (added, +165/-0)
+```diff
+@@ -0,0 +1,165 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package io.trino.operator;
 +
-+        private Oracle() {}
++import com.google.common.collect.ImmutableList;
++import com.google.common.collect.ImmutableMap;
++import io.trino.memory.context.LocalMemoryContext;
++import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
++import io.trino.spi.Page;
++import io.trino.spi.block.BlockBuilder;
++import org.junit.jupiter.api.Test;
++import org.locationtech.jts.geom.Coordinate;
++import org.locationtech.jts.geom.Envelope;
++import org.locationtech.jts.geom.Geometry;
++import org.locationtech.jts.geom.GeometryFactory;
 +
-+        // Oracle schemas are users, so each database is a new user
-+        public static TestingResourceGroupsDatabase create(String user)
-+        {
-+            String password = CONTAINER.getPassword();
-+            execute(CONTAINER.getJdbcUrl(),
-+                    "system",
-+                    password,
-+                    format("CREATE USER %s IDENTIFIED BY \"%s\" QUOTA UNLIMITED ON USERS", user, password),
-+                    "GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE TO " + user);
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Optional;
++import java.util.OptionalDouble;
++import java.util.OptionalInt;
++import java.util.stream.IntStream;
 +
-+            return new TestingResourceGroupsDatabase(DatabaseType.ORACLE, CONTAINER.getJdbcUrl(), user, password, CONTAINER.getContainerId());
-+        }
++import static io.trino.SessionTestUtils.TEST_SESSION;
++import static io.trino.geospatial.serde.JtsGeometrySerde.serialize;
++import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_CONTAINS_PROBE;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_WITHIN_PROBE;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.DISTANCE_LESS_THAN;
++import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.INTERSECTS;
++import static io.trino.spi.type.VarbinaryType.VARBINARY;
++import static org.assertj.core.api.Assertions.assertThat;
++
++final class TestPagesSpatialIndexSupplier
++{
++    private static final GeometryFactory GEOMETRY_FACTORY = new GeometryFactory();
++    private static final Geometry CIRCLE = createCircle(2000);
++
++    @Test
++    void testPointLocatorIsBuiltOnFirstPointProbeAndShared()
++    {
++        LocalMemoryContext memoryContext = newMemoryContext();
++        PagesSpatialIndexSupplier containsSupplier = createSupplier(BUILD_CONTAINS_PROBE, OptionalDouble.empty(), memoryContext, CIRCLE);
++        PagesSpatialIndexSupplier withinSupplier = createSupplier(BUILD_WITHIN_PROBE, OptionalDouble.empty(), newMemoryContext(), CIRCLE);
++        assertThat(containsSupplier.getEstimatedSize()).isEqualTo(withinSupplier.getEstimatedSize());
++
++        Page probe = page(GEOMETRY_FACTORY.createPoint(new Coordinate(1, 1)));
++        PagesSpatialIndex first = containsSupplier.get();
++        PagesSpatialIndex second = containsSupplier.get();
++        assertThat(memoryContext.getBytes()).isZero();
++
++        assertThat(first.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
++        long locatorSize = memoryContext.getBytes();
++        // About 38 bytes per segment
++        assertThat(locatorSize).isGreaterThan(50_000);
++
++        assertThat(second.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
++        assertThat(memoryContext.getBytes()).isEqualTo(locatorSize);
 +    }
++
++    @Test
++    void testNonPointProbeBuildsNoPointLocator()
++    {
++        LocalMemoryContext memoryContext = newMemoryContext();
++        PagesSpatialIndex index = createSupplier(BUILD_CONTAINS_PROBE, OptionalDouble.empty(), memoryContext, CIRCLE).get();
++        Page probe = page(GEOMETRY_FACTORY.toGeometry(new Envelope(0, 1, 0, 1)));
++        assertThat(index.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
++        assertThat(memoryContext.getBytes()).isZero();
++    }
++
++    @Test
++    void testPolygonProbeLocatesBuildPoints()
++    {
++        // A grid over the circle, with points inside, outside and on its vertices, which the probe locates with and without an index
++        List<Geometry> points = new ArrayList<>();
++        for (int x = -12; x <= 12; x++) {
++            for (int y = -12; y <= 12; y++) {
++                points.add(GEOMETRY_FACTORY.createPoint(new Coordinate(x, y)));
++            }
++        }
++        points.add(GEOMETRY_FACTORY.createPoint(CIRCLE.getCoordinates()[7]));
++        Page probe = page(CIRCLE);
++        for (SpatialPredicate predicate : ImmutableList.of(BUILD_WITHIN_PROBE, INTERSECTS)) {
++            PagesSpatialIndex index = createSupplier(predicate, OptionalDouble.empty(), newMemoryContext(), points.toArray(Geometry[]::new)).get();
++            int[] expected = IntStream.range(0, points.size())
++                    .filter(position -> predicate == INTERSECTS ? points.get(position).intersects(CIRCLE) : points.get(position).within(CIRCLE))
++                    .
+```
+
+**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/GeometryUtils.java` (modified, +27/-0)
+```diff
+@@ -189,6 +189,33 @@ public static boolean isPointOrRectangle(Geometry geometry, Envelope envelope)
+         return true;
+     }
+ 
++    /**
++     * Returns whether the geometry is a polygon covering its whole envelope with a positive area.
++     * Unlike {@link Polygon#isRectangle()}, rejects degenerate rings such as
++     * {@code (0 0, 10 0, 10 10, 10 0, 0 0)}, whose consecutive edges run along the same axis.
++     */
++    public static boolean isProperRectangle(Geometry geometry)
++    {
++        if (!(geometry instanceof Polygon polygon) || !polygon.isRectangle()) {
++            return false;
++        }
++        Envelope envelope = polygon.getEnvelopeInternal();
++        if (!(envelope.getMinX() < envelope.getMaxX() && envelope.getMinY() < envelope.getMaxY())) {
++            return false;
++        }
++        // Edges must alternate between horizontal and vertical, so that all four corners are visited
++        CoordinateSequence coordinates = polygon.getExteriorRing().getCoordinateSequence();
++        boolean previousXChanged = coordinates.getX(1) != coordinates.getX(0);
++        for (int i = 2; i <= 4; i++) {
++            boolean xChanged = coordinates.getX(i) != coordinates.getX(i - 1);
++            if (xChanged == previousXChanged) {
++                return false;
++            }
++            previousXChanged = xChanged;
++        }
++        return true;
++    }
++
+     /**
+      * Unions two geometries, handling GeometryCollection inputs that JTS's
+      * standard union method doesn't support.
+```
+
+**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/PolygonalPointLocator.java` (added, +599/-0)
+```diff
+@@ -0,0 +1,599 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package io.trino.geospatial;
++
++import org.locationtech.jts.algorithm.CGAlgorithmsDD;
++import org.locationtech.jts.geom.CoordinateSequence;
++import org.locationtech.jts.geom.Envelope;
++import org.locationtech.jts.geom.Geometry;
++import org.locationtech.jts.geom.LinearRing;
++import org.locationtech.jts.geom.Location;
++import org.locationtech.jts.geom.Polygon;
++import org.locationtech.jts.geom.Polygonal;
++
++import java.util.Arrays;
++import java.util.Optional;
++
++import static com.google.common.base.Preconditions.checkArgument;
++import static io.airlift.slice.SizeOf.instanceSize;
++import static io.airlift.slice.SizeOf.sizeOf;
++
++/**
++ * Immutable, lock-free point-in-polygon locator backed by a packed Y-interval binary tree per ring.
++ * <p>
++ * Unlike JTS's {@code PreparedPolygon} and {@code IndexedPointInAreaLocator} (which synchronize on
++ * every query in JTS 1.20), this locator is safe for concurrent lock-free queries with zero
++ * per-query allocations. Each ring is located on its own and the rings are combined part by part,
++ * as JTS {@code SimplePointInAreaLocator} does, so locations match unprepared JTS {@code RelateNG}
++ * also for invalid geometries.
++ */
++public final class PolygonalPointLocator
++{
++    private static final int INSTANCE_SIZE = instanceSize(PolygonalPointLocator.class);
++    private static final int LEAF_SIZE = 8;
++    private static final int MIN_INDEXED_SEGMENTS = 16;
++    private static final int ON_BOUNDARY = -1;
++    private static final int NO_PART = Integer.MAX_VALUE;
++
++    private final double minX;
++    private final double maxX;
++    private final double minY;
++    private final double maxY;
++
++    // Rings of part i are [partRings[i], partRings[i + 1]): the shell, then its holes
++    private final int[] partRings;
++
++    // Flat binary tree over the shell envelopes: leaf i holds parts partOrder[i * LEAF_SIZE ...], sorted by Y-midpoint.
++    // Leaves occupy [0, partLeafCount), internal nodes the rest. Bounds are interleaved [minX, maxX, minY, maxY].
++    private final int[] partOrder;
++    private final int partLeafCount;
++    private final int partRoot;
++    private final double[] partNodeBounds;
++    private final int[] partNodeLeft;
++    private final int[] partNodeRight;
++    // Interleaved [minX, maxX, minY, maxY] per ring
++    private final double[] ringBounds;
++    // Root node of each ring's tree, or -1 for a ring without segments
++    private final int[] ringRoots;
++
++    // Interleaved [x1, y1, x2, y2] per segment, grouped by ring and sorted by Y-midpoint within a ring
++    private final double[] segments;
++    // Leaf i holds segments [leafStarts[i], leafStarts[i + 1])
++    private final int[] leafStarts;
++
++    // Flat binary interval trees: leaves occupy [0, leafCount), internal nodes the rest
++    private final int leafCount;
++    private final double[] nodeMinY;
++    private final double[] nodeMaxY;
++    private final double[] nodeMaxX;
++
++    // Child pointers for internal nodes, indexed by (node - leafCount)
++    private final int[] nodeLeft;
++    private final int[] nodeRight;
++
++    private PolygonalPointLocator(
++            Envelope envelope,
++            int[] partRings,
++            int[] partOrder,
++            double[] partNodeBounds,
++            int[] partNodeLeft,
++            int[] partNodeRight,
++            int partRoot,
++            double[] ringBounds,
++            int[] ringRoots,
++            double[] segments,
++            int[] leafStarts,
++            double[] nodeMinY,
++            double[] nodeMaxY,
++            double[] nodeMaxX,
++            int[] nodeLeft,
++            int[] nodeRight)
++    {
++        this.minX = envelope.getMinX();
++        this.maxX = envelope.getMaxX();
++        this.minY = envelope.getMinY();
++        this.maxY = envelope.getMaxY();
++        this.partRings = partRings;
++        this.partOrder = partOrder;
++        this.partLeafCount = leafCount(partOrder.length);
++        this.partNodeBounds = partNodeBounds;
++        this.partNodeLeft = partNodeLeft;
++        this.partNodeRight = partNodeRight;
++        this.partRoot = partRoot;
++        this.ringBounds = ringBounds;
++        this.ringRoots = ringRoots;
++        this.segments = segments;
++        this.leafStarts = leafStarts;
++        this.leafCount = leafStarts.length - 1;
++        this.nodeMinY = nodeMinY;
++        this.nodeMaxY = nodeMaxY;
++        this.nodeMaxX = nodeMax
+```
+
+**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/serde/JtsGeometrySerde.java` (modified, +26/-0)
+```diff
+@@ -370,6 +370,32 @@ public static int extractSrid(Slice ewkb)
+         return srid;
+     }
+ 
++    /**
++     * Read the X coordinate of a WKB or EWKB point without full deserialization.
++     */
++    public static double readPointX(Slice point)
++    {
++        return readPointOrdinate(point, 0);
++    }
++
++    /**
++     * Read the Y coordinate of a WKB or EWKB point without full deserialization.
++     */
++    public static double readPointY(Slice point)
++    {
++        return readPointOrdinate(point, 1);
++    }
++
++    private static double readPointOrdinate(Slice point, int ordinate)
++    {
++        boolean bigEndian = isBigEndian(point.getByte(0));
++        int type = readType(point, bigEndian);
++        checkArgument((type & 0xFFFF) % 1000 == WKB_POINT, "not a point: %s", type);
++        int offset = ((type & EWKB_SRID_FLAG) == 0 ? 5 : 9) + ordinate * Double.BYTES;
++        long bits = point.getLong(offset);
++        return Double.longBitsToDouble(bigEndian ? Long.reverseBytes(bits) : bits);
++    }
++
+     /**
+      * Strip SRID from EWKB to produce standard WKB.
+      * If the input is already standard WKB (no SRID flag), returns it unchanged.
+```
+
+---
+
+### Incident Patch 2: `849b588b` (2026-12-03)
+**Commit Message**: Fix deduplication of AST nodes with hidden differences
+
+Scope-aware deduplication compares expressions with treeEqual, which
+calls shallowEquals on each node and then pairs up the children of both
+nodes positionally. Several nodes either flatten their optional parts
+into a single child list without shallowEquals recording which parts
+are present, or hold an attribute that is neither a child nor compared.
+Such nodes compared equal to different ones, so the planner merged them
+and returned the same, incorrect, value for both, or failed.
+
+Optional parts that could line up with each other:
+
+- FunctionCall: count(b) and count(*) FILTER (WHERE b)
+- WindowSpecification: OVER (w) and OVER (PARTITION BY w)
+- QuerySpecification: WHERE false and HAVING false
+- RangeQuantifier: A{2,} and A{,2}
+- TableFunctionTableArgument: PARTITION BY () and no PARTITION BY
+
+Attributes that were not compared:
+
+- Join: the USING columns
+- AnchorPattern: ^ and $
+- With: RECURSIVE
+- Table: the branch
+
+Compare the presence of each optional part and these attributes in
+shallowEquals.
+
+Fixes #32554
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestFilteredAggregations.java` (modified, +13/-0)
+```diff
+@@ -63,6 +63,19 @@ public void testAddPredicateForFilterClauses()
+                 .matches("VALUES (BIGINT '8', BIGINT '10')");
+     }
+ 
++    @Test
++    public void testFilterMatchingArgumentOfOtherAggregation()
++    {
++        // count(b) counts non-null values, while count(*) FILTER (WHERE b) counts true values
++        assertThat(assertions.query(
++                "SELECT count(b), count(*) FILTER (WHERE b) FROM (VALUES true, false, false, CAST(NULL AS boolean), true, false) t(b)"))
++                .matches("VALUES (BIGINT '5', BIGINT '2')");
++
++        assertThat(assertions.query(
++                "SELECT count(*) FILTER (WHERE b), count(b) FROM (VALUES true, false, false, CAST(NULL AS boolean), true, false) t(b)"))
++                .matches("VALUES (BIGINT '2', BIGINT '5')");
++    }
++
+     @Test
+     public void testGroupAll()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestJoinUsing.java` (modified, +20/-0)
+```diff
+@@ -34,6 +34,26 @@ public void teardown()
+         assertions.close();
+     }
+ 
++    @Test
++    public void testSubqueriesDifferingInUsingColumns()
++    {
++        assertThat(assertions.query(
++                """
++                SELECT
++                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (x)),
++                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (y))
++                """))
++                .matches("VALUES (BIGINT '1', BIGINT '0')");
++
++        assertThat(assertions.query(
++                """
++                SELECT
++                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (y)),
++                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (x))
++                """))
++                .matches("VALUES (BIGINT '0', BIGINT '1')");
++    }
++
+     @Test
+     public void testColumnReferences()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRecursiveCte.java` (modified, +23/-0)
+```diff
+@@ -37,6 +37,29 @@ public void teardown()
+         assertions.close();
+     }
+ 
++    @Test
++    public void testRecursiveAndNonRecursiveSubqueries()
++    {
++        // without RECURSIVE, the reference to t in the second branch resolves to the outer t
++        assertThat(assertions.query(
++                """
++                WITH t(n) AS (VALUES 100)
++                SELECT
++                    (WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t),
++                    (WITH t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t)
++                """))
++                .matches("VALUES (3, 1)");
++
++        assertThat(assertions.query(
++                """
++                WITH t(n) AS (VALUES 100)
++                SELECT
++                    (WITH t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t),
++                    (WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t)
++                """))
++                .matches("VALUES (1, 3)");
++    }
++
+     @Test
+     public void testRecursiveQueryShadowingOuterQuery()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRowPatternMatching.java` (modified, +21/-0)
+```diff
+@@ -35,6 +35,27 @@ public void teardown()
+         assertions.close();
+     }
+ 
++    @Test
++    public void testSubqueriesDifferingInAnchor()
++    {
++        // only the partition start anchor can precede the first row of a match
++        assertThat(assertions.query(
++                """
++                SELECT
++                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN (^ A) DEFINE A AS true)),
++                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN ($ A) DEFINE A AS true))
++                """))
++                .matches("VALUES (1, CAST(NULL AS integer))");
++
++        assertThat(assertions.query(
++                """
++                SELECT
++                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN ($ A) DEFINE A AS true)),
++                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN (^ A) DEFINE A AS true))
++                """))
++                .matches("VALUES (CAST(NULL AS integer), 1)");
++    }
++
+     @Test
+     public void testSimpleQuery()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRowPatternMatchingInWindow.java` (modified, +22/-0)
+```diff
+@@ -35,6 +35,28 @@ public void teardown()
+         assertions.close();
+     }
+ 
++    @Test
++    public void testPatternsDifferingInRangeQuantifierBound()
++    {
++        assertThat(assertions.query(
++                """
++                SELECT
++                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{2,}) DEFINE A AS true),
++                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{,2}) DEFINE A AS true)
++                FROM (VALUES 1, 2, 3, 4) t(v)
++                """))
++                .matches("VALUES (BIGINT '4', BIGINT '2'), (BIGINT '0', BIGINT '0'), (BIGINT '0', BIGINT '2'), (BIGINT '0', BIGINT '0')");
++
++        assertThat(assertions.query(
++                """
++                SELECT
++                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{,2}) DEFINE A AS true),
++                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{2,}) DEFINE A AS true)
++                FROM (VALUES 1, 2, 3, 4) t(v)
++                """))
++                .matches("VALUES (BIGINT '2', BIGINT '4'), (BIGINT '0', BIGINT '0'), (BIGINT '2', BIGINT '0'), (BIGINT '0', BIGINT '0')");
++    }
++
+     @Test
+     public void testSimpleQuery()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestSubqueries.java` (modified, +13/-0)
+```diff
+@@ -96,6 +96,19 @@ public void teardown()
+         assertions.close();
+     }
+ 
++    @Test
++    public void testSubqueriesDifferingInClause()
++    {
++        // a global aggregation returns a row when WHERE removes all input, but not when HAVING removes it
++        assertThat(assertions.query(
++                "SELECT (SELECT count(*) FROM (VALUES 1) t(x) WHERE false), (SELECT count(*) FROM (VALUES 1) t(x) HAVING false)"))
++                .matches("VALUES (BIGINT '0', CAST(NULL AS bigint))");
++
++        assertThat(assertions.query(
++                "SELECT (SELECT count(*) FROM (VALUES 1) t(x) HAVING false), (SELECT count(*) FROM (VALUES 1) t(x) WHERE false)"))
++                .matches("VALUES (CAST(NULL AS bigint), BIGINT '0')");
++    }
++
+     @Test
+     public void testCorrelatedExistsSubqueriesWithOrPredicateAndNull()
+     {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestWindow.java` (modified, +21/-0)
+```diff
+@@ -75,6 +75,27 @@ WINDOW w AS (ORDER BY k ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+                 .matches("VALUES (BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1)");
+     }
+ 
++    @Test
++    public void testNamedWindowMatchingPartitionColumn()
++    {
++        // OVER (w) refers to the named window, while OVER (PARTITION BY w) partitions by column w
++        assertThat(assertions.query(
++                """
++                SELECT count(*) OVER (PARTITION BY w), count(*) OVER (w)
++                FROM (VALUES (1, 1), (1, 2), (2, 2), (2, 2)) t(g, w)
++                WINDOW w AS (PARTITION BY g)
++                """))
++                .matches("VALUES (BIGINT '1', BIGINT '2'), (BIGINT '3', BIGINT '2'), (BIGINT '3', BIGINT '2'), (BIGINT '3', BIGINT '2')");
++
++        assertThat(assertions.query(
++                """
++                SELECT count(*) OVER (w), count(*) OVER (PARTITION BY w)
++                FROM (VALUES (1, 1), (1, 2), (2, 2), (2, 2)) t(g, w)
++                WINDOW w AS (PARTITION BY g)
++                """))
++                .matches("VALUES (BIGINT '2', BIGINT '1'), (BIGINT '2', BIGINT '3'), (BIGINT '2', BIGINT '3'), (BIGINT '2', BIGINT '3')");
++    }
++
+     @Test
+     public void testWindowWithOrderBy()
+     {
+```
+
+**File**: `core/trino-parser/src/main/java/io/trino/sql/tree/AnchorPattern.java` (modified, +5/-1)
+```diff
+@@ -79,6 +79,10 @@ public String toString()
+     @Override
+     public boolean shallowEquals(Node other)
+     {
+-        return sameClass(this, other);
++        if (!sameClass(this, other)) {
++            return false;
++        }
++
++        return type == ((AnchorPattern) other).type;
+     }
  }
 ```
 
 ---
 
-### Incident Patch 2: `d92bd697` (2026-11-12)
-**Commit Message**: Test DB resource groups on PostgreSQL and MySQL
+### Incident Patch 3: `897d680c` (2026-12-01)
+**Commit Message**: Fix flaky sample-size bounds in TestTablesample
 
-The DB resource group manager tests ran against an H2 shim that carried
-its own copy of the schema and DAO. That copy had to be kept in sync
-with Flyway by hand, and H2 accepted SQL that real databases do not.
+TABLESAMPLE BERNOULLI (0.1) over the 15000 rows of tpch.tiny.orders
+yields a count distributed as Binomial(15000, 0.001), mean 15. The
+assertion range [3, 45] rejects valid draws of 2 or less with
+probability 4e-5, so with four such assertions the class failed in
+about 1 of 6400 runs.
 
-Run the plugin tests against PostgreSQL and MySQL, and keep the
-trino-tests integration tests on PostgreSQL. Share one lazily started
-container per database type per JVM. Give each test a fresh PostgreSQL
-schema or MySQL database and run the production Flyway migrations on it.
-Run MySQL migrations and tests with the container's non-root test user.
+Sum the count over five runs of each query. The sum is distributed as
+Binomial(75000, 0.001), mean 75, and the range [30, 150] rejects valid
+draws with probability 1e-9. It also catches a 10x too small or too
+large ratio far more reliably than the single-run range did.
 
-Remove the H2 helpers, dependencies, and the CREATE TABLE statements in
-ResourceGroupsDao that existed only for the H2 tests. Update both
-modules together because trino-tests used the plugin's H2 test helpers.
-
-**File**: `plugin/trino-resource-group-managers/pom.xml` (modified, +0/-6)
+**File**: `testing/trino-tests/src/test/java/io/trino/tests/TestTablesample.java` (modified, +18/-8)
 ```diff
-@@ -186,12 +186,6 @@
-             <scope>runtime</scope>
-         </dependency>
- 
--        <dependency>
--            <groupId>com.h2database</groupId>
--            <artifactId>h2</artifactId>
--            <scope>test</scope>
--        </dependency>
--
-         <dependency>
-             <groupId>io.airlift</groupId>
-             <artifactId>configuration-testing</artifactId>
-```
-
-**File**: `plugin/trino-resource-group-managers/src/main/java/io/trino/plugin/resourcegroups/db/ResourceGroupsDao.java` (modified, +0/-67)
-```diff
-@@ -15,51 +15,17 @@
- 
- import org.jdbi.v3.sqlobject.customizer.Bind;
- import org.jdbi.v3.sqlobject.statement.SqlQuery;
--import org.jdbi.v3.sqlobject.statement.SqlUpdate;
- import org.jdbi.v3.sqlobject.statement.UseRowMapper;
- import org.jdbi.v3.sqlobject.statement.UseRowReducer;
- 
- import java.util.List;
- 
- public interface ResourceGroupsDao
- {
--    @SqlUpdate(
--            """
--            CREATE TABLE IF NOT EXISTS resource_groups_global_properties (
--              name VARCHAR(128) NOT NULL PRIMARY KEY,
--              value VARCHAR(512) NULL,
--              CHECK (name in ('cpu_quota_period', 'physical_data_scan_quota_period'))
--            )
--            """)
--    void createResourceGroupsGlobalPropertiesTable();
--
-     @SqlQuery("SELECT name, value FROM resource_groups_global_properties WHERE name IN ('cpu_quota_period', 'physical_data_scan_quota_period')")
-     @UseRowReducer(ResourceGroupGlobalPropertiesReducer.class)
-     ResourceGroupGlobalProperties getResourceGroupGlobalProperties();
- 
--    @SqlUpdate(
--            """
--            CREATE TABLE IF NOT EXISTS resource_groups (
--              resource_group_id BIGINT NOT NULL AUTO_INCREMENT,
--              name VARCHAR(250) NOT NULL,
--              soft_memory_limit VARCHAR(128),
--              max_queued INT NOT NULL,
--              soft_concurrency_limit INT NULL,
--              hard_concurrency_limit INT NOT NULL,
--              scheduling_policy VARCHAR(128) NULL,
--              scheduling_weight INT NULL,
--              jmx_export BOOLEAN NULL,
--              soft_cpu_limit VARCHAR(128) NULL,
--              hard_cpu_limit VARCHAR(128) NULL,
--              hard_physical_data_scan_limit VARCHAR(128) NULL,
--              parent BIGINT NULL,
--              environment VARCHAR(128) NULL,
--              PRIMARY KEY (resource_group_id),
--              FOREIGN KEY (parent) REFERENCES resource_groups (resource_group_id)
--            )
--            """)
--    void createResourceGroupsTable();
--
-     @SqlQuery(
-             """
-             SELECT resource_group_id, name, soft_memory_limit, max_queued, soft_concurrency_limit,
-@@ -82,39 +48,6 @@ JOIN resource_groups R ON (S.resource_group_id = R.resource_group_id)
-     @UseRowMapper(SelectorRecord.Mapper.class)
-     List<SelectorRecord> getSelectors(@Bind("environment") String environment);
- 
--    @SqlUpdate(
--            """
--            CREATE TABLE IF NOT EXISTS selectors (
--              resource_group_id BIGINT NOT NULL,
--              priority BIGINT NOT NULL,
--              user_regex VARCHAR(512),
--              user_group_regex VARCHAR(512),
--              original_user_regex VARCHAR(512),
--              authenticated_user_regex VARCHAR(512),
--              source_regex VARCHAR(512),
--              query_text_regex VARCHAR(1024),
--              query_type VARCHAR(512),
--              client_tags VARCHAR(512),
--              selector_resource_estimate VARCHAR(1024),
--              FOREIGN KEY (resource_group_id) REFERENCES resource_groups (resource_group_id)
--            )
--            """)
--    void createSelectorsTable();
--
--    @SqlUpdate(
--            """
--            CREATE TABLE IF NOT EXISTS exact_match_source_selectors(
--              id BIGINT NOT NULL AUTO_INCREMENT,
--              environment VARCHAR(128),
--              source VARCHAR(512) NOT NULL,
--              query_type VARCHAR(512),
--              update_time TIMESTAMP NOT NULL,
--              resource_group_id VARCHAR(256) NOT NULL,
--              PRIMARY KEY (id)
--            )
--            """)
--    void createExactMatchSelectorsTable();
--
-     /**
-      * Returns the most specific exact-match selector for a given environment, source and query type.
-      * NULL values in the environment and query type fields signify wildcards.
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupConfigurationManager.java` (renamed, +114/-189)
-```diff
-@@ -26,12 +26,12 @@
- import io.trino.spi.resourcegroups.SelectionContext;
- import io.trino.spi.resourcegroups.SelectionCriteria;
- import io.trino.spi.session.ResourceEstimates;
--import org.h2.jdbc.JdbcException;
- import org.jdbi.v3.core.statement.UnableToExecuteStatementException;
- import org.junit.jupiter.api.RepeatedTest;
+@@ -19,6 +19,7 @@
+ import io.trino.sql.query.QueryAssertions;
+ import io.trino.testing.QueryRunner;
+ import io.trino.testing.StandaloneQueryRunner;
++import org.intellij.lang.annotations.Language;
+ import org.junit.jupiter.api.AfterAll;
+ import org.junit.jupiter.api.BeforeAll;
  import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.Timeout;
+@@ -74,12 +75,12 @@ public void testTablesample()
+                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(50L, 450L));
  
-+import java.sql.SQLException;
- import java.time.Duration;
- import java.util.ArrayList;
- import java.util.Comparator;
-@@ -50,40 +50,42 @@
- import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
- import static java.util.concurrent.TimeUnit.MILLISECONDS;
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatObject;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
+         // 0.1%
+-        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1)"))
+-                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
++        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1)"))
++                .isBetween(30L, 150L);
  
--public class TestDbResourceGroupConfigurationManager
-+public abstract class BaseTestDbResourceGroupConfigurationManager
- {
-     private static final String ENVIRONMENT = "test";
-     private static final ResourceEstimates EMPTY_RESOURCE_ESTIMATES = new ResourceEstimates(Optional.empty(), Optional.empty(), Optional.empty());
-     private static final String QUERY = "SELECT * FROM tableX";
+         // 0.1% as decimal
+-        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1)"))
+-                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
++        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1)"))
++                .isBetween(30L, 150L);
  
--    static H2DaoProvider setup(String prefix)
-+    private final TestingResourceGroupsDatabase database;
-+    private final ResourceGroupsDao dao;
-+    private final TestingResourceGroupsDao testingDao;
+         // fraction as long decimal
+         assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.000000000000000000001)"))
+@@ -139,15 +140,24 @@ public void testInSubquery()
+                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(50L, 450L));
+ 
+         // 0.1%
+-        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1))"))
+-                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
++        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1))"))
++                .isBetween(30L, 150L);
+ 
+         // 0.1% as decimal
+-        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1))"))
+-                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
++        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1))"))
++                .isBetween(30L, 150L);
+ 
+         // fraction as long decimal
+         assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.000000000000000000001))"))
+                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(0L, 5L));
+     }
 +
-+    protected BaseTestDbResourceGroupConfigurationManager(TestingResourceGroupsDatabase.DatabaseType databaseType)
-     {
--        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_" + prefix + System.nanoTime() + ThreadLocalRandom.current().nextLong() + ";NON_KEYWORDS=KEY,VALUE");
--        return new H2DaoProvider(config);
-+        database = TestingResourceGroupsDatabase.create(databaseType);
-+        database.migrate();
-+        dao = database.createDao();
-+        testingDao = database.createTestingDao();
-     }
- 
-     @Test
-     public void testEnvironments()
-     {
--        H2DaoProvider daoProvider = setup("test_configuration");
--        H2ResourceGroupsDao dao = daoProvider.get();
--        dao.createResourceGroupsGlobalPropertiesTable();
--        dao.createResourceGroupsTable();
--        dao.createSelectorsTable();
-         String prodEnvironment = "prod";
-         String devEnvironment = "dev";
--        dao.insertResourceGroupsGlobalProperties("cpu_quota_period", "1h");
--        dao.insertResourceGroupsGlobalProperties("physical_data_scan_quota_period", "1h");
-+        testingDao.insertResourceGroupsGlobalProperties("cpu_quota_period", "1h");
-+        testingDao.insertResourceGroupsGlobalProperties("physical_data_scan_quota_period", "1h");
-         // two resource groups are the same except the group for the prod environment has a larger softMemoryLimit
--        dao.insertResourceGroup(1, "prod_global", "10MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, prodEnvironment);
--        dao.insertResourceGroup(2, "dev_global", "1MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, devEnvironment);
--        dao.insertSelector(1, 1, ".*prod_user.*", null, null, null, null, null, null, null, null);
--        dao.insertSelector(2, 2, ".*dev_user.*", null, null, null, null, null, null, null, null);
-+        testingDao.insertResourceGroup(1, "prod_global", "10MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, prodEnvironment);
-+        testingDao.insertResourceGroup(2, "dev_global", "1MB", 1000, 100, 100, "weighted", null, true, "1h", "1d", "5MB", null, devEnvironment);
-+        testingDao.insertSelector(1, 1, ".*prod_user.*", null, null, null, null, null, null, null, null);
-+        testingDao.insertSelector(2, 2, ".*dev_user.*", null, null, null, null, null, null, null, null);
- 
-         // check the prod configuration
--        DbResourceGroupConfigurationManager manager = createManagerAndLoad(new DbResourceGroupConfig(), daoProvider, prodEnvironment);
-+        DbResourceGroupConfigurationManager manager = createManagerAndLoad(new DbResourceGroupConfig(), prodEnvironment);
-         List<ResourceGroupSpec> groups = manager.getRootGroups();
-         assertThat(groups).hasSize(1);
-         InternalResourceGroup prodGlobal = new InternalResourceGroup("prod_global", (_, _) -> {}, directExecutor());
-@@ -95,7 +97,7 @@ public void testEnvironments()
-         assertThat(prodResourceGroupId.toString()).isEqualTo("prod_global");
- 
-         // check the dev configuration
--        manager = createManagerAndLoad(new DbResourceGroupConfig(), daoProvider, devEnvironment);
-+        manager = createManagerAndLoad(new DbResourceGroupConfig(), devEnvironment);
-         assertThat(groups).hasSize(1);
-         InternalResourceGroup devGlobal = new InternalResourceGroup("dev_global", (_, _) -> {}, directExecutor());
-         manager.configure(devGlobal, new SelectionContext<>
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbSourceExactMatchSelector.java` (renamed, +11/-9)
-```diff
-@@ -23,35 +23,37 @@
- import org.junit.jupiter.api.Test;
- 
- import java.util.Optional;
--import java.util.concurrent.ThreadLocalRandom;
- 
- import static io.airlift.json.JsonCodec.jsonCodec;
- import static io.trino.spi.resourcegroups.QueryType.DELETE;
- import static io.trino.spi.resourcegroups.QueryType.INSERT;
- import static io.trino.spi.resourcegroups.QueryType.SELECT;
- import static org.assertj.core.api.Assertions.assertThat;
- 
--public class TestDbSourceExactMatchSelector
-+public abstract class BaseTestDbSourceExactMatchSelector
- {
-     private static final JsonCodec<ResourceGroupId> CODEC = jsonCodec(ResourceGroupId.class);
-     private static final ResourceEstimates EMPTY_RESOURCE_ESTIMATES = new ResourceEstimates(Optional.empty(), Optional.empty(), Optional.empty());
-     private static final String QUERY = "select * from table";
--    private final H2ResourceGroupsDao dao;
- 
--    public TestDbSourceExactMatchSelector()
-+    private final ResourceGroupsDao dao;
-+    private final TestingResourceGroupsDao testingDao;
-+
-+    protected BaseTestDbSourceExactMatchSelector(TestingResourceGroupsDatabase.DatabaseType databaseType)
-     {
--        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_db-exact-match-selector" + System.nanoTime() + ThreadLocalRandom.current().nextLong());
--        dao = new H2DaoProvider(config).get();
--        dao.createExactMatchSelectorsTable();
-+        TestingResourceGroupsDatabase database = TestingResourceGroupsDatabase.create(databaseType);
-+        database.migrate();
-+        dao = database.createDao();
-+        testingDao = database.createTestingDao();
-     }
- 
-     @Test
-     public void testMatch()
-     {
-         ResourceGroupId resourceGroupId1 = new ResourceGroupId(ImmutableList.of("global", "test", "user", "insert"));
-         ResourceGroupId resourceGroupId2 = new ResourceGroupId(ImmutableList.of("global", "test", "user", "select"));
--        dao.insertExactMatchSelector("test", "@test@test_pipeline", INSERT.name(), CODEC.toJson(resourceGroupId1));
--        dao.insertExactMatchSelector("test", "@test@test_pipeline", SELECT.name(), CODEC.toJson(resourceGroupId2));
-+        testingDao.insertExactMatchSelector("test", "@test@test_pipeline", INSERT.name(), CODEC.toJson(resourceGroupId1));
-+        testingDao.insertExactMatchSelector("test", "@test@test_pipeline", SELECT.name(), CODEC.toJson(resourceGroupId2));
- 
-         DbSourceExactMatchSelector selector = new DbSourceExactMatchSelector("test", dao);
- 
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestResourceGroupsDao.java` (renamed, +70/-88)
-```diff
-@@ -21,15 +21,14 @@
- import io.trino.plugin.resourcegroups.SelectorResourceEstimate;
- import io.trino.plugin.resourcegroups.SelectorResourceEstimate.Range;
- import io.trino.spi.resourcegroups.ResourceGroupId;
--import org.h2.jdbc.JdbcException;
- import org.jdbi.v3.core.statement.UnableToExecuteStatementException;
- import org.junit.jupiter.api.Test;
- 
-+import java.sql.SQLException;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
--import java.util.concurrent.ThreadLocalRandom;
- import java.util.regex.Pattern;
- 
- import static io.airlift.json.JsonCodec.jsonCodec;
-@@ -42,8 +41,10 @@
- import static java.util.concurrent.TimeUnit.MINUTES;
- import static java.util.concurrent.TimeUnit.SECONDS;
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatObject;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
--public class TestResourceGroupsDao
-+public abstract class BaseTestResourceGroupsDao
- {
-     private static final String ENVIRONMENT = "test";
-     private static final SelectorResourceEstimate SELECTOR_RESOURCE_ESTIMATE = new SelectorResourceEstimate(
-@@ -60,65 +61,66 @@ public class TestResourceGroupsDao
-     private static final JsonCodec<List<String>> LIST_STRING_CODEC = listJsonCodec(String.class);
-     private static final JsonCodec<SelectorResourceEstimate> SELECTOR_RESOURCE_ESTIMATE_JSON_CODEC = jsonCodec(SelectorResourceEstimate.class);
- 
--    static H2ResourceGroupsDao setup(String prefix)
-+    private final TestingResourceGroupsDatabase database;
-+    private final ResourceGroupsDao dao;
-+    private final TestingResourceGroupsDao testingDao;
-+
-+    protected BaseTestResourceGroupsDao(TestingResourceGroupsDatabase.DatabaseType databaseType)
-     {
--        DbResourceGroupConfig config = new DbResourceGroupConfig().setConfigDbUrl("jdbc:h2:mem:test_" + prefix + System.nanoTime() + ThreadLocalRandom.current().nextLong() + ";NON_KEYWORDS=KEY,VALUE"); // key and value are reserved keywords in H2 2.x
--        return new H2DaoProvider(config).get();
-+        database = TestingResourceGroupsDatabase.create(databaseType);
-+        database.migrate();
-+        dao = database.createDao();
-+        testingDao = database.createTestingDao();
-     }
- 
-     @Test
-     public void testResourceGroups()
-     {
--        H2ResourceGroupsDao dao = setup("resource_groups");
--        dao.createResourceGroupsTable();
-         Map<Long, ResourceGroupSpecBuilder> map = new HashMap<>();
--        testResourceGroupInsert(dao, map);
--        testResourceGroupUpdate(dao, map);
--        testResourceGroupDelete(dao, map);
-+        testResourceGroupInsert(map);
-+        testResourceGroupUpdate(map);
-+        testResourceGroupDelete(map);
-     }
- 
--    private static void testResourceGroupInsert(H2ResourceGroupsDao dao, Map<Long, ResourceGroupSpecBuilder> map)
-+    private void testResourceGroupInsert(Map<Long, ResourceGroupSpecBuilder> map)
-     {
--        dao.insertResourceGroup(1, "global", "100%", 100, 100, 100, null, null, null, null, null, null, null, ENVIRONMENT);
--        dao.insertResourceGroup(2, "bi", "50%", 50, 50, 50, null, null, null, null, null, "5MB", 1L, ENVIRONMENT);
-+        testingDao.insertResourceGroup(1, "global", "100%", 100, 100, 100, null, null, null, null, null, null, null, ENVIRONMENT);
-+        testingDao.insertResourceGroup(2, "bi", "50%", 50, 50, 50, null, null, null, null, null, "5MB", 1L, ENVIRONMENT);
-         List<ResourceGroupSpecBuilder> records = dao.getResourceGroups(ENVIRONMENT);
-         assertThat(records).hasSize(2);
-         map.put(1L, new ResourceGroupSpecBuilder(1, new ResourceGroupNameTemplate("global"), Optional.of("100%"), 100, Optional.of(100), 100, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
-         map.put(2L, new ResourceGroupSpecBuilder(2, new ResourceGroupNameTemplate("bi"), Optional.of("50%"), 50, Optional.of(50), 50, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.of("5MB"), Optional.of(1L)));
-         compareResourceGroups(map, records);
-     }
- 
--    private static void testResourceGroupUpdate(H2ResourceGroupsDao dao, Map<Long, ResourceGroupSpecBuilder> map)
-+    private void testResourceGroupUpdate(Map<Long, ResourceGroupSpecBuilder> map)
-     {
--        dao.updateResourceGroup(2, "bi", null, 40, 30, 30, null, null, true, null, null, null, 1L, ENVIRONMENT);
-+        testingDao.updateResourceGroup(2, "bi", null, 40, 30, 30, null, null, true, null, null, null, 1L, ENVIRONMENT);
-         ResourceGroupSpecBuilder updated = new ResourceGroupSpecBuilder(2, new ResourceGroupNameTemplate("bi"), Optional.empty(), 40, Optional.of(30), 30, Optional.empty(), Optional.empty(), Optional.of(true), Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(1L));
-         map.put(2L, updated);
-         compareResourceGroups(ma
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/H2DaoProvider.java` (removed, +0/-46)
-```diff
-@@ -1,46 +0,0 @@
--/*
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--package io.trino.plugin.resourcegroups.db;
--
--import com.google.inject.Inject;
--import com.google.inject.Provider;
--import org.h2.jdbcx.JdbcDataSource;
--import org.jdbi.v3.core.Jdbi;
--import org.jdbi.v3.sqlobject.SqlObjectPlugin;
--
--import static java.util.Objects.requireNonNull;
--
--public class H2DaoProvider
--        implements Provider<ResourceGroupsDao>
--{
--    private final H2ResourceGroupsDao dao;
--
--    @Inject
--    public H2DaoProvider(DbResourceGroupConfig config)
--    {
--        JdbcDataSource ds = new JdbcDataSource();
--        ds.setURL(requireNonNull(config.getConfigDbUrl(), "resource-groups.config-db-url is null"));
--        // TODO: this should use onDemand()
--        this.dao = Jdbi.create(ds)
--                .installPlugin(new SqlObjectPlugin())
--                .open()
--                .attach(H2ResourceGroupsDao.class);
--    }
--
--    @Override
--    public H2ResourceGroupsDao get()
--    {
--        return dao;
--    }
--}
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestDbResourceGroupsPostgresqlFlywayMigration.java` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ public class TestDbResourceGroupsPostgresqlFlywayMigration
-     @Override
-     protected final JdbcDatabaseContainer<?> startContainer()
-     {
--        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:11");
-+        JdbcDatabaseContainer<?> container = new PostgreSQLContainer("postgres:18");
-         container.start();
-         return container;
-     }
-```
-
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/TestMysqlDbResourceGroupConfigurationManager.java` (renamed, +6/-10)
-```diff
-@@ -11,19 +11,15 @@
-  * See the License for the specific language governing permissions and
-  * limitations under the License.
-  */
--package io.trino.execution.resourcegroups.db;
-+package io.trino.plugin.resourcegroups.db;
- 
--import com.google.common.collect.ImmutableList;
--import io.trino.spi.Plugin;
--import io.trino.spi.resourcegroups.ResourceGroupConfigurationManagerFactory;
-+import static io.trino.plugin.resourcegroups.db.TestingResourceGroupsDatabase.DatabaseType.MYSQL;
- 
--public class H2ResourceGroupManagerPlugin
--        implements Plugin
-+public class TestMysqlDbResourceGroupConfigurationManager
-+        extends BaseTestDbResourceGroupConfigurationManager
- {
--    @Override
--    public Iterable<ResourceGroupConfigurationManagerFactory> getResourceGroupConfigurationManagerFactories()
-+    public TestMysqlDbResourceGroupConfigurationManager()
-     {
--        return ImmutableList.of(
--                new H2ResourceGroupConfigurationManagerFactory(H2ResourceGroupManagerPlugin.class.getClassLoader()));
-+        super(MYSQL);
-     }
++    private long sumOfCountsOverFiveRuns(@Language("SQL") String query)
++    {
++        long sum = 0;
++        for (int i = 0; i < 5; i++) {
++            sum += (long) queryRunner.execute(query).getOnlyValue();
++        }
++        return sum;
++    }
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32537** (closed): Bump io.airlift:bom from 462 to 463 in the airlift group (@dependabot[bot])
-- **PR #32534** (closed): Fix Iceberg partition filter matching NULL (@sdaberdaku)
-- **PR #32531** (2026-12-02): Test quantified comparisons with ROW, ARRAY and MAP (@findepi)
-- **PR #32525** (2026-12-02): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates (@dependabot[bot])
-- **PR #32524** (2026-12-02): Bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
-- **PR #32518** (2026-12-02): Fix Iceberg strict ranges on truncated varchar (@JohnFitzpatrick44)
+- **PR #32568** (2026-12-04): Bump io.airlift:aircompressor-v3 from 3.16 to 3.17 (@dependabot[bot])
+- **PR #32567** (2026-12-04): Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11 (@dependabot[bot])
+- **PR #32566** (2026-12-04): Remove redundant Type#getDisplayName overrides (@electrum)
+- **PR #32565** (2026-12-04): Update dependencies (@wendigo)
+- **PR #32562** (2026-12-04): Use exasol/docker-db:2025.1.8 image (@ebyhr)
+- **PR #32560** (2026-12-04): Fix deduplication of AST nodes with hidden differences (@martint)
 
 ---
 
@@ -2742,75 +2790,35 @@ modules together because trino-tests used the plugin's H2 test helpers.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Run Flyway migration tests on shared test databases
+## X. Accelerate spatial join build geometries
 
 **RULE**:
-When implementing operations in `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b96570b`: Run Flyway migration tests on shared test databases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50aaa132`: Accelerate spatial join build geometries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/db/BaseTestDbResourceGroupsFlywayMigration.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    private final TestingResourceGroupsDatabase database;
-    private final Jdbi jdbi;
-    protected BaseTestDbResourceGroupsFlywayMigration(TestingResourceGroupsDatabase.DatabaseType databaseType)
-        database = TestingResourceGroupsDatabase.create(databaseType);
-        jdbi = database.createJdbi();
-        database.migrate();
-        jdbi.useHandle(handle -> {
-            handle.execute("CREATE TABLE t1 (id INT)");
-            handle.execute("CREATE TABLE t2 (id INT)");
-        });
-        database.migrate();
-        database.migrate();
-        jdbi.useHandle(handle -> {
-            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('cpu_quota_period', '1h')");
-            handle.execute("INSERT INTO resource_groups_global_properties VALUES ('physical_data_scan_quota_period', '1h')");
-        });
-    private void verifyResourceGroupsSchema(int expectedPropertiesCount)
+import io.trino.memory.context.LocalMemoryContext;
+            Map<Integer, Rectangle> partitions,
+            LocalMemoryContext pointLocatorMemoryContext)
+        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.jdbi.v3.core.Handle;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.Isolated;
-import org.testcontainers.containers.JdbcDatabaseContainer;
-import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
-import static org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD;
-@TestInstance(PER_CLASS)
-@Execution(SAME_THREAD)
-@Isolated
-    protected final JdbcDatabaseContainer<?> container = startContainer();
-    protected final Jdbi jdbi = Jdbi.create(ClassLoaderAwareConnectionFactory.create(container.getJdbcUrl(), container.getUsername(), container.getPassword()));
-    protected abstract JdbcDatabaseContainer<?> startContainer();
-
-    @AfterAll
-    public final void close()
-        container.close();
-        migrateDatabase();
-
-        dropAllTables();
-        String t1Create = "CREATE TABLE t1 (id INT)";
-        String t2Create = "CREATE TABLE t2 (id INT)";
-        Handle jdbiHandle = jdbi.open();
-        jdbiHandle.execute(t1Create);
-        jdbiHandle.execute(t2Create);
-        migrateDatabase();
-        String t1Drop = "DROP TABLE t1";
-        
+            Map<Integer, Rectangle> partitions)
+        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b96570b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50aaa132` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

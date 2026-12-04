@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "7b96570b",
+    "sourceVersion": "849b588b",
     "license": "Apache-2.0",
-    "contentHash": "49b8480bd282c77b2e4843f60389af00d1b907503aae63df10368ecb68692659",
-    "lastHarvestedAt": "2026-12-03T17:54:15.475Z",
+    "contentHash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
+    "lastHarvestedAt": "2026-12-04T18:25:26.485Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "2bd04a25",
+    "sourceVersion": "9d3f750b",
     "license": "Apache-2.0",
-    "contentHash": "16cc0fd757be50d9c5b08f772b36503cfd28f6008388d73adbd57272c59c6f9c",
-    "lastHarvestedAt": "2026-12-03T11:24:00.817Z",
+    "contentHash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
+    "lastHarvestedAt": "2026-12-04T18:25:13.646Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "f955d267",
+    "sourceVersion": "dfb8fd6a",
     "license": "MIT",
-    "contentHash": "003479c82dc342447a205020fa6edf9d07e73e73b329ff5a2383a7956f89c0ae",
-    "lastHarvestedAt": "2026-12-03T19:16:50.258Z",
+    "contentHash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
+    "lastHarvestedAt": "2026-12-04T18:25:19.724Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -12925,8 +12925,8 @@
     "sourceUrl": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
     "sourceVersion": "hf-akhaliq-minimax-h3-image-character-swap",
     "license": "Open-Source",
-    "contentHash": "4f7ef1b33de7aec3c802a6cae1ea91e7f66c78bbb4e27f5c28bd845d62dca2e1",
-    "lastHarvestedAt": "2026-11-27T00:24:29.481Z",
+    "contentHash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
+    "lastHarvestedAt": "2026-12-04T18:25:09.945Z",
     "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap"
   },
   "hf-inworld-voice-isolator": {
@@ -13913,10 +13913,10 @@
     "repository": "erkamyaman/unslop-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/unslop-anything",
-    "sourceVersion": "45e97c36",
+    "sourceVersion": "8d86d9b6",
     "license": "MIT",
-    "contentHash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
-    "lastHarvestedAt": "2026-12-02T06:54:15.898Z",
+    "contentHash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
+    "lastHarvestedAt": "2026-12-04T18:25:17.385Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {

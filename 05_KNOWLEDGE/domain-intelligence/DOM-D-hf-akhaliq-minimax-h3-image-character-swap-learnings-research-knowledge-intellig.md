@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T00:24:42.771Z",
+  "timestamp": "2026-12-04T18:25:32.427Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-akhaliq-minimax-h3-image-character-swap-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-akhaliq-minimax-h3-image-character-swap-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T00:24:42.771Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T18:25:32.427Z`  
 > **Learning ID**: `LEARN-EVO-hf-akhaliq-minimax-h3-image-character-swap-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-akhaliq-m`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T00:24:28.889Z  
+> **Timestamp**: 2026-12-04T18:25:09.232Z  
 > **Learning ID**: `learn-huggingface-akhaliq-minimax-h3-image-character-swap`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap](https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T00:24:28.769Z  
+> **Harvest Timestamp**: 2026-12-04T18:25:09.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 455 downloads | 212 likes
+- **Stars / Engagement**: 526 downloads | 101 likes
 
 ---
 

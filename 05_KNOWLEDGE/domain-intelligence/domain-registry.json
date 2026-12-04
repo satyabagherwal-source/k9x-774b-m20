@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T18:11:36.751Z",
-  "total_records": 3335,
+  "last_updated": "2026-12-04T18:25:33.533Z",
+  "total_records": 3339,
   "domains": {
     "A": {
       "total": 32,
@@ -42,7 +42,7 @@
       ]
     },
     "B": {
-      "total": 36,
+      "total": 38,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -79,7 +79,9 @@
         "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants",
         "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants",
         "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",
-        "DOM-B-B648300F"
+        "DOM-B-B648300F",
+        "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
+        "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants"
       ]
     },
     "C": {
@@ -3104,7 +3106,7 @@
       ]
     },
     "K": {
-      "total": 245,
+      "total": 247,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3350,7 +3352,9 @@
         "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg",
         "DOM-K-46EE1F77",
         "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants",
-        "DOM-K-0F22A908"
+        "DOM-K-0F22A908",
+        "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-learnings-core-inva"
       ]
     },
     "L": {
@@ -17593,8 +17597,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "c40ba9f00d288f02a8895c775216aad87e9bd05cd8c5567488ea503ca0617611",
-      "created_at": "2026-12-03T17:54:16.112Z"
+      "content_hash": "b1ca8f5c2befa3ec5c33dbea0276166124ba1ba288454179471336ac54888442",
+      "created_at": "2026-12-04T18:25:27.068Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -23679,8 +23683,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "4112ae5c9a6f0096f9c91174c1787ac5daedc6286441efdbec15148d14351c10",
-      "created_at": "2026-12-03T19:16:50.821Z"
+      "content_hash": "90b399abfe8f4bd4fe4355de35180d633cb9fda815b64dd0709d2c39fef67ca3",
+      "created_at": "2026-12-04T18:25:20.306Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -33820,8 +33824,8 @@
       "title": "Research & Knowledge Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhaliq-minimax-h3-image-character-swap-research-knowledge-intelligence-akhal.md",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-      "content_hash": "f0af07c6085547024d2ce95c3e861e24efb25db02e7bfc6eda834093dcf7d2c8",
-      "created_at": "2026-11-27T00:24:29.732Z"
+      "content_hash": "b44ac1ea1d84b56bbf3b58276f40efdfd2ba50b99b5d2b881a9c47ab3e16e0dd",
+      "created_at": "2026-12-04T18:25:10.232Z"
     },
     "DOM-D-C41D220B": {
       "record_id": "DOM-D-C41D220B",
@@ -33871,8 +33875,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhaliq-minimax-h3-image-character-swap-learnings-research-knowledge-intellig.md",
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
-      "content_hash": "53d1f6bd318e2835e663bc190d25267ec64dfb4162e307a1ec54988224cf00b4",
-      "created_at": "2026-11-27T00:24:42.895Z"
+      "content_hash": "8d6c6c170fba81052834dc003755e0ce9c68f295e0f2f9b4d3c58c73d7efbdd6",
+      "created_at": "2026-12-04T18:25:32.583Z"
     },
     "domain_intelligence-design-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-argoproj-argo-workflows-core-invariants",
@@ -57582,6 +57586,42 @@
       "repository": "rosenpass-rosenpass-learnings",
       "content_hash": "7288dbd2f1396c06fbe8df9075ee47738106417db578366d8d32104be89c5396",
       "created_at": "2026-12-04T18:11:34.405Z"
+    },
+    "domain_intelligence-product-intelligence-biomejs-biome-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: biomejs/biome Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-biomejs-biome-product-intelligence-biomejs-biome-core-invariants.md",
+      "repository": "biomejs/biome",
+      "content_hash": "a85afbdba32c01592ac4c437187d24f4910b42e2359bfef7f97cc91a2d45ea28",
+      "created_at": "2026-12-04T18:25:14.206Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: erkamyaman/unslop-anything Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-quality-verification-intelligence-erkamyaman-unslop-a.md",
+      "repository": "erkamyaman/unslop-anything",
+      "content_hash": "bbe4c540ecd3cf95f8136e8d9b84dd88874ced51d37f45e37c117990a433c477",
+      "created_at": "2026-12-04T18:25:17.941Z"
+    },
+    "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: biomejs-biome-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-biomejs-biome-learnings-product-intelligence-biomejs-biome-learnings-core-invari.md",
+      "repository": "biomejs-biome-learnings",
+      "content_hash": "8b411ebb91c158bcdf95fea603c313826dee786668b64ec37b50b1f2eb901d69",
+      "created_at": "2026-12-04T18:25:31.734Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-learnings-core-inva": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-unslop-anything-learnings-core-inva",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-learnings-quality-verification-intelligence-erkamyama.md",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "content_hash": "8069bd7b0573c933670fbbc584e0245fbec0ee1cd24ab9b38b717d25588c8fb5",
+      "created_at": "2026-12-04T18:25:33.533Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/unslop-anything",
   "source_url": "https://github.com/erkamyaman/unslop-anything",
-  "source_version": "45e97c36",
+  "source_version": "8d86d9b6",
   "license": "MIT",
-  "timestamp": "2026-12-02T06:54:16.209Z",
+  "timestamp": "2026-12-04T18:25:17.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-unslop-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `45e97c36`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T06:54:16.209Z`  
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `8d86d9b6`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T18:25:17.683Z`  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `45e97c36`)
+- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `8d86d9b6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:54:14.478Z  
+> **Harvest Timestamp**: 2026-12-04T18:25:15.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2019 stars
+- **Stars / Engagement**: 2852 stars
 
 ---
 
@@ -1311,147 +1311,343 @@ async function main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d44394d6` (2026-12-02)
-**Commit Message**: fix(detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient (#467) (#510)
+### Incident Patch 1: `8d86d9b6` (2026-12-04)
+**Commit Message**: fix(detect): apply the identifier check to every space-less buzzword (#661)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +15/-5)
 ```diff
-@@ -1776,7 +1776,7 @@ const rules = [
-       if (/^(?:icons?|logos?|brands?)$/i.test(lastWord || "")) return [];
-       const hits = [];
-       let spent = 0;
--      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|AngularGradient|ConicGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
-+      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|SweepGradient|AngularGradient|ConicGradient|EllipticalGradient|ellipticalGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
-         const lineStart = code.lastIndexOf("\n", m.index) + 1;
-         if (/^\s*(?:import|export\s+\{|from)\b/.test(code.slice(lineStart, m.index))) continue;
-         // Only the gradient's own stops count, not whatever follows it.
-```
-
-**File**: `test/detect.test.js` (modified, +28/-0)
-```diff
-@@ -5686,3 +5686,31 @@ test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issu
-   // animate-ping on a skeleton is not a loading pulse.
-   assert.deepStrictEqual(rules('<Skeleton className="animate-ping" />\n', "a.tsx"), ["decorative-pulse", "reduced-motion"]);
- });
-+
-+test("slop-gradient catches Flutter SweepGradient and SwiftUI EllipticalGradient (issue #467)", () => {
-+  const lines = (src, file) => scanSource(src, file).filter((f) => f.rule === "slop-gradient").map((f) => f.line);
-+  assert.deepStrictEqual(
-+    lines("final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.purple, Colors.pink]));\n", "sweep.dart"),
-+    [1],
-+  );
-+  assert.deepStrictEqual(
-+    lines("final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.grey, Colors.black]));\n", "sweep.dart"),
-+    [],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = EllipticalGradient(colors: [.purple, .pink])\n", "Ell.swift"),
-+    [2],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = Rectangle().fill(.ellipticalGradient(colors: [.purple, .pink]))\n", "Ell.swift"),
-+    [2],
-+  );
-+  assert.deepStrictEqual(
-+    lines("import SwiftUI\nlet a = EllipticalGradient(colors: [.gray, .black])\nlet b = Rectangle().fill(.ellipticalGradient(colors: [.gray, .white]))\n", "Ell.swift"),
-+    [],
-+  );
-+  assert.deepStrictEqual(
-+    lines("// final a = BoxDecoration(gradient: SweepGradient(colors: [Colors.purple, Colors.pink]));\n", "sweep.dart"),
-+    [],
-+  );
-+});
-```
-
----
-
-### Incident Patch 2: `4978657e` (2026-12-02)
-**Commit Message**: fix(detect): catch forEachIndexed in scrolling Compose Column (#469) (#509)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +2/-1)
-```diff
-@@ -2340,7 +2340,8 @@ const rules = [
-           if (bodyOpen === -1 || bodyOpen - (m.index + head.length) > 5) continue;
-           const bodyEnd = closeOf(code, bodyOpen);
-           spent += bodyEnd - bodyOpen;
--          if (/\.forEach\b|\bfor\s*\(/.test(code.slice(bodyOpen, bodyEnd))) hits.push(m.index);
-+          // forEachIndexed is the same loop with an index (issue #469).
-+          if (/\.forEach(?:Indexed)?\b|\bfor\s*\(/.test(code.slice(bodyOpen, bodyEnd))) hits.push(m.index);
-         }
-       }
-       if (stack === "dart") {
-```
-
-**File**: `test/detect.test.js` (modified, +11/-0)
-```diff
-@@ -5618,6 +5618,17 @@ test("unvirtualized-list catches List.generate in a Flutter scroll view (issue #
-   assert.deepStrictEqual(lines("ListView(scrollDirection: Axis.horizontal, children: List.generate(chips.length, (i) => Chip(chips[i])))"), []);
- });
- 
-+test("unvirtualized-list catches forEachIndexed in a scrolling Column (issue #469)", () => {
-+  const lines = (src) => scanSource(src, "List.kt").filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-+  const column = (loop) => `@Composable\nfun A(items: List<Item>) {\n    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {\n        ${loop}\n    }\n}\n`;
-+  assert.deepStrictEqual(lines(column("items.forEachIndexed { i, item -> Row(item) }")), [3]);
-+  assert.deepStrictEqual(lines(column("items.forEach { item -> Row(item) }")), [3]);
-+
-+  // Near miss: a LazyColumn virtualizes its rows, so the same loop stays quiet.
-+  const lazy = "@Composable\nfun A(items: List<Item>) {\n    LazyColumn {\n        items.forEachIndexed { i, item -> Row(item) }\n    }\n}\n";
-+  assert.deepStrictEqual(lines(lazy), []);
-+});
-+
- test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issue #497)", () => {
-   const rules = (src, file) => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
-   const shadcn = 'function Skeleton({ className, ...props }) {\n  return <div data-slot="skeleton" className={cn("bg-accent animate-pulse rounded-md", className)} {...props} />\n}\n';
-```
-
----
-
-### Incident Patch 3: `d4f3768a` (2026-12-02)
-**Commit Message**: fix(detect): catch List.generate in Flutter scroll views in unvirtualized-list (#507)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +2/-1)
-```diff
-@@ -2361,7 +2361,8 @@ const rules = [
-               body = body.slice(0, inner.index) + body.slice(inner.index, innerEnd).replace(/[^\n]/g, " ") + body.slice(innerEnd);
-             }
-           }
--          if (/children:/.test(body) && /\.map\(|(?:[\[,]|\belse)\s*for\s*\(/.test(body)) hits.push(m.index);
-+          // List.generate( builds every row up front just like .map( (issue #470).
-+          if (/children:/.test(body) && /\.map\(|\bList\.generate\(|(?:[\[,]|\belse)\s*for\s*\(/.test(body)) hits.push(m.index);
-         }
+@@ -4118,11 +4118,21 @@ const rules = [
+         if (/^unleash$/i.test(m[0]) && /\b(?:const|let|var|new)\s+$/.test(before)) continue;
+         // An object key or destructured name needs a brace or a key colon, so `Dream, unleash, create.` is copy.
+         if (m[0] === "unleash" && (/^\.[A-Za-z_$]/.test(after) || (/\{[^{}]*$/.test(before) && /[{,]\s*$/.test(before) && /^\s*[:,}]/.test(after)))) continue;
+-        // `all-in-one` with a `/`, `.`, `-`, `_` or a letter or digit right before
+-        // or after it sits inside a URL slug, class name, i18n key or CSS selector,
+-        // so it is an identifier, not copy (#475). Only the hyphenated form can sit
+-        // inside an identifier, so the space form ("all in one") is left alone.
+-        if (/^all-in-one$/i.test(m[0]) && (/[/.\-_A-Za-z0-9]$/.test(before) || /^(?:[/\-_A-Za-z0-9]|\.\w)/.test(after))) continue;
++        // A phrase without a space that sits inside a URL slug, a file path, a class
++        // name, an i18n key or a CSS selector (`/images/seamless-bg.png`,
++        // `.cutting-edge {`, `cutting-edge-banner`) is an identifier, not copy (#475,
++        // #656). A leading `.` only makes it an identifier when a selector, a quoted
++        // key or a declaration follows, and a dot after the phrase is an identifier only
++        // before a lower-case name, so `Fast.Secure.Seamless.Simple.` stays copy.
++        // Phrases with a space ("all in one", "say goodbye to") cannot sit inside an
++        // identifier and are left alone.
++        if (
++          !/\s/.test(m[0]) &&
++          (/[/\-_A-Za-z0-9]$/.test(before) ||
++            /[_\d]|[a-z][A-Z]/.test(m[0]) ||
++            (/\.$/.test(before) && (/^\s*(?:$|[{"'`)\]])/.test(after) || (/^[a-z]/.test(m[0]) && /^\s*[,:;]/.test(after)))) ||
++            /^(?:[/\-_A-Za-z0-9]|\.[a-z_$0-9])/.test(after))
++        ) continue;
+         hits.push(m.index);
        }
        return hits;
 ```
 
-**File**: `test/detect.test.js` (modified, +11/-0)
+**File**: `test/detect.test.js` (modified, +28/-0)
 ```diff
-@@ -5607,6 +5607,17 @@ test("ignorePaths reads *, ? and ** inside whole path segments (issue #418)", ()
+@@ -546,6 +546,34 @@ test("buzzword-copy skips all-in-one inside identifiers, not copy (issue #475)",
+   assert.deepStrictEqual(buzz("<p>Notes, tasks and chat, all-in-one. Free.</p>\n", "Hero.tsx"), [1]);
+ });
+ 
++test("buzzword-copy skips space-less phrases inside identifiers, not copy (issue #656)", () => {
++  // Issue #656: the #475 identifier check applies to every phrase without a space,
++  // not only to all-in-one: a file path, a URL slug, a class name or a CSS selector.
++  const buzz = (src, file) => scanSource(src, file).filter((f) => f.rule === "buzzword-copy").map((f) => f.line);
++  const quiet = [
++    '<img src="/images/seamless-pattern.png" alt="" />',
++    '.hero { background-image: url("/img/seamless-bg.png"); }',
++    '<a href="/blog/effortless-onboarding">Read the post</a>',
++    '<div className="cutting-edge-banner">New</div>',
++    '<img src="/images/all-in-one-pattern.png" alt="" />',
++  ].join("\n") + "\n";
++  assert.deepStrictEqual(buzz(quiet, "Hero.tsx"), []);
++  assert.deepStrictEqual(buzz(".cutting-edge { padding: 8px; }\n", "hero.css"), []);
++  // Near misses in the same file still report: this is copy a user reads.
++  assert.deepStrictEqual(buzz([
++    "<p>Seamless sync across devices.</p>",
++    "<p>Effortlessly plan your week</p>",
++    "<h2>Cutting-edge tools, without the setup.</h2>",
++    "<p>Fast. Seamless.</p>",
++  ].join("\n") + "\n", "Copy.tsx"), [1, 2, 3, 4]);
++  // A leading dot is only an identifier before a selector or a quoted key.
++  assert.deepStrictEqual(buzz("<h2>Fast.Secure.Seamless.Simple.</h2>\n", "Hero.tsx"), [1]);
++  assert.deepStrictEqual(buzz('<p>{{ t("pricing.all-in-one") }}</p>\n', "page.html"), []);
++  assert.deepStrictEqual(buzz('.hero { background-image: url("/img/seamless-bg.png"); }\n.seamless, .cutting-edge:hover { gap: 0; }\n', "hero.css"), []);
++  assert.deepStrictEqual(buzz('const superchargeButton = 1;\nconst flags = { superchargeMode: true };\n<div className="supercharge_banner">New</div>\n', "Flags.tsx"), []);
++  assert.deepStrictEqual(buzz("<p>Fast.Seamless, secure.</p>\n<p>Supercharged sync.</p>\n", "Hero.tsx"), [1, 2]);
++});
++
+ test("ignore comments from before the rename still work", () => {
+   const src = '// unslopovich-ignore oops-error\nconst a = "Oops";\nconst b = "Oops"; // unslopovich-ignore\nconst c = "Oops";\n';
+   assert.deepStrictEqual(scanSource(src, "a.ts").map((f) => f.line), [4]);
+```
+
+---
+
+### Incident Patch 2: `b50260c2` (2026-12-04)
+**Commit Message**: fix(detect): report Ionic's swipeBackEnabled: false and swipeGesture false in back-gesture (#639) (#660)
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +15/-3)
+```diff
+@@ -2908,7 +2908,7 @@ const rules = [
+     id: "back-gesture",
+     family: "native-fit",
+     severity: "noticeable",
+-    stacks: ["swift", "js", "kotlin", "dart", "xml"],
++    stacks: ["swift", "js", "kotlin", "dart", "xml", "web"],
+     message: "System back gesture disabled, hidden, or handled the deprecated way.",
+     fix: "Keep edge-swipe back on iOS and predictive back on Android. Guard only real data loss (PopScope, OnBackPressedCallback, usePreventRemove) and say why.",
+     find({ code, stack }) {
+@@ -2917,12 +2917,24 @@ const rules = [
+         // Issue #517: UIKit also hides the Back button through navigationItem.
+         // Issue #569: fullScreenGestureEnabled defaults to false; only gestureEnabled: false turns swipe back off.
+         swift: /interactivePopGestureRecognizer[?!]?\.isEnabled\s*=\s*false\b|\.navigationBarBackButtonHidden\(\s*(?:true)?\s*\)|(?:\bnavigationItem\s*\.\s*|(?<![\w.]))(?:hidesBackButton\s*=\s*true\b|setHidesBackButton\(\s*true\s*,)/,
+-        js: /\bgestureEnabled\s*[:=]\s*\{?\s*false/,
++        // Issue #639: Ionic turns iOS swipe back off app-wide with swipeBackEnabled.
++        js: /\bgestureEnabled\s*[:=]\s*\{?\s*false|\bswipeBackEnabled\s*:\s*false\b/,
+         kotlin: /override\s+fun\s+onBackPressed\s*\(/,
+         dart: /\bWillPopScope\s*\(/,
+         xml: /android:enableOnBackInvokedCallback="false"/,
++        web: /\bswipeBackEnabled\s*:\s*false\b/,
+       }[stack];
+-      return [...matches(re, code)].map((m) => m.index);
++      const hits = [...matches(re, code)].map((m) => m.index);
++      // Issue #639: per outlet, swipeGesture false in JSX, Angular (also inline templates in .ts)
++      // and Vue/HTML. Only on Ionic's router outlet and nav; other components may share the name.
++      if (stack === "js" || stack === "web") {
++        const attribute = /(?<![\w-])(?:swipeGesture\s*=\s*\{\s*false\s*\}|\[swipeGesture\]\s*=\s*["']\s*false\s*["']|(?::|v-bind:)?swipe-gesture\s*=\s*["']\s*false\s*["'])/;
++        for (const m of matches(attribute, code)) {
++          if (/^(?:ion-router-outlet|ion-nav|IonRouterOutlet|IonNav)$/.test(ownerTagName(code, m.index) ?? "")) hits.push(m.index);
++        }
++        hits.sort((a, b) => a - b);
++      }
++      return hits;
+     },
+   },
+   {
+```
+
+**File**: `test/detect.test.js` (modified, +66/-0)
+```diff
+@@ -7480,6 +7480,72 @@ test("clickable-div leaves Alpine's @click.outside and @click.away alone (issue
    }
  });
  
-+test("unvirtualized-list catches List.generate in a Flutter scroll view (issue #470)", () => {
-+  const lines = (src) => scanSource(src, "list.dart").filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-+  assert.deepStrictEqual(lines("SingleChildScrollView(child: Column(children: List.generate(items.length, (i) => ItemRow(items[i]))))"), [1]);
-+  assert.deepStrictEqual(lines("ListView(children: List.generate(items.length, (i) => ItemRow(items[i])))"), [1]);
-+  assert.deepStrictEqual(lines("ListView(children: [Header(), ...List.generate(items.length, (i) => ItemRow(items[i]))])"), [1]);
-+
-+  // A horizontal scroller stays quiet, like the .map( form.
-+  assert.deepStrictEqual(lines("SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(chips.length, (i) => Chip(chips[i]))))"), []);
-+  assert.deepStrictEqual(lines("ListView(scrollDirection: Axis.horizontal, children: List.generate(chips.length, (i) => Chip(chips[i])))"), []);
++test("back-gesture reports Ionic's swipeBackEnabled: false and swipeGesture false (issue #639)", () => {
++  const lines = (src, file) => scanSource(src, file, { kind: "mobile" })
++    .filter((f) => f.rule === "back-gesture").map((f) => f.line);
++  assert.deepStrictEqual(lines([
++    "setupIonicReact({ swipeBackEnabled: false });",
++    "setupIonicReact({ swipeBackEnabled: true });",
++    "<IonRouterOutlet swipeGesture={false}>",
++    "<IonRouterOutlet swipeGesture={true}>",
++    "<IonRouterOutlet swipeGesture={canSwipe}>",
++  ].join("\n"), "App.tsx"), [1, 3]);
++  assert.deepStrictEqual(lines("app.use(IonicVue, { swipeBackEnabled: false });\n", "main.ts"), [1]);
++  assert.deepStrictEqual(lines("IonicModule.forRoot({ swipeBackEnabled: false })\n", "app.module.js"), [1]);
++  assert.deepStrictEqual(lines([
++    "<ion-app>",
++    '  <ion-router-outlet [swipeGesture]="false"></ion-router-outlet>',
++    '  <ion-router-outlet [swipeGesture]="canSwipe"></ion-router-outlet>',
++    "</ion-app>",
++  ].join("\n"), "app.component.html"), [2]);
++  assert.deepStrictEqual(lines([
++    "<template>",
++    '  <ion-router-outlet :swipe-gesture="false" />',
++    '  <ion-nav swipe-gesture="false"></ion-nav>',
++    '  <ion-router-outlet :swipe-gesture="canSwipe" />',
++    "</template>",
++  ].join("\n"), "App.vue"), [2, 3]);
++  assert.deepStrictEqual(lines('<template>\n  <div :gesture-enabled="false">Home</div>\n</template>\n', "Home.vue"), []);
++  assert.deepStrictEqual(lines('<ion-nav swipe-gesture="false"></ion-nav>\n', "index.html"), [1]);
 +});
 +
- test("decorative-pulse and reduced-motion leave shadcn/ui's Skeleton alone (issue #497)", () => {
-   const rules = (src, file) => scanSource(src, file, { kind: "web" }).map((f) => f.rule);
-   const shadcn = 'function Skeleton({ className, ...props }) {\n  return <div data-slot="skeleton" className={cn("bg-accent animate-pulse rounded-md", className)} {...props} />\n}\n';
++test("back-gesture reports swipeGesture only on Ionic outlets and navs, also in inline Angular templates (issue #639)", () => {
++  const lines = (src, file) => scanSource(src, file, { kind: "mobile" })
++    .filter((f) => f.rule === "back-gesture").map((f) => f.line);
++  assert.deepStrictEqual(lines([
++    "@Component({",
++    "  selector: 'app-root',",
++    '  template: `<ion-app><ion-router-outlet [swipeGesture]="false"></ion-router-outlet></ion-app>`,',
++    "})",
++    "@Component({",
++    '  template: `<custom-carousel [swipeGesture]="false"></custom-carousel>`,',
++    "})",
++  ].join("\n"), "app.component.ts"), [3]);
++  assert.deepStrictEqual(lines([
++    "<IonNav swipeGesture={false} root={Home} />",
++    "<Carousel swipeGesture={false} />",
++    "<IonRouterOutlet",
++    '  id="main"',
++    "  onIonRouteDidChange={() => track()}",
++    "  swipeGesture={false}",
++    ">",
++    '<IonRouterOutlet title={count > 0 ? "Many" : "One"} swipeGesture={false} />',
++    "<IonRouterOutlet animated={a < b} swipeGesture={false} />",
++  ].join("\n"), "App.tsx"), [1, 6, 8, 9]);
++  assert.deepStrictEqual(lines([
++    '<ion-nav-carousel swipe-gesture="false"></ion-nav-carousel>',
++    '<ion-nav-link [swipeGesture]="false"></ion-nav-link>',
++    '<ion-router-outlet title="a > b" swipe-gesture="false"></ion-router-outlet>',
++  ].join("\n"), "index.html"), [3]);
++  assert.deepStrictEqual(lines([
++    "<template>",
++    '  <custom-carousel swipe-gesture="false" />',
++    '  <IonRouterOutlet :swipe-gesture="false" />',
++    '  <ion-nav swipe-gesture="false"></ion-nav> <p swipe-gesture="false"></p>',
++    "</template>",
++  ].join("\n"), "Home.vue"), [3, 4]);
++});
++
+ test("oops-error skips println, Swift fatalError and its kin, Kotlin error() and Dart log() (issue #640)", () => {
+   const lines = (src, file, kind = "mobile") => scanSource(src, file, { kind })
+     .filter((f) => f.rule === "oops-error").map((f) => f.line);
+```
+
+**File**: `test/rules.test.js` (modified, +2/-0)
+```diff
+@@ -151,6 +151,8 @@ const hostile = [
+   ["clickable-div", "js", repeat("<a ", 60000)],
+   ["img-no-alt", "js", repeat('<img src="a" ', 150000)],
+   ["sparkle-icon", "js", repeat('<ion-icon name="sparkles" ', 30000)],
++  ["back-gesture", "js", repeat("<IonNav swipeGesture={false} ", 300000)],
++  ["back-gesture", "web", repeat('<ion-nav swipe-gesture="false"></ion-nav> ', 300000)],
+   ["safe-area-off", "swift", repeat(".ignoresSafeArea()", 100000)],
+   ["reduced-motion", "js", repeat("'a\\", 150000)],
+   ["transition-all", "css", repeat("transition: ", 400000)],
+```
+
+---
+
+### Incident Patch 3: `588e22dc` (2026-12-04)
+**Commit Message**: fix(detect): skip println, Swift fatalError, Kotlin error() and Dart log() in oops-error (#640) (#658)
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +15/-6)
+```diff
+@@ -1515,12 +1515,18 @@ function hasGradientBindingAt(code, variable, index) {
+ // Match messages inside log calls or error constructors still open at `index`.
+ // Issue #473: a returned or rejected Error can carry an internal message too. Issue #457: Kotlin throw has no "new"; Timber is Android's logger.
+ // A closed call leaves any following UI copy visible to the rule.
++// Issue #640: println and Swift's fatalError family never reach the user. A bare
++// error() throws only in Kotlin and a bare log() logs only in Dart; in JS both can be UI.
++const STACK_LOG_CALLS = {
++  kotlin: /(?<![\w$.])error\s*$/,
++  dart: /(?<![\w$.])(?:developer\.)?log\s*$/,
++};
+ function insideLogCall(code, index, stack) {
+   const lineStart = code.lastIndexOf("\n", index) + 1;
+   let start = lineStart;
+   for (let lines = 0; lines < 20 && start > 0; lines++) start = code.lastIndexOf("\n", start - 2) + 1;
+   start = Math.max(start, Math.min(lineStart, index - 4000));
+-  const calls = /(?:\b(?:console|logger|log|Log|Timber)\.\w+|\b(?:print|debugPrint|NSLog)|throw\s+(?:new\s+)?[\w$]+(?:\.[\w$]+)*|\bnew\s+[\w$]*Error)\s*$/;
++  const calls = /(?:\b(?:console|logger|log|Log|Timber)\.\w+|\b(?:print|println|debugPrint|NSLog|fatalError|preconditionFailure|assertionFailure)|throw\s+(?:new\s+)?[\w$]+(?:\.[\w$]+)*|\bnew\s+[\w$]*Error)\s*$/;
+   const open = [];
+   let quote = null;
+   let escapes = true;
+@@ -1538,7 +1544,10 @@ function insideLogCall(code, index, stack) {
+       escapes = stack !== "dart" || !dartRawQuote(code, i);
+     }
+     else if (c === "/" && isRegexStart(code, i)) i = skipRegex(code, i) - 1;
+-    else if (c === "(") open.push(calls.test(code.slice(Math.max(start, i - 60), i)));
++    else if (c === "(") {
++      const before = code.slice(Math.max(start, i - 60), i);
++      open.push(calls.test(before) || Boolean(STACK_LOG_CALLS[stack]?.test(before)));
++    }
+     else if (c === ")") open.pop();
+   }
+   return open.includes(true);
+@@ -4058,11 +4067,11 @@ const rules = [
+     stacks: null,
+     message: "\"Oops\" or \"Something went wrong\": no cause, no next step.",
+     fix: "Say what failed in the product's words and what the user can do: retry, check the connection, contact support.",
+-    find({ code }) {
++    find({ code, stack }) {
+       const hits = [];
+       for (const m of matches(/\b(?:wh)?oops\b|something went wrong|\boh no\b|\buh[- ]?oh\b|\ban (?:unexpected |unknown )?error (?:has )?occurred\b/i, code)) {
+         // Skip internal messages in log calls and error constructors.
+-        if (insideLogCall(code, m.index)) continue;
++        if (insideLogCall(code, m.index, stack)) continue;
+         hits.push(m.index);
+       }
+       return hits;
+@@ -4114,7 +4123,7 @@ const rules = [
+     stacks: null,
+     message: "A greeting spending prime screen space.",
+     fix: "Use that space for what a returning user came to do.",
+-    find({ code, file }) {
++    find({ code, file, stack }) {
+       // Flag the greeting with or without "!": "Welcome back", "Welcome back,
+       // Sarah", "Welcome back, {name}", "Welcome back!". Time-of-day greetings
+       // ("Good morning", "Good afternoon", "Good evening", "Good ${timeOfDay}")
+@@ -4149,7 +4158,7 @@ const rules = [
+         // In ERB, `<%-` is a trimmed control tag.
+         if (m[0].includes("<%-") && !/\.ejs$/i.test(file)) continue;
+         // A greeting inside a log call is not shown to a returning user (#474).
+-        if (insideLogCall(code, m.index)) continue;
++        if (insideLogCall(code, m.index, stack)) continue;
+         hits.push(m.index);
+       }
+       return hits;
+```
+
+**File**: `test/detect.test.js` (modified, +41/-0)
+```diff
+@@ -7479,3 +7479,44 @@ test("clickable-div leaves Alpine's @click.outside and @click.away alone (issue
+     assert.deepStrictEqual(clickLines(`<div class="overlay" ${attr}>Settings</div>\n`), [1], attr);
+   }
+ });
++
++test("oops-error skips println, Swift fatalError and its kin, Kotlin error() and Dart log() (issue #640)", () => {
++  const lines = (src, file, kind = "mobile") => scanSource(src, file, { kind })
++    .filter((f) => f.rule === "oops-error").map((f) => f.line);
++  assert.deepStrictEqual(lines([
++    "fun load() {",
++    '    println("Something went wrong loading the feed")',
++    "}",
++    'fun cached(): Feed = cache ?: error("Oops, the cache is empty")',
++    'Text("Something went wrong")',
++    'toast.error("Something went wrong")',
++  ].join("\n"), "Feed.kt"), [5, 6]);
++  assert.deepStrictEqual(lines([
++    'guard let url else { fatalError("Something went wrong building the URL") }',
++    'preconditionFailure("Something went wrong")',
++    'assertionFailure("Oops, no session")',
++    'println("Something went wrong")',
++    'Text("Something went wrong")',
++  ].join("\n"), "Api.swift"), [5]);
++  assert.deepStrictEqual(lines([
++    'import "dart:developer";',
++    "void load() {",
++    '  log("Something went wrong loading the feed");',
++    '  developer.log("Oops, the cache is empty");',
++    "}",
++    'Text("Something went wrong");',
++  ].join("\n"), "feed.dart"), [6]);
++  assert.deepStrictEqual(lines([
++    'const { error } = useToast(); error("Something went wrong");',
++    'toast.error("Something went wrong");',
++    'log("Something went wrong");',
++    'println("Something went wrong");',
++  ].join("\n"), "Feed.ts", "web"), [1, 2, 3]);
++});
++
++test("welcome-back skips a greeting in Kotlin println and Dart log() (issue #640)", () => {
++  const lines = (src, file) => scanSource(src, file, { kind: "mobile" })
++    .filter((f) => f.rule === "welcome-back").map((f) => f.line);
++  assert.deepStrictEqual(lines('println("Welcome back, $name")\nText("Welcome back, $name")\n', "Home.kt"), [2]);
++  assert.deepStrictEqual(lines("log('Welcome back, $name');\nText('Welcome back, $name');\n", "home.dart"), [2]);
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #510** (2026-12-02): fix(detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient (#467) (@musbabaff)
-- **PR #509** (2026-12-02): fix(detect): catch forEachIndexed in scrolling Compose Column (#469) (@jay23606)
-- **PR #508** (2026-12-02): Add review profiles by artifact type, a DOM probe and a cheaper-model… (@SuonChaLa)
-- **PR #507** (2026-12-02): fix(detect): catch List.generate in Flutter scroll views in unvirtualized-list (@nabeelbaghoor)
-- **PR #506** (2026-12-02): fix(detect): catch React Native DrawerLayoutAndroid in drawer-nav (#463) (@musbabaff)
-- **PR #505** (2026-12-02): fix(detect): leave shadcn/ui's Skeleton alone in decorative-pulse and reduced-motion (#497) (@thihodev)
+- **PR #662** (closed): fix(detect): skip Kotlin println/error(), Swift fatalError and Dart log() in oops-error (Fixes #640) (@Zabeeh-Ullah-Dev)
+- **PR #661** (2026-12-04): fix(detect): apply the identifier check to every space-less buzzword (@AmmarBasha2011)
+- **PR #660** (2026-12-04): fix(detect): report Ionic's swipeBackEnabled: false and swipeGesture false in back-gesture (#639) (@himanshu-gupta15)
+- **PR #658** (2026-12-04): fix(detect): skip println, Swift fatalError, Kotlin error() and Dart log() in oops-error (#640) (@himanshu-gupta15)
+- **PR #657** (2026-12-04): fix(detect): bound animate-in class-string scans in entrance-everywhere with SCAN_BUDGET (@starflowerH)
+- **PR #649** (2026-12-04): fix(detect): bound motion tag scans in entrance-everywhere with SCAN_BUDGET (@starflowerH)
 
 ---
 
@@ -1471,13 +1667,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient
+## X. detect): apply the identifier check to every space-less buzzword
 
 **RULE**:
 When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d44394d6`: detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d86d9b6`: detect): apply the identifier check to every space-less buzzword. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
@@ -1485,17 +1681,35 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|SweepGradient|AngularGradient|ConicGradient|EllipticalGradient|ellipticalGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
+        // A phrase without a space that sits inside a URL slug, a file path, a class
+        // name, an i18n key or a CSS selector (`/images/seamless-bg.png`,
+        // `.cutting-edge {`, `cutting-edge-banner`) is an identifier, not copy (#475,
+        // #656). A leading `.` only makes it an identifier when a selector, a quoted
+        // key or a declaration follows, and a dot after the phrase is an identifier only
+        // before a lower-case name, so `Fast.Secure.Seamless.Simple.` stays copy.
+        // Phrases with a space ("all in one", "say goodbye to") cannot sit inside an
+        // identifier and are left alone.
+        if (
+          !/\s/.test(m[0]) &&
+          (/[/\-_A-Za-z0-9]$/.test(before) ||
+            /[_\d]|[a-z][A-Z]/.test(m[0]) ||
+            (/\.$/.test(before) && (/^\s*(?:$|[{"'`)\]])/.test(after) || (/^[a-z]/.test(m[0]) && /^\s*[,:;]/.test(after)))) ||
+            /^(?:[/\-_A-Za-z0-9]|\.[a-z_$0-9])/.test(after))
+        ) continue;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      for (const m of matches(/(?<!<\/)(?:LinearGradient|linearGradient|RadialGradient|radialGradient|AngularGradient|ConicGradient|MeshGradient|Brush\.(?:linear|radial|horizontal|vertical|sweep)Gradient|linear-gradient|radial-gradient|conic-gradient|GradientDrawable|<gradient\b)/, code)) {
+        // `all-in-one` with a `/`, `.`, `-`, `_` or a letter or digit right before
+        // or after it sits inside a URL slug, class name, i18n key or CSS selector,
+        // so it is an identifier, not copy (#475). Only the hyphenated form can sit
+        // inside an identifier, so the space form ("all in one") is left alone.
+        if (/^all-in-one$/i.test(m[0]) && (/[/.\-_A-Za-z0-9]$/.test(before) || /^(?:[/\-_A-Za-z0-9]|\.\w)/.test(after))) continue;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d44394d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d86d9b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

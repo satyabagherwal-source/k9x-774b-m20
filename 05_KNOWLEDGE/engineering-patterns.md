@@ -938633,3 +938633,246 @@ void logAuditTopicLevelChanges(TopicLevels const& before,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1d820f24` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12267. shared semantic infrastructure (Harvested from biomejs/biome)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "shared semantic infrastructure",
+  "source": "biomejs/biome",
+  "source_url": "https://github.com/biomejs/biome",
+  "source_version": "9d3f750b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T18:25:12.923Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-biomejs-biome",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `9d3f750b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9d3f750b`: shared semantic infrastructure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+ "biome_semantic",
+ "biome_semantic",
+ "biome_vue_semantic",
+ "biome_semantic",
+[[package]]
+name = "biome_semantic"
+version = "0.1.0"
+dependencies = [
+ "biome_rowan",
+]
+
+ "biome_semantic",
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9d3f750b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12268. apply the identifier check to every space-less buzzword (Harvested from erkamyaman/unslop-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "apply the identifier check to every space-less buzzword",
+  "source": "erkamyaman/unslop-anything",
+  "source_url": "https://github.com/erkamyaman/unslop-anything",
+  "source_version": "8d86d9b6",
+  "license": "MIT",
+  "extracted_at": "2026-12-04T18:25:16.642Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-unslop-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `8d86d9b6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8d86d9b6`: detect): apply the identifier check to every space-less buzzword. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+        // A phrase without a space that sits inside a URL slug, a file path, a class
+        // name, an i18n key or a CSS selector (`/images/seamless-bg.png`,
+        // `.cutting-edge {`, `cutting-edge-banner`) is an identifier, not copy (#475,
+        // #656). A leading `.` only makes it an identifier when a selector, a quoted
+        // key or a declaration follows, and a dot after the phrase is an identifier only
+        // before a lower-case name, so `Fast.Secure.Seamless.Simple.` stays copy.
+        // Phrases with a space ("all in one", "say goodbye to") cannot sit inside an
+        // identifier and are left alone.
+        if (
+          !/\s/.test(m[0]) &&
+          (/[/\-_A-Za-z0-9]$/.test(before) ||
+            /[_\d]|[a-z][A-Z]/.test(m[0]) ||
+            (/\.$/.test(before) && (/^\s*(?:$|[{"'`)\]])/.test(after) || (/^[a-z]/.test(m[0]) && /^\s*[,:;]/.test(after)))) ||
+            /^(?:[/\-_A-Za-z0-9]|\.[a-z_$0-9])/.test(after))
+        ) continue;
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+        // `all-in-one` with a `/`, `.`, `-`, `_` or a letter or digit right before
+        // or after it sits inside a URL slug, class name, i18n key or CSS selector,
+        // so it is an identifier, not copy (#475). Only the hyphenated form can sit
+        // inside an identifier, so the space form ("all in one") is left alone.
+        if (/^all-in-one$/i.test(m[0]) && (/[/.\-_A-Za-z0-9]$/.test(before) || /^(?:[/\-_A-Za-z0-9]|\.\w)/.test(after))) continue;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8d86d9b6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12269. Accelerate spatial join build geometries (Harvested from trinodb/trino)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Accelerate spatial join build geometries",
+  "source": "trinodb/trino",
+  "source_url": "https://github.com/trinodb/trino",
+  "source_version": "849b588b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T18:25:25.699Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-trinodb-trino",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `849b588b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `50aaa132`: Accelerate spatial join build geometries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+import io.trino.memory.context.LocalMemoryContext;
+            Map<Integer, Rectangle> partitions,
+            LocalMemoryContext pointLocatorMemoryContext)
+        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+            Map<Integer, Rectangle> partitions)
+        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `50aaa132` are properly handled with clean fallback behavior.

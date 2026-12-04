@@ -16138,3 +16138,8 @@ Every entry in this ledger must capture:
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `75656821` | Multi-dimensional audit evidence | 2026-12-04T18:11:21.216Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `683552c0` | Multi-dimensional audit evidence | 2026-12-04T18:11:24.473Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `1d820f24` | Multi-dimensional audit evidence | 2026-12-04T18:11:29.099Z |
+| `learn-huggingface-akhaliq-minimax-h3-image-character-swap` | `https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap` | `hf-akhaliq` | Multi-dimensional audit evidence | 2026-12-04T18:25:09.945Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `9d3f750b` | Multi-dimensional audit evidence | 2026-12-04T18:25:13.646Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `8d86d9b6` | Multi-dimensional audit evidence | 2026-12-04T18:25:17.385Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `dfb8fd6a` | Multi-dimensional audit evidence | 2026-12-04T18:25:19.724Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `849b588b` | Multi-dimensional audit evidence | 2026-12-04T18:25:26.485Z |
