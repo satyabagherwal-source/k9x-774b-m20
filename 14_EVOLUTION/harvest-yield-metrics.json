@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T09:15:11.161Z",
-  "total_cycles_completed": 15173,
-  "total_learnings_persisted": 15173,
-  "total_rules_promoted": 13220,
+  "last_updated": "2026-12-04T09:39:55.266Z",
+  "total_cycles_completed": 15176,
+  "total_learnings_persisted": 15176,
+  "total_rules_promoted": 13225,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:52:22.183Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:03:15.125Z",
-      "repository": "Nanbeige/Nanbeige4.3-33B",
-      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:03:16.977Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:12:58.396Z",
       "repository": "briaai/Fibo-2.0-dev",
@@ -1403,6 +1382,27 @@
       "repository": "facebook/sam-3d-body-dinov3",
       "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T09:35:28.932Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T09:35:43.393Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T09:39:55.266Z",
+      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:16:36.784Z",
+  "timestamp": "2026-12-04T09:40:28.655Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:16:36.784Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T09:40:28.655Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `ff75949c`  
+> **Source Version**: `7cbe834b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:16:26.550Z  
+> **Timestamp**: 2026-12-04T09:35:42.060Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:16:04.502Z  
+> **Harvest Timestamp**: 2026-12-04T09:35:24.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12385 stars
+- **Stars / Engagement**: 12412 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24757** (2026-12-01): **fix(mesheryctl): accept Local auth when the context has no provider set**
-  *Symptoms*: ## Intent  Fix meshery/meshery issue #24740 and address the maintainer's review feedback on the existing PR #24757 (branch fix/24740-local-provider-auth). This run validates the follow-up commit and pushes it to that same PR; do not open another PR.  Original goal (commit 3c551d98298, already reviewed and accepted by the maintainer as correct): after `mesheryctl system start` (whose default context has no `provider` field) and `mesheryctl system login` with the Local provider (which writes `{"meshery-provider":"Local","token":""}`), every authenticated mesheryctl command failed client-side with ErrUnauthenticated, because validateTokenObject in mesheryctl/pkg/utils/auth.go required the context provider to be Local and IsLocalProvider("") is false. That fix lets an unset context provider defer to an explicitly Local token object. It deliberately keeps every PR #23934 protection: a missing current context, a malformed meshconfig, and explicit remote or unknown context providers are still rejected, and an empty token is still rejected for remote, unknown or missing auth providers. The user chose this approach over persisting the provider to config.yaml at login, because it is the smallest change and it fixes existing installs without rewriting their meshconfig.  Follow-up commit 012c1105682, made in response to two maintainer review requests. It is intentionally tiny and makes no behavior change: 1. auth.go, comment only: a paragraph above the context-provider check in validateT
+- **Issue #24976** (2026-12-04): **Add newcomer meeting preparation notes**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [ ] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the meeting notes to include a reference to newcomer meeting preparation, making this topic visible in the meeting document. No other changes are noted.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #24754** (2026-12-01): **fix(ui): prevent YAMLEditor CodeMirror remounts and preserve edits**
-  *Symptoms*: ## Intent  Fix Meshery issue #24747: move FullScreenCodeMirrorWrapper to module scope in both Filters and Designs YAMLEditor components, pass value={yaml} (syncing on prop changes), wrap Designs header fullscreen/close controls in accessible IconButtons, and add Vitest regression tests proving CodeMirror stays mounted and preserves edits.  ## What Changed  - Moved `FullScreenCodeMirrorWrapper` to module scope (with `shouldForwardProp` filtering `fullScreen`) in `ui/components/designs/patterns/YAMLEditor.tsx` and `ui/components/filters/YAMLEditor.tsx` so toggling fullscreen keeps `CodeMirror` mounted. - Passed `value={yaml}` to `CodeMirror` in both editors with `useEffect` syncing when `pattern` or `filter` props change, and wrapped the Designs editor header fullscreen and exit controls in `IconButton` elements with `aria-label` attributes. - Added and updated Vitest tests in `ui/components/designs/patterns/YAMLEditor.test.tsx` and `ui/components/filters/YAMLEditor.test.tsx` covering mount stability across typing and fullscreen toggles, prop-driven YAML syncing, and accessible header controls.  ## Risk Assessment  ✅ Low: The changes are well-bounded to two YAMLEditor components and their Vitest suites, cleanly stabilizing the styled wrapper at module scope, syncing controlled YAML state on prop changes, adding accessible IconButton header controls in Designs, and covering the behaviors with regression tests.  ## Testing  <code>Installed transient UI dependencies and headless C
+- **Issue #24973** (2026-12-04): **fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917)**
+  *Symptoms*: ## Intent  Fix GitHub issue #24917 in Query.getMeshModelSummary so the GraphQL resolver never swallows registry errors or panics on nil pointers or unexpected entity types, and open/update a clean, DCO-signed PR (#24973) that passes all Meshery checks cleanly on the first review.  Key requirements and design choices: 1. Branch fix/24917-meshmodel-summary-guards off latest upstream/master, referencing Fixes `#24917` and signed off with DCO (git commit -s). 2. In server/internal/graphql/resolver/meshmodel.go: - Guard both !ok and typed-nil regManager == nil in getMeshModelSummary (returning ErrGettingRegistryManager) and in direct helpers getMeshModelComponents / getMeshModelRelationships. - Change getMeshModelComponents and getMeshModelRelationships to return error, check errors from regManager.GetEntities(...) instead of discarding them, wrap query failures with ErrGettingMeshModelSummary(err), and propagate errors from getMeshModelSummary. - Replace unchecked type assertions and unguarded def.Model dereferences with checked comma-ok assertions, nil entity pointer checks, and def.Model == nil handling (falling back to def.ModelReference when ModelReference.Name is non-empty, otherwise safely skipping) via shared deduplicating helper groupUniqueCounts. - Extract version in componentModelIdentity via firstNonEmpty(def.Model.Model.Version, def.Model.Version) and firstNonEmpty(def.ModelReference.Model.Version, def.ModelReference.Version) so managed software version takes preceden
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,883 +853,720 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfb5a28d` (2026-12-01)
-**Commit Message**: fix(ui): stabilize YAMLEditor wrapper and preserve edits (#24747)
+### Incident Patch 1: `a392f464` (2026-12-03)
+**Commit Message**: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details
 
-Move FullScreenCodeMirrorWrapper to module scope in both Filters and Designs YAMLEditor components, bind CodeMirror value to yaml state (syncing on prop changes), wrap Designs header actions in IconButton, and add Vitest regression tests.
+Require string or number entries before rendering Sistent's ListFormatter so object-valued list arrays fall back to JSONViewFormatter instead of throwing, and include container workingDir and securityContext in the supplemental container details.
 
-Signed-off-by: Krishna Hasini Varma <[REDACTED_EMAIL]>
+Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
 
-**File**: `ui/components/designs/patterns/YAMLEditor.test.tsx` (modified, +76/-13)
+**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +11/-5)
 ```diff
-@@ -1,19 +1,22 @@
- import React from 'react';
- import { fireEvent, render, screen } from '@testing-library/react';
--import { describe, expect, it, vi } from 'vitest';
-+import userEvent from '@testing-library/user-event';
-+import { beforeEach, describe, expect, it, vi } from 'vitest';
-+
-+const codeMirrorMounts = vi.fn();
+@@ -120,17 +120,21 @@ it.each([
+   },
+ );
  
- vi.mock('@sistent/sistent', () => {
-   const styled = (_tag: any) => () => {
--    const Styled = ({ children, ...rest }: any) => <div {...rest}>{children}</div>;
-+    const Styled = ({ children, fullScreen: _fullScreen, ...rest }: any) => (
-+      <div {...rest}>{children}</div>
-+    );
-     Styled.displayName = 'StyledMock';
-     return Styled;
-   };
-   return {
-     styled,
--    CustomTooltip: ({ children, title, onClick }: any) => (
--      <div data-testid={`tooltip-${title}`} onClick={onClick}>
--        {children}
--      </div>
-+    CustomTooltip: ({ children, title }: any) => (
-+      <div data-testid={`tooltip-${title}`}>{children}</div>
-     ),
-     Dialog: ({ children, open, onClose }: any) =>
-       open ? (
-@@ -44,13 +47,18 @@ vi.mock('@/assets/icons', () => ({
- }));
- 
- vi.mock('../../general/CodeMirror', () => ({
--  UnControlled: ({ value, onChange }: any) => (
--    <textarea
--      data-testid="codemirror"
--      defaultValue={value}
--      onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
--    />
--  ),
-+  UnControlled: ({ value, onChange }: any) => {
-+    React.useEffect(() => {
-+      codeMirrorMounts();
-+    }, []);
-+    return (
-+      <textarea
-+        data-testid="codemirror"
-+        value={value || ''}
-+        onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
-+      />
-+    );
-+  },
- }));
- 
- vi.mock('../../../utils/Enum', () => ({
-@@ -69,6 +77,10 @@ vi.mock('./MesheryPatterns.styled', () => ({
- import YAMLEditor from './YAMLEditor';
- 
- describe('YAMLEditor', () => {
-+  beforeEach(() => {
-+    codeMirrorMounts.mockReset();
-+  });
-+
-   const pattern = {
-     id: 'p1',
-     name: 'pattern-1',
-@@ -115,4 +127,55 @@ describe('YAMLEditor', () => {
-     expect(screen.queryByRole('button', { name: 'Update' })).not.toBeInTheDocument();
-     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+-// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
+-it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
++// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
++it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
+   const user = userEvent.setup();
+   renderDetails({
+     tolerations: [],
+-    accessModes: { read: true },
++    accessModes: [{ mode: 'custom' }],
++    nodeSelector: { read: true },
+     finalizers: ['kubernetes.io/pvc-protection'],
+     containers: { spec: [{ name: 'pending-web' }] },
    });
-+
-+  it('exposes keyboard-accessible IconButton controls for fullscreen and exit', async () => {
-+    const user = userEvent.setup();
-+    const onClose = vi.fn();
-+    render(<YAMLEditor pattern={pattern} onClose={onClose} onSubmit={vi.fn()} />);
-+
-+    const enterBtn = screen.getByRole('button', { name: 'Enter Fullscreen' });
-+    await user.click(enterBtn);
-+    expect(screen.getByRole('button', { name: 'Exit Fullscreen' })).toBeInTheDocument();
-+
-+    const exitBtn = screen.getByRole('button', { name: 'Exit' });
-+    await user.click(exitBtn);
-+    expect(onClose).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it('preserves multi-character edits and keeps CodeMirror mounted across typing and fullscreen toggles', async () => {
-+    const user = userEvent.setup();
-+    const onSubmit = vi.fn();
-+    render(<YAMLEditor pattern={pattern} onClose={vi.fn()} onSubmit={onSubmit} />);
-+
-+    const editor = screen.getByTestId('codemirror') as HTMLTextAreaElement;
-+    await user.type(editor, '\nbaz: qux');
-+
-+    expect(editor).toHaveValue('foo: bar\nbaz: qux');
-+    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
-+
-+    await user.click(screen.getByRole('button', { name: 'Enter Fullscreen' }));
-+    expect(screen.getByTestId('codemirror')).toHaveValue('foo: bar\nbaz: qux');
-+    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
-+
-+    await user.click(screen.getByRole('button', { name: 'Update' }));
-+    expect(onSubmit).toHaveBeenCalledWith(
-+      expect.objectContaining({ data: 'foo: bar\nbaz: qux', type: 'UPDATE' }),
-+    );
-+  });
-+
-+  it('syncs editor YAML when the pattern prop changes', () => {
-+    const { rerender } = render(
-+      <YAMLEditor pattern={pattern} onClose={vi.fn()} onSubmit={vi.fn()} />,
-+    );
-+    expect(screen.getByTestId('codemirror')).toHaveValue('foo: bar');
-+
-+    rerender(
-+      <YAMLEditor
-+        pattern={{ ...pattern, id: 'p2', patternFile: 'updated: true' }}
-+        onClose={vi.fn()}
-+        onSubmit={vi.fn()}
-+      />,
-+    );
-+    expect(screen.getByTestId('codemirror')).toHaveValue('updated: true');
-+  });
- });
+   expect(screen.queryByRole('grid')).not.toBeInTheDocument();
+-  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
++  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
++    [{ mode: 'custom' }],
++    { read: true },
++  ]);
+   expectVisible('kubernetes.io/pvc-protection');
+ 
+   const toggle = screen.getByRole('button', { name: 'pending-web' });
+@@ -188,6 +192,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   const env = Object.entries(references).map(([name, valueFrom]) => ({ name, valueFrom }));
+   const web = {
+     name: 'web',
++    workingDir: '/app',
++    securityContext: { runAsUser: 1000 },
+     env: [{ name: 'MODE', value: 'release' }, ...env],
+     envFrom: [
+       { prefix: 'APP_', configMapRef: { name: 'app-settings' } },
+@@ -228,7 +234,7 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   expect(screen.queryByText('Ready:')).not.toBeInTheDocument();
+ 
+   clickText('web');
+-  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
++  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
+   expectVisible('app-settings', 'APP_', 'db-secrets', 'DB_', 'data', 'logs/$(POD_NAME)');
+   expectVisible('Previous State', 'OOMKilled', '137');
+   for (const label of ['Ready:', 'Started:'])
 ```
 
-**File**: `ui/components/designs/patterns/YAMLEditor.tsx` (modified, +31/-19)
+**File**: `ui/components/dashboard/view-component.tsx` (modified, +14/-2)
 ```diff
-@@ -1,4 +1,4 @@
--import React, { useState } from 'react';
-+import React, { useEffect, useState } from 'react';
- import {
-   CustomTooltip,
-   Dialog,
-@@ -17,22 +17,28 @@ import { FILE_OPS } from '../../../utils/Enum';
- import { Keys } from '@meshery/schemas/permissions';
- import { YamlDialogTitle, YamlDialogTitleText } from './MesheryPatterns.styled';
+@@ -295,6 +295,8 @@ const ContainerDisclosure = ({ title, children }: { title: string; children: Rea
+ type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
+   name: string;
+   envFrom?: unknown[];
++  workingDir?: string;
++  securityContext?: Record<string, unknown>;
+ };
  
-+const FullScreenCodeMirrorWrapper = styled('div', {
-+  shouldForwardProp: (prop) => prop !== 'fullScreen',
-+})<{ fullScreen?: boolean }>(({ fullScreen }) => ({
-+  height: '100%',
-+  '& .cm-editor': {
-+    minHeight: '300px',
-+    height: fullScreen ? '80vh' : '30vh',
-+  },
-+}));
-+
- function YAMLEditor({ pattern, onClose, onSubmit, isReadOnly = false }) {
-   const [yaml, setYaml] = useState(pattern.patternFile);
-   const [fullScreen, setFullScreen] = useState(false);
- 
-+  useEffect(() => {
-+    setYaml(pattern.patternFile);
-+  }, [pattern.id, pattern.patternFile]);
-+
-   const toggleFullScreen = () => {
-     setFullScreen(!fullScreen);
-   };
- 
--  const FullScreenCodeMirrorWrapper = styled('div')(() => ({
--    height: '100%',
--    '& .cm-editor': {
--      minHeight: '300px',
--      height: fullScreen ? '80vh' : '30vh',
--    },
--  }));
--
-   return (
-     <Dialog
-       onClose={onClose}
-@@ -54,24 +60,30 @@ function YAMLEditor({ pattern, onClose, onSubmit, isReadOnly = false }) {
-           <CustomTooltip
-             placement="top"
-             title={fullScreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
--            onClick={toggleFullScreen}
-           >
--            {fullScreen ? (
--              <FullScreenExitIcon fill="currentColor" />
--            ) : (
--              <FullScreenIcon fill="currentColor" />
--            )}
-+            <IconButton
-+              aria-label={fullScreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-+              onClick={toggleFullScreen}
-+            >
-+              {fullScreen ? (
-+                <FullScreenExitIcon fill="currentColor" />
-+              ) : (
-+                <FullScreenIcon fill="currentColor" />
-+              )}
-+            </IconButton>
-           </CustomTooltip>
--          <CustomTooltip placement="top" title="Exit" onClick={onClose}>
--            <CloseIcon />
-+          <CustomTooltip placement="top" title="Exit">
-+            <IconButton aria-label="Exit" onClick={onClose}>
-+              <CloseIcon />
-+            </IconButton>
-           </CustomTooltip>
-         </div>
-       </YamlDialogTitle>
-       <Divider variant="fullWidth" light />
-       <DialogContent>
--        <FullScreenCodeMirrorWrapper>
-+        <FullScreenCodeMirrorWrapper fullScreen={fullScreen}>
-           <CodeMirror
--            value={pattern.patternFile}
-+            value={yaml}
-             options={{
-               theme: 'material',
-               lineNumbers: true,
-```
-
-**File**: `ui/components/filters/YAMLEditor.test.tsx` (modified, +47/-17)
-```diff
-@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
- import { beforeEach, describe, expect, it, vi } from 'vitest';
- 
- const can = vi.fn(() => true);
-+const codeMirrorMounts = vi.fn();
- 
- vi.mock('@/utils/can', () => ({
-   default: (...args: unknown[]) => can(...args),
-@@ -45,13 +46,18 @@ vi.mock('@sistent/sistent', () => {
- });
- 
- vi.mock('../general/CodeMirror', () => ({
--  UnControlled: ({ value, onChange }: any) => (
--    <textarea
--      data-testid="codemirror"
--      value={value || ''}
--      onChange={(e) => onChange?.({}, {}, e.target.value)}
--    />
--  ),
-+  UnControlled: ({ value, onChange }: any) => {
-+    React.useEffect(() => {
-+      codeMirrorMounts();
-+    }, []);
-+    return (
-+      <textarea
-+        data-testid="codemirror"
-+        value={value || ''}
-+        onChange={(e) => onChange?.({}, {}, e.target.value)}
-+      />
-+    );
-+  },
- }));
- 
- vi.mock('../../utils/Enum', () => ({
-@@ -81,6 +87,7 @@ describe('YAMLEditor', () => {
-   beforeEach(() => {
-     can.mockReset();
-     can.mockReturnValue(true);
-+    codeMirrorMounts.mockReset();
-   });
- 
-   const filter = {
-@@ -157,20 +164,43 @@ describe('YAMLEditor', () => {
-     expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
-   });
- 
--  it('updates the yaml state when CodeMirror onChange fires', async () => {
-+  it('preserves multi-character edits and keeps CodeMirror mounted across typing and fullscreen toggles', async () => {
-+    const user = userEvent.setup();
-     const onSubmit = vi.fn();
-     render(<YAMLEditor filter={filter} onClose={() => {}} onSubmit={onSubmit} />);
- 
-     const editor = screen.getByTestId('codemirror') as HTMLTextAreaElement;
--    // Drive a single change event - the mocked editor doesn't preserve value
--    // across multiple character events, but a fireEvent.change captures the
--    // final value verbatim.
--    const { fireEvent } = await import('@testing-library/react');
--    fireEvent.change(editor, { target: { value: 'foo: 1' } });
--
--    await import('@testing-library/user-event').then(({ default: userEvent2 }) =>
--      userEvent2.setup().click(screen.getByRole('button', { name: 'Update' })),
-+    await user.type(editor, '\nkind: Test');
-+
-+    expect(editor).toHaveValue('apiVersion: v1\nkind: Test');
-+    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
-+
-+    await user.click(screen.getByTestId('tip-Enter Fullscreen'));
-+    expect(screen.getByTestId('tip-Exit Fullscreen')).toBeInTheDocument();
-+    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v1\nkind: Test');
-+    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
-+
-+    await user.click(screen.getByRole('button', { name: 'Update' }));
-+    expect(onSubmit).toHaveBeenCalledWith(
-+      expect.objectContaining({ data: 'apiVersion: v1\nkind: Test' }),
-     );
--    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ data: 'foo: 1' }));
-+  });
-+
-+  it('syncs editor YAML when the filter prop changes', () => {
-+    const { rerender } = render(
-+      <YAMLEditor filter={filter} onClose={() => {}} onSubmit={() => {}} />,
-+    );
-+    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v1');
-+
-+    const nextFilter = {
-+      ...filter,
-+      id: 'f-2',
-+      filterResource: JSON.stringify({
-+        component: { kind: 'WASMFilter' },
-+        configuration: { config: 'apiVersion: v2' },
-+      }),
-+    };
-+    rerender(<YAMLEditor filter={nextFilter} onClose={() => {}} onSubmit={() => {}} />);
-+    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v2');
-   });
- });
-```
-
-**File**: `ui/components/filters/YAMLEditor.tsx` (modified, +17/-11)
-```diff
-@@ -1,4 +1,4 @@
--import React, { useState } from 'react';
-+import React, { useEffect, useState } from 'react';
- import { Close as CloseIcon, Delete as DeleteIcon, Save as SaveIcon } from '@/assets/icons';
- import {
-   CustomTooltip,
-@@ -21,24 +21,30 @@ import { YmlDialogTitle, YmlDialogTitleText } from './Filters.styled';
- import type { YAMLEditorProps } from './Filters.types';
- import { getFilterConfig } from './filterConfig';
- 
-+const FullScreenCodeMirrorWrapper = styled('div', {
-+  shouldForwardProp: (prop) => prop !== 'fullScreen',
-+})<{ fullScreen?: boolean }>(({ fullScreen }) => ({
-+  height: '100%',
-+  '& .cm-editor': {
-+    minHeight: '300px',
-+    height: fullScreen ? '80vh' : '100%',
-+  },
-+}));
-+
- function YAMLEditor({ filter, onClose, onSubmit }: YAMLEditorProps) {
-   const [fullScreen, setFullScreen] = useState(false);
- 
-   const toggleFullScreen = () => {
-     setFullScreen(!fullScreen);
-   };
- 
--  const FullScreenCodeMirrorWrapper = styled('div')(() => ({
--    height: '100%',
--    '& .cm-editor': {
--      minHeight: '300px',
--      height: fullScreen ? '80vh' : '100%',
--    },
--  }));
--
-   const config = getFilterConfig(filter);
-   const [yaml, setYaml] = useState(config);
- 
-+  useEffect(() => {
-+    setYaml(config);
-+  }, [filter.id, config]);
-+
-   return (
-     <Dialog
-       onClose={onClose}
-@@ -71,9 +77,9 @@ function YAMLEditor({ filter, onClose, onSubmit }: YAMLEditorProps) {
-         </DialogTitle>
-       </YmlDialogTitle>
-       <Divider variant="fullWidth" light />
--      <FullScreenCodeMirrorWrapper>
-+      <FullScreenCodeMirrorWrapper fullScreen={fullScreen}>
-         <CodeMirror
--          value={config}
-+          value={yaml}
-           options={{
-             theme: 'material',
-             lineNumbers: true,
+ const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
+@@ -335,7 +337,12 @@ const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; sta
+           ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
+           .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
+         const specDetails = _.omitBy(
+-          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
++          {
++            envFrom: containerSpec.envFrom,
++            volumeMountSubpaths,
++            workingDir: containerSpec.workingDir,
++            securityContext: containerSpec.securityContext,
++          },
+           _.isEmpty,
+         );
+         const stateDetails = {
+@@ -388,7 +395,12 @@ const renderList = (title: string, value: unknown) => (
+   <KeyValueInRow
+     Key={title}
+     Value={
+-      Array.isArray(value) ? <ListFormatter data={value} /> : <JSONViewFormatter data={value} />
++      Array.isArray(value) &&
++      value.every((entry) => typeof entry === 'string' || typeof entry === 'number') ? (
++        <ListFormatter data={value.map(String)} />
++      ) : (
++        <JSONViewFormatter data={value} />
++      )
+     }
+   />
+ );
 ```
 
 ---
 
-### Incident Patch 2: `7c55f661` (2026-11-30)
-**Commit Message**: Merge pull request #22785 from Swatantra-66/fix/22781-perf-profile-error-and-panic
+### Incident Patch 2: `7cbe834b` (2026-12-04)
+**Commit Message**: Merge pull request #24973 from ARJuice/fix/24917-meshmodel-summary-guards
 
-[mesheryctl] Preserve server error and prevent panic in perf profile
+Merging: approved review from fitzergerald, all checks green (E2E 80 passed, unit, integration, lint, DCO, build), no unresolved threads, branch up to date with master.
 
-**File**: `mesheryctl/internal/cli/root/perf/profile.go` (modified, +40/-6)
+**File**: `server/internal/graphql/resolver/meshmodel.go` (modified, +93/-51)
 ```diff
-@@ -93,7 +93,8 @@ mesheryctl perf profile test --view
+@@ -6,6 +6,7 @@ import (
  
- 		profiles, _, err := fetchPerformanceProfiles(mctlCfg.GetBaseMesheryURL(), searchString, pageSize, pageNumber-1)
- 		if err != nil {
--			return utils.ErrLoadConfig(err)
-+			utils.Log.Error(err)
-+			return err
- 		}
+ 	"github.com/meshery/meshery/server/internal/graphql/model"
+ 	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshkit/models/meshmodel/entity"
+ 	registry "github.com/meshery/meshkit/models/meshmodel/registry"
+ 	regv1alpha3 "github.com/meshery/meshkit/models/meshmodel/registry/v1alpha3"
+ 	regv1beta1 "github.com/meshery/meshkit/models/meshmodel/registry/v1beta1"
+@@ -15,18 +16,25 @@ import (
  
- 		if len(profiles) == 0 {
-@@ -143,13 +144,14 @@ mesheryctl perf profile test --view
- 				fmt.Printf("Last Run: %v\n", "nil")
- 			}
- 
--			if _, ok := a.Metadata["additional_options"]; ok {
--				var out bytes.Buffer
--				err := json.Indent(&out, []byte(a.Metadata["additional_options"].(string)), "", "  ")
-+			if addOpts, ok := a.Metadata["additional_options"]; ok {
-+				formatted, err := formatAdditionalOptions(addOpts)
- 				if err != nil {
--					return ErrFailMarshal(err)
-+					return err
-+				}
-+				if formatted != "" {
-+					fmt.Printf("Load generator options:\n%s\n", formatted)
- 				}
--				fmt.Printf("Load generator options:\n%s\n", out.String())
- 			}
- 		}
- 
-@@ -349,3 +351,35 @@ func init() {
- 	profileCmd.Flags().IntVar(&pageSize, "page-size", 25, "(optional) Number of performance profiles to be displayed per page")
- 	_ = profileCmd.Flags().MarkHidden("page-size")
- }
+ func (r *Resolver) getMeshModelSummary(ctx context.Context, _ models.Provider, selector model.MeshModelSummarySelector) (*model.MeshModelSummary, error) {
+ 	regManager, ok := ctx.Value(models.RegistryManagerKey).(*registry.RegistryManager)
+-	summary := &model.MeshModelSummary{}
+-	if !ok {
++	if !ok || regManager == nil {
+ 		err := errors.New("unable to get registry manager from context")
+ 		return nil, ErrGettingRegistryManager(err)
+ 	}
 +
-+// formatAdditionalOptions safely formats additional options metadata as an indented JSON string or plain text,
-+// avoiding panics when additional_options is deserialized as a non-string type (e.g. map or slice).
-+func formatAdditionalOptions(addOpts interface{}) (string, error) {
-+	if addOpts == nil {
-+		return "", nil
-+	}
-+
-+	var raw []byte
-+	switch v := addOpts.(type) {
-+	case string:
-+		raw = []byte(v)
-+	case []byte:
-+		raw = v
-+	default:
-+		b, err := json.Marshal(v)
++	summary := &model.MeshModelSummary{}
+ 	switch selector.Type {
+ 	case "components":
+-		components := getMeshModelComponents(regManager)
++		components, err := getMeshModelComponents(regManager)
 +		if err != nil {
-+			return "", ErrFailMarshal(err)
++			return nil, err
 +		}
-+		raw = b
-+	}
-+
-+	if len(raw) == 0 {
-+		return "", nil
-+	}
-+
-+	var out bytes.Buffer
-+	if err := json.Indent(&out, raw, "", "  "); err == nil {
-+		return out.String(), nil
-+	}
-+	return string(raw), nil
+ 		summary.Components = components
+ 		summary.Relationships = []*model.MeshModelRelationship{}
+ 	case "relationships":
+-		relationships := getMeshModelRelationships(regManager)
++		relationships, err := getMeshModelRelationships(regManager)
++		if err != nil {
++			return nil, err
++		}
+ 		summary.Relationships = relationships
+ 		summary.Components = []*model.MeshModelComponent{}
+ 	}
+@@ -43,68 +51,102 @@ type MeshModelRelationshipResponse struct {
+ 	Subtype []string `json:"subType"`
+ }
+ 
+-func getMeshModelRelationships(regManager *registry.RegistryManager) []*model.MeshModelRelationship {
+-	res, _, _, _ := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
+-	relationships := make([]*model.MeshModelRelationship, 0)
+-	var relmap = make(map[string]*MeshModelRelationshipResponse)
+-	for _, r := range res {
+-		def, _ := r.(*relationship.RelationshipDefinition)
+-		if relmap[string(def.Kind)] == nil {
+-			relmap[string(def.Kind)] = &MeshModelRelationshipResponse{
+-				Name:    string(def.Kind),
+-				Subtype: []string{def.SubType},
+-			}
+-		} else {
+-			relmap[string(def.Kind)].Subtype = append(relmap[string(def.Kind)].Subtype, def.SubType)
+-		}
++func getMeshModelRelationships(regManager *registry.RegistryManager) ([]*model.MeshModelRelationship, error) {
++	if regManager == nil {
++		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
+ 	}
+-	for _, x := range relmap {
+-		x.Subtype = filterUniqueElementsArray(x.Subtype)
++	res, _, _, err := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
++	if err != nil {
++		return nil, ErrGettingMeshModelSummary(err)
+ 	}
+-	for _, x := range relmap {
++	return summarizeRelationships(res), nil
 +}
++
++func getMeshModelComponents(regManager *registry.RegistryManager) ([]*model.MeshModelComponent, error) {
++	if regManager == nil {
++		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
++	}
++	res, _, _, err := regManager.GetEntities(&regv1beta1.ComponentFilter{})
++	if err != nil {
++		return nil, ErrGettingMeshModelSummary(err)
++	}
++	return summarizeComponents(res), nil
++}
++
++func summarizeRelationships(res []entity.Entity) []*model.MeshModelRelationship {
++	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
++		def, ok := item.(*relationship.RelationshipDefinition)
++		if !ok || def == nil {
++			return "", "", false
++		}
++		return string(def.Kind), def.SubType, true
++	})
++	relationships := make([]*model.MeshModelRelationship, 0, len(counts))
++	for name, count := range counts {
+ 		relationships = append(relationships, &model.MeshModelRelationship{
+-			Name:  x.Name,
+-			Count: len(x.Subtype),
++			Name:  name,
++			Count: count,
+ 		})
+ 	}
+ 	return relationships
+ }
+ 
+-func getMeshModelComponents(regManager *registry.RegistryManager) []*model.MeshModelComponent {
+-	res, _, _, _ := regManager.GetEntities(&regv1beta1.ComponentFilter{})
+-	components := make([]*model.MeshModelComponent, 0)
+-	var response = make(map[string]*MeshModelComponentResponse)
+-	for _, r := range res {
+-		def, _ := r.(*component.ComponentDefinition)
+-		if response[def.Model.Name] == nil {
+-			response[def.Model.Name] = &MeshModelComponentResponse{
+-				Name:     def.Model.Name,
+-				Versions: []string{def.Model.Version},
+-			}
+-		} else {
+-			response[def.Model.Name].Versions = append(response[def.Model.Name].Versions, def.Model.Version)
++func summarizeComponents(res []entity.Entity) []*model.MeshModelComponent {
++	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
++		def, ok := item.(*component.ComponentDefinition)
++		if !ok {
++			return "", "", false
+ 		}
+-	}
+-	for _, x := range response {
+-		x.Versions = filterUniqueElementsArray(x.Versions)
+-	}
+-	for _, x := range response {
++		return componentModelIdentity(def)
++	})
++	components := make([]*model.MeshModelComponent,
 ```
 
-**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +64/-3)
+**File**: `server/internal/graphql/resolver/meshmodel_test.go` (added, +379/-0)
 ```diff
-@@ -11,6 +11,7 @@ import (
- 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
- 	perfprofile "github.com/meshery/schemas/models/v1beta3/performance_profile"
-+	"github.com/stretchr/testify/assert"
- )
- 
- var update = flag.Bool("update", false, "update golden files")
-@@ -162,7 +163,7 @@ func TestProfileCmd(t *testing.T) {
- 				var response *perfprofile.PerformanceProfilePage
- 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
- 
--				return utils.ErrLoadConfig(ErrFailUnmarshal(innerErr))
-+				return ErrFailUnmarshal(innerErr)
- 			}(),
- 		},
- 		{
-@@ -178,7 +179,7 @@ func TestProfileCmd(t *testing.T) {
- 				cmdUsed = "profile"
- 
- 				body := ""
--				return utils.ErrLoadConfig(utils.ErrFailReqStatus(400, body))
-+				return utils.ErrFailReqStatus(400, body)
- 			}(),
- 		},
- 		{
-@@ -191,7 +192,7 @@ func TestProfileCmd(t *testing.T) {
- 			ExpectedError: func() error {
- 				tokenPath := testToken + "invalid-path"
- 				innerErr := fmt.Errorf("%s does not exist", tokenPath)
--				return utils.ErrLoadConfig(utils.ErrAttachAuthToken(innerErr))
-+				return utils.ErrAttachAuthToken(innerErr)
- 			}(),
- 		},
- 	}
-@@ -202,3 +203,63 @@ func TestProfileCmd(t *testing.T) {
- 	// Run tests in logger format
- 	utils.RunMesheryctlMultiURLTests(t, update, PerfCmd, loggerTests, currDir, "perf", resetVariables)
- }
+@@ -0,0 +1,379 @@
++package resolver
 +
-+// TestFormatAdditionalOptions verifies that formatAdditionalOptions handles JSON strings,
-+// non-string maps, plain text, and nil values safely without panicking.
-+func TestFormatAdditionalOptions(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		input    interface{}
-+		expected string
-+		hasErr   bool
-+	}{
-+		{
-+			name:     "valid JSON string",
-+			input:    `{"duration":"30s"}`,
-+			expected: "{\n  \"duration\": \"30s\"\n}",
-+			hasErr:   false,
-+		},
-+		{
-+			name:     "map object prevents panic",
-+			input:    map[string]interface{}{"duration": "30s"},
-+			expected: "{\n  \"duration\": \"30s\"\n}",
-+			hasErr:   false,
-+		},
-+		{
-+			name:     "plain string",
-+			input:    "threads=2",
-+			expected: "threads=2",
-+			hasErr:   false,
-+		},
-+		{
-+			name:     "nil input",
-+			input:    nil,
-+			expected: "",
-+			hasErr:   false,
-+		},
-+		{
-+			name:     "empty string",
-+			input:    "",
-+			expected: "",
-+			hasErr:   false,
-+		},
-+		{
-+			name:     "unmarshalable value returns error",
-+			input:    make(chan int),
-+			expected: "",
-+			hasErr:   true,
-+		},
-+	}
++import (
++	"context"
++	"testing"
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			result, err := formatAdditionalOptions(tt.input)
-+			if tt.hasErr {
-+				assert.Error(t, err)
-+			} else {
-+				assert.NoError(t, err)
-+				assert.Equal(t, tt.expected, result)
++	"github.com/gofrs/uuid"
++	"github.com/meshery/meshery/server/internal/graphql/model"
++	"github.com/meshery/meshery/server/models"
++	meshkiterrors "github.com/meshery/meshkit/errors"
++	"github.com/meshery/meshkit/models/meshmodel/entity"
++	registry "github.com/meshery/meshkit/models/meshmodel/registry"
++	"github.com/meshery/schemas/models/v1alpha3/relationship"
++	"github.com/meshery/schemas/models/v1beta1/category"
++	modelv1beta1 "github.com/meshery/schemas/models/v1beta1/model"
++	"github.com/meshery/schemas/models/v1beta3/component"
++	connectionv1beta3 "github.com/meshery/schemas/models/v1beta3/connection"
++)
++
++func TestGetMeshModelSummary_ErrorsAndNilGuards(t *testing.T) {
++	r := &Resolver{}
++	prov := &stubTestProvider{}
++
++	t.Run("missing registry manager in context returns ErrGettingRegistryManager", func(t *testing.T) {
++		res, err := r.getMeshModelSummary(context.Background(), prov, model.MeshModelSummarySelector{Type: "components"})
++		if err == nil || res != nil {
++			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
++		}
++		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
++		}
++	})
++
++	t.Run("typed nil registry manager in context returns ErrGettingRegistryManager without panicking", func(t *testing.T) {
++		var nilRM *registry.RegistryManager
++		ctx := context.WithValue(context.Background(), models.RegistryManagerKey, nilRM)
++		res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: "components"})
++		if err == nil || res != nil {
++			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
++		}
++		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
++		}
++	})
++
++	t.Run("direct helpers guard nil registry manager", func(t *testing.T) {
++		if comps, err := getMeshModelComponents(nil); err == nil || comps != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelComponents(nil), got comps=%v, err=%v", comps, err)
++		}
++		if rels, err := getMeshModelRelationships(nil); err == nil || rels != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelRelationships(nil), got rels=%v, err=%v", rels, err)
++		}
++	})
++
++	for _, summaryType := range []string{"components", "relationships"} {
++		t.Run("propagates registry query errors for "+summaryType, func(t *testing.T) {
++			dbHandler := setupResolverTestDB(t)
++			rm, err := registry.NewRegistryManager(dbHandler)
++			if err != nil {
++				t.Fatalf("NewRegistryManager failed: %v", err)
++			}
++			sqlDB, err := dbHandler.DB.DB()
++			if err != nil {
++				t.Fatalf("getting sql.DB failed: %v", err)
++			}
++			if err := sqlDB.Close(); err != nil {
++				t.Fatalf("closing sql.DB failed: %v", err)
++			}
++
++			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
++			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
++			if err == nil || res != nil {
++				t.Fatalf("expected ErrGettingMeshModelSummary for %s when DB is closed, got res=%+v, err=%v", summaryType, res, err)
++			}
++			if code := meshkiterrors.GetCode(err); code != ErrGettingMeshModelSummaryCode {
++				t.Fatalf("expected code %s, got %s", ErrGettingMeshModelSummaryCode, code)
++			}
++		})
++
++		t.Run("returns empty slice without error on empty registry for "+summaryType, func(t *testing.T) {
++			dbHandler := setupResolverTestDB(t)
++			rm, err := registry.NewRegistryManager(dbHandler)
++			if err != nil {
++				t.Fatalf("NewRegistryManager failed: %v", err)
++			}
++
++			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
++			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
++			if err != nil {
++				t.Fatalf("expected nil error on empty registry, got %v", err)
++			}
++			if res == nil {
++				t.Fatalf("expected non-nil summary")
++			}
++			if len(res.Components) != 0 || len(res.Relationships) != 0 {
++				t.Fatalf("expected empty summary slices, got %+v", res)
 +			}
 +		})
 +	}
 +}
++
++func TestSummarizeEntities_DefensiveGuardsAndAggregation(t *testing.T) {
++	t.Run("summarizeComponents handles nil, wrong type, nil Model, and ModelReference fallback", func(t *testing.T) {
++		var typedNilComp *component.ComponentDefinition
++		entities := []entity.Entity{
++			nil,
++			typedNilComp,
++			&relationship.RelationshipDefinition{Kind: "edge", SubType: "mount"},
++			&component.ComponentDefinition{Model: nil},
++			&component.ComponentDefinition{
++				Model: nil,
++				ModelReference: modelv1beta1.ModelReference{
++					Name:    "istio",
++					Version: "1.20.0",
++				},
++			},
++			&component.ComponentDefiniti
 ```
 
 ---
 
-### Incident Patch 3: `9bd898b2` (2026-11-30)
-**Commit Message**: Merge branch 'master' into fix/22781-perf-profile-error-and-panic
+### Incident Patch 3: `fab7c2f2` (2026-12-03)
+**Commit Message**: [UI] Address review feedback on dashboard resource detail formatters
 
-**File**: `docs/content/en/installation/kubernetes/minikube/index.md` (modified, +1/-1)
+Guard Node status.attribute JSON/condition parsing in view.tsx and preserve condition reason/message details. Require non-empty arrays before rendering tables, default container spec/status to empty arrays, make unknown quantity suffixes explicitly return NaN with clarifying comments, move copy stopPropagation after the text check with inline failure feedback, and render Labels as non-interactive chips unless an onClick filter callback is provided.
+
+Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+
+**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +46/-13)
 ```diff
-@@ -171,7 +171,7 @@ For details, see [Registering a Connection]({{< ref "guides/infrastructure-manag
+@@ -33,7 +33,8 @@ afterAll(() => {
+   Reflect.deleteProperty(SVGElement.prototype, 'transform');
+ });
  
- ## Troubleshooting Meshery Installation
+-it('renders Node chips, clickable labels, and capacity and allocatable tables', async () => {
++// Renders Node chips, non-interactive labels without onClick, and capacity/allocatable tables
++it('renders Node chips, non-interactive labels by default, and capacity/allocatable tables', () => {
+   const annotations = ['node.alpha.kubernetes.io/ttl=0'];
+   const labels = { data: ['kubernetes.io/os=linux'] };
+   renderDetails({
+@@ -44,12 +45,10 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
+     totalAllocatable: { pods: '110' },
+   });
+   expectVisible('Conditions', 'Annotations', 'Labels', 'Capacity', 'Allocatable');
+-  for (const text of ['Ready', ...annotations]) {
++  for (const text of ['Ready', ...annotations, ...labels.data]) {
+     expect(screen.getByText(text).closest('.MuiChip-root')).toBeVisible();
+   }
+-  const label = screen.getByRole('button', { name: labels.data[0] });
+-  expect(label).toHaveClass('MuiChip-root');
+-  await userEvent.click(label);
++  expect(screen.queryByRole('button', { name: labels.data[0] })).not.toBeInTheDocument();
+   for (const [column, value] of [
+     ['Memory', '5036776Ki'],
+     ['Pods', '110'],
+@@ -60,9 +59,28 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
+   expect(screen.queryByTestId('json-view')).not.toBeInTheDocument();
+ });
  
--If you run into problems during installation, see [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md#setting-up-meshery-using-kind-or-minikube" >}}).
-+If you run into problems during installation, see [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md#access-meshery-ui-on-kind-or-minikube" >}}).
++// Wires LabelFormatter clicks to the provided filter callback when onClick is supplied
++it('toggles selected labels via LabelFormatter when onClick is provided', async () => {
++  const onClick = vi.fn();
++  renderDetails({
++    labels: {
++      data: ['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64'],
++      activeViewFilters: ['kubernetes.io/os=linux'],
++      onClick,
++    },
++  });
++  await userEvent.click(screen.getByRole('button', { name: 'kubernetes.io/arch=amd64' }));
++  expect(onClick).toHaveBeenCalledWith(['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64']);
++});
++
+ const capacity = { cpu: '2', memory: '2Gi', 'ephemeral-storage': '4G' };
+ it.each([
+   [capacity, { cpu: '1500000u', memory: '1024Mi', 'ephemeral-storage': '1e9' }, [25, 50, 75]],
++  [
++    { cpu: '1000m', memory: '2097152Ki', 'ephemeral-storage': '100Xi' },
++    { cpu: '500m', memory: '1048576Ki', 'ephemeral-storage': '50Xi' },
++    [50, 50, null],
++  ],
+   [{ cpu: '2', memory: '2Gi' }, { cpu: '1', memory: '1Gi' }, [50, 50, null]],
+   [
+     { ...capacity, cpu: '0' },
+@@ -102,6 +120,17 @@ it.each([
+   },
+ );
  
- # Post-Installation Steps
++// Handles empty table arrays and pending pods with omitted container spec/status safely
++it('handles empty tolerations arrays and pending pods missing container status safely', () => {
++  renderDetails({
++    tolerations: [],
++    containers: { spec: [{ name: 'pending-web' }] },
++  });
++  expect(screen.queryByRole('grid')).not.toBeInTheDocument();
++  clickText('pending-web');
++  expectVisible('Unknown');
++});
++
+ it('keeps toleration columns and volume names, source names, and projections aligned', () => {
+   const sources = [
+     { secret: { name: 'credentials', items: [{ key: 'token', path: 'db/token' }] } },
+@@ -211,7 +240,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   expect(screen.getAllByText('0')).toHaveLength(2);
+ });
  
+-it('guards container copy on missing and rejected clipboard writes', () => {
++// Guards container copy on missing/rejected clipboard writes and surfaces copy failure feedback
++it('guards container copy and surfaces failure on missing or rejected clipboard writes', async () => {
+   const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+   const writeText = vi
+     .fn()
+@@ -224,14 +254,17 @@ it('guards container copy on missing and rejected clipboard writes', () => {
+   clickText('web');
+   clickText('setup');
+   try {
+-    for (const value of [{ writeText }, undefined]) {
+-      Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
+-      for (const text of ['/bin/sh', '--configure']) {
+-        fireEvent.click(within(screen.getByText(text).parentElement!).getByRole('button'));
+-      }
+-    }
++    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
++    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
++    expect(screen.getByRole('status')).toHaveTextContent(/unavailable/i);
++
++    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
++    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
++    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
++
++    fireEvent.click(within(screen.getByText('--configure').parentElement!).getByRole('button'));
++    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/denied/i));
+     expect(writeText.mock.calls).toEqual([['/bin/sh'], ['-
 ```
 
-**File**: `docs/content/en/installation/upgrades/index.md` (modified, +1/-1)
+**File**: `ui/components/dashboard/view-component.tsx` (modified, +106/-80)
 ```diff
-@@ -252,7 +252,7 @@ custom resource of those types - is an explicit, manual step:
+@@ -1,4 +1,4 @@
+-import React, { useContext } from 'react';
++import React, { useContext, useState } from 'react';
+ import { reactJsonTheme } from '../registry/helper';
+ import dynamic from 'next/dynamic';
+ import { SectionBody, ArrayFormatter, SectionHeading } from '../data-formatter';
+@@ -14,7 +14,6 @@ import {
+   KeyValueInRow,
+   LabelFormatter,
+   ListFormatter,
+-  MemoryUsage,
+   NumberStateFormatter,
+   OperatorDynamicFormatter,
+   SecretFormatter,
+@@ -25,6 +24,7 @@ import {
+   TextWithLinkFormatter,
+   Typography,
+ } from '@sistent/sistent';
++import type { MemoryUsage } from '@sistent/sistent';
+ import { useTheme } from '@/theme';
  
- You can toggle operator deployment per cluster in Meshery UI under
- **Settings**, or avoid deploying the operator entirely by choosing MeshSync's
--[embedded mode]({{< ref "concepts/architecture/meshsync.md#meshsync-deployment-mode" >}})
-+[embedded mode]({{< ref "concepts/architecture/meshsync.md#embedded-mode-default" >}})
- for the connection. See
- [Meshery Operator]({{< ref "concepts/architecture/operator/index.md" >}}) for
- the architecture.
+ type FormatterMap = Record<string, (value: any) => React.ReactNode>;
+@@ -156,13 +156,18 @@ const quantityMultipliers: Record<string, number> = {
+   Ei: 1024 ** 6,
+ };
+ 
++// Sistent 0.24.3's MemoryUsage parses memory/storage with `.replace('Ki', '')`,
++// which throws when `ephemeral-storage` is omitted and miscalculates ratios for
++// mixed Kubernetes quantity suffixes (e.g. Gi/Mi/m). Parse quantities here and
++// render each calculable metric with Sistent's BBChart until Sistent handles them.
+ const parseQuantity = (quantity?: string) => {
+   if (typeof quantity !== 'string') return NaN;
+   const parts = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:(e[+-]?\d+)|([a-z]*))$/i.exec(quantity);
+   if (!parts) return NaN;
+ 
+   const [, number, exponent, suffix] = parts;
+-  return exponent ? Number(quantity) : Number(number) * quantityMultipliers[suffix];
++  const multiplier = quantityMultipliers[suffix];
++  return exponent ? Number(quantity) : multiplier === undefined ? NaN : Number(number) * multiplier;
+ };
+ 
+ const detailRow = (title: string, value: React.ReactElement) => (
+@@ -212,7 +217,7 @@ const renderResourceTable = (
+   value: unknown,
+   renderRows: (rows: Record<string, unknown>[]) => React.ReactElement,
+ ) => {
+-  if (Array.isArray(value) && value.every(_.isPlainObject)) {
++  if (Array.isArray(value) && value.length > 0 && value.every(_.isPlainObject)) {
+     return detailRow(title, renderRows(value));
+   }
+   const content =
+@@ -246,85 +251,102 @@ const ResourceRows = ({ rows }: { rows: Record<string, unknown>[] }) => {
+   );
+ };
+ 
+-const copyFormattedText = async (event: React.MouseEvent) => {
+-  if (!(event.target instanceof Element)) return;
+-  const button = event.target.closest('div + span > button.MuiIconButton-root');
+-  if (!button) return;
+-
+-  event.stopPropagation();
+-  const text = button.parentElement?.previousElementSibling?.textContent;
+-  if (!text) return;
+-
+-  try {
+-    await navigator.clipboard?.writeText(text);
+-  } catch {
+-    return;
+-  }
+-};
++// Tied to Sistent 0.24.3's ContainerFormatter / OperatorDynamicFormatter copy
++// button markup (`div + span > button.MuiIconButton-root`) to guard clipboard
++// writes when Meshery is served over insecure HTTP or clipboard access is denied.
++const CONTAINER_COPY_BUTTON_SELECTOR = 'div + span > button.MuiIconButton-root';
+ 
+ type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
+   name: string;
+   envFrom?: unknown[];
+ };
+ 
++const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
++  const [copyError, setCopyError] = useState<string | null>(null);
++
++  const handleCopyCapture = async (event: React.MouseEvent) => {
++    if (!(event.target instanceof Element)) return;
++    const button = event.target.closest(CONTAINER_COPY_BUTTON_SELECTOR);
++    if (!button) return;
++
++    const text = button.parentElement?.previousElementSibling?.textContent;
++    if (!text) return;
++
++    event.stopPropagation();
++    if (!navigator.clipboard?.writeText) {
++      setCopyError('Copy is unavailable in this browser context.');
++      return;
++    }
++
++    try {
++      await navigator.clipboard.writeText(text);
++      setCopyError(null);
++    } catch {
++      setCopyError('Copy failed: clipboard access was denied.');
++    }
++  };
++
++  return (
++    <Box onClickCapture={handleCopyCapture} sx={{ px: 1 }}>
++      {copyError && (
++        <Typography variant="caption" color="error" role="status" sx={{ display: 'block', mb: 1 }}>
++          {copyError}
++        </Typography>
++      )}
++      {spec.map((containerSpec) => {
++        const containerStatus = status.find(({ name }) => name === containerSpec.name);
++        const volumeMountSubpaths = containerSpec.volumeMounts
++          ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
++          .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
++        const specDetails = _.omitBy(
++          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
++          _.isEmpty,
++        );
++        const stateDetails = {
++          ..._.omit(_.values(containerStatus?.state)[0], 'startedAt'),
++          ..._.pick(containerStatus, ['ready', 'started', 'imageID']),
++        };
++        const details = {
++          'Container Details': specDetails,
++          'State Deta
 ```
 
-**File**: `docs/content/en/reference/graphql-apis.md` (modified, +7/-7)
+**File**: `ui/components/dashboard/view.test.tsx` (modified, +14/-2)
 ```diff
-@@ -28,7 +28,7 @@ The `Query` type contains the API's top-level entry points for all executable qu
+@@ -177,24 +177,36 @@ describe('View', () => {
+     expect(setView).toHaveBeenCalledWith('all');
+   });
  
- ### `Query.connectToNats`
++  // Preserves Node readiness status and condition reason/message details when present
+   it.each([
+     ['True', 'Ready'],
+     ['False', 'NotReady'],
+     ['Unknown', 'Unknown'],
+   ])('shows Node readiness %s as %s and preserves condition values', (ready, status) => {
+     const conditions = [
+       { type: 'MemoryPressure', status: 'False' },
+-      { type: 'Ready', status: ready },
++      { type: 'Ready', status: ready, reason: 'KubeletStatus', message: 'node check' },
+     ];
+     const resource = { kind: 'Node', status: { attribute: JSON.stringify({ conditions }) } };
+     render(<View setView={setView} resource={resource} k8sConfig={{}} />);
+     const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
+     expect(details).toMatchObject({
+       status,
+-      conditions: ['MemoryPressure: False', `Ready: ${ready}`],
++      conditions: ['MemoryPressure: False', `Ready: ${ready} - KubeletStatus - node check`],
+     });
+   });
  
--Check is Meshey Server is connected to NATS, if not connect to the NATS Server.
-+Check if Meshery Server is connected to NATS; if not, connect to the NATS Server.
- 
- ###### **Returns** [`Status!`](#status).
- 
-@@ -40,15 +40,15 @@ Check is Meshey Server is connected to NATS, if not connect to the NATS Server.
- 
- ### `Query.deployMeshsync`
- 
--Check the Meshsync Status and deploy if not enabled.
-+Check the MeshSync status and deploy if not enabled.
- 
- ###### **Returns** [`Status!`](#status).
- 
- #### **Arguments**
- 
- | Name | Type | Description |
- | ---- | ---- | ----------- |
--| <a id="querydeploymeshsynck8scontextid"></a>`k8scontextID` | [`String!`](#string) | what to do in-order to deploy meshsync on multiple clusters/contexts. |
-+| <a id="querydeploymeshsynck8scontextid"></a>`k8scontextID` | [`String!`](#string) | what to do in-order to deploy MeshSync on multiple clusters/contexts. |
- 
- ### `Query.fetchAllResults`
- 
-@@ -200,7 +200,7 @@ Query for getting kubectl describe details with meshkit.
- 
- ### `Query.getMeshModelSummary`
- 
--Query for meshmodel summary.
-+Query for MeshModel summary.
- 
- ###### **Returns** [`MeshModelSummary!`](#meshmodelsummary).
- 
-@@ -212,7 +212,7 @@ Query for meshmodel summary.
- 
- ### `Query.getMeshsyncStatus`
- 
--Check the Meshsync Status.
-+Check the MeshSync status.
- 
- ###### **Returns** [`OperatorControllerStatus!`](#operatorcontrollerstatus).
- 
-@@ -224,7 +224,7 @@ Check the Meshsync Status.
- 
- ### `Query.getNatsStatus`
- 
--Check is Meshey Server is connected to NATS.
-+Check if Meshery Server is connected to NATS.
- 
- ###### **Returns** [`OperatorControllerStatus!`](#operatorcontrollerstatus).
- 
-@@ -408,7 +408,7 @@ Listen to changes in Broker (NATS) Connection.
- ### `Subscription.subscribeMeshSyncEvents`
- 
- Listen to the events that MeshSync is sending through Meshery Broker.
--Note: It does not listen to the changes in meshery database, but to meshsync events.
-+Note: It does not listen to the changes in the Meshery database, but to MeshSync events.
- 
- ###### **Returns** [`MeshSyncEvent!`](#meshsyncevent).
- 
++  // Falls back safely without blanking the detail view when Node status.attribute is malformed or non-array
++  it.each(['{not-json', JSON.stringify({ conditions: 'not-an-array' })])(
++    'handles malformed Node status.attribute (%s) safely',
++    (attribute) => {
++      const resource = { kind: 'Node', status: { attribute } };
++      render(<View setView={setView} resource={resource} k8sConfig={{}} />);
++      const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
++      expect(details).toMatchObject({ status: 'Unknown', conditions: [] });
++    },
++  );
++
+   it('renders cleanly without crashing when connection data is loading (undefined)', () => {
+     useGetConnectionsQuery.mockReturnValue({ data: undefined });
+     render(
 ```
 
-**File**: `server/models/k8s_credential_guard.go` (modified, +34/-3)
+**File**: `ui/components/dashboard/view.tsx` (modified, +36/-4)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"sort"
+@@ -78,18 +78,50 @@ const View = ({ setView, resource, k8sConfig }: DashboardViewProps) => {
+   const { getResourceCleanData } = useResourceCleanData();
+   const router = useRouter();
+   const cleanData = useMemo(() => {
+-    const data = getResourceCleanData({ resource, router });
++    let conditions: { type: string; status: string; reason?: string; message?: string }[] = [];
++    let safeResource = resource;
++    if (
++      (resource?.kind === 'Node' || resource?.component?.kind === 'Node') &&
++      typeof resource?.status?.attribute === 'string'
++    ) {
++      try {
++        const parsed = JSON.parse(resource.status.attribute);
++        if (Array.isArray(parsed?.conditions)) {
++          conditions = parsed.conditions;
++        } else if (parsed && typeof parsed === 'object') {
++          safeResource = {
++            ...resource,
++            status: {
++              ...resource.status,
++              attribute: JSON.stringify({ ...parsed, conditions: [] }),
++            },
++          };
++        } else {
++          safeResource = {
++            ...resource,
++            status: { ...resource.status, attribute: '{}' },
++          };
++        }
++      } catch {
++        safeResource = {
++          ...resource,
++          status: { ...resource.status, attribute: '{}' },
++        };
++      }
++    }
++
++    const data = getResourceCleanData({ resource: safeResource, router });
+     if (data.kind !== 'Node') return data;
  
- 	"github.com/spf13/viper"
-+	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/client-go/tools/clientcmd"
- 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
- )
-@@ -147,15 +148,16 @@ func UntrustedKubeCredentialFields(auth, cluster map[string]interface{}) []strin
- }
+-    const conditions: { type: string; status: string }[] =
+-      JSON.parse(resource?.status?.attribute || '{}')?.conditions ?? [];
+     const readiness = conditions.find(({ type }) => type === 'Ready')?.status;
+     const status = readiness === 'True' ? 'Ready' : readiness === 'False' ? 'NotReady' : 'Unknown';
  
- // pairsMatchServerContext reports whether every user of cfg is paired, in a
--// context of srv, with a cluster of srv that has the same name, endpoint, and
--// effective CA trust as the one cfg carries.
-+// context of srv, with a cluster of srv that has the same name, endpoint,
-+// effective CA trust, and exec cluster extension as the one cfg carries.
- func pairsMatchServerContext(cfg, srv *clientcmdapi.Config) bool {
- 	for uname := range cfg.AuthInfos {
- 		for cname, c := range cfg.Clusters {
- 			sc := srv.Clusters[cname]
- 			if sc == nil || c.Server != sc.Server || c.ProxyURL != sc.ProxyURL ||
- 				c.TLSServerName != sc.TLSServerName || c.InsecureSkipTLSVerify != sc.InsecureSkipTLSVerify ||
--				!clusterCAMatches(c, sc) {
-+				!clusterCAMatches(c, sc) ||
-+				!clusterExecExtensionMatches(c, sc) {
- 				return false
- 			}
- 			paired := false
-@@ -173,6 +175,35 @@ func pairsMatchServerContext(cfg, srv *clientcmdapi.Config) bool {
- 	return len(cfg.AuthInfos) > 0
- }
+     return {
+       ...data,
+       status,
+-      conditions: conditions.map(({ type, status }) => `${type}: ${status}`),
++      conditions: conditions.map(({ type, status, reason, message }) =>
++        [`${type}: ${status}`, reason, message].filter(Boolean).join(' - '),
++      ),
+     };
+   }, [getResourceCleanData, resource, router]);
  
-+const execClusterExtensionKey = "client.authentication.k8s.io/exec"
-+
-+// clusterExecExtensionMatches reports whether c's exec cluster extension matches
-+// sc's exec cluster extension.
-+func clusterExecExtensionMatches(c, sc *clientcmdapi.Cluster) bool {
-+	var cExt, scExt runtime.Object
-+	if c.Extensions != nil {
-+		cExt = c.Extensions[execClusterExtensionKey]
-+	}
-+	if sc.Extensions != nil {
-+		scExt = sc.Extensions[execClusterExtensionKey]
-+	}
-+	if cExt == nil && scExt == nil {
-+		return true
-+	}
-+	if cExt == nil || scExt == nil {
-+		return false
-+	}
-+	if reflect.DeepEqual(cExt, scExt) {
-+		return true
-+	}
-+	cu, ok1 := cExt.(*runtime.Unknown)
-+	scu, ok2 := scExt.(*runtime.Unknown)
-+	if ok1 && ok2 {
-+		return bytes.Equal(bytes.TrimSpace(cu.Raw), bytes.TrimSpace(scu.Raw))
-+	}
-+	return false
-+}
-+
- // clusterCAMatches reports whether c's CA trust matches sc's effective CA trust,
- // including comparing contents when sc uses a CA file.
- func clusterCAMatches(c, sc *clientcmdapi.Cluster) bool {
-```
-
-**File**: `server/models/k8s_credential_guard_test.go` (modified, +155/-0)
-```diff
-@@ -371,3 +371,158 @@ current-context: c
- 		}
- 	})
- }
-+
-+// TestK8sContextFromConnectionRequiresMatchingExecClusterExtension pins issue #24234 (item 2):
-+// a credential that reuses the server's exec plugin must match the server's exec cluster extension
-+// (client.authentication.k8s.io/exec). Tampering with or omitting the extension must be refused.
-+func TestK8sContextFromConnectionRequiresMatchingExecClusterExtension(t *testing.T) {
-+	folder := t.TempDir()
-+	if err := os.WriteFile(filepath.Join(folder, "config"), []byte(`apiVersion: v1
-+kind: Config
-+clusters:
-+- name: c
-+  cluster:
-+    server: https://127.0.0.1:1
-+    extensions:
-+    - name: client.authentication.k8s.io/exec
-+      extension:
-+        audience: aud-trusted
-+users:
-+- name: u
-+  user:
-+    exec:
-+      apiVersion: client.authentication.k8s.io/v1
-+      command: aws
-+      args: [eks, get-token]
-+contexts:
-+- name: c
-+  context: {cluster: c, user: u}
-+current-context: c
-+`), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
-+	setKubeconfigFolder(t, folder)
-+
-+	ownExec := map[string]interface{}{"apiVersion": "client.authentication.k8s.io/v1", "command": "aws", "args": []interface{}{"eks", "get-token"}}
-+	trustedExt := []interface{}{map[string]interface{}{
-+		"name":      "client.authentication.k8s.io/exec",
-+		"extension": map[string]interface{}{"audience": "aud-trusted"},
-+	}}
-+	attackerExt := []interface{}{map[string]interface{}{
-+		"name":      "client.authentication.k8s.io/exec",
-+		"extension": map[string]interface{}{"audience": "aud-attacker"},
-+	}}
-+
-+	t.Run("identical exec cluster extension is allowed", func(t *testing.T) {
-+		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
-+			"server":     "https://127.0.0.1:1",
-+			"extensions": trustedExt,
-+		})
-+		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
-+		if _, err := K8sContextFromConnection(provider, "", conn); err != nil {
-+			t.Fatalf("expected allowed for matching exec cluster extension, got %v", err)
-+		}
-+	})
-+
-+	t.Run("substituted exec cluster extension is refused", func(t *testing.T) {
-+		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
-+			"server":     "https://127.0.0.1:1",
-+			"extensions": attackerExt,
-+		})
-+		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
-+		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
-+			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
-+		}
-+	})
-+
-+	t.Run("server with exec extension and credential missing extension is refused", func(t *testing.T) {
-+		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
-+			"server": "https://127.0.0.1:1",
-+		})
-+		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
-+		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
-+			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
-+		}
-+	})
-+
-+	t.Run("server without exec extension and credential injecting extension is refused", func(t *testing.T) {
-+		noExtFolder := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(noExtFolder, "config"), []byte(`apiVersion: v1
-+kind: Config
-+clusters:
-+- name: c
-+  cluster:
-+    server: https://127.0.0.1:1
-+users:
-+- name: u
-+  user:
-+    exec:
-+      apiVersion: client.authentication.k8s.io/v1
-+      command: aws
-+      args: [eks, get-token]
-+contexts:
-+- name: c
-+  context: {cluster: c, user: u}
-+current-context: c
-+`), 0o600); err != nil {
-+			t.Fatal(err)
-+		}
-+		setKubeconfigFolder(t, noExtFolder)
-+
-+		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
-+			"server":     "https://127.0.0.1:1",
-+			"extensions": attackerExt,
-+		})
-+		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
-+		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
-+			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
-+		}
-+	})
-+
-+	t.Run("server without exec extension and credential without extension is allowed", func(t *testing.T) {
-+		noExtFolder := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(noExtFolder, "config"), []byte(`apiVersion: v1
-+kind: Config
-+clusters:
-+- name: c
-+  cluster:
-+    server: https://127.0.0.1:1
-+users:
-+- name: u
-+  user:
-+    exec:
-+      apiVersion: client.authentication.k8s.io/v1
-+      command: aws
-+      args: [eks, get-token]
-+contexts:
-+- name: c
-+  context: {cluster: c, user: u}
-+current-context: c
-+`), 0o600); err != nil {
-+			t.Fatal(err)
-+		}
-+		setKubeconfigFolder(t, noExtFolder)
-+
-+		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
-+			"server": "https://127.0.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24757** (2026-12-01): fix(mesheryctl): accept Local auth when the context has no provider set (@AdityaOP007)
-- **PR #24754** (2026-12-01): fix(ui): prevent YAMLEditor CodeMirror remounts and preserve edits (@krishnahasinivarmas-art)
-- **PR #24746** (2026-12-01): test(ui): add Playwright E2E tests for the Dashboard (@pauxiel)
-- **PR #24745** (2026-12-01): fix(server): guard nil ContainerStatus.Started in GetDataPlaneState (@ARJuice)
-- **PR #24739** (2026-11-30): fix(ui): fix broken Meshery Cloud link and extension icon fallback (@AdityaOP007)
-- **PR #24731** (2026-11-30): [Docs] Fix broken historical release links in ROADMAP.md (@Atharva15007)
+- **PR #24976** (closed): Add newcomer meeting preparation notes (@Maanvi212006)
+- **PR #24973** (2026-12-04): fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917) (@ARJuice)
+- **PR #24967** (2026-12-04): fix(relationships): trim whitespace-padded model name in relationship view (@SachinyadavAug20)
+- **PR #24962** (2026-12-04): fix(mesheryctl): reject empty or whitespace-only argument in connection view (@madhavzanwar)
+- **PR #24961** (closed): fix(mesheryctl): trim connection view lookup arguments (@SachinyadavAug20)
+- **PR #24957** (2026-12-04): [Server] Query MeshSync tables and guard nil DB/logger in getTelemetryComps (@patelshivani2283-lab)
 
 ---
 
@@ -1749,78 +1586,45 @@ Signed-off-by: Krishna Hasini Varma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): stabilize YAMLEditor wrapper and preserve edits
+## X. [UI] Guard list entries for ListFormatter and keep workingDir and securityContex
 
 **RULE**:
-When implementing operations in `ui/components/designs/patterns/YAMLEditor.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/components/dashboard/view-component.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfb5a28d`: ui): stabilize YAMLEditor wrapper and preserve edits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a392f464`: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/designs/patterns/YAMLEditor.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/view-component.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-const codeMirrorMounts = vi.fn();
-    const Styled = ({ children, fullScreen: _fullScreen, ...rest }: any) => (
-      <div {...rest}>{children}</div>
-    );
-    CustomTooltip: ({ children, title }: any) => (
-      <div data-testid={`tooltip-${title}`}>{children}</div>
-  UnControlled: ({ value, onChange }: any) => {
-    React.useEffect(() => {
-      codeMirrorMounts();
-    }, []);
-    return (
-      <textarea
-        data-testid="codemirror"
-        value={value || ''}
-        onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
-      />
-    );
-  },
-  beforeEach(() => {
-    codeMirrorMounts.mockReset();
-  });
-
-
-  it('exposes keyboard-accessible IconButton controls for fullscreen and exit', async () => {
-    const user = userEvent.setup();
-    const onClose = vi.fn();
-    render(<YAMLEditor pattern={pattern} onClose={onClose} onSubmit={vi.fn()} />);
-
-    const enterBtn = screen.getByRole('button', { name: 'Enter Fullscreen' });
-    await user.click(enterBtn);
-    expect(screen.getByRole('button', { name: 'Exit Fullscreen' })).toBeInTheDocument();
-
-    co
+// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
+it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
+    accessModes: [{ mode: 'custom' }],
+    nodeSelector: { read: true },
+  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
+    [{ mode: 'custom' }],
+    { read: true },
+  ]);
+    workingDir: '/app',
+    securityContext: { runAsUser: 1000 },
+  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import { describe, expect, it, vi } from 'vitest';
-    const Styled = ({ children, ...rest }: any) => <div {...rest}>{children}</div>;
-    CustomTooltip: ({ children, title, onClick }: any) => (
-      <div data-testid={`tooltip-${title}`} onClick={onClick}>
-        {children}
-      </div>
-  UnControlled: ({ value, onChange }: any) => (
-    <textarea
-      data-testid="codemirror"
-      defaultValue={value}
-      onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
-    />
-  ),
+// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
+it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
+    accessModes: { read: true },
+  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
+  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfb5a28d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a392f464` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

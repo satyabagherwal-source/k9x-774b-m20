@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T09:15:16.880Z",
-  "total_records": 3302,
+  "last_updated": "2026-12-04T09:40:30.931Z",
+  "total_records": 3305,
   "domains": {
     "A": {
       "total": 32,
@@ -1299,7 +1299,7 @@
       ]
     },
     "F": {
-      "total": 141,
+      "total": 142,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1441,7 +1441,8 @@
         "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants",
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
-        "DOM-F-64AEA0A4"
+        "DOM-F-64AEA0A4",
+        "DOM-F-D3B6077B"
       ]
     },
     "G": {
@@ -3076,7 +3077,7 @@
       ]
     },
     "K": {
-      "total": 240,
+      "total": 242,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3317,7 +3318,9 @@
         "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-core-invariants",
         "DOM-K-CF41B42B",
-        "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian"
+        "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian",
+        "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-",
+        "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg"
       ]
     },
     "L": {
@@ -9399,8 +9402,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "4506e4486b9f9aa4be4641e17a01212ac805a15ec846057701031aad8c7fc33b",
-      "created_at": "2026-12-01T08:16:28.868Z"
+      "content_hash": "9052df5030f615b2427ee1144e5ffbfd555aa2b79178547b1c0ad6e5808576ca",
+      "created_at": "2026-12-04T09:35:43.922Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -9477,8 +9480,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "37a3801a0f74d77b543f38e55a539f30b6ba1003468f2a74acbe9953a26ef095",
-      "created_at": "2026-12-01T08:16:37.254Z"
+      "content_hash": "6a1acb865ee46e808190963ac601a7574ceaafbd9dfe39d406e92d9aeb345dc1",
+      "created_at": "2026-12-04T09:40:29.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -10668,8 +10671,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "6cab49bba0e9b8b170dd1e656536c1fe920a795954babd0f2adf5c1b6167dab2",
-      "created_at": "2026-12-04T04:05:01.293Z"
+      "content_hash": "11ad38d65d76e437573e574a26ecd671d6b6b8f4967dcc6afc2590bfa1695b45",
+      "created_at": "2026-12-04T09:35:29.457Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10746,8 +10749,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "76e9a0b434666a9eb0592963496260a27e74512486f5d242d5ffb9550c2a0c66",
-      "created_at": "2026-12-03T13:28:28.117Z"
+      "content_hash": "e2b6cf2fda182d0a3ff49540cd79709438042760dd4569f1015ff94a65ea5338",
+      "created_at": "2026-12-04T09:40:30.931Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -56853,6 +56856,58 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T06:58:09.310Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-quality-verification-intelligen.md",
+      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "content_hash": "350272a25d85ecdabb5d3a010d360e16bc9f9e3f8f022c5a74009f2765966aac",
+      "created_at": "2026-12-04T09:39:55.874Z"
+    },
+    "DOM-F-D3B6077B": {
+      "record_id": "DOM-F-D3B6077B",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Sensory Degradation from Full-Network Refusal Ablation (BUG-ABLIT-01)",
+      "content": "Activation directions are not globally semantic; lower transformer layers represent spatial/syntactic primitives that must remain invariant.",
+      "content_hash": "11f6047869e06dd97db46459e76b71b419fd90102efef403eff0102ee029a219",
+      "summary": "Early layers in vision-language models process visual patch tokens and syntactic structural tokens. Projecting out the refusal vector—derive -> Activation directions are not globally semantic; lower transformer layers represent spatial/syntactic primitives that must remain invariant.",
+      "provenance": {
+        "source_uri": "project://hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T09:39:59.320Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` updates 6, 7, and 8 state: *\"Only layers 22 to 52 (0-based indexing) have been ablated, while the other layers remain unablated.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T09:40:26.791Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-learnings-quality-verification-.md",
+      "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
+      "content_hash": "7ed749e9c1a172b228303bc4f3518fb90add09741a91347a926ea70b283e3718",
+      "created_at": "2026-12-04T09:40:27.918Z"
     }
   }
 }

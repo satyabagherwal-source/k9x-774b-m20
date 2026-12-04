@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "96d16bfb",
+  "source_version": "7cbe834b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T13:48:12.032Z",
+  "timestamp": "2026-12-04T09:35:43.665Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `96d16bfb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:48:12.032Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `7cbe834b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T09:35:43.665Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `96d16bfb`)
+- **Target Repository**: `meshery/meshery` (Commit: `7cbe834b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:48:10.481Z  
+> **Harvest Timestamp**: 2026-12-04T09:35:24.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12407 stars
+- **Stars / Engagement**: 12412 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24900** (2026-12-03): **[UI] Migrate Playwright E2E suite, page objects, and config to TypeScript**
-  *Symptoms*: **Notes for Reviewers**  This PR completes **Phase D** of #17019 for the Playwright E2E suite by migrating all 19 remaining JavaScript files in `ui/tests/e2e/` along with `ui/playwright.config.js` to TypeScript (`.ts`), leaving zero `.js` files in `ui/tests/e2e/`.  ### Changes - **Playwright Configuration & Worker Allocation Test:**   - Migrated `ui/playwright.config.js` → `ui/playwright.config.ts` using `defineConfig<ProjectFixtures>` for type-safe custom `provider` options, and updated `reporter` (`./tests/e2e/custom-playwright-reporter.ts`) and setup `testMatch` (`local.setup.ts`, `remote.setup.ts`) entries.   - Updated `ui/tests/playwrightWorkers.test.ts` to import `../playwright.config` so Vitest resolves the TypeScript config without `MODULE_NOT_FOUND` on CommonJS `require('./tests/e2e/delays')`. - **E2E Helpers, Custom Reporter, Fixtures & Mocks:**   - `ui/tests/e2e/delays.ts` & `ui/tests/e2e/env.ts`: Typed dynamic timeout helpers and environment configuration (preserving `__dirname` CommonJS compatibility).   - `ui/tests/e2e/custom-playwright-reporter.ts`: Implemented Playwright's `Reporter` interface with typed `TestTableRow`, `FailedTestDetail`, `RelationshipTestData`, `FullConfig`, `Suite`, `TestCase`, `TestResult`, and `FullResult`.   - `ui/tests/e2e/fixtures/project.ts`, `pages.ts`, `relationships/index.ts`: Exported typed `ProjectFixtures` (`provider`, `clusterMetaData`), typed `KubeConfig`, `DesignsPage`, and `ConnectionsPage`.   - `ui/tests/e2e/moc
+- **Issue #24976** (2026-12-04): **Add newcomer meeting preparation notes**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [ ] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the meeting notes to include a reference to newcomer meeting preparation, making this topic visible in the meeting document. No other changes are noted.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #24899** (2026-12-03): **[UI] Migrate Playwright E2E page objects, helpers, fixtures, setups, and config to TypeScript**
-  *Symptoms*: ### Current Behavior While Meshery UI's core application code (`components/`, `pages/`, `rtk-query/`, `store/`, `utils/`) and most Playwright specs have been migrated to TypeScript under #17019, the Playwright E2E infrastructure under `ui/tests/e2e/` and `ui/playwright.config.js` still contain 20 JavaScript files:  - **Config:** `ui/playwright.config.js` - **Helpers, Reporter, Setups & Spec:**   - `ui/tests/e2e/delays.js`   - `ui/tests/e2e/env.js`   - `ui/tests/e2e/custom-playwright-reporter.js`   - `ui/tests/e2e/local.setup.js`   - `ui/tests/e2e/remote.setup.js`   - `ui/tests/e2e/relationship_evaluation_properties.spec.js` - **Fixtures & Mocks:**   - `ui/tests/e2e/fixtures/pages.js`   - `ui/tests/e2e/fixtures/project.js`   - `ui/tests/e2e/fixtures/relationships/index.js`   - `ui/tests/e2e/mocks/mockPerfApi.js` - **Page Objects:**   - `ui/tests/e2e/pages/DashboardPage.js`   - `ui/tests/e2e/pages/DesignConfiguratorPage.js`   - `ui/tests/e2e/pages/ExtensionsPage.js`   - `ui/tests/e2e/pages/LoginPage.js`   - `ui/tests/e2e/pages/ProviderSelectionPage.js`   - `ui/tests/e2e/pages/DesignPage/DesignPage.js`   - `ui/tests/e2e/pages/DesignPage/components/DeployModal.js`   - `ui/tests/e2e/pages/DesignPage/components/ImportModal.js`   - `ui/tests/e2e/pages/DesignPage/utils/mockApiRoutes.js`  Because these files are untyped JavaScript, refactoring selectors, fixture options (`provider`, `clusterMetaData`), or API mock payloads lacks compile-time verification. Additionally, converting `del
+- **Issue #24973** (2026-12-04): **fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917)**
+  *Symptoms*: ## Intent  Fix GitHub issue #24917 in Query.getMeshModelSummary so the GraphQL resolver never swallows registry errors or panics on nil pointers or unexpected entity types, and open/update a clean, DCO-signed PR (#24973) that passes all Meshery checks cleanly on the first review.  Key requirements and design choices: 1. Branch fix/24917-meshmodel-summary-guards off latest upstream/master, referencing Fixes `#24917` and signed off with DCO (git commit -s). 2. In server/internal/graphql/resolver/meshmodel.go: - Guard both !ok and typed-nil regManager == nil in getMeshModelSummary (returning ErrGettingRegistryManager) and in direct helpers getMeshModelComponents / getMeshModelRelationships. - Change getMeshModelComponents and getMeshModelRelationships to return error, check errors from regManager.GetEntities(...) instead of discarding them, wrap query failures with ErrGettingMeshModelSummary(err), and propagate errors from getMeshModelSummary. - Replace unchecked type assertions and unguarded def.Model dereferences with checked comma-ok assertions, nil entity pointer checks, and def.Model == nil handling (falling back to def.ModelReference when ModelReference.Name is non-empty, otherwise safely skipping) via shared deduplicating helper groupUniqueCounts. - Extract version in componentModelIdentity via firstNonEmpty(def.Model.Model.Version, def.Model.Version) and firstNonEmpty(def.ModelReference.Model.Version, def.ModelReference.Version) so managed software version takes preceden
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,145 +836,720 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4c0d739` (2026-12-03)
-**Commit Message**: fix(mesheryctl): revert unrelated meshery.yaml fixture change
+### Incident Patch 1: `a392f464` (2026-12-03)
+**Commit Message**: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details
 
-Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
+Require string or number entries before rendering Sistent's ListFormatter so object-valued list arrays fall back to JSONViewFormatter instead of throwing, and include container workingDir and securityContext in the supplemental container details.
 
-**File**: `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml` (modified, +10/-13)
+Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+
+**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +11/-5)
 ```diff
-@@ -1,33 +1,30 @@
- services:
-     meshery:
--        image: meshery/meshery:stable-latest
--        labels:
--            - com.centurylinklabs.watchtower.enable=true
-         environment:
--            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
--            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
-+            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
-             - EVENT=mesheryLocal
-+            - KUBECONFIG_FOLDER=/home/appuser/.kube
-             - PORT=9081
--            - MESHERY_SERVER_CALLBACK_URL=
--            - PROVIDER=
--            - MESHERY_SERVER_CALLBACK_URL=
--            - PROVIDER=
-+        image: meshery/meshery:stable-latest
-+        labels:
-+            - com.centurylinklabs.watchtower.enable=true
-+        ports:
-+            - 9081:9081
-         volumes:
-             - $HOME/.kube:/home/appuser/.kube:ro
-             - $HOME/.minikube:$HOME/.minikube:ro
--        ports:
--            - 9081:9081
-+            - /var/run/docker.sock:/var/run/docker.sock
-     meshery-istio:
-         image: meshery/meshery-istio:stable-latest
-         labels:
-             - com.centurylinklabs.watchtower.enable=true
-         ports:
-             - 10000:10000
-     watchtower:
-+        command: --label-enable
-         image: containrrr/watchtower
-         labels:
-             - com.centurylinklabs.watchtower.enable=true
-         volumes:
-             - /var/run/docker.sock:/var/run/docker.sock
--        command:
--            - --label-enable
-+version: "3"
+@@ -120,17 +120,21 @@ it.each([
+   },
+ );
+ 
+-// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
+-it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
++// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
++it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
+   const user = userEvent.setup();
+   renderDetails({
+     tolerations: [],
+-    accessModes: { read: true },
++    accessModes: [{ mode: 'custom' }],
++    nodeSelector: { read: true },
+     finalizers: ['kubernetes.io/pvc-protection'],
+     containers: { spec: [{ name: 'pending-web' }] },
+   });
+   expect(screen.queryByRole('grid')).not.toBeInTheDocument();
+-  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
++  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
++    [{ mode: 'custom' }],
++    { read: true },
++  ]);
+   expectVisible('kubernetes.io/pvc-protection');
+ 
+   const toggle = screen.getByRole('button', { name: 'pending-web' });
+@@ -188,6 +192,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   const env = Object.entries(references).map(([name, valueFrom]) => ({ name, valueFrom }));
+   const web = {
+     name: 'web',
++    workingDir: '/app',
++    securityContext: { runAsUser: 1000 },
+     env: [{ name: 'MODE', value: 'release' }, ...env],
+     envFrom: [
+       { prefix: 'APP_', configMapRef: { name: 'app-settings' } },
+@@ -228,7 +234,7 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   expect(screen.queryByText('Ready:')).not.toBeInTheDocument();
+ 
+   clickText('web');
+-  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
++  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
+   expectVisible('app-settings', 'APP_', 'db-secrets', 'DB_', 'data', 'logs/$(POD_NAME)');
+   expectVisible('Previous State', 'OOMKilled', '137');
+   for (const label of ['Ready:', 'Started:'])
+```
+
+**File**: `ui/components/dashboard/view-component.tsx` (modified, +14/-2)
+```diff
+@@ -295,6 +295,8 @@ const ContainerDisclosure = ({ title, children }: { title: string; children: Rea
+ type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
+   name: string;
+   envFrom?: unknown[];
++  workingDir?: string;
++  securityContext?: Record<string, unknown>;
+ };
+ 
+ const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
+@@ -335,7 +337,12 @@ const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; sta
+           ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
+           .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
+         const specDetails = _.omitBy(
+-          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
++          {
++            envFrom: containerSpec.envFrom,
++            volumeMountSubpaths,
++            workingDir: containerSpec.workingDir,
++            securityContext: containerSpec.securityContext,
++          },
+           _.isEmpty,
+         );
+         const stateDetails = {
+@@ -388,7 +395,12 @@ const renderList = (title: string, value: unknown) => (
+   <KeyValueInRow
+     Key={title}
+     Value={
+-      Array.isArray(value) ? <ListFormatter data={value} /> : <JSONViewFormatter data={value} />
++      Array.isArray(value) &&
++      value.every((entry) => typeof entry === 'string' || typeof entry === 'number') ? (
++        <ListFormatter data={value.map(String)} />
++      ) : (
++        <JSONViewFormatter data={value} />
++      )
+     }
+   />
+ );
 ```
 
 ---
 
-### Incident Patch 2: `2d31e682` (2026-12-03)
-**Commit Message**: Merge pull request #24775 from purnimaraj864-star/fix/docs-build-and-release-bugs
+### Incident Patch 2: `7cbe834b` (2026-12-04)
+**Commit Message**: Merge pull request #24973 from ARJuice/fix/24917-meshmodel-summary-guards
 
-[Docs] Fix broken links, typos, and phrasing in build-and-release guide
+Merging: approved review from fitzergerald, all checks green (E2E 80 passed, unit, integration, lint, DCO, build), no unresolved threads, branch up to date with master.
 
-**File**: `docs/content/en/project/contributing/build-and-release.md` (modified, +7/-7)
+**File**: `server/internal/graphql/resolver/meshmodel.go` (modified, +93/-51)
 ```diff
-@@ -25,9 +25,9 @@ Artifacts produced in the build processes are published and persisted in differe
- | ---------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
- | Docker Hub | Meshery                                         | [https://hub.docker.com/r/meshery/meshery](https://hub.docker.com/r/meshery/meshery)                                   |
- | GitHub     | mesheryctl                                      | [https://github.com/meshery/meshery/releases](https://github.com/meshery/meshery/releases)                         |
--| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name>\>                                                             |
-+| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name\>                                                             |
- | Docs       | Meshery Documentation                           | [https://docs.meshery.io](https://docs.meshery.io)                                                                   |
--| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
-+| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
- | Github     | Helm charts                                     | [https://github.com/meshery/meshery.io/tree/master/charts](https://github.com/meshery/meshery.io/tree/master/charts) |
+@@ -6,6 +6,7 @@ import (
  
- ## Secrets
-@@ -146,7 +146,7 @@ tests in adapters are end-to-end tests and use patternfile. The reusable workflo
- ### Pre-requisite for referencing this workflow
+ 	"github.com/meshery/meshery/server/internal/graphql/model"
+ 	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshkit/models/meshmodel/entity"
+ 	registry "github.com/meshery/meshkit/models/meshmodel/registry"
+ 	regv1alpha3 "github.com/meshery/meshkit/models/meshmodel/registry/v1alpha3"
+ 	regv1beta1 "github.com/meshery/meshkit/models/meshmodel/registry/v1beta1"
+@@ -15,18 +16,25 @@ import (
  
- 1. Using actions/upload-artifact@v2 a patternfile has to be uploaded as an artifact with the name as "patternfile".
--2. The name of the uploaded patterfile should be passed in
-+2. The name of the uploaded patternfile should be passed in
+ func (r *Resolver) getMeshModelSummary(ctx context.Context, _ models.Provider, selector model.MeshModelSummarySelector) (*model.MeshModelSummary, error) {
+ 	regManager, ok := ctx.Value(models.RegistryManagerKey).(*registry.RegistryManager)
+-	summary := &model.MeshModelSummary{}
+-	if !ok {
++	if !ok || regManager == nil {
+ 		err := errors.New("unable to get registry manager from context")
+ 		return nil, ErrGettingRegistryManager(err)
+ 	}
++
++	summary := &model.MeshModelSummary{}
+ 	switch selector.Type {
+ 	case "components":
+-		components := getMeshModelComponents(regManager)
++		components, err := getMeshModelComponents(regManager)
++		if err != nil {
++			return nil, err
++		}
+ 		summary.Components = components
+ 		summary.Relationships = []*model.MeshModelRelationship{}
+ 	case "relationships":
+-		relationships := getMeshModelRelationships(regManager)
++		relationships, err := getMeshModelRelationships(regManager)
++		if err != nil {
++			return nil, err
++		}
+ 		summary.Relationships = relationships
+ 		summary.Components = []*model.MeshModelComponent{}
+ 	}
+@@ -43,68 +51,102 @@ type MeshModelRelationshipResponse struct {
+ 	Subtype []string `json:"subType"`
+ }
  
- ---
+-func getMeshModelRelationships(regManager *registry.RegistryManager) []*model.MeshModelRelationship {
+-	res, _, _, _ := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
+-	relationships := make([]*model.MeshModelRelationship, 0)
+-	var relmap = make(map[string]*MeshModelRelationshipResponse)
+-	for _, r := range res {
+-		def, _ := r.(*relationship.RelationshipDefinition)
+-		if relmap[string(def.Kind)] == nil {
+-			relmap[string(def.Kind)] = &MeshModelRelationshipResponse{
+-				Name:    string(def.Kind),
+-				Subtype: []string{def.SubType},
+-			}
+-		} else {
+-			relmap[string(def.Kind)].Subtype = append(relmap[string(def.Kind)].Subtype, def.SubType)
+-		}
++func getMeshModelRelationships(regManager *registry.RegistryManager) ([]*model.MeshModelRelationship, error) {
++	if regManager == nil {
++		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
+ 	}
+-	for _, x := range relmap {
+-		x.Subtype = filterUniqueElementsArray(x.Subtype)
++	res, _, _, err := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
++	if err != nil {
++		return nil, ErrGettingMeshModelSummary(err)
+ 	}
+-	for _, x := range relmap {
++	return summarizeRelationships(res), nil
++}
++
++func getMeshModelComponents(regManager *registry.RegistryManager) ([]*model.MeshModelComponent, error) {
++	if regManager == nil {
++		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
++	}
++	res, _, _, err := regManager.GetEntities(&regv1beta1.ComponentFilter{})
++	if err != nil {
++		return nil, ErrGettingMeshModelSummary(err)
++	}
++	return summarizeComponents(res), nil
++}
++
++func summarizeRelationships(res []entity.Entity) []*model.MeshModelRelationship {
++	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
++		def, ok := item.(*relationship.RelationshipDefinition)
++		if !ok || def == nil {
++			return "", "", false
++		}
++		return string(def.Kind), def.SubType, true
++	})
++	relationships := make([]*model.MeshModelRelationship, 0, len(counts))
++	for name, count := range counts {
+ 		relationships = append(relationships, &model.MeshModelRelationship{
+-			Name:  x.Name,
+-			Count: len(x.Subtype),
++			Name:  name,
++			Count: count,
+ 		})
+ 	}
+ 	return relationships
+ }
  
-@@ -300,7 +300,7 @@ The same job additionally runs `install/scripts/check-operator-chart-appversions
- 
- ### Release Helm Charts to Github and Artifact Hub
- 
--New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub] (https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
-+New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub](https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
- 
- ## Release Versioning
- 
-@@ -498,11 +498,11 @@ Users can use mesheryctl to switch between release channels, e.g. `mesheryctl sy
- 
- #### Viewing Release Channel and Version Information in Meshery UI
- 
--Users are shown their Meshery deployment’s release channel subscription enient new setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
-+Users are shown their Meshery deployment’s release channel subscription setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
- 
- ## Release Cadence
- 
--Minor releases of the Meshery project are release frequently (on a monthly basis on average) with patch releases made on-demand in-between those times. The project does not have long term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
-+Minor releases of the Meshery project are released frequently (on a monthly basis on average) with patch releases made on demand in between those times. The project does not have long-term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
- 
- ### Release Support
- 
-@@ -514,7 +514,7 @@ Project focuses on functionality, quality and adoption, while retaining the flex
- 
- #### Post v1.0
- 
--Once a 1.0 release has been made, Around once a month or so, the project maintainers will take one of these daily builds and run it through a number of additional qualification tests and tag the build as a Stable release. Around once a quarter or so, the project maintainers take one of these Stable releases, run through 
+-func getMeshModelComponents(regManager *registry.RegistryManager) []*model.MeshModelComponent {
+-	res, _, _, _ := regManager.GetEntities(&regv1beta1.ComponentFilter{})
+-	components := make([]*model.MeshModelComponent, 0)
+-	var response = make(map[string]*MeshModelComponentResponse)
+-	for _, r := range res {
+-		def, _ := r.(*component.ComponentDefinition)
+-		if response[def.Model.Name] == nil {
+-			response[def.Model.Name] = &MeshModelComponentResponse{
+-				Name:     def.Model.Name,
+-				Versions: []string{def.Model.Version},
+-			}
+-		} else {
+-			response[def.Model.Name].Versions = append(response[def.Model.Name].Versions, def.Model.Version)
++func summarizeComponents(res []entity.Entity) []*model.MeshModelComponent {
++	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
++		def, ok := item.(*component.ComponentDefinition)
++		if !ok {
++			return "", "", false
+ 		}
+-	}
+-	for _, x := range response {
+-		x.Versions = filterUniqueElementsArray(x.Versions)
+-	}
+-	for _, x := range response {
++		return componentModelIdentity(def)
++	})
++	components := make([]*model.MeshModelComponent,
+```
+
+**File**: `server/internal/graphql/resolver/meshmodel_test.go` (added, +379/-0)
+```diff
+@@ -0,0 +1,379 @@
++package resolver
++
++import (
++	"context"
++	"testing"
++
++	"github.com/gofrs/uuid"
++	"github.com/meshery/meshery/server/internal/graphql/model"
++	"github.com/meshery/meshery/server/models"
++	meshkiterrors "github.com/meshery/meshkit/errors"
++	"github.com/meshery/meshkit/models/meshmodel/entity"
++	registry "github.com/meshery/meshkit/models/meshmodel/registry"
++	"github.com/meshery/schemas/models/v1alpha3/relationship"
++	"github.com/meshery/schemas/models/v1beta1/category"
++	modelv1beta1 "github.com/meshery/schemas/models/v1beta1/model"
++	"github.com/meshery/schemas/models/v1beta3/component"
++	connectionv1beta3 "github.com/meshery/schemas/models/v1beta3/connection"
++)
++
++func TestGetMeshModelSummary_ErrorsAndNilGuards(t *testing.T) {
++	r := &Resolver{}
++	prov := &stubTestProvider{}
++
++	t.Run("missing registry manager in context returns ErrGettingRegistryManager", func(t *testing.T) {
++		res, err := r.getMeshModelSummary(context.Background(), prov, model.MeshModelSummarySelector{Type: "components"})
++		if err == nil || res != nil {
++			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
++		}
++		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
++		}
++	})
++
++	t.Run("typed nil registry manager in context returns ErrGettingRegistryManager without panicking", func(t *testing.T) {
++		var nilRM *registry.RegistryManager
++		ctx := context.WithValue(context.Background(), models.RegistryManagerKey, nilRM)
++		res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: "components"})
++		if err == nil || res != nil {
++			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
++		}
++		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
++		}
++	})
++
++	t.Run("direct helpers guard nil registry manager", func(t *testing.T) {
++		if comps, err := getMeshModelComponents(nil); err == nil || comps != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelComponents(nil), got comps=%v, err=%v", comps, err)
++		}
++		if rels, err := getMeshModelRelationships(nil); err == nil || rels != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
++			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelRelationships(nil), got rels=%v, err=%v", rels, err)
++		}
++	})
++
++	for _, summaryType := range []string{"components", "relationships"} {
++		t.Run("propagates registry query errors for "+summaryType, func(t *testing.T) {
++			dbHandler := setupResolverTestDB(t)
++			rm, err := registry.NewRegistryManager(dbHandler)
++			if err != nil {
++				t.Fatalf("NewRegistryManager failed: %v", err)
++			}
++			sqlDB, err := dbHandler.DB.DB()
++			if err != nil {
++				t.Fatalf("getting sql.DB failed: %v", err)
++			}
++			if err := sqlDB.Close(); err != nil {
++				t.Fatalf("closing sql.DB failed: %v", err)
++			}
++
++			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
++			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
++			if err == nil || res != nil {
++				t.Fatalf("expected ErrGettingMeshModelSummary for %s when DB is closed, got res=%+v, err=%v", summaryType, res, err)
++			}
++			if code := meshkiterrors.GetCode(err); code != ErrGettingMeshModelSummaryCode {
++				t.Fatalf("expected code %s, got %s", ErrGettingMeshModelSummaryCode, code)
++			}
++		})
++
++		t.Run("returns empty slice without error on empty registry for "+summaryType, func(t *testing.T) {
++			dbHandler := setupResolverTestDB(t)
++			rm, err := registry.NewRegistryManager(dbHandler)
++			if err != nil {
++				t.Fatalf("NewRegistryManager failed: %v", err)
++			}
++
++			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
++			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
++			if err != nil {
++				t.Fatalf("expected nil error on empty registry, got %v", err)
++			}
++			if res == nil {
++				t.Fatalf("expected non-nil summary")
++			}
++			if len(res.Components) != 0 || len(res.Relationships) != 0 {
++				t.Fatalf("expected empty summary slices, got %+v", res)
++			}
++		})
++	}
++}
++
++func TestSummarizeEntities_DefensiveGuardsAndAggregation(t *testing.T) {
++	t.Run("summarizeComponents handles nil, wrong type, nil Model, and ModelReference fallback", func(t *testing.T) {
++		var typedNilComp *component.ComponentDefinition
++		entities := []entity.Entity{
++			nil,
++			typedNilComp,
++			&relationship.RelationshipDefinition{Kind: "edge", SubType: "mount"},
++			&component.ComponentDefinition{Model: nil},
++			&component.ComponentDefinition{
++				Model: nil,
++				ModelReference: modelv1beta1.ModelReference{
++					Name:    "istio",
++					Version: "1.20.0",
++				},
++			},
++			&component.ComponentDefiniti
 ```
 
 ---
 
-### Incident Patch 3: `96d16bfb` (2026-12-03)
-**Commit Message**: Merge pull request #21665 from Salmaan-M/fix/perf-config-mesh-schema
+### Incident Patch 3: `fab7c2f2` (2026-12-03)
+**Commit Message**: [UI] Address review feedback on dashboard resource detail formatters
 
-**File**: `.github/integration-test-config.yaml` (modified, +2/-4)
+Guard Node status.attribute JSON/condition parsing in view.tsx and preserve condition reason/message details. Require non-empty arrays before rendering tables, default container spec/status to empty arrays, make unknown quantity suffixes explicitly return NaN with clarifying comments, move copy stopPropagation after the text check with inline failure feedback, and render Labels as non-interactive chips unless an onClick filter callback is provided.
+
+Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+
+**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +46/-13)
 ```diff
-@@ -22,7 +22,5 @@ test:
-         - 'https://meshery.io'
-   duration: 2s
+@@ -33,7 +33,8 @@ afterAll(() => {
+   Reflect.deleteProperty(SVGElement.prototype, 'transform');
+ });
  
--# Service mesh under test in Service Mesh Performance Spec format
--# See: https://github.com/service-mesh-performance/service-mesh-performance/blob/master/protos/service_mesh.proto
--mesh:
--  type: 3
-+# Meshery Registry model name under test
-+mesh: istio
+-it('renders Node chips, clickable labels, and capacity and allocatable tables', async () => {
++// Renders Node chips, non-interactive labels without onClick, and capacity/allocatable tables
++it('renders Node chips, non-interactive labels by default, and capacity/allocatable tables', () => {
+   const annotations = ['node.alpha.kubernetes.io/ttl=0'];
+   const labels = { data: ['kubernetes.io/os=linux'] };
+   renderDetails({
+@@ -44,12 +45,10 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
+     totalAllocatable: { pods: '110' },
+   });
+   expectVisible('Conditions', 'Annotations', 'Labels', 'Capacity', 'Allocatable');
+-  for (const text of ['Ready', ...annotations]) {
++  for (const text of ['Ready', ...annotations, ...labels.data]) {
+     expect(screen.getByText(text).closest('.MuiChip-root')).toBeVisible();
+   }
+-  const label = screen.getByRole('button', { name: labels.data[0] });
+-  expect(label).toHaveClass('MuiChip-root');
+-  await userEvent.click(label);
++  expect(screen.queryByRole('button', { name: labels.data[0] })).not.toBeInTheDocument();
+   for (const [column, value] of [
+     ['Memory', '5036776Ki'],
+     ['Pods', '110'],
+@@ -60,9 +59,28 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
+   expect(screen.queryByTestId('json-view')).not.toBeInTheDocument();
+ });
+ 
++// Wires LabelFormatter clicks to the provided filter callback when onClick is supplied
++it('toggles selected labels via LabelFormatter when onClick is provided', async () => {
++  const onClick = vi.fn();
++  renderDetails({
++    labels: {
++      data: ['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64'],
++      activeViewFilters: ['kubernetes.io/os=linux'],
++      onClick,
++    },
++  });
++  await userEvent.click(screen.getByRole('button', { name: 'kubernetes.io/arch=amd64' }));
++  expect(onClick).toHaveBeenCalledWith(['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64']);
++});
++
+ const capacity = { cpu: '2', memory: '2Gi', 'ephemeral-storage': '4G' };
+ it.each([
+   [capacity, { cpu: '1500000u', memory: '1024Mi', 'ephemeral-storage': '1e9' }, [25, 50, 75]],
++  [
++    { cpu: '1000m', memory: '2097152Ki', 'ephemeral-storage': '100Xi' },
++    { cpu: '500m', memory: '1048576Ki', 'ephemeral-storage': '50Xi' },
++    [50, 50, null],
++  ],
+   [{ cpu: '2', memory: '2Gi' }, { cpu: '1', memory: '1Gi' }, [50, 50, null]],
+   [
+     { ...capacity, cpu: '0' },
+@@ -102,6 +120,17 @@ it.each([
+   },
+ );
+ 
++// Handles empty table arrays and pending pods with omitted container spec/status safely
++it('handles empty tolerations arrays and pending pods missing container status safely', () => {
++  renderDetails({
++    tolerations: [],
++    containers: { spec: [{ name: 'pending-web' }] },
++  });
++  expect(screen.queryByRole('grid')).not.toBeInTheDocument();
++  clickText('pending-web');
++  expectVisible('Unknown');
++});
++
+ it('keeps toleration columns and volume names, source names, and projections aligned', () => {
+   const sources = [
+     { secret: { name: 'credentials', items: [{ key: 'token', path: 'db/token' }] } },
+@@ -211,7 +240,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
+   expect(screen.getAllByText('0')).toHaveLength(2);
+ });
+ 
+-it('guards container copy on missing and rejected clipboard writes', () => {
++// Guards container copy on missing/rejected clipboard writes and surfaces copy failure feedback
++it('guards container copy and surfaces failure on missing or rejected clipboard writes', async () => {
+   const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+   const writeText = vi
+     .fn()
+@@ -224,14 +254,17 @@ it('guards container copy on missing and rejected clipboard writes', () => {
+   clickText('web');
+   clickText('setup');
+   try {
+-    for (const value of [{ writeText }, undefined]) {
+-      Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
+-      for (const text of ['/bin/sh', '--configure']) {
+-        fireEvent.click(within(screen.getByText(text).parentElement!).getByRole('button'));
+-      }
+-    }
++    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
++    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
++    expect(screen.getByRole('status')).toHaveTextContent(/unavailable/i);
++
++    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
++    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
++    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
++
++    fireEvent.click(within(screen.getByText('--configure').parentElement!).getByRole('button'));
++    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/denied/i));
+     expect(writeText.mock.calls).toEqual([['/bin/sh'], ['-
+```
+
+**File**: `ui/components/dashboard/view-component.tsx` (modified, +106/-80)
+```diff
+@@ -1,4 +1,4 @@
+-import React, { useContext } from 'react';
++import React, { useContext, useState } from 'react';
+ import { reactJsonTheme } from '../registry/helper';
+ import dynamic from 'next/dynamic';
+ import { SectionBody, ArrayFormatter, SectionHeading } from '../data-formatter';
+@@ -14,7 +14,6 @@ import {
+   KeyValueInRow,
+   LabelFormatter,
+   ListFormatter,
+-  MemoryUsage,
+   NumberStateFormatter,
+   OperatorDynamicFormatter,
+   SecretFormatter,
+@@ -25,6 +24,7 @@ import {
+   TextWithLinkFormatter,
+   Typography,
+ } from '@sistent/sistent';
++import type { MemoryUsage } from '@sistent/sistent';
+ import { useTheme } from '@/theme';
+ 
+ type FormatterMap = Record<string, (value: any) => React.ReactNode>;
+@@ -156,13 +156,18 @@ const quantityMultipliers: Record<string, number> = {
+   Ei: 1024 ** 6,
+ };
+ 
++// Sistent 0.24.3's MemoryUsage parses memory/storage with `.replace('Ki', '')`,
++// which throws when `ephemeral-storage` is omitted and miscalculates ratios for
++// mixed Kubernetes quantity suffixes (e.g. Gi/Mi/m). Parse quantities here and
++// render each calculable metric with Sistent's BBChart until Sistent handles them.
+ const parseQuantity = (quantity?: string) => {
+   if (typeof quantity !== 'string') return NaN;
+   const parts = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:(e[+-]?\d+)|([a-z]*))$/i.exec(quantity);
+   if (!parts) return NaN;
+ 
+   const [, number, exponent, suffix] = parts;
+-  return exponent ? Number(quantity) : Number(number) * quantityMultipliers[suffix];
++  const multiplier = quantityMultipliers[suffix];
++  return exponent ? Number(quantity) : multiplier === undefined ? NaN : Number(number) * multiplier;
+ };
+ 
+ const detailRow = (title: string, value: React.ReactElement) => (
+@@ -212,7 +217,7 @@ const renderResourceTable = (
+   value: unknown,
+   renderRows: (rows: Record<string, unknown>[]) => React.ReactElement,
+ ) => {
+-  if (Array.isArray(value) && value.every(_.isPlainObject)) {
++  if (Array.isArray(value) && value.length > 0 && value.every(_.isPlainObject)) {
+     return detailRow(title, renderRows(value));
+   }
+   const content =
+@@ -246,85 +251,102 @@ const ResourceRows = ({ rows }: { rows: Record<string, unknown>[] }) => {
+   );
+ };
+ 
+-const copyFormattedText = async (event: React.MouseEvent) => {
+-  if (!(event.target instanceof Element)) return;
+-  const button = event.target.closest('div + span > button.MuiIconButton-root');
+-  if (!button) return;
+-
+-  event.stopPropagation();
+-  const text = button.parentElement?.previousElementSibling?.textContent;
+-  if (!text) return;
+-
+-  try {
+-    await navigator.clipboard?.writeText(text);
+-  } catch {
+-    return;
+-  }
+-};
++// Tied to Sistent 0.24.3's ContainerFormatter / OperatorDynamicFormatter copy
++// button markup (`div + span > button.MuiIconButton-root`) to guard clipboard
++// writes when Meshery is served over insecure HTTP or clipboard access is denied.
++const CONTAINER_COPY_BUTTON_SELECTOR = 'div + span > button.MuiIconButton-root';
+ 
+ type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
+   name: string;
+   envFrom?: unknown[];
+ };
+ 
++const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
++  const [copyError, setCopyError] = useState<string | null>(null);
++
++  const handleCopyCapture = async (event: React.MouseEvent) => {
++    if (!(event.target instanceof Element)) return;
++    const button = event.target.closest(CONTAINER_COPY_BUTTON_SELECTOR);
++    if (!button) return;
++
++    const text = button.parentElement?.previousElementSibling?.textContent;
++    if (!text) return;
++
++    event.stopPropagation();
++    if (!navigator.clipboard?.writeText) {
++      setCopyError('Copy is unavailable in this browser context.');
++      return;
++    }
++
++    try {
++      await navigator.clipboard.writeText(text);
++      setCopyError(null);
++    } catch {
++      setCopyError('Copy failed: clipboard access was denied.');
++    }
++  };
++
++  return (
++    <Box onClickCapture={handleCopyCapture} sx={{ px: 1 }}>
++      {copyError && (
++        <Typography variant="caption" color="error" role="status" sx={{ display: 'block', mb: 1 }}>
++          {copyError}
++        </Typography>
++      )}
++      {spec.map((containerSpec) => {
++        const containerStatus = status.find(({ name }) => name === containerSpec.name);
++        const volumeMountSubpaths = containerSpec.volumeMounts
++          ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
++          .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
++        const specDetails = _.omitBy(
++          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
++          _.isEmpty,
++        );
++        const stateDetails = {
++          ..._.omit(_.values(containerStatus?.state)[0], 'startedAt'),
++          ..._.pick(containerStatus, ['ready', 'started', 'imageID']),
++        };
++        const details = {
++          'Container Details': specDetails,
++          'State Deta
+```
+
+**File**: `ui/components/dashboard/view.test.tsx` (modified, +14/-2)
+```diff
+@@ -177,24 +177,36 @@ describe('View', () => {
+     expect(setView).toHaveBeenCalledWith('all');
+   });
+ 
++  // Preserves Node readiness status and condition reason/message details when present
+   it.each([
+     ['True', 'Ready'],
+     ['False', 'NotReady'],
+     ['Unknown', 'Unknown'],
+   ])('shows Node readiness %s as %s and preserves condition values', (ready, status) => {
+     const conditions = [
+       { type: 'MemoryPressure', status: 'False' },
+-      { type: 'Ready', status: ready },
++      { type: 'Ready', status: ready, reason: 'KubeletStatus', message: 'node check' },
+     ];
+     const resource = { kind: 'Node', status: { attribute: JSON.stringify({ conditions }) } };
+     render(<View setView={setView} resource={resource} k8sConfig={{}} />);
+     const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
+     expect(details).toMatchObject({
+       status,
+-      conditions: ['MemoryPressure: False', `Ready: ${ready}`],
++      conditions: ['MemoryPressure: False', `Ready: ${ready} - KubeletStatus - node check`],
+     });
+   });
+ 
++  // Falls back safely without blanking the detail view when Node status.attribute is malformed or non-array
++  it.each(['{not-json', JSON.stringify({ conditions: 'not-an-array' })])(
++    'handles malformed Node status.attribute (%s) safely',
++    (attribute) => {
++      const resource = { kind: 'Node', status: { attribute } };
++      render(<View setView={setView} resource={resource} k8sConfig={{}} />);
++      const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
++      expect(details).toMatchObject({ status: 'Unknown', conditions: [] });
++    },
++  );
++
+   it('renders cleanly without crashing when connection data is loading (undefined)', () => {
+     useGetConnectionsQuery.mockReturnValue({ data: undefined });
+     render(
+```
+
+**File**: `ui/components/dashboard/view.tsx` (modified, +36/-4)
+```diff
+@@ -78,18 +78,50 @@ const View = ({ setView, resource, k8sConfig }: DashboardViewProps) => {
+   const { getResourceCleanData } = useResourceCleanData();
+   const router = useRouter();
+   const cleanData = useMemo(() => {
+-    const data = getResourceCleanData({ resource, router });
++    let conditions: { type: string; status: string; reason?: string; message?: string }[] = [];
++    let safeResource = resource;
++    if (
++      (resource?.kind === 'Node' || resource?.component?.kind === 'Node') &&
++      typeof resource?.status?.attribute === 'string'
++    ) {
++      try {
++        const parsed = JSON.parse(resource.status.attribute);
++        if (Array.isArray(parsed?.conditions)) {
++          conditions = parsed.conditions;
++        } else if (parsed && typeof parsed === 'object') {
++          safeResource = {
++            ...resource,
++            status: {
++              ...resource.status,
++              attribute: JSON.stringify({ ...parsed, conditions: [] }),
++            },
++          };
++        } else {
++          safeResource = {
++            ...resource,
++            status: { ...resource.status, attribute: '{}' },
++          };
++        }
++      } catch {
++        safeResource = {
++          ...resource,
++          status: { ...resource.status, attribute: '{}' },
++        };
++      }
++    }
++
++    const data = getResourceCleanData({ resource: safeResource, router });
+     if (data.kind !== 'Node') return data;
+ 
+-    const conditions: { type: string; status: string }[] =
+-      JSON.parse(resource?.status?.attribute || '{}')?.conditions ?? [];
+     const readiness = conditions.find(({ type }) => type === 'Ready')?.status;
+     const status = readiness === 'True' ? 'Ready' : readiness === 'False' ? 'NotReady' : 'Unknown';
+ 
+     return {
+       ...data,
+       status,
+-      conditions: conditions.map(({ type, status }) => `${type}: ${status}`),
++      conditions: conditions.map(({ type, status, reason, message }) =>
++        [`${type}: ${status}`, reason, message].filter(Boolean).join(' - '),
++      ),
+     };
+   }, [getResourceCleanData, resource, router]);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24900** (2026-12-03): [UI] Migrate Playwright E2E suite, page objects, and config to TypeScript (@Amansingh0807)
-- **PR #24896** (2026-12-03): fix(mesheryctl): respect --all=false in context view (@SachinyadavAug20)
-- **PR #24890** (2026-12-03): [Server] Handle missing metadata, empty cluster IDs, and nil DB in SelectivelyFetchNamespaces (@patelshivani2283-lab)
-- **PR #24881** (2026-12-02): [Docs] Add troubleshooting guidance for no-mistakes quality gate pitfalls (@AliRana30)
-- **PR #24876** (2026-12-02): [CI] Refresh archived meeting minutes after Discourse edits (@aakanshajagga14)
-- **PR #24872** (2026-12-02): [Docs] Fix the Network Policy Playground link in the relationships shortcode (@vamshi10296)
+- **PR #24976** (closed): Add newcomer meeting preparation notes (@Maanvi212006)
+- **PR #24973** (2026-12-04): fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917) (@ARJuice)
+- **PR #24967** (2026-12-04): fix(relationships): trim whitespace-padded model name in relationship view (@SachinyadavAug20)
+- **PR #24962** (2026-12-04): fix(mesheryctl): reject empty or whitespace-only argument in connection view (@madhavzanwar)
+- **PR #24961** (closed): fix(mesheryctl): trim connection view lookup arguments (@SachinyadavAug20)
+- **PR #24957** (2026-12-04): [Server] Query MeshSync tables and guard nil DB/logger in getTelemetryComps (@patelshivani2283-lab)
 
 ---
 
@@ -994,52 +1569,45 @@ Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mesheryctl): revert unrelated meshery.yaml fixture change
+## X. [UI] Guard list entries for ListFormatter and keep workingDir and securityContex
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/components/dashboard/view-component.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4c0d739`: mesheryctl): revert unrelated meshery.yaml fixture change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a392f464`: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/view-component.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
-            - KUBECONFIG_FOLDER=/home/appuser/.kube
-        image: meshery/meshery:stable-latest
-        labels:
-            - com.centurylinklabs.watchtower.enable=true
-        ports:
-            - 9081:9081
-            - /var/run/docker.sock:/var/run/docker.sock
-        command: --label-enable
-version: "3"
+// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
+it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
+    accessModes: [{ mode: 'custom' }],
+    nodeSelector: { read: true },
+  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
+    [{ mode: 'custom' }],
+    { read: true },
+  ]);
+    workingDir: '/app',
+    securityContext: { runAsUser: 1000 },
+  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: meshery/meshery:stable-latest
-        labels:
-            - com.centurylinklabs.watchtower.enable=true
-            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
-            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
-            - MESHERY_SERVER_CALLBACK_URL=
-            - PROVIDER=
-            - MESHERY_SERVER_CALLBACK_URL=
-            - PROVIDER=
-        ports:
-            - 9081:9081
-        command:
-            - --label-enable
+// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
+it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
+    accessModes: { read: true },
+  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
+  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4c0d739` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a392f464` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

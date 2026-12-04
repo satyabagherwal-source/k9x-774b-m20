@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "9ed58f07",
+  "source_version": "014f59e9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T04:05:01.015Z",
+  "timestamp": "2026-12-04T09:35:29.202Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9ed58f07`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T04:05:01.015Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `014f59e9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T09:35:29.202Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:04:59.251Z  
+> **Harvest Timestamp**: 2026-12-04T09:35:27.445Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,13 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6584** (2026-12-04): **Streaming attempt cap (600 s) is too short for a 50 MiB state on slow links**
-  *Symptoms*: ## Problem  `STREAMING_ATTEMPT_TIMEOUT_CAP` (`crates/core/src/operations.rs`) caps a streaming attempt at 600 s. A 50 MiB state (`MAX_STATE_SIZE`) needs a sustained 87 KB/s to finish inside it. On a 64 KiB/s link it needs about 800 s, so the attempt fails while still making progress. The inactivity watchdog is separate.  This was found by a read-only audit following #6574. It is low priority: states this size on links this slow are rare, and the path has not been traced end to end.  ## Cheap test (no CI cost)  A `const` assertion or unit test comparing `MAX_STATE_SIZE / MIN_BANDWIDTH_LIMIT` with the cap. It at least documents the limit, and it fails if the two drift further apart.  [AI-assisted - Claude] 
-  **Post-Mortem & Fix Analysis**:
-  > Checked this against the code and against 24 h of production telemetry. The arithmetic in the issue is right, but it only fails for a combination of two worst-case inputs that do not occur together in practice. Closing as not planned; numbers below so it can be reopened if that changes.  ## What the cap actually bounds  - `STREAMING_ATTEMPT_TIMEOUT_CAP` = 600 s (`crates/core/src/operations.rs:983`). It is only used by client-originated **streaming PUTs** (`put/op_ctx_task.rs`, `streaming_attempt_plan`, which also makes it the whole PUT's budget across retries). GET, SUBSCRIBE and broadcast transfers do not use it. - The inactivity watchdog (`STREAM_OP_INACTIVITY_TIMEOUT`, 30 s, reset on every fragment, `op_ctx.rs::await_streaming_attempt`) does not kill a transfer that is progressing. The 600 s ceiling is a deliberate hard bound on top of it, so the issue's mechanism is real: a PUT that is still moving but slower than `size / 600 s` is cut off.  ## Inputs  | Input | Value | Source | La
+- **Issue #6595** (2026-12-04): **feat: busy page and active-user cap for hosted nodes**
+  *Symptoms*: ## Problem  A hosted node (try.freenet.org / web.freenet.org) runs every visitor's delegates and contract operations on its own executor, so its cost grows with the number of people using it at once. The existing limits are per IP (the reverse proxy) and per user (#4561 token bucket). They bound how fast one client acts and do nothing against a crowd of ordinary visitors, for example after a widely shared link. Today such a crowd would degrade the node for everyone.  #5773 lists "a friendly 'busy right now' page when the hosted peer is at capacity, pointing to Get Freenet" as a prerequisite for promoting browser-first links.  ## Approach  An operator-set cap on concurrently **active hosted users**: distinct `UserId`s with at least one open client-API WebSocket (`server/client_api/hosted_admission.rs`). Off by default; `--hosted-max-active-users N` / `HOSTED_MAX_ACTIVE_USERS` / `hosted-max-active-users` turns it on. Installed only in hosted mode (setting it elsewhere logs a warning), so other nodes are unchanged.  - **Page gate.** At the cap, a new visitor's shell load (root or deep link) gets the busy page instead of the shell: HTTP 503 with `Retry-After: 120`, `no-store`, a small self-contained page (under 8 KiB, inline CSS, one hash-pinned inline script, strict CSP). It is checked in `render_shell_response` after the trusted-host check and before the contract fetch and token mint, so a turned-away visitor costs one small response. 503, not 429: the condition is server capac
 
-- **Issue #6581** (2026-12-04): **perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span**
-  *Symptoms*: ## Summary  Reduces background idle wakeups, redundant lock/date lookups, outbound neighbor-hosting retraction churn, and log noise on background desktop peers (Item #10 of the CPU/memory profiling series):  1. **Coalesce four separate 1 Hz tasks into one loop (`p2p_impl.rs`)**:    - Replaces the four independent 1 Hz tasks (`shadow_rtt_aggregator`, `bandwidth_history_sampler`, `shadow_demand_aggregator`, `shadow_outbound_class_aggregator`) with a single `telemetry_and_bandwidth_sampler` task registered with `BackgroundTaskMonitor` and tracked in `detached_task_aborts` for clean teardown.    - Gates the three shadow telemetry drivers and the 60-second OTLP-only `broadcast_payload_mix` and `outbound_message_mix` rollup tasks on `config.config.telemetry.enabled && !config.config.telemetry.is_test_environment` (both accumulators remain strictly bounded at `MAX_TRACKED_CONTRACTS = 256`).    - Reuses the single `SHADOW_RTT_REGISTRY` snapshot in `rolling_rtt_stats::sample_aggregate()` instead of snapshotting the registry a second time for median inflation.    - Adds an idle fast path in `transfer_totals::SharedTransferTotals` that skips `Local::now()` wall-clock lookups and `in_flight_flush` locking when counters are unchanged, no flush is due, and retention pruning ran within `PRUNE_INTERVAL` (1 hour).  2. **Leading-edge retraction coalescing for outbound `NEIGHBOR_HOSTING` broadcasts + log demotion**:    - Adds `HostingBroadcastCoalescer` in `p2p_protoc/hosting_coalescer.rs` wire
+- **Issue #6594** (2026-12-04): **fix: apply simulation faults (crash, partition, loss, latency) on every runner**
+  *Symptoms*: ## Problem  Several fault-injection simulations passed without their fault ever being applied (#6496):  - Crashes and partitions dropped datagrams only on networks that opted in through `enforce_fault_drops`. Only `run_controlled_simulation` and the churn path of `run_simulation_direct` did. On `run_simulation`, `run_fdev_test`, `run_simulation_direct` without churn (which is what `fdev test single-process` and the CI `ci-fault-loss` job use) and the manual start paths, a crashed or partitioned node kept exchanging datagrams. - `FaultConfig::message_loss_rate` was never read by the delivery decision, so every "X% loss" simulation ran with no loss. - `latency_range` / `fixed_latency` was never applied either (`generate_latency` had no caller). This was found while fixing the above. It affected the `with_latency` users, two smoke/streaming tests, and fdev `--latency-min/--latency-max`, which covers the CI `ci-medium-50`, `ci-fault-loss` and `ci-high-latency` jobs.  ## Approach  - `SimNetwork::new` installs the delivery callback, and the opt-in flag is removed, so no runner can leave enforcement out. The callback resolves the network's CURRENT injector on every datagram, so a config set by `with_fault_injection` after `new()` applies. Previously the flag was also silently reset by such a replacement. - Loss and latency are drawn from the injector's own seeded RNG, and only when configured. A simulation with no faults takes no new draw and delivers every datagram, so its seeded t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1775,1585 +1773,1171 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ed58f07` (2026-12-04)
-**Commit Message**: perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span (#6581)
+### Incident Patch 1: `5242dc5e` (2026-12-04)
+**Commit Message**: fix: apply simulation faults (crash, partition, loss, latency) on every runner (#6594)
 
-**File**: `.claude/rules/transport.md` (modified, +19/-15)
+**File**: `crates/core/src/node/network_bridge/in_memory.rs` (modified, +11/-18)
 ```diff
-@@ -175,21 +175,25 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Release cens
+@@ -46,11 +46,14 @@ pub struct NetworkStats {
+     pub messages_dropped_crash: u64,
+     /// QUIC-class datagrams dropped by a `QuicDatagramDrop` rule
+     pub messages_dropped_quic_datagram: u64,
+-    /// Messages queued for delayed delivery (VirtualTime mode)
++    /// Messages that passed every drop rule and were given a latency drawn
++    /// from `FaultConfig::latency_range`
+     pub messages_queued: u64,
+-    /// Messages delivered after delay
++    /// Messages delivered by `FaultInjectorState::advance_time` (the
++    /// `QueuedDelivery` path, which no runner uses today)
+     pub messages_delayed_delivered: u64,
+-    /// Total latency added (in nanoseconds) across all delayed messages
++    /// Total latency drawn from `latency_range` (in nanoseconds), summed over
++    /// the `messages_queued` messages
+     pub total_latency_nanos: u64,
+ }
  
- ### Dashboard bandwidth sampler (#5152)
- 
--`transport/bandwidth_history.rs` runs one more always-on 1 Hz task
--(`bandwidth_history_sampler`), separate from the shadow telemetry
--above: it reads `TRANSPORT_METRICS.cumulative_bytes_sent/received` into
--a fixed-size, one-minute rate buffer that only the local dashboard's
--Data Transfer chart reads, and feeds per-node persisted daily/monthly
--totals (`transport/transfer_totals.rs`, `SharedTransferTotals`) via a
--`Weak` handle so node teardown drops the store cleanly. `SharedTransferTotals`
--flushes atomically to `transfer_totals.json` in the node's data directory via
--`spawn_blocking` serialized by `io_lock` and tracked under `FlushSlot` so
--shutdown drains any in-flight flush without blocking Tokio workers. Neither
--the sampler nor `SharedTransferTotals` emits telemetry or is read on the data
--path. The sampler is registered with `BackgroundTaskMonitor`, and the history
--(`BANDWIDTH_HISTORY`) is process-global like the counters, so several nodes in
--one test process share it: `MIN_SAMPLE_SPACING` and reading the counters under
--the history lock keep two samplers from double-counting or wiping the series.
-+`node/p2p_impl.rs` runs a single coalesced 1 Hz task
-+(`telemetry_and_bandwidth_sampler`, registered with `BackgroundTaskMonitor`)
-+that always drives `transport/bandwidth_history.rs` (reading
-+`TRANSPORT_METRICS.cumulative_bytes_sent/received` into a fixed-size,
-+one-minute rate buffer for the local dashboard's Data Transfer chart) and
-+feeds per-node persisted daily/monthly totals (`transport/transfer_totals.rs`,
-+`SharedTransferTotals`) via a `Weak` handle so node teardown drops the store
-+cleanly. When telemetry is enabled outside test environments, the same 1 Hz
-+loop also ticks the three shadow telemetry aggregators (`RttAggregator`,
-+`DemandAggregator`, `OutboundClassAggregator`). `SharedTransferTotals` skips
-+`Local::now()` wall-clock lookups while counters are idle (except once per
-+`PRUNE_INTERVAL`) and flushes atomically to `transfer_totals.json` in the
-+node's data directory via `spawn_blocking` serialized by `io_lock` and tracked
-+under `FlushSlot` so shutdown drains any in-flight flush without blocking
-+Tokio workers. Neither the bandwidth history nor `SharedTransferTotals` emits
-+telemetry or is read on the data path. The history (`BANDWIDTH_HISTORY`) is
-+process-global like the counters, so several nodes in one test process share
-+it: `MIN_SAMPLE_SPACING` and reading the counters under the history lock keep
-+two samplers from double-counting or wiping the series.
- 
- ### Shadow demand / queue / OS-counter / class telemetry (Phase 1.6)
- 
-```
-
-**File**: `crates/core/src/node/neighbor_hosting.rs` (modified, +11/-14)
-```diff
-@@ -402,7 +402,7 @@ impl NeighborHostingManager {
-         };
- 
-         if inserted {
--            info!(
-+            debug!(
-                 contract = %contract_key,
-                 "NEIGHBOR_HOSTING: Added contract to locally hosted"
-             );
-@@ -595,10 +595,10 @@ impl NeighborHostingManager {
-                 let mut newly_added: Vec<ContractInstanceId> = Vec::new();
-                 let mut actually_removed: Vec<ContractInstanceId> = Vec::new();
-                 let mut over_cap = 0usize;
--                {
-+                let neighbor_contracts: usize = {
-                     let removed_set: HashSet<ContractInstanceId> =
-                         removed.iter().copied().collect();
--                    let mut apply = |view: &mut NeighborView| {
-+                    let mut apply = |view: &mut NeighborView| -> usize {
-                         for id in &removed_set {
-                             if view.remove(id) {
-                                 actually_removed.push(*id);
-@@ -616,28 +616,25 @@ impl NeighborHostingManager {
-                             view.insert(*id);
-                             newly_added.push(*id);
-                         }
-+                        view.contracts.len()
-                     };
-                     if let Some(mut entry) = self.neighbor_contracts.get_mut(from) {
--                        apply(&mut entry);
-+                        apply(&mut entry)
-                     } else if !added.is_empty() {
-                         apply(
-                             self.neighbor_contracts
-                                 .entry(from.clone())
-                                 .or_default()
-                                 .value_mut(),
--                        );
-+                        )
-+                    } else {
-+                        0
-                     }
--                }
-+                };
-                 self.note_over_cap(from, over_cap);
-                 crate::config::GlobalTestMetrics::record_neighbor_hosting_update();
- 
--                let neighbor_contracts: usize = self
--                    .neighbor_contracts
--                    .get(from)
--                    .map(|entry| entry.value().contracts.len())
--                    .unwrap_or(0);
--
--                info!(
-+                debug!(
-                     peer = %from,
-                     total_contracts = neighbor_contracts,
-                     is_response = is_response,
-@@ -825,7 +822,7 @@ impl NeighborHostingManager {
-                     .filter(|id| !previously_known.contains(id)) // Only NEW from this peer
-                     .collect();
- 
--                info!(
-+                debug!(
-                     peer = %from,
-                     contracts = count,
-                     overlapping = overlapping.len(),
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +4/-3)
-```diff
-@@ -1696,9 +1696,10 @@ fn rollup_window_secs(elapsed: Duration) -> u64 {
- /// Spawn the `broadcast_payload_mix` aggregator and register it with the
- /// [`BackgroundTaskMonitor`].
- ///
--/// Always-on and cheap: it takes one lock and drains a bounded map once per
--/// [`ROLLUP_WINDOW`]. Observation only — nothing reads these counters to make
--/// a decision, and nothing on the hot path ever reads them at all.
-+/// Spawned when telemetry is enabled outside test environments (`p2p_impl.rs`):
-+/// it takes one lock and drains a bounded map once per [`ROLLUP_WINDOW`].
-+/// Observation only: nothing reads these counters to make a decision, and
-+/// nothing on the hot path ever reads them at all.
- pub(crate) fn spawn_payload_mix_aggregator(
-     mix: std::sync::Arc<PayloadMix>,
-     local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +101/-10)
-```diff
-@@ -55,6 +55,7 @@ mod broadcast_coalescer;
- mod connection_lifecycle;
- mod connection_map;
- mod dispatch;
-+mod hosting_coalescer;
- mod identity;
- #[cfg(all(test, not(feature = "simulation_tests")))]
- mod large_state_fanout_tests;
-@@ -1745,8 +1746,9 @@ impl P2pConnManager {
-     /// Runs the event listener with `UdpTransportSocket` (production mode).
-     ///
-     /// This is a convenience wrapper around `run_event_listener_with_socket<UdpTransportSocket>`.
-+    /// Note: intentionally not instrumented here because `run_event_listener_with_socket`
-+    /// already attaches the `network_event_listener` span.
-     #[allow(clippy::too_many_arguments)]
--    #[tracing::instrument(name = "network_event_listener", fields(peer = %self.bridge.op_manager.ring.connection_manager.pub_key), skip_all)]
-     pub async fn run_event_listener(
-         self,
-         op_manager: Arc<OpManager>,
-@@ -2017,6 +2019,7 @@ impl P2pConnManager {
-         const STATS_LOG_INTERVAL: Duration = Duration::from_secs(30);
-         let mut zombie_sweep_state = ZombieSweepState::new(Instant::now());
-         let mut broadcast_coalescer = broadcast_coalescer::BroadcastCoalescer::new();
-+        let mut hosting_coalescer = hosting_coalescer::HostingBroadcastCoalescer::new();
-         const SLOW_EVENT_THRESHOLD: Duration = Duration::from_millis(100);
- 
-         // Monitor both the event stream AND the UDP listen task.
-@@ -2034,8 +2037,8 @@ impl P2pConnManager {
-                 },
- 
-                 // Also wakes for a zombie sweep backlog deadline, pending-claim
--                // retry, held-native, and broadcast coalescer deadlines, so all
--                // run on a quiet node (see `zombie_sweep::next_wake`).
-+                // retry, held-native, broadcast coalescer, and hosting coalescer
-+                // deadlines, so all run on a quiet node (see `zombie_sweep::next_wake`).
-                 wake = zombie_sweep::next_wake(
-                     &mut select_stream,
-                     zombie_sweep::earliest(
-@@ -2045,7 +2048,10 @@ impl P2pConnManager {
-                                 .deadline(ctx.addr_by_pub_key.may_have_pending_claims()),
-                             zombie_sweep::earliest(
-                                 ctx.held_native_deadline(),
--                                broadcast_coalescer.next_deadline(),
-+                                zombie_sweep::earliest(
-+                                    broadcast_coalescer.next_deadline(),
-+                                    hosting_coalescer.next_deadline(),
-+                                ),
-                             ),
-                         ),
-                     ),
-@@ -2103,11 +2109,13 @@ impl P2pConnManager {
-                 pending_claim_retry.run_again_now(Instant::now());
-             }
- 
--            // Flush at most one due coalesced BroadcastStateChange per loop
--            // iteration so inline simulation sends cannot saturate the cap-512
--            // bridge channel; if more entries are due, `next_deadline()` stays
--            // `<= now` and drains the next one after servicing `select_stream`.
--            if let Some(pending) = broadcast_coalescer.drain_one_due(Instant::now()) {
-+            // Flush at most one due coalesced broadcast per loop iteration so
-+            // inline simulation sends cannot saturate the cap-512 bridge
-+            // channel; drain hosting updates first (at most one batch per 200ms
-+            // window) so they cannot starve behind continuous state broadcasts.
-+            if let Some(hosting_msg) = hosting_coalescer.drain_due(Instant::now()) {
-+                ctx.handle_hosting_broadcast(hosting_msg).await;
-+            } else if let Some(pending) = broadcast_coalescer.drain_one_due(Instant::now()) {
-                 ctx.handle_broadcast_state_change(
-                     &op_manager,
-                     pending.key,
-@@ -2135,6 +2143,7 @@ impl P2pConnManager {
-                     coalescer_superseded_retries = broadcast_coalescer.superseded_retries(),
-                     coalescer_cap_bypasses = broadcast_coalescer.cap_bypass_flushes(),
-                     coalescer_last_flushed_evictions = broadcast_coalescer.last_flushed_evictions(),
-+                    coalesced_hosting_broadcasts = hosting_coalescer.coalesced_events(),
-                     "Event loop stats"
-                 );
-                 if let Some(unexpected) = ring_transport_desync(
-@@ -3527,7 +3536,8 @@ impl P2pConnManager {
-                                 }
-                             }
-                             NodeEvent::BroadcastHostingUpdate { message } => {
--                                ctx.handle_hosting_broadcast(message).await;
-+                                let batch = hosting_coalescer.submit(message, Instant::now());
-+                                ctx.handle_hosting_broadcast_batch(batch).await;
-                             }
-                             NodeEvent::BroadcastChangeInterests { added, removed } => {
-     
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +52/-10)
-```diff
-@@ -47,18 +47,60 @@ impl P2pConnManager {
-         &mut self,
-         message: crate::message::NeighborHostingMessage,
-     ) {
--        tracing::debug!(
--            message = ?message,
--            peer_count = self.connections.len(),
--            phase = "broadcast",
--            "Broadcasting hosting update to connected peers"
--        );
-+        self.handle_hosting_broadcast_batch([Some(message), None])
-+            .await;
-+    }
- 
--        let msg = crate::message::NetMessage::V1(crate::message::NetMessageV1::NeighborHosting {
--            message: message.clone(),
--        });
-+    /// Broadcast up to two hosting update messages to all connected peers in
-+    /// causal order (within a single spawned task in production so a flushed
-+    /// pending announce always precedes a subsequent non-coalesceable message).
-+    pub(super) async fn handle_hosting_broadcast_batch(
-+        &mut self,
-+        messages: [Option<crate::message::NeighborHostingMessage>; 2],
-+    ) {
-+        let net_msgs: Vec<crate::message::NetMessage> = messages
-+            .into_iter()
-+            .flatten()
-+            .map(|message| {
-+                tracing::debug!(
-+                    message = ?message,
-+                    peer_count = self.connections.len(),
-+                    phase = "broadcast",
-+                    "Broadcasting hosting update to connected peers"
-+                );
-+                crate::message::NetMessage::V1(crate::message::NetMessageV1::NeighborHosting {
-+                    message,
-+                })
-+            })
-+            .collect();
-+        if net_msgs.is_empty() || self.connections.is_empty() {
-+            return;
-+        }
-         let peers: Vec<SocketAddr> = self.connections.keys().copied().collect();
--        Self::broadcast_to_peers(&self.bridge, peers, msg).await;
-+        let bridge = self.bridge.clone();
-+        let send_all = async move {
-+            for msg in net_msgs {
-+                for &peer_addr in &peers {
-+                    // channel-safety: ok -- in production this future is detached via
-+                    // `tokio::spawn(send_all)` below, so the blocking bridge.send cannot
-+                    // stall the event loop; it is only awaited inline under
-+                    // `simulation_tests` (single-threaded deterministic ordering).
-+                    if let Err(e) = bridge.send(peer_addr, msg.clone()).await {
-+                        tracing::warn!(
-+                            peer_addr = %peer_addr,
-+                            error = %e,
-+                            "Failed to send broadcast message to peer"
-+                        );
-+                    }
-+                }
-+            }
-+        };
-+
-+        #[cfg(not(feature = "simulation_tests"))]
-+        tokio::spawn(send_all);
-+
-+        #[cfg(feature = "simulation_tests")]
-+        send_all.await;
-     }
- 
-     /// Broadcast ChangeInterests message to all connected peers.
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/hosting_coalescer.rs` (added, +520/-0)
-```diff
-@@ -0,0 +1,520 @@
-+//! Leading-edge coalescer for outbound `NodeEvent::BroadcastHostingUpdate`.
-+//!
-+//! Cache eviction sweeps (`RuntimePool::remove_contract` -> `emit_hosting_retraction`)
-+//! can evict dozens of contracts back-to-back in microseconds, producing one
-+//! `HostingAnnounce { added: [], removed: [id] }` per evicted contract. Fanning
-+//! each individual retraction out across every connected neighbor multiplies
-+//! serialization and packet overhead.
-+//!
-+//! Conversely, hosting additions (`HostingAnnounce { added: [..], .. }`) are
-+//! latency-critical mesh-formation signals: delaying a newly hosted contract's
-+//! announcement creates a blind window where neighbors miss UPDATE fan-out or
-+//! later push stale state via overlap sync after newer updates have arrived.
-+//!
-+//! This coalescer runs synchronously inside `P2pConnManager`'s event loop and
-+//! uses `tokio::time::Instant` via `zombie_sweep::next_wake` (zero extra tasks,
-+//! deterministic under `tokio::time::pause()`):
-+//!
-+//! - **0 ms latency for additions (`added` non-empty)**: every non-response
-+//!   announce carrying additions is emitted immediately, piggybacking any
-+//!   pending retractions into the same wire message (with any ID present in
-+//!   both `pending` and `added` resolved to `added`, and any ID present in
-+//!   both `added` and `removed` of the incoming message resolved to `removed`
-+//!   to match `NeighborHostingManager::handle_message_at`).
-+//! - **Leading-edge 0 ms latency for isolated retractions**: a retraction-only
-+//!   announce arriving when nothing is pending and at least
-+//!   [`HOSTING_BROADCAST_COALESCE_WINDOW`] has elapsed since the last
-+//!   retraction flush is emitted immediately.
-+//! - **Fixed-window burst coalescing for retractions**: follow-up retractions
-+//!   arriving within [`HOSTING_BROADCAST_COALESCE_WINDOW`] of the last
-+//!   retraction flush are merged into a `BTreeSet<[u8; 32]>` until
-+//!   `last_retraction_flushed + HOSTING_BROADCAST_COALESCE_WINDOW`. The
-+//!   deadline is never extended on arrival, preventing starvation under
-+//!   continuous eviction churn.
-+//! - **Bounded buffer threshold & causal ordering**: reaching
-+//!   [`HOSTING_BROADCAST_MAX_BATCH`] distinct buffered retractions flushes the
-+//!   pending batch immediately (buffer flush threshold, not a wire ceiling for
-+//!   an oversized single incoming message), and any non-coalesceable message
-+//!   (`is_response: true`, `HostingStateRequest`, `HostingStateResponse`,
-+//!   `HostingStateDigestRequest`, `HostingStateUnchanged`) flushes any pending
-+//!   retractions first so neighbors observe updates in causal order.
-+
-+use std::collections::BTreeSet;
-+
-+use freenet_stdlib::prelude::ContractInstanceId;
-+use tokio::time::{Duration, Instant};
-+
-+use crate::message::NeighborHostingMessage;
-+
-+/// Fixed coalescing window for rapid outbound retraction (`removed`-only) bursts.
-+pub(super) const HOSTING_BROADCAST_COALESCE_WINDOW: Duration = Duration::from_millis(200);
-+
-+/// Maximum distinct buffered retractions before flushing the batch immediately.
-+pub(super) const HOSTING_BROADCAST_MAX_BATCH: usize = 64;
-+
-+pub(super) struct HostingBroadcastCoalescer {
-+    window: Duration,
-+    max_batch: usize,
-+    pending_removed: BTreeSet<[u8; 32]>,
-+    deadline: Option<Instant>,
-+    last_retraction_flushed: Option<Instant>,
-+    coalesced_events: u64,
-+}
-+
-+fn instance_id_bytes(id: ContractInstanceId) -> [u8; 32] {
-+    let mut bytes = [0u8; 32];
-+    bytes.copy_from_slice(id.as_bytes());
-+    bytes
-+}
-+
-+impl HostingBroadcastCoalescer {
-+    pub(super) fn new() -> Self {
-+        Self::with_limits(
-+            HOSTING_BROADCAST_COALESCE_WINDOW,
-+            HOSTING_BROADCAST_MAX_BATCH,
-+        )
-+    }
-+
-+    pub(super) fn with_limits(window: Duration, max_batch: usize) -> Self {
-+        Self {
-+            window,
-+            max_batch: max_batch.max(1),
-+            pending_removed: BTreeSet::new(),
-+            deadline: None,
-+            last_retraction_flushed: None,
-+            coalesced_events: 0,
-+        }
-+    }
-+
-+    /// Total retraction broadcasts saved by merging into an already-pending batch
-+    /// or piggybacking onto an immediate addition announce.
-+    pub(super) fn coalesced_events(&self) -> u64 {
-+        self.coalesced_events
-+    }
-+
-+    /// Deadline for flushing the current pending retraction batch, if any. O(1).
-+    pub(super) fn next_deadline(&self) -> Option<Instant> {
-+        self.deadline
-+    }
-+
-+    /// Submit an outbound `NeighborHostingMessage` at `now`.
-+    ///
-+    /// Returns up to two messages to broadcast immediately, in causal order.
-+    pub(super) fn submit(
-+        &mut self,
-+        message: NeighborHostingMessage,
-+        now: Instant,
-+    ) -> [Option<NeighborHostingMessage>; 2] {
-+        match message {
-+            NeighborHostingMessage::HostingAnnounce {
-+                added,
-+                removed,
-+                is_response: false,
-+         
-```
-
-**File**: `crates/core/src/node/p2p_impl.rs` (modified, +245/-59)
-```diff
-@@ -1002,14 +1002,12 @@ impl NodeP2P {
-         // `ConnectionManager` learns the external address the id
-         // follows it.
-         //
--        // Gate on telemetry being enabled AND reference-ping being
--        // explicitly opted in: when telemetry is off
--        // (`telemetry-enabled = false`) or in test environments
--        // (detected by `--id` flag), `TelemetryReporter::new` returns
--        // `None` and `send_standalone_event_with_peer_id` silently
--        // drops events. The shadow aggregator is cheap to leave
--        // running (no I/O), but reference-ping issues a real UDP DNS
--        // query at 1Hz, so we must not fire that traffic by default.
-+        // Gate shadow telemetry and OTLP rollup tasks on telemetry being
-+        // enabled outside test environments (`telemetry-enabled = false` or
-+        // `--id` causes `TelemetryReporter::new` to return `None` and
-+        // `send_standalone_event_with_peer_id` to drop events). Reference-ping
-+        // also requires explicit opt-in because it issues real UDP DNS queries
-+        // at 1Hz.
-         //
-         // `reference_ping_enabled` defaults to `false`; production
-         // gateway configs set it to `true` via
-@@ -1020,16 +1018,15 @@ impl NodeP2P {
-         // accidentally firing DNS traffic and perturbing
-         // timing-sensitive multi-node tests. It also avoids
-         // surprising opt-out operators with default Cloudflare hits.
--        let reference_ping_enabled = config.config.telemetry.enabled
--            && !config.config.telemetry.is_test_environment
--            && config.config.telemetry.reference_ping_enabled;
-+        let shadow_telemetry_enabled =
-+            config.config.telemetry.enabled && !config.config.telemetry.is_test_environment;
-+        let reference_ping_enabled =
-+            shadow_telemetry_enabled && config.config.telemetry.reference_ping_enabled;
-         // Phase 1.6 OS-interface-tx probe (#4074): same opt-in gating as
-         // reference-ping (telemetry on + not a test env + flag set). It
-         // reads /proc/net/dev at 1Hz, so it must not fire on dev machines
-         // or in CI by default.
--        let iface_tx_enabled = config.config.telemetry.enabled
--            && !config.config.telemetry.is_test_environment
--            && config.config.telemetry.iface_tx_enabled;
-+        let iface_tx_enabled = shadow_telemetry_enabled && config.config.telemetry.iface_tx_enabled;
-         // A handle, not a string: a non-gateway node learns its external
-         // address only after joining, and the long-running emitters below read
-         // the current id on every emission. The one-shot startup events
-@@ -1040,10 +1037,6 @@ impl NodeP2P {
-         // below, but the payload-mix aggregator is spawned later (it needs
-         // `op_manager`, which does not exist yet).
-         let payload_mix_peer_id = local_peer_id.clone();
--        crate::transport::rolling_rtt_stats::spawn_aggregator(
--            local_peer_id.clone(),
--            &background_task_monitor,
--        );
-         // Load per-node persisted daily/monthly transfer totals on a blocking
-         // thread before starting the 1 Hz bandwidth sampler that feeds them (#6375).
-         let transfer_totals = crate::transport::transfer_totals::SharedTransferTotals::load_async(
-@@ -1052,22 +1045,13 @@ impl NodeP2P {
-             crate::transport::TRANSPORT_METRICS.cumulative_bytes_received(),
-         )
-         .await;
--        // Feeds the dashboard's bandwidth chart (#5152): two atomic loads
--        // under an uncontended lock per second, into a fixed-size buffer.
--        crate::transport::bandwidth_history::spawn_sampler(
--            &background_task_monitor,
--            Some(Arc::downgrade(&transfer_totals)),
--        );
--        // Phase 1.6 demand + outbound-class aggregators (#4074). Both are
--        // always-on like the RTT aggregator: they only read atomics + the
--        // bandwidth handle and emit one OTLP event per second each (no
--        // I/O). Observation only.
--        crate::transport::shadow_demand::spawn_demand_aggregator(
--            local_peer_id.clone(),
--            &background_task_monitor,
--        );
--        crate::transport::shadow_demand::spawn_outbound_class_aggregator(
-+        // Single coalesced 1 Hz task driving dashboard bandwidth history,
-+        // transfer totals, and (when telemetry is active) the three shadow
-+        // telemetry aggregators (RTT, demand, outbound-class).
-+        let telemetry_sampler_abort = spawn_telemetry_and_bandwidth_sampler(
-             local_peer_id.clone(),
-+            shadow_telemetry_enabled,
-+            Some(Arc::downgrade(&transfer_totals)),
-             &background_task_monitor,
-         );
-         if reference_ping_enabled {
-@@ -1095,31 +1079,23 @@ impl NodeP2P {
-         )?);
-         op_manager.ring.attach_op_manager(&op_manager);
- 
--        // Fan-out payload-mix rollup (#3335): which arm of the payload
--        // selection put byt
-```
-
-**File**: `crates/core/src/transport/bandwidth_history.rs` (modified, +24/-18)
-```diff
-@@ -32,7 +32,6 @@ use std::time::Duration;
- use parking_lot::Mutex;
- 
- use super::metrics::TRANSPORT_METRICS;
--use crate::node::background_task_monitor::BackgroundTaskMonitor;
- use crate::simulation::{RealTime, TimeSource};
- 
- /// How far back the chart reaches.
-@@ -195,6 +194,13 @@ impl SharedBandwidthHistory {
+@@ -72,10 +75,11 @@ impl NetworkStats {
          }
      }
  
-+    /// Construct an isolated instance for paused-time unit tests so they never
-+    /// mutate the process-wide `BANDWIDTH_HISTORY` static.
-+    #[cfg(test)]
-+    pub(crate) fn new_for_test() -> Self {
-+        Self::new()
-+    }
-+
-     /// Read the transfer counters and record them.
-     ///
-     /// The counters and the clock are read while holding the lock, so when
-@@ -229,22 +235,25 @@ impl SharedBandwidthHistory {
+-    /// Returns the average latency added per delayed message.
++    /// Returns the average latency drawn from `latency_range` per message
++    /// that received one (`total_latency_nanos / messages_queued`).
+     pub fn average_latency(&self) -> Duration {
+         self.total_latency_nanos
+-            .checked_div(self.messages_delayed_delivered)
++            .checked_div(self.messages_queued)
+             .map_or(Duration::ZERO, Duration::from_nanos)
+     }
+ }
+@@ -99,16 +103,6 @@ pub struct FaultInjectorState {
+     pub stats: NetworkStats,
+     /// Network name for delivering pending messages
+     pub network_name: Option<String>,
+-    /// Opt-in: when true, the network's packet-delivery callback DROPS every
+-    /// packet to/from a crashed node (`config.crashed_nodes`, counted in
+-    /// `stats.messages_dropped_crash`) OR blocked by an active partition
+-    /// (`config.partitions`, counted in `stats.messages_dropped_partition`).
+-    /// Off by default so merely installing the callback does not silently
+-    /// change fault behavior for networks that never opted in. Both
+-    /// `SimNetwork::run_controlled_simulation` (scripted `CrashNode`, #4642 piece F)
+-    /// and `SimNetwork::run_simulation_direct` (churn driver crashes, #4694) set it
+-    /// so their injected faults are real packet drops rather than silent no-ops.
+-    pub enforce_fault_drops: bool,
+     /// QUIC datagram cuts (`SimNetwork::drop_quic_datagrams_between_after`),
+     /// each with the bytes it has let through so far. Kept here rather than in
+     /// [`FaultConfig`], whose rules are values.
+@@ -131,7 +125,6 @@ impl FaultInjectorState {
+             pending_messages: Vec::new(),
+             stats: NetworkStats::default(),
+             network_name: None,
+-            enforce_fault_drops: false,
+             quic_datagram_cuts: Vec::new(),
+             quic_datagram_delay: None,
+             udp_intro_delay: None,
+@@ -313,8 +306,8 @@ mod tests {
+             messages_dropped_partition: 5,
+             messages_dropped_crash: 5,
+             messages_dropped_quic_datagram: 0,
+-            messages_queued: 0,
+-            messages_delayed_delivered: 20,
++            messages_queued: 20,
++            messages_delayed_delivered: 0,
+             total_latency_nanos: 200_000_000, // 200ms total
+         };
+ 
+```
+
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +1041/-119)
+```diff
+@@ -490,24 +490,29 @@ pub(crate) fn run_turmoil_on_virtual_time(
      }
  }
  
--/// Spawn the 1 Hz sampler and register it with the `BackgroundTaskMonitor`.
--/// Each tick loads two atomics under an uncontended lock. Its exit would be
--/// fatal to the node (the monitor treats any exit so), and it has no exit or
--/// panic path.
--pub(crate) fn spawn_sampler(
--    monitor: &BackgroundTaskMonitor,
--    transfer_totals: Option<std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
-+/// Record one 1 Hz sample into `history` and the node's optional persisted
-+/// transfer totals.
-+///
-+/// Driven by the coalesced 1 Hz `telemetry_and_bandwidth_sampler` task in
-+/// `node/p2p_impl.rs` (with `&BANDWIDTH_HISTORY` in production, or a private
-+/// [`SharedBandwidthHistory`] in paused-time unit tests).
-+pub(crate) fn sample_once_into(
-+    history: &SharedBandwidthHistory,
-+    transfer_totals: Option<&std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
- ) {
--    let handle = tokio::spawn(run_sampler(&BANDWIDTH_HISTORY, transfer_totals));
--    monitor.register("bandwidth_history_sampler", handle);
-+    history.sample();
-+    if let Some(totals) = transfer_totals.and_then(std::sync::Weak::upgrade) {
-+        totals.record_sample_from_metrics();
-+    }
- }
- 
--/// Sample the transfer counters into `history` (and optional per-node
--/// `transfer_totals`, held weakly so node teardown drops it cleanly) once per
--/// [`SAMPLE_INTERVAL`], forever. Cancellation-safe: dropping it between ticks
--/// loses nothing.
-+/// Test-only standalone loop driving [`sample_once_into`] once per
-+/// [`SAMPLE_INTERVAL`]. Production nodes run `p2p_impl::run_telemetry_and_bandwidth_sampler`.
-+#[cfg(test)]
- async fn run_sampler(
-     history: &SharedBandwidthHistory,
-     transfer_totals: Option<std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
-@@ -253,10 +262,7 @@ async fn run_sampler(
-     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-     loop {
-         ticker.tick().await;
--        history.sample();
--        if let Some(totals) = transfer_totals.as_ref().and_then(std::sync::Weak::upgrade) {
--            totals.record_sample_from_metrics();
--        }
-+        sample_once_into(history, transfer_totals.as_ref());
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `9a8cbf5c` (2026-12-04)
-**Commit Message**: fix: keep the shell's address bar in step with Back and Forward (#6570)
-
-**File**: `crates/core/src/server/path_handlers.rs` (modified, +23/-7)
-```diff
-@@ -8859,7 +8859,7 @@ mod tests {
-     fn bridge_js_calls_the_freload_hygiene_helpers() {
-         assert!(
-             SHELL_BRIDGE_JS.contains("var newIframePath = sameContractFramePath(")
--                && SHELL_BRIDGE_JS.contains("iframe.src = newIframePath;")
-+                && SHELL_BRIDGE_JS.contains("navigateFrame(newIframePath);")
-                 && SHELL_BRIDGE_JS.contains("iframePath: newIframePath"),
-             "same-contract navigation must build the frame src and \
-              history.state.iframePath from sameContractFramePath (drops _freload)"
-@@ -11198,8 +11198,11 @@ mod tests {
-         // by shell_bridge_clean_urls.test.mjs.
-         let flat: String = SHELL_BRIDGE_JS.split_whitespace().collect();
-         assert!(
--            flat.contains("addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+cappedHash"),
--            "pushState URL must be the clean (non-sandbox) path"
-+            flat.contains(
-+                "addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+addressBarSearch(resolved.href)+cappedHash"
-+            ),
-+            "pushState URL must be the clean (non-sandbox) path plus the link's \
-+             filtered query (#6550)"
-         );
-     }
- 
-@@ -11220,8 +11223,18 @@ mod tests {
-             "popstate handler must validate the restored iframe path stays under the contract prefix"
-         );
-         assert!(
--            SHELL_BRIDGE_JS.contains("iframe.src = state.iframePath"),
--            "popstate handler must restore iframe.src from state"
-+            SHELL_BRIDGE_JS.contains("navigateFrame(state.iframePath)"),
-+            "popstate handler must restore the frame from state"
-+        );
-+        // Both the hop and the restore navigate the frame with
-+        // `location.replace`: a push navigation of the frame adds a history
-+        // entry of its own, so Back stepped only the frame and left the address
-+        // bar on the later URL (#6550). Scope: a spelling pin; the behaviour is
-+        // asserted in all three engines by shell.spec.ts ("browser Back
-+        // restores the previous subpage") and custom-domain.spec.ts.
-+        assert!(
-+            SHELL_BRIDGE_JS.contains("iframe.contentWindow.location.replace(abs)"),
-+            "navigateFrame must replace the frame's location, not push"
-         );
-     }
- 
-@@ -11276,9 +11289,12 @@ mod tests {
-     fn bridge_js_popstate_skips_reload_when_iframe_on_target() {
-         // bfcache restore can fire popstate while the iframe is already on
-         // the target path. Re-assigning iframe.src would tear down live
--        // WebSockets for no reason.
-+        // WebSockets for no reason. The frame's current URL is `iframeUrl`
-+        // (hops navigate with `location.replace`, which leaves `iframe.src`
-+        // at the first load, #6550).
-+        let flat: String = SHELL_BRIDGE_JS.split_whitespace().collect();
-         assert!(
--            SHELL_BRIDGE_JS.contains("iframe.src.indexOf(state.iframePath) === -1"),
-+            flat.contains("(iframeUrl||iframe.src)!==newURL(state.iframePath,location.href).href"),
-             "popstate handler must skip reload when iframe is already on the target"
-         );
-     }
-```
-
-**File**: `crates/core/src/server/path_handlers/assets/shell_bridge.js` (modified, +82/-7)
-```diff
-@@ -15,6 +15,11 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-       : null;
-   var MAX_CONNECTIONS = 32;
-   var iframe = document.getElementById('app');
-+  // The URL the shell last sent the app's frame to. `iframe.src` is set only
-+  // for the first load: later hops navigate the frame with
-+  // `location.replace` (see navigateFrame), which leaves the attribute as it
-+  // was, so this is what relative links resolve against.
-+  var iframeUrl = null;
-   var connections = new Map();
-   var lastClipboard = 0;
-   var lastDownload = 0;
-@@ -255,6 +260,7 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-       iframeSrc += location.hash.slice(0, 8192);
-     }
-     iframe.src = iframeSrc;
-+    iframeUrl = iframe.src;
-     // Seed history state so that back-navigating to the initial entry still
-     // has an identifiable __freenet_nav__ record. Using replaceState avoids
-     // adding a new entry — we just tag the existing one.
-@@ -273,6 +279,33 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-     iframe.contentWindow.postMessage(msg, '*');
-   }
- 
-+  // Load `path` into the app's frame WITHOUT adding a session-history entry.
-+  // Setting `iframe.src` on a frame that has already loaded is a push
-+  // navigation of the frame, which adds a joint-history entry of its own
-+  // with the top-level URL unchanged (#6550). A same-contract hop then made
-+  // two entries (the shell's pushState plus the frame's own), so Back
-+  // stepped only the frame back and the address bar kept the later URL; and
-+  // the popstate restore's own `iframe.src` push cut off the Forward entry.
-+  // The shell's pushState is the only history the hop should make, so the
-+  // frame is navigated with `location.replace`, which a parent may call on a
-+  // cross-origin (sandboxed, opaque-origin) child.
-+  function navigateFrame(path) {
-+    var abs = new URL(path, location.href).href;
-+    iframeUrl = abs;
-+    try {
-+      iframe.contentWindow.location.replace(abs);
-+    } catch (e) {
-+      // Not expected in any engine we test. This fallback is a push, so it
-+      // brings back the extra history entry #6550 removed: say so.
-+      console.warn(
-+        'freenet shell: location.replace on the app frame failed; ' +
-+          'falling back to iframe.src, Back may step the frame only',
-+        e,
-+      );
-+      iframe.src = abs;
-+    }
-+  }
-+
-   // --- Browser notifications proxy ---------------------------------------
-   // The app runs in the sandboxed (opaque-origin) iframe and CANNOT use the
-   // Notifications API. The shell is same-origin with the node (a real origin)
-@@ -671,6 +704,32 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-     u.searchParams.delete('_freload');
-     return u.pathname + u.search + hash;
-   }
-+
-+  // The query the address bar shows for a SAME-CONTRACT navigation: the
-+  // link's own query without the params the node treats as its own, which
-+  // must not be reloaded from the address bar: `__sandbox*` and
-+  // `authToken*` (prefix match, as `is_sensitive_query_param` in
-+  // client_api.rs) and the shell's recovery stamp `_freload`. Names are
-+  // compared percent-decoded. Filtered pair by pair, as dropFreloadPairs
-+  // does, so the app's own pairs keep their exact bytes (`%20`, `~`, a bare
-+  // `flag`). Returns `''` or a string starting with `?`.
-+  function addressBarSearch(href) {
-+    var s = new URL(href).search.slice(1);
-+    if (!s) return '';
-+    var kept = s.split('&').filter(function (p) {
-+      if (!p) return false;
-+      var name = '';
-+      new URLSearchParams('?' + p).forEach(function (_v, k) {
-+        name = k;
-+      });
-+      return !(
-+        name.indexOf('__sandbox') === 0 ||
-+        name.indexOf('authToken') === 0 ||
-+        name === '_freload'
-+      );
-+    });
-+    return kept.length ? '?' + kept.join('&') : '';
-+  }
-   // reload-url-cap:END
- 
-   // Whether a WebSocket close should trigger recovery: ONLY the node's trusted
-@@ -1193,6 +1252,14 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-             typeof curState.iframePath === 'string'
-           ) {
-             var basePath = curState.iframePath.split('#')[0];
-+            // Keep iframeUrl in step: the frame is already on this fragment,
-+            // so a later popstate onto this entry must not reload it.
-+            if (
-+              iframeUrl &&
-+              iframeUrl.split('#')[0] === new URL(basePath, location.href).href
-+            ) {
-+              iframeUrl = new URL(basePath + h, location.href).href;
-+            }
-             history.replaceState(
-               { __freenet_nav__: true, iframePath: basePath + h },
-               '',
-@@ -1356,7 +1423,7 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
-         // one of two things:
-         //
-         //   1. SAME-CONTRACT hop (subpage inside the current contract's
--        //      webapp): update iframe.sr
-```
-
-**File**: `crates/core/src/server/shell_bridge_clean_urls.test.mjs` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@ const flat = src.replace(/\s+/g, '');
- check(
-   'same-contract pushState writes addressBarPath(...)',
-   flat.includes(
--    "history.pushState({__freenet_nav__:true,iframePath:newIframePath},'',addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+cappedHash,);",
-+    "history.pushState({__freenet_nav__:true,iframePath:newIframePath},'',addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+addressBarSearch(resolved.href)+cappedHash,);",
-   ),
- );
- check(
-```
-
-**File**: `crates/core/src/server/shell_bridge_reload.test.mjs` (modified, +36/-0)
-```diff
-@@ -346,6 +346,42 @@ const freloadStripDecision = new Function(
-   );
- }
- 
-+// 9. The address bar after a same-contract navigation keeps the link's own
-+//    query, but none of the params the node treats as its own: `__sandbox*`
-+//    and `authToken*` (prefix, percent-decoded names) and `_freload` (#6550).
-+{
-+  const addressBarSearch = new Function(
-+    `${extractFrom('reload-url-cap:BEGIN', 'reload-url-cap:END', 'function reloadUrlCapDecision(')}\nreturn addressBarSearch;`,
-+  )();
-+  const q = addressBarSearch(
-+    'http://n.test/v1/contract/web/k/page?room=abc&__sandbox=1&__sandbox_x=2&authToken=t&auth%54oken=u&_freload=1-0&_fre%6Coad=2-1&n=2#h',
-+  );
-+  check(`the address-bar query keeps only the app's params (${q})`, q === '?room=abc&n=2');
-+  check(
-+    'a link with no query gives an empty address-bar query',
-+    addressBarSearch('http://n.test/v1/contract/web/k/page#h') === '',
-+  );
-+  check(
-+    'a link whose only params are the node\'s gives an empty address-bar query',
-+    addressBarSearch('http://n.test/v1/contract/web/k/page?__sandbox=1') === '',
-+  );
-+  const raw = addressBarSearch(
-+    'http://n.test/p?q=a%20b&t=x~y&flag&__sandbox=1&z=1+2&_freload=1-0',
-+  );
-+  check(
-+    `the app's pairs keep their exact bytes when a reserved one is dropped (${raw})`,
-+    raw === '?q=a%20b&t=x~y&flag&z=1+2',
-+  );
-+  check(
-+    'empty pairs are dropped',
-+    addressBarSearch('http://n.test/p?&a=1&&b=2&') === '?a=1&b=2',
-+  );
-+  check(
-+    'an app param merely containing a reserved name is kept',
-+    addressBarSearch('http://n.test/p?x__sandbox=1&myauthToken=2') === '?x__sandbox=1&myauthToken=2',
-+  );
-+}
-+
- if (failures > 0) {
-   console.error(`\nshell-bridge-reload: ${failures} check(s) FAILED`);
-   process.exit(1);
-```
-
-**File**: `crates/core/tests/playwright/tests/custom-domain.spec.ts` (modified, +88/-6)
-```diff
-@@ -92,13 +92,95 @@ test("@custom-domain an in-app link shows the clean path; reload and back/forwar
-     page.frameLocator("iframe#app").locator("#page2-title"),
-   ).toBeVisible();
-   await expect(page).toHaveURL(`${APP}/page2.html`);
--  // As on the public host (shell.spec.ts, "browser Back restores the
--  // previous subpage"), Back across an in-place hop is a popstate that swaps
--  // the iframe; where the address bar lands is not part of the bridge's
--  // contract, so only the prefix is ruled out.
--  await page.evaluate(() => window.history.back());
-+  // Back across an in-place hop is a popstate that swaps the iframe; the
-+  // address bar must follow it (#6550), since on a custom domain it is the
-+  // site's visible URL.
-+  await page.goBack();
-   await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
--  await expect(page).not.toHaveURL(/\/contract\/web\//);
-+  await expect(page).toHaveURL(`${APP}/`);
-+  await page.goForward();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html`);
-+  await page.goBack();
-+  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/`);
-+});
-+
-+test("@custom-domain an in-app link with a query keeps it in the clean URL", async ({
-+  page,
-+}) => {
-+  await page.goto(`${APP}/`);
-+  const frame = await fixtureFrame(page);
-+  await frame.locator("body").evaluate((body) => {
-+    const a = document.createElement("a");
-+    a.id = "query-link";
-+    a.href = "/page2.html?room=abc&__sandbox=1&_freload=1#sec";
-+    a.textContent = "page 2 with a query";
-+    body.appendChild(a);
-+  });
-+  await frame.locator("#query-link").click();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
-+  // Back and Forward across the hop: the popstate restore compares the frame
-+  // URL with history.state.iframePath, query included.
-+  await page.goBack();
-+  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/`);
-+  await page.goForward();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
-+  await page.reload();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
-+});
-+
-+test("@custom-domain Back and Forward across two in-place hops keep the clean URL on the page shown", async ({
-+  page,
-+}) => {
-+  await page.goto(`${APP}/`);
-+  const frame = await fixtureFrame(page);
-+  await frame.locator("#same-origin-link").click();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html`);
-+  await page
-+    .frameLocator("iframe#app")
-+    .locator("body")
-+    .evaluate((body) => {
-+      const l = document.createElement("a");
-+      l.id = "to-c";
-+      l.href = "no-title.html";
-+      l.textContent = "page 3";
-+      body.appendChild(l);
-+    });
-+  await page.frameLocator("iframe#app").locator("#to-c").click();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#no-title-page"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/no-title.html`);
-+
-+  await page.goBack();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html`);
-+  await page.goBack();
-+  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/`);
-+  await page.goForward();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(`${APP}/page2.html`);
- });
- 
- test("@custom-domain a root-relative in-app link is a page of the app", async ({
-```
-
-**File**: `crates/core/tests/playwright/tests/shell.spec.ts` (modified, +205/-12)
-```diff
-@@ -758,32 +758,225 @@ test("browser Back restores the previous subpage via the popstate handler (#3839
- }) => {
-   await page.goto(shellUrl!);
-   const frame = await fixtureFrame(page);
-+  const startUrl = page.url();
- 
-   // Navigate forward to page 2 (in-place hop, pushes a history entry).
-   await frame.locator("#same-origin-link").click();
-   await expect(
-     page.frameLocator("iframe#app").locator("#page2-title"),
-   ).toBeVisible();
-   await expect(page).toHaveURL(/page2\.html/);
-+  // No assertion on history.length: Chromium updates it in the page
-+  // asynchronously, so a read right after the hop can lag (seen once: 2
-+  // before and 2 after). The Back/Forward assertions below are what fail
-+  // when a hop adds a second entry for the frame (#6550).
- 
-   // Browser Back must fire the bridge's popstate handler, which restores the
-   // iframe to the PREVIOUS subpage (index) rather than leaving it on page 2 or
--  // blanking it. Restoring iframe.src is exactly the behaviour the popstate
--  // handler owns (path_handlers.rs SHELL_BRIDGE_JS popstate listener), so we
--  // assert on the iframe content — the observable effect of that handler.
--  //
--  // We deliberately do NOT assert on the top-level address-bar URL here: the
--  // forward hop used history.pushState, so going back is a popstate event that
--  // only swaps iframe.src and never triggers a document load. Whether/when the
--  // browser's address bar reverts on a scripted history.back() is a browser
--  // history detail, not part of the bridge's contract, and asserting it is
--  // flaky under headless automation. The forward-navigate test above already
--  // pins the address-bar behaviour for the push direction.
--  await page.evaluate(() => window.history.back());
-+  // blanking it, and the address bar must show the page the iframe shows
-+  // (#6550): reloading or copying it after Back must give index, not page 2.
-+  await page.goBack();
-   await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
-   await expect(
-     page.frameLocator("iframe#app").locator("#page2-title"),
-   ).toHaveCount(0);
-+  await expect(page).toHaveURL(startUrl);
-+
-+  // Forward returns to page 2, in the iframe and in the address bar. A
-+  // restore that navigated the iframe with a new history entry would have
-+  // cut the forward entry off, so this also pins that the restore replaces.
-+  await page.goForward();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(new URL("page2.html", startUrl).href);
-+
-+  // And Back once more lands on index again, not on a stale extra entry.
-+  await page.goBack();
-+  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
-+  await expect(page).toHaveURL(startUrl);
-+});
-+
-+test("an in-place hop keeps the link's query in the address bar, without the shell's routing params (#6550)", async ({
-+  page,
-+}) => {
-+  await page.goto(shellUrl!);
-+  const frame = await fixtureFrame(page);
-+  // A same-contract link carrying an app query, plus the routing params the
-+  // node strips (`__sandbox`, `authToken`) and the shell's own recovery stamp
-+  // (`_freload`), which must not reach the address bar either.
-+  await frame.locator("body").evaluate((body) => {
-+    const a = document.createElement("a");
-+    a.id = "query-link";
-+    a.href = "page2.html?room=abc&__sandbox=1&authToken=x&_freload=1&n=2#sec";
-+    a.textContent = "page 2 with a query";
-+    body.appendChild(a);
-+  });
-+  await frame.locator("#query-link").click();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(/\/page2\.html\?room=abc&n=2#sec$/);
-+
-+  // A reload of that address bar serves the same page with the same query.
-+  await page.reload();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  await expect(page).toHaveURL(/\/page2\.html\?room=abc&n=2#sec$/);
-+  const frameSearch = await page
-+    .frameLocator("iframe#app")
-+    .locator("body")
-+    .evaluate(() => location.search);
-+  expect(frameSearch).toContain("room=abc");
-+  expect(frameSearch).toContain("n=2");
-+
-+  // Back and Forward across a hop whose entry carries a query: the popstate
-+  // restore compares the frame URL with history.state.iframePath, query
-+  // included, so this is the case that would reload the wrong page.
-+  await page.goto(shellUrl!);
-+  const frame2 = await fixtureFrame(page);
-+  const indexUrl = page.url();
-+  await frame2.locator("body").evaluate((body) => {
-+    const a = document.createElement("a");
-+    a.id = "query-link";
-+    a.href = "page2.html?room=abc&n=2#sec";
-+    a.textContent = "page 2 with a query";
-+    body.appendChild(a);
-+  });
-+  await frame2.locator("#query-link").click();
-+  await expect(
-+    page.frameLocator("iframe#app").locator("#page2-title"),
-+  ).toBeVisible();
-+  const queryUrl = new URL("page2.ht
-```
-
----
-
-### Incident Patch 3: `f9c53f03` (2026-12-03)
-**Commit Message**: perf(wasm): run wasmtime synchronously and disable JIT debug symbols (#6571)
-
-**File**: `.claude/rules/contracts.md` (modified, +1/-1)
-```diff
-@@ -327,7 +327,7 @@ Host functions (callable from WASM):
-   - Logic implementations: keep in native_api.rs as pub(super) helpers
- 
- CRITICAL — Memory pointer refresh (#3248):
--  Every func_wrap / func_wrap_async registration in wasmtime_engine.rs
-+  Every func_wrap registration in wasmtime_engine.rs
-   MUST call refresh_mem_addr_from_caller(&mut caller) BEFORE
-   delegating to native_api. WASM memory.grow can relocate linear memory,
-   invalidating the cached base pointer in MEM_ADDR. Without the refresh,
-```
-
-**File**: `Cargo.lock` (modified, +5/-85)
-```diff
-@@ -8042,18 +8042,6 @@ dependencies = [
-  "wasmparser 0.244.0",
- ]
- 
--[[package]]
--name = "wasm-metadata"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5d1880dd9a848aa68f387966256c34ad49abb4607e3cfa35720d2723d0591cd3"
--dependencies = [
-- "anyhow",
-- "indexmap 2.14.0",
-- "wasm-encoder 0.254.2",
-- "wasmparser 0.254.2",
--]
--
- [[package]]
- name = "wasm-streams"
- version = "0.4.2"
-@@ -8143,7 +8131,6 @@ dependencies = [
-  "wasmparser 0.254.2",
-  "wasmtime-environ",
-  "wasmtime-internal-cache",
-- "wasmtime-internal-component-macro",
-  "wasmtime-internal-core",
-  "wasmtime-internal-cranelift",
-  "wasmtime-internal-fiber",
-@@ -8205,21 +8192,6 @@ dependencies = [
-  "zstd",
- ]
- 
--[[package]]
--name = "wasmtime-internal-component-macro"
--version = "48.0.10"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8009a83c6e6f98392e288d5c4a45f85a71076f6ba34af70e3f23d79f2133c047"
--dependencies = [
-- "anyhow",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
-- "wasmtime-internal-component-util",
-- "wasmtime-internal-wit-bindgen",
-- "wit-parser 0.254.2",
--]
--
- [[package]]
- name = "wasmtime-internal-component-util"
- version = "48.0.10"
-@@ -8322,20 +8294,6 @@ dependencies = [
-  "syn 2.0.119",
- ]
- 
--[[package]]
--name = "wasmtime-internal-wit-bindgen"
--version = "48.0.10"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5bc8a4ec2e822054d35c7e5ec800c4a33a3d4199a682a5114ce71e6f63e0de45"
--dependencies = [
-- "anyhow",
-- "bitflags 2.11.1",
-- "heck 0.5.0",
-- "indexmap 2.14.0",
-- "wit-component 0.254.2",
-- "wit-parser 0.254.2",
--]
--
- [[package]]
- name = "wast"
- version = "263.0.0"
-@@ -9058,7 +9016,7 @@ checksum = "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
- dependencies = [
-  "anyhow",
-  "heck 0.5.0",
-- "wit-parser 0.244.0",
-+ "wit-parser",
- ]
- 
- [[package]]
-@@ -9072,9 +9030,9 @@ dependencies = [
-  "indexmap 2.14.0",
-  "prettyplease",
-  "syn 2.0.119",
-- "wasm-metadata 0.244.0",
-+ "wasm-metadata",
-  "wit-bindgen-core",
-- "wit-component 0.244.0",
-+ "wit-component",
- ]
- 
- [[package]]
-@@ -9106,28 +9064,9 @@ dependencies = [
-  "serde_derive",
-  "serde_json",
-  "wasm-encoder 0.244.0",
-- "wasm-metadata 0.244.0",
-+ "wasm-metadata",
-  "wasmparser 0.244.0",
-- "wit-parser 0.244.0",
--]
--
--[[package]]
--name = "wit-component"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c96b3cea6838dbea55173baa56991fcb087896c321b0a770db201e5a0bd3506"
--dependencies = [
-- "anyhow",
-- "bitflags 2.11.1",
-- "indexmap 2.14.0",
-- "log",
-- "serde",
-- "serde_derive",
-- "serde_json",
-- "wasm-encoder 0.254.2",
-- "wasm-metadata 0.254.2",
-- "wasmparser 0.254.2",
-- "wit-parser 0.254.2",
-+ "wit-parser",
- ]
- 
- [[package]]
-@@ -9148,25 +9087,6 @@ dependencies = [
-  "wasmparser 0.244.0",
- ]
- 
--[[package]]
--name = "wit-parser"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "22672d61bfb9df46a16b46ce38522293aee1cc4749fc84a3464ce4083b3d5fd6"
--dependencies = [
-- "anyhow",
-- "hashbrown 0.17.1",
-- "id-arena",
-- "indexmap 2.14.0",
-- "log",
-- "semver",
-- "serde",
-- "serde_derive",
-- "serde_json",
-- "unicode-ident",
-- "wasmparser 0.254.2",
--]
--
- [[package]]
- name = "writeable"
- version = "0.6.3"
-```
-
-**File**: `Cargo.toml` (modified, +9/-8)
-```diff
-@@ -124,15 +124,16 @@ tracing-subscriber = "0.3"
- console-subscriber = "0.5.0"
- 
- # WASM
--# Minimal wasmtime feature set: excludes component-model, gc (and all GC
--# collectors), threads, pooling-allocator, profiling,
--# debug/coredump/addr2line/demangle, and stack-switching (which also avoids
--# the macOS x86_64 cross-compile linker regression). Compiling these out drops
--# unused transitive crates and runtime code; `wasmtime_engine` also disables
--# `WasmFeatures::FUNCTION_REFERENCES` via `Config::wasm_features` (which is not
--# `gc`-gated) to match `compile_limits::accepted_features` bit-for-bit.
-+# Minimal wasmtime feature set: excludes async (wasmtime-fiber and its 16 MiB
-+# per-Store fiber stacks), component-model, gc (and all GC collectors), threads,
-+# pooling-allocator, profiling, debug/coredump/addr2line/demangle, and
-+# stack-switching (which also avoids the macOS x86_64 cross-compile linker
-+# regression). Compiling these out drops unused transitive crates and runtime
-+# code; `wasmtime_engine` also disables `WasmFeatures::FUNCTION_REFERENCES` via
-+# `Config::wasm_features` (which is not `gc`-gated) to match
-+# `compile_limits::accepted_features` bit-for-bit.
- wasmtime = { version = "48", default-features = false, features = [
--    "anyhow", "async", "backtrace", "cache", "cranelift",
-+    "anyhow", "backtrace", "cache", "cranelift",
-     "parallel-compilation", "runtime", "std",
- ] }
- # Lightweight WASM section parser used to reject debug-compiled contracts at
-```
-
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +5/-85)
-```diff
-@@ -6405,18 +6405,6 @@ dependencies = [
-  "wasmparser 0.244.0",
- ]
- 
--[[package]]
--name = "wasm-metadata"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5d1880dd9a848aa68f387966256c34ad49abb4607e3cfa35720d2723d0591cd3"
--dependencies = [
-- "anyhow",
-- "indexmap 2.14.0",
-- "wasm-encoder 0.254.2",
-- "wasmparser 0.254.2",
--]
--
- [[package]]
- name = "wasm-streams"
- version = "0.4.2"
-@@ -6495,7 +6483,6 @@ dependencies = [
-  "wasmparser 0.254.2",
-  "wasmtime-environ",
-  "wasmtime-internal-cache",
-- "wasmtime-internal-component-macro",
-  "wasmtime-internal-core",
-  "wasmtime-internal-cranelift",
-  "wasmtime-internal-fiber",
-@@ -6557,21 +6544,6 @@ dependencies = [
-  "zstd",
- ]
- 
--[[package]]
--name = "wasmtime-internal-component-macro"
--version = "48.0.10"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8009a83c6e6f98392e288d5c4a45f85a71076f6ba34af70e3f23d79f2133c047"
--dependencies = [
-- "anyhow",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.117",
-- "wasmtime-internal-component-util",
-- "wasmtime-internal-wit-bindgen",
-- "wit-parser 0.254.2",
--]
--
- [[package]]
- name = "wasmtime-internal-component-util"
- version = "48.0.10"
-@@ -6674,20 +6646,6 @@ dependencies = [
-  "syn 2.0.117",
- ]
- 
--[[package]]
--name = "wasmtime-internal-wit-bindgen"
--version = "48.0.10"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5bc8a4ec2e822054d35c7e5ec800c4a33a3d4199a682a5114ce71e6f63e0de45"
--dependencies = [
-- "anyhow",
-- "bitflags 2.11.0",
-- "heck 0.5.0",
-- "indexmap 2.14.0",
-- "wit-component 0.254.2",
-- "wit-parser 0.254.2",
--]
--
- [[package]]
- name = "web-sys"
- version = "0.3.95"
-@@ -7372,7 +7330,7 @@ checksum = "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
- dependencies = [
-  "anyhow",
-  "heck 0.5.0",
-- "wit-parser 0.244.0",
-+ "wit-parser",
- ]
- 
- [[package]]
-@@ -7386,9 +7344,9 @@ dependencies = [
-  "indexmap 2.14.0",
-  "prettyplease",
-  "syn 2.0.117",
-- "wasm-metadata 0.244.0",
-+ "wasm-metadata",
-  "wit-bindgen-core",
-- "wit-component 0.244.0",
-+ "wit-component",
- ]
- 
- [[package]]
-@@ -7420,28 +7378,9 @@ dependencies = [
-  "serde_derive",
-  "serde_json",
-  "wasm-encoder 0.244.0",
-- "wasm-metadata 0.244.0",
-+ "wasm-metadata",
-  "wasmparser 0.244.0",
-- "wit-parser 0.244.0",
--]
--
--[[package]]
--name = "wit-component"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c96b3cea6838dbea55173baa56991fcb087896c321b0a770db201e5a0bd3506"
--dependencies = [
-- "anyhow",
-- "bitflags 2.11.0",
-- "indexmap 2.14.0",
-- "log",
-- "serde",
-- "serde_derive",
-- "serde_json",
-- "wasm-encoder 0.254.2",
-- "wasm-metadata 0.254.2",
-- "wasmparser 0.254.2",
-- "wit-parser 0.254.2",
-+ "wit-parser",
- ]
- 
- [[package]]
-@@ -7462,25 +7401,6 @@ dependencies = [
-  "wasmparser 0.244.0",
- ]
- 
--[[package]]
--name = "wit-parser"
--version = "0.254.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "22672d61bfb9df46a16b46ce38522293aee1cc4749fc84a3464ce4083b3d5fd6"
--dependencies = [
-- "anyhow",
-- "hashbrown 0.17.0",
-- "id-arena",
-- "indexmap 2.14.0",
-- "log",
-- "semver",
-- "serde",
-- "serde_derive",
-- "serde_json",
-- "unicode-ident",
-- "wasmparser 0.254.2",
--]
--
- [[package]]
- name = "writeable"
- version = "0.6.3"
-```
-
-**File**: `crates/core/src/wasm_runtime/engine.rs` (modified, +5/-3)
-```diff
-@@ -15,8 +15,9 @@
- //!
- //! The engine provides two calling conventions, both synchronous at the trait level:
- //!
--//! - **Synchronous** (`call_3i64`): Used for delegate `process()` calls.
--//!   Wasmtime internally uses `call_async()` via a `block_on_async` helper.
-+//! - **Delegate execution** (`call_3i64`): Used for delegate `process()` calls.
-+//!   Offloads synchronous Wasmtime `TypedFunc::call` onto a blocking thread with
-+//!   the epoch deadline, wall-clock backstop, and panic capture.
- //!
- //! - **Blocking with timeout** (`call_2i64_blocking`, `call_3i64_blocking`): Offloads
- //!   WASM to a blocking thread with timeout. Used for contract operations that may
-@@ -219,7 +220,8 @@ pub(crate) trait WasmEngine: Send {
-     // Used for delegate process() calls where thread-local state is needed.
- 
-     /// Call a WASM function `name() -> ()` synchronously (no args, no return).
--    #[allow(dead_code)] // Used in tests via concrete Engine type
-+    /// Test-only: production guest entries must go through `execute_wasm_blocking`.
-+    #[cfg(test)]
-     fn call_void(&mut self, handle: &InstanceHandle, name: &str) -> Result<(), WasmError>;
- 
-     /// Call a WASM function `name(a, b, c) -> i64` synchronously.
-```
-
-**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +361/-185)
-```diff
-@@ -117,37 +117,18 @@
- //! - `test_module_drop_frees_memory` – Verifies memory is freed
- //! - `test_memory_leak_comparison` – Manual observation test
- //!
--//! # Async Support
-+//! # Synchronous Execution
- //!
--//! **CRITICAL: With `async_support(true)`, ALL function calls must use `call_async()`**
--//!
--//! We enable async support because the `create_delegate` host function is
--//! registered with `func_wrap_async`:
--//!
--//! ```rust,ignore
--//! wasmtime_config.async_support(true);
--//! ```
--//!
--//! This changes wasmtime's Store type internally. Even for synchronous operations,
--//! we must use the async calling convention:
--//!
--//! ```rust,ignore
--//! // Correct (with async_support enabled):
--//! block_on_async(func.call_async(&mut store, args))
--//!
--//! // Incorrect (will panic at runtime):
--//! func.call(&mut store, args)
--//! ```
--//!
--//! We wrap with `block_on_async()` to maintain a synchronous interface for callers.
--//!
--//! That `block_on_async` call runs inside a job passed to
-+//! Wasmtime's `async` feature (`wasmtime-fiber`) is compiled out so Stores do
-+//! not allocate 16 MiB fiber stacks or perform per-call fiber switches. All host
-+//! functions are synchronous (`Linker::func_wrap`), and guest entries use
-+//! synchronous `Linker::instantiate` and `TypedFunc::call` inside jobs passed to
- //! `execute_wasm_blocking` / `execute_wasm_blocking_within`, not on the
- //! caller's thread: every production guest entry (the typed calls through
- //! `call_typed_blocking`, the allocator export, and instance setup in
--//! `create_instance`) runs off the calling thread under the wall-clock
--//! backstop, with a host-side panic returned as an error. `call_void`, used
--//! only by tests, is the exception.
-+//! `create_instance`) runs off the calling thread under the epoch deadline and
-+//! wall-clock backstop, with a host-side panic returned as an error. `call_void`,
-+//! used only by tests, is the exception.
- 
- use std::collections::HashMap;
- use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-@@ -676,8 +657,26 @@ fn compiled_module_size(module: &Module) -> usize {
-     }
- }
- 
--/// WASM stack size in bytes (8 MiB).
--const WASM_STACK_SIZE: usize = 8 * 1024 * 1024;
-+/// WASM native call stack limit in bytes (512 KiB, matching wasmtime's default).
-+///
-+/// With synchronous execution (`async` / `wasmtime-fiber` compiled out), guest
-+/// code runs directly on the Tokio `spawn_blocking` OS thread stack (typically
-+/// 2 MiB on Linux/macOS/Windows). Keeping `max_wasm_stack` at 512 KiB leaves
-+/// at least 1.5 MiB headroom for host functions and Rust frames so infinitely
-+/// recursive untrusted WASM hits Wasmtime's software stack check and produces a
-+/// catchable `Trap::StackOverflow` instead of overflowing the OS guard page and
-+/// aborting the node. WASM linear memory (heap/LLVM shadow stack) is bounded
-+/// separately by `DEFAULT_MAX_MEMORY_PAGES` (256 MiB).
-+const WASM_STACK_SIZE: usize = 512 * 1024;
-+
-+/// Minimum OS stack size (2 MiB) for dedicated synchronous WASM execution
-+/// threads, leaving at least 1.5 MiB headroom above `WASM_STACK_SIZE` for host
-+/// functions and Rust frames.
-+const WASM_EXEC_THREAD_STACK_SIZE: usize = 2 * 1024 * 1024;
-+const _: () = assert!(
-+    WASM_STACK_SIZE * 4 <= WASM_EXEC_THREAD_STACK_SIZE,
-+    "WASM_STACK_SIZE must leave at least 3x OS stack headroom on WASM execution threads"
-+);
- 
- /// Refresh the Store after this many cumulative instance creations.
+-/// Packet-delivery decision consulted by every `SimulationSocket` (via the
+-/// per-network delivery callback installed by `run_controlled_simulation` and
+-/// `run_simulation_direct`) so an injected node crash or partition actually
+-/// drops packets instead of being a silent no-op.
++/// Packet-delivery decision consulted by every `SimulationSocket` of a
++/// `SimNetwork`. `SimNetwork::new` installs it for the network
++/// (`init_default_fault_injection`), so every runner and every manual start
++/// path applies the network's faults (#6496).
  ///
-@@ -2191,6 +2190,7 @@ impl WasmEngine for WasmtimeEngine {
-         )
-     }
- 
-+    #[cfg(test)]
-     fn call_void(&mut self, handle: &InstanceHandle, name: &str) -> Result<(), WasmError> {
-         let enabled_metering = self.enabled_metering;
-         let epoch_ticks = self.epoch_deadline_ticks;
-@@ -2206,8 +2206,7 @@ impl WasmEngine for WasmtimeEngine {
-             .get_typed_func::<(), ()>(&mut *store, name)
-             .map_err(|e| WasmError::Export(e.to_string()))?;
-         let _epoch_guard = arm_epoch_deadline(store, epoch_ticks, Some(handle.id));
--        // Use call_async because async_support(true) is enabled in the engine Config
--        block_on_async(func.call_async(&mut *store, ()))
-+        func.call(&mut *store, ())
-             .map_err(|e| classify_runtime_error(enabled_metering, store, e))
-     }
- 
-@@ -2356,9 +2355,9 @@ impl WasmtimeEngine {
-     /// (#4864) it does not fire at all.
-     ///
-     /// **Every entry point routes through here rather than hand-rolling a copy.**
--    /// Delegate execution reaching `block_on_async` directly on the calling
--    /// thread, with none of the three safeguards, is precisely the drift a fifth
--    /// near-copy would reproduce (#5480), so
-+    /// Before #5480, delegate execution ran inline directly on the calling
-+    /// thread, with none of the three safeguards, which is precisely the drift
-+    /// a fifth near-copy would reproduce, so
-     /// `blocking_paths_arm_epoch_inside_the_closure` pins that every entry point
-     /// delegates here
+-/// Per-network: it looks up the fault injector for the socket's own network and,
+-/// only if that network opted in (`enforce_fault_drops`), DROPS any packet whose
+-/// source or destination is a crashed node (counted in
+-/// `stats.messages_dropped_crash`) or that is blocked by an active partition
+-/// (counted in `stats.messages_dropped_partition`). Every other packet (and
+-/// every network that did not opt in) is delivered unchanged, so installing this
+-/// callback cannot alter fault behavior for any path that did not opt in.
+-/// See #4642 piece F (scripted crashes) and #4694 (direct-runner churn).
++/// It looks up the network's CURRENT fault injector on every datagram, so a
++/// config set with `with_fault_injection` after `SimNetwork::new` applies. It
++/// DROPS a packet whose source or destination is a crashed node (counted in
++/// `stats.messages_dropped_crash`), one blocked by an active partition
++/// (`stats.messages_dropped_partition`), or one lost to `message_loss_rate`
++/// (`stats.messages_dropped_loss`). The loss draw uses the injector's own
++/// seeded RNG and is made only when the rate is above zero, so a network with
++/// no loss configured keeps its exact trajectory. A packet that passes every
++/// drop rule (including the QUIC rules below) is delayed by a latency drawn
++/// from `latency_range` (counted in `stats.messages_queued` and
++/// `stats.total_latency_nanos`), drawn from the same RNG and only when a
++/// range is set. Nothing here may panic: it runs with the injector lock held,
++/// and a panic would poison it for every later datagram. Every packet it sees is counted in
++/// `stats.messages_sent`. See #4642 piece F, #4694 and #6496.
+ ///
+-/// Independently of `enforce_fault_drops`, it drops a QUIC-class datagram a
+-/// `QuicDatagramDrop` rule matches (counted in
+-/// `stats.messages_dropped_quic_datagram`): a rule is only there because a
+-/// test added one (`SimNetwork::drop_quic_datagrams_between`).
++/// It also drops a QUIC-class datagram a `QuicDatagramDrop` rule matches
++/// (counted in `stats.messages_dropped_quic_datagram`): a rule is only there
++/// because a test added one (`SimNetwork::drop_quic_datagrams_between`).
+ #[cfg(any(test, feature = "testing"))]
+ fn fault_injection_delivery_decision(
+     network_name: &str,
+@@ -518,14 +523,15 @@ fn fault_injection_delivery_decision(
+     use crate::transport::in_memory_socket::PacketDeliveryDecision;
+     if let Some(injector) = crate::node::network_bridge::get_fault_injector(network_name) {
+         let mut inj = injector.lock().unwrap();
+-        if inj.enforce_fault_drops {
+-            if inj.config.is_crashed(&from) || inj.config.is_crashed(&to) {
+-                inj.stats.messages_dropped_crash += 1;
+-                return PacketDeliveryDecision::Drop;
+-            }
+-            // Partitions are time-scoped (start/heal), so use this network's
+-            // VirtualTime as the current time; without VirtualTime a partition
+-            // cannot be evaluated deterministically, so treat it as inactive.
++        inj.stats.messages_sent += 1;
++        if inj.config.is_crashed(&from) || inj.config.is_crashed(&to) {
++            inj.stats.messages_dropped_crash += 1;
++            return PacketDeliveryDecision::Drop;
++        }
++        // Partitions are time-scoped (start/heal), so use this network's
++        // VirtualTime as the current time; without VirtualTime a partition
++        // cannot be evaluated deterministically, so treat it as inactive.
++        {
+             use crate::simulation::TimeSource;
+             if let Some(now) = inj.virtual_time.as_ref().map(|vt| vt.now_nanos()) {
+                 if inj.config.is_partitioned(&from, &to, now) {
+@@ -534,6 +540,11 @@ fn fault_injection_delivery_decision(
+                 }
+             }
+         }
++        // `should_drop_message` draws only when the rate is above zero.
++        if inj.config.should_drop_message(&inj.rng) {
++            inj.stats.messages_dropped_loss += 1;
++            return PacketDeliveryDecision::Drop;
++        }
+         if !inj.config.quic_datagram_drops.is_empty() || !inj.quic_datagram_cuts.is_empty() {
+             use crate::simulation::TimeSource;
+             // `drop_quic_datagrams_between` and `with_fault_injection` give
+@@ -566,18 +577,38 @@ fn fault_injection_delivery_decision(
+                 }
+         
 ```
 
-**File**: `docs/architecture/contracts/README.md` (modified, +4/-21)
+**File**: `crates/core/src/simulation/fault.rs` (modified, +159/-13)
 ```diff
-@@ -334,30 +334,13 @@ state directly were removed in #5637: they bypassed the executor's state-store
- chokepoints, so their side effects had to be copied by hand, and two copies
- were missed in production (#4683, #5479).
+@@ -152,13 +152,19 @@ impl QuicDatagramCut {
+ pub struct FaultConfig {
+     /// Probability of dropping a message (0.0 to 1.0)
+     pub message_loss_rate: f64,
+-    /// Range of latency to add to message delivery
++    /// Range of latency to add to message delivery. An empty or inverted
++    /// range (`end <= start`) means a fixed latency of `start`.
+     pub latency_range: Option<Range<Duration>>,
+     /// Active network partitions
+     pub partitions: Vec<Partition>,
+     /// Set of crashed nodes (no messages sent or received)
+     pub crashed_nodes: HashSet<SocketAddr>,
+-    /// Probability of a node crashing per time step
++    /// Probability of a node crashing per time step.
++    ///
++    /// No simulation runner applies this rate: nothing calls
++    /// [`FaultConfig::maybe_crash_node`] on a schedule. Crash nodes explicitly
++    /// (`crash_node`, `SimOperation::CrashNode`) or use the direct runner's
++    /// `ChurnConfig` instead.
+     pub node_crash_rate: f64,
+     /// Rules that drop QUIC-class datagrams between a pair of peers.
+     pub quic_datagram_drops: Vec<QuicDatagramDrop>,
+@@ -189,8 +195,22 @@ impl FaultConfig {
+     }
  
--## Async Execution
-+## Synchronous Execution
+     /// Returns true if a message should be dropped.
++    ///
++    /// Draws from `rng` only when the rate is above zero. A rate set directly
++    /// on the field outside `[0, 1]` is clamped and NaN reads as 0, so this
++    /// cannot panic on the datagram path.
+     pub fn should_drop_message(&self, rng: &SimulationRng) -> bool {
+-        self.message_loss_rate > 0.0 && rng.gen_bool(self.message_loss_rate)
++        let rate = self.effective_loss_rate();
++        rate > 0.0 && rng.gen_bool(rate)
++    }
++
++    /// `message_loss_rate` clamped to `[0, 1]`, with NaN read as 0.
++    fn effective_loss_rate(&self) -> f64 {
++        if self.message_loss_rate.is_nan() {
++            0.0
++        } else {
++            self.message_loss_rate.clamp(0.0, 1.0)
++        }
+     }
  
--### Wasmtime Async Support
-+### Wasmtime Synchronous Configuration
+     /// Returns true if a message should be dropped, using thread-local RNG.
+@@ -199,16 +219,25 @@ impl FaultConfig {
+     /// have access to the simulation's deterministic RNG.
+     /// Note: Uses GlobalRng which is deterministic when a seed is set.
+     pub fn should_drop_message_random(&self) -> bool {
+-        self.message_loss_rate > 0.0 && GlobalRng::random_bool(self.message_loss_rate)
++        let rate = self.effective_loss_rate();
++        rate > 0.0 && GlobalRng::random_bool(rate)
+     }
  
--**Configuration:**
--```rust
--wasmtime_config.async_support(true);  // Required by `func_wrap_async` host functions
--```
+     /// Generates a latency duration for a message.
+     ///
+-    /// Returns None if no latency range is configured.
++    /// Returns None if no latency range is configured. A range at most 1 ns
++    /// wide (what `fixed_latency` stores), empty or inverted returns its
++    /// `start` without drawing: a draw could only give `start`, and skipping
++    /// it keeps a fixed latency from shifting the loss draws that share the
++    /// RNG. A range set directly on the field cannot panic either.
+     pub fn generate_latency(&self, rng: &SimulationRng) -> Option<Duration> {
+-        self.latency_range
+-            .as_ref()
+-            .map(|range| rng.gen_duration(range.clone()))
++        self.latency_range.as_ref().map(|range| {
++            if range.end.saturating_sub(range.start) <= Duration::from_nanos(1) {
++                range.start
++            } else {
++                rng.gen_duration(range.clone())
++            }
++        })
+     }
+ 
+     /// Returns the base latency (minimum of range) or zero.
+@@ -321,20 +350,31 @@ impl FaultConfigBuilder {
+ 
+     /// Sets the message loss rate (0.0 to 1.0).
+     pub fn message_loss_rate(mut self, rate: f64) -> Self {
+-        self.config.message_loss_rate = rate.clamp(0.0, 1.0);
++        self.config.message_loss_rate = if rate.is_nan() {
++            0.0
++        } else {
++            rate.clamp(0.0, 1.0)
++        };
+         self
+     }
+ 
+     /// Sets the latency range for message delivery.
+-    pub fn latency_range(mut self, range: Range<Duration>) -> Self {
+-        self.config.latency_range = Some(range);
+-        self
++    ///
++    /// An empty or inverted range (`end <= start`) is treated as a fixed
++    /// latency of `start` (see [`Self::fixed_latency`]).
++    pub fn latency_range(self, range: Range<Duration>) -> Self {
++        if range.end <= range.start {
++            return self.fixed_latency(range.start);
++        }
++        let mut builder = self;
++        builder.config.latency_range = Some(range);
++        builder
+     }
+ 
+     /// Sets fixed latency for message delivery.
+     pub fn fixed_latency(mut self, latency: Duration) -> Self {
+         let epsilon = Duration::from_nanos(1);
+-        self.config.latency_range = Some(latency..latency + epsilon);
++        self.config.latency_range = Some(latency..latency.saturating_add(epsilon));
+         self
+     }
+ 
+@@ -492,6 +532,112 @@ mod tests {
+         }
+     }
+ 
++    /// An empty range (`min == max`, as `fdev --latency-min 50 --latency-max 50`
++    /// builds) used to reach `random_range(start..start)` a
+```
+
+**File**: `crates/core/src/simulation/rng.rs` (modified, +25/-2)
+```diff
+@@ -69,9 +69,16 @@ impl SimulationRng {
+     }
+ 
+     /// Generates a random Duration within the given range.
++    ///
++    /// Bounds past `u64::MAX` nanoseconds saturate to it. An empty range
++    /// (also after saturating) returns its start without drawing, so this
++    /// never panics.
+     pub fn gen_duration(&self, range: std::ops::Range<Duration>) -> Duration {
+-        let start_nanos = range.start.as_nanos() as u64;
+-        let end_nanos = range.end.as_nanos() as u64;
++        let start_nanos = u64::try_from(range.start.as_nanos()).unwrap_or(u64::MAX);
++        let end_nanos = u64::try_from(range.end.as_nanos()).unwrap_or(u64::MAX);
++        if end_nanos <= start_nanos {
++            return Duration::from_nanos(start_nanos);
++        }
+         let nanos = self
+             .inner
+             .lock()
+@@ -145,6 +152,22 @@ impl std::fmt::Debug for SimulationRng {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn gen_duration_saturates_bounds_past_u64_nanos() {
++        let rng = SimulationRng::new(1);
++        let max = Duration::from_nanos(u64::MAX);
++        // Both bounds saturate to the same value: an empty range, no panic.
++        assert_eq!(rng.gen_duration(Duration::MAX / 2..Duration::MAX), max);
++        // Only the end saturates: still drawn, inside the saturated range.
++        let start = max - Duration::from_secs(1);
++        let d = rng.gen_duration(start..Duration::MAX);
++        assert!(d >= start && d < max, "{d:?}");
++        assert_eq!(
++            rng.gen_duration(Duration::from_millis(5)..Duration::from_millis(5)),
++            Duration::from_millis(5)
++        );
++    }
++
+     #[test]
+     fn test_determinism_same_seed() {
+         let rng1 = SimulationRng::new(42);
+```
+
+**File**: `crates/core/src/transport/in_memory_socket.rs` (modified, +10/-3)
+```diff
+@@ -1183,9 +1183,16 @@ impl<T: TimeSource> InMemorySocket<T> {
+         match check_packet_delivery(&self.network_name, self.addr, fault_target, buf) {
+             PacketDeliveryDecision::Drop => Ok(buf.len()),
+             PacketDeliveryDecision::DelayedDelivery(delay) => {
+-                // For blocking context, just sleep and deliver
+-                // Note: For VirtualTime, this uses wall-clock sleep; consider using
+-                // blocking simulation methods if deterministic tests require it.
++                // A wall-clock sleep, even on VirtualTime. No simulated node
++                // reaches it: `Socket::send_to_blocking` has no caller outside
++                // test code (every other hit forwards it, e.g. `DemuxSocket`),
++                // and the QUIC endpoint sends through `try_send_to`
++                // (`quic/socket.rs`, `quic.rs`), which takes `send_now`'s
++                // scheduled delivery. `latency_is_applied_on_run_simulation_direct`
++                // runs a simulation with a fixed 4 h latency in seconds, which a
++                // datagram sleeping here would hang. A new production caller of
++                // `send_to_blocking` must schedule delivery as `send_now` does
++                // (#6496).
+                 std::thread::sleep(delay);
+                 deliver_packet_to_network(&self.network_name, target, data, from);
+                 Ok(buf.len())
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +4/-3)
+```diff
+@@ -8684,9 +8684,10 @@ fn test_direct_runner_churn() {
+ /// Regression test for #4694: direct-runner `ChurnConfig` crashes must actually
+ /// DROP packets, not merely set fault config.
+ ///
+-/// Before the fix, `run_simulation_direct` never installed the
+-/// packet-delivery callback and never set `enforce_fault_drops`, so the chaos
+-/// driver's `crash_node()` calls were inert: a "crashed" node kept exchanging
++/// Before #4694, `run_simulation_direct` never installed the packet-delivery
++/// callback that applies crashes (it was then opt-in per runner; since #6496
++/// `SimNetwork::new` installs it for every runner), so the chaos driver's
++/// `crash_node()` calls were inert: a "crashed" node kept exchanging
+ /// packets. Any near-K churn / partition validation on the direct runner was
+ /// therefore false-green — it asserted recovery from a fault that never
+ /// happened. This blocked trusting the demand-driven-hosting release-2 gate
+```
+
+**File**: `crates/core/tests/simulation_smoke.rs` (modified, +79/-15)
+```diff
+@@ -530,6 +530,19 @@ async fn test_fault_injection_bridge() {
+         lossy_report.anomalies.len()
+     );
+ 
++    // Read the injector's counters BEFORE clearing: `clear_fault_injection`
++    // replaces the injector and its stats. The loss must have been applied,
++    // not merely configured (#6496).
++    let lossy_stats = freenet::dev_tool::get_fault_injector("fault-bridge-lossy")
++        .expect("the lossy network has a fault injector")
++        .lock()
++        .unwrap()
++        .stats
++        .clone();
++    assert!(
++        lossy_stats.messages_dropped_loss > 0,
++        "50% loss must drop datagrams on the manual start path: {lossy_stats:?}"
++    );
+     sim_lossy.clear_fault_injection();
+ 
+     tracing::info!("Lossy run (50% loss) completed: {} events", lossy_total);
+@@ -569,27 +582,61 @@ async fn test_partition_injection_bridge() {
+     let pre_total: usize = pre_partition.values().sum();
+     tracing::info!("Pre-partition: {} events", pre_total);
+ 
+-    // Get actual node addresses from the simulation
++    // Cut the gateway off from both nodes, chosen by label so the split is
++    // the same in every process (`all_node_addresses` is a HashMap, whose
++    // order is not). Each node joined through the gateway and they have no
++    // link to each other, so the gateway's traffic crosses the cut whichever
++    // node it goes to.
+     let all_addrs = sim.all_node_addresses();
+-    assert!(
+-        all_addrs.len() >= 2,
+-        "Need at least 2 nodes for partition test"
+-    );
 -
--**Implication:**
--With `async_support(true)`, **all** function calls must use `call_async()`:
+-    // Create a partition using real addresses
+-    let addrs: Vec<_> = all_addrs.values().copied().collect();
+-    let mid = addrs.len() / 2;
 -
--```rust
--// Correct (with async_support enabled):
--block_on_async(func.call_async(&mut store, args))
+-    let side_a: HashSet<_> = addrs[..mid].iter().copied().collect();
+-    let side_b: HashSet<_> = addrs[mid..].iter().copied().collect();
++    let gateway = freenet::dev_tool::NodeLabel::gateway("partition-test", 0);
++    let side_a: HashSet<_> = [all_addrs[&gateway]].into();
++    let side_b: HashSet<_> = all_addrs
++        .iter()
++        .filter(|(label, _)| **label != gateway)
++        .map(|(_, addr)| *addr)
++        .collect();
++    assert_eq!(side_b.len(), 2, "test setup: two nodes beside the gateway");
+ 
+     let partition = Partition::new(side_a, side_b).permanent(0);
+     let fault_config = FaultConfig::builder().partition(partition).build();
+     sim.with_fault_injection(fault_config);
+ 
+-    // Let tokio tasks run during partition
+-    let_network_run(&mut sim, Duration::from_secs(2)).await;
 -
--// Incorrect (will panic):
--func.call(&mut store, args)
--```
-+Wasmtime's `async` feature (`wasmtime-fiber`) is compiled out so Stores do not allocate 16 MiB fiber stacks or perform per-call fiber switches. All host functions use synchronous `Linker::func_wrap`, and guest entries use synchronous `Linker::instantiate` and `TypedFunc::call` directly inside `execute_wasm_blocking` / `execute_wasm_blocking_within`.
++    // Run until the partition has dropped a datagram, bounded by REAL time.
++    // Once formed, this network is silent on VirtualTime: the transport
++    // sends no keepalive (`VirtualTime::supports_keepalive`), and this
++    // manual path has no way to trigger a chosen operation (the event
++    // generator's operations are random). The first datagram after the
++    // handshakes is the gateway's connection-maintenance tick, a
++    // ConnectRequest routed through a node (measured at 15.4 s and 15.7 s
++    // of virtual time on a loaded machine). That task runs on tokio's clock,
++    // which this test does not pause, so it is bounded in real time, not
++    // virtual: it starts 2 s after the node, and its next tick follows
++    // within 6 s (5 s +-20%) below `min_connections` or 60 s at or above
++    // it. 90 s of real time covers the first two ticks either way, however
++    // fast virtual time runs. The partition was installed after start, by
++    // replacing the injector; it must drop datagrams across the cut, not
++    // merely be recorded (#6496). Read before clearing, which resets the
++    // counters.
++    let read_stats = || {
++        freenet::dev_tool::get_fault_injector("partition-test")
++            .expect("the network has a fault injector")
++            .lock()
++            .unwrap()
++            .stats
++            .clone()
++    };
++    let real_start = std::time::Instant::now();
++    let limit = Duration::from_secs(90);
++    while read_stats().messages_dropped_partition == 0 && real_start.elapsed() < limit {
++        let_network_run(&mut sim, Duration::from_secs(1)).await;
++    }
++    let ran = real_start.elapsed();
++    let stats = read_stats();
++    assert!(
++        stats.messages_dropped_partition > 0,
++        "the partition must drop datagrams between its sides within {ran:?} of real \
++         time: {stats:?}"
++    );
+     sim.clear_fault_injection();
  
--**Why:**
--- Wasmtime's async support changes the Store type internally
--- Even for synchronous operations, must use async calling convention
--- We wrap with `block_on_async()` to maintain synchronous interface
-+`WASM_STACK_SIZE` is set to `512 KiB` (Wasmtime's default), preserving at least `1.5 MiB` of native OS stack headroom on `2 MiB` `spawn_blocking` / `wasm-exec` threads so recursive untrusted WASM hits Wasmtime's software stack check (`Trap::StackOverflow`) instead of the OS guard page.
+     tracing::info!("Partition injection bridge test passed");
+@@ -638,6 +685,23 @@ async fn test_latency_injection() {
  
- ### Blocking Execution
+     let slow_events = sim_slow.get_event_counts().await;
+     let slow_total: usize = slow_events.values().sum();
++    // The latency must have been applied to datagrams, not merely configured
++    // (#6496). Read before clearing, which resets the counters.
++    let slow_stats = freenet::dev_tool::get_fault_injector("latency-injected")
++        .expect("the network has a fault injector")
++        .lock()
++        .unwrap()
++        .stats
++        .clone();
++    asse
+```
+
+**File**: `crates/fdev/src/testing.rs` (modified, +62/-8)
+```diff
+@@ -168,9 +168,14 @@ impl TestConfig {
+     }
  
+     /// Builds a FaultConfig from the CLI options.
+-    fn build_fault_config(&self) -> Option<FaultConfig> {
++    ///
++    /// # Errors
++    ///
++    /// Returns an error when `--latency-min` is greater than `--latency-max`.
++    /// `min == max` is a fixed latency.
++    fn build_fault_config(&self) -> anyhow::Result<Option<FaultConfig>> {
+         if !self.has_fault_injection() {
+-            return None;
++            return Ok(None);
+         }
+ 
+         let mut builder = FaultConfig::builder();
+@@ -181,6 +186,13 @@ impl TestConfig {
+ 
+         // Handle latency range
+         match (self.latency_min, self.latency_max) {
++            (Some(min), Some(max)) if min > max => {
++                anyhow::bail!(
++                    "--latency-min ({min} ms) must not be greater than --latency-max ({max} ms)"
++                );
++            }
++            // min == max is an empty range, which the builder turns into a
++            // fixed latency.
+             (Some(min), Some(max)) => {
+                 builder =
+                     builder.latency_range(Duration::from_millis(min)..Duration::from_millis(max));
+@@ -190,13 +202,13 @@ impl TestConfig {
+                 builder = builder.fixed_latency(Duration::from_millis(min));
+             }
+             (None, Some(max)) => {
+-                // Range from 0 to max
++                // Range from 0 to max (`--latency-max 0` is a fixed zero latency)
+                 builder = builder.latency_range(Duration::ZERO..Duration::from_millis(max));
+             }
+             (None, None) => {}
+         }
+ 
+-        Some(builder.build())
++        Ok(Some(builder.build()))
+     }
+ }
+ 
+@@ -282,6 +294,8 @@ async fn config_sim_network(base_config: &TestConfig) -> anyhow::Result<SimNetwo
+         .cloned()
+         .unwrap_or_else(randomize_test_name);
+     let seed = base_config.seed.unwrap_or(SimNetwork::DEFAULT_SEED);
++    // Validated before the network is built, so a bad argument costs nothing.
++    let fault_config = base_config.build_fault_config()?;
+     let mut sim = SimNetwork::new(
+         name,
+         base_config.gateways,
+@@ -298,7 +312,7 @@ async fn config_sim_network(base_config: &TestConfig) -> anyhow::Result<SimNetwo
+     }
+ 
+     // Apply fault injection if configured
+-    if let Some(fault_config) = base_config.build_fault_config() {
++    if let Some(fault_config) = fault_config {
+         tracing::info!(
+             "Enabling fault injection: loss={:?}, latency={:?}",
+             base_config.message_loss,
+@@ -390,7 +404,7 @@ mod tests {
+             churn_tick_ms: 5000,
+             command: TestMode::SingleProcess,
+         };
+-        assert!(config.build_fault_config().is_none());
++        assert!(config.build_fault_config().unwrap().is_none());
+         assert!(!config.has_fault_injection());
+ 
+         // With message loss
+@@ -399,7 +413,7 @@ mod tests {
+             ..config.clone()
+         };
+         assert!(config_with_loss.has_fault_injection());
+-        let fault_config = config_with_loss.build_fault_config().unwrap();
++        let fault_config = config_with_loss.build_fault_config().unwrap().unwrap();
+         assert!(fault_config.message_loss_rate > 0.0);
+ 
+         // With latency range
+@@ -409,6 +423,46 @@ mod tests {
+             ..config
+         };
+         assert!(config_with_latency.has_fault_injection());
+-        assert!(config_with_latency.build_fault_config().is_some());
++        assert!(config_with_latency.build_fault_config().unwrap().is_some());
++
++        // min == max is a fixed latency, not an empty range that panics on
++        // the first datagram.
++        let config_fixed = TestConfig {
++            latency_min: Some(50),
++            latency_max: Some(50),
++            ..config_with_latency.clone()
++        };
++        let fixed = config_fixed.build_fault_config().unwrap().unwrap();
++        assert_eq!(
++            fixed.latency_range,
++            Some(Duration::from_millis(50)..Duration::from_nanos(50_000_001)),
++            "min == max must store the fixed-latency range"
++        );
++        let rng = freenet::simulation::SimulationRng::new(1);
++        assert_eq!(
++            fixed.generate_latency(&rng),
++            Some(Duration::from_millis(50))
++        );
++
++        // --latency-max 0 alone is a fixed zero latency.
++        let config_zero = TestConfig {
++            latency_min: None,
++            latency_max: Some(0),
++            ..config_with_latency.clone()
++        };
++        let zero = config_zero.build_fault_config().unwrap().unwrap();
++        assert_eq!(zero.generate_latency(&rng), Some(Duration::ZERO));
++
++        // min > max is rejected with a clear error.
++        let config_inverted = TestConfig {
++            latency_min: Some(80),
++            latency_max: Some(20),
++            ..config_with_latency
++        };
++        let err = config_inverted.build_fault_config().unwrap_err();
++        assert!(
++            err.to_string().cont
+```
+
+---
+
+### Incident Patch 2: `a7ec1c9b` (2026-12-04)
+**Commit Message**: fix: let paced multi-MB contracts heal without being quarantined (#6591)
+
+**File**: `crates/core/src/node.rs` (modified, +65/-0)
+```diff
+@@ -13840,7 +13840,26 @@ mod tests {
+             /// Every `SyncStateToPeer` heal emitted so far, as
+             /// (contract, target). This is the observable the "PRESERVE THE
+             /// HEAL" property is asserted on.
++            /// Drain the heals emitted so far, and deliver each one: this
++            /// harness has no broadcast queue, so it stands in for the queue
++            /// handing the leg to the peer, which is what lets the next
++            /// comparison judge the repair (#6574). Use
++            /// [`Self::drain_heals_undelivered`] for a heal still queued.
+             fn drain_heals(&mut self) -> Vec<(ContractKey, SocketAddr)> {
++                let out = self.drain_heals_undelivered();
++                for (key, target) in &out {
++                    if let Some(pk) = get_peer_key_from_addr(&self.op_manager, *target) {
++                        self.op_manager
++                            .interest_manager
++                            .record_state_delivered(key, &pk);
++                    }
++                }
++                out
++            }
++
++            /// Drain the heals emitted so far WITHOUT delivering them, as when
++            /// the broadcast queue is still holding the legs (budget pacing).
++            fn drain_heals_undelivered(&mut self) -> Vec<(ContractKey, SocketAddr)> {
+                 let mut out = Vec::new();
+                 while let Ok(ev) = self.notifications.notifications_receiver.try_recv() {
+                     if let Either::Right(NodeEvent::SyncStateToPeer { key, target, .. }) = ev {
+@@ -18364,6 +18383,52 @@ mod tests {
+                 h.drain_heals()
+             }
+ 
++            /// #6574, through the real `Summaries` handler: a peer stays stale
++            /// because our heals never left the broadcast queue (the per-contract
++            /// byte budget was pacing a multi-MB contract). Every heartbeat must
++            /// keep emitting the heal, and none may count as futile. Before the
++            /// fix the edge was quarantined at `QUARANTINE_THRESHOLD` rounds,
++            /// as the issue's node logged 25 minutes in.
++            #[tokio::test]
++            async fn heals_still_queued_never_quarantine_the_edge() {
++                let ours = vec![5u8; 128];
++                let theirs = vec![6u8; 128];
++                let mut h = build_harness("futile-undelivered", 17140, ours).await;
++                let (peer, key) = (h.new_peer, h.key);
++                let hash = contract_hash(&key);
++
++                for round in 0..QUARANTINE_THRESHOLD * 3 {
++                    handle_interest_sync_message(
++                        &h.op_manager,
++                        peer,
++                        InterestMessage::Summaries {
++                            emitter: crate::message::SummariesEmitter::Other,
++                            entries: vec![SummaryEntry {
++                                hash,
++                                summary_bytes: Some(theirs.clone()),
++                            }],
++                        },
++                    )
++                    .await;
++                    let heals = h.drain_heals_undelivered();
++                    assert_eq!(
++                        heals,
++                        vec![(key, peer)],
++                        "round {round}: a stale edge whose heals were never \
++                         delivered must keep getting heals"
++                    );
++                }
++
++                let snap = h.op_manager.interest_manager.futile_repair_snapshot();
++                assert_eq!(snap.futile, 0, "no heal reached the peer: {snap:?}");
++                assert_eq!(snap.would_quarantine, 0, "{snap:?}");
++                assert_eq!(snap.quarantine_suppressed, 0, "{snap:?}");
++                assert!(
++                    snap.outcomes_undelivered > 0,
++                    "the deferred judgements must be counted: {snap:?}"
++                );
++            }
++
+             /// THE test for this feature. Two peers, the SAME number of
+             /// repairs emitted to each. The only difference is what the next
+             /// summary exchange said: one peer stays diverged forever (the
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +188/-24)
+```diff
+@@ -53,9 +53,21 @@ use crate::util::time_source::DynTimeSource;
+ /// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
+ pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
+ 
+-/// Default per-contract burst capacity: 2 MiB. Absorbs normal interactive
+-/// spikes and full-state syncs for medium contracts with zero added delay.
+-pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 2.0 * 1024.0 * 1024.0;
++/// Default per-contract burst capacity: 64 MiB, about 11 full-state legs of a
++/// 5.5 MB web container.
++///
++/// Web containers always send full state (a delta is impractical for them),
++/// so one republish costs `state_size` per co-host. With the former 2 MiB
++/// burst a single 5.5 MB republish could reach one co-host per ~23 minutes
++/// per node, serially, so an update took hours to spread (#6574). 64 MiB lets
++/// an occasional republish reach every co-host immediately. The sustained
++/// rate is unchanged, so a contract republishing continuously is still paced
++/// to [`DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC`]: a full refill takes about
++/// 4.5 hours. The one-shot exposure grows from 2 MiB to 64 MiB per contract
++/// per node (plus one leg, which could already be up to `MAX_STATE_SIZE`).
++/// This is the burst of a node WITHOUT an upload cap; a capped node's burst
++/// is sized from its uplink instead (see `BURST_UPLINK_SECONDS`).
++pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 64.0 * 1024.0 * 1024.0;
+ 
+ /// Maximum share of a node's configured upload cap (#6375 / #6465) that any
+ /// single contract's sustained broadcast budget may claim.
+@@ -65,10 +77,23 @@ pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
+ /// cap can never divide by zero or freeze convergence.
+ pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
+ 
+-/// Ratio of burst capacity (in seconds of sustained rate) when scaling burst
+-/// down proportionally with a lower node upload cap: 512s * 4 KiB/s = 2 MiB.
++/// Ratio of burst capacity (in seconds of sustained rate) on a node with no
++/// upload cap: 16384s * 4 KiB/s = 64 MiB.
+ const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
+ 
++/// On a node with an upload cap, one contract's burst may use at most this
++/// many seconds of the node's WHOLE uplink, or the pre-#6574 burst
++/// (`LEGACY_BURST_SECONDS` of the per-contract rate) if that is larger: at a
++/// 20 KiB/s cap that floor is 2 MiB, about 102 s. Without it the 64 MiB burst would
++/// occupy a 20 KiB/s uplink for about 55 minutes, because the per-contract
++/// rate saturates at its 4 KiB/s default for any cap above 20 KiB/s.
++const BURST_UPLINK_SECONDS: f64 = 100.0;
++
++/// Floor for a capped node's burst, in seconds of its per-contract rate: the
++/// pre-#6574 scaling (2 MiB at 4 KiB/s), so no capped node gets a smaller
++/// burst than it had before.
++const LEGACY_BURST_SECONDS: f64 = 512.0;
++
+ /// Hard ceiling on negative token debt per contract (50 MiB, matching
+ /// `MAX_STATE_SIZE`). Prevents unbounded debt accumulation while still letting
+ /// any valid single state send once its bucket reaches zero.
+@@ -322,18 +347,26 @@ impl BroadcastBudget {
+     /// Effective `(rate_bps, burst_bytes)` given the node's current live
+     /// upload cap. Lock-free (`AtomicUsize::load`).
+     pub(crate) fn effective_limits(&self) -> (f64, f64) {
+-        let rate = match self
++        let cap = self
+             .global_bandwidth
+             .get()
+-            .and_then(|mgr| mgr.effective_total_limit())
+-        {
+-            Some(cap_bps) => (cap_bps as f64 * NODE_CAP_SINGLE_CONTRACT_SHARE)
+-                .min(self.default_rate_bps)
+-                .max(MIN_CONTRACT_BUDGET_BYTES_PER_SEC),
+-            None => self.default_rate_bps,
++            .and_then(|mgr| mgr.effective_total_limit());
++        let (rate, burst) = match cap {
++            Some(cap_bps) => {
++                let rate = (cap_bps as f64 * NODE_CAP_SINGLE_CONTRACT_SHARE)
++                    .min(self.default_rate_bps)
++                    .max(MIN_CONTRACT_BUDGET_BYTES_PER_SEC);
++                let burst = (cap_bps as f64 * BURST_UPLINK_SECONDS)
++                    .max(rate * LEGACY_BURST_SECONDS)
++                    .min(self.default_burst_bytes);
++                (rate, burst)
++            }
++            None => {
++                let rate = self.default_rate_bps;
++                (rate, self.default_burst_bytes.min(rate * BURST_SECONDS))
++            }
+         };
+-        let burst = self.default_burst_bytes.min(rate * BURST_SECONDS).max(1.0);
+-        (rate, burst)
++        (rate, burst.max(1.0))
+     }
+ 
+     /// Snapshot `(now, rate_bps, burst_bytes)` once for batch queue scans.
+@@ -688,6 +721,131 @@ mod tests {
+         (Arc::new(Notify::new()), Arc::new(Notify::new()))
+     }
+ 
++    /// 5.5 MiB, the web-container state size in #6574.
++    const WEB_APP_STATE: usize = 5_767_168;
++
++    /// Admit and commit one full-state leg, th
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +105/-0)
+```diff
+@@ -6922,6 +6922,14 @@ pub(super) async fn broadcast_to_single_peer(
+                             PropagationEvent::VerifyForcedDelivered,
+                         );
+                     }
++                    // #6574: a pending anti-entropy repair on this edge is
++                    // judged only once our state actually reached the peer. A
++                    // stream that failed or timed out gave the peer nothing to
++                    // converge on, so it must not make the next stale
++                    // comparison count as a futile repair.
++                    op_manager
++                        .interest_manager
++                        .record_state_delivered(&key, &peer_key);
+                     if let Some(guard) = missing_attempt_guard.as_mut() {
+                         guard.mark_delivered(payload_size);
+                     }
+@@ -6949,6 +6957,13 @@ pub(super) async fn broadcast_to_single_peer(
+                         "Broadcast stream completed successfully"
+                     );
+                 } else {
++                    // #6574: the leg spent the contract's byte budget and did
++                    // not arrive. Enough of these on one edge let a pending
++                    // repair be judged without a delivery, so a peer whose
++                    // streams never complete is still quarantined.
++                    op_manager
++                        .interest_manager
++                        .record_state_delivery_failed(&key, &peer_key);
+                     tracing::debug!(
+                         tx = %update_tx,
+                         peer = %peer_addr,
+@@ -7027,6 +7042,11 @@ pub(super) async fn broadcast_to_single_peer(
+             if let Some(claim) = budget_claim.take() {
+                 claim.commit_wire_bytes(inline_wire_bytes);
+             }
++            // #6574: the inline path has no separate transfer phase, so a
++            // successful send is the delivery signal (see the stream branch).
++            op_manager
++                .interest_manager
++                .record_state_delivered(&key, &peer_key);
+             record_propagation_event(
+                 op_manager,
+                 key.id(),
+@@ -8057,6 +8077,91 @@ mod tests {
+         }
+     }
+ 
++    /// #6574: the futile-repair detector judges an anti-entropy repair only
++    /// once a leg carrying our state was delivered, so the production delivery
++    /// hooks are its only input. If the delivery hook is dropped, every edge
++    /// on that path stays "undelivered" and quarantine silently stops working
++    /// until `UNDELIVERED_GRACE`; if the failure hook is dropped, a peer whose
++    /// streams never complete escapes quarantine just as long (either failure
++    /// looks exactly like the guard working),
++    /// and the detector's unit tests stay green because they call the hook
++    /// directly. So pin each call, in its branch, at statement position:
++    ///
++    /// * streamed leg: inside the `if delivered {` arm, right after the forced
++    ///   leg's report (which `verify_soon`'s own pin keeps first), so a failed
++    ///   or timed-out stream never counts;
++    /// * inline leg: right after the budget commit in the `if res.is_ok() {`
++    ///   arm, never in the error arm;
++    /// * failed streamed leg: first statement of the `else` arm of
++    ///   `if delivered {`;
++    /// * simulation fan-out (`p2p_protoc/broadcast.rs`): first statement after
++    ///   `send_success += 1;` in the success arm. The simulation's stream send
++    ///   has no completion signal, so there "delivered" means "send accepted".
++    ///
++    /// Comments and literals are stripped first, so a commented-out call does
++    /// not satisfy the pin. FALSIFY: delete or comment out any one of the
++    /// three calls, or move the stream call above `if delivered {`.
++    #[test]
++    fn futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin() {
++        fn compact_production(src: &str) -> String {
++            let production = src
++                .split("\n#[cfg(test)]\nmod ")
++                .next()
++                .expect("split yields a part");
++            crate::contract::source_pin_util::strip_comments_and_literals(production)
++                .chars()
++                .filter(|c| !c.is_whitespace())
++                .collect()
++        }
++        const HOOK: &str = "op_manager.interest_manager.record_state_delivered(&key,&peer_key);";
++
++        let queue = compact_production(include_str!("broadcast_queue.rs"));
++        assert_eq!(
++            queue.matches(HOOK).count(),
++            2,
++            "broadcast_to_single_peer must call the delivery hook exactly twice \
++             (stream delivered arm, inline success arm)"
++        );
++        assert!(
++            queue.contains(&format!(
++                "ifdelivered{{ifforced_leg.take().is_some_and(|leg|leg.delivered()){{\
++                 record_propagation_event(op_manager,key.id(),\
++                 PropagationEvent::VerifyF
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +4/-0)
+```diff
+@@ -1538,6 +1538,10 @@ impl P2pConnManager {
+                 );
+             } else {
+                 send_success += 1;
++                // #6574: same hook as the production queue's dispatch sites.
++                op_manager
++                    .interest_manager
++                    .record_state_delivered(&key, &peer_key);
+                 // Unlike production, a streamed full state here counts only
+                 // `SentFull`, no `wire_stream` or stream fate: `send_stream`
+                 // gives no completion signal. Inline sends still get their
+```
+
+**File**: `crates/core/src/ring/futile_repair.rs` (modified, +744/-9)
+```diff
+@@ -31,6 +31,25 @@
+ //!   heal loop skips (banned, quarantined, no local state, or over the
+ //!   per-message emit budget) are NOT attempts: no repair was sent, so the peer
+ //!   cannot be blamed for not converging.
++//! * Emitting the heal only ENQUEUES it on the broadcast queue, and the queue
++//!   may hold it for a long time: once a contract has spent its byte-budget
++//!   burst (#5057) it gets one full-state leg every `state_size / rate`
++//!   (about 23 minutes for a 5.5 MB state at the default 4 KiB/s), a newer
++//!   heal for the same edge replaces the queued one in place, and a streamed
++//!   leg can still fail in transit. So an attempt is only judged once a leg
++//!   carrying our state has been DELIVERED to that peer
++//!   ([`FutileRepairDetector::record_state_delivered`], called from both
++//!   fan-out paths: on stream completion, or on a successful inline send). A
++//!   comparison that finds the edge still stale while the attempt is
++//!   undelivered leaves the attempt pending and is counted in
++//!   [`FutileRepairSnapshot::outcomes_undelivered`]. The exemption is bounded:
++//!   after [`UNDELIVERED_FAILURE_LIMIT`] streamed legs of this contract to the
++//!   peer failed while a repair was pending, or after
++//!   [`UNDELIVERED_GRACE`] with no delivery at all, stale comparisons are
++//!   judged anyway. Before this (#6574) every
++//!   heartbeat counted a heal still waiting in the queue as futile, so a paced
++//!   contract was quarantined after five rounds, and each post-cooldown
++//!   re-probe, paced the same way, doubled the cooldown up to two hours.
+ //! * An **outcome observation** is the next *two-sided* summary comparison on
+ //!   that edge: both this node and the peer reported a summary for the
+ //!   contract, and the anti-entropy staleness predicate ruled on them. This
+@@ -220,6 +239,29 @@ pub(crate) fn quarantine_cooldown_max_jittered(base: Duration) -> Duration {
+ /// outcomes, it is measuring rotation latency more than repair failure.
+ pub(crate) const LONG_GAP_THRESHOLD: Duration = Duration::from_secs(60 * 60);
+ 
++/// How many streamed legs to an edge may be sent and fail to complete before
++/// a stale comparison on it is judged futile anyway (#6574).
++///
++/// Deferring judgement until a leg is delivered must not become a permanent
++/// exemption: a peer whose streams never complete would otherwise keep
++/// drawing full-state legs from the contract's byte budget forever and never
++/// be quarantined. A FAILED leg is what spends that budget, so failures are
++/// what this counts. Time is the wrong measure for it: the byte budget is per
++/// contract, so after the burst the legs to a contract's co-hosts are paced
++/// one after another, and a multi-MB contract's last co-host can wait hours
++/// in the queue (about 2 h per co-host for a 31 MB state at 4 KiB/s). A
++/// paced leg spends nothing and must not count.
++pub(crate) const UNDELIVERED_FAILURE_LIMIT: u8 = 3;
++
++/// Backstop for an edge whose repairs never reach the wire at all (the heal
++/// is skipped or dropped before dispatch, so neither a delivery nor a failure
++/// is ever recorded): after this long with no delivery, stale comparisons are
++/// judged futile anyway. Such repairs spend no budget, so this bounds only how
++/// long the edge stays pending; it is set well past any realistic pacing
++/// wait (see [`UNDELIVERED_FAILURE_LIMIT`]), which a shorter value would
++/// misjudge as futile.
++pub(crate) const UNDELIVERED_GRACE: Duration = Duration::from_secs(24 * 60 * 60);
++
+ /// Consecutive-futility rungs reported as a survival curve.
+ ///
+ /// `ladder[i]` counts how many times any edge's consecutive-futile streak
+@@ -278,6 +320,37 @@ pub(crate) enum OutcomeEvidence {
+ struct EdgeState {
+     /// When a repair was emitted whose outcome has not been observed yet.
+     pending_since: Option<Instant>,
++    /// Whether a leg carrying our state was delivered to this peer while
++    /// `pending_since` was set. Only a delivered attempt can be judged futile
++    /// (#6574), unless [`UNDELIVERED_FAILURE_LIMIT`] failed legs or
++    /// [`UNDELIVERED_GRACE`] end the exemption. Cleared whenever the pending
++    /// attempt is settled.
++    delivered: bool,
++    /// Start of the current run of repair attempts on this edge with no
++    /// delivery to the peer since. Set when an attempt begins (new or
++    /// superseding) while it is unset and the edge is not marked delivered;
++    /// cleared by ANY delivery to this edge (with or without an
++    /// attempt pending) and by a converged verdict. Deliberately NOT cleared
++    /// by a futile settlement, so once [`UNDELIVERED_GRACE`] has passed every
++    /// further stale comparison counts and the edge can reach quarantine,
++    /// until a delivery shows the peer can receive our state again.
++    undelivered_since: Option<Instant>,
++    /// Streamed legs to this peer that were sent and did not complete WHILE a
++    /// repair attempt was pending, since the last delivery o
+```
+
+**File**: `crates/core/src/ring/interest.rs` (modified, +19/-0)
+```diff
+@@ -2106,6 +2106,25 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+             .try_begin_repair_attempt(contract, peer, self.now(), bypass_quarantine)
+     }
+ 
++    /// Record that a broadcast leg carrying our state for `contract` was
++    /// delivered to `peer` (a streamed leg that completed, or an inline leg the
++    /// bridge accepted), so an outstanding repair attempt on that edge can now
++    /// be judged (#6574). See `FutileRepairDetector::record_state_delivered`.
++    /// The call sites are pinned by
++    /// `futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin`.
++    pub(crate) fn record_state_delivered(&self, contract: &ContractKey, peer: &PeerKey) {
++        self.futile_repair.record_state_delivered(contract, peer);
++    }
++
++    /// Record that a streamed leg carrying our state for `contract` was sent
++    /// to `peer` and did not complete (#6574). See
++    /// `FutileRepairDetector::record_state_delivery_failed`; the call site is
++    /// pinned by `futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin`.
++    pub(crate) fn record_state_delivery_failed(&self, contract: &ContractKey, peer: &PeerKey) {
++        self.futile_repair
++            .record_state_delivery_failed(contract, peer);
++    }
++
+     /// Return `true` when anti-entropy `SyncStateToPeer` heals on this
+     /// `(contract, peer)` edge are currently suppressed by futile-repair
+     /// quarantine.
+```
+
+**File**: `crates/core/src/router.rs` (modified, +8/-0)
+```diff
+@@ -415,6 +415,14 @@ pub(crate) struct NetworkEfficiencyV1 {
+     ///   undercount, and the honest denominator for `futile + productive`
+     ///   alongside `attempts`.
+     ///
++    /// Not on this row: since #6574 a stale comparison on an edge whose
++    /// repair has not been delivered yet (paced in the broadcast queue, or a
++    /// failed stream) is deferred, not settled, and counted only in the
++    /// in-process `FutileRepairSnapshot::outcomes_undelivered` (like
++    /// `quarantine_suppressed`). A deferred comparison appears in no row here,
++    /// so `attempts` minus the settled rows also includes repairs still
++    /// waiting to be delivered.
++    ///
+     /// Then read `tracked_edges` against `futile_repair::EDGE_CAPACITY`
+     /// together with `evictions_losing_streak`: a saturated LRU makes every
+     /// futility count an undercount, which is how `ms_unt_age` became useless.
+```
+
+---
+
+### Incident Patch 3: `9e69df71` (2026-12-04)
+**Commit Message**: fix(hosted): accept web.freenet.org as a migration source (#6589)
+
+**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +34/-4)
+```diff
+@@ -4,7 +4,7 @@
+ //! own peer. Three cooperating HTTP surfaces, on the SAME binary (a node can be
+ //! either side), plus a small confirmation page:
+ //!
+-//! 1. **Hosted MINT** — `POST /v{1,2}/hosted/migrate/mint` (on try.freenet.org).
++//! 1. **Hosted MINT** — `POST /v{1,2}/hosted/migrate/mint` (on web.freenet.org or try.freenet.org).
+ //!    Gated exactly like the live EXPORT (hosted ON + loopback + `XFP:https` +
+ //!    the durable `X-Freenet-User-Token`). Exports the user's secrets under a
+ //!    FRESH EPHEMERAL key, stores the ephemeral-keyed bundle + key server-side
+@@ -28,7 +28,7 @@
+ //!    own peer). Gated by the SAME loopback + trusted-origin gate as the live
+ //!    import (`hosted_import`), so only the node's own dashboard/confirmation
+ //!    page can drive it. Fetches the bundle over HTTPS from an ALLOWLISTED
+-//!    source (`try.freenet.org` only, https, default port) — a strict SSRF
++//!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
+ //!    guard — then imports it into `Local` with `overwrite=false`
+ //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
+ //!    in `skipped`, never clobbered).
+@@ -126,8 +126,15 @@ const MIGRATION_PULL_TIMEOUT_SECS: u64 = 30;
+ /// The ONLY hosts a local peer will pull a migration bundle FROM. A strict SSRF
+ /// allowlist: a caller-supplied `source` must be `https`, on the default port,
+ /// with a host in this list. Kept a small constant list so it is trivial to
+-/// extend, but shipped locked to the one production hosting origin.
+-const ALLOWED_MIGRATION_HOSTS: &[&str] = &["try.freenet.org"];
++/// extend. It names the production hosting node's two hostnames: the hosted
++/// page sends its own origin as `source`, and the node is served as
++/// web.freenet.org and, under its older name, try.freenet.org.
++///
++/// Keep it in step with the hosting node's public hostnames. Every name here
++/// must resolve straight to the hosting node with TLS terminated there, never
++/// through a proxy such as a CDN: the pull response carries the bundle and its
++/// decryption key, so whoever terminates TLS for a listed name can read it.
++const ALLOWED_MIGRATION_HOSTS: &[&str] = &["web.freenet.org", "try.freenet.org"];
+ 
+ // ---------------------------------------------------------------------------
+ // Pull-token store
+@@ -1080,6 +1087,29 @@ mod tests {
+         );
+     }
+ 
++    /// The hosted page sends its own origin as `source`, so a user on the
++    /// node's current name, web.freenet.org, must be accepted too. Before this
++    /// the allowlist named only try.freenet.org and the local peer refused the
++    /// migration with "migration source is not an allowed origin".
++    #[test]
++    fn ssrf_allowlist_accepts_the_hosting_node_under_web_freenet_org() {
++        assert_eq!(
++            allowed_migration_host("https://web.freenet.org"),
++            Some("web.freenet.org")
++        );
++        assert_eq!(
++            allowed_migration_host("https://Web.Freenet.Org/"),
++            Some("web.freenet.org")
++        );
++        // The same strictness applies to the new name.
++        assert!(allowed_migration_host("http://web.freenet.org").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org:8443").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org.evil.com").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org@evil.com").is_none());
++        // Custom domains served by the same node are not migration sources.
++        assert!(allowed_migration_host("https://river.freenet.org").is_none());
++    }
++
+     #[test]
+     fn ssrf_allowlist_rejects_non_https_and_untrusted() {
+         // Non-https (plaintext) is rejected.
+```
+
+**File**: `crates/core/tests/hosted_mode_migrate.rs` (modified, +3/-2)
+```diff
+@@ -32,8 +32,9 @@
+ //!      back through the live delegate stack.
+ //!
+ //! The local `POST /v1/hosted/pull-import` endpoint is NOT driven here: its
+-//! outbound HTTPS fetch is locked to `https://try.freenet.org` (a strict SSRF
+-//! allowlist), so it cannot be exercised against a loopback-bound test server.
++//! outbound HTTPS fetch is locked to the hosting node's public hostnames (a
++//! strict SSRF allowlist), so it cannot be exercised against a loopback-bound
++//! test server.
+ //! Its gate + allowlist are covered by the `hosted_migrate` unit tests. To prove
+ //! the pulled bundle is a real, importable bundle we feed it into the existing
+ //! `POST /v1/import` endpoint directly (the same import `pull-import` would drive
+```
+
+**File**: `docs/custom-domains.md` (modified, +3/-0)
+```diff
+@@ -8,6 +8,9 @@ convention, so a domain can be pointed at any server that supports it.
+ 
+ The implementation is `crates/core/src/server/custom_domains.rs`.
+ 
++The DNS convention is also published as a standalone specification for
++implementers: <https://freenet.org/build/manual/architecture/custom-domain-dns/>.
++
+ ## The DNS convention
+ 
+ A domain owner publishes two things:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6581** (2026-12-04): perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span (@sanity)
-- **PR #6571** (2026-12-04): perf(wasm): run wasmtime synchronously and disable JIT debug symbols (@sanity)
-- **PR #6570** (2026-12-04): fix: keep the shell's address bar in step with Back and Forward (@sanity)
-- **PR #6569** (2026-12-03): feat(server): raise web-container metadata limit to 64 KB for post-quantum signatures (@sanity)
-- **PR #6560** (2026-12-03): perf(build): prune unused features and strip release debuginfo (@sanity)
-- **PR #6559** (closed): build(deps): bump the nix group with 3 updates (@dependabot[bot])
+- **PR #6595** (2026-12-04): feat: busy page and active-user cap for hosted nodes (@sanity)
+- **PR #6594** (2026-12-04): fix: apply simulation faults (crash, partition, loss, latency) on every runner (@sanity)
+- **PR #6591** (2026-12-04): fix: let paced multi-MB contracts heal without being quarantined (@sanity)
+- **PR #6590** (2026-12-04): perf(secrets): bound aggregate snapshot disk usage, sweep dormant histories, and clean hosted user residues (@sanity)
+- **PR #6589** (2026-12-04): fix(hosted): accept web.freenet.org as a migration source (@sanity)
+- **PR #6587** (2026-12-04): fix: size the resync response deadline from the response (@sanity)
 
 ---
 
@@ -3373,61 +2957,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro
+## X. apply simulation faults (crash, partition, loss, latency) on every runner
 
 **RULE**:
-When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node/network_bridge/in_memory.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ed58f07`: node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5242dc5e`: apply simulation faults (crash, partition, loss, latency) on every runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node/network_bridge/in_memory.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`node/p2p_impl.rs` runs a single coalesced 1 Hz task
-(`telemetry_and_bandwidth_sampler`, registered with `BackgroundTaskMonitor`)
-that always drives `transport/bandwidth_history.rs` (reading
-`TRANSPORT_METRICS.cumulative_bytes_sent/received` into a fixed-size,
-one-minute rate buffer for the local dashboard's Data Transfer chart) and
-feeds per-node persisted daily/monthly totals (`transport/transfer_totals.rs`,
-`SharedTransferTotals`) via a `Weak` handle so node teardown drops the store
-cleanly. When telemetry is enabled outside test environments, the same 1 Hz
-loop also ticks the three shadow telemetry aggregators (`RttAggregator`,
-`DemandAggregator`, `OutboundClassAggregator`). `SharedTransferTotals` skips
-`Local::now()` wall-clock lookups while counters are idle (except once per
-`PRUNE_INTERVAL`) and flushes atomically to `transfer_totals.json` in the
-node's data directory via `spawn_blocking` serialized by `io_lock` and tracked
-under `FlushSlot` so shutdown drains any in-flight flush without blocking
-Tokio workers. Neither the bandwidth history nor `SharedTransferTotals` emits
-telemetry or is read on the data path. The history (`BANDWIDTH_HISTORY`) is
-process-global like the cou
+    /// Messages that passed every drop rule and were given a latency drawn
+    /// from `FaultConfig::latency_range`
+    /// Messages delivered by `FaultInjectorState::advance_time` (the
+    /// `QueuedDelivery` path, which no runner uses today)
+    /// Total latency drawn from `latency_range` (in nanoseconds), summed over
+    /// the `messages_queued` messages
+    /// Returns the average latency drawn from `latency_range` per message
+    /// that received one (`total_latency_nanos / messages_queued`).
+            .checked_div(self.messages_queued)
+            messages_queued: 20,
+            messages_delayed_delivered: 0,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`transport/bandwidth_history.rs` runs one more always-on 1 Hz task
-(`bandwidth_history_sampler`), separate from the shadow telemetry
-above: it reads `TRANSPORT_METRICS.cumulative_bytes_sent/received` into
-a fixed-size, one-minute rate buffer that only the local dashboard's
-Data Transfer chart reads, and feeds per-node persisted daily/monthly
-totals (`transport/transfer_totals.rs`, `SharedTransferTotals`) via a
-`Weak` handle so node teardown drops the store cleanly. `SharedTransferTotals`
-flushes atomically to `transfer_totals.json` in the node's data directory via
-`spawn_blocking` serialized by `io_lock` and tracked under `FlushSlot` so
-shutdown drains any in-flight flush without blocking Tokio workers. Neither
-the sampler nor `SharedTransferTotals` emits telemetry or is read on the data
-path. The sampler is registered with `BackgroundTaskMonitor`, and the history
-(`BANDWIDTH_HISTORY`) is process-global like the counters, so several nodes in
-one test process share it: `MIN_SAMPLE_SPACING` and reading the counters under
-the history lock keep two samplers from double-counting or wiping the series.
+    /// Messages queued for delayed delivery (VirtualTime mode)
+    /// Messages delivered after delay
+    /// Total latency added (in nanoseconds) across all delayed messages
+    /// Returns the average latency added per delayed message.
+            .checked_div(self.messages_delayed_delivered)
+    /// Opt-in: when true, the network's packet-delivery callback DROPS every
+    /// packet to/from a crashed node (`config.crashed_nodes`, counted in
+    /// `stats.messages_dropped_crash`) OR blocked by an active partition
+    /// (`config.partitions`, counted in `stats.messages_dropped_partition`).
+    /// Off by default so merely installing the callback does not silently
+    /// change fault behavior for networks that never opted in. Both
+    /// `SimNetwork::run_controlled_simulation` (scripted `CrashNode`, #4642 piece F)
+    /// and `SimNetwork::run_simulation_direct` (churn driver crashes, #4694) set it
+    /// so their injected faults are real packet drops rather than silent no-ops.
+    pub enforce_fault_drops: bool,
+            enforce_fault_drops: false,
+            messages_queued: 0,
+            messages_delayed_delivered: 20,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ed58f07` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5242dc5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T00:09:47.697Z",
+  "timestamp": "2026-12-04T09:40:30.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T00:09:47.697Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T09:40:30.535Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `0c0198d2`  
+> **Source Version**: `014f59e9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T00:09:41.542Z  
+> **Timestamp**: 2026-12-04T09:35:27.573Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:09:41.331Z  
+> **Harvest Timestamp**: 2026-12-04T09:35:27.445Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3136 stars
+- **Stars / Engagement**: 3139 stars
 
 ---
 
@@ -1765,13 +1765,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6420** (2026-11-27): **fix: stop a PUT at a relay only when no connected peer is closer to the key**
-  *Symptoms*: ## Problem A relay hop that a PUT had descended to stopped whenever the router's cost-ranked next-hop pick was not strictly closer to the key than itself, even if another connected peer was. In a simulation with the cost pick forced away from the key, a 1.2 MB streamed PUT stopped at the first descended hop (copies 0.104 and 0.479 from the key; nearest node 0.021). A live 1.2 MB PUT from nova-gw1 stored at a first hop 0.155 from the key and went no further; why that hop stopped is not observable, so this change is consistent with that incident, not shown to fix it.  ## Approach Stop only when no ready, non-transient, non-skipped connected peer is strictly closer to the key. If the pick is not closer but another such peer is, the router ranks only the strictly closer peers, and that selection is the one recorded. Applies to full-state, streaming, probe and probe-reconcile hops. A failed forward to, or an error reply from, an overridden hop finalizes locally; the probe of the discarded pick updates no router statistics. Originator first-hop selection and the non-streaming replication copy are unchanged. Updates hosting invariant 4.  ## Testing Simulation (red on main, green here, with a no-hook control), unit tests of the stop predicates and resolver, a ring-level test of what is recorded, source pins, findability gate, full simulation_integration suite.  Decision: Ian approved this change to the PUT stop rule (hosting invariant 4) on 2026-11-27. The shared agent-config copy of
+- **Issue #6595** (2026-12-04): **feat: busy page and active-user cap for hosted nodes**
+  *Symptoms*: ## Problem  A hosted node (try.freenet.org / web.freenet.org) runs every visitor's delegates and contract operations on its own executor, so its cost grows with the number of people using it at once. The existing limits are per IP (the reverse proxy) and per user (#4561 token bucket). They bound how fast one client acts and do nothing against a crowd of ordinary visitors, for example after a widely shared link. Today such a crowd would degrade the node for everyone.  #5773 lists "a friendly 'busy right now' page when the hosted peer is at capacity, pointing to Get Freenet" as a prerequisite for promoting browser-first links.  ## Approach  An operator-set cap on concurrently **active hosted users**: distinct `UserId`s with at least one open client-API WebSocket (`server/client_api/hosted_admission.rs`). Off by default; `--hosted-max-active-users N` / `HOSTED_MAX_ACTIVE_USERS` / `hosted-max-active-users` turns it on. Installed only in hosted mode (setting it elsewhere logs a warning), so other nodes are unchanged.  - **Page gate.** At the cap, a new visitor's shell load (root or deep link) gets the busy page instead of the shell: HTTP 503 with `Retry-After: 120`, `no-store`, a small self-contained page (under 8 KiB, inline CSS, one hash-pinned inline script, strict CSP). It is checked in `render_shell_response` after the trusted-host check and before the contract fetch and token mint, so a turned-away visitor costs one small response. 503, not 429: the condition is server capac
 
-- **Issue #6417** (2026-11-27): **chore: use the desaturated brand colours in the tray icon, logo and setup wizard**
-  *Symptoms*: The tray icon, Windows .ico and the embedded logo still used the old neon blue, while freenet.org was desaturated in freenet/web #208 (commit 27f4c459).  Logo gradient (same hue and shape, one mark for both schemes):  | stop | old | new | |---|---|---| | light end | #7ecfef | #85c8e6 | | mid | #007FFF | #3a7bcb | | dark end | #0052cc | #26569f |  What changed: - `bin/commands/assets/freenet_logo.svg`: new gradient stops. The macOS .icns is generated from this SVG in CI (`scripts/generate-macos-icns.sh`), so it follows automatically. - `freenet_{16,32,48,64,256}x*.rgba` (the tray icon buffer, `include_bytes!` in tray.rs) and `freenet.ico` (Windows exe icon): regenerated from the new SVG with rsvg-convert + ImageMagick at the same sizes (identical byte lengths, ICO keeps 16/32/48/64/256). Rendered and checked at 16 and 32 px on white and #202124 backgrounds; the mark stays legible on both, as on the site. - `setup_wizard/setup.html`: the inline logo gradient, primary button, hover and progress bar used #0070f3/#00b4d8 and a blue glow. They now use the site's dark-scheme values (logo stops above; button #2e65a0 -> #2a5180, hover #3d71aa -> #2e65a0; progress #3a7bcb -> #85c8e6); glow dropped, as on the site. - Shell page default favicon fill (`path_handlers.rs`) #007FFF -> #3a7bcb; the notification "Enable" button in `shell_bridge.js` #007FFF -> #2e65a0 (white text 6.03:1).  Deliberately unchanged: the local dashboard's teal accent #0abab5 and its status favicon colours (semantic
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 10  This is a cosmetic `chore:` change. It swaps in desaturated brand colours across the tray icon assets (`.ico` and `.rgba`), the SVG logo, the setup wizard CSS and SVG, the shell favicon fill, and the notification "Enable" button colour in `shell_bridge.js`.  - **Commit and PR form:** The single commit subject, `chore: use the desaturated brand colours in the tray icon, logo and setup wizard`, uses a valid conventional-commit prefix. Its length is 82 characters, over the 72-character guideline. Per git-workflow.md, that is INFO at most, not a warning. - **Scope and tests:** It is a chore, not a `fix:`, so no regression test is required. No Rust logic changed apart from a colour literal in a `format!` string. - **Stale references:** I searched `crates/` for the old colour values (`#007FFF`, `#0070f3`, `#00b4d8`). Nothing still references them
+- **Issue #6594** (2026-12-04): **fix: apply simulation faults (crash, partition, loss, latency) on every runner**
+  *Symptoms*: ## Problem  Several fault-injection simulations passed without their fault ever being applied (#6496):  - Crashes and partitions dropped datagrams only on networks that opted in through `enforce_fault_drops`. Only `run_controlled_simulation` and the churn path of `run_simulation_direct` did. On `run_simulation`, `run_fdev_test`, `run_simulation_direct` without churn (which is what `fdev test single-process` and the CI `ci-fault-loss` job use) and the manual start paths, a crashed or partitioned node kept exchanging datagrams. - `FaultConfig::message_loss_rate` was never read by the delivery decision, so every "X% loss" simulation ran with no loss. - `latency_range` / `fixed_latency` was never applied either (`generate_latency` had no caller). This was found while fixing the above. It affected the `with_latency` users, two smoke/streaming tests, and fdev `--latency-min/--latency-max`, which covers the CI `ci-medium-50`, `ci-fault-loss` and `ci-high-latency` jobs.  ## Approach  - `SimNetwork::new` installs the delivery callback, and the opt-in flag is removed, so no runner can leave enforcement out. The callback resolves the network's CURRENT injector on every datagram, so a config set by `with_fault_injection` after `new()` applies. Previously the flag was also silently reset by such a replacement. - Loss and latency are drawn from the injector's own seeded RNG, and only when configured. A simulation with no faults takes no new draw and delivers every datagram, so its seeded t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1788,931 +1786,1171 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c0198d2` (2026-11-27)
-**Commit Message**: fix: stop a PUT at a relay only when no connected peer is closer to the key (#6420)
+### Incident Patch 1: `5242dc5e` (2026-12-04)
+**Commit Message**: fix: apply simulation faults (crash, partition, loss, latency) on every runner (#6594)
 
-**File**: `.config/nextest.toml` (modified, +10/-0)
+**File**: `crates/core/src/node/network_bridge/in_memory.rs` (modified, +11/-18)
 ```diff
-@@ -52,6 +52,16 @@ retries = 0
- filter = "test(lattice_probe_does_not_grow_degree_with_uptime)"
- slow-timeout = { period = "300s", terminate-after = 2 }
+@@ -46,11 +46,14 @@ pub struct NetworkStats {
+     pub messages_dropped_crash: u64,
+     /// QUIC-class datagrams dropped by a `QuicDatagramDrop` rule
+     pub messages_dropped_quic_datagram: u64,
+-    /// Messages queued for delayed delivery (VirtualTime mode)
++    /// Messages that passed every drop rule and were given a latency drawn
++    /// from `FaultConfig::latency_range`
+     pub messages_queued: u64,
+-    /// Messages delivered after delay
++    /// Messages delivered by `FaultInjectorState::advance_time` (the
++    /// `QueuedDelivery` path, which no runner uses today)
+     pub messages_delayed_delivered: u64,
+-    /// Total latency added (in nanoseconds) across all delayed messages
++    /// Total latency drawn from `latency_range` (in nanoseconds), summed over
++    /// the `messages_queued` messages
+     pub total_latency_nanos: u64,
+ }
  
-+# PUT stop rule: two 24-node simulations that each move a 1.2 MB streamed state
-+# (about 4 minutes in total locally, so close to the default 240s cap and over it
-+# on a slower runner).
-+# retries = 0: a deterministic simulation, and three attempts would use most of
-+# the Simulation job.
-+[[profile.ci.overrides]]
-+filter = "test(test_streamed_put_continues_while_a_closer_peer_exists)"
-+slow-timeout = { period = "300s", terminate-after = 3 }
-+retries = 0
-+
- # Mixed-version interop (freenet-ping-app, mixed_version_test.rs). Each test
- # builds one or two Docker NAT networks of old and new binaries and runs PUT,
- # GET, SUBSCRIBE, UPDATE and a large-state transfer across versions; the floor
-```
-
-**File**: `crates/core/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -245,6 +245,8 @@ pub mod dev_tool {
-     // `set_nn_lattice_force_active` resets only the floor bypass (used by the
-     // benefit-test cleanup guard). No-op in production builds (compiled out).
-     #[cfg(any(test, feature = "testing"))]
-+    pub use ring::put_cost_pick_hook::PutCostPickGuard;
-+    #[cfg(any(test, feature = "testing"))]
-     pub use ring::{set_nn_lattice_enabled, set_nn_lattice_force_active};
- 
-     // Test hook: connection identity decisions since process start, by kind
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +112/-0)
-```diff
-@@ -2369,6 +2369,118 @@ mod routing_dataset_call_site_pins {
-         );
+@@ -72,10 +75,11 @@ impl NetworkStats {
+         }
      }
  
-+    /// The PUT stop rule ("stop only when no ready connected peer is strictly
-+    /// closer to the key") lives in `Ring::descended_closest_potentially_hosting`
-+    /// (selection) and `PutHopCtx::resolve` (stop decision). Every one of the
-+    /// four hop drivers must (1) build the hop context, (2) pass
-+    /// `hop_ctx.descended_own` to the selection, after the HTL check, (3)
-+    /// resolve the selection and USE the result (`hop.terminate`, `hop.peer`),
-+    /// and (4) not apply the stop predicate to the router's pick itself. Read
-+    /// on masked production code (comments, strings and test modules removed),
-+    /// by function body, and failing closed on a missing or duplicated function.
+-    /// Returns the average latency added per delayed message.
++    /// Returns the average latency drawn from `latency_range` per message
++    /// that received one (`total_latency_nanos / messages_queued`).
+     pub fn average_latency(&self) -> Duration {
+         self.total_latency_nanos
+-            .checked_div(self.messages_delayed_delivered)
++            .checked_div(self.messages_queued)
+             .map_or(Duration::ZERO, Duration::from_nanos)
+     }
+ }
+@@ -99,16 +103,6 @@ pub struct FaultInjectorState {
+     pub stats: NetworkStats,
+     /// Network name for delivering pending messages
+     pub network_name: Option<String>,
+-    /// Opt-in: when true, the network's packet-delivery callback DROPS every
+-    /// packet to/from a crashed node (`config.crashed_nodes`, counted in
+-    /// `stats.messages_dropped_crash`) OR blocked by an active partition
+-    /// (`config.partitions`, counted in `stats.messages_dropped_partition`).
+-    /// Off by default so merely installing the callback does not silently
+-    /// change fault behavior for networks that never opted in. Both
+-    /// `SimNetwork::run_controlled_simulation` (scripted `CrashNode`, #4642 piece F)
+-    /// and `SimNetwork::run_simulation_direct` (churn driver crashes, #4694) set it
+-    /// so their injected faults are real packet drops rather than silent no-ops.
+-    pub enforce_fault_drops: bool,
+     /// QUIC datagram cuts (`SimNetwork::drop_quic_datagrams_between_after`),
+     /// each with the bytes it has let through so far. Kept here rather than in
+     /// [`FaultConfig`], whose rules are values.
+@@ -131,7 +125,6 @@ impl FaultInjectorState {
+             pending_messages: Vec::new(),
+             stats: NetworkStats::default(),
+             network_name: None,
+-            enforce_fault_drops: false,
+             quic_datagram_cuts: Vec::new(),
+             quic_datagram_delay: None,
+             udp_intro_delay: None,
+@@ -313,8 +306,8 @@ mod tests {
+             messages_dropped_partition: 5,
+             messages_dropped_crash: 5,
+             messages_dropped_quic_datagram: 0,
+-            messages_queued: 0,
+-            messages_delayed_delivered: 20,
++            messages_queued: 20,
++            messages_delayed_delivered: 0,
+             total_latency_nanos: 200_000_000, // 200ms total
+         };
+ 
+```
+
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +1041/-119)
+```diff
+@@ -490,24 +490,29 @@ pub(crate) fn run_turmoil_on_virtual_time(
+     }
+ }
+ 
+-/// Packet-delivery decision consulted by every `SimulationSocket` (via the
+-/// per-network delivery callback installed by `run_controlled_simulation` and
+-/// `run_simulation_direct`) so an injected node crash or partition actually
+-/// drops packets instead of being a silent no-op.
++/// Packet-delivery decision consulted by every `SimulationSocket` of a
++/// `SimNetwork`. `SimNetwork::new` installs it for the network
++/// (`init_default_fault_injection`), so every runner and every manual start
++/// path applies the network's faults (#6496).
+ ///
+-/// Per-network: it looks up the fault injector for the socket's own network and,
+-/// only if that network opted in (`enforce_fault_drops`), DROPS any packet whose
+-/// source or destination is a crashed node (counted in
+-/// `stats.messages_dropped_crash`) or that is blocked by an active partition
+-/// (counted in `stats.messages_dropped_partition`). Every other packet (and
+-/// every network that did not opt in) is delivered unchanged, so installing this
+-/// callback cannot alter fault behavior for any path that did not opt in.
+-/// See #4642 piece F (scripted crashes) and #4694 (direct-runner churn).
++/// It looks up the network's CURRENT fault injector on every datagram, so a
++/// config set with `with_fault_injection` after `SimNetwork::new` applies. It
++/// DROPS a packet whose source or destination is a crashed node (counted in
++/// `stats.messages_dropped_crash`), one blocked by an active partition
++/// (`stats.messages_dropped_partition`), or one lost to `message_loss_rate`
++/// (`stats.messages_dropped_loss`). The loss draw uses the injector's own
++/// seeded RNG and is made only when the rate is above zero, so a network with
++/// no loss configured keeps its exact trajectory. A packet that passes every
++/// drop rule (including the QUIC rules below) is delayed by a latency drawn
++/// from `latency_range` (counted in `stats.messages_queued` and
++/// `stats.total_latency_nanos`), drawn from the same RNG and only when a
++/// range is set. Nothing here may panic: it runs with the injector lock held,
++/// and a panic would poison it for every later datagram. Every packet it sees is counted in
++/// `stats.messages_sent`. See #4642 piece F, #4694 and #6496.
+ ///
+-/// Independently of `enforce_fault_drops`, it drops a QUIC-class datagram a
+-/// `QuicDatagramDrop` rule matches (counted in
+-/// `stats.messages_dropped_quic_datagram`): a rule is only there because a
+-/// test added one (`SimNetwork::drop_quic_datagrams_between`).
++/// It also drops a QUIC-class datagram a `QuicDatagramDrop` rule matches
++/// (counted in `stats.messages_dropped_quic_datagram`): a rule is only there
++/// because a test added one (`SimNetwork::drop_quic_datagrams_between`).
+ #[cfg(any(test, feature = "testing"))]
+ fn fault_injection_delivery_decision(
+     network_name: &str,
+@@ -518,14 +523,15 @@ fn fault_injection_delivery_decision(
+     use crate::transport::in_memory_socket::PacketDeliveryDecision;
+     if let Some(injector) = crate::node::network_bridge::get_fault_injector(network_name) {
+         let mut inj = injector.lock().unwrap();
+-        if inj.enforce_fault_drops {
+-            if inj.config.is_crashed(&from) || inj.config.is_crashed(&to) {
+-                inj.stats.messages_dropped_crash += 1;
+-                return PacketDeliveryDecision::Drop;
+-            }
+-            // Partitions are time-scoped (start/heal), so use this network's
+-            // VirtualTime as the current time; without VirtualTime a partition
+-            // cannot be evaluated deterministically, so treat it as inactive.
++        inj.stats.messages_sent += 1;
++        if inj.config.is_crashed(&from) || inj.config.is_crashed(&to) {
++            inj.stats.messages_dropped_crash += 1;
++            return PacketDeliveryDecision::Drop;
++        }
++        // Partitions are time-scoped (start/heal), so use this network's
++        // VirtualTime as the current time; without VirtualTime a partition
++        // cannot be evaluated deterministically, so treat it as inactive.
++        {
+             use crate::simulation::TimeSource;
+             if let Some(now) = inj.virtual_time.as_ref().map(|vt| vt.now_nanos()) {
+                 if inj.config.is_partitioned(&from, &to, now) {
+@@ -534,6 +540,11 @@ fn fault_injection_delivery_decision(
+                 }
+             }
+         }
++        // `should_drop_message` draws only when the rate is above zero.
++        if inj.config.should_drop_message(&inj.rng) {
++            inj.stats.messages_dropped_loss += 1;
++            return PacketDeliveryDecision::Drop;
++        }
+         if !inj.config.quic_datagram_drops.is_empty() || !inj.quic_datagram_cuts.is_empty() {
+             use crate::simulation::TimeSource;
+             // `drop_quic_datagrams_between` and `with_fault_injection` give
+@@ -566,18 +577,38 @@ fn fault_injection_delivery_decision(
+                 }
+         
+```
+
+**File**: `crates/core/src/simulation/fault.rs` (modified, +159/-13)
+```diff
+@@ -152,13 +152,19 @@ impl QuicDatagramCut {
+ pub struct FaultConfig {
+     /// Probability of dropping a message (0.0 to 1.0)
+     pub message_loss_rate: f64,
+-    /// Range of latency to add to message delivery
++    /// Range of latency to add to message delivery. An empty or inverted
++    /// range (`end <= start`) means a fixed latency of `start`.
+     pub latency_range: Option<Range<Duration>>,
+     /// Active network partitions
+     pub partitions: Vec<Partition>,
+     /// Set of crashed nodes (no messages sent or received)
+     pub crashed_nodes: HashSet<SocketAddr>,
+-    /// Probability of a node crashing per time step
++    /// Probability of a node crashing per time step.
++    ///
++    /// No simulation runner applies this rate: nothing calls
++    /// [`FaultConfig::maybe_crash_node`] on a schedule. Crash nodes explicitly
++    /// (`crash_node`, `SimOperation::CrashNode`) or use the direct runner's
++    /// `ChurnConfig` instead.
+     pub node_crash_rate: f64,
+     /// Rules that drop QUIC-class datagrams between a pair of peers.
+     pub quic_datagram_drops: Vec<QuicDatagramDrop>,
+@@ -189,8 +195,22 @@ impl FaultConfig {
+     }
+ 
+     /// Returns true if a message should be dropped.
++    ///
++    /// Draws from `rng` only when the rate is above zero. A rate set directly
++    /// on the field outside `[0, 1]` is clamped and NaN reads as 0, so this
++    /// cannot panic on the datagram path.
+     pub fn should_drop_message(&self, rng: &SimulationRng) -> bool {
+-        self.message_loss_rate > 0.0 && rng.gen_bool(self.message_loss_rate)
++        let rate = self.effective_loss_rate();
++        rate > 0.0 && rng.gen_bool(rate)
++    }
++
++    /// `message_loss_rate` clamped to `[0, 1]`, with NaN read as 0.
++    fn effective_loss_rate(&self) -> f64 {
++        if self.message_loss_rate.is_nan() {
++            0.0
++        } else {
++            self.message_loss_rate.clamp(0.0, 1.0)
++        }
+     }
+ 
+     /// Returns true if a message should be dropped, using thread-local RNG.
+@@ -199,16 +219,25 @@ impl FaultConfig {
+     /// have access to the simulation's deterministic RNG.
+     /// Note: Uses GlobalRng which is deterministic when a seed is set.
+     pub fn should_drop_message_random(&self) -> bool {
+-        self.message_loss_rate > 0.0 && GlobalRng::random_bool(self.message_loss_rate)
++        let rate = self.effective_loss_rate();
++        rate > 0.0 && GlobalRng::random_bool(rate)
+     }
+ 
+     /// Generates a latency duration for a message.
+     ///
+-    /// Returns None if no latency range is configured.
++    /// Returns None if no latency range is configured. A range at most 1 ns
++    /// wide (what `fixed_latency` stores), empty or inverted returns its
++    /// `start` without drawing: a draw could only give `start`, and skipping
++    /// it keeps a fixed latency from shifting the loss draws that share the
++    /// RNG. A range set directly on the field cannot panic either.
+     pub fn generate_latency(&self, rng: &SimulationRng) -> Option<Duration> {
+-        self.latency_range
+-            .as_ref()
+-            .map(|range| rng.gen_duration(range.clone()))
++        self.latency_range.as_ref().map(|range| {
++            if range.end.saturating_sub(range.start) <= Duration::from_nanos(1) {
++                range.start
++            } else {
++                rng.gen_duration(range.clone())
++            }
++        })
+     }
+ 
+     /// Returns the base latency (minimum of range) or zero.
+@@ -321,20 +350,31 @@ impl FaultConfigBuilder {
+ 
+     /// Sets the message loss rate (0.0 to 1.0).
+     pub fn message_loss_rate(mut self, rate: f64) -> Self {
+-        self.config.message_loss_rate = rate.clamp(0.0, 1.0);
++        self.config.message_loss_rate = if rate.is_nan() {
++            0.0
++        } else {
++            rate.clamp(0.0, 1.0)
++        };
+         self
+     }
+ 
+     /// Sets the latency range for message delivery.
+-    pub fn latency_range(mut self, range: Range<Duration>) -> Self {
+-        self.config.latency_range = Some(range);
+-        self
++    ///
++    /// An empty or inverted range (`end <= start`) is treated as a fixed
++    /// latency of `start` (see [`Self::fixed_latency`]).
++    pub fn latency_range(self, range: Range<Duration>) -> Self {
++        if range.end <= range.start {
++            return self.fixed_latency(range.start);
++        }
++        let mut builder = self;
++        builder.config.latency_range = Some(range);
++        builder
+     }
+ 
+     /// Sets fixed latency for message delivery.
+     pub fn fixed_latency(mut self, latency: Duration) -> Self {
+         let epsilon = Duration::from_nanos(1);
+-        self.config.latency_range = Some(latency..latency + epsilon);
++        self.config.latency_range = Some(latency..latency.saturating_add(epsilon));
+         self
+     }
+ 
+@@ -492,6 +532,112 @@ mod tests {
+         }
+     }
+ 
++    /// An empty range (`min == max`, as `fdev --latency-min 50 --latency-max 50`
++    /// builds) used to reach `random_range(start..start)` a
+```
+
+**File**: `crates/core/src/simulation/rng.rs` (modified, +25/-2)
+```diff
+@@ -69,9 +69,16 @@ impl SimulationRng {
+     }
+ 
+     /// Generates a random Duration within the given range.
++    ///
++    /// Bounds past `u64::MAX` nanoseconds saturate to it. An empty range
++    /// (also after saturating) returns its start without drawing, so this
++    /// never panics.
+     pub fn gen_duration(&self, range: std::ops::Range<Duration>) -> Duration {
+-        let start_nanos = range.start.as_nanos() as u64;
+-        let end_nanos = range.end.as_nanos() as u64;
++        let start_nanos = u64::try_from(range.start.as_nanos()).unwrap_or(u64::MAX);
++        let end_nanos = u64::try_from(range.end.as_nanos()).unwrap_or(u64::MAX);
++        if end_nanos <= start_nanos {
++            return Duration::from_nanos(start_nanos);
++        }
+         let nanos = self
+             .inner
+             .lock()
+@@ -145,6 +152,22 @@ impl std::fmt::Debug for SimulationRng {
+ mod tests {
+     use super::*;
+ 
 +    #[test]
-+    fn put_hop_drivers_apply_the_stop_rule_to_the_resolved_hop() {
-+        let production = production(PUT);
-+        // (driver, HTL check, where the selection is invoked). `drive_relay_put`
-+        // defines the selection as a closure and calls it under the HTL check.
-+        for (driver, htl_guard, invoked, forwards_peer) in [
-+            (
-+                "drive_relay_put",
-+                "letnext_hop=ifhtl>0{",
-+                "pick(&",
-+                "(peer,addr,hop_overridden)",
-+            ),
-+            (
-+                "drive_relay_put_streaming",
-+                "letnext_hop=ifhtl>0{",
-+                "descended_closest_potentially_hosting(",
-+                "else{Some(peer)}",
-+            ),
-+            (
-+                "drive_relay_probe",
-+                "letnext_hop=ifhtl>0{",
-+                "descended_closest_potentially_hosting(",
-+                "matchpeer.socket_addr()",
-+            ),
-+            (
-+                "drive_relay_probe_reconcile",
-+                "ifhtl==0{",
-+                "descended_closest_potentially_hosting(",
-+                "matchpeer.socket_addr()",
-+            ),
-+        ] {
-+            let body = fn_body(&production, driver);
-+            let at = |needle: &str| {
-+                body.find(needle)
-+                    .unwrap_or_else(|| panic!("{driver}: missing `{needle}`"))
-+            };
-+            let ctx = at("PutHopCtx::new(");
-+            let guard = at(htl_guard);
-+            let select = at("descended_closest_potentially_hosting(");
-+            let resolve = at("hop_ctx.resolve(");
-+            let terminate = at("hop.terminate");
-+            assert!(
-+                ctx < select,
-+                "{driver}: the hop context precedes the selection"
-+            );
-+            assert!(
-+                guard < at(invoked),
-+                "{driver}: HTL is checked before the selection"
-+            );
-+            assert!(select < resolve && resolve < terminate, "{driver}: order");
-+            assert!(
-+                body[select..resolve].contains("hop_ctx.descended_own"),
-+                "{driver}: the selection must be given the descended location"
-+            );
-+            let peer_bound = body[resolve..]
-+                .find("letpeer=hop.peer;")
-+                .unwrap_or_else(|| panic!("{driver}: the resolved peer is not bound"));
-+            assert!(
-+                body[resolve + peer_bound..].contains(forwards_peer),
-+                "{driver}: the resolved peer must be the one forwarded to (`{forwards_peer}`)"
-+            );
-+            for forbidden in [
-+                "put_routing_should_terminate(",
-+                "is_strictly_closer(",
-+                "closest_potentially_hosting(DecisionLog",
-+            ] {
-+                assert!(
-+                    !body.contains(forbidden),
-+                    "{driver}: must not decide the stop itself (`{forbidden}`)"
++    fn gen_duration_saturates_bounds_past_u64_nanos() {
++        let rng = SimulationRng::new(1);
++        let max = Duration::from_nanos(u64::MAX);
++        // Both bounds saturate to the same value: an empty range, no panic.
++        assert_eq!(rng.gen_duration(Duration::MAX / 2..Duration::MAX), max);
++        // Only the end saturates: still drawn, inside the saturated range.
++        let start = max - Duration::from_secs(1);
++        let d = rng.gen_duration(start..Duration::MAX);
++        assert!(d >= start && d < max, "{d:?}");
++        assert_eq!(
++            rng.gen_duration(Duration::from_millis(5)..Duration::from_millis(5)),
++            Duration::from_millis(5)
++        );
++    }
++
+     #[test]
+     fn test_determinism_same_seed() {
+         let rng1 = SimulationRng::new(42);
+```
+
+**File**: `crates/core/src/transport/in_memory_socket.rs` (modified, +10/-3)
+```diff
+@@ -1183,9 +1183,16 @@ impl<T: TimeSource> InMemorySocket<T> {
+         match check_packet_delivery(&self.network_name, self.addr, fault_target, buf) {
+             PacketDeliveryDecision::Drop => Ok(buf.len()),
+             PacketDeliveryDecision::DelayedDelivery(delay) => {
+-                // For blocking context, just sleep and deliver
+-                // Note: For VirtualTime, this uses wall-clock sleep; consider using
+-                // blocking simulation methods if deterministic tests require it.
++                // A wall-clock sleep, even on VirtualTime. No simulated node
++                // reaches it: `Socket::send_to_blocking` has no caller outside
++                // test code (every other hit forwards it, e.g. `DemuxSocket`),
++                // and the QUIC endpoint sends through `try_send_to`
++                // (`quic/socket.rs`, `quic.rs`), which takes `send_now`'s
++                // scheduled delivery. `latency_is_applied_on_run_simulation_direct`
++                // runs a simulation with a fixed 4 h latency in seconds, which a
++                // datagram sleeping here would hang. A new production caller of
++                // `send_to_blocking` must schedule delivery as `send_now` does
++                // (#6496).
+                 std::thread::sleep(delay);
+                 deliver_packet_to_network(&self.network_name, target, data, from);
+                 Ok(buf.len())
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +4/-3)
+```diff
+@@ -8684,9 +8684,10 @@ fn test_direct_runner_churn() {
+ /// Regression test for #4694: direct-runner `ChurnConfig` crashes must actually
+ /// DROP packets, not merely set fault config.
+ ///
+-/// Before the fix, `run_simulation_direct` never installed the
+-/// packet-delivery callback and never set `enforce_fault_drops`, so the chaos
+-/// driver's `crash_node()` calls were inert: a "crashed" node kept exchanging
++/// Before #4694, `run_simulation_direct` never installed the packet-delivery
++/// callback that applies crashes (it was then opt-in per runner; since #6496
++/// `SimNetwork::new` installs it for every runner), so the chaos driver's
++/// `crash_node()` calls were inert: a "crashed" node kept exchanging
+ /// packets. Any near-K churn / partition validation on the direct runner was
+ /// therefore false-green — it asserted recovery from a fault that never
+ /// happened. This blocked trusting the demand-driven-hosting release-2 gate
+```
+
+**File**: `crates/core/tests/simulation_smoke.rs` (modified, +79/-15)
+```diff
+@@ -530,6 +530,19 @@ async fn test_fault_injection_bridge() {
+         lossy_report.anomalies.len()
+     );
+ 
++    // Read the injector's counters BEFORE clearing: `clear_fault_injection`
++    // replaces the injector and its stats. The loss must have been applied,
++    // not merely configured (#6496).
++    let lossy_stats = freenet::dev_tool::get_fault_injector("fault-bridge-lossy")
++        .expect("the lossy network has a fault injector")
++        .lock()
++        .unwrap()
++        .stats
++        .clone();
++    assert!(
++        lossy_stats.messages_dropped_loss > 0,
++        "50% loss must drop datagrams on the manual start path: {lossy_stats:?}"
++    );
+     sim_lossy.clear_fault_injection();
+ 
+     tracing::info!("Lossy run (50% loss) completed: {} events", lossy_total);
+@@ -569,27 +582,61 @@ async fn test_partition_injection_bridge() {
+     let pre_total: usize = pre_partition.values().sum();
+     tracing::info!("Pre-partition: {} events", pre_total);
+ 
+-    // Get actual node addresses from the simulation
++    // Cut the gateway off from both nodes, chosen by label so the split is
++    // the same in every process (`all_node_addresses` is a HashMap, whose
++    // order is not). Each node joined through the gateway and they have no
++    // link to each other, so the gateway's traffic crosses the cut whichever
++    // node it goes to.
+     let all_addrs = sim.all_node_addresses();
+-    assert!(
+-        all_addrs.len() >= 2,
+-        "Need at least 2 nodes for partition test"
+-    );
+-
+-    // Create a partition using real addresses
+-    let addrs: Vec<_> = all_addrs.values().copied().collect();
+-    let mid = addrs.len() / 2;
+-
+-    let side_a: HashSet<_> = addrs[..mid].iter().copied().collect();
+-    let side_b: HashSet<_> = addrs[mid..].iter().copied().collect();
++    let gateway = freenet::dev_tool::NodeLabel::gateway("partition-test", 0);
++    let side_a: HashSet<_> = [all_addrs[&gateway]].into();
++    let side_b: HashSet<_> = all_addrs
++        .iter()
++        .filter(|(label, _)| **label != gateway)
++        .map(|(_, addr)| *addr)
++        .collect();
++    assert_eq!(side_b.len(), 2, "test setup: two nodes beside the gateway");
+ 
+     let partition = Partition::new(side_a, side_b).permanent(0);
+     let fault_config = FaultConfig::builder().partition(partition).build();
+     sim.with_fault_injection(fault_config);
+ 
+-    // Let tokio tasks run during partition
+-    let_network_run(&mut sim, Duration::from_secs(2)).await;
+-
++    // Run until the partition has dropped a datagram, bounded by REAL time.
++    // Once formed, this network is silent on VirtualTime: the transport
++    // sends no keepalive (`VirtualTime::supports_keepalive`), and this
++    // manual path has no way to trigger a chosen operation (the event
++    // generator's operations are random). The first datagram after the
++    // handshakes is the gateway's connection-maintenance tick, a
++    // ConnectRequest routed through a node (measured at 15.4 s and 15.7 s
++    // of virtual time on a loaded machine). That task runs on tokio's clock,
++    // which this test does not pause, so it is bounded in real time, not
++    // virtual: it starts 2 s after the node, and its next tick follows
++    // within 6 s (5 s +-20%) below `min_connections` or 60 s at or above
++    // it. 90 s of real time covers the first two ticks either way, however
++    // fast virtual time runs. The partition was installed after start, by
++    // replacing the injector; it must drop datagrams across the cut, not
++    // merely be recorded (#6496). Read before clearing, which resets the
++    // counters.
++    let read_stats = || {
++        freenet::dev_tool::get_fault_injector("partition-test")
++            .expect("the network has a fault injector")
++            .lock()
++            .unwrap()
++            .stats
++            .clone()
++    };
++    let real_start = std::time::Instant::now();
++    let limit = Duration::from_secs(90);
++    while read_stats().messages_dropped_partition == 0 && real_start.elapsed() < limit {
++        let_network_run(&mut sim, Duration::from_secs(1)).await;
++    }
++    let ran = real_start.elapsed();
++    let stats = read_stats();
++    assert!(
++        stats.messages_dropped_partition > 0,
++        "the partition must drop datagrams between its sides within {ran:?} of real \
++         time: {stats:?}"
++    );
+     sim.clear_fault_injection();
+ 
+     tracing::info!("Partition injection bridge test passed");
+@@ -638,6 +685,23 @@ async fn test_latency_injection() {
+ 
+     let slow_events = sim_slow.get_event_counts().await;
+     let slow_total: usize = slow_events.values().sum();
++    // The latency must have been applied to datagrams, not merely configured
++    // (#6496). Read before clearing, which resets the counters.
++    let slow_stats = freenet::dev_tool::get_fault_injector("latency-injected")
++        .expect("the network has a fault injector")
++        .lock()
++        .unwrap()
++        .stats
++        .clone();
++    asse
+```
+
+**File**: `crates/fdev/src/testing.rs` (modified, +62/-8)
+```diff
+@@ -168,9 +168,14 @@ impl TestConfig {
+     }
+ 
+     /// Builds a FaultConfig from the CLI options.
+-    fn build_fault_config(&self) -> Option<FaultConfig> {
++    ///
++    /// # Errors
++    ///
++    /// Returns an error when `--latency-min` is greater than `--latency-max`.
++    /// `min == max` is a fixed latency.
++    fn build_fault_config(&self) -> anyhow::Result<Option<FaultConfig>> {
+         if !self.has_fault_injection() {
+-            return None;
++            return Ok(None);
+         }
+ 
+         let mut builder = FaultConfig::builder();
+@@ -181,6 +186,13 @@ impl TestConfig {
+ 
+         // Handle latency range
+         match (self.latency_min, self.latency_max) {
++            (Some(min), Some(max)) if min > max => {
++                anyhow::bail!(
++                    "--latency-min ({min} ms) must not be greater than --latency-max ({max} ms)"
 +                );
 +            }
-+        }
-+
-+        // The stop decision itself: terminate only through the predicate,
-+        // which an override always satisfies.
-+        let resolve = fn_body(&production, "resolve");
-+        assert!(resolve.contains("put_routing_should_terminate("));
-+        assert!(resolve.contains("selection.overridden"));
-+        let ring = fn_body(&production_ring(), "descended_closest_potentially_hosting");
-+        assert!(ring.contains("strictly_closer_candidates("));
-+        assert!(ring.contains("log.record("));
-+
-+        // The non-streaming terminus still replicates to the router's
-+        // unrestricted pick (`hop.peer` is that pick when the hop stops).
-+        let relay = fn_body(&production, "drive_relay_put");
-+        assert!(relay.contains("letpeer=hop.peer;"));
-+        assert!(relay.contains("letreplicate_to=peer.socket_addr();"));
-+        // Every failure of a forward to an overridden hop finalizes locally:
-+        // waiter registration, stream send, send/recv error, timeout.
-+        assert_eq!(
-+            relay
-+                .matches("put_forward_failure_finalizes_locally(hop_overridden)")
-+                .count(),
-+            5,
-+            "each forward-failur
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +508/-229)
-```diff
-@@ -40,7 +40,7 @@ use crate::operations::op_ctx::{
-     AdvanceOutcome, AttemptOutcome, OpCtx, RetryDriver, RetryLoopOutcome, drive_retry_loop,
- };
- use crate::operations::orphan_streams::{OrphanStreamError, STREAM_CLAIM_TIMEOUT};
--use crate::ring::{Location, PeerKeyLocation};
-+use crate::ring::{HopSelection, Location, PeerKeyLocation, is_strictly_closer};
- use crate::router::{RouteEvent, RouteOutcome};
- use crate::tracing::{NetEventLog, OperationFailure, state_hash_full};
- use crate::transport::StreamId;
-@@ -2002,7 +2002,29 @@ async fn run_relay_put<CB>(
- /// a farther peer.
- ///
- /// Returns `true` when the relay should stop forwarding and finalize
--/// locally.
-+/// locally: the chain descended to this node AND `closer_peer_exists` is
-+/// false.
-+///
-+/// # Stop only when no ready connected peer is strictly closer
-+///
-+/// This used to be tested against the router's cost-ranked pick: if the pick
-+/// was not strictly closer than this node, the hop stopped. The router
-+/// re-sorts the closest candidates by predicted cost, so the pick can be
-+/// farther than a peer that is geometrically closer, and the hop stopped with
-+/// a closer peer connected. Now the stop needs that NO ready, non-transient,
-+/// non-skipped connected peer is strictly closer than this node: if the
-+/// router's pick is not closer but another such peer is,
-+/// `Ring::descended_closest_potentially_hosting` lets the router rank only the
-+/// strictly-closer peers and the PUT goes to its pick. Equal distance is not
-+/// closer. Not changed: the originator (never "descended") and its first-hop
-+/// pick.
-+///
-+/// A simulation with the router's cost pick forced away from the key shows the
-+/// general shape: before, the PUT stopped at the first descended hop with
-+/// closer peers connected; now it reaches the nearest node. That is the shape
-+/// seen on one live PUT (a 1.2 MB PUT from nova-gw1 stored at a first hop
-+/// 0.155 from the key and went no further), but why that hop stopped is not
-+/// observable, so this is consistent with that incident, not shown to fix it.
- ///
- /// # The away-move alone is NOT sufficient (issue direction A)
- ///
-@@ -2073,32 +2095,129 @@ async fn run_relay_put<CB>(
- fn put_routing_should_terminate(
-     upstream_loc: Option<Location>,
-     own_loc: Option<Location>,
--    next_hop_loc: Option<Location>,
-     target: Location,
-+    closer_peer_exists: bool,
- ) -> bool {
--    let (upstream_loc, own_loc, next_hop_loc) = match (upstream_loc, own_loc, next_hop_loc) {
--        (Some(up), Some(own), Some(next)) => (up, own, next),
--        // Unknown upstream/own/next location: cannot compare distances,
--        // so keep the prior forward-always behaviour rather than guess.
-+    let (upstream_loc, own_loc) = match (upstream_loc, own_loc) {
-+        (Some(up), Some(own)) => (up, own),
-+        // Unknown upstream/own location: cannot compare distances, so keep
-+        // the forward-always behaviour rather than guess.
-         _ => return false,
-     };
--    let upstream_dist = upstream_loc.distance(target).as_f64();
--    let own_dist = own_loc.distance(target).as_f64();
--    let next_dist = next_hop_loc.distance(target).as_f64();
--
-     // Clause (1): the chain descended to reach us. The inbound hop
-     // (upstream → own) moved strictly closer to the target, so this node
-     // is the closest-seen point so far. At the originator loopback
-     // `upstream == own`, making this strictly-less comparison false and
-     // leaving the originator unguarded.
--    let descended_to_here = own_dist < upstream_dist;
-+    let descended_to_here =
-+        own_loc.distance(target).as_f64() < upstream_loc.distance(target).as_f64();
-+
-+    // Clause (2): no connected peer is strictly closer to the target than we
-+    // are. Equal distance is not closer.
-+    descended_to_here && !closer_peer_exists
-+}
++            // min == max is an empty range, which the builder turns into a
++            // fixed latency.
+             (Some(min), Some(max)) => {
+                 builder =
+                     builder.latency_range(Duration::from_millis(min)..Duration::from_millis(max));
+@@ -190,13 +202,13 @@ impl TestConfig {
+                 builder = builder.fixed_latency(Duration::from_millis(min));
+             }
+             (None, Some(max)) => {
+-                // Range from 0 to max
++                // Range from 0 to max (`--latency-max 0` is a fixed zero latency)
+                 builder = builder.latency_range(Duration::ZERO..Duration::from_millis(max));
+             }
+             (None, None) => {}
+         }
  
--    // Clause (2): the only forwardable next hop is NOT strictly closer to
--    // the target than we are — forwarding would climb back out of the
--    // neighbourhood we just reached (the #4363 overshoot).
--    let next_hop_moves_away = next_dist >= own_dist;
-+/// This node's location when the PUT chain descended to it (own is strictly
-+/// closer to the key than the upstream), `None` otherwise or when either
-+/// location is unknown. Only a descended hop applies the stop rule, so the
-+/// originator loopback (upstream == own) and a chain that has not reached the
-+/// neighbourhood keep the router's pick.
-+fn put_descended_own_loc(
-+    upstream_loc: Option<Location>,
-+    own_loc: Option<Location>,
-+    target: Location,
-+) -> Option<Location> {
-+    let (upstream_loc, own_loc) = (upstream_loc?, own_loc?);
-+    (own_loc.distance(target).as_f64() < upstream_loc.distance(target).as_f64()).then_some(own_loc)
-+}
- 
--    descended_to_here && next_hop_moves_away
-+/// What the stop rule needs to know about this hop, resolved before the
-+/// router picks a next hop.
-+struct PutHopCtx {
-+    upstream_loc: Option<Location>,
-+  
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +287/-8)
-```diff
-@@ -4344,7 +4344,41 @@ impl Ring {
-         contract_key: &ContractKey,
-         skip_list: impl Contains<std::net::SocketAddr>,
-     ) -> Option<PeerKeyLocation> {
-+        self.descended_closest_potentially_hosting(log_as, contract_key, skip_list, None)
-+            .map(|selection| selection.peer)
-+    }
-+
-+    /// [`Self::closest_potentially_hosting`] for a PUT relay hop, with the PUT
-+    /// stop rule applied inside the selection.
-+    ///
-+    /// `descended_own` is this node's location when the PUT chain descended to
-+    /// it (see `put_descended_own_loc`), `None` otherwise. When it is set and
-+    /// the router's cost-ranked pick over all candidates is not strictly closer
-+    /// to the key than this node, the router ranks only the ready,
-+    /// non-transient, non-skipped connected peers that are strictly closer, and
-+    /// the selection returns its pick (`overridden`). With no such peer the
-+    /// unrestricted pick is returned unchanged, and the caller stops the PUT.
-+    ///
-+    /// The selection the router records (the routing dataset's decision and the
-+    /// peer-selection counts) is the one returned, so the outcome of the
-+    /// forward joins the peer that was actually used. The probe that decides
-+    /// whether to narrow records nothing.
-+    pub(crate) fn descended_closest_potentially_hosting(
-+        &self,
-+        log_as: crate::router::dataset::DecisionLog,
-+        contract_key: &ContractKey,
-+        skip_list: impl Contains<std::net::SocketAddr>,
-+        descended_own: Option<Location>,
-+    ) -> Option<HopSelection> {
-         let routes = matches!(log_as, crate::router::dataset::DecisionLog::Joinable(_));
-+        // Test-only hook scope: PUT selections.
-+        let is_put = descended_own.is_some()
-+            || matches!(
-+                log_as,
-+                crate::router::dataset::DecisionLog::Joinable(
-+                    crate::node::network_status::OpType::Put
-+                )
-+            );
-         let log = self.candidate_log_for(log_as);
-         // The router read lock is held across candidate gathering and
-         // selection, as before candidate logging existed; it is released
-@@ -4353,13 +4387,27 @@ impl Ring {
-         let target = Location::from(contract_key);
-         self.connection_manager
-             .routing_with(target, None, skip_list, move |candidates| {
--                let (selected, decision, capture) = router.select_k_best_peers_capturing(
--                    candidates.iter(),
--                    target,
--                    1,
--                    log.as_ref().is_some_and(|(log, _)| log.capture),
--                    routes,
--                );
-+                let capture = log.as_ref().is_some_and(|(log, _)| log.capture);
-+                let pick_among = |candidates, capture, routes| {
-+                    hop_select(&router, target, candidates, capture, routes, is_put)
-+                };
-+                let mut overridden = false;
-+                let narrowed: Vec<PeerKeyLocation>;
-+                let mut candidates: &[PeerKeyLocation] = candidates;
-+                if let Some(own) = descended_own {
-+                    let probe = hop_probe(&router, target, candidates, is_put);
-+                    let probe_is_closer = probe
-+                        .first()
-+                        .is_some_and(|p| is_strictly_closer(p.location(), own, target));
-+                    if !probe_is_closer {
-+                        narrowed = strictly_closer_candidates(candidates, own, target);
-+                        if !narrowed.is_empty() {
-+                            overridden = true;
-+                            candidates = &narrowed;
-+                        }
-+                    }
-+                }
-+                let (selected, decision, capture) = pick_among(candidates, capture, routes);
-                 drop(router);
-                 if let Some((log, op)) = log {
-                     log.record(
-@@ -4380,9 +4428,10 @@ impl Ring {
-                     num_candidates = decision.candidates.len(),
-                     total_routing_events = decision.total_routing_events,
-                     selected = peer.is_some(),
-+                    overridden,
-                     "routing_decision"
-                 );
--                peer
-+                peer.map(|peer| HopSelection { peer, overridden })
-             })
-             .flatten()
+-        Some(builder.build())
++        Ok(Some(builder.build()))
      }
-@@ -7749,6 +7798,136 @@ fn read_fd_soft_limit() -> Option<u64> {
-     None
  }
  
-+/// Under test builds a PUT selection can be forced by `put_cost_pick_hook`:
-+/// the candidates the router sees are then just the forced pick.
-+fn hook_candidates(
-+    candidates: &[PeerKeyLocation],
-+    target: Location,
-+    is_put: bool,
-+) -> &[PeerKeyLocation] {
-+    #[cfg(any(test, feature = "testing"))]
-+    if let Some(pick) = is_put
-+        .then(|| put_cost_pick_hook::forced_pick(candidates, target))
-+        .flatten()
-+    {
-+        return std::slice::from_ref(pick);
-+    }
-+  
-```
-
-**File**: `crates/core/src/router.rs` (modified, +32/-1)
-```diff
-@@ -3273,6 +3273,37 @@ impl Router {
-         Vec<&'a PeerKeyLocation>,
-         RoutingDecisionInfo,
-         Option<dataset::DecisionCapture<'a>>,
-+    ) {
-+        self.select_k_best_peers_inner(peers, target_location, k, capture, routes, true)
-+    }
-+
-+    /// A selection that updates NO router statistics (neither the selection
-+    /// ranks nor the peer-selection counts) and captures nothing: the answer to
-+    /// "what would the router pick", for a caller that may discard it. The PUT
-+    /// stop rule probes the cost pick this way before deciding whether to
-+    /// narrow the candidates; the selection it then uses is the recorded one.
-+    pub(crate) fn select_k_best_peers_unrecorded<'a>(
-+        &self,
-+        peers: impl IntoIterator<Item = &'a PeerKeyLocation>,
-+        target_location: Location,
-+        k: usize,
-+    ) -> Vec<&'a PeerKeyLocation> {
-+        self.select_k_best_peers_inner(peers, target_location, k, false, false, false)
-+            .0
-+    }
-+
-+    fn select_k_best_peers_inner<'a>(
-+        &self,
-+        peers: impl IntoIterator<Item = &'a PeerKeyLocation>,
-+        target_location: Location,
-+        k: usize,
-+        capture: bool,
-+        routes: bool,
-+        record_stats: bool,
-+    ) -> (
-+        Vec<&'a PeerKeyLocation>,
-+        RoutingDecisionInfo,
-+        Option<dataset::DecisionCapture<'a>>,
-     ) {
-         let total_routing_events = self.failure_estimator.len();
+@@ -282,6 +294,8 @@ async fn config_sim_network(base_config: &TestConfig) -> anyhow::Result<SimNetwo
+         .cloned()
+         .unwrap_or_else(randomize_test_name);
+     let seed = base_config.seed.unwrap_or(SimNetwork::DEFAULT_SEED);
++    // Validated before the network is built, so a bad argument costs nothing.
++    let fault_config = base_config.build_fault_config()?;
+     let mut sim = SimNetwork::new(
+         name,
+         base_config.gateways,
+@@ -298,7 +312,7 @@ async fn config_sim_network(base_config: &TestConfig) -> anyhow::Result<SimNetwo
+     }
  
-@@ -3425,7 +3456,7 @@ impl Router {
+     // Apply fault injection if configured
+-    if let Some(fault_config) = base_config.build_fault_config() {
++    if let Some(fault_config) = fault_config {
+         tracing::info!(
+             "Enabling fault injection: loss={:?}, latency={:?}",
+             base_config.message_loss,
+@@ -390,7 +404,7 @@ mod tests {
+             churn_tick_ms: 5000,
+             command: TestMode::SingleProcess,
+         };
+-        assert!(config.build_fault_config().is_none());
++        assert!(config.build_fault_config().unwrap().is_none());
+         assert!(!config.has_fault_injection());
  
-             // Record where the winner sat in distance order, so the cost of the
-             // candidate-window truncation can be measured rather than guessed.
--            if let Some((distance_rank, winner, _, _)) = scored.first() {
-+            if let (true, Some((distance_rank, winner, _, _))) = (record_stats, scored.first()) {
-                 self.selection_ranks
-                     .record(*distance_rank, closest.len(), candidates_available);
-                 if routes {
-```
-
-**File**: `crates/core/tests/simulation_integration.rs` (modified, +141/-0)
-```diff
-@@ -26497,3 +26497,144 @@ fn test_every_origins_second_large_put_starts() {
-         "a node's event loop was held for {longest:?} by one event"
-     );
- }
-+
-+// ---------------------------------------------------------------------------
-+// PUT stops only when no connected peer is strictly closer to the key
-+// (hosting invariant 4; the gw1 live repro).
-+// ---------------------------------------------------------------------------
-+
-+/// What a streamed-PUT run left behind.
-+struct PutStopRun {
-+    /// Ring distance from the key of each node hosting it, nearest first.
-+    host_distances: Vec<f64>,
-+    /// Ring distance of the nearest-to-key node in the network.
-+    nearest_node_distance: f64,
-+}
-+
-+/// A 1.2 MB PUT from the node farthest from the key. With
-+/// `cost_window = Some(w)` the router's cost pick for every PUT hop is forced
-+/// to the farthest of the `w` geometrically closest candidates, which stands in
-+/// for a router whose learned cost prefers a peer that is not the closest to
-+/// the key. No GETs are issued: a GET caches copies along its path, which
-+/// would hide where the PUT stopped.
-+fn run_put_stop_sim(seed: u64, cost_window: Option<usize>) -> PutStopRun {
-+    use freenet::dev_tool::{Location, NodeLabel, ScheduledOperation, SimNetwork, SimOperation};
-+    const NUM_NODES: usize = 24;
-+    const STATE_LEN: usize = 1_200_000;
-+
-+    setup_deterministic_state(seed);
-+    let network = format!("put-stop-{seed:x}");
-+    let contract = SimOperation::create_test_contract(0xC3);
-+    let contract_key = contract.key();
-+    let key_loc = Location::from(&contract_key).as_f64();
-+    let state = SimOperation::create_large_state(STATE_LEN, 0x5A);
-+
-+    let wrap = |x: f64| x.rem_euclid(1.0);
-+    let node_locations: Vec<f64> = (0..NUM_NODES)
-+        .map(|i| wrap(key_loc + (i as f64 + 0.5) / NUM_NODES as f64))
-+        .collect();
-+
-+    let _hook = cost_window.map(freenet::dev_tool::PutCostPickGuard::farthest_of_closest);
-+
-+    let rt = create_runtime();
-+    let mut sim = rt.block_on(async {
-+        SimNetwork::new_with_node_locations(
-+            &network,
-+            1,
-+            NUM_NODES,
-+            10,
-+            7,
-+            6,
-+            3,
-+            seed,
-+            &node_locations,
-+        )
-+        .await
-+    });
-+    sim.disable_placement_migration();
-+    sim.with_streaming_threshold(64 * 1024);
-+    sim.with_controlled_op_interval(Duration::from_secs(5));
-+    sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
-+
-+    let locs = sim.get_peer_locations();
-+    let ranked = nodes_by_distance_to_key(&locs, NUM_NODES, key_loc);
-+    let ring_dist = |a: f64| {
-+        let d = (a - key_loc).abs();
-+        d.min(1.0 - d)
-+    };
-+    let origin = NodeLabel::node(&network, ranked[NUM_NODES - 1]);
-+    let operations = vec![ScheduledOperation::new(
-+        origin,
-+        SimOperation::Put {
-+            contract: contract.clone(),
-+            state,
-+            subscribe: false,
-+        },
-+    )];
-+
-+    let result = sim.run_controlled_simulation(
-+        seed,
-+        operations,
-+        Duration::from_secs(600),
-+        Duration::from_secs(120),
-+    );
-+    assert!(
-+        result.turmoil_result.is_ok(),
-+        "seed={seed:x}: sim failed: {:?}",
-+        result.turmoil_result.err()
-+    );
-+
-+    let mut host_distances: Vec<f64> = (1..=NUM_NODES)
-+        .filter(|n| result.is_node_hosting(&NodeLabel::node(&network, *n), &contract_key))
-+        .map(|n| ring_dist(locs[n]))
-+        .collect();
-+    host_distances.sort_by(f64::total_cmp);
-+    PutStopRun {
-+        host_distances,
-+        nearest_node_distance: ring_dist(locs[ranked[0]]),
-+    }
-+}
-+
-+/// A streamed PUT whose router cost pick is farther from the key than the hop
-+/// it is at, while a strictly closer peer is connected, must continue to a
-+/// closer peer until none is closer, so a copy lands at the nearest-to-key
-+/// node. The old rule tested the cost-ranked pick, stopped at the first
-+/// descended hop and left the copy far from the key (red on main: hosts only
-+/// at 0.104 and 0.479, nearest node 0.021). The control run, with the router's
-+/// pick left alone, reaches the nearest node, so the forced cost pick is what
-+/// the assertion tests.
-+///
-+/// Far GETs finding the copy is deliberately not asserted here: on main a far
-+/// GET also succeeds (the PUT origin and first hop still hold copies, and a GET
-+/// caches along its path), so such an assertion does not discriminate.
-+#[test_log::test]
-+fn test_streamed_put_continues_while_a_closer_peer_exists() {
-+    let seed = 0x6D57_0001_u64;
-+    let reaches_nearest = |run: &PutStopRun| {
-+        run.host_distances
-+            .first()
-+            // Two nodes can sit at the same distance on either side of the key.
-+            .is_some_and(|d| (d - run.nearest_node_distance).abs() < 1e-3)
-+    };
-+
-+    let control = run_put_stop_sim(seed, None);
-+    assert!(
-+        reaches_nearest(&control
-```
-
-**File**: `docs/design/demand-driven-hosting.md` (modified, +2/-0)
-```diff
-@@ -21,6 +21,8 @@ A peer hosts a contract because **real demand routed to it**. "Real demand" is o
+         // With message loss
+@@ -399,7 +413,7 @@ mod tests {
+             ..config.clone()
+         };
+         assert!(config_with_loss.has_fault_injection());
+-        let fault_config = config_with_loss.build_fault_config().unwrap();
++        let fault_config = config_with_loss.build_fault_config().unwrap().unwrap();
+         assert!(fault_config.message_loss_rate > 0.0);
  
- The first two drive the **subscription chain** of sections 3–6; the third places an **every-hop copy** retained under the demand gauge of section 9. What a peer does **not** do is keep a copy **durable regardless of demand**: it does not retain a contract merely because it once forwarded a request, because a neighbor pushed it, or because it relayed traffic for it. The every-hop copy from a routed GET/PUT is held under that gauge (retained by its subscriber count and its GET/PUT recency, and the first thing evicted once it has neither), which is exactly what separates legitimate every-hop hosting from the durable relay-caching anti-pattern (section 9). Replication degree is not a tunable global constant; it emerges from where demand exists and how requests route.
- 
-+*PUT stop rule (2026-11-27).* A PUT hop that the chain descended to stops only when no ready, non-transient, non-skipped connected peer is strictly closer to the key than itself (equal distance is not closer). If the router's cost-ranked pick is not closer but another such peer is, the router ranks only the strictly closer peers and the PUT continues to one of them. First-hop selection at the originator is unchanged. See `put_routing_should_terminate` in `crates/core/src/operations/put/op_ctx_task.rs`.
+         // With latency range
+@@ -409,6 +423,46 @@ mod tests {
+             ..config
+         };
+         assert!(config_with_latency.has_fault_injection());
+-        assert!(config_with_latency.build_fault_config().is_some());
++        assert!(config_with_latency.build_fault_config().unwrap().is_some());
 +
- ### There is no "relay" category
- 
- This is the single most important framing point, and it is easy to lose. A peer either **hosts** a contract (it holds the state, is subscribed, and stays fresh in the update mesh) or it **does not**. Forwarding a request one hop closer to the contract's key is just **routing**. It is not a persistent role, not a category, not a state a peer can be "stuck" in.
++        // min == max is a fixed latency, not an empty range that panics on
++        // the first datagram.
++        let config_fixed = TestConfig {
++            latency_min: Some(50),
++            latency_max: Some(50),
++            ..config_with_latency.clone()
++        };
++        let fixed = config_fixed.build_fault_config().unwrap().unwrap();
++        assert_eq!(
++            fixed.latency_range,
++            Some(Duration::from_millis(50)..Duration::from_nanos(50_000_001)),
++            "min == max must store the fixed-latency range"
++        );
++        let rng = freenet::simulation::SimulationRng::new(1);
++        assert_eq!(
++            fixed.generate_latency(&rng),
++            Some(Duration::from_millis(50))
++        );
++
++        // --latency-max 0 alone is a fixed zero latency.
++        let config_zero = TestConfig {
++            latency_min: None,
++            latency_max: Some(0),
++            ..config_with_latency.clone()
++        };
++        let zero = config_zero.build_fault_config().unwrap().unwrap();
++        assert_eq!(zero.generate_latency(&rng), Some(Duration::ZERO));
++
++        // min > max is rejected with a clear error.
++        let config_inverted = TestConfig {
++            latency_min: Some(80),
++            latency_max: Some(20),
++            ..config_with_latency
++        };
++        let err = config_inverted.build_fault_config().unwrap_err();
++        assert!(
++            err.to_string().cont
 ```
 
 ---
 
-### Incident Patch 2: `623d20d8` (2026-11-27)
-**Commit Message**: feat: compile contract code under CPU and memory limits in a separate process (off by default) (#6410)
+### Incident Patch 2: `a7ec1c9b` (2026-12-04)
+**Commit Message**: fix: let paced multi-MB contracts heal without being quarantined (#6591)
 
-**File**: `.claude/rules/contracts.md` (modified, +63/-0)
+**File**: `crates/core/src/node.rs` (modified, +65/-0)
 ```diff
-@@ -21,6 +21,69 @@ Engine type alias    → engine.rs          (selected by feature flag)
- **All `wasmtime::` imports MUST stay in `engine/wasmtime_engine.rs`.**
- Other wasm_runtime files use the `Engine` type alias and `WasmEngine` trait.
- 
-+### Compiling code (`engine/compile_limits.rs`, `engine/compile_verdicts.rs`)
+@@ -13840,7 +13840,26 @@ mod tests {
+             /// Every `SyncStateToPeer` heal emitted so far, as
+             /// (contract, target). This is the observable the "PRESERVE THE
+             /// HEAL" property is asserted on.
++            /// Drain the heals emitted so far, and deliver each one: this
++            /// harness has no broadcast queue, so it stands in for the queue
++            /// handing the leg to the peer, which is what lets the next
++            /// comparison judge the repair (#6574). Use
++            /// [`Self::drain_heals_undelivered`] for a heal still queued.
+             fn drain_heals(&mut self) -> Vec<(ContractKey, SocketAddr)> {
++                let out = self.drain_heals_undelivered();
++                for (key, target) in &out {
++                    if let Some(pk) = get_peer_key_from_addr(&self.op_manager, *target) {
++                        self.op_manager
++                            .interest_manager
++                            .record_state_delivered(key, &pk);
++                    }
++                }
++                out
++            }
 +
-+An acceptance rule applies before any compile of contract code, and of delegate
-+code on hosted nodes only (`Isolation::coarse_check_applies`; other delegates are
-+installed by the node's own client and are not checked). `compile_coalesced` takes binary
-+input only (text format is refused as not binary before any conversion), then
-+`compile_limits::check_module` validates the module with a `wasmparser` walk that
-+also counts size, functions, locals, control frames and their nesting (an
-+operator that splits code-generation blocks, such as `table.get` or
-+`call_indirect`, counts as a frame), branch edges, `br_table` targets,
-+block-type arity, operand stack height, types, element entries, table entries,
-+data segments, and operators, and refuses the module as soon as one counter
-+passes its limit.
-+
-+Operators are weighted by class: a short list of simple operators (constants,
-+locals, integer and float arithmetic, comparisons, conversions that cannot trap)
-+weighs 1; loads, stores, calls, globals, division, trapping float-to-integer
-+conversion and every SIMD operator weigh 96; every other operator, including any
-+a later `wasmparser` adds, weighs 2048. The default is the heavy weight, so do
-+not "fix" a refusal by adding an operator to a lighter list without measuring it
-+(see `operators_have_the_weight_of_their_class`, and `OPERATOR_MODEL_VERSION`,
-+which is part of the limits fingerprint). The weighted count is bounded per
-+function and per module, and so are its products with frames and with locals.
-+
-+The scan's `wasmparser` is pinned to the version wasmtime compiles with
-+(`scan_and_engine_use_one_wasmparser`). Compiles run on a pool of at most 4
-+threads (`compile_threads`), and at most `compile_concurrency()` compiles (a
-+quarter of the cores, 1 to 4) run at once.
-+
-+The limits are a network-wide acceptance rule, not a tuning knob: each sits at
-+least 2x above the largest value over deployed modules
-+(`engine/reference_shapes.json`, checked by
-+`reference_module_shapes_stay_inside_every_limit`), and most at 4x. The numeric
-+value of every limit is pinned by `every_limit_has_its_recorded_value`, so a
-+node on a build with other limits accepts other code, and a contract already
-+hosted can become refused after an upgrade. Raising or lowering one is a
-+rolling-upgrade event.
-+
-+A refusal is remembered per shared backend engine by `CompileVerdictCache` (keyed
-+by the code hash, 24 h, time from the node's `TimeSource`, text cut to
-+`MAX_DIAGNOSTIC_BYTES`), so repeated requests for the same bytes are answered
-+without scanning. Only refusals are remembered: a compile failure that is not a
-+property of the bytes is reported (`WasmError::Compile`), never cached, and never
-+classified as a bad module. Compile sites call `classify_compile_result`, which
-+maps a refusal to the permanent `ContractExecError::InvalidModule`. Nothing yet
-+acts on that class: a hosted contract that is refused after an upgrade keeps
-+failing its operations (answered from the cache) until demand-ordered eviction
-+drops it; a code-validity eviction trigger would be a new hosting mechanism and
-+needs its own design against `hosting-invariants.md`.
-+
-+Compilation is a separate path from the guest calls below: it runs on the
-+contract-handling path (a cache miss in `prepare_contract_call` or
-+`prepare_delegate_call`; the offload to a blocking thread does not free that
-+path, which waits for the result) and is not covered by the guest wall-clock
-+backstop. The limits above apply to contract code on every node and to delegate
-+code on hosted nodes only (other delegates are not checked). They are a coarse pre-filter and not a cost bound. With
-+`compile-isolation` on, a hard-capped worker process (CPU time, memory and wall
-+time limits) judges each module before the node compiles it, and that is what
-+bounds a module the pre-filter lets through (`compile_worker/caps.rs`).
-+
-+Adding a limit means adding its field to `ModuleShape`, a case to `limit_cases()`
-+and a new entry in `engine/reference_shapes.json` for each reference module.
-+
- ### Delegate contract access (`wasm_runtime/native_api.rs`, `delegate_api.rs`)
- 
- ```
-```
-
-**File**: `Cargo.lock` (modified, +2/-15)
-```diff
-@@ -2145,6 +2145,7 @@ dependencies = [
-  "rand 0.10.1",
-  "rand 0.9.4",
-  "rand_core 0.10.1",
-+ "rayon",
-  "redb",
-  "regex",
-  "reqwest",
-@@ -2188,7 +2189,7 @@ dependencies = [
-  "turmoil",
-  "ulid",
-  "url",
-- "wasmparser 0.258.0",
-+ "wasmparser 0.254.2",
-  "wasmtime",
-  "wat",
-  "which",
-@@ -8117,19 +8118,6 @@ dependencies = [
-  "serde",
- ]
- 
--[[package]]
--name = "wasmparser"
--version = "0.258.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d9a61719f93a87b16d325921e251800c4833f8fab50fa21c7de73aed50086313"
--dependencies = [
-- "bitflags 2.11.1",
-- "hashbrown 0.17.1",
-- "indexmap 2.14.0",
-- "semver",
-- "serde",
--]
--
- [[package]]
- name = "wasmparser"
- version = "0.260.0"
-@@ -8199,7 +8187,6 @@ dependencies = [
-  "wasmtime-internal-jit-icache-coherence",
-  "wasmtime-internal-unwinder",
-  "wasmtime-internal-versioned-export-macros",
-- "wat",
-  "windows-sys 0.61.2",
- ]
- 
-```
-
-**File**: `Cargo.toml` (modified, +11/-10)
-```diff
-@@ -130,26 +130,27 @@ wasmtime = { version = "48", default-features = false, features = [
-     "compile-time-builtins", "component-model", "component-model-async",
-     "coredump", "debug", "debug-builtins", "demangle", "addr2line",
-     "gc", "gc-drc", "gc-null", "parallel-compilation", "pooling-allocator",
--    "profiling", "runtime", "std", "threads", "wat",
-+    "profiling", "runtime", "std", "threads",
- ] }
- # Lightweight WASM section parser used to reject debug-compiled contracts at
- # PUT time (crates/core/src/client_events.rs::contains_debug_sections) and to
- # detect the deprecated host-clock import
- # (crates/core/src/conformance/host_clock.rs).
- #
--# This was pinned to match the copy wasmtime resolved transitively, so that
--# cargo reused one build. That is NO LONGER TRUE and the intent has not been
--# re-established: the lock now carries 0.244.0, 0.252.0 and 0.257.1, so we
--# parse with a different wasmparser from the one wasmtime validates with. It
--# is immaterial to both consumers today — each reads only section framing,
--# which is stable across these versions, and each runs immediately before a
--# real wasmtime validation that has the final say — but do not restate the
--# single-copy claim without re-checking `cargo tree -d -p wasmparser`.
--wasmparser = "0.258"
-+# The version is pinned to the one wasmtime resolves (`cargo tree -i
-+# wasmparser@<version>` must show wasmtime and wasmtime-environ on the same copy
-+# as this crate). The acceptance scan in
-+# crates/core/src/wasm_runtime/engine/compile_limits.rs runs a full validation
-+# and reads every operator, so it must parse exactly what the engine compiles.
-+# The unit test `scan_and_engine_use_one_wasmparser` fails when the lock file
-+# carries two different versions for the two consumers.
-+wasmparser = "0.254"
- # Test-only WAT assembler, so a fixture module can state its imports in text
- # rather than as hand-encoded LEB128. Already in the lock file: wasmtime's
- # "wat" feature above pulls the same crate, so this adds no new build.
- wat = "1"
-+# Bounded compile thread pool (crates/core/src/wasm_runtime/engine/wasmtime_engine.rs).
-+rayon = "1"
- 
- # Testing/simulation
- arbitrary = { version = "1", features = ["derive"] }
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +7/-1)
-```diff
-@@ -8,6 +8,8 @@ description = "Freenet core software"
- license-file = "LICENSE.md"
- repository = "https://github.com/freenet/freenet-core"
- readme = "README.md"
-+# Test data for the compile-limit tests; not needed to build the crate.
-+exclude = ["src/wasm_runtime/engine/reference_shapes.json"]
- 
- [package.metadata.freenet]
- # Minimum compatible protocol version. Peers older than this are rejected at
-@@ -105,6 +107,10 @@ tower-http = { workspace = true }
- ulid = { workspace = true }
- zeroize = { workspace = true }
- wasmtime = { workspace = true, optional = true }
-+# Compiles run on a small dedicated pool (see `compile_pool`), so a module's
-+# parallel compile cannot take every core or hold one function's compiler state
-+# per core.
-+rayon = { workspace = true, optional = true }
- # Always enabled (not gated on wasmtime-backend): debug-section rejection at
- # PUT time must run regardless of which WASM execution backend is compiled in.
- wasmparser = { workspace = true }
-@@ -356,7 +362,7 @@ nightly_tests = []
- # Enable with MALLOC_CONF="prof:true,lg_prof_sample:19" and send SIGUSR1 to dump heap profiles.
- jemalloc-prof = ["tikv-jemallocator/profiling", "dep:tikv-jemalloc-ctl"]
- # WASM runtime backend
--wasmtime-backend = ["dep:wasmtime"]
-+wasmtime-backend = ["dep:wasmtime", "dep:rayon"]
- # Test builds only, never a release: `FREENET_TEST_QUIC_PANIC` injects a panic
- # in QUIC code, to exercise the Windows QUIC crash-loop breaker through the
- # real binary (transport/quic/panic_injection.rs, #6031).
-```
-
-**File**: `crates/core/build/git_watch.rs` (modified, +4/-0)
-```diff
-@@ -456,6 +456,10 @@ mod tests {
-             // netcheck's getter spawn, read only by the `tracing::tracer`
-             // tests that pin the log env var names it sets.
-             "crates/netcheck/src/ephemeral.rs",
-+            // A real built contract, read only by the
-+            // `wasm_runtime::engine::{compile_limits, wasmtime_engine}` tests that
-+            // check the compile limits do not refuse modules shipped in this tree.
-+            "crates/fdev/resources/website_contract.wasm",
-         ];
-         let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-         let src = manifest_dir.join("src").canonicalize().unwrap();
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +5/-0)
-```diff
-@@ -2257,6 +2257,11 @@ fn log_umask_override() {
- fn log_umask_override() {}
- 
- fn main() {
-+    // A compile worker is this binary started with a hidden first argument. It
-+    // must run before anything else here (no logging, no config, no runtime) and
-+    // never returns; for any other start this returns at once.
-+    freenet::run_compile_worker_if_requested();
-+
-     // Anchor the bootstrap-latency clock at process start, before anything
-     // else, so `freenet.bootstrap.time_to_min_connections_seconds` measures
-     // what its name says — including config load, storage open and the
-```
-
-**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +4/-1)
-```diff
-@@ -160,7 +160,10 @@ async fn register_delegate_and_app_as(
-     user: Option<&UserSecretContext>,
- ) -> Registered {
-     let code = tokio::task::spawn_blocking(|| {
--        crate::wasm_runtime::tests::get_test_module("test_delegate_echo_params")
-+        // Release build: hosted-mode tests below run this delegate on a node
-+        // that refuses delegate code over the compile size limit, as a real
-+        // hosted node does. See `get_test_module_release`.
-+        crate::wasm_runtime::tests::get_test_module_release("test_delegate_echo_params")
-             .expect("build the fixture delegate")
-     })
-     .await
-```
-
-**File**: `crates/core/src/config.rs` (modified, +47/-0)
-```diff
-@@ -277,6 +277,20 @@ pub struct ConfigArgs {
-     #[arg(long, env = "FREENET_MODULE_CACHE_BUDGET_BYTES")]
-     pub module_cache_budget_bytes: Option<usize>,
- 
-+    /// Bound the CPU time and memory of compiling contract code: `off`
-+    /// (default), `dry-run` or `enforce`. In `dry-run` a hard-capped helper
-+    /// process checks a module on a thread of its own while the normal compile
-+    /// proceeds without waiting for it, and the node logs what it would refuse
-+    /// (a module is skipped when another dry-run check is running or memory is
-+    /// short); no outcome changes. `enforce` refuses what the check refuses.
-+    /// Delegate code is covered in `enforce` only on a node run with
-+    /// `--hosted-mode`. `enforce` needs a systemd `MemoryMax` of at least 4 GiB
-+    /// (or none): on a smaller limit the node cannot spare a worker beside its
-+    /// own memory, the startup check marks isolation degraded, and compiles are
-+    /// not checked. Linux only; other platforms ignore it.
-+    #[arg(long, env = "FREENET_COMPILE_ISOLATION", value_enum)]
-+    pub compile_isolation: Option<CompileIsolationMode>,
-+
-     /// Write the local append-only diagnostic event log (`_EVENT_LOG`).
-     ///
-     /// On by default in `local` mode, off in `network` mode. Local mode is a
-@@ -402,6 +416,7 @@ impl Default for ConfigArgs {
-             per_user_inactive_ttl_secs: None,
-             inactive_user_sweep_interval_secs: None,
-             module_cache_budget_bytes: None,
-+            compile_isolation: None,
-             enable_event_log: None,
-             shutdown_drain_secs: None,
-             disable_auto_update: false,
-@@ -1170,6 +1185,7 @@ impl ConfigArgs {
-                 self.module_cache_budget_bytes
-                     .get_or_insert(cfg.module_cache_budget_bytes);
++            /// Drain the heals emitted so far WITHOUT delivering them, as when
++            /// the broadcast queue is still holding the legs (budget pacing).
++            fn drain_heals_undelivered(&mut self) -> Vec<(ContractKey, SocketAddr)> {
+                 let mut out = Vec::new();
+                 while let Ok(ev) = self.notifications.notifications_receiver.try_recv() {
+                     if let Either::Right(NodeEvent::SyncStateToPeer { key, target, .. }) = ev {
+@@ -18364,6 +18383,52 @@ mod tests {
+                 h.drain_heals()
              }
-+            self.compile_isolation.get_or_insert(cfg.compile_isolation);
-             self.shutdown_drain_secs
-                 .get_or_insert(cfg.shutdown_drain_secs);
-             self.max_blocking_threads
-@@ -1756,6 +1772,7 @@ impl ConfigArgs {
-             module_cache_budget_bytes: self
-                 .module_cache_budget_bytes
-                 .unwrap_or_else(crate::wasm_runtime::default_module_cache_budget_bytes),
-+            compile_isolation: self.compile_isolation.unwrap_or_default(),
-             shutdown_drain_secs: self
-                 .shutdown_drain_secs
-                 .unwrap_or_else(default_shutdown_drain_secs),
-@@ -1996,6 +2013,12 @@ pub struct Config {
-     )]
-     pub module_cache_budget_bytes: usize,
  
-+    /// How the node bounds the compile of contract code (`off`, `dry-run`,
-+    /// `enforce`). See [`CompileIsolationMode`]. A release that does not know
-+    /// the key ignores it.
-+    #[serde(default, rename = "compile-isolation")]
-+    pub compile_isolation: CompileIsolationMode,
++            /// #6574, through the real `Summaries` handler: a peer stays stale
++            /// because our heals never left the broadcast queue (the per-contract
++            /// byte budget was pacing a multi-MB contract). Every heartbeat must
++            /// keep emitting the heal, and none may count as futile. Before the
++            /// fix the edge was quarantined at `QUARANTINE_THRESHOLD` rounds,
++            /// as the issue's node logged 25 minutes in.
++            #[tokio::test]
++            async fn heals_still_queued_never_quarantine_the_edge() {
++                let ours = vec![5u8; 128];
++                let theirs = vec![6u8; 128];
++                let mut h = build_harness("futile-undelivered", 17140, ours).await;
++                let (peer, key) = (h.new_peer, h.key);
++                let hash = contract_hash(&key);
 +
-     /// Whether to write the local append-only diagnostic event log
-     /// (`_EVENT_LOG`). Resolved in [`ConfigArgs::build`], where the operation
-     /// mode is known: defaults ON in `local` mode and OFF in `network` mode,
-@@ -3890,6 +3913,22 @@ pub enum OtelAuthMode {
-     Disabled,
- }
++                for round in 0..QUARANTINE_THRESHOLD * 3 {
++                    handle_interest_sync_message(
++                        &h.op_manager,
++                        peer,
++                        InterestMessage::Summaries {
++                            emitter: crate::message::SummariesEmitter::Other,
++                            entries: vec![SummaryEntry {
++                                hash,
++                                summary_bytes: Some(theirs.clone()),
++                            }],
++                        },
++                    )
++                    .await;
++                    let heals = h.drain_heals_undelivered();
++                    assert_eq!(
++                        heals,
++                        vec![(key, peer)],
++                        "round {round}: a stale edge whose heals were never \
++                         delivered must keep getting heals"
++                    );
++                }
++
++                let snap = h.op_manager.interest_manager.futile_repair_snapshot();
++                assert_eq!(snap.futile, 0, "no heal reached the peer: {snap:?}");
++                assert_eq!(snap.would_quarantine, 0, "{snap:?}");
++                assert_eq!(snap.quarantine_suppressed, 0, "{snap:?}");
++                assert!(
++                    snap.outcomes_undelivered > 0,
++                    "the deferred judgements must be counted: {snap:?}"
++                );
++            }
++
+             /// THE test for this feature. Two peers, the SAME number of
+             /// repairs emitted to each. The only difference is what the next
+             /// summary exchange said: one peer stays diverged forever (the
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +188/-24)
+```diff
+@@ -53,9 +53,21 @@ use crate::util::time_source::DynTimeSource;
+ /// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
+ pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
  
-+/// How a node bounds the CPU time and memory of compiling contract code.
+-/// Default per-contract burst capacity: 2 MiB. Absorbs normal interactive
+-/// spikes and full-state syncs for medium contracts with zero added delay.
+-pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 2.0 * 1024.0 * 1024.0;
++/// Default per-contract burst capacity: 64 MiB, about 11 full-state legs of a
++/// 5.5 MB web container.
 +///
-+/// `off` is the DEFAULT: compiles behave as before this option existed.
-+/// `dry-run` runs the bounded compile check beside every compile and records
-+/// what it would have decided, without changing any outcome. `enforce` refuses
-+/// code the check refuses. Linux only; other platforms behave as `off`.
-+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
-+#[serde(rename_all = "kebab-case")]
-+#[clap(rename_all = "kebab-case")]
-+pub enum CompileIsolationMode {
-+    #[default]
-+    Off,
-+    DryRun,
-+    Enforce,
-+}
++/// Web containers always send full state (a delta is impractical for them),
++/// so one republish costs `state_size` per co-host. With the former 2 MiB
++/// burst a single 5.5 MB republish could reach one co-host per ~23 minutes
++/// per node, serially, so an update took hours to spread (#6574). 64 MiB lets
++/// an occasional republish reach every co-host immediately. The sustained
++/// rate is unchanged, so a contract republishing continuously is still paced
++/// to [`DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC`]: a full refill takes about
++/// 4.5 hours. The one-shot exposure grows from 2 MiB to 64 MiB per contract
++/// per node (plus one leg, which could already be up to `MAX_STATE_SIZE`).
++/// This is the burst of a node WITHOUT an upload cap; a capped node's burst
++/// is sized from its uplink instead (see `BURST_UPLINK_SECONDS`).
++pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 64.0 * 1024.0 * 1024.0;
+ 
+ /// Maximum share of a node's configured upload cap (#6375 / #6465) that any
+ /// single contract's sustained broadcast budget may claim.
+@@ -65,10 +77,23 @@ pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
+ /// cap can never divide by zero or freeze convergence.
+ pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
+ 
+-/// Ratio of burst capacity (in seconds of sustained rate) when scaling burst
+-/// down proportionally with a lower node upload cap: 512s * 4 KiB/s = 2 MiB.
++/// Ratio of burst capacity (in seconds of sustained rate) on a node with no
++/// upload cap: 16384s * 4 KiB/s = 64 MiB.
+ const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
+ 
++/// On a node with an upload cap, one contract's burst may use at most this
++/// many seconds of the node's WHOLE uplink, or the pre-#6574 burst
++/// (`LEGACY_BURST_SECONDS` of the per-contract rate) if that is larger: at a
++/// 20 KiB/s cap that floor is 2 MiB, about 102 s. Without it the 64 MiB burst would
++/// occupy a 20 KiB/s uplink for about 55 minutes, because the per-contract
++/// rate saturates at its 4 KiB/s default for any cap above 20 KiB/s.
++const BURST_UPLINK_SECONDS: f64 = 100.0;
 +
- /// CLI/file args for the OpenTelemetry SDK metrics exporter.
++/// Floor for a capped node's burst, in seconds of its per-contract rate: the
++/// pre-#6574 scaling (2 MiB at 4 KiB/s), so no capped node gets a smaller
++/// burst than it had before.
++const LEGACY_BURST_SECONDS: f64 = 512.0;
++
+ /// Hard ceiling on negative token debt per contract (50 MiB, matching
+ /// `MAX_STATE_SIZE`). Prevents unbounded debt accumulation while still letting
+ /// any valid single state send once its bucket reaches zero.
+@@ -322,18 +347,26 @@ impl BroadcastBudget {
+     /// Effective `(rate_bps, burst_bytes)` given the node's current live
+     /// upload cap. Lock-free (`AtomicUsize::load`).
+     pub(crate) fn effective_limits(&self) -> (f64, f64) {
+-        let rate = match self
++        let cap = self
+             .global_bandwidth
+             .get()
+-            .and_then(|mgr| mgr.effective_total_limit())
+-        {
+-            Some(cap_bps) => (cap_bps as f64 * NODE_CAP_SINGLE_CONTRACT_SHARE)
+-                .min(self.default_rate_bps)
+-                .max(MIN_CONTRACT_BUDGET_BYTES_PER_SEC),
+-            None => self.default_rate_bps,
++            .and_then(|mgr| mgr.effective_total_limit());
++        let (rate, burst) = match cap {
++            Some(cap_bps) => {
++                let rate = (cap_bps as f64 * NODE_CAP_SINGLE_CONTRACT_SHARE)
++                    .min(self.default_rate_bps)
++                    .max(MIN_CONTRACT_BUDGET_BYTES_PER_SEC);
++                let burst = (cap_bps as f64 * BURST_UPLINK_SECONDS)
++                    .max(rate * LEGACY_BURST_SECONDS)
++                    .min(self.default_burst_bytes);
++                (rate, burst)
++            }
++            None => {
++                let rate = self.default_rate_bps;
++                (rate, self.default_burst_bytes.min(rate * BURST_SECONDS))
++            }
+         };
+-        let burst = self.default_burst_bytes.min(rate * BURST_SECONDS).max(1.0);
+-        (rate, burst)
++        (rate, burst.max(1.0))
+     }
+ 
+     /// Snapshot `(now, rate_bps, burst_bytes)` once for batch queue scans.
+@@ -688,6 +721,131 @@ mod tests {
+         (Arc::new(Notify::new()), Arc::new(Notify::new()))
+     }
+ 
++    /// 5.5 MiB, the web-container state size in #6574.
++    const WEB_APP_STATE: usize = 5_767_168;
++
++    /// Admit and commit one full-state leg, th
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +105/-0)
+```diff
+@@ -6922,6 +6922,14 @@ pub(super) async fn broadcast_to_single_peer(
+                             PropagationEvent::VerifyForcedDelivered,
+                         );
+                     }
++                    // #6574: a pending anti-entropy repair on this edge is
++                    // judged only once our state actually reached the peer. A
++                    // stream that failed or timed out gave the peer nothing to
++                    // converge on, so it must not make the next stale
++                    // comparison count as a futile repair.
++                    op_manager
++                        .interest_manager
++                        .record_state_delivered(&key, &peer_key);
+                     if let Some(guard) = missing_attempt_guard.as_mut() {
+                         guard.mark_delivered(payload_size);
+                     }
+@@ -6949,6 +6957,13 @@ pub(super) async fn broadcast_to_single_peer(
+                         "Broadcast stream completed successfully"
+                     );
+                 } else {
++                    // #6574: the leg spent the contract's byte budget and did
++                    // not arrive. Enough of these on one edge let a pending
++                    // repair be judged without a delivery, so a peer whose
++                    // streams never complete is still quarantined.
++                    op_manager
++                        .interest_manager
++                        .record_state_delivery_failed(&key, &peer_key);
+                     tracing::debug!(
+                         tx = %update_tx,
+                         peer = %peer_addr,
+@@ -7027,6 +7042,11 @@ pub(super) async fn broadcast_to_single_peer(
+             if let Some(claim) = budget_claim.take() {
+                 claim.commit_wire_bytes(inline_wire_bytes);
+             }
++            // #6574: the inline path has no separate transfer phase, so a
++            // successful send is the delivery signal (see the stream branch).
++            op_manager
++                .interest_manager
++                .record_state_delivered(&key, &peer_key);
+             record_propagation_event(
+                 op_manager,
+                 key.id(),
+@@ -8057,6 +8077,91 @@ mod tests {
+         }
+     }
+ 
++    /// #6574: the futile-repair detector judges an anti-entropy repair only
++    /// once a leg carrying our state was delivered, so the production delivery
++    /// hooks are its only input. If the delivery hook is dropped, every edge
++    /// on that path stays "undelivered" and quarantine silently stops working
++    /// until `UNDELIVERED_GRACE`; if the failure hook is dropped, a peer whose
++    /// streams never complete escapes quarantine just as long (either failure
++    /// looks exactly like the guard working),
++    /// and the detector's unit tests stay green because they call the hook
++    /// directly. So pin each call, in its branch, at statement position:
++    ///
++    /// * streamed leg: inside the `if delivered {` arm, right after the forced
++    ///   leg's report (which `verify_soon`'s own pin keeps first), so a failed
++    ///   or timed-out stream never counts;
++    /// * inline leg: right after the budget commit in the `if res.is_ok() {`
++    ///   arm, never in the error arm;
++    /// * failed streamed leg: first statement of the `else` arm of
++    ///   `if delivered {`;
++    /// * simulation fan-out (`p2p_protoc/broadcast.rs`): first statement after
++    ///   `send_success += 1;` in the success arm. The simulation's stream send
++    ///   has no completion signal, so there "delivered" means "send accepted".
++    ///
++    /// Comments and literals are stripped first, so a commented-out call does
++    /// not satisfy the pin. FALSIFY: delete or comment out any one of the
++    /// three calls, or move the stream call above `if delivered {`.
++    #[test]
++    fn futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin() {
++        fn compact_production(src: &str) -> String {
++            let production = src
++                .split("\n#[cfg(test)]\nmod ")
++                .next()
++                .expect("split yields a part");
++            crate::contract::source_pin_util::strip_comments_and_literals(production)
++                .chars()
++                .filter(|c| !c.is_whitespace())
++                .collect()
++        }
++        const HOOK: &str = "op_manager.interest_manager.record_state_delivered(&key,&peer_key);";
++
++        let queue = compact_production(include_str!("broadcast_queue.rs"));
++        assert_eq!(
++            queue.matches(HOOK).count(),
++            2,
++            "broadcast_to_single_peer must call the delivery hook exactly twice \
++             (stream delivered arm, inline success arm)"
++        );
++        assert!(
++            queue.contains(&format!(
++                "ifdelivered{{ifforced_leg.take().is_some_and(|leg|leg.delivered()){{\
++                 record_propagation_event(op_manager,key.id(),\
++                 PropagationEvent::VerifyF
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +4/-0)
+```diff
+@@ -1538,6 +1538,10 @@ impl P2pConnManager {
+                 );
+             } else {
+                 send_success += 1;
++                // #6574: same hook as the production queue's dispatch sites.
++                op_manager
++                    .interest_manager
++                    .record_state_delivered(&key, &peer_key);
+                 // Unlike production, a streamed full state here counts only
+                 // `SentFull`, no `wire_stream` or stream fate: `send_stream`
+                 // gives no completion signal. Inline sends still get their
+```
+
+**File**: `crates/core/src/ring/futile_repair.rs` (modified, +744/-9)
+```diff
+@@ -31,6 +31,25 @@
+ //!   heal loop skips (banned, quarantined, no local state, or over the
+ //!   per-message emit budget) are NOT attempts: no repair was sent, so the peer
+ //!   cannot be blamed for not converging.
++//! * Emitting the heal only ENQUEUES it on the broadcast queue, and the queue
++//!   may hold it for a long time: once a contract has spent its byte-budget
++//!   burst (#5057) it gets one full-state leg every `state_size / rate`
++//!   (about 23 minutes for a 5.5 MB state at the default 4 KiB/s), a newer
++//!   heal for the same edge replaces the queued one in place, and a streamed
++//!   leg can still fail in transit. So an attempt is only judged once a leg
++//!   carrying our state has been DELIVERED to that peer
++//!   ([`FutileRepairDetector::record_state_delivered`], called from both
++//!   fan-out paths: on stream completion, or on a successful inline send). A
++//!   comparison that finds the edge still stale while the attempt is
++//!   undelivered leaves the attempt pending and is counted in
++//!   [`FutileRepairSnapshot::outcomes_undelivered`]. The exemption is bounded:
++//!   after [`UNDELIVERED_FAILURE_LIMIT`] streamed legs of this contract to the
++//!   peer failed while a repair was pending, or after
++//!   [`UNDELIVERED_GRACE`] with no delivery at all, stale comparisons are
++//!   judged anyway. Before this (#6574) every
++//!   heartbeat counted a heal still waiting in the queue as futile, so a paced
++//!   contract was quarantined after five rounds, and each post-cooldown
++//!   re-probe, paced the same way, doubled the cooldown up to two hours.
+ //! * An **outcome observation** is the next *two-sided* summary comparison on
+ //!   that edge: both this node and the peer reported a summary for the
+ //!   contract, and the anti-entropy staleness predicate ruled on them. This
+@@ -220,6 +239,29 @@ pub(crate) fn quarantine_cooldown_max_jittered(base: Duration) -> Duration {
+ /// outcomes, it is measuring rotation latency more than repair failure.
+ pub(crate) const LONG_GAP_THRESHOLD: Duration = Duration::from_secs(60 * 60);
+ 
++/// How many streamed legs to an edge may be sent and fail to complete before
++/// a stale comparison on it is judged futile anyway (#6574).
++///
++/// Deferring judgement until a leg is delivered must not become a permanent
++/// exemption: a peer whose streams never complete would otherwise keep
++/// drawing full-state legs from the contract's byte budget forever and never
++/// be quarantined. A FAILED leg is what spends that budget, so failures are
++/// what this counts. Time is the wrong measure for it: the byte budget is per
++/// contract, so after the burst the legs to a contract's co-hosts are paced
++/// one after another, and a multi-MB contract's last co-host can wait hours
++/// in the queue (about 2 h per co-host for a 31 MB state at 4 KiB/s). A
++/// paced leg spends nothing and must not count.
++pub(crate) const UNDELIVERED_FAILURE_LIMIT: u8 = 3;
++
++/// Backstop for an edge whose repairs never reach the wire at all (the heal
++/// is skipped or dropped before dispatch, so neither a delivery nor a failure
++/// is ever recorded): after this long with no delivery, stale comparisons are
++/// judged futile anyway. Such repairs spend no budget, so this bounds only how
++/// long the edge stays pending; it is set well past any realistic pacing
++/// wait (see [`UNDELIVERED_FAILURE_LIMIT`]), which a shorter value would
++/// misjudge as futile.
++pub(crate) const UNDELIVERED_GRACE: Duration = Duration::from_secs(24 * 60 * 60);
++
+ /// Consecutive-futility rungs reported as a survival curve.
  ///
- /// Strictly independent of [`TelemetryArgs`]: no shared field, no shared
-@@ -7656,6 +7695,7 @@ per-user-secret-quota = 4194305
- per-user-inactive-ttl = 2592001
- inactive-user-sweep-interval = 3601
- module-cache-budget-bytes = 4294967296
-+compile-isolation = "dry-run"
- enable-event-log = true
- telemetry-enabled = true
- telemetry-endpoint = "http://127.0.0.1:14318"
-@@ -10838,6 +10878,7 @@ shutdown-drain-secs = 42
-             per_user_inactive_ttl_secs: None,
-             inactive_user_sweep_interval_secs: None,
-             module_cache_budget_bytes: None,
-+            compile_isolation: None,
-             enable_event_log: None,
-             shutdown_drain_secs: None,
-             disable_auto_update: false,
-@@ -10995,6 +11036,7 @@ shutdown-drain-secs = 42
-             per_user_inactive_ttl_secs: 1_234_567,
-             inactive_user_sweep_interval_secs: 7_200,
-             module_cache_budget_bytes: 987_654_321,
-+            compile_isolation: CompileIsolationMode::DryRun,
-             // Non-default on purpose: the seed is Local mode, where the #4968
-             // default is ON, so `Some(false)` fails this test if 
+ /// `ladder[i]` counts how many times any edge's consecutive-futile streak
+@@ -278,6 +320,37 @@ pub(crate) enum OutcomeEvidence {
+ struct EdgeState {
+     /// When a repair was emitted whose outcome has not been observed yet.
+     pending_since: Option<Instant>,
++    /// Whether a leg carrying our state was delivered to this peer while
++    /// `pending_since` was set. Only a delivered attempt can be judged futile
++    /// (#6574), unless [`UNDELIVERED_FAILURE_LIMIT`] failed legs or
++    /// [`UNDELIVERED_GRACE`] end the exemption. Cleared whenever the pending
++    /// attempt is settled.
++    delivered: bool,
++    /// Start of the current run of repair attempts on this edge with no
++    /// delivery to the peer since. Set when an attempt begins (new or
++    /// superseding) while it is unset and the edge is not marked delivered;
++    /// cleared by ANY delivery to this edge (with or without an
++    /// attempt pending) and by a converged verdict. Deliberately NOT cleared
++    /// by a futile settlement, so once [`UNDELIVERED_GRACE`] has passed every
++    /// further stale comparison counts and the edge can reach quarantine,
++    /// until a delivery shows the peer can receive our state again.
++    undelivered_since: Option<Instant>,
++    /// Streamed legs to this peer that were sent and did not complete WHILE a
++    /// repair attempt was pending, since the last delivery o
+```
+
+**File**: `crates/core/src/ring/interest.rs` (modified, +19/-0)
+```diff
+@@ -2106,6 +2106,25 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+             .try_begin_repair_attempt(contract, peer, self.now(), bypass_quarantine)
+     }
+ 
++    /// Record that a broadcast leg carrying our state for `contract` was
++    /// delivered to `peer` (a streamed leg that completed, or an inline leg the
++    /// bridge accepted), so an outstanding repair attempt on that edge can now
++    /// be judged (#6574). See `FutileRepairDetector::record_state_delivered`.
++    /// The call sites are pinned by
++    /// `futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin`.
++    pub(crate) fn record_state_delivered(&self, contract: &ContractKey, peer: &PeerKey) {
++        self.futile_repair.record_state_delivered(contract, peer);
++    }
++
++    /// Record that a streamed leg carrying our state for `contract` was sent
++    /// to `peer` and did not complete (#6574). See
++    /// `FutileRepairDetector::record_state_delivery_failed`; the call site is
++    /// pinned by `futile_repair_delivery_hooks_sit_in_the_delivered_branches_pin`.
++    pub(crate) fn record_state_delivery_failed(&self, contract: &ContractKey, peer: &PeerKey) {
++        self.futile_repair
++            .record_state_delivery_failed(contract, peer);
++    }
++
+     /// Return `true` when anti-entropy `SyncStateToPeer` heals on this
+     /// `(contract, peer)` edge are currently suppressed by futile-repair
+     /// quarantine.
+```
+
+**File**: `crates/core/src/router.rs` (modified, +8/-0)
+```diff
+@@ -415,6 +415,14 @@ pub(crate) struct NetworkEfficiencyV1 {
+     ///   undercount, and the honest denominator for `futile + productive`
+     ///   alongside `attempts`.
+     ///
++    /// Not on this row: since #6574 a stale comparison on an edge whose
++    /// repair has not been delivered yet (paced in the broadcast queue, or a
++    /// failed stream) is deferred, not settled, and counted only in the
++    /// in-process `FutileRepairSnapshot::outcomes_undelivered` (like
++    /// `quarantine_suppressed`). A deferred comparison appears in no row here,
++    /// so `attempts` minus the settled rows also includes repairs still
++    /// waiting to be delivered.
++    ///
+     /// Then read `tracked_edges` against `futile_repair::EDGE_CAPACITY`
+     /// together with `evictions_losing_streak`: a saturated LRU makes every
+     /// futility count an undercount, which is how `ms_unt_age` became useless.
+```
+
+---
+
+### Incident Patch 3: `9e69df71` (2026-12-04)
+**Commit Message**: fix(hosted): accept web.freenet.org as a migration source (#6589)
+
+**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +34/-4)
+```diff
+@@ -4,7 +4,7 @@
+ //! own peer. Three cooperating HTTP surfaces, on the SAME binary (a node can be
+ //! either side), plus a small confirmation page:
+ //!
+-//! 1. **Hosted MINT** — `POST /v{1,2}/hosted/migrate/mint` (on try.freenet.org).
++//! 1. **Hosted MINT** — `POST /v{1,2}/hosted/migrate/mint` (on web.freenet.org or try.freenet.org).
+ //!    Gated exactly like the live EXPORT (hosted ON + loopback + `XFP:https` +
+ //!    the durable `X-Freenet-User-Token`). Exports the user's secrets under a
+ //!    FRESH EPHEMERAL key, stores the ephemeral-keyed bundle + key server-side
+@@ -28,7 +28,7 @@
+ //!    own peer). Gated by the SAME loopback + trusted-origin gate as the live
+ //!    import (`hosted_import`), so only the node's own dashboard/confirmation
+ //!    page can drive it. Fetches the bundle over HTTPS from an ALLOWLISTED
+-//!    source (`try.freenet.org` only, https, default port) — a strict SSRF
++//!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
+ //!    guard — then imports it into `Local` with `overwrite=false`
+ //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
+ //!    in `skipped`, never clobbered).
+@@ -126,8 +126,15 @@ const MIGRATION_PULL_TIMEOUT_SECS: u64 = 30;
+ /// The ONLY hosts a local peer will pull a migration bundle FROM. A strict SSRF
+ /// allowlist: a caller-supplied `source` must be `https`, on the default port,
+ /// with a host in this list. Kept a small constant list so it is trivial to
+-/// extend, but shipped locked to the one production hosting origin.
+-const ALLOWED_MIGRATION_HOSTS: &[&str] = &["try.freenet.org"];
++/// extend. It names the production hosting node's two hostnames: the hosted
++/// page sends its own origin as `source`, and the node is served as
++/// web.freenet.org and, under its older name, try.freenet.org.
++///
++/// Keep it in step with the hosting node's public hostnames. Every name here
++/// must resolve straight to the hosting node with TLS terminated there, never
++/// through a proxy such as a CDN: the pull response carries the bundle and its
++/// decryption key, so whoever terminates TLS for a listed name can read it.
++const ALLOWED_MIGRATION_HOSTS: &[&str] = &["web.freenet.org", "try.freenet.org"];
+ 
+ // ---------------------------------------------------------------------------
+ // Pull-token store
+@@ -1080,6 +1087,29 @@ mod tests {
+         );
+     }
+ 
++    /// The hosted page sends its own origin as `source`, so a user on the
++    /// node's current name, web.freenet.org, must be accepted too. Before this
++    /// the allowlist named only try.freenet.org and the local peer refused the
++    /// migration with "migration source is not an allowed origin".
++    #[test]
++    fn ssrf_allowlist_accepts_the_hosting_node_under_web_freenet_org() {
++        assert_eq!(
++            allowed_migration_host("https://web.freenet.org"),
++            Some("web.freenet.org")
++        );
++        assert_eq!(
++            allowed_migration_host("https://Web.Freenet.Org/"),
++            Some("web.freenet.org")
++        );
++        // The same strictness applies to the new name.
++        assert!(allowed_migration_host("http://web.freenet.org").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org:8443").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org.evil.com").is_none());
++        assert!(allowed_migration_host("https://web.freenet.org@evil.com").is_none());
++        // Custom domains served by the same node are not migration sources.
++        assert!(allowed_migration_host("https://river.freenet.org").is_none());
++    }
++
+     #[test]
+     fn ssrf_allowlist_rejects_non_https_and_untrusted() {
+         // Non-https (plaintext) is rejected.
+```
+
+**File**: `crates/core/tests/hosted_mode_migrate.rs` (modified, +3/-2)
+```diff
+@@ -32,8 +32,9 @@
+ //!      back through the live delegate stack.
+ //!
+ //! The local `POST /v1/hosted/pull-import` endpoint is NOT driven here: its
+-//! outbound HTTPS fetch is locked to `https://try.freenet.org` (a strict SSRF
+-//! allowlist), so it cannot be exercised against a loopback-bound test server.
++//! outbound HTTPS fetch is locked to the hosting node's public hostnames (a
++//! strict SSRF allowlist), so it cannot be exercised against a loopback-bound
++//! test server.
+ //! Its gate + allowlist are covered by the `hosted_migrate` unit tests. To prove
+ //! the pulled bundle is a real, importable bundle we feed it into the existing
+ //! `POST /v1/import` endpoint directly (the same import `pull-import` would drive
+```
+
+**File**: `docs/custom-domains.md` (modified, +3/-0)
+```diff
+@@ -8,6 +8,9 @@ convention, so a domain can be pointed at any server that supports it.
+ 
+ The implementation is `crates/core/src/server/custom_domains.rs`.
+ 
++The DNS convention is also published as a standalone specification for
++implementers: <https://freenet.org/build/manual/architecture/custom-domain-dns/>.
++
+ ## The DNS convention
+ 
+ A domain owner publishes two things:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6420** (2026-11-27): fix: stop a PUT at a relay only when no connected peer is closer to the key (@sanity)
-- **PR #6417** (2026-11-27): chore: use the desaturated brand colours in the tray icon, logo and setup wizard (@sanity)
-- **PR #6415** (2026-11-27): test: split the native transport survivor sim into one test per run (@sanity)
-- **PR #6413** (2026-11-27): fix: remove native-connect demotion (@sanity)
-- **PR #6410** (2026-11-27): feat: compile contract code under CPU and memory limits in a separate process (off by default) (@sanity)
-- **PR #6408** (closed): fix: demote a native role only when rescues are a real share of its outcomes (@sanity)
+- **PR #6595** (2026-12-04): feat: busy page and active-user cap for hosted nodes (@sanity)
+- **PR #6594** (2026-12-04): fix: apply simulation faults (crash, partition, loss, latency) on every runner (@sanity)
+- **PR #6591** (2026-12-04): fix: let paced multi-MB contracts heal without being quarantined (@sanity)
+- **PR #6590** (2026-12-04): perf(secrets): bound aggregate snapshot disk usage, sweep dormant histories, and clean hosted user residues (@sanity)
+- **PR #6589** (2026-12-04): fix(hosted): accept web.freenet.org as a migration source (@sanity)
+- **PR #6587** (2026-12-04): fix: size the resync response deadline from the response (@sanity)
 
 ---
 
@@ -2732,40 +2970,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stop a PUT at a relay only when no connected peer is closer to the key
+## X. apply simulation faults (crash, partition, loss, latency) on every runner
 
 **RULE**:
-When implementing operations in `.config/nextest.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node/network_bridge/in_memory.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c0198d2`: stop a PUT at a relay only when no connected peer is closer to the key. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5242dc5e`: apply simulation faults (crash, partition, loss, latency) on every runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/nextest.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node/network_bridge/in_memory.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# PUT stop rule: two 24-node simulations that each move a 1.2 MB streamed state
-# (about 4 minutes in total locally, so close to the default 240s cap and over it
-# on a slower runner).
-# retries = 0: a deterministic simulation, and three attempts would use most of
-# the Simulation job.
-[[profile.ci.overrides]]
-filter = "test(test_streamed_put_continues_while_a_closer_peer_exists)"
-slow-timeout = { period = "300s", terminate-after = 3 }
-retries = 0
-
+    /// Messages that passed every drop rule and were given a latency drawn
+    /// from `FaultConfig::latency_range`
+    /// Messages delivered by `FaultInjectorState::advance_time` (the
+    /// `QueuedDelivery` path, which no runner uses today)
+    /// Total latency drawn from `latency_range` (in nanoseconds), summed over
+    /// the `messages_queued` messages
+    /// Returns the average latency drawn from `latency_range` per message
+    /// that received one (`total_latency_nanos / messages_queued`).
+            .checked_div(self.messages_queued)
+            messages_queued: 20,
+            messages_delayed_delivered: 0,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Messages queued for delayed delivery (VirtualTime mode)
+    /// Messages delivered after delay
+    /// Total latency added (in nanoseconds) across all delayed messages
+    /// Returns the average latency added per delayed message.
+            .checked_div(self.messages_delayed_delivered)
+    /// Opt-in: when true, the network's packet-delivery callback DROPS every
+    /// packet to/from a crashed node (`config.crashed_nodes`, counted in
+    /// `stats.messages_dropped_crash`) OR blocked by an active partition
+    /// (`config.partitions`, counted in `stats.messages_dropped_partition`).
+    /// Off by default so merely installing the callback does not silently
+    /// change fault behavior for networks that never opted in. Both
+    /// `SimNetwork::run_controlled_simulation` (scripted `CrashNode`, #4642 piece F)
+    /// and `SimNetwork::run_simulation_direct` (churn driver crashes, #4694) set it
+    /// so their injected faults are real packet drops rather than silent no-ops.
+    pub enforce_fault_drops: bool,
+            enforce_fault_drops: false,
+            messages_queued: 0,
+            messages_delayed_delivered: 20,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c0198d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5242dc5e` are properly handled with clean fallback behavior.
 
 
 ## Consequences

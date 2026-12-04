@@ -16042,3 +16042,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-04T08:26:35.453Z |
 | `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-04T08:54:15.139Z |
 | `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-04T09:15:11.154Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `014f59e9` | Multi-dimensional audit evidence | 2026-12-04T09:35:28.926Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `7cbe834b` | Multi-dimensional audit evidence | 2026-12-04T09:35:43.388Z |
+| `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-04T09:39:55.260Z |
+| `learn-dom-f-d3b6077b` | `project://hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | 2026-12-04T09:40:26.828Z |

@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "9ed58f07",
+    "sourceVersion": "014f59e9",
     "license": "NOASSERTION",
-    "contentHash": "01f71fd829098a6fd597c7a5aae94e75aab06cb3460d6e2a584982302d096705",
-    "lastHarvestedAt": "2026-12-04T04:05:00.720Z",
+    "contentHash": "679a91f246172bdce5efbe7f1611353c9f1ddc4bfb8fdd8997411586f3309392",
+    "lastHarvestedAt": "2026-12-04T09:35:28.926Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "96d16bfb",
+    "sourceVersion": "7cbe834b",
     "license": "Apache-2.0",
-    "contentHash": "9ac54fa8c2d1c98cc4df5f614aace38b667149c9e8da2c7a693bdb189d4c04d8",
-    "lastHarvestedAt": "2026-12-03T13:48:11.774Z",
+    "contentHash": "52a06b1502e8cd33d5b3212dbda58665c0c004448411ae860e929a95d0a2dfaf",
+    "lastHarvestedAt": "2026-12-04T09:35:43.388Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12435,8 +12435,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "6537ee51c17df092b4fc049470904e04142c49c4bb682bd214995d4b4f97c95e",
-    "lastHarvestedAt": "2026-11-29T16:26:50.800Z",
+    "contentHash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
+    "lastHarvestedAt": "2026-12-04T09:39:55.260Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf"
   },
   "hf-thinkingmachines-inkling-2-small": {

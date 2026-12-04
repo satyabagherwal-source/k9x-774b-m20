@@ -16009,3 +16009,7 @@
 | `CYCLE-20261204-ZBY1` | `2026-12-04T08:26:35.449Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`ac638935...`) |
 | `CYCLE-20261204-YWKE` | `2026-12-04T08:54:15.134Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md` | Yes (`242edf5b...`) |
 | `CYCLE-20261204-PTPO` | `2026-12-04T09:15:11.148Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`7f9c646b...`) |
+| `CYCLE-20261204-FXCQ` | `2026-12-04T09:35:28.922Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12199` | Yes (`679a91f2...`) |
+| `CYCLE-20261204-G8IE` | `2026-12-04T09:35:43.382Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12200` | Yes (`52a06b15...`) |
+| `CYCLE-20261204-LMUW` | `2026-12-04T09:39:55.256Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12201, Rule 12202, Rule 12203` | Yes (`976940b6...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T09:40:26.828Z` | `hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D3B6077B` [Domain F] | Yes (`11f60478...`) |

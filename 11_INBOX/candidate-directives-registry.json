@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T09:15:16.641Z",
+  "last_updated": "2026-12-04T09:40:30.691Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105249,6 +105249,68 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-02A948-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-ME6Y",
+      "directive_title": "apply simulation faults (crash, partition, loss, latency) on every runner",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ME6Y-apply-simulation-faults-crash-partition-loss-latency-on-every-runner.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MCQL",
+      "directive_title": "[UI] Guard list entries for ListFormatter and keep workingDir and securityContex",
+      "source_repo": "meshery-meshery-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MCQL-ui-guard-list-entries-for-listformatter-and-keep-workingdir-and-securitycontex.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MBHB",
+      "directive_title": "Delta-Only Quantized Serialization Standard",
+      "source_repo": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MBHB-delta-only-quantized-serialization-standard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-MBHC",
+      "directive_title": "RoPE YaRN Boundary Context Extrapolation Invariant",
+      "source_repo": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MBHC-rope-yarn-boundary-context-extrapolation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DF399D",
+      "directive_title": "[UI] Guard list entries for ListFormatter and keep workingDir and securityContex",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meshery-meshery",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DF399D--ui-guard-list-entries-for-listformatter.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-78E417",
+      "directive_title": "apply simulation faults (crash, partition, loss, latency) on every runner",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "freenet-freenet-core",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-78E417-apply-simulation-faults-crash-partition-.md",
       "staged_date": "2026-12-04"
     }
   ]

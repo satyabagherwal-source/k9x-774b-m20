@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T06:58:09.370Z",
+  "updated_at": "2026-12-04T09:40:26.825Z",
   "statistics": {
-    "total_nodes": 714,
+    "total_nodes": 715,
     "total_edges": 283,
     "domain_distribution": {
       "D": 416,
@@ -14,7 +14,7 @@
       "K": 50,
       "L": 12,
       "G": 1,
-      "F": 38,
+      "F": 39,
       "B": 5,
       "E": 2,
       "I": 16,
@@ -15937,6 +15937,28 @@
       ],
       "created_at": "2026-12-04T06:58:09.370Z",
       "updated_at": "2026-12-04T06:58:09.370Z"
+    },
+    "DOM-F-D3B6077B": {
+      "id": "DOM-F-D3B6077B",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Sensory Degradation from Full-Network Refusal Ablation (BUG-ABLIT-01)",
+      "summary": "Early layers in vision-language models process visual patch tokens and syntactic structural tokens. Projecting out the refusal vector—derive -> Activation directions are not globally semantic; lower transformer layers represent spatial/syntactic primitives that must remain invariant.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T09:39:59.320Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-04T09:40:26.825Z",
+      "updated_at": "2026-12-04T09:40:26.825Z"
     }
   },
   "edges": [
