@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "54e50a0e",
+    "sourceVersion": "f4e72ae5",
     "license": "MIT",
-    "contentHash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
-    "lastHarvestedAt": "2026-12-04T00:55:15.811Z",
+    "contentHash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
+    "lastHarvestedAt": "2026-12-04T13:06:37.947Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "52f377c3",
+    "sourceVersion": "cf83ed2d",
     "license": "Apache-2.0",
-    "contentHash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
-    "lastHarvestedAt": "2026-12-03T13:59:59.268Z",
+    "contentHash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
+    "lastHarvestedAt": "2026-12-04T13:06:41.831Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -12575,8 +12575,8 @@
     "sourceUrl": "https://huggingface.co/higurashi-ai/Haru-4B",
     "sourceVersion": "hf-higurashi-ai-haru-4b",
     "license": "Open-Source",
-    "contentHash": "9e9334ac566f47fbb6e5375982d3deb9d120dc29e5375f91fb9c6a64e77f0a34",
-    "lastHarvestedAt": "2026-11-29T18:21:12.445Z",
+    "contentHash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
+    "lastHarvestedAt": "2026-12-04T13:06:26.055Z",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b"
   },
   "jithin-sabu-purge-app": {

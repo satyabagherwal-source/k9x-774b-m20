@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T12:48:23.935Z",
-  "total_cycles_completed": 15193,
-  "total_learnings_persisted": 15193,
-  "total_rules_promoted": 13243,
+  "last_updated": "2026-12-04T13:06:41.837Z",
+  "total_cycles_completed": 15196,
+  "total_learnings_persisted": 15196,
+  "total_rules_promoted": 13245,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:01:40.591Z",
-      "repository": "baidu/Unlimited-OCR-2",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:01:42.600Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:01:52.673Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:11:35.647Z",
       "repository": "RecursiveSI/flint-v1.1",
@@ -1403,6 +1382,27 @@
       "repository": "deepseek-ai/DeepSeek-V3.2",
       "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:06:26.062Z",
+      "repository": "higurashi-ai/Haru-4B",
+      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:06:37.953Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:06:41.837Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

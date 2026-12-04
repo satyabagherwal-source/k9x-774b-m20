@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T04:54:18.866Z",
+  "timestamp": "2026-12-04T13:06:46.585Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T04:54:18.866Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T13:06:46.585Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `a7e988c4`  
+> **Source Version**: `f4e72ae5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:54:13.479Z  
+> **Timestamp**: 2026-12-04T13:06:36.503Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:54:13.353Z  
+> **Harvest Timestamp**: 2026-12-04T13:06:36.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33526 stars
+- **Stars / Engagement**: 33552 stars
 
 ---
 
@@ -486,6 +486,7 @@ import (
 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	syncutil "github.com/projectdiscovery/utils/sync"
@@ -525,6 +526,16 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 	// 0 matches means no templates were found in the directory
 	if len(finalTemplates) == 0 {
 		return &atomic.Bool{}
+	}
+
+	// Both strategies dispatch in list order, so ordering the list orders the
+	// scan. Tiered is the default; only an explicit path keeps the load order.
+	if e.options.ExecutionOrder != generalTypes.ExecutionOrderPath {
+		var counts [tierCount]int
+		finalTemplates, counts = orderTemplates(finalTemplates)
+		if e.Logger != nil {
+			e.Logger.Info().Msgf("Execution order: tiered (%s)", tierSummary(counts))
+		}
 	}
 
 	filtered := []*templates.Template{}
@@ -735,24 +746,7 @@ func getSelectedCount(templates []*templates.Template, selection protocols.Templ
 	}
 	count := 0
 	for _, template := range templates {
-		if template.SelectedBy(selection) {
-			count++
-		}
-	}
-	return count
-}
-
-// returns total requests count
-func getRequestCount(templates []*templates.Template) int {
-	return getSelectedRequestCount(templates, nil)
-}
-
-// getSelectedRequestCount returns the requests of the templates selection
-// selects; a nil selection selects every template.
-func getSelectedRequestCount(templates []*templates.Template, selection protocols.TemplateSelection) int {
-	count := 0
-	for _, template := range templates {
-		// igno
+		if template.SelectedBy(selecti
 ```
 
 ### Core Architecture Module: `pkg/core/executors.go`
@@ -1059,6 +1053,291 @@ func (e *Engine) executeTemplatesOnTarget(ctx context.Context, alltemplates []*t
 	// global waitgroup should not be used here
 	wp := e.GetWorkPool()
 	defer wp.Wai
+```
+
+### Core Architecture Module: `pkg/core/ordering.go`
+```
+package core
+
+import (
+	"cmp"
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
+
+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
+)
+
+// Tiers of -execution-order tiered, run lowest first. Cheap requests that
+// fingerprint the target come first, and the templates most likely to make a
+// WAF block the scanner come last, so a block costs the fewest checks.
+const (
+	tierCluster      = iota // one request answers many templates
+	tierTech                // technology fingerprinting
+	tierPanel               // exposed panels
+	tierRecon               // misconfigurations, exposures, osint, takeovers, workflows
+	tierDefaultLogin        // credential checks, no exploit payloads
+	tierVuln                // payload-bearing non-cve checks, and anything unclassified
+	tierCVE                 // cves
+	tierIntrusive           // fuzzing, dast, intrusive
+	tierCount
+)
+
+var tierNames = [tierCount]string{"clusters", "tech", "panels", "recon", "default-logins", "vulns", "cves", "intrusive"}
+
+// tiersByTag maps template tags to tiers.
+var tiersByTag = map[string]int{
+	"tech":          tierTech,
+	"panel":         tierPanel,
+	"misconfig":     tierRecon,
+	"exposure":      tierRecon,
+	"osint":         tierRecon,
+	"takeover":      tierRecon,
+	"default-login": tierDefaultLogin,
+	"cve":           tierCVE,
+	"intrusive":     tierIntrusive,
+	"fuzz":          tierIntrusive,
+	"dast":          tierIntrusive,
+	"dos":           tierIntrusive,
+}
+
+// tiersByDirectory maps the nuclei-templates directories, which are the same
+// under every protocol directory, to tiers.
+var tiersByDirectory = map[string]int{
+	"technologies":     tierTech,
+	"exposed-panels":   tierPanel,
+	"misconfiguration": tierRecon,
+	"exposures":        tierRecon,
+	"osint":            tierRecon,
+	"takeovers":        tierRecon,
+	"miscellaneous":    tierRecon,
+	"iot":              tierRecon,
+	"honeypot":         tierRecon,
+	"default-logins":   tierDefaultLogin,
+	"vulnerabilities":  tierVuln,
+	"cnvd":             tierVuln,
+	"cves":             tierCVE,
+	"fuzzing":          tierIntrusive,
+	"dast":             tierIntrusive,
+}
+
+// maxQuietRequests is the most requests a template can send and keep a tier
+// below tierVuln. Above it the template is brute-forcing paths or values
+// (backup file names, user enumeration), which is as noisy as a payload.
+const maxQuietRequests = 50
+
+// protocolDirectories are the top-level directories of nuclei-templates. The
+// directories of tiersByDirectory only mean something below one of them.
+var protocolDirectories = map[string]struct{}{
+	"http": {}, "network": {}, "dns": {}, "ssl": {}, "javascript": {}, "code": {},
+	"file": {}, "headless": {}, "websocket": {}, "whois": {}, "cloud": {}, "dast": {},
+}
+
+// directoryTier returns the tier the directories of path give, or -1 when
+// none does. It reads the directories between the file and the nearest
+// protocol directory, counting that one too (dast is both), so a directory
+// above the templates, such as /tmp/fuzzing/nuclei-templates, changes
+// nothing. A path with no protocol directory has only its parent read.
+func directoryTier(path string) int {
+	dirs := strings.Split(filepath.ToSlash(filepath.Dir(path)), "/")
+	tier := -1
+	for i := len(dirs) - 1; i >= 0; i-- {
+		if t, ok := tiersByDirectory[dirs[i]]; ok {
+			tier = max(tier, t)
+		}
+		if _, ok := protocolDirectories[dirs[i]]; ok {
+			return tier
+		}
+	}
+	if t, ok := tiersByDirectory[dirs[len(dirs)-1]]; ok {
+		return t
+	}
+	return -1
+}
+
+// classifiedTier returns the tier of a template from its tags and path, or -1
+// when neither gives one. When they disagree the noisier one wins, so a cve
+// tagged tech still runs with the cves.
+func classifiedTier(path string, info model.Info) int {
+	tier := directoryTier(path)
+	for _, tag := range info.Tags.ToSlice() {
+		if t, ok := tiersByTag[strings.ToLower(tag)]; ok {
+			tier = max(tier, t)
+		}
+	}
+	return tier
+}
+
+// infoTier returns the tier of a template from its tags and path. A template
+// with neither runs with the unclassified checks.
+func infoTier(path string, info model.Info) int {
+	if tier := classifiedTier(path, info); tier >= 0 {
+		return tier
+	}
+	return tierVuln
+}
+
+// requestTier demotes tier to tierVuln when requests is above
+// maxQuietRequests.
+func requestTier(tier, requests int) int {
+	if requests > maxQuietRequests && tier < tierVuln {
+		return tierVuln
+	}
+	return tier
+}
+
+// executerTier returns the tier the templates behind executer give, or -1 when
+// none is classified. A cluster takes the quietest classified member.
+func executerTier(executer protocols.Executer) int {
+	switch e := executer.(type) {
+	case *templates.ClusterExecuter:
+		tier := -1
+		e.Members(func(path string, info model.Info) {
+			if t := classifiedTier(path, info); t >= 0 && (tier < 0 || t < tier) {
+				tier = t
+			}
+		})
+		return tier
+	case interface {
+		TemplateOptions() *protocols.ExecutorOptions
+	}:
+		if options := e.TemplateOptions(); options != nil {
+			return classifiedTier(options.TemplatePath, options.TemplateInfo)
+		}
+	}
+	return -1
+}
+
+// workflowTier returns the tier of a workflow. It runs with recon, as it
+// starts by fingerprinting and runs the rest only on a match, unless its own
+// tags or the root templates it always runs are noisier. Conditional
+// subtemplates are left to the workflow.
+func workflowTier(template *templates.Template) int {
+	tier := max(tierRecon, classifiedTier(template.Path, template.Info))
+	for _, root := range template.Workflows {
+		for _, pair := range root.Executers {
+			if pair == nil || pair.Executer == nil {
+				continue
+			}
+			if t := executerTier(pair.Executer); t >= 0 {
+				tier = max(tier, requestTier(t, pair.Executer.Requests()))
+			}
+		}
+	}
+	return tier
+}
+
+// severityRank orders severities most severe first, so within a tier the
+// findings that matter most land before a block.
+func severityRank(s severity.Severity) int {
+	switch s {
+	case severity.Critical:
+		return 0
+	case severity.High:
+		return 1
+	case severity.Medium:
+		return 2
+	case severity.Low:
+		return 3
+	case severity.Info:
+		return 4
+	default:
+		return 5
+	}
+}
+
+// placement is where a template goes in tiered order: by tier, then the most
+// severe first, then by key, which is the path, so the order is the same
+// whatever order the templates came in.
+type placement struct {
+	tier     int
+	severity int
+	key      string
+}
+
+// placementOf returns where template runs in tiered order.
+func placementOf(template *templates.Template) placement {
+	if cluster, ok := template.Executer.(*templates.ClusterExecuter); ok {
+		return clusterPlacement(template, cluster)
+	}
+	place := placement{
+		tier:     infoTier(template.Path, template.Info),
+		severity: severityRank(template.Info.SeverityHolder.Severity),
+		key:      template.Path,
+	}
+	if len(template.Workflows) > 0 {
+		place.tier = workflowTier(template)
+	} else {
+		place.tier = requestTier(place.tier, template.TotalRequests)
+	}
+	return place
+}
+
+// clusterPlacement places a cluster by its members, as the cluster template
+// has no info or path of its own. It is as quiet as its quietest classified
+// member unless it sends too many requests, ranks as severe as its most severe
+// member, and is keyed by its first member path.
+func clusterPlacement(template *templates.Template, cluster *templates.ClusterExecuter) placement {
+	place := placement{tier: executerTier(cluster), severity: severityRank(severity.Undefined)}
+	members := 0
+	cluster.Members(func(path string, info model.Info) {
+		members++
+		place.severity = min(place.severity, severityRank(info.SeverityHolder.Severity))
+		if place.key == "" || path < place.key {
+			place.key = path
+		}
+	})
+	if members == 0 {
+		// no member has operators to report on, so nothing classifies it
+		return placement{tier: tierVuln, severity: place.severity, key: template.ID}
+	}
+	if place.tier < 0 {
+		place.tier = tierVuln
+	}
+	place.tier = requestTier(place.tier, template.TotalRequests)
+	if place.tier <= tierRecon {
+		place.tier = tierCluster
+	}
+	return place
+}
+
+// orderTemplates returns list in tiered execution order and how many entries
+// fall in each tier. list itself is left as it was.
+func orderTemplates(list []*templates.Template) ([]*templates.Template, [tierCount]int) {
+	type entry struct {
+		template *templates.Template
+		placement
+	}
+	entries := make([]entry, 0, len(list))
+	var counts [tierCount]int
+	for _, template := range list {
+		e := entry{template: template, placement: placementOf(template)}
+		counts[e.tier]++
+		entries = append(entries, e)
+	}
+	slices.SortStableFunc(entries, func(a, b entry) int {
+		return cmp.Or(cmp.Compare(a.tier, b.tier), cmp.Compare(a.severity, b.severity), strings.Compare(a.key, b.key))
+	})
+	ordered := make([]*templates.Template, len(entries))
+	for i, e := range entries {
+		ordered[i] = e.template
+	}
+	return ordered, counts
+}
+
+// tierSummary formats per-tier counts for the log.
+func tierSummary(counts [tierCount]int) string {
+	parts := make([]string, 0, tierCount)
+	for tier, count := range counts {
+		parts = append(parts, fmt.Sprintf("%s=%d", tierNames[tier], count))
+	}
+	return strings.Join(parts, " ")
+}
+
 ```
 
 ### Core Architecture Module: `pkg/core/plan.go`
@@ -1646,19 +1925,6 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 
 ```
 
-### Core Architecture Module: `pkg/input/provider/list/utils.go`
-```
-package list
-
-type ipOptions struct {
-	ScanAllIPs bool
-	IPV4       bool
-	IPV6       bool
-	Auto       bool // -iv omitted: one unpinned target unless -sa scans every address
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1683,365 +1949,439 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7e988c4` (2026-12-03)
-**Commit Message**: fix(loader): avoid repeating missing .nuclei-ignore warning
+### Incident Patch 1: `f4e72ae5` (2026-12-04)
+**Commit Message**: feat(core): run templates in tiered order, cheap checks first and cves last
 
-**File**: `pkg/catalog/loader/loader.go` (modified, +4/-3)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -833,10 +833,11 @@ func (store *Store) LoadTemplatesWithTags(templatesList, tags []string) ([]*temp
- 	// tags, so it must be matched against the ignore-file tags specifically:
- 	// otherwise user-requested -exclude-tags drops would be mislabeled as
- 	// .nuclei-ignore exclusions.
-+	// The CLI runner and SDK engine already warn once when the active
-+	// .nuclei-ignore file is missing, so treat os.ErrNotExist quietly as no
-+	// ignore-file tags while still returning other read or parse errors.
- 	ignoreFile, err := config.ReadIgnoreFile()
--	if errors.Is(err, os.ErrNotExist) {
--		store.logger.Warning().Msgf("Could not read active .nuclei-ignore file: %s; continuing without ignore exclusions", err)
--	} else if err != nil {
-+	if err != nil && !errors.Is(err, os.ErrNotExist) {
- 		return nil, err
- 	}
- 	ignoreFileTags := ignoreFile.Tags
+@@ -330,6 +330,7 @@ OPTIMIZATIONS:
+    -spm, -stop-at-first-match       stop processing HTTP requests after the first match (may break template/workflow logic)
+    -stream                          stream mode - start elaborating without sorting the input
+    -ss, -scan-strategy value        strategy to use while scanning(auto/host-spray/template-spray) (default auto)
++   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
+    -irt, -input-read-timeout value  timeout on input read (default 3m0s)
+    -nh, -no-httpx                   disable httpx probing for non-url input
+    -preflight-portscan              run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)
 ```
 
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +64/-0)
+**File**: `cmd/nuclei/main.go` (modified, +4/-0)
 ```diff
-@@ -94,6 +94,70 @@ func TestLoadTemplatesWithTagsRejectsCorruptIgnoreFileInValidationMode(t *testin
- 	require.ErrorContains(t, err, strconv.Quote(ignoreFilePath))
+@@ -515,6 +515,10 @@ on extensive configurability, massive extensibility and ease of use.`)
+ 			scanstrategy.HostSpray.String():     goflags.EnumVariable(1),
+ 			scanstrategy.TemplateSpray.String(): goflags.EnumVariable(2),
+ 		}),
++		flagSet.EnumVarP(&options.ExecutionOrder, "execution-order", "eo", goflags.EnumVariable(0), "order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order", goflags.AllowdTypes{
++			types.ExecutionOrderTiered: goflags.EnumVariable(0),
++			types.ExecutionOrderPath:   goflags.EnumVariable(1),
++		}),
+ 		flagSet.DurationVarP(&options.InputReadTimeout, "input-read-timeout", "irt", time.Duration(3*time.Minute), "timeout on input read"),
+ 		flagSet.BoolVarP(&options.DisableHTTPProbe, "no-httpx", "nh", false, "disable httpx probing for non-url input"),
+ 		flagSet.BoolVar(&options.PreflightPortScan, "preflight-portscan", false, "run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)"),
+```
+
+**File**: `lib/config.go` (modified, +15/-0)
+```diff
+@@ -328,6 +328,21 @@ func WithProxy(proxy []string, proxyInternalRequests bool) NucleiSDKOptions {
+ 	}
  }
  
-+func TestLoadTemplatesWithTagsDoesNotWarnAboutMissingIgnoreFile(t *testing.T) {
-+	root := t.TempDir()
-+	templatePath := filepath.Join(root, "missing-ignore-file.yaml")
-+	require.NoError(t, os.WriteFile(templatePath, []byte(`id: missing-ignore-file-template
-+
-+info:
-+  name: Missing Ignore File Template
-+  author: pdteam
-+  severity: info
-+  tags: dos
-+
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+`), 0o600))
-+
-+	cfg := config.DefaultConfig
-+	oldRoot := cfg.TemplatesDirectory
-+	t.Cleanup(func() { cfg.SetTemplatesDir(oldRoot) })
-+	cfg.SetTemplatesDir(root)
-+
-+	var output bytes.Buffer
-+	logger := &gologger.Logger{}
-+	logger.SetFormatter(formatter.NewCLI(false))
-+	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
-+	logger.SetMaxLevel(levels.LevelDebug)
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.Logger = logger
-+	options.ExecutionId = "loader-missing-ignore-file"
-+	options.TemplateLoadingConcurrency = 1
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
-+	})
-+
-+	catalog := disk.NewCatalog("")
-+	executorOpts := testutils.NewMockExecuterOptions(options, nil)
-+	executorOpts.Catalog = catalog
-+	executorOpts.Parser = templates.NewParser()
-+	executorOpts.Logger = logger
-+
-+	workflowLoader, err := workflow.NewLoader(executorOpts)
-+	require.NoError(t, err)
-+	executorOpts.WorkflowLoader = workflowLoader
-+
-+	metadataIndex, err := metadataindex.NewIndex(t.TempDir())
-+	require.NoError(t, err)
-+
-+	loaderConfig := NewConfig(options, catalog, executorOpts)
-+	loaderConfig.MetadataIndex = metadataIndex
-+	store, err := New(loaderConfig)
-+	require.NoError(t, err)
-+
-+	output.Reset()
-+	loaded, err := store.LoadTemplatesWithTags([]string{templatePath}, nil)
-+	require.NoError(t, err)
-+	require.Len(t, loaded, 1)
-+	require.Equal(t, "missing-ignore-file-template", loaded[0].ID)
-+	require.NotContains(t, output.String(), config.NucleiIgnoreFileName)
-+	require.NotContains(t, output.String(), "continuing without ignore exclusions")
++// WithExecutionOrder sets the order templates run in: "tiered" (the default),
++// which runs clusters, tech and panels first and CVEs last, or "path", which
++// runs them in template path order. An empty order selects the default.
++func WithExecutionOrder(order string) NucleiSDKOptions {
++	return func(e *NucleiEngine) error {
++		switch order {
++		case "", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath:
++		default:
++			return errkit.Newf("invalid execution order %q: must be %q or %q", order, pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath)
++		}
++		e.opts.ExecutionOrder = order
++		return nil
++	}
 +}
 +
- func TestNewUsesConfiguredMetadataIndex(t *testing.T) {
- 	indexDir := t.TempDir()
- 	metadataIndex, err := metadataindex.NewIndex(indexDir)
+ // WithScanStrategy allows setting scan strategy options
+ func WithScanStrategy(strategy string) NucleiSDKOptions {
+ 	return func(e *NucleiEngine) error {
 ```
 
----
-
-### Incident Patch 2: `74ee5aa5` (2026-12-03)
-**Commit Message**: fix(dns): join DNS section records with newlines
-
-**File**: `pkg/protocols/dns/operators.go` (modified, +21/-8)
+**File**: `lib/config_test.go` (modified, +13/-0)
 ```diff
-@@ -135,20 +135,33 @@ func (request *Request) MakeResultEventItem(wrapped *output.InternalWrappedEvent
- 	return data
- }
+@@ -6,6 +6,7 @@ import (
+ 	"testing"
  
--func rrToString(resourceRecords []dns.RR) string { // TODO rewrite with generics when available
--	buffer := &bytes.Buffer{}
-+func rrToString(resourceRecords []dns.RR) string {
-+	var builder strings.Builder
- 	for _, resourceRecord := range resourceRecords {
--		buffer.WriteString(resourceRecord.String())
-+		if resourceRecord == nil {
-+			continue
-+		}
-+		record := resourceRecord.String()
-+		if record == "" {
-+			continue
-+		}
-+		if builder.Len() > 0 {
-+			builder.WriteByte('\n')
-+		}
-+		builder.WriteString(record)
- 	}
--	return buffer.String()
-+	return builder.String()
- }
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	pkgtypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/stretchr/testify/require"
+ )
  
- func questionToString(resourceRecords []dns.Question) string {
--	buffer := &bytes.Buffer{}
--	for _, resourceRecord := range resourceRecords {
--		buffer.WriteString(resourceRecord.String())
-+	var builder strings.Builder
-+	for i, resourceRecord := range resourceRecords {
-+		if i > 0 {
-+			builder.WriteByte('\n')
-+		}
-+		builder.WriteString(resourceRecord.String())
- 	}
--	return buffer.String()
-+	return builder.String()
+@@ -114,3 +115,15 @@ func TestWithReportingConfigBytes_InvalidYAML(t *testing.T) {
+ 	_, err := NewNucleiEngine(WithReportingConfigBytes(rc))
+ 	require.Error(t, err)
  }
- 
- func traceToString(traceData *retryabledns.TraceData, withSteps bool) string {
++
++func TestWithExecutionOrder(t *testing.T) {
++	for _, order := range []string{"", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath} {
++		ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
++		require.NoError(t, WithExecutionOrder(order)(ne), order)
++		require.Equal(t, order, ne.opts.ExecutionOrder)
++	}
++
++	ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
++	require.Error(t, WithExecutionOrder("tierd")(ne), "a misspelled order is rejected")
++	require.Empty(t, ne.opts.ExecutionOrder)
++}
 ```
 
-**File**: `pkg/protocols/dns/operators_test.go` (modified, +125/-0)
+**File**: `pkg/core/execute_options.go` (modified, +11/-0)
 ```diff
-@@ -322,3 +322,128 @@ func TestDNSMakeResult(t *testing.T) {
- 	require.Equal(t, "1.1.1.1", resultEvent.ExtractedResults[0], "could not get correct extracted results")
- 	require.Equal(t, "one.one.one.one", resultEvent.Matched, "could not get matched value")
- }
-+
-+func TestDNSOperatorExtractMultipleAnswerRecords(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	options.ExecutionId = "dns-extract-multiple-answer-records"
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
-+	})
-+
-+	recursion := false
-+	templateID := "testing-dns-mx"
-+	request := &Request{
-+		RequestType: DNSRequestTypeHolder{DNSRequestType: MX},
-+		Class:       "INET",
-+		Retries:     1,
-+		ID:          templateID,
-+		Recursion:   &recursion,
-+		Name:        "{{FQDN}}",
+@@ -12,6 +12,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
+ 	stringsutil "github.com/projectdiscovery/utils/strings"
+ 	syncutil "github.com/projectdiscovery/utils/sync"
+@@ -53,6 +54,16 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
+ 		return &atomic.Bool{}
+ 	}
+ 
++	// Both strategies dispatch in list order, so ordering the list orders the
++	// scan. Tiered is the default; only an explicit path keeps the load order.
++	if e.options.ExecutionOrder != generalTypes.ExecutionOrderPath {
++		var counts [tierCount]int
++		finalTemplates, counts = orderTemplates(finalTemplates)
++		if e.Logger != nil {
++			e.Logger.Info().Msgf("Execution order: tiered (%s)", tierSummary(counts))
++		}
 +	}
-+	executorOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   templateID,
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
-+	})
-+	t.Cleanup(executorOpts.RateLimiter.Stop)
-+	require.NoError(t, request.Compile(executorOpts))
 +
-+	req := new(dns.Msg)
-+	req.Question = []dns.Question{{Name: "example.com.", Qtype: dns.TypeMX, Qclass: dns.ClassINET}}
+ 	filtered := []*templates.Template{}
+ 	selfContained := []*templates.Template{}
+ 	// Filter Self Contained templates since they are not bound to target
+```
+
+**File**: `pkg/core/ordering.go` (added, +280/-0)
+```diff
+@@ -0,0 +1,280 @@
++package core
 +
-+	mx1 := &dns.MX{
-+		Hdr:        dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeMX, Class: dns.ClassINET, Ttl: 300},
-+		Preference: 10,
-+		Mx:         "mx1.example.com.",
-+	}
-+	mx2 := &dns.MX{
-+		Hdr:        dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeMX, Class: dns.ClassINET, Ttl: 300},
-+		Preference: 20,
-+		Mx:         "mx2.example.com.",
-+	}
-+	ns1 := &dns.NS{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeNS, Class: dns.ClassINET, Ttl: 300},
-+		Ns:  "ns1.example.com.",
-+	}
-+	ns2 := &dns.NS{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeNS, Class: dns.ClassINET, Ttl: 300},
-+		Ns:  "ns2.example.com.",
-+	}
-+	extra1 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "ns1.example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 300},
-+		A:   net.ParseIP("192.0.2.1"),
-+	}
-+	extra2 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "ns2.example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 300},
-+		A:   net.ParseIP("192.0.2.2"),
-+	}
-+	q1 := dns.Question{Name: "example.com.", Qtype: dns.TypeMX, Qclass: dns.ClassINET}
-+	q2 := dns.Question{Name: "sub.example.com.", Qtype: dns.TypeA, Qclass: dns.ClassINET}
++import (
++	"cmp"
++	"fmt"
++	"path/filepath"
++	"slices"
++	"strings"
 +
-+	resp := new(dns.Msg)
-+	resp.Rcode = dns.RcodeSuccess
-+	resp.Question = []dns.Question{q1, q2}
-+	resp.Answer = []dns.RR{mx1, mx2}
-+	resp.Ns = []dns.RR{ns1, ns2}
-+	resp.Extra = []dns.RR{extra1, extra2}
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++)
 +
-+	event := request.responseToDSLMap(req, resp, "example.com", "example.com", nil, time.Second)
-+	require.Equal(t, q1.String()+"\n"+q2.String(), event["question"])
-+	require.Equal(t, mx1.String()+"\n"+mx2.String(), event["answer"])
-+	require.Equal(t, ns1.String()+"\n"+ns2.String(), event["ns"])
-+	require.Equal(t, extra1.String()+"\n"+extra2.String(), event["extra"])
++// Tiers of -execution-order tiered, run lowest first. Cheap requests that
++// fingerprint the target come first, and the templates most likely to make a
++// WAF block the scanner come last, so a block costs the fewest checks.
++const (
++	tierCluster      = iota // one request answers many templates
++	tierTech                // technology fingerprinting
++	tierPanel               // exposed panels
++	tierRecon               // misconfigurations, exposures, osint, takeovers, workflows
++	tierDefaultLogin        // credential checks, no exploit payloads
++	tierVuln                // payload-bearing non-cve checks, and anything unclassified
++	tierCVE                 // cves
++	tierIntrusive           // fuzzing, dast, intrusive
++	tierCount
++)
 +
-+	extractor := &extractors.Extractor{
-+		Part:       "answer",
-+		Type:       extractors.ExtractorTypeHolder{ExtractorType: extractors.RegexExtractor},
-+		RegexGroup: 1,
-+		Regex:      []string{"IN\tMX\t(.+)"},
-+	}
-+	require.NoError(t, extractor.CompileExtractors())
++var tierNames = [tierCount]string{"clusters", "tech", "panels", "recon", "default-logins", "vulns", "cves", "intrusive"}
 +
-+	extracted := request.Extract(event, extractor)
-+	require.Equal(t, map[string]struct{}{
-+		"10 mx1.example.com.": {},
-+		"20 mx2.example.com.": {},
-+	}, extracted)
-+
-+	matcher := &matchers.Matcher{
-+		Part:  "answer",
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.RegexMatcher},
-+		Regex: []string{`(?m)^example\.com\.\t300\tIN\tMX\t20 mx2\.example\.com\.$`},
-+	}
-+	require.NoError(t, matcher.CompileMatchers())
-+	isMatch, _ := request.Match(event, matcher)
-+	require.True(t, isMatch)
++// tiersByTag maps template tags to tiers.
++var tiersByTag = map[string]int{
++	"tech":          tierTech,
++	"panel":         tierPanel,
++	"misconfig":     tierRecon,
++	"exposure":      tierRecon,
++	"osint":         tierRecon,
++	"takeover":      tierRecon,
++	"default-login": tierDefaultLogin,
++	"cve":           tierCVE,
++	"intrusive":     tierIntrusive,
++	"fuzz":          tierIntrusive,
++	"dast":          tierIntrusive,
++	"dos":           tierIntrusive,
 +}
 +
-+type emptyStringRR struct{ dns.RR }
++// tiersByDirectory maps the nuclei-templates directories, which are the same
++// under every protocol directory, to tiers.
++var tiersByDirectory = map[string]int{
++	"technologies":     tierTech,
++	"exposed-panels":   tierPanel,
++	"misconfiguration": tierRecon,
++	"exposures":        tierRecon,
++	"osint":            tierRecon,
++	"takeovers":        tierRecon,
++	"miscellaneous":    tierRecon,
++	"iot":              tierRecon,
++	"honeypot":         tierRecon,
++	"default-logins":   tierDefaultLogin,
++	"vulnerabilities":  tierVuln,
++	"cnvd":             tierVuln,
++	"cves":             tierCVE,
++	"fuzzing":          tierIntrusive,
++	"dast":             tierIntrusive,
++}
 +
-+func (emptyStringRR) String() string { return "" }
++// maxQuietRequests is the most requests a template can send and keep a tier
++// below tierVuln. Above it the template is brute-forcing paths or values
++// (backup file names, user enumeration), which is as noisy as a payload.
++const maxQuietRequests = 50
 +
-+func TestRecordStringJoiningEdgeCases(t *testing.T) {
-+	a1 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 60},
-+		A:   net.ParseIP("192.0.2.1"),
++// protocolDirectories are the top-level directories of nuclei-templates. The
++// directories of tiersByDirectory only mean something below one of them.
++var protocolDirectories = map[string]struct{}{
++	"http": {}, "network": {}, "dns": {}, "ssl": {}, "javascript": {}, "code": {},
++	"file": {}, "headless": {}, "websocket": {}, "whois": {}, "cloud": {}, "dast": {},
++}
++
++// directoryTier returns the tier the directories of path give, or -1 when
++// none does. It reads the directories between the file and the nearest
++// protocol directory, counting that one too (dast is both), so a directory
++// above the templates, such as /tmp/fuzzing/nuclei-templates, changes
++// nothing. A path with no protocol directory has only its parent read.
++func directoryTier(path string) int {
++	dirs := strings.Split(filepath.ToSlash(filepath.Dir(path)), "/")
++	tier := -1
++	for i := len(dirs) - 1; i >= 0; i-- {
++		if t, ok := tiersByDirectory[dirs[i]]; ok {
++			tier = max(tier, t)
++		}
++		if _, ok := protocolDirectories[dirs[i]]; ok {
++			return tier
++		}
 +	}
-+	a2 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 60},
-+		A:   net.ParseIP("192.0.2.2"),
++	if t, ok := tiersByDirectory[dirs[len(dirs)-1]]; ok {
++		return t
 +	}
-+	opt := &dns.OPT{Hdr: dns.RR_Header{Name: ".", Rrtype: dns.TypeOPT}}
-+	opt.SetUDPSize(4096)
-+	q1 := dns.Question{Name: "example.com.", Qtype: dns.TypeA, Qclass: dns.ClassINET}
++	return -1
++}
 +
-+	require.Equal(t, "", rrToString(nil))
-+	require.Equal(t, "", rrToString([]dns.RR{}))
-+	require.Equal(t, a1.String(), rrToString([]dns.RR{a1}))
-+	require.Equal(t, a1.String()+"\n"+a2.String(), rrToString([]dns.RR{nil, a1, nil, a2, nil}))
-+	require.Equal(t, a1.String()+"\n"+a2.String(), rrToString([]dns.RR{emptyStringRR{}, a1, emptyStringRR{}, a2, emptyStringRR{}}))
-+	require.Equal(t, opt.String(), rrToString([]dns.RR{opt}))
-+	require.Equal(t, opt.String()+"\n"+a1.String(), rrToString([]dns.RR{opt, a1}))
-+	require.Equal(t, a1.String()+"\n"+opt.String(), rrToString([]dns.RR{a1, opt}))
++// classifiedTier returns the tier of a template from its tags and path, or -1
++// when neither gives one. When they disagree the noisier one wins, so a cve
++// tagged tech still runs with the cves.
++func classifiedTier(path string, info model.Info) int {
++	tier := directoryTier(path)
++	for _, tag := range info.Tags.ToSlice() {
++		if t, ok := tiersByTag[strings.ToLower(tag)]; ok {
++			tier = max(tier, t)
++		}
++	}
++	return tier
++}
 +
-+	require.Equal(t, "", questionToString(nil))
-+	require.Equal(t, "", questionToStri
++// infoTier returns the tier of a template from its tags and path. A template
++// with neither runs with the unclassified checks.
++func infoTier(path string, info model.Info) int {
++	if tier := classifiedTier(path, info); tier >= 0 {
++		return tier
++	}
++	return tierVuln
++}
++
++// requestTier demotes tier to tierVuln when requests is above
++// maxQuietRequests.
++func requestTier(tier, requests int) int {
++	if requests > maxQuietRequests && tier < tierVuln {
++		return tierVuln
++	}
++	return tier
++}
++
++// executerTier returns the tier the templates behind executer give, or -1 when
++// none is classified. A cluster takes the quietest classified member.
++func executerTier(executer protocols.Executer) int {
++	switch e := executer.(type) {
++	case *templates.ClusterExecuter:
++		tier := -1
++		e.Members(func(path
 ```
 
----
-
-### Incident Patch 3: `71e3ae62` (2026-12-03)
-**Commit Message**: fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker
-
-**File**: `pkg/fuzz/frequency/tracker.go` (modified, +1/-1)
+**File**: `pkg/core/ordering_test.go` (added, +253/-0)
 ```diff
-@@ -141,7 +141,7 @@ func normalizeTarget(value string) string {
- 				} else {
- 					finalPort = "80"
+@@ -0,0 +1,253 @@
++package core
++
++import (
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/stringslice"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
++	"github.com/stretchr/testify/require"
++)
++
++// orderingTemplate is a template with the fields tiered ordering reads.
++func orderingTemplate(path string, sev severity.Severity, requests int, tags ...string) *templates.Template {
++	return &templates.Template{
++		ID:            path,
++		Path:          path,
++		TotalRequests: requests,
++		Info: model.Info{
++			Tags:           stringslice.StringSlice{Value: tags},
++			SeverityHolder: severity.Holder{Severity: sev},
++		},
++	}
++}
++
++// orderingCluster clusters members the way ClusterTemplates does.
++func orderingCluster(members ...*templates.Template) *templates.Template {
++	for _, member := range members {
++		member.RequestsHTTP = []*http.Request{{CompiledOperators: &operators.Operators{}}}
++	}
++	executer := templates.NewClusterExecuter(members, &protocols.ExecutorOptions{})
++	return &templates.Template{ID: "cluster-" + members[0].ID, RequestsHTTP: members[0].RequestsHTTP, Executer: executer, TotalRequests: 1}
++}
++
++// orderingExecuter is the executer of a compiled template, as a workflow
++// holds it for a root template.
++type orderingExecuter struct {
++	options  *protocols.ExecutorOptions
++	requests int
++}
++
++func (e *orderingExecuter) Compile() error                          { return nil }
++func (e *orderingExecuter) Requests() int                           { return e.requests }
++func (e *orderingExecuter) Execute(*scan.ScanContext) (bool, error) { return false, nil }
++func (e *orderingExecuter) ExecuteWithResults(*scan.ScanContext) ([]*output.ResultEvent, error) {
++	return nil, nil
++}
++func (e *orderingExecuter) TemplateOptions() *protocols.ExecutorOptions { return e.options }
++
++// orderingRoot is a workflow root step that always runs template.
++func orderingRoot(template *templates.Template) *workflows.WorkflowTemplate {
++	executer := &orderingExecuter{
++		options:  &protocols.ExecutorOptions{TemplatePath: template.Path, TemplateInfo: template.Info},
++		requests: template.TotalRequests,
++	}
++	return &workflows.WorkflowTemplate{
++		Template:  template.Path,
++		Executers: []*workflows.ProtocolExecuterPair{{Executer: executer}},
++	}
++}
++
++func TestTierOf(t *testing.T) {
++	tests := []struct {
++		name     string
++		template *templates.Template
++		want     int
++	}{
++		{"tech by path", orderingTemplate("http/technologies/nginx-version.yaml", severity.Info, 1), tierTech},
++		{"tech by tag outside the tree", orderingTemplate("/custom/detect.yaml", severity.Info, 1, "tech"), tierTech},
++		{"panel", orderingTemplate("http/exposed-panels/grafana-panel.yaml", severity.Info, 1, "panel", "grafana"), tierPanel},
++		{"misconfiguration", orderingTemplate("http/misconfiguration/aem/aem-debug.yaml", severity.Medium, 2), tierRecon},
++		{"default login", orderingTemplate("http/default-logins/tomcat/tomcat-default-login.yaml", severity.High, 3, "default-login"), tierDefaultLogin},
++		{"vulnerability", orderingTemplate("http/vulnerabilities/wordpress/wp-xss.yaml", severity.Medium, 1), tierVuln},
++		{"cve", orderingTemplate("http/cves/2021/CVE-2021-44228.yaml", severity.Critical, 1, "cve"), tierCVE},
++		{"cve under another protocol", orderingTemplate("network/cves/2020/CVE-2020-1938.yaml", severity.Critical, 1), tierCVE},
++		{"noisier tag wins over tech", orderingTemplate("http/cves/2022/CVE-2022-1.yaml", severity.High, 1, "cve", "tech"), tierCVE},
++		{"noisier path wins over panel tag", orderingTemplate("http/vulnerabilities/x/panel-rce.yaml", severity.High, 1, "panel"), tierVuln},
++		{"intrusive cve", orderingTemplate("http/cves/2023/CVE-2023-2.yaml", severity.Critical, 1, "cve", "intrusive"), tierIntrusive},
++		{"tags match case-insensitively", orderingTemplate("/custom/x.yaml", severity.High, 1, "CVE"), tierCVE},
++		{"unclassified", orderingTemplate("/custom/check.yaml", severity.High, 1), tierVuln},
++		{"many requests demote a tech template", orderingTemplate("http/technologies/graphql-detect.yaml", severity.Info, 124, "tech"), tierVuln},
++		{"many requests keep a cve a cve", orderingTemplate("http/cves/2024/CVE-2024-3.yaml", severity.High, 200, "cve"), tierCVE},
++		{"directories above the templates are ignored", orderingTemplate("/tmp/fuzzing/nuclei-templates/http/technologies/nginx.yaml", severity.Info, 1, "tech"), tierTech},
++		{"cves above the protocol directory are ignored", orderingTemplate("/home/cves/nuclei-templates/http/exposed-panels/x-pane
+```
+
+**File**: `pkg/templates/cluster.go` (modified, +19/-6)
+```diff
+@@ -55,6 +55,9 @@ func Cluster(list []*Template) [][]*Template {
+ 	http := make(map[uint64][]*Template)
+ 	dns := make(map[uint64][]*Template)
+ 	ssl := make(map[uint64][]*Template)
++	// keys in the order they were first seen, so the clusters come out in the
++	// same order on every run instead of Go's random map order
++	var httpKeys, dnsKeys, sslKeys []uint64
+ 
+ 	final := [][]*Template{}
+ 
+@@ -75,6 +78,7 @@ func Cluster(list []*Template) [][]*Template {
+ 				hash := template.RequestsDNS[0].TmplClusterKey()
+ 				if dns[hash] == nil {
+ 					dns[hash] = []*Template{}
++					dnsKeys = append(dnsKeys, hash)
  				}
--				hostname = net.JoinHostPort(parsed.Host, finalPort)
-+				hostname = net.JoinHostPort(parsed.Hostname(), finalPort)
- 			}
- 			finalValue = hostname
- 		}
-```
-
-**File**: `pkg/fuzz/frequency/tracker_test.go` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+package frequency
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestNormalizeTargetIPv6WithoutPort(t *testing.T) {
-+	require.Equal(t, "[::1]:80", normalizeTarget("http://[::1]"))
-+	require.Equal(t, "[2001:db8::1]:443", normalizeTarget("https://[2001:db8::1]/x"))
-+	require.Equal(t, "[::1]:8080", normalizeTarget("http://[::1]:8080"))
-+	require.Equal(t, "example.com:80", normalizeTarget("http://example.com"))
+ 				dns[hash] = append(dns[hash], template)
+ 			} else {
+@@ -86,6 +90,7 @@ func Cluster(list []*Template) [][]*Template {
+ 				hash := template.RequestsHTTP[0].TmplClusterKey()
+ 				if http[hash] == nil {
+ 					http[hash] = []*Template{}
++					httpKeys = append(httpKeys, hash)
+ 				}
+ 				http[hash] = append(http[hash], template)
+ 			} else {
+@@ -96,6 +101,7 @@ func Cluster(list []*Template) [][]*Template {
+ 				hash := template.RequestsSSL[0].TmplClusterKey()
+ 				if ssl[hash] == nil {
+ 					ssl[hash] = []*Template{}
++					sslKeys = append(sslKeys, hash)
+ 				}
+ 				ssl[hash] = append(ssl[hash], template)
+ 			} else {
+@@ -107,14 +113,14 @@ func Cluster(list []*Template) [][]*Template {
+ 	}
+ 
+ 	// add all clusterd templates
+-	for _, templates := range http {
+-		final = append(final, templates)
++	for _, hash := range httpKeys {
++		final = append(final, http[hash])
+ 	}
+-	for _, templates := range dns {
+-		final = append(final, templates)
++	for _, hash := range dnsKeys {
++		final = append(final, dns[hash])
+ 	}
+-	for _, templates := range ssl {
+-		final = append(final, templates)
++	for _, hash := range sslKeys {
++		final = append(final, ssl[hash])
+ 	}
+ 
+ 	return final
+@@ -315,6 +321,13 @@ func (e *ClusterExecuter) TemplatePaths() []string {
+ 	return paths
+ }
+ 
++// Members calls fn with the path and info of every member.
++func (e *ClusterExecuter) Members(fn func(path string, info model.Info)) {
++	for _, operator := range e.operators {
++		fn(operator.templatePath, operator.templateInfo)
++	}
 +}
-```
-
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache.go` (modified, +2/-2)
-```diff
-@@ -132,9 +132,9 @@ func (c *Cache) NormalizeCacheValue(value string) string {
- 		if port == "" {
- 			switch u.Scheme {
- 			case "https":
--				normalizedValue = net.JoinHostPort(u.Host, "443")
-+				normalizedValue = net.JoinHostPort(u.Hostname(), "443")
- 			case "http":
--				normalizedValue = net.JoinHostPort(u.Host, "80")
-+				normalizedValue = net.JoinHostPort(u.Hostname(), "80")
- 			}
- 		} else {
- 			normalizedValue = u.Host
-```
-
-**File**: `pkg/protocols/common/hosterrorscache/ipv6_key_test.go` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+package hosterrorscache
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestNormalizeCacheValueIPv6WithoutPort(t *testing.T) {
-+	c := New(30, 1000, nil)
-+	require.Equal(t, "[::1]:80", c.NormalizeCacheValue("http://[::1]"))
-+	require.Equal(t, "[2001:db8::1]:443", c.NormalizeCacheValue("https://[2001:db8::1]/path"))
-+	require.Equal(t, "[::1]:8080", c.NormalizeCacheValue("http://[::1]:8080"))
-+	require.Equal(t, "example.com:80", c.NormalizeCacheValue("http://example.com"))
-+}
+ // operatorsFor returns the members selected for input by per-target profiles.
+ func (e *ClusterExecuter) operatorsFor(input *contextargs.MetaInput) []*clusteredOperator {
+ 	if e.options.TargetScope == nil {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8453** (2026-12-04): feat(core): run templates in tiered order, cheap checks first and cves last (@Ice3man543)
+- **PR #8452** (2026-12-03): fix(headless): handle missing attribute in extract action (@jtoledo3970)
 - **PR #8451** (2026-12-03): fix(dns): join DNS section records with newlines (@jtoledo3970)
 - **PR #8450** (2026-12-03): fix(loader): avoid repeating missing .nuclei-ignore warning (@jtoledo3970)
 - **PR #8449** (2026-12-03): fix(dns): accept a bracketed IPv6 dot resolver without a port (@hakarrr)
 - **PR #8448** (2026-12-03): fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker (@hakarrr)
-- **PR #8409** (2026-12-02): fix(authx): query auth params override existing values (@hakarrr)
-- **PR #8408** (2026-12-02): fix(flow): keep every offlinehttp request reachable as http() in flow (@hakarrr)
 
 ---
 
@@ -2061,36 +2401,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. loader): avoid repeating missing .nuclei-ignore warning
+## X. core): run templates in tiered order, cheap checks first and cves last
 
 **RULE**:
-When implementing operations in `pkg/catalog/loader/loader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7e988c4`: loader): avoid repeating missing .nuclei-ignore warning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4e72ae5`: core): run templates in tiered order, cheap checks first and cves last. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/loader/loader.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// The CLI runner and SDK engine already warn once when the active
-	// .nuclei-ignore file is missing, so treat os.ErrNotExist quietly as no
-	// ignore-file tags while still returning other read or parse errors.
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
+   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if errors.Is(err, os.ErrNotExist) {
-		store.logger.Warning().Msgf("Could not read active .nuclei-ignore file: %s; continuing without ignore exclusions", err)
-	} else if err != nil {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7e988c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4e72ae5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

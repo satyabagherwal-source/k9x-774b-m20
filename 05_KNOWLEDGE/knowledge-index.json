@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T12:49:00.880Z",
+  "last_updated": "2026-12-04T13:06:48.640Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30331,
+  "total_items": 30336,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230933,8 +230933,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "52f377c3",
-      "content_hash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
+      "source_version": "cf83ed2d",
+      "content_hash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -231002,6 +231002,11 @@
           "number": 12015,
           "title": "Prefer hybrid post-quantum key exchange in rustls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12222,
+          "title": "Port to SlateDB v0.18.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231009,7 +231014,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:59:58.909Z",
+      "verified_at": "2026-12-04T13:06:41.521Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231063,10 +231068,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "52f377c3",
-      "content_hash": "ea064798e868d307b839a51aea317ecd5f46ef45d27a428b9512489f30d71ede",
+      "source_version": "cf83ed2d",
+      "content_hash": "847190752bf9f2a1b0ab3fd562a4544553d158cb7ab50a01d95987207bc07035",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:00:00.316Z"
+      "persisted_at": "2026-12-04T13:06:42.620Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -231112,9 +231117,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "59217c5db0474dc2d84293e533524e1f5c982dda9f09cc44362ec0fc5c95c4d2",
+      "content_hash": "328c29054860b1e41a2a5a249b33630c377f04432eaa34911fe90ce2ba54c805",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:00:06.228Z"
+      "persisted_at": "2026-12-04T13:06:48.640Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -235192,8 +235197,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "54e50a0e",
-      "content_hash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
+      "source_version": "f4e72ae5",
+      "content_hash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -235331,6 +235336,11 @@
           "number": 12141,
           "title": "handle missing attribute in extract action",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12221,
+          "title": "run templates in tiered order, cheap checks first and cves last",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235338,7 +235348,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:55:15.530Z",
+      "verified_at": "2026-12-04T13:06:37.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235380,10 +235390,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "54e50a0e",
-      "content_hash": "c8efc5d561d8beb94b125e2555e473eed687dd91d1d7ef47c98a826657064084",
+      "source_version": "f4e72ae5",
+      "content_hash": "40e800e56e24c1f2803ac113a2246eee2ec3bcc60cbe8750136aff2492047821",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T00:55:16.351Z"
+      "persisted_at": "2026-12-04T13:06:38.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -235392,10 +235402,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "54e50a0e",
-      "content_hash": "41b701007c954e5a0c8eb4be4e1be113496e8383722c06d799c64f51410abbe9",
+      "source_version": "f4e72ae5",
+      "content_hash": "522f67ae9a112180843fd0c5ac3a9a7c62a7dbd163ae70c87477168749bab5e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:55:16.590Z"
+      "persisted_at": "2026-12-04T13:06:38.718Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -236793,7 +236803,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/higurashi-ai/Haru-4B",
       "source_version": "hf-higurashi-ai-haru-4b",
-      "content_hash": "9e9334ac566f47fbb6e5375982d3deb9d120dc29e5375f91fb9c6a64e77f0a34",
+      "content_hash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
       "dossier_path": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "promoted_rules": [],
@@ -236802,7 +236812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:21:12.038Z",
+      "verified_at": "2026-12-04T13:06:25.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236819,9 +236829,9 @@
       "title": "Research & Knowledge Intelligence: higurashi-ai/Haru-4B Core Invariants",
       "repository": "higurashi-ai/Haru-4B",
       "source_version": "hf-higurashi-ai-haru-4b",
-      "content_hash": "fb591b9dcc06346cac6897e847f75a66009ce115ddb35e44dc34fe743e243bd9",
+      "content_hash": "b42ea46ff12f62c4cd5b70a9cfee8359a4d9ff54da4a7473730c6c9b802b0830",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T18:21:12.768Z"
+      "persisted_at": "2026-12-04T13:06:26.327Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariant",
@@ -236831,9 +236841,9 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6a9add3226c470f1a233f0b9a9fc2aa77ad53f013feec61c57d72bb0618e950",
+      "content_hash": "e70563a35c9e534946fc4191742cd36f0c3942eb102e1339d044501f43925c22",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T18:21:24.001Z"
+      "persisted_at": "2026-12-04T13:06:45.880Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants",
@@ -251712,9 +251722,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "f505157793b7bbf6f5b050aa87fdeb1eced8219948cffb637d6b7964a9f71588",
+      "content_hash": "a20c348b9d1ce3df9a645654dd2480b045c2bd795c821dabaae2708c8518c9ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T04:54:19.272Z"
+      "persisted_at": "2026-12-04T13:06:46.992Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -251724,9 +251734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "f601e9b979f36347f571f3d174de549b05f1569c802733921a23f62766176fcd",
+      "content_hash": "81114677c7f7f2544eb44fd2d63fa7db42ce33994738e7e3372cd54eb0eb2bd7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:54:19.506Z"
+      "persisted_at": "2026-12-04T13:06:47.228Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -405064,10 +405074,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "77928381",
-      "content_hash": "cf8464f35903a34bf9ce2198feb78f383cc23145dac826e6ba1a94db0329b40e",
+      "source_version": "cf83ed2d",
+      "content_hash": "f7c91fefc9fb92d371877eb8d38825140b8c75ec6e8e2a5871bb5b7e0b06398e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:34.837Z"
+      "persisted_at": "2026-12-04T13:06:42.379Z"
     },
     "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations": {
       "item_id": "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations",
@@ -405089,9 +405099,9 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "200ca16401aac148f5799faf2a275bbe6d6318f6dfb4291ddf8347cf05084988",
+      "content_hash": "85772f80d076c1fbb6e93645f096ae619911e7c20fc9c34dea8fac6dd80c0d61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:41.082Z"
+      "persisted_at": "2026-12-04T13:06:48.413Z"
     },
     "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback": {
       "item_id": "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback",
@@ -420232,6 +420242,70 @@
       "content_hash": "685c666bcaa2649ec62bdf93f5633c6d6a37add8781e0a8f472d35013202f73a",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T12:49:00.025Z"
+    },
+    "rule-12221": {
+      "learning_id": "rule-12221",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12221,
+      "title": "run templates in tiered order, cheap checks first and cves last",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "f4e72ae5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:06:37.644Z"
+    },
+    "candidate_directive-run-templates-in-tiered-order-cheap-checks-first-and-cves-last": {
+      "item_id": "candidate_directive-run-templates-in-tiered-order-cheap-checks-first-and-cves-last",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZH25-run-templates-in-tiered-order-cheap-checks-first-and-cves-last.md",
+      "title": "run templates in tiered order, cheap checks first and cves last",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "f4e72ae5",
+      "content_hash": "2d9a85c9d6f73990b94d43cf2000519cacb7f4545ab2ea58dfdbc326ea52c009",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:06:38.241Z"
+    },
+    "rule-12222": {
+      "learning_id": "rule-12222",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12222,
+      "title": "Port to SlateDB v0.18.1",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "cf83ed2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:06:41.521Z"
+    },
+    "candidate_directive-port-to-slatedb-v0-18-1": {
+      "item_id": "candidate_directive-port-to-slatedb-v0-18-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZOPT-port-to-slatedb-v0-18-1.md",
+      "title": "Port to SlateDB v0.18.1",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cd1a79b7e4061935fae3e47599df5d9226fa00c22123b6f1488351f2a833053",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:06:48.164Z"
+    },
+    "candidate_directive-core-run-templates-in-tiered-order-cheap-checks-first-and-cves-last": {
+      "item_id": "candidate_directive-core-run-templates-in-tiered-order-cheap-checks-first-and-cves-last",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNMA-core-run-templates-in-tiered-order-cheap-checks-first-and-cves-last.md",
+      "title": "core): run templates in tiered order, cheap checks first and cves last",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30caa3dc634821ac17a7144b5c6c9c08d9805338bbe30ae739a8bb35564a9641",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:06:46.741Z"
     }
   },
   "ai-builder-brain": {

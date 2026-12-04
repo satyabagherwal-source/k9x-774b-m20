@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T12:48:23.939Z",
+  "last_updated": "2026-12-04T13:06:41.840Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
-      "verified_at": "2026-12-04T00:55:15.819Z",
+      "content_hash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
+      "verified_at": "2026-12-04T13:06:37.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:55:15.819Z"
+      "last_updated": "2026-12-04T13:06:37.956Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
-      "verified_at": "2026-12-03T13:59:59.280Z",
+      "content_hash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
+      "verified_at": "2026-12-04T13:06:41.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:59:59.280Z"
+      "last_updated": "2026-12-04T13:06:41.839Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -18921,14 +18921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-higurashi-ai-haru-4b",
-      "content_hash": "9e9334ac566f47fbb6e5375982d3deb9d120dc29e5375f91fb9c6a64e77f0a34",
-      "verified_at": "2026-11-29T18:21:12.456Z",
+      "content_hash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
+      "verified_at": "2026-12-04T13:06:26.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:21:12.456Z"
+      "last_updated": "2026-12-04T13:06:26.064Z"
     },
     "jithin-sabu/purge-app": {
       "repository": "jithin-sabu/purge-app",

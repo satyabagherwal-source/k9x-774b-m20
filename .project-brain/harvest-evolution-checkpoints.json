@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T12:49:01.107Z",
+  "last_updated": "2026-12-04T13:06:48.846Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-03T04:54:18.512Z",
+      "processed_at": "2026-12-04T13:06:46.170Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2473,7 +2473,7 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-03T14:00:05.183Z",
+      "processed_at": "2026-12-04T13:06:47.470Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2618,7 +2618,7 @@
       "staged_for_review": 1
     },
     "hf-higurashi-ai-haru-4b-learnings.md": {
-      "processed_at": "2026-11-29T18:21:23.647Z",
+      "processed_at": "2026-12-04T13:06:45.563Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7638,
+  "total_dossiers_evaluated": 7641,
   "total_canonical_promoted": 718,
-  "total_staged_for_review": 5760
+  "total_staged_for_review": 5762
 }

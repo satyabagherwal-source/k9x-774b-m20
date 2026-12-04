@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T12:48:27.928Z",
-    "lastVerified": "2026-12-04T12:48:27.928Z",
+    "lastChecked": "2026-12-04T13:06:45.371Z",
+    "lastVerified": "2026-12-04T13:06:45.371Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,8 +123,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T11:46:31.708Z",
-    "lastVerified": "2026-12-04T11:46:31.708Z",
+    "lastChecked": "2026-12-04T13:06:37.491Z",
+    "lastVerified": "2026-12-04T13:06:37.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1948,22 +1948,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:35:29.326Z",
-    "lastVerified": "2026-12-04T05:35:29.326Z",
+    "lastChecked": "2026-12-04T13:06:36.497Z",
+    "lastVerified": "2026-12-04T13:06:36.497Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
+    "contentHash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "54e50a0e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -4242,12 +4241,12 @@
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T13:59:57.599Z",
-    "lastVerified": "2026-12-03T13:59:57.599Z",
+    "lastChecked": "2026-12-04T13:06:40.338Z",
+    "lastVerified": "2026-12-04T13:06:40.338Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
+    "contentHash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -5734,9 +5733,9 @@
   "octodns-octodns": {
     "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
-    "lastChecked": "2026-12-03T15:25:46.834Z",
+    "lastChecked": "2026-12-04T13:06:29.980Z",
     "revisionIdentifier": "31bb4d3b",
-    "lastVerified": "2026-12-03T15:25:46.834Z"
+    "lastVerified": "2026-12-04T13:06:29.980Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -6623,9 +6622,9 @@
   "iconoir-icons-iconoir": {
     "name": "iconoir",
     "officialUrl": "https://github.com/iconoir-icons/iconoir",
-    "lastChecked": "2026-12-02T03:24:55.598Z",
+    "lastChecked": "2026-12-04T13:06:27.604Z",
     "revisionIdentifier": "39834e3f",
-    "lastVerified": "2026-12-02T03:24:55.598Z"
+    "lastVerified": "2026-12-04T13:06:27.604Z"
   },
   "linkerd-linkerd2": {
     "name": "linkerd/linkerd2",
@@ -7065,12 +7064,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "topgrade-rs-topgrade": {
-    "name": "topgrade-rs/topgrade",
+    "name": "topgrade",
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T06:55:26.007Z",
-    "lastVerified": "2026-12-03T06:55:26.007Z",
+    "lastChecked": "2026-12-04T13:06:22.470Z",
+    "lastVerified": "2026-12-04T13:06:22.470Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topgrade-rs-topgrade",
@@ -7079,7 +7078,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c3e73744"
   },
   "hf-autotrust-gev-26b-decide": {
     "name": "autotrust/GEV-26B-Decide",
@@ -14143,6 +14143,23 @@
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
     "contentHash": "f4affed258652ddc9b8258978115745059fcbc3e114811b18709062d5c93f1a3",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-higurashi-ai-haru-4b": {
+    "name": "higurashi-ai/Haru-4B",
+    "officialUrl": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T13:06:25.249Z",
+    "lastVerified": "2026-12-04T13:06:25.249Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+    "contentHash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

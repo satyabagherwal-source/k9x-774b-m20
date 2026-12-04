@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T12:49:00.343Z",
+  "last_updated": "2026-12-04T13:06:48.413Z",
   "total_records": 3315,
   "domains": {
     "A": {
@@ -16664,8 +16664,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "c8efc5d561d8beb94b125e2555e473eed687dd91d1d7ef47c98a826657064084",
-      "created_at": "2026-12-04T00:55:16.351Z"
+      "content_hash": "40e800e56e24c1f2803ac113a2246eee2ec3bcc60cbe8750136aff2492047821",
+      "created_at": "2026-12-04T13:06:38.481Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17201,8 +17201,8 @@
       "title": "Research & Knowledge Intelligence: higurashi-ai/Haru-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-research-knowledge-intelligence-higurashi-ai-haru-4b-cor.md",
       "repository": "higurashi-ai/Haru-4B",
-      "content_hash": "fb591b9dcc06346cac6897e847f75a66009ce115ddb35e44dc34fe743e243bd9",
-      "created_at": "2026-11-29T18:21:12.768Z"
+      "content_hash": "b42ea46ff12f62c4cd5b70a9cfee8359a4d9ff54da4a7473730c6c9b802b0830",
+      "created_at": "2026-12-04T13:06:26.327Z"
     },
     "DOM-D-B30F5813": {
       "record_id": "DOM-D-B30F5813",
@@ -17252,8 +17252,8 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-learnings-research-knowledge-intelligence-hf-higurashi-a.md",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
-      "content_hash": "a6a9add3226c470f1a233f0b9a9fc2aa77ad53f013feec61c57d72bb0618e950",
-      "created_at": "2026-11-29T18:21:24.001Z"
+      "content_hash": "e70563a35c9e534946fc4191742cd36f0c3942eb102e1339d044501f43925c22",
+      "created_at": "2026-12-04T13:06:45.880Z"
     },
     "DOM-D-D4002B93": {
       "record_id": "DOM-D-D4002B93",
@@ -21213,8 +21213,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "f505157793b7bbf6f5b050aa87fdeb1eced8219948cffb637d6b7964a9f71588",
-      "created_at": "2026-12-03T04:54:19.272Z"
+      "content_hash": "a20c348b9d1ce3df9a645654dd2480b045c2bd795c821dabaae2708c8518c9ec",
+      "created_at": "2026-12-04T13:06:46.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -54591,8 +54591,8 @@
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "cf8464f35903a34bf9ce2198feb78f383cc23145dac826e6ba1a94db0329b40e",
-      "created_at": "2026-12-02T17:14:34.837Z"
+      "content_hash": "f7c91fefc9fb92d371877eb8d38825140b8c75ec6e8e2a5871bb5b7e0b06398e",
+      "created_at": "2026-12-04T13:06:42.379Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -54600,8 +54600,8 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-learnings-technical-construction-intelligence-helixdb-helix-db-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "200ca16401aac148f5799faf2a275bbe6d6318f6dfb4291ddf8347cf05084988",
-      "created_at": "2026-12-02T17:14:41.082Z"
+      "content_hash": "85772f80d076c1fbb6e93645f096ae619911e7c20fc9c34dea8fac6dd80c0d61",
+      "created_at": "2026-12-04T13:06:48.413Z"
     },
     "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",

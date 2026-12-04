@@ -16037,3 +16037,6 @@
 | `CYCLE-20261204-8DL1` | `2026-12-04T12:45:34.021Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12217` | Yes (`3a79a921...`) |
 | `CYCLE-20261204-C0OM` | `2026-12-04T12:48:23.926Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12218, Rule 12219, Rule 12220` | Yes (`f4affed2...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T12:48:56.331Z` | `hf-deepseek-ai-deepseek-v3.2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-AC60EF3F` [Domain F] | Yes (`fa4f3d60...`) |
+| `CYCLE-20261204-Z7NM` | `2026-12-04T13:06:26.050Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`1c2aa22e...`) |
+| `CYCLE-20261204-ZGTY` | `2026-12-04T13:06:37.942Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12221` | Yes (`23b98de2...`) |
+| `CYCLE-20261204-ZJTT` | `2026-12-04T13:06:41.825Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12222` | Yes (`dc3954f8...`) |

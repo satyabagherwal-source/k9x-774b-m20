@@ -20,7 +20,7 @@
     "policy": "ALL_HARVESTED_REPOSITORIES_ENQUEUED_FOR_NEXT_LEARNING",
     "description": "All 1,423 harvested repositories placed in continuous FIFO line for upstream upgrades and differential learning."
   },
-  "lastUpdated": "2026-12-04T12:45:30.278Z",
+  "lastUpdated": "2026-12-04T13:06:38.362Z",
   "updatedBy": "agent:auto-healer",
   "compliance": {
     "rateLimitStrategy": "RESPECTFUL_EXPONENTIAL_BACKOFF",
@@ -188,7 +188,7 @@
         "domain": "ai-agents",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:10.319Z",
+        "lastActiveAt": "2026-12-04T13:06:19.765Z",
         "lastHarvestedAt": "2026-12-04T06:04:49.160Z",
         "totalHarvested": 1192,
         "lastError": null
@@ -198,7 +198,7 @@
         "domain": "fullstack-ui",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:12.938Z",
+        "lastActiveAt": "2026-12-04T13:06:22.371Z",
         "lastHarvestedAt": "2026-11-24T20:04:16.920Z",
         "totalHarvested": 1438,
         "lastError": null
@@ -208,7 +208,7 @@
         "domain": "high-perf-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:12.960Z",
+        "lastActiveAt": "2026-12-04T13:06:22.476Z",
         "lastHarvestedAt": "2026-12-04T07:59:54.853Z",
         "totalHarvested": 3163,
         "lastError": null
@@ -218,9 +218,9 @@
         "domain": "huggingface-ai-models",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:48:27.926Z",
-        "lastHarvestedAt": "2026-12-04T12:48:27.926Z",
-        "totalHarvested": 8019,
+        "lastActiveAt": "2026-12-04T13:06:29.086Z",
+        "lastHarvestedAt": "2026-12-04T13:06:29.086Z",
+        "totalHarvested": 8020,
         "lastError": null
       },
       {
@@ -228,7 +228,7 @@
         "domain": "mobile-cross-platform",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:17.927Z",
+        "lastActiveAt": "2026-12-04T13:06:27.610Z",
         "lastHarvestedAt": "2026-12-04T12:31:01.699Z",
         "totalHarvested": 2683,
         "lastError": null
@@ -238,7 +238,7 @@
         "domain": "devops-cloud-infrastructure",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:20.509Z",
+        "lastActiveAt": "2026-12-04T13:06:29.986Z",
         "lastHarvestedAt": "2026-12-04T10:40:00.353Z",
         "totalHarvested": 2807,
         "lastError": null
@@ -248,9 +248,9 @@
         "domain": "cybersecurity-defenses",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:33.758Z",
-        "lastHarvestedAt": "2026-12-04T12:45:33.758Z",
-        "totalHarvested": 2076,
+        "lastActiveAt": "2026-12-04T13:06:41.469Z",
+        "lastHarvestedAt": "2026-12-04T13:06:41.469Z",
+        "totalHarvested": 2077,
         "lastError": null
       },
       {
@@ -258,9 +258,9 @@
         "domain": "database-storage-engines",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:37.786Z",
-        "lastHarvestedAt": "2026-12-04T12:45:37.786Z",
-        "totalHarvested": 3061,
+        "lastActiveAt": "2026-12-04T13:06:45.367Z",
+        "lastHarvestedAt": "2026-12-04T13:06:45.367Z",
+        "totalHarvested": 3062,
         "lastError": null
       },
       {
@@ -268,7 +268,7 @@
         "domain": "cognitive-neuroscience-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-04T12:45:27.961Z",
+        "lastActiveAt": "2026-12-04T13:06:37.498Z",
         "lastHarvestedAt": "2026-12-04T10:40:07.755Z",
         "totalHarvested": 1646,
         "lastError": null
@@ -294,7 +294,7 @@
     "GITHUB_REST_API": {
       "service": "GITHUB_REST_API",
       "status": "HEALTHY",
-      "remaining": 4962,
+      "remaining": 4946,
       "resetEpoch": 0,
       "resetAt": null,
       "trippedAt": null,

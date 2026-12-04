@@ -16070,3 +16070,6 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `cfdd612d` | Multi-dimensional audit evidence | 2026-12-04T12:45:34.025Z |
 | `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-04T12:48:23.930Z |
 | `learn-dom-f-ac60ef3f` | `project://hf-deepseek-ai-deepseek-v3.2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | 2026-12-04T12:48:56.331Z |
+| `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-04T13:06:26.055Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `f4e72ae5` | Multi-dimensional audit evidence | 2026-12-04T13:06:37.947Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `cf83ed2d` | Multi-dimensional audit evidence | 2026-12-04T13:06:41.831Z |
