@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T21:22:29.898Z",
+  "last_updated": "2026-12-04T21:40:20.185Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
-      "verified_at": "2026-12-02T09:16:29.820Z",
+      "content_hash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
+      "verified_at": "2026-12-04T21:40:20.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:16:29.820Z"
+      "last_updated": "2026-12-04T21:40:20.184Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",
@@ -19716,14 +19716,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-depthpro2",
-      "content_hash": "a18f4677418eddf6ce11be9820d5ef688d7df71625bb87b2b6057205cd0f48d8",
-      "verified_at": "2026-11-28T01:26:43.759Z",
+      "content_hash": "0d0a6732df118a2d1cab502868ccb3a17e2e3ecadaf6de20409741be9cd4bcb9",
+      "verified_at": "2026-12-04T21:40:10.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:26:43.759Z"
+      "last_updated": "2026-12-04T21:40:10.801Z"
     },
     "OVHaiLLM/Olala-v1.0-mini-7A1B": {
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",

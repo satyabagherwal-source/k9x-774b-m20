@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T21:22:29.895Z",
-  "total_cycles_completed": 15305,
-  "total_learnings_persisted": 15305,
-  "total_rules_promoted": 13323,
+  "last_updated": "2026-12-04T21:40:20.181Z",
+  "total_cycles_completed": 15307,
+  "total_learnings_persisted": 15307,
+  "total_rules_promoted": 13324,
   "history": [
-    {
-      "timestamp": "2026-12-04T03:54:57.637Z",
-      "repository": "transact-rs/sqlx",
-      "learningId": "learn-github-transact-rs-sqlx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T03:55:06.085Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T03:55:09.275Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T21:22:29.895Z",
       "repository": "meshtastic/Meshtastic-Android",
       "learningId": "learn-github-meshtastic-meshtastic-android",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T21:40:10.798Z",
+      "repository": "apple/DepthPro2",
+      "learningId": "learn-huggingface-apple-depthpro2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T21:40:20.181Z",
+      "repository": "thaw-app/Thaw",
+      "learningId": "learn-github-thaw-app-thaw",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

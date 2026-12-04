@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T21:22:33.400Z",
-    "lastVerified": "2026-12-04T21:22:33.400Z",
+    "lastChecked": "2026-12-04T21:40:24.077Z",
+    "lastVerified": "2026-12-04T21:40:24.077Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,8 +289,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T15:08:48.876Z",
-    "lastVerified": "2026-12-04T15:08:48.876Z",
+    "lastChecked": "2026-12-04T21:40:17.131Z",
+    "lastVerified": "2026-12-04T21:40:17.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -314,8 +314,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T20:39:09.437Z",
-    "lastVerified": "2026-12-04T20:39:09.437Z",
+    "lastChecked": "2026-12-04T21:40:22.280Z",
+    "lastVerified": "2026-12-04T21:40:22.280Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -951,9 +951,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-03T21:42:42.452Z",
+    "lastChecked": "2026-12-04T21:40:14.665Z",
     "revisionIdentifier": "41e944f8",
-    "lastVerified": "2026-12-03T21:42:42.452Z"
+    "lastVerified": "2026-12-04T21:40:14.665Z"
   },
   "rustls-rustls": {
     "name": "rustls/rustls",
@@ -6387,12 +6387,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "startrail-org-leann": {
-    "name": "StarTrail-org/LEANN",
+    "name": "LEANN",
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T20:13:12.762Z",
-    "lastVerified": "2026-12-03T20:13:12.762Z",
+    "lastChecked": "2026-12-04T21:40:19.491Z",
+    "lastVerified": "2026-12-04T21:40:19.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
@@ -6401,7 +6401,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "74823cd7"
   },
   "ataraxy-labs-sem": {
     "name": "sem",
@@ -8311,12 +8312,12 @@
     "officialUrl": "https://github.com/thaw-app/Thaw",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-02T09:16:28.477Z",
-    "lastVerified": "2026-12-02T09:16:28.477Z",
+    "lastChecked": "2026-12-04T21:40:18.425Z",
+    "lastVerified": "2026-12-04T21:40:18.425Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-thaw-app-thaw",
-    "contentHash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
+    "contentHash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -8582,9 +8583,9 @@
   "nguyenphutrong-quotio": {
     "name": "quotio",
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
-    "lastChecked": "2026-12-03T13:38:03.164Z",
+    "lastChecked": "2026-12-04T21:40:06.983Z",
     "revisionIdentifier": "3b797f02",
-    "lastVerified": "2026-12-03T13:38:03.164Z"
+    "lastVerified": "2026-12-04T21:40:06.983Z"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
     "name": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -14859,6 +14860,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
     "contentHash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-apple-depthpro2": {
+    "name": "apple/DepthPro2",
+    "officialUrl": "https://huggingface.co/apple/DepthPro2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T21:40:09.767Z",
+    "lastVerified": "2026-12-04T21:40:09.767Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-apple-depthpro2",
+    "contentHash": "0d0a6732df118a2d1cab502868ccb3a17e2e3ecadaf6de20409741be9cd4bcb9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

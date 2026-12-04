@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T21:22:36.112Z",
-  "total_records": 3358,
+  "last_updated": "2026-12-04T21:41:03.236Z",
+  "total_records": 3359,
   "domains": {
     "A": {
       "total": 32,
@@ -1321,7 +1321,7 @@
       ]
     },
     "F": {
-      "total": 145,
+      "total": 146,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1467,7 +1467,8 @@
         "DOM-F-D3B6077B",
         "DOM-F-AC60EF3F",
         "DOM-F-76A6A9B7",
-        "DOM-F-08093351"
+        "DOM-F-08093351",
+        "DOM-F-D00A1EA3"
       ]
     },
     "G": {
@@ -10091,8 +10092,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0493cf67b4027178d01b68c4485c995ce5c22a17c38684fccba2e3d619700fcd",
-      "created_at": "2026-12-04T14:34:33.440Z"
+      "content_hash": "fde84bfe1e1b82ed2fd1c4b12ef3eadef0ecc216bd0f5d964c0d9b3841294d00",
+      "created_at": "2026-12-04T21:41:03.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -34761,8 +34762,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "d695ab170043919f0465ab41c0e78e22747cf45b4962ef31837587d95eb1aa63",
-      "created_at": "2026-12-02T09:16:30.315Z"
+      "content_hash": "727591f8e0c518b1f39027a0cb18d869878d05c23d3d55af758cf49a0fad7c37",
+      "created_at": "2026-12-04T21:40:20.900Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -34863,8 +34864,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "3a8bd3eca1325848c1e1394da48b59ad194b13212c83f8af0e7e6858fbb71cdb",
-      "created_at": "2026-12-02T09:16:42.579Z"
+      "content_hash": "9306941eaedeb0f9723933b717afa9ee8c76b39710f98a0a30c97bc73049a2d4",
+      "created_at": "2026-12-04T21:41:01.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -37409,8 +37410,8 @@
       "title": "Research & Knowledge Intelligence: apple/DepthPro2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-research-knowledge-intelligence-apple-depthpro2-core-invarian.md",
       "repository": "apple/DepthPro2",
-      "content_hash": "0cf4cbb1db1e581106a999a1bf4b239392ba96bbe22420894ad01126fd27fdcf",
-      "created_at": "2026-11-28T01:26:44.003Z"
+      "content_hash": "ebae3ac2643b1503139143b8d519aec25cce0197b2b630f1b5be19361b5fbdd6",
+      "created_at": "2026-12-04T21:40:11.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants",
@@ -37469,8 +37470,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-depthpro2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-learnings-research-knowledge-intelligence-hf-apple-depthpro2-.md",
       "repository": "hf-apple-depthpro2-learnings",
-      "content_hash": "e21d2ebdd836aca68f4770c9310c8d67bfa2d7bdd6aafeb0e9827b74cad47418",
-      "created_at": "2026-11-28T01:26:56.937Z"
+      "content_hash": "d75302ccdee1e3d84aacc6398e023539285991b2b977ec6e21841dfd34c47412",
+      "created_at": "2026-12-04T21:40:24.702Z"
     },
     "DOM-D-FE8131E1": {
       "record_id": "DOM-D-FE8131E1",
@@ -58010,6 +58011,48 @@
       "repository": "meshtastic-meshtastic-android-learnings",
       "content_hash": "7a0e18633ac349e339cf0fd967b2639f1138be29b167fe4de7e4ac40d1105816",
       "created_at": "2026-12-04T21:22:36.112Z"
+    },
+    "DOM-F-D00A1EA3": {
+      "record_id": "DOM-F-D00A1EA3",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "layout): undo typing before the layout on the settings page",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a9860bd5e3ff6a1d8c8227b75e39745e96b8807a1de7dc2f1710d9d870eb49d7",
+      "summary": "Prevents defects observed in production commit `189efdf7`: layout): undo typing before the layout on the settings page. Unvalidated executio -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://thaw-app-thaw/thaw-app-thaw-learnings.md",
+        "source_version": "be07f81b",
+        "observed_at": "2026-12-04T21:40:18.431Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (thaw-app-thaw)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of thaw-app-thaw"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T21:41:00.399Z"
     }
   }
 }

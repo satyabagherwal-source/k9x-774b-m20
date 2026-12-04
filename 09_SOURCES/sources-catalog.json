@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "f141c169",
+    "sourceVersion": "be07f81b",
     "license": "GPL-3.0",
-    "contentHash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
-    "lastHarvestedAt": "2026-12-02T09:16:29.811Z",
+    "contentHash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
+    "lastHarvestedAt": "2026-12-04T21:40:20.173Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {
@@ -13085,8 +13085,8 @@
     "sourceUrl": "https://huggingface.co/apple/DepthPro2",
     "sourceVersion": "hf-apple-depthpro2",
     "license": "Open-Source",
-    "contentHash": "a18f4677418eddf6ce11be9820d5ef688d7df71625bb87b2b6057205cd0f48d8",
-    "lastHarvestedAt": "2026-11-28T01:26:43.749Z",
+    "contentHash": "0d0a6732df118a2d1cab502868ccb3a17e2e3ecadaf6de20409741be9cd4bcb9",
+    "lastHarvestedAt": "2026-12-04T21:40:10.790Z",
     "learningId": "learn-huggingface-apple-depthpro2"
   },
   "hf-ovhaillm-olala-v1.0-mini-7a1b": {

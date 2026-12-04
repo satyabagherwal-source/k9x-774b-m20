@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T21:22:33.676Z",
+  "updated_at": "2026-12-04T21:41:00.692Z",
   "stats": {
-    "total_discovered": 14308,
-    "approved_pending_harvest": 13601,
+    "total_discovered": 14309,
+    "approved_pending_harvest": 13602,
     "harvested_count": 0,
     "rejected_count": 707,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13596,
+      "COMMUNITY_AND_EXPERT": 13597,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -309857,6 +309857,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
         "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-C0275B439B38": {
+      "id": "SRC-C0275B439B38",
+      "url": "https://github.com/thaw-app/Thaw/issues/1534",
+      "title": "https://github.com/thaw-app/Thaw/issues/1534",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T21:41:00.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
+        "fileName": "thaw-app-thaw-learnings.md"
       }
     }
   }

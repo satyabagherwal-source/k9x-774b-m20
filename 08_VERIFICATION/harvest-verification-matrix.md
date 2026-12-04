@@ -16162,3 +16162,6 @@
 | `CYCLE-20261204-OZ3V` | `2026-12-04T21:22:21.499Z` | `AngelSlim/Hy4-flash-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md` | Yes (`7db799eb...`) |
 | `CYCLE-20261204-P0X8` | `2026-12-04T21:22:23.852Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12297` | Yes (`3cd61277...`) |
 | `CYCLE-20261204-P5KU` | `2026-12-04T21:22:29.886Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12298` | Yes (`d60dd906...`) |
+| `CYCLE-20261204-BW69` | `2026-12-04T21:40:10.785Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`0d0a6732...`) |
+| `CYCLE-20261204-C3EW` | `2026-12-04T21:40:20.168Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12299` | Yes (`40515a82...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T21:41:00.451Z` | `thaw-app-thaw` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D00A1EA3` [Domain F] | Yes (`a9860bd5...`) |

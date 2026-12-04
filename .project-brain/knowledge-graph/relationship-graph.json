@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T20:57:50.932Z",
+  "updated_at": "2026-12-04T21:41:00.447Z",
   "statistics": {
-    "total_nodes": 735,
-    "total_edges": 285,
+    "total_nodes": 736,
+    "total_edges": 286,
     "domain_distribution": {
       "D": 425,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 52,
       "L": 12,
       "G": 1,
-      "F": 42,
+      "F": 43,
       "B": 6,
       "E": 2,
       "I": 17,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 278,
+      "CONSTRAINED_BY_ARCHITECTURE": 279,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -16401,6 +16401,29 @@
       ],
       "created_at": "2026-12-04T20:57:50.932Z",
       "updated_at": "2026-12-04T20:57:50.932Z"
+    },
+    "DOM-F-D00A1EA3": {
+      "id": "DOM-F-D00A1EA3",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "layout): undo typing before the layout on the settings page",
+      "summary": "Prevents defects observed in production commit `189efdf7`: layout): undo typing before the layout on the settings page. Unvalidated executio -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://thaw-app-thaw/thaw-app-thaw-learnings.md",
+        "source_version": "be07f81b",
+        "observed_at": "2026-12-04T21:40:18.431Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (thaw-app-thaw)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-04T21:41:00.446Z",
+      "updated_at": "2026-12-04T21:41:00.446Z"
     }
   },
   "edges": [
@@ -19253,6 +19276,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-033F571D [D] with Domain M",
       "created_at": "2026-12-04T19:55:52.101Z"
+    },
+    {
+      "id": "EDGE-8342D7F159FE",
+      "sourceId": "DOM-F-D00A1EA3",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-D00A1EA3 [F] with Domain G",
+      "created_at": "2026-12-04T21:41:00.447Z"
     }
   ]
 }

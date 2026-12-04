@@ -16195,3 +16195,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-04T21:22:21.503Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `a61e912e` | Multi-dimensional audit evidence | 2026-12-04T21:22:23.857Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `9ea2cb82` | Multi-dimensional audit evidence | 2026-12-04T21:22:29.890Z |
+| `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-04T21:40:10.790Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `be07f81b` | Multi-dimensional audit evidence | 2026-12-04T21:40:20.173Z |
+| `learn-dom-f-d00a1ea3` | `project://thaw-app-thaw` | `be07f81b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | 2026-12-04T21:41:00.451Z |
