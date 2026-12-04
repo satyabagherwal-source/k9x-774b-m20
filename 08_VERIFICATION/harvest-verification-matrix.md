@@ -16059,3 +16059,5 @@
 | `CYCLE-20261204-PDR8` | `2026-12-04T14:50:45.860Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12233` | Yes (`afbcfc7e...`) |
 | `CYCLE-20261204-CGBH` | `2026-12-04T15:08:42.269Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`e723463a...`) |
 | `CYCLE-20261204-CMER` | `2026-12-04T15:08:50.163Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12234` | Yes (`963eb558...`) |
+| `CYCLE-20261204-PLVZ` | `2026-12-04T15:18:56.015Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`6414cdf9...`) |
+| `CYCLE-20261204-PRR9` | `2026-12-04T15:19:03.621Z` | `JetBrains/kotlinconf-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12235` | Yes (`4b1271df...`) |

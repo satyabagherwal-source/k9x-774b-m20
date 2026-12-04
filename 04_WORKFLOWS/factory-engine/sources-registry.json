@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T15:08:53.920Z",
-    "lastVerified": "2026-12-04T15:08:53.920Z",
+    "lastChecked": "2026-12-04T15:19:07.392Z",
+    "lastVerified": "2026-12-04T15:19:07.392Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -119,12 +119,12 @@
     "lastVerified": "2026-12-03T23:58:15.867Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T14:18:55.196Z",
-    "lastVerified": "2026-12-04T14:18:55.196Z",
+    "lastChecked": "2026-12-04T15:19:07.354Z",
+    "lastVerified": "2026-12-04T15:19:07.354Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -133,7 +133,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8da0f732"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -367,9 +368,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-04T06:57:22.410Z",
+    "lastChecked": "2026-12-04T15:19:02.211Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-04T06:57:22.410Z"
+    "lastVerified": "2026-12-04T15:19:02.211Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4722,9 +4723,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-03T15:25:51.991Z",
+    "lastChecked": "2026-12-04T15:19:05.056Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-03T15:25:51.991Z"
+    "lastVerified": "2026-12-04T15:19:05.056Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -6225,9 +6226,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-03T17:01:16.954Z",
+    "lastChecked": "2026-12-04T15:18:59.727Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-03T17:01:16.954Z"
+    "lastVerified": "2026-12-04T15:18:59.727Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -7187,11 +7188,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "jetbrains-kotlinconf-app": {
-    "name": "kotlinconf-app",
+    "name": "JetBrains/kotlinconf-app",
     "officialUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "lastChecked": "2026-12-02T04:43:26.853Z",
-    "revisionIdentifier": "146e891c",
-    "lastVerified": "2026-12-02T04:43:26.853Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-04T15:19:02.118Z",
+    "lastVerified": "2026-12-04T15:19:02.118Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jetbrains-kotlinconf-app",
+    "contentHash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "dosco-deeporg": {
     "name": "dosco/deeporg",
@@ -7550,9 +7561,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-03T08:21:06.816Z",
+    "lastChecked": "2026-12-04T15:18:52.292Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-03T08:21:06.816Z"
+    "lastVerified": "2026-12-04T15:18:52.292Z"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
     "name": "autotrust/GEV-26B-Decide-NVFP4",
@@ -14301,6 +14312,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
     "contentHash": "e723463ac220d5b555b8c7cbd22778d1d46cd7dfe195bc1d95836c01c3dc7854",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nex-agi-nex-n2.6": {
+    "name": "nex-agi/Nex-N2.6",
+    "officialUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T15:18:55.166Z",
+    "lastVerified": "2026-12-04T15:18:55.166Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T15:08:50.177Z",
+  "last_updated": "2026-12-04T15:19:03.638Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10761,14 +10761,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jetbrains-kotlinconf-app",
-      "content_hash": "adfff6c81a219d2c9ef32134bb5c1fa9ea32e0d4e4f98c056d83bc0a928f822f",
-      "verified_at": "2026-11-15T01:03:28.317Z",
+      "content_hash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
+      "verified_at": "2026-12-04T15:19:03.637Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-15T01:03:28.317Z"
+      "last_updated": "2026-12-04T15:19:03.637Z"
     },
     "zeromicro/go-zero": {
       "repository": "zeromicro/go-zero",
@@ -19221,14 +19221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
-      "content_hash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
-      "verified_at": "2026-11-29T19:46:49.818Z",
+      "content_hash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
+      "verified_at": "2026-12-04T15:18:56.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:46:49.818Z"
+      "last_updated": "2026-12-04T15:18:56.030Z"
     },
     "maxwell-model/Maxwell-V1-Flash": {
       "repository": "maxwell-model/Maxwell-V1-Flash",

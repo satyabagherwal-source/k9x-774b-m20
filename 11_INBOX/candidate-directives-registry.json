@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T15:08:56.150Z",
+  "last_updated": "2026-12-04T15:19:10.273Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102589,11 +102589,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-66WC",
+      "id": "CD-PWVV",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-66WC-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PWVV-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -105925,6 +105925,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FB7059-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-PVNO",
+      "directive_title": "Update to state-based Compose text and clipboard APIs",
+      "source_repo": "jetbrains-kotlinconf-app-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PVNO-update-to-state-based-compose-text-and-clipboard-apis.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-12F0B7",
+      "directive_title": "Update to state-based Compose text and clipboard APIs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jetbrains-kotlinconf-app",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-12F0B7-update-to-state-based-compose-text-and-c.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-523DA3",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-523DA3-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-04"
     }
   ]

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T19:47:01.581Z",
+  "timestamp": "2026-12-04T15:19:07.824Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-nex-agi-nex-n2.6-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-nex-agi-nex-n2.6-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T19:47:01.581Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T15:19:07.824Z`  
 > **Learning ID**: `LEARN-EVO-hf-nex-agi-nex-n2.6-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-nex-agi-n`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T19:46:49.156Z  
+> **Timestamp**: 2026-12-04T15:18:55.283Z  
 > **Learning ID**: `learn-huggingface-nex-agi-nex-n2-6`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nex-agi/Nex-N2.6](https://huggingface.co/nex-agi/Nex-N2.6))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:46:49.038Z  
+> **Harvest Timestamp**: 2026-12-04T15:18:55.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2156 downloads | 141 likes
+- **Stars / Engagement**: 2433 downloads | 106 likes
 
 ---
 

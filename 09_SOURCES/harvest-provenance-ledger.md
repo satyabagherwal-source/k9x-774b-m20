@@ -16092,3 +16092,5 @@ Every entry in this ledger must capture:
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `ecd6fc9d` | Multi-dimensional audit evidence | 2026-12-04T14:50:45.866Z |
 | `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-04T15:08:42.275Z |
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d91d7c08` | Multi-dimensional audit evidence | 2026-12-04T15:08:50.167Z |
+| `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-04T15:18:56.020Z |
+| `learn-github-jetbrains-kotlinconf-app` | `https://github.com/JetBrains/kotlinconf-app` | `2e543d69` | Multi-dimensional audit evidence | 2026-12-04T15:19:03.627Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T15:08:57.660Z",
-  "total_records": 3322,
+  "last_updated": "2026-12-04T15:19:10.619Z",
+  "total_records": 3324,
   "domains": {
     "A": {
       "total": 32,
@@ -2001,7 +2001,7 @@
       ]
     },
     "H": {
-      "total": 813,
+      "total": 815,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2815,7 +2815,9 @@
         "DOM-H-85C77973",
         "DOM-H-126BDCE7",
         "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27",
-        "DOM-H-C84739D7"
+        "DOM-H-C84739D7",
+        "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva"
       ]
     },
     "I": {
@@ -28336,8 +28338,8 @@
       "title": "Research & Knowledge Intelligence: nex-agi/Nex-N2.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nex-agi-nex-n2-6-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invari.md",
       "repository": "nex-agi/Nex-N2.6",
-      "content_hash": "1fe6e99160d12c8eb8100112fba985dcfb4956ed466b3f1bce0ef26d3592d3f9",
-      "created_at": "2026-11-29T19:46:50.058Z"
+      "content_hash": "5de9bf7c17084b20bfa2c1abc241f3a1aaa616051fc4fed3f27cff7238e85f68",
+      "created_at": "2026-12-04T15:18:56.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-maxwell-model-maxwell-v1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-maxwell-model-maxwell-v1-flash-core-invariants",
@@ -28447,8 +28449,8 @@
       "title": "Research & Knowledge Intelligence: hf-nex-agi-nex-n2.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nex-agi-nex-n2-6-learnings-research-knowledge-intelligence-hf-nex-agi-nex-n2-.md",
       "repository": "hf-nex-agi-nex-n2.6-learnings",
-      "content_hash": "23dae6901a90c3c75ee19336870655b6c2c5e23a69a6dd9137c72ed063017b69",
-      "created_at": "2026-11-29T19:47:01.719Z"
+      "content_hash": "0b1baf00e582c6f5350832b349b869fab70438f4ec62e10476febc21d414911c",
+      "created_at": "2026-12-04T15:19:07.964Z"
     },
     "DOM-D-4085BE40": {
       "record_id": "DOM-D-4085BE40",
@@ -47269,8 +47271,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ae99da021a208bca79bc1645110cfb1689240879e0d5a96bb02a980cdab511f5",
-      "created_at": "2026-12-04T05:15:58.458Z"
+      "content_hash": "3cef80092765b1624b723053c324f156e727aa54284983ac4045ec45883310f9",
+      "created_at": "2026-12-04T15:19:10.619Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
@@ -57369,6 +57371,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T14:19:32.658Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: JetBrains/kotlinconf-app Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jetbrains-kotlinconf-app-technical-construction-intelligence-jetbrains-kotlincon.md",
+      "repository": "JetBrains/kotlinconf-app",
+      "content_hash": "7e92ca3556d073511efc4ce13bdda8b1645648492ef778a305b08051d671ee01",
+      "created_at": "2026-12-04T15:19:04.235Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jetbrains-kotlinconf-app-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jetbrains-kotlinconf-app-learnings-technical-construction-intelligence-jetbrains.md",
+      "repository": "jetbrains-kotlinconf-app-learnings",
+      "content_hash": "2f32940faa82b432f17c2474e4376787619d03f549ddd19cb75e99b48e72fd66",
+      "created_at": "2026-12-04T15:19:09.025Z"
     }
   }
 }

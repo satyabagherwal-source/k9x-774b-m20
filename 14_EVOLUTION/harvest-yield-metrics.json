@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T15:08:50.174Z",
-  "total_cycles_completed": 15211,
-  "total_learnings_persisted": 15211,
-  "total_rules_promoted": 13257,
+  "last_updated": "2026-12-04T15:19:03.634Z",
+  "total_cycles_completed": 15213,
+  "total_learnings_persisted": 15213,
+  "total_rules_promoted": 13258,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:53:48.538Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:54:04.195Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T22:07:57.434Z",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T15:08:50.174Z",
       "repository": "necolas/react-native-web",
       "learningId": "learn-github-necolas-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T15:18:56.027Z",
+      "repository": "nex-agi/Nex-N2.6",
+      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T15:19:03.634Z",
+      "repository": "JetBrains/kotlinconf-app",
+      "learningId": "learn-github-jetbrains-kotlinconf-app",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

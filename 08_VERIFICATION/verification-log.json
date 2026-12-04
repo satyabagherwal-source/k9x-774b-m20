@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-7WYX",
-    "timestamp": "2026-12-03T02:41:40.521Z",
-    "repository": "0xCUB3/wBlock",
-    "learningId": "learn-github-0xcub3-wblock",
-    "contentHash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-7ZLP",
-    "timestamp": "2026-12-03T02:41:43.933Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "1bed0e9d0939a4bf2393548f77591ed2661639847f2faba811dd7a8c692f33db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-KE6D",
     "timestamp": "2026-12-03T02:51:22.693Z",
     "repository": "inikulin/parse5",
@@ -7490,6 +7460,36 @@
     "repository": "necolas/react-native-web",
     "learningId": "learn-github-necolas-react-native-web",
     "contentHash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-PLVZ",
+    "timestamp": "2026-12-04T15:18:56.015Z",
+    "repository": "nex-agi/Nex-N2.6",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-PRR9",
+    "timestamp": "2026-12-04T15:19:03.621Z",
+    "repository": "JetBrains/kotlinconf-app",
+    "learningId": "learn-github-jetbrains-kotlinconf-app",
+    "contentHash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

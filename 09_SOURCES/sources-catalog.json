@@ -7143,10 +7143,10 @@
     "repository": "JetBrains/kotlinconf-app",
     "platform": "github",
     "sourceUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "sourceVersion": "146e891c",
+    "sourceVersion": "2e543d69",
     "license": "Apache-2.0",
-    "contentHash": "adfff6c81a219d2c9ef32134bb5c1fa9ea32e0d4e4f98c056d83bc0a928f822f",
-    "lastHarvestedAt": "2026-11-15T01:03:28.310Z",
+    "contentHash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
+    "lastHarvestedAt": "2026-12-04T15:19:03.627Z",
     "learningId": "learn-github-jetbrains-kotlinconf-app"
   },
   "zeromicro-go-zero": {
@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
-    "lastHarvestedAt": "2026-11-29T19:46:49.809Z",
+    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
+    "lastHarvestedAt": "2026-12-04T15:18:56.020Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {
