@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:25:03.211Z",
-  "total_cycles_completed": 15290,
-  "total_learnings_persisted": 15290,
-  "total_rules_promoted": 13314,
+  "last_updated": "2026-12-04T20:39:12.386Z",
+  "total_cycles_completed": 15294,
+  "total_learnings_persisted": 15294,
+  "total_rules_promoted": 13316,
   "history": [
-    {
-      "timestamp": "2026-12-04T02:52:58.780Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:53:07.452Z",
-      "repository": "DylanVann/react-native-fast-image",
-      "learningId": "learn-github-dylanvann-react-native-fast-image",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:53:14.865Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T03:02:54.674Z",
-      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T03:02:57.285Z",
       "repository": "microsoft/Mage-VL-Cowork",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T20:25:03.211Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:38:55.221Z",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:38:57.792Z",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:39:09.335Z",
+      "repository": "mitmproxy/mitmproxy",
+      "learningId": "learn-github-mitmproxy-mitmproxy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:39:12.386Z",
+      "repository": "olric-data/olric",
+      "learningId": "learn-github-olric-data-olric",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "a8e2fe53",
+    "sourceVersion": "aee2aad4",
     "license": "MIT",
-    "contentHash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
-    "lastHarvestedAt": "2026-12-02T10:06:01.183Z",
+    "contentHash": "9764b4fb75a5ca1c9ddf6d1d6cb1a6f035d054973a61df4283095b6375400466",
+    "lastHarvestedAt": "2026-12-04T20:39:09.330Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -5513,10 +5513,10 @@
     "repository": "olric-data/olric",
     "platform": "github",
     "sourceUrl": "https://github.com/olric-data/olric",
-    "sourceVersion": "9092df94",
+    "sourceVersion": "a0cb2922",
     "license": "Apache-2.0",
-    "contentHash": "4d5629280e73c26563ef89255f580f3a34676b2261a034af5bd6e1f95065a294",
-    "lastHarvestedAt": "2026-11-04T16:50:15.435Z",
+    "contentHash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
+    "lastHarvestedAt": "2026-12-04T20:39:12.380Z",
     "learningId": "learn-github-olric-data-olric"
   },
   "carbon-design-system-carbon-components-svelte": {
@@ -14158,5 +14158,25 @@
     "contentHash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
     "lastHarvestedAt": "2026-12-04T19:55:10.529Z",
     "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored"
+  },
+  "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf": {
+    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "sourceVersion": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+    "license": "Open-Source",
+    "contentHash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
+    "lastHarvestedAt": "2026-12-04T20:38:55.214Z",
+    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf"
+  },
+  "hf-paddlepaddle-paddleocr-vl-1.8": {
+    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "sourceVersion": "hf-paddlepaddle-paddleocr-vl-1.8",
+    "license": "Open-Source",
+    "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
+    "lastHarvestedAt": "2026-12-04T20:38:57.786Z",
+    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8"
   }
 }

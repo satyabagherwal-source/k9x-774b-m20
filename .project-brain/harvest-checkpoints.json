@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T20:25:03.216Z",
+  "last_updated": "2026-12-04T20:39:12.390Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
-      "verified_at": "2026-12-02T10:06:01.191Z",
+      "content_hash": "9764b4fb75a5ca1c9ddf6d1d6cb1a6f035d054973a61df4283095b6375400466",
+      "verified_at": "2026-12-04T20:39:09.338Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:06:01.191Z"
+      "last_updated": "2026-12-04T20:39:09.338Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -8391,14 +8391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-olric-data-olric",
-      "content_hash": "4d5629280e73c26563ef89255f580f3a34676b2261a034af5bd6e1f95065a294",
-      "verified_at": "2026-11-04T16:50:15.441Z",
+      "content_hash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
+      "verified_at": "2026-12-04T20:39:12.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-04T16:50:15.441Z"
+      "last_updated": "2026-12-04T20:39:12.389Z"
     },
     "carbon-design-system/carbon-components-svelte": {
       "repository": "carbon-design-system/carbon-components-svelte",
@@ -21404,6 +21404,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T19:55:10.536Z"
+    },
+    "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF": {
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "content_hash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
+      "verified_at": "2026-12-04T20:38:55.223Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T20:38:55.223Z"
+    },
+    "PaddlePaddle/PaddleOCR-VL-1.8": {
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+      "content_hash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
+      "verified_at": "2026-12-04T20:38:57.795Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T20:38:57.795Z"
     }
   },
   "repos": {

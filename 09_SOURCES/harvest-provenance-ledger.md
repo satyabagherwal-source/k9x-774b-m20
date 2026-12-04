@@ -16177,3 +16177,9 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `bb50785e` | Multi-dimensional audit evidence | 2026-12-04T20:24:53.404Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `52235e00` | Multi-dimensional audit evidence | 2026-12-04T20:25:00.518Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `f8accbe3` | Multi-dimensional audit evidence | 2026-12-04T20:25:03.203Z |
+| `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T20:38:55.214Z |
+| `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2026-12-04T20:38:57.786Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `aee2aad4` | Multi-dimensional audit evidence | 2026-12-04T20:39:09.330Z |
+| `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `a0cb2922` | Multi-dimensional audit evidence | 2026-12-04T20:39:12.380Z |
+| `learn-dom-d-0b0f6b5f` | `project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-04T20:39:46.620Z |
+| `learn-dom-d-30de7831` | `project://hf-paddlepaddle-paddleocr-vl-1.8` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | 2026-12-04T20:40:22.103Z |

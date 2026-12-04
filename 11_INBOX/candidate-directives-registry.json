@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:25:10.077Z",
+  "last_updated": "2026-12-04T20:40:23.409Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106942,6 +106942,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CD9684-update-curl-version-to-latest-8-23-0-.md",
       "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-5F7B",
+      "directive_title": "improve filter input clear behavior and validation",
+      "source_repo": "mitmproxy/mitmproxy",
+      "source_commit": "aee2aad4",
+      "staged_file": "11_INBOX/candidate-directives/CD-5F7B-improve-filter-input-clear-behavior-and-validation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5HJT",
+      "directive_title": "#292): read the routing table only while holding its lock in the cluster iterato",
+      "source_repo": "olric-data/olric",
+      "source_commit": "a0cb2922",
+      "staged_file": "11_INBOX/candidate-directives/CD-5HJT-292-read-the-routing-table-only-while-holding-its-lock-in-the-cluster-iterato.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-704X",
+      "directive_title": "CI: improve filter input clear behavior and validation",
+      "source_repo": "mitmproxy-mitmproxy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-704X-ci-improve-filter-input-clear-behavior-and-validation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
     }
   ]
 }

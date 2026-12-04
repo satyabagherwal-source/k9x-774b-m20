@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:25:11.016Z",
+  "last_updated": "2026-12-04T20:40:24.256Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-11-23T15:37:35.843Z",
+      "processed_at": "2026-12-04T20:40:22.875Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4391,9 +4391,19 @@
       "processed_at": "2026-12-04T19:57:10.402Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md": {
+      "processed_at": "2026-12-04T20:39:46.620Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
+    },
+    "hf-paddlepaddle-paddleocr-vl-1.8-learnings.md": {
+      "processed_at": "2026-12-04T20:40:22.103Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7728,
-  "total_canonical_promoted": 728,
-  "total_staged_for_review": 5817
+  "total_dossiers_evaluated": 7731,
+  "total_canonical_promoted": 730,
+  "total_staged_for_review": 5818
 }

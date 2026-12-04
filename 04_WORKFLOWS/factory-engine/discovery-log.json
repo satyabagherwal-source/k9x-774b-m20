@@ -23221,5 +23221,29 @@
     "downloads": 0,
     "qualityScore": 1870,
     "discoveredAt": "2026-12-04T19:52:50.779Z"
+  },
+  {
+    "name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "fullName": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF (176 likes, 0 downloads)",
+    "likes": 176,
+    "downloads": 0,
+    "qualityScore": 1760,
+    "discoveredAt": "2026-12-04T20:36:40.847Z"
+  },
+  {
+    "name": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "fullName": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: PaddlePaddle/PaddleOCR-VL-1.8 (415 likes, 51 downloads)",
+    "likes": 415,
+    "downloads": 51,
+    "qualityScore": 4201,
+    "discoveredAt": "2026-12-04T20:36:40.847Z"
   }
 ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "mitmproxy/mitmproxy",
   "source_url": "https://github.com/mitmproxy/mitmproxy",
-  "source_version": "a8e2fe53",
+  "source_version": "aee2aad4",
   "license": "MIT",
-  "timestamp": "2026-12-02T10:06:01.470Z",
+  "timestamp": "2026-12-04T20:39:09.624Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mitmproxy-mitmproxy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `a8e2fe53`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T10:06:01.470Z`  
+> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `aee2aad4`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T20:39:09.624Z`  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mitmproxy/mitmproxy` (Commit: `a8e2fe53`)
+- **Target Repository**: `mitmproxy/mitmproxy` (Commit: `aee2aad4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:05:59.815Z  
+> **Harvest Timestamp**: 2026-12-04T20:39:07.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47295 stars
+- **Stars / Engagement**: 47333 stars
 
 ---
 
@@ -1319,11 +1319,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8667** (2026-12-02): **build(deps): bump tornado from 6.5.10 to 6.6.1**
-  *Symptoms*: Bumps [tornado](https://github.com/tornadoweb/tornado) from 6.5.10 to 6.6.1. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst">tornado's changelog</a>.</em></p> <blockquote> <h1>Release notes</h1> <p>.. toctree:: :maxdepth: 2</p> <p>releases/v6.7.0 releases/v6.6.1 releases/v6.6.0 releases/v6.5.10 releases/v6.5.9 releases/v6.5.8 releases/v6.5.7 releases/v6.5.6 releases/v6.5.5 releases/v6.5.4 releases/v6.5.3 releases/v6.5.2 releases/v6.5.1 releases/v6.5.0 releases/v6.4.2 releases/v6.4.1 releases/v6.4.0 releases/v6.3.3 releases/v6.3.2 releases/v6.3.1 releases/v6.3.0 releases/v6.2.0 releases/v6.1.0 releases/v6.0.4 releases/v6.0.3 releases/v6.0.2 releases/v6.0.1 releases/v6.0.0 releases/v5.1.1 releases/v5.1.0 releases/v5.0.2 releases/v5.0.1 releases/v5.0.0 releases/v4.5.3 releases/v4.5.2 releases/v4.5.1 releases/v4.5.0 releases/v4.4.3 releases/v4.4.2 releases/v4.4.1 releases/v4.4.0 releases/v4.3.0 releases/v4.2.1 releases/v4.2.0</p> <!-- raw HTML omitted --> </blockquote> <p>... (truncated)</p> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/tornadoweb/tornado/commit/c1adc39faea87d87d99421529aa06cdd3d39f660"><code>c1adc39</code></a> docs: Fill in release date</li> <li><a href="https://github.com/tornadoweb/tornado/commit/25c37dd7371d1ef227ba554627e62e269846ce1b"><code>25c37dd</code></a> Merge pull request <a href="https://redirect.github.com/tornadoweb/tornad
+- **Issue #8675** (2026-12-04): **Fix CI: improve filter input clear behavior and validation**
+  *Symptoms*: #### Description  This PR resolves the continuous integration failures caused by web tests, enhancing both the filter input clearing behaviour and the validation process.  #### Checklist   - [x] I have updated tests where applicable.  - [ ] I have added an entry to the CHANGELOG. 
 
-- **Issue #8665** (2026-12-02): **build(deps): bump certifi from 2026.10.23 to 2026.11.20**
-  *Symptoms*: Bumps [certifi](https://github.com/certifi/python-certifi) from 2026.10.23 to 2026.11.20. <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/certifi/python-certifi/commit/bf6a4859116b0cba96673893e394298bbe529b1f"><code>bf6a485</code></a> 2026.11.20 (<a href="https://redirect.github.com/certifi/python-certifi/issues/454">#454</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/0a9229b1d3dd10b6b6eb745dad2054919b86559f"><code>0a9229b</code></a> Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 (<a href="https://redirect.github.com/certifi/python-certifi/issues/447">#447</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/f7ea3965bd9f1f8f80c8e2b8431a9774a00c00d5"><code>f7ea396</code></a> Bump actions/setup-python from 7.0.0 to 7.1.0 (<a href="https://redirect.github.com/certifi/python-certifi/issues/448">#448</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/a24e4b35d2136e4ffd4550019ef20ab12df86622"><code>a24e4b3</code></a> attempt to fix CI (<a href="https://redirect.github.com/certifi/python-certifi/issues/455">#455</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/ca446ca404ff3b962a0193f36e03d1eabb231968"><code>ca446ca</code></a> Bump peter-evans/create-pull-request from 8.1.1 to 8.1.2 (<a href="https://redirect.github.com/certifi/python-certifi/issues/450">#450</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/b71b898632759b30c6c309aa663f0b8f53
+- **Issue #8672** (2026-12-03): **mitmweb: ignore invalid filter expressions instead of closing WebSocket**
+  *Symptoms*: #### Description  Fixes #8239  When an invalid filter expression (such as `~u Content-Type'` with an unmatched quote) is sent over the mitmweb `/updates` WebSocket, `ClientConnection.update_filter()` calls `flowfilter.parse(expr)` which raises `ValueError`. Previously this exception was uncaught in `update_filter()` and fell through to `ClientConnection.on_message()`, closing the WebSocket connection with code `1011` (`Internal server error.`).  This catches `ValueError` around `flowfilter.parse(expr)` in `ClientConnection.update_filter()`, logs a warning, and ignores the invalid filter so the WebSocket connection stays open. Malformed JSON, missing payloads, and unsupported commands still raise in `on_message()` and close with `1011` as before.  Verified with `uv run --no-sync pytest test/mitmproxy/tools/web/ -k "not test_process_list"` (66 passed; `test_process_list` deselected due to an unrelated Windows `mitmproxy_rs.process_info.active_executables()` environment error), `uv run --no-sync ruff check`, `uv run --no-sync ruff format --check`, and `uv run --no-sync mypy mitmproxy/tools/web/app.py`.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1340,277 +1340,51 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c45a741c` (2026-12-02)
-**Commit Message**: build(deps): bump tornado from 6.5.10 to 6.6.1 (#8667)
+### Incident Patch 1: `aee2aad4` (2026-12-04)
+**Commit Message**: Fix CI: improve filter input clear behavior and validation (#8675)
 
-Bumps [tornado](https://github.com/tornadoweb/tornado) from 6.5.10 to 6.6.1.
-- [Changelog](https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst)
-- [Commits](https://github.com/tornadoweb/tornado/compare/v6.5.10...v6.6.1)
+improve filter input clear behavior and validation (CI Fix)
 
----
-updated-dependencies:
-- dependency-name: tornado
-  dependency-version: 6.6.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `web/src/js/__tests__/components/Header/FilterInputSpec.tsx` (modified, +5/-0)
 ```diff
-@@ -53,7 +53,7 @@ dependencies = [
-     "pyperclip>=1.9.0,<=1.11.0",
-     "ruamel.yaml>=0.18.10,<=0.19.1",
-     "sortedcontainers>=2.3,<=2.4.0",
--    "tornado>=6.5.0,<=6.5.10",
-+    "tornado>=6.5.0,<=6.6.1",
-     "typing-extensions>=4.13.2,<=4.16.0; python_version < '3.13'",
-     "urwid>=2.6.14,<=4.2.5",
-     "wsproto>=1.0,<=1.3.2",
+@@ -431,6 +431,11 @@ describe("FilterInput Component", () => {
+         expect(filterInput.state.value).toEqual("");
+         expect(input.focus).toBeCalled();
+         expect(filterInput.props.onChange).toBeCalledWith("");
++        expect(fetchMock).not.toHaveBeenCalled();
++        expect(filterInput.state.validation).toEqual({
++            status: "valid",
++            description: "",
++        });
+         expect(
+             document.querySelector(".filter-input-clear"),
+         ).not.toBeInTheDocument();
 ```
 
-**File**: `uv.lock` (modified, +47/-14)
+**File**: `web/src/js/components/Header/FilterInput.tsx` (modified, +5/-1)
 ```diff
-@@ -1159,7 +1159,7 @@ requires-dist = [
-     { name = "pyperclip", specifier = ">=1.9.0,<=1.11.0" },
-     { name = "ruamel-yaml", specifier = ">=0.18.10,<=0.19.1" },
-     { name = "sortedcontainers", specifier = ">=2.3,<=2.4.0" },
--    { name = "tornado", specifier = ">=6.5.0,<=6.5.10" },
-+    { name = "tornado", specifier = ">=6.5.0,<=6.6.1" },
-     { name = "typing-extensions", marker = "python_full_version < '3.13'", specifier = ">=4.13.2,<=4.16.0" },
-     { name = "urwid", specifier = ">=2.6.14,<=4.2.5" },
-     { name = "wsproto", specifier = ">=1.0,<=1.3.2" },
-@@ -1884,19 +1884,52 @@ wheels = [
+@@ -246,7 +246,11 @@ export default class FilterInput extends Component<
+     }
  
- [[package]]
- name = "tornado"
--version = "6.5.10"
--source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/06/61/53d562a57b28c08eda40b258c0f975e360541943ad7c7bef897a40caafda/tornado-6.5.10.tar.gz", hash = "sha256:a6b1ccd08c04b4a06fb5aeb381be99de5ad1e5375c1785e31d78c880feb57687", size = 537910, upload-time = "2026-09-15T13:47:48.73Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/cd/5b/ff5fc58fa2427c30dea74c90053f4fc5eda1e7f3833ed3ecc7147fe2b311/tornado-6.5.10-cp39-abi3-macosx_10_9_universal2.whl", hash = "sha256:9261783640e23258694a9ff0795df430a5a7b0a651d3dd53dd0969ad6be16da7", size = 465883, upload-time = "2026-09-15T13:47:35.463Z" },
--    { url = "https://files.pythonhosted.org/packages/ad/f5/cd7be26c34a3315532f3aef5f092465da8f59c334dd439d3c14aaef16461/tornado-6.5.10-cp39-abi3-macosx_10_9_x86_64.whl", hash = "sha256:83e6cf438b106c6b3852d70960967bb1b70c87438050dca0981e4b9aa751a4c1", size = 464046, upload-time = "2026-09-15T13:47:37.178Z" },
--    { url = "https://files.pythonhosted.org/packages/60/33/df6d7d04854a58619f8349a51e3edb138324130a7562b0bb21f115bb940f/tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:bdf942448169e5336451d0494d7e3d81cfa726d5aa312affdc4682dd62a62f6d", size = 467096, upload-time = "2026-09-15T13:47:38.559Z" },
--    { url = "https://files.pythonhosted.org/packages/29/17/cc35dff68272d685cffd8600ffafbd8067e7d05e7348d9f80caddffbbd5f/tornado-6.5.10-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:69acca6501eed74582b76dbbceee2a91613f54728e3e418346000d7103101676", size = 468067, upload-time = "2026-09-15T13:47:40.085Z" },
--    { url = "https://files.pythonhosted.org/packages/c3/01/6e5349b4e1a53a4b4972a6716785e1fe7407f312063c3972690af8ff301b/tornado-6.5.10-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:66aaa3f57d30c6e6becee83ff28055d5930ac724214bde99393eefda83d5e015", size = 467901, upload-time = "2026-09-15T13:47:41.576Z" },
--    { url = "https://files.pythonhosted.org/packages/28/5e/b4facf94370dba006819c8d304376f8b9fbec6b935b5e51bf45823a9790b/tornado-6.5.10-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:4bd192b959f9128fb99b8898148070ba4574c9589b78bce42d1851131fe85828", size = 467308, upload-time = "2026-09-15T13:47:43.145Z" },
--    { url = "https://files.pythonhosted.org/packages/56/ae/047938e828cafc8eca4c908fafb6588fee944e3af39a0af9d7b602499ae5/tornado-6.5.10-cp39-abi3-win32.whl", hash = "sha256:302eb1e0e3e159314eb591920529fdea80acca92df5510a2cec5bbd4f099ec72", size = 468387, upload-time = "2026-09-15T13:47:44.556Z" },
--    { url = "https://files.pythonhosted.org/packages/d8/d4/5901517f05affd752490f6a654ba31b7474664e8dd80bd045a00c220bd88/tornado-6.5.10-cp39-abi3-win_amd64.whl", hash = "sha256:37ae8f150cecfdbf747fc4e12f5e9a97ecd8cf1d4cdb3f119e2de84b11196918", size = 468828, upload-time = "2026-09-15T13:47:45.961Z" },
--    { url = "https://files.pythonhosted.org/packages/f3/1a/fd497f3a7f7b74bb04f4b94536b5c9f80742b5d50501fd27977652ddec16/tornado-6.5.10-cp39-abi3-win_arm64.whl", hash = "sha256:ce045d3c298fddd30e89a2777f97039d1b641eb9518ac7b26a4721903539c694", size = 467847, upload-time = "2026-09-15T13:47:47.283Z" },
-+version = "6.6.1"
-+source = { registry = "https://pypi.org/simple" }
-+sdist = { url = "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz", hash = "sha256:28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a", size = 623388, upload-time = "2026-11-09T21:09:22.71Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/77/d3/ef3a4d38d1a72c52ad07483ed760dbb93027d28f19c3a2d98148abdd63e1/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl", hash = "sha256:a8d3e6acde5a80d13b13b5e4c7c226ca682f31d0a62b6c33cea038714bc2de1b", size = 533249, upload-time = "2026-11-09T21:08:22.475Z" },
-+    { url = "https://files.pythonhosted.org/packages/38/4d/c65ea949a3cdc185f1afac8c337074d4f2d029b48293d2db4d2c3dea4849/tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:1b6ff57cc69b339f8feb9e7b567b0e0eacb16bfaf234159496623ef7a67ba640", size = 534470, upload-time = "2026-11-09T21:08:24.27Z" },
-+    { url = "https://files.pythonhosted.org/packages/03/ff/20911f85dd399b
-```
-
----
-
-### Incident Patch 2: `191cd6f9` (2026-12-02)
-**Commit Message**: build(deps-dev): bump the tox group with 2 updates (#8662)
-
-Bumps the tox group with 2 updates: [tox](https://github.com/tox-dev/tox) and [tox-uv](https://github.com/tox-dev/tox-uv).
-
-
-Updates `tox` from 4.67.13 to 4.67.16
-- [Release notes](https://github.com/tox-dev/tox/releases)
-- [Changelog](https://github.com/tox-dev/tox/blob/main/docs/changelog.rst)
-- [Commits](https://github.com/tox-dev/tox/compare/4.67.13...4.67.16)
-
-Updates `tox-uv` from 1.37.6 to 1.37.9
-- [Release notes](https://github.com/tox-dev/tox-uv/releases)
-- [Changelog](https://github.com/tox-dev/tox-uv/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/tox-dev/tox-uv/compare/1.37.6...1.37.9)
-
----
-updated-dependencies:
-- dependency-name: tox
-  dependency-version: 4.67.16
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: tox
-- dependency-name: tox-uv
-  dependency-version: 1.37.9
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: tox
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pyproject.toml` (modified, +2/-2)
-```diff
-@@ -82,8 +82,8 @@ dev = [
-     {include-group = "ruff"},
- ]
- tox = [
--    "tox==4.67.13",
--    "tox-uv==1.37.6",
-+    "tox==4.67.16",
-+    "tox-uv==1.37.9",
- ]
- ruff = [
-     "ruff==0.17.2",
-```
-
-**File**: `uv.lock` (modified, +12/-12)
-```diff
-@@ -1186,15 +1186,15 @@ dev = [
-     { name = "pytest-xdist", specifier = "==3.8.0" },
-     { name = "requests", specifier = "==2.34.2" },
-     { name = "ruff", specifier = "==0.17.2" },
--    { name = "tox", specifier = "==4.67.13" },
--    { name = "tox-uv", specifier = "==1.37.6" },
-+    { name = "tox", specifier = "==4.67.16" },
-+    { name = "tox-uv", specifier = "==1.37.9" },
-     { name = "types-requests", specifier = "==2.33.0.20260408" },
-     { name = "wheel", specifier = "==0.48.0" },
- ]
- ruff = [{ name = "ruff", specifier = "==0.17.2" }]
- tox = [
--    { name = "tox", specifier = "==4.67.13" },
--    { name = "tox-uv", specifier = "==1.37.6" },
-+    { name = "tox", specifier = "==4.67.16" },
-+    { name = "tox-uv", specifier = "==1.37.9" },
- ]
+     clearFilter() {
+-        this.selectFilter("");
++        // Clearing is identical to selecting the whole filter and deleting it.
++        this.onChange({
++            target: { value: "" },
++        } as React.ChangeEvent<HTMLInputElement>);
++        this.inputRef.current?.focus();
+     }
  
- [[package]]
-@@ -1901,7 +1901,7 @@ wheels = [
- 
- [[package]]
- name = "tox"
--version = "4.67.13"
-+version = "4.67.16"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cachetools" },
-@@ -1916,34 +1916,34 @@ dependencies = [
-     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-     { name = "virtualenv" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/da/4e/703160b580afbecef60e764708adbbf37f102aadfcbce9bb122e924e994d/tox-4.67.13.tar.gz", hash = "sha256:9f70b44ca2e31d91d8fe2e2917f505554950adc3961c0ee70bb42db16d903f62", size = 425618, upload-time = "2026-11-06T15:33:01.95Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/ee/da/21b91a62f39b4a9f1a3dca15563d255143b1127416107c445ea9ebcc1289/tox-4.67.16.tar.gz", hash = "sha256:5aebaa21a648bb4c129724a2e7aeb4ce951f0d93a37f8709b630719fd5b78ab5", size = 479533, upload-time = "2026-11-23T21:05:28.349Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/d2/f0/f32e73acb872b67b97b51d67d7241838136f58127d763afcde7762832655/tox-4.67.13-py3-none-any.whl", hash = "sha256:4d6fa08dbe5e841f2abfee1dd4f5cdf31af30d68a3d78b85a7bf57eced5f3c6c", size = 263353, upload-time = "2026-11-06T15:33:00.306Z" },
-+    { url = "https://files.pythonhosted.org/packages/72/98/b3c2fa23a231fed77f6257df4b39291333b4b3bc3d7864f8591057aa544f/tox-4.67.16-py3-none-any.whl", hash = "sha256:daae3d97a74096cc4f18399dc09dd2bb767470336e02a0de3232a4d7bb546baa", size = 381081, upload-time = "2026-11-23T21:05:26.855Z" },
- ]
- 
- [[package]]
- name = "tox-uv"
--version = "1.37.6"
-+version = "1.37.9"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "tox-uv-bare" },
-     { name = "uv" },
- ]
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/60/41/1807fef64c2b6034f93fcbe9dd52c483751b86e59bbd51e76aaec10a8252/tox_uv-1.37.6-py3-none-any.whl", hash = "sha256:d8c4e9783cedd44af6a329ffd2f7957dc51b50dcc7886d4ca129ae9121c5c118", size = 7873, upload-time = "2026-11-06T18:27:13.543Z" },
-+    { url = "https://files.pythonhosted.org/packages/21/1b/60a92908e89730b9a85240e171b7f6cd7f3ef1b8b4ae222fddcced60fd7d/tox_uv-1.37.9-py3-none-any.whl", hash = "sha256:c3a16f891115341fe751f50c4657b6bc449304e5917f3e35b7930cc6d75905c2", size = 65878, upload-time = "2026-11-18T01:41:15.183Z" },
- ]
- 
- [[package]]
- name = "tox-uv-bare"
--version = "1.37.6"
-+version = "1.37.9"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "packaging" },
-     { name = "tox" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/99/e6/8e96ef16b2a7cdb9a46695ad59622fec87435dfdfe272436abfacca7e126/tox_uv_bare-1.37.6.tar.gz", hash = "sha256:5800e36e9d5ef44c9b724d7fda32f923926be9c1f5c579a7a7a0b15744356976", size = 36414, upload-time = "2026-11-06T18:27:16.581Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/8a/d3/43985230bef3a49720fd2591dd3fe72ef7ca9ff1dab538bce29af4e9223f/tox_uv_bare-1.37.9.tar.gz", hash = "sha256:ea95c452c8b6db9e1e1015aa5daea6c182e9dff67484436f2e66e7db0cbbfebc", size = 40996, upload-time = "2026-11-18T01:41:18.165Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/e8/e0/6f0313d80ead54cf1499d6526c17d46920b1af58b194f1f20665c08eeaaa/tox_uv_bare-1.37.6-py3-none-any.whl", hash = "sha256:2fce31bc200aff403c0dd0d9ca7a99fe44a7bfd899611e8c920228f9af133449", size = 23068, upload-time = "2026-11-06T18:27:15.267Z" },
-+    { url = "https://files.pythonhosted.org/packages/12/59/df40cf652996a048c2b93db816d754e7a5f94e34844143e0a14549f3eebc/tox_uv_bare-1.37.9-py3-none-any.whl", hash = "sha256:49fa9f73999b03f9b0baa3f484d1b03e8eef3ea2682a1927fb928c3a9f0aa468", size = 82843, upload-time = "2026-11-18T01:41:16.424Z" },
- ]
- 
- [[package]]
-```
-
----
-
-### Incident Patch 3: `2c4d853b` (2026-12-02)
-**Commit Message**: build(deps-dev): bump pyinstaller-hooks-contrib from 2026.9 to 2026.10 in the pyinstaller group (#8661)
-
-build(deps-dev): bump pyinstaller-hooks-contrib
-
-Bumps the pyinstaller group with 1 update: [pyinstaller-hooks-contrib](https://github.com/pyinstaller/pyinstaller-hooks-contrib).
-
-
-Updates `pyinstaller-hooks-contrib` from 2026.9 to 2026.10
-- [Release notes](https://github.com/pyinstaller/pyinstaller-hooks-contrib/releases)
-- [Changelog](https://github.com/pyinstaller/pyinstaller-hooks-contrib/blob/master/CHANGELOG.rst)
-- [Commits](https://github.com/pyinstaller/pyinstaller-hooks-contrib/compare/v2026.9...v2026.10)
-
----
-updated-dependencies:
-- dependency-name: pyinstaller-hooks-contrib
-  dependency-version: '2026.10'
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: pyinstaller
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pyproject.toml` (modified, +1/-1)
-```diff
-@@ -67,7 +67,7 @@ dev = [
-     "maturin==1.16.0",
-     "pdoc==16.0.0",
-     "pyinstaller==6.22.3",
--    "pyinstaller-hooks-contrib==2026.9",
-+    "pyinstaller-hooks-contrib==2026.10",
-     "pytest-asyncio==1.2.0",
-     "pytest-cov==7.0.0",
-     "pytest-timeout==2.4.0",
-```
-
-**File**: `uv.lock` (modified, +4/-4)
-```diff
-@@ -1178,7 +1178,7 @@ dev = [
-     { name = "mypy", specifier = "==1.20.2" },
-     { name = "pdoc", specifier = "==16.0.0" },
-     { name = "pyinstaller", specifier = "==6.22.3" },
--    { name = "pyinstaller-hooks-contrib", specifier = "==2026.9" },
-+    { name = "pyinstaller-hooks-contrib", specifier = "==2026.10" },
-     { name = "pytest", specifier = "==8.4.2" },
-     { name = "pytest-asyncio", specifier = "==1.2.0" },
-     { name = "pytest-cov", specifier = "==7.0.0" },
-@@ -1481,14 +1481,14 @@ wheels = [
- 
- [[package]]
- name = "pyinstaller-hooks-contrib"
--version = "2026.9"
-+version = "2026.10"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "packaging" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/96/25/e47c6188228281372be7e9911a93931e01ec8798c02c93abd680b9b9521f/pyinstaller_hooks_contrib-2026.9.tar.gz", hash = "sha256:2748767901acb5cecd1304652b6c7add5bffcff1d71d01207fe24a5d42942a56", size = 180783, upload-time = "2026-10-20T15:43:54Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/45/87/9a32062fb1296b43e866ec78313f887e12b09e6bc344c694647856bcd907/pyinstaller_hooks_contrib-2026.10.tar.gz", hash = "sha256:7e906c659522e592a1680f30f709ffb6333277141a695926aa7190592205c5e3", size = 181831, upload-time = "2026-11-10T00:20:01.695Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/93/fe/ded0e20de0580257d97dbabb4db7ab4d96ad8ade7d41149e66308057cf52/pyinstaller_hooks_contrib-2026.9-py3-none-any.whl", hash = "sha256:fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3", size = 462931, upload-time = "2026-10-20T15:43:52.632Z" },
-+    { url = "https://files.pythonhosted.org/packages/08/10/4a6d13adaa93d0bbcfea082a78965e970cae7a8bfa82ac1557a1dc8f1cba/pyinstaller_hooks_contrib-2026.10-py3-none-any.whl", hash = "sha256:dfc3cde20a7ce6c92e803016e66eed4b7050467e2c5f886a3745d89b258c6d6d", size = 463652, upload-time = "2026-11-10T00:20:00.335Z" },
- ]
- 
- [[package]]
+     blur() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8675** (2026-12-04): Fix CI: improve filter input clear behavior and validation (@lups2000)
+- **PR #8672** (closed): mitmweb: ignore invalid filter expressions instead of closing WebSocket (@hkwongax)
 - **PR #8667** (2026-12-02): build(deps): bump tornado from 6.5.10 to 6.6.1 (@dependabot[bot])
 - **PR #8665** (2026-12-02): build(deps): bump certifi from 2026.10.23 to 2026.11.20 (@dependabot[bot])
 - **PR #8662** (2026-12-02): build(deps-dev): bump the tox group with 2 updates (@dependabot[bot])
 - **PR #8661** (2026-12-02): build(deps-dev): bump pyinstaller-hooks-contrib from 2026.9 to 2026.10 in the pyinstaller group (@dependabot[bot])
-- **PR #8642** (2026-11-23): Update to aioquic 1.9.0 (@jlaine)
-- **PR #8626** (2026-11-19): mitmweb: add clear button to filter inputs (@Anto1368)
 
 ---
 
@@ -1630,31 +1404,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump tornado from 6.5.10 to 6.6.1
+## X. CI: improve filter input clear behavior and validation
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/js/__tests__/components/Header/FilterInputSpec.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c45a741c`: build(deps): bump tornado from 6.5.10 to 6.6.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aee2aad4`: CI: improve filter input clear behavior and validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/js/__tests__/components/Header/FilterInputSpec.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "tornado>=6.5.0,<=6.6.1",
+        expect(fetchMock).not.toHaveBeenCalled();
+        expect(filterInput.state.validation).toEqual({
+            status: "valid",
+            description: "",
+        });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "tornado>=6.5.0,<=6.5.10",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c45a741c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aee2aad4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -16144,3 +16144,9 @@
 | `CYCLE-20261204-N2JA` | `2026-12-04T20:24:53.398Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12287` | Yes (`1beda843...`) |
 | `CYCLE-20261204-N80X` | `2026-12-04T20:25:00.513Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12288` | Yes (`a9b488e7...`) |
 | `CYCLE-20261204-NA3I` | `2026-12-04T20:25:03.198Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12289` | Yes (`60995d38...`) |
+| `CYCLE-20261204-542W` | `2026-12-04T20:38:55.208Z` | `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md` | Yes (`f22e0666...`) |
+| `CYCLE-20261204-562C` | `2026-12-04T20:38:57.780Z` | `PaddlePaddle/PaddleOCR-VL-1.8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | Yes (`c591fdf6...`) |
+| `CYCLE-20261204-5EZ0` | `2026-12-04T20:39:09.324Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12290` | Yes (`9764b4fb...`) |
+| `CYCLE-20261204-5HBR` | `2026-12-04T20:39:12.375Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12291` | Yes (`b071f6fa...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:39:46.620Z` | `hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0B0F6B5F` [Domain D] | Yes (`269c5a11...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:40:22.103Z` | `hf-paddlepaddle-paddleocr-vl-1.8` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-30DE7831` [Domain D] | Yes (`ec33cd36...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T20:25:10.420Z",
-  "total_records": 3348,
+  "last_updated": "2026-12-04T20:40:23.711Z",
+  "total_records": 3355,
   "domains": {
     "A": {
       "total": 32,
@@ -94,7 +94,7 @@
       ]
     },
     "D": {
-      "total": 1207,
+      "total": 1213,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1302,7 +1302,13 @@
         "DOM-D-13CC3C1C",
         "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea",
         "DOM-D-88688CB6",
-        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn"
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn",
+        "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in",
+        "domain_intelligence-research-knowledge-intelligence-paddlepaddle-paddleocr-vl-1-8-core-invariants",
+        "DOM-D-0B0F6B5F",
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
+        "DOM-D-30DE7831",
+        "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-"
       ]
     },
     "E": {
@@ -1464,7 +1470,7 @@
       ]
     },
     "G": {
-      "total": 545,
+      "total": 546,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2010,7 +2016,8 @@
         "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants",
         "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants",
-        "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants"
       ]
     },
     "H": {
@@ -9340,8 +9347,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "ab7eee0d6f6c72bccfe8e1de708d5365c73c0d400de1a0074bbdb87bd67fefe9",
-      "created_at": "2026-12-02T10:06:01.709Z"
+      "content_hash": "7f3a9b1923887338e9430a448ff16f5043b551ea9539324d2f2dd7f6402bb190",
+      "created_at": "2026-12-04T20:39:09.872Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -9418,8 +9425,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "14006fb5628d0648a641eaff9cbbdd0ef7bd53df114c8817ad8068911690d4f6",
-      "created_at": "2026-11-23T15:37:37.413Z"
+      "content_hash": "89262336f2359c9e8c20d49e88b49800e8371fa1b90f9c43d92fbff1423fa12b",
+      "created_at": "2026-12-04T20:40:23.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -57811,6 +57818,135 @@
       "repository": "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings",
       "content_hash": "717aa5af2622e075297be6bf37f33387156fffc7f0402976cbcf7dac852749f3",
       "created_at": "2026-12-04T19:57:10.906Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-research-knowledge-intelligence-atom.md",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "content_hash": "03635d02f753d4fb9ec6d2f1d31f5983be4cd99bbd9f2d4f44c8adce3a11583e",
+      "created_at": "2026-12-04T20:38:55.488Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-paddlepaddle-paddleocr-vl-1-8-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-paddlepaddle-paddleocr-vl-1-8-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: PaddlePaddle/PaddleOCR-VL-1.8 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-research-knowledge-intelligence-paddlepaddle-pa.md",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "content_hash": "f8a06f5f97317d7de361a7b326e427f4d905c32eccaa7207c64ded6489a667a4",
+      "created_at": "2026-12-04T20:38:58.059Z"
+    },
+    "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: olric-data/olric Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
+      "repository": "olric-data/olric",
+      "content_hash": "29aca91a7360d39ba87aa6d964dd99e081b53bc6757dd32b02f2d280cc06225b",
+      "created_at": "2026-12-04T20:39:12.948Z"
+    },
+    "DOM-D-0B0F6B5F": {
+      "record_id": "DOM-D-0B0F6B5F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF))  \n> **Source Version**: `",
+      "content_hash": "269c5a112e258d8bcc52998db774e7186490c85512f742ee9df276fd39f36e8c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingfac",
+      "provenance": {
+        "source_uri": "project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:39:16.097Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-atomicchat-qwen4-35b-a3b-uncensored-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T20:39:46.580Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-research-knowledge-intelli.md",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "content_hash": "8192c9ed8d450e583a3f2dee6b34198b068bed33bc5c1d9663ad00ee7b374d5e",
+      "created_at": "2026-12-04T20:39:47.038Z"
+    },
+    "DOM-D-30DE7831": {
+      "record_id": "DOM-D-30DE7831",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): PaddlePaddle/PaddleOCR-VL-1.8",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8))  \n> **Source Version**: `hf-paddlepad`  \n> **License**: Op",
+      "content_hash": "ec33cd36834728f21a943d9c51e1218c9431922f200afebcf91b6035c7752f66",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "provenance": {
+        "source_uri": "project://hf-paddlepaddle-paddleocr-vl-1.8/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:39:47.298Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-paddlepaddle-paddleocr-vl-1.8)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-paddlepaddle-paddleocr-vl-1.8"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T20:40:22.055Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-paddlepaddle-paddleocr-vl-1.8-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-learnings-research-knowledge-intelligence-hf-pa.md",
+      "repository": "hf-paddlepaddle-paddleocr-vl-1.8-learnings",
+      "content_hash": "6b90446fddd4fde392c8f7e828efac66389b8b70e69c0c5f6dd1322d910d247c",
+      "created_at": "2026-12-04T20:40:22.553Z"
     }
   }
 }

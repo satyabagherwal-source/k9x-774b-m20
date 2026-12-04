@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T19:57:10.398Z",
+  "updated_at": "2026-12-04T20:40:22.100Z",
   "statistics": {
-    "total_nodes": 732,
+    "total_nodes": 734,
     "total_edges": 285,
     "domain_distribution": {
-      "D": 422,
+      "D": 424,
       "M": 1,
       "H": 152,
       "J": 23,
@@ -16335,6 +16335,50 @@
       ],
       "created_at": "2026-12-04T19:57:10.398Z",
       "updated_at": "2026-12-04T19:57:10.398Z"
+    },
+    "DOM-D-0B0F6B5F": {
+      "id": "DOM-D-0B0F6B5F",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md`  \n> **Source**: huggingfac",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:39:16.097Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T20:39:46.616Z",
+      "updated_at": "2026-12-04T20:39:46.616Z"
+    },
+    "DOM-D-30DE7831": {
+      "id": "DOM-D-30DE7831",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): PaddlePaddle/PaddleOCR-VL-1.8",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-paddlepaddle-paddleocr-vl-1.8/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T20:39:47.298Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-paddlepaddle-paddleocr-vl-1.8)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T20:40:22.100Z",
+      "updated_at": "2026-12-04T20:40:22.100Z"
     }
   },
   "edges": [

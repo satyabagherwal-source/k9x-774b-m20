@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-Y1M7",
-    "timestamp": "2026-12-03T09:05:54.607Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-Y411",
-    "timestamp": "2026-12-03T09:05:57.733Z",
-    "repository": "parcel-bundler/parcel",
-    "learningId": "learn-github-parcel-bundler-parcel",
-    "contentHash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-Y6D8",
-    "timestamp": "2026-12-03T09:06:00.764Z",
-    "repository": "rafsoh/dimeApp",
-    "learningId": "learn-github-rafsoh-dimeapp",
-    "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DBHG",
-    "timestamp": "2026-12-03T09:17:47.236Z",
-    "repository": "KeyboardKit/KeyboardKit",
-    "learningId": "learn-github-keyboardkit-keyboardkit",
-    "contentHash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-DDF7",
     "timestamp": "2026-12-03T09:17:49.747Z",
     "repository": "liftbridge-io/liftbridge",
@@ -7490,6 +7430,66 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-542W",
+    "timestamp": "2026-12-04T20:38:55.208Z",
+    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-562C",
+    "timestamp": "2026-12-04T20:38:57.780Z",
+    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+    "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-5EZ0",
+    "timestamp": "2026-12-04T20:39:09.324Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "9764b4fb75a5ca1c9ddf6d1d6cb1a6f035d054973a61df4283095b6375400466",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-5HBR",
+    "timestamp": "2026-12-04T20:39:12.375Z",
+    "repository": "olric-data/olric",
+    "learningId": "learn-github-olric-data-olric",
+    "contentHash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -5682,3 +5682,9 @@ https://huggingface.co/google/medgemma-2-E4B-it
 https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF
 # [HUGGINGFACE-AI-MODELS] OpenUncensored/Qwen4-35B-A3B-Uncensored (1870 score) - Verified Hugging Face Model: OpenUncensored/Qwen4-35B-A3B-Uncensored (187 likes,
 https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T20:38:48.925Z] ---
+# [HUGGINGFACE-AI-MODELS] AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF (1760 score) - Verified Hugging Face Model: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF (176 likes
+https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF
+# [HUGGINGFACE-AI-MODELS] PaddlePaddle/PaddleOCR-VL-1.8 (4201 score) - Verified Hugging Face Model: PaddlePaddle/PaddleOCR-VL-1.8 (415 likes, 51 downlo
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8
