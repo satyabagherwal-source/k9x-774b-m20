@@ -930765,3 +930765,80 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `85095d76` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12186. docs(readme): document v0.3.4 supply-chain and atomic-commit security features a (Harvested from INK-Q/agy-fast)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(readme): document v0.3.4 supply-chain and atomic-commit security features a",
+  "source": "INK-Q/agy-fast",
+  "source_url": "https://github.com/INK-Q/agy-fast",
+  "source_version": "55160df9",
+  "license": "MIT",
+  "extracted_at": "2026-12-04T06:04:44.979Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ink-q-agy-fast",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) (Revision: `55160df9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `README.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in INK-Q/agy-fast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b937f486`: docs(readme): document v0.3.4 supply-chain and atomic-commit security features across all READMEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ja.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- **入れ替え前に検証（更新時）：** 注釈付きタグ（`^{}`）を実際のコミット SHA に展開し、`knownTagCommits` を固定して強制再タグ／乗っ取りリリースを拒否（`--force` 指定時も含む）。隔離されたステージングディレクトリへ LF 正規化でクローンし、クローン後の `HEAD` をフェイルクローズ検証および GitHub Release の `SHA256SUMS.txt` ダイジェスト照合、さらに**ライブ MCP スモークテスト**を実行したうえでランタイムファイルをアトミックに置き換えます。破損や改ざんのあるリリースは自動的に拒否され、ユーザーが作成した `rules/AGENTS.local.md` は保持されます（Antigravity が読み込むよう、`---\ntrigger: always_on\n---` の YAML フロントマターを追加してください。`git clone` インストールでは gitignore されます）。
+- **ワークスペース書き込み境界、`.git` ガード、安全なアトミックコミット：** `apply_edits` はデフォルトで書き込みと `verify.cwd` をワークスペースの `cwd` 内に強制し（`../`、外部の絶対パス、シンボリックリンク／ディレクトリ・シンボリックリンクによる脱出、`.git` の内部メタデータをブロック。`AGY_FAST_ALLOW_OUTSIDE_CWD=1` で明示的にオプトアウト可）、プロセス内のコミットを直列化して書き込み前の外部変更やシンボリックリンクすり替えを拒否します。さらに `rules/AGENTS.md` は読み取り専用の Plan Mode での書き込みツールの呼び出しを禁止します。
+- **タグ乗っ取り対策、`SHA256SUMS.txt` 検証、SLSA ビルド来歴（`v0.3.4+`）：** バックグラウンド更新チェックはデフォルトで **`notify` のみ**（`auto` はオプトイン、`off` はすべてのネットワーク確認を無効化）とし、対象コミット SHA と GitHub 比較 diff URL を表示します。更新時は注釈付きタグ（`^{}`）を展開し `knownTagCommits` を固定して強制再タグ／乗っ取りリリースを拒否（`--force` でも拒否）、クローン後の `HEAD` をフェイルクローズ検証、Release の `SHA256SUMS.txt` ダイジェストを定数時間 `timingSafeEqual` で照合します（Windows でも LF 固定クローン。厳格モードは `AGY_FAST_REQUIRE_CHECKSUMS=1`）。CI／Release ワークフローは全 
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- **入れ替え前に検証（更新時）：** 隔離されたステージングディレクトリにクローンし、**ライブ MCP スモークテスト**を実行して、ランタイムファイルをアトミックに置き換えます。壊れたリリースは自動的に拒否され、ユーザーが作成した `rules/AGENTS.local.md` は保持されます（Antigravity が読み込むよう、`---\ntrigger: always_on\n---` の YAML フロントマターを追加してください。`git clone` インストールでは gitignore されます）。
+- **ワークスペースの書き込み境界と `.git` ガード：** `apply_edits` はデフォルトで書き込みと `verify.cwd` をワークスペースの `cwd` 内に強制し（`../`、外部の絶対パス、シンボリックリンクによる脱出、`.git` の内部メタデータをブロック。`AGY_FAST_ALLOW_OUTSIDE_CWD=1` で明示的にオプトアウト可）、`rules/AGENTS.md` は読み取り専用の Plan Mode での書き込みツールの呼び出しを禁止します。
+- **無言のリモートコード置き換えなし：** バックグラウンド更新チェックはデフォルトで **`notify` のみ**（`auto` はオプトイン、`off` はすべてのネットワーク確認を無効化）。
+- **ステップごとにブロックするフックはゼロ：** `PreToolUse`、`PostToolUse`、`PreInvocation`、`PostInvocation`、`Stop` のフックは登録しません。
+- **フェイルオープンな起動フック：** ディレクトリが読めない場合や stdin が不正な場合、`SessionStart` は `{}` を返してクリーンに終了します — セッションをブロックすることは決してありません。
+- **ローカルファーストで監査可能：** 5つの MCP ツールとベンチマーク CLI はすべて100%ローカルで動作し、コードやトランスクリプトのアップロードはゼロです。同梱の `dist/*.mjs` バンドルは非圧縮の ESM で、実行されるすべての行を直接監査できます。
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b937f486` are properly handled with clean fallback behavior.

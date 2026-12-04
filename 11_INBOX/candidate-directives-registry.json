@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T05:55:25.834Z",
+  "last_updated": "2026-12-04T06:05:02.759Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-834G",
+      "id": "CD-XAXW",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-834G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XAXW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -104781,6 +104781,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0A051D-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-X9NR",
+      "directive_title": "docs(readme): document v0.3.4 supply-chain and atomic-commit security features a",
+      "source_repo": "ink-q-agy-fast-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X9NR-docs-readme-document-v0-3-4-supply-chain-and-atomic-commit-security-features-a.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-B78898",
+      "directive_title": "docs(readme): document v0.3.4 supply-chain and atomic-commit security features a",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ink-q-agy-fast",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B78898-docs-readme-document-v0-3-4-supply-chain.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-AACF98",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AACF98-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-04"
     }
   ]

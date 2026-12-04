@@ -16007,3 +16007,5 @@ Every entry in this ledger must capture:
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `9809e8de` | Multi-dimensional audit evidence | 2026-12-04T05:45:19.100Z |
 | `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `d73fe31d` | Multi-dimensional audit evidence | 2026-12-04T05:55:14.164Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `35f4a6e5` | Multi-dimensional audit evidence | 2026-12-04T05:55:19.313Z |
+| `learn-github-ink-q-agy-fast` | `https://github.com/INK-Q/agy-fast` | `55160df9` | Multi-dimensional audit evidence | 2026-12-04T06:04:45.673Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-04T06:04:48.798Z |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T05:55:23.106Z",
-    "lastVerified": "2026-12-04T05:55:23.106Z",
+    "lastChecked": "2026-12-04T06:05:00.500Z",
+    "lastVerified": "2026-12-04T06:05:00.500Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,8 +123,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T05:25:38.291Z",
-    "lastVerified": "2026-12-04T05:25:38.291Z",
+    "lastChecked": "2026-12-04T06:05:00.491Z",
+    "lastVerified": "2026-12-04T06:05:00.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2181,8 +2181,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T01:28:20.646Z",
-    "lastVerified": "2026-12-04T01:28:20.646Z",
+    "lastChecked": "2026-12-04T06:04:55.522Z",
+    "lastVerified": "2026-12-04T06:04:55.522Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2821,9 +2821,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-03T09:17:47.756Z",
+    "lastChecked": "2026-12-04T06:04:57.990Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-03T09:17:47.756Z"
+    "lastVerified": "2026-12-04T06:04:57.990Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -4232,9 +4232,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-03T11:00:00.750Z",
+    "lastChecked": "2026-12-04T06:04:52.978Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-03T11:00:00.750Z"
+    "lastVerified": "2026-12-04T06:04:52.978Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -5134,9 +5134,9 @@
   "apsl-react-native-keyboard-aware-scroll-view": {
     "name": "react-native-keyboard-aware-scroll-view",
     "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
-    "lastChecked": "2026-12-01T23:24:40.602Z",
+    "lastChecked": "2026-12-04T06:04:50.597Z",
     "revisionIdentifier": "9eee405f",
-    "lastVerified": "2026-12-01T23:24:40.602Z"
+    "lastVerified": "2026-12-04T06:04:50.597Z"
   },
   "meshery-meshery": {
     "name": "meshery/meshery",
@@ -13682,5 +13682,39 @@
     "lastChecked": "2026-12-04T05:45:04.738Z",
     "revisionIdentifier": "hf-viggle-vi",
     "lastVerified": "2026-12-04T05:45:04.738Z"
+  },
+  "ink-q-agy-fast": {
+    "name": "INK-Q/agy-fast",
+    "officialUrl": "https://github.com/INK-Q/agy-fast",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-04T06:04:44.172Z",
+    "lastVerified": "2026-12-04T06:04:44.172Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ink-q-agy-fast",
+    "contentHash": "7ae1233de697d9dca87c39ce5aa8b3386b8a9c066cf718b76e14cb609d7f5d6b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-audio-cpp-audio.cpp-gguf": {
+    "name": "audio-cpp/audio.cpp-gguf",
+    "officialUrl": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T06:04:48.132Z",
+    "lastVerified": "2026-12-04T06:04:48.132Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+    "contentHash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

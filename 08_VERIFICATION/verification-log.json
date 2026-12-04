@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-8OUQ",
-    "timestamp": "2026-12-02T20:38:21.651Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-LGE1",
-    "timestamp": "2026-12-02T20:48:17.209Z",
-    "repository": "ShiftHackZ/SDAI-KMP",
-    "learningId": "learn-github-shifthackz-sdai-kmp",
-    "contentHash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-LKVB",
     "timestamp": "2026-12-02T20:48:23.015Z",
     "repository": "arangodb/arangodb",
@@ -7492,6 +7462,36 @@
     "contentHash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-WXR8",
+    "timestamp": "2026-12-04T06:04:45.668Z",
+    "repository": "INK-Q/agy-fast",
+    "learningId": "learn-github-ink-q-agy-fast",
+    "contentHash": "7ae1233de697d9dca87c39ce5aa8b3386b8a9c066cf718b76e14cb609d7f5d6b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-X060",
+    "timestamp": "2026-12-04T06:04:48.792Z",
+    "repository": "audio-cpp/audio.cpp-gguf",
+    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+    "contentHash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

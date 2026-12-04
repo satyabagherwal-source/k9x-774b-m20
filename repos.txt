@@ -5662,3 +5662,7 @@ https://huggingface.co/Qwen/Qwen4-35B-A3B
 # --- Automatically Discovered by AI Scout Engine [2026-12-04T03:02:47.902Z] ---
 # [HUGGINGFACE-AI-MODELS] unsloth/Qwen4-35B-A3B-GGUF (1590 score) - Verified Hugging Face Model: unsloth/Qwen4-35B-A3B-GGUF (159 likes, 0 downloads)
 https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T06:04:39.996Z] ---
+# [AI-AGENTS] INK-Q/agy-fast (2250 score) - Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cu
+https://github.com/INK-Q/agy-fast

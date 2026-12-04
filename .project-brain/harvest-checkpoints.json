@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T05:55:19.323Z",
+  "last_updated": "2026-12-04T06:04:48.808Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "1289078274eef4c5a5887b15dab3be6ca445a961d36143757f11b4412e46f79f",
-      "verified_at": "2026-11-29T10:30:10.827Z",
+      "content_hash": "ba035814bb4e5a8fb87742010a138b1aa007169b16c46360791e3e834280bfcd",
+      "verified_at": "2026-12-04T06:04:48.807Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T10:30:10.827Z"
+      "last_updated": "2026-12-04T06:04:48.807Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
@@ -21314,6 +21314,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T03:02:54.677Z"
+    },
+    "INK-Q/agy-fast": {
+      "repository": "INK-Q/agy-fast",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ink-q-agy-fast",
+      "content_hash": "7ae1233de697d9dca87c39ce5aa8b3386b8a9c066cf718b76e14cb609d7f5d6b",
+      "verified_at": "2026-12-04T06:04:45.683Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T06:04:45.683Z"
     }
   },
   "repos": {

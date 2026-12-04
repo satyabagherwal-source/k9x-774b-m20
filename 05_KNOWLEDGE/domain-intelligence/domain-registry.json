@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T05:55:27.551Z",
-  "total_records": 3295,
+  "last_updated": "2026-12-04T06:05:02.986Z",
+  "total_records": 3297,
   "domains": {
     "A": {
       "total": 31,
@@ -1989,7 +1989,7 @@
       ]
     },
     "H": {
-      "total": 803,
+      "total": 805,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2793,7 +2793,9 @@
         "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
         "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle",
         "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10028,8 +10030,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "99d3ee5517f44c8ee2ca487cada2b19ec6fa585dd951aa71adfa96e5b8b8ec1d",
-      "created_at": "2026-12-04T05:45:26.474Z"
+      "content_hash": "c5187360db5fb71a290d0f4ee2fe7c3178c45d0d4dec3aeb319c5f31a5c89ed1",
+      "created_at": "2026-12-04T06:05:02.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -30263,8 +30265,8 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-research-knowledge-intelligence-audio-cpp-audio-cpp-.md",
       "repository": "audio-cpp/audio.cpp-gguf",
-      "content_hash": "8ee3dd40c6e0db8af9ee46ce5e0d3a711c1a566aa58279e7b5f685ba5a674e0d",
-      "created_at": "2026-11-29T10:30:11.066Z"
+      "content_hash": "0dc6e5bbaf7fec16a941a3555f13589c8b542375c2cff93d9bbb6d1f4aae8ad1",
+      "created_at": "2026-12-04T06:04:49.059Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar",
@@ -30272,8 +30274,8 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-learnings-research-knowledge-intelligence-hf-audio-c.md",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
-      "content_hash": "4bab179fbfe2d4d8d810d5633d93c05a49ebf14817f0e5c84d589fcebbca7cf6",
-      "created_at": "2026-11-29T10:30:23.869Z"
+      "content_hash": "f0493823106818f3dc285607f7737e3fbf2d2d79119a3faf568ef08dd2bec9c2",
+      "created_at": "2026-12-04T06:05:02.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants",
@@ -56717,6 +56719,24 @@
       "repository": "argoproj-argo-events-learnings",
       "content_hash": "ac4fd56f0bc050f44df382cabc6c57d162b899ebfc4d9206537df8043563c327",
       "created_at": "2026-12-04T05:06:08.253Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: INK-Q/agy-fast Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ink-q-agy-fast-technical-construction-intelligence-ink-q-agy-fast-core-invariant.md",
+      "repository": "INK-Q/agy-fast",
+      "content_hash": "249c3f563249bd68f34dfbc6f04dffe985e8d0850dfadf0370b7ae402235545b",
+      "created_at": "2026-12-04T06:04:46.219Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ink-q-agy-fast-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ink-q-agy-fast-learnings-technical-construction-intelligence-ink-q-agy-fast-lear.md",
+      "repository": "ink-q-agy-fast-learnings",
+      "content_hash": "88be784dd4e6543e4e4bd2494225545d25d863d296aeab79514dbe2269053cff",
+      "created_at": "2026-12-04T06:05:01.349Z"
     }
   }
 }

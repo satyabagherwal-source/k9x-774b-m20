@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T05:45:24.715Z",
+  "updated_at": "2026-12-04T06:05:00.741Z",
   "stats": {
-    "total_discovered": 14127,
-    "approved_pending_harvest": 13423,
+    "total_discovered": 14128,
+    "approved_pending_harvest": 13424,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13439,
+      "COMMUNITY_AND_EXPERT": 13440,
       "OFFICIAL_DOCUMENTATION": 394,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305896,6 +305896,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
         "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-9CED1F0F0D7B": {
+      "id": "SRC-9CED1F0F0D7B",
+      "url": "https://github.com/INK-Q/agy-fast",
+      "title": "https://github.com/INK-Q/agy-fast",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:05:00.741Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ink-q-agy-fast-learnings.md",
+        "fileName": "ink-q-agy-fast-learnings.md"
       }
     }
   }

@@ -15974,3 +15974,5 @@
 | `CYCLE-20261204-7XME` | `2026-12-04T05:45:19.094Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12183` | Yes (`71458f0e...`) |
 | `CYCLE-20261204-KORZ` | `2026-12-04T05:55:14.159Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12184` | Yes (`5b1a9016...`) |
 | `CYCLE-20261204-KSPN` | `2026-12-04T05:55:19.259Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12185` | Yes (`1887c77d...`) |
+| `CYCLE-20261204-WXR8` | `2026-12-04T06:04:45.668Z` | `INK-Q/agy-fast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12186` | Yes (`7ae1233d...`) |
+| `CYCLE-20261204-X060` | `2026-12-04T06:04:48.792Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`ba035814...`) |
