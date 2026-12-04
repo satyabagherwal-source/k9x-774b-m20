@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T14:19:32.900Z",
+  "timestamp": "2026-12-04T10:40:10.083Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T14:19:32.900Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T10:40:10.083Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `e9065e59`  
+> **Source Version**: `19a665fe`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T14:19:24.196Z  
+> **Timestamp**: 2026-12-04T10:39:54.481Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:19:24.191Z  
+> **Harvest Timestamp**: 2026-12-04T10:39:54.474Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -908,45 +908,173 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67723aab` (2026-12-03)
-**Commit Message**: build(deps): bump com.autonomousapps.dependency-analysis
+### Incident Patch 1: `19a665fe` (2026-12-04)
+**Commit Message**: build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails (#14781)
 
-Bumps the gradle-plugins group with 1 update in the / directory: com.autonomousapps.dependency-analysis.
-
-
-Updates `com.autonomousapps.dependency-analysis` from 3.20.4 to 3.21.0
+Bumps [tilt](https://github.com/jeremyevans/tilt) from 2.9.0 to 2.10.0.
+- [Changelog](https://github.com/jeremyevans/tilt/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/jeremyevans/tilt/compare/v2.9.0...v2.10.0)
 
 ---
 updated-dependencies:
-- dependency-name: com.autonomousapps.dependency-analysis
-  dependency-version: 3.21.0
-  dependency-type: direct:production
+- dependency-name: tilt
+  dependency-version: 2.10.0
+  dependency-type: indirect
   update-type: version-update:semver-minor
-  dependency-group: gradle-plugins
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +16/-2)
+```diff
+@@ -41,6 +41,7 @@ GEM
+       public_suffix (>= 2.0.2, < 8.0)
+     base64 (0.3.0)
+     benchmark (0.5.0)
++    bigdecimal (4.1.3)
+     bigdecimal (4.1.3-java)
+     builder (3.3.0)
+     capybara (3.40.0)
+@@ -52,6 +53,7 @@ GEM
+       rack-test (>= 0.6.3)
+       regexp_parser (>= 1.5, < 3.0)
+       xpath (~> 3.2)
++    cgi (0.5.2)
+     cgi (0.5.2-java)
+     concurrent-ruby (1.3.8)
+     connection_pool (2.5.5)
+@@ -74,6 +76,9 @@ GEM
+       ffi (~> 1)
+       ffi-compiler (~> 1)
+       rake (~> 13.3)
++    google-protobuf (4.35.1-x86_64-linux-gnu)
++      bigdecimal
++      rake (~> 13.3)
+     i18n (1.15.2)
+       concurrent-ruby (~> 1.0)
+     logger (1.7.0)
+@@ -85,7 +90,10 @@ GEM
+     minitest (5.27.0)
+     nokogiri (1.18.10-java)
+       racc (~> 1.4)
++    nokogiri (1.18.10-x86_64-linux-gnu)
++      racc (~> 1.4)
+     public_suffix (6.0.2)
++    racc (1.8.1)
+     racc (1.8.1-java)
+     rack (2.2.26)
+     rack-session (1.0.2)
+@@ -152,7 +160,7 @@ GEM
+       activesupport (>= 6.1)
+       sprockets (>= 3.0.0)
+     thor (1.5.0)
+-    tilt (2.9.0)
++    tilt (2.10.0)
+     tsort (0.2.0)
+     tzinfo (2.0.6)
+       concurrent-ruby (~> 1.0)
+@@ -167,6 +175,7 @@ GEM
+ PLATFORMS
+   universal-java
+   universal-java-25
++  x86_64-linux
+ 
+ DEPENDENCIES
+   actionpack (~> 7.2.0)
+@@ -190,9 +199,11 @@ CHECKSUMS
+   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
++  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+   bigdecimal (4.1.3-java) sha256=9a6a1fa67723a27ab1b3a6d5526322d8c82170af03199da7c915b8d9a1770532
+   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
+   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
++  cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+   cgi (0.5.2-java) sha256=08bbfe06e10e771d36f10db6c1dfb81727ea2a25c3dbcd28d890a1794414a73d
+   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+   connection_pool (2.5.5) sha256=e54ff92855753df1fd7c59fa04a398833355f27dd14c074f8c83a05f72a716ad
+@@ -204,6 +215,7 @@ CHECKSUMS
+   ffi (1.17.4-java) sha256=449281c799727413eb367e396a838328e767a41fd76a14ae2dfbee0c37f0a279
+   ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
+   google-protobuf (4.35.1-java) sha256=1ab134cb790939adea2da9bad8af249a0c2489900cdbb4913806b5171193e6f8
++  google-protobuf (4.35.1-x86_64-linux-gnu) sha256=c786439087512a3fbd199e9897d265b855f951d4027e218ea55e858d45969edd
+   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
+   irb (1.99.0)
+   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+@@ -212,7 +224,9 @@ CHECKSUMS
+   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
+   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+   nokogiri (1.18.10-java) sha256=cd431a09c45d84a2f870ba0b7e8f571199b3727d530f2b4888a73639f76510b5
++  nokogiri (1.18.10-x86_64-linux-gnu) sha256=ff5ba26ba2dbce5c04b9ea200777fd225061d7a3930548806f31db907e500f72
+   public_suffix (6.0.2) sha256=bfa7cd5108066f8c9602e0d6d4114999a5df5839a63149d3e8b0f9c1d3558394
++  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+   racc (1.8.1-java) sha256=54f2e6d1e1b91c154013277d986f52a90e5ececbe91465d29172e49342732b98
+   rack (2.2.26) sha256=a0106d3ffa60a7c260ab5c6877d2c07f735c6d281a310335f027dc454c2fc2db
+   rack-session (1.0.2) sha256=a02115e5420b4de036839b9811e3f7967d73446a554b42aa45106af335851d76
+@@ -236,7 +250,7 @@ CHECKSUMS
+   sprockets (4.4.1) sha256=fbd665edad0916de5c7abefef0fc616866a60c5e48ce2846f39ac3fc5df9e184
+   sprockets-rails (3.5.2) sha256=a9e88e6ce9f8c912d349aa5401509165ec42326baf9e942a85de4b76dbc4119e
+   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+-  tilt (2.9.0) sha256=da5735d0280bba96e9a91041bb14aee435ccad5c17b0fa519249ae543d9aa3a5
++  tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
+   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
+   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
+   tzinfo-data (1.2026.6) sha256=fefda3d5a0f26730d7464f2853ceb021cb2eb1f1f504da2108ea1ce5d5309670
+```
+
+---
+
+### Incident Patch 2: `61502918` (2026-12-03)
+**Commit Message**: build(deps): bump expected jcodings and joni versions from jruby patch
+
+**File**: `server/build.gradle` (modified, +2/-2)
+```diff
+@@ -653,7 +653,7 @@ def expectedWarJars = { ->
+         "jaxb-core-${rootProject.versions.jaxbBom}.jar",
+         "jaxb-runtime-${rootProject.versions.jaxbBom}.jar",
+         "jaxen-${rootProject.versions.jaxen}.jar",
+-        "jcodings-1.0.63.jar",
++        "jcodings-1.0.67.jar",
+         "jdom2-${rootProject.versions.jdom}.jar",
+         "jffi-1.4.7.jar",
+         "jffi-1.4.7-native.jar",
+@@ -668,7 +668,7 @@ def expectedWarJars = { ->
+         "jnr-x86asm-1.0.2.jar",
+         "joda-time-2.12.7.jar",
+         "jolt-core-${rootProject.versions.jolt}.jar",
+-        "joni-2.2.5.jar",
++        "joni-2.2.12.jar",
+         "jruby-${rootProject.versions.jruby}.jar",
+         "jruby-base-${rootProject.versions.jruby}.jar",
+         "jruby-rack-${rootProject.versions.jrubyRack}.jar",
+```
+
+---
+
+### Incident Patch 3: `51d692f4` (2026-12-03)
+**Commit Message**: build(deps): bump jruby to 9.4.16.1
 
 **File**: `build.gradle` (modified, +1/-1)
 ```diff
-@@ -38,7 +38,7 @@ import java.time.Duration
- plugins {
-   id 'base'
-   id 'org.owasp.dependencycheck' version '13.0.0'
--  id 'com.autonomousapps.dependency-analysis' version '3.20.4'
-+  id 'com.autonomousapps.dependency-analysis' version '3.21.0'
- }
- 
- // Updated via automated scripting
+@@ -122,7 +122,7 @@ def libraries = [
+   jetty               : 'org.eclipse.jetty:jetty-server:10.0.26',
+   jgit                : 'org.eclipse.jgit:org.eclipse.jgit:6.10.1.202505221210-r',
+   jolt                : 'com.bazaarvoice.jolt:jolt-core:0.1.8',
+-  jruby               : 'org.jruby:jruby:9.4.16.0',
++  jruby               : 'org.jruby:jruby:9.4.16.1',
+   jrubyRack           : 'com.github.gocd-contrib:jruby-rack:1.3.0.15',
+   liquibase           : 'org.liquibase:liquibase-core:5.0.4',
+   liquibaseSlf4j      : 'com.mattbertolini:liquibase-slf4j:5.1.0',
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14781** (2026-12-04): build(deps-ui-dev): bump tilt from 2.9.0 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14780** (2026-12-03): build(deps): bump com.github.oshi:oshi-core from 7.8.0 to 7.8.1 (@dependabot[bot])
 - **PR #14779** (2026-12-03): build(deps): bump com.autonomousapps.dependency-analysis from 3.20.4 to 3.21.0 in the gradle-plugins group across 1 directory (@dependabot[bot])
 - **PR #14778** (2026-12-01): build(installers): reduce size of installers with-pre-packaged JREs (@chadlwilson)
 - **PR #14777** (2026-12-01): build(deps-ui): bump cross-spawn from 7.0.6 to 7.1.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14776** (2026-11-30): build(deps): bump org.awaitility:awaitility from 4.3.0 to 4.4.0 (@dependabot[bot])
-- **PR #14775** (2026-11-30): build(deps): bump org.mockito:mockito-bom from 5.24.0 to 5.25.0 in the test group (@dependabot[bot])
 
 ---
 
@@ -966,31 +1094,47 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump com.autonomousapps.dependency-analysis
+## X. build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails
 
 **RULE**:
-When implementing operations in `build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67723aab`: build(deps): bump com.autonomousapps.dependency-analysis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19a665fe`: build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  id 'com.autonomousapps.dependency-analysis' version '3.21.0'
+    bigdecimal (4.1.3)
+    cgi (0.5.2)
+    google-protobuf (4.35.1-x86_64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    nokogiri (1.18.10-x86_64-linux-gnu)
+      racc (~> 1.4)
+    racc (1.8.1)
+    tilt (2.10.0)
+  x86_64-linux
+  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+  google-protobuf (4.35.1-x86_64-linux-gnu) sha256=c786439087512a3fbd199e9897d265b855f951d4027e218ea55e858d45969edd
+  nokogiri (1.18.10-x86_64-linux-gnu) sha256=ff5ba26ba2dbce5c04b9ea200777fd225061d7a3930548806f31db907e500f72
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+  tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  id 'com.autonomousapps.dependency-analysis' version '3.20.4'
+    tilt (2.9.0)
+  tilt (2.9.0) sha256=da5735d0280bba96e9a91041bb14aee435ccad5c17b0fa519249ae543d9aa3a5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67723aab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19a665fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T10:18:53.598Z",
+  "last_updated": "2026-12-04T10:40:13.599Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-04T04:24:46.264Z",
+      "processed_at": "2026-12-04T10:40:11.333Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1098,7 +1098,7 @@
       "staged_for_review": 1
     },
     "gocd-gocd-learnings.md": {
-      "processed_at": "2026-12-03T14:19:32.527Z",
+      "processed_at": "2026-12-04T10:40:08.921Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2378,7 +2378,7 @@
       "staged_for_review": 1
     },
     "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md": {
-      "processed_at": "2026-11-29T17:09:42.123Z",
+      "processed_at": "2026-12-04T10:40:08.033Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7620,
+  "total_dossiers_evaluated": 7623,
   "total_canonical_promoted": 711,
-  "total_staged_for_review": 5748
+  "total_staged_for_review": 5751
 }

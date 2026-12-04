@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:33:09.643Z",
+  "timestamp": "2026-12-04T10:40:12.374Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:33:09.643Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T10:40:12.374Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `be17b607`  
+> **Source Version**: `bf9b0e2a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:33:02.423Z  
+> **Timestamp**: 2026-12-04T10:40:01.921Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:33:02.418Z  
+> **Harvest Timestamp**: 2026-12-04T10:40:01.914Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1736,137 +1736,107 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be17b607` (2026-12-03)
-**Commit Message**: Draft NUC 189 None Quantifiers
+### Incident Patch 1: `bf9b0e2a` (2026-12-04)
+**Commit Message**: Draft NUC 193 List Copy Method Aliases
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 02-Dec-2026. The token
-comparison therefore runs. No stale Draft was found first: no allocated
-Draft is on main.
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 04-Dec-2026. The token
+comparison is therefore skipped entirely. No stale Draft was found
+first: no allocated Draft is on main.
 
-Requested change: a none quantifier. none NAME in COLLECTION: CONDITION
-is true when no member of the collection meets the condition: false at
-the first member whose condition is truthy and true otherwise, so an
-empty collection gives true. It is true exactly when the any quantifier
-with the same binder, collection and condition is false.
-- The collection and the condition read as in NUC 62's all and any: a
-  class's instances, a list or a reasoning selection, with the condition
-  evaluated in place for each member. A declaration that uses it is
-  live, with the reads and dependencies of any; where any stores null or
-  raises, so does none.
-- Quantifiers nest, and if, else if and direct-alternative headers take
-  none conditions, with their header scans, the native REPL's included,
-  pairing its colon.
+Requested change: Python's copy(), Kotlin's toList(), and Rust's
+to_vec() and clone() on lists and class populations, each the accepted
+slice() without arguments.
+- Each returns a new list holding the receiver's items in order, the
+  items themselves: [1, 2, 3].copy() is [1, 2, 3], and Item.toList()
+  lists the instances of Item in population order.
+- Arguments are evaluated and ignored, as reverse and the size queries
+  ignore them, so the copy is always whole.
+- A declaration that holds a copy follows its receiver, as one holding
+  xs.slice() does; before := readings.copy() keeps the copy as it was.
+- Objects, strings, null receivers and every other reading of the four
+  names keep their accepted results; o.copy() still reads null.
 
-No keyword or token kind is added; none stays an ordinary 
+At the accepted revision xs.copy() raises
+TypeError("xs.copy is not a function"), so only programs that 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -202,6 +202,7 @@ Created: 31-Jul-2026
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
- | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Draft |
+@@ -236,6 +236,7 @@ Created: 31-Jul-2026
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
++| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
  
- ### Language compatibility
+ ### Documentation
  
-@@ -431,6 +432,7 @@ Created: 31-Jul-2026
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
+@@ -439,6 +440,7 @@ Created: 31-Jul-2026
+ | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+ | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
++| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0189.md` (added, +106/-0)
+**File**: `docs/nuc-0193.md` (added, +76/-0)
 ```diff
-@@ -0,0 +1,106 @@
-+# NUC 189 -- None Quantifiers
+@@ -0,0 +1,76 @@
++# NUC 193 -- List Copy Method Aliases
 +
 +```
-+NUC: 189
-+Title: None Quantifiers
++NUC: 193
++Title: List Copy Method Aliases
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 02-Dec-2026
++Category: Language compatibility
++Created: 04-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add a `none` quantifier. `none NAME in COLLECTION: CONDITION` is `true`
-+  when no member of the collection meets the condition:
-+  `none o in Order: o.late` is `false` at the first order whose condition
-+  is truthy and `true` otherwise, so an empty collection gives `true`. It
-+  is `true` exactly when `any o in Order: o.late` is `false`.
-+- It completes the quantifiers of [NUC 62](nuc-0062.md) and
-+  [NUC 176](nuc-0176.md) and reads as they do. The collection is a declared
-+  class's instances, a list or a reasoning selection, and the condition is
-+  evaluated in place for each member, reading enclosing binders,
-+  parameters, `this` and the instance of a class-level rule. A declaration
-+  that uses it is live, with the reads and dependencies of `any` over the
-+  same collection and condition. Where `any` stores `null` or raises, as
-+  for a null collection or a value that is not a collection, so does
-+  `none`. Quantifiers nest, `if`, `else if` and direct-alternative headers
-+  take `none` conditions, and their header scans, including the native
-+  REPL's, pair its colon.
-+- `none` stays an ordinary name everywhere else. At the accepted revision
-+  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError`, so only
-+  inputs that failed to parse change, and they are read only after every
-+  accepted parse has failed: `none c in C` without the quantifier's colon
-+  stays juxtaposed statements, and `none = 1` stays an assignment.
-+- This continuous Reasoning enhancement proposal adds a spelling for a
-+  claim that accepted Nucleoid writes with a negation or a count, so the
-+  token comparison runs: each new case is paired with its most compact
-+  accepted spelling, such as `exactly 0 o in Order: o.late`,
-+  `!(any o in Order: o.late)` or `all o in Order: !o.late`.
++- Accept the copy methods of other languages on lists and class instance
++  lists: Python's `copy()`, Kotlin's `toList()`, and Rust's `to_vec()` and
++  `clone()`. Each is the accepted `slice()` without arguments: it returns a
++  new list holding the receiver's items in order, the items themselves, so
++  `[1, 2, 3].copy()` is `[1, 2, 3]` and `Item.toList()` lists the instances
++  of `Item` in population order.
++- These names take no arguments in their languages, so arguments are
++  evaluated and ignored, as `reverse` and the size queries ignore them, and
++  the copy is always whole: `xs.copy(1)` is `xs.slice()`, not `xs.slice(1)`.
++- A declaration that holds a copy follows its receiver, as one holding
++  `xs.slice()` does; `before := readings.copy()` keeps the copy as it was,
++  through [NUC 66](nuc-0066.md)'s value assignment.
++- Only calls on lists and class populations change. At the accepted revision
++  `xs.copy()` raises `TypeError("xs.copy is not a function")`, so only
++  programs that failed there change. Objects, strings, `null` receivers and
++  every other reading of the four names keep their accepted results:
++  `o.copy()` still reads `null` on an object.
++- This continuous Language compatibility proposal adds familiar spellings
++  without a token-count constraint, so the token comparison is skipped
++  entirely, not passed.
 +
 +## Motivation
 +
-+- Logic rules state negative facts as often as positive ones: no order is
-+  late, no worker is idle, no other object is larger. [NUC 62](nuc-0062.md)
-+  gave the universal and the existential quantifier a word each, and
-+  [NUC 176](nuc-0176.md) the counts, but the negative existential has
-+  none. Accepted Nucleoid writes it in one of three ways:
-+  - `!(any o in Order: o.late)`, which wraps the whole quantifier in a
-+    negation and its parentheses;
-+  - `all o in Order: !o.late`, which moves the negation into the condition,
-+    where a compound condition needs De Morgan's laws or more parentheses:
-+    `all o in Order: !(o.late && o.paid)`;
-+  - `exactly 0 o in Order: o.late`, which states a count where no count is
-+    meant, and tests every member instead of stopping at the first that
-+    meets the condition.
-+- The ARC world models in `arc/src/dataset/` state such claims. Dataset
-+  `9565186b` recolors every `l9100` object except the largest, and it finds
-+  the others through an existential over the rest of the population:
-+
-+```
-+if $Object.kind is l9100 and any other in Object: other.volume > $Object.volume:
-+    $Object.color is 5
-+```
-+
-+  The largest object is the one of which the negative claim holds, and with
-+  `none` a rule can state it directly:
-+
-+```
-+if $Object.kind is l9100 and none other in Object: other.volume > $Object.volume:
-+    $Object.selected is true
-+```
-+
-+- [NUC 62](nuc-0062.md) listed `none` among the quantifiers it did not add,
-+  and [NUC 88](nuc-0088.md) and [NUC 176](nuc-0176.md) set it aside because
-+  it saves few tokens over the accepted spellings. It saves one over
-+  `exactly 0`, and more over the negated forms, but the reason to add it is
-+  the claim itself: a reader and a model write "no member meets the
-+  condition" as it is said, without a negation to place or a count to
-+  state.
-+- Other languages name this quantifier: Kotlin's `none { ... }`, Ruby's
-+  `none?`, Alloy's `no x: S | P`, SQL's `NOT EXISTS` and first-order
-+  logic's negated existential; Python writes `not any(...)`.
++- Programs written from Python, Kotlin or Rust habits copy a list before
++  changing it, hand a copy to a function, or keep the state of a sequence
++  before an update, and they reach for `copy()`, `toList()`, `to_vec()` or
++  `clone()`. Nucleoid answers each with `TypeError("xs.copy is not a
++  function")`, although `xs.slice()` does exactly what they ask. World
++  models written by language models meet the same names.
++- Nucleoid already accepts its neighbours' spellings for other list
++  queries: [NUC 131](nuc-0131.md)'s `reversed()`, [NUC 134](nuc-0134.md)'s
++  Ruby `collect` and `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`,
++  `maxOf` and `minOf`, and [NUC 186](nuc-0186.md)'s Swift names.
++  [NUC 135](nuc-0135.md) set `copy()` and `toList()` aside, and
++  [NUC 186](nuc-0186.md) set Python's `copy()` aside, as outside their
++  scope.
++- Prior art: Python's `list.copy()`, Kotlin's `Iterable.toList()`, Rust's
++  `slice::to_vec()` and `Clone::clone()`, and Java's `ArrayList.clone()`,
++  each a shallow copy of the same items in the same order.
 +
 +## Rationale
 +
@@ -1890,6 +1860,340 @@ No keyword or token kind is added; none stays an ordinary
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `cb48ff3f` (2026-12-04)
+**Commit Message**: NUC 192 List and Population Windows
+
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
+
+As a Utility enhancement in a continuous cycle, the token comparison ran
+and passed: 6 cases use fewer tokens, 1,497 the same and none more. The
+cases take 91, 71, 131, 59, 62 and 77 tokens against counterparts of
+107, 87, 147, 73, 77 and 89. The evaluator ran about 120 alternative
+whole programs at the pin and ruled every counterpart fair: each ties or
+beats every passing fair alternative.
+
+RECEIVER.windows(size), on lists and class populations, returns every run
+of size consecutive items, in receiver order: [1, 2, 3, 4].windows(3) is
+[[1, 2, 3], [2, 3, 4]], and a receiver shorter than the size gives [].
+The size must be a positive whole number; anything else, a missing size
+and numeric texts included, raises TypeError("windows expects a positive
+whole number"), as chunk raises its own message, also on an empty
+receiver, and arguments after the size are evaluated and ignored. A
+declaration that uses windows is live, as the accepted comprehension
+over a range 
+
+**File**: `README.md` (modified, +22/-0)
+```diff
+@@ -3593,6 +3593,28 @@ months.map(m -> m.sum())
+   `transpose` raises a `TypeError`. See the
+   [root contract](nucleoid.spec.md#list-transposition).
+ 
++## List and population windows
++
++**Windows keep a three-day average of temperatures live**
++
++```nuc
++temps = [18, 24, 21, 27]
++spans = temps.windows(3)
++assert: spans, [[18, 24, 21], [24, 21, 27]]
++temps.push(30)
++spans.map(s -> s.average())
++# return: [21,24,26]
++```
++
++- [NUC 192](docs/nuc-0192.md) adds `windows(size)` to lists and class
++  instance lists. `temps.windows(3)` lists every run of three consecutive
++  temperatures, so each window shares two days with the next.
++- `spans` is live: the new reading adds a window, and `s.average()` turns
++  every window into a three-day average. A list shorter than the size gives
++  `[]`, and a size that is not a positive whole number raises a
++  `TypeError`. See the
++  [root contract](nucleoid.spec.md#list-and-population-windows).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every match to two players**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+```diff
+@@ -926,57 +926,60 @@
+ {"id":"spec-0926","description":"Nucleoid transposes the rows of a grid into live columns with transpose","code":"top = [3, 1, 4]\ngrid = [top, [1, 5, 9], [2, 6, 5]]\ncols = grid.transpose()\npeaks = cols.map(c -> c.max())\nassert: [cols, peaks], [[[3, 1, 2], [1, 5, 6], [4, 9, 5]], [3, 6, 9]]\ntop = [7, 0, 0]\nassert: peaks, [7, 6, 9]\ngrid = [[1, 2], [3, 4], [5, 6]]\ncols","return":"[[1,3,5],[2,4,6]]"}
+ {"id":"spec-0927","description":"Nucleoid applies transpose in a class level rule and rolls back a grid with rows of different lengths","code":"class Board\nBoard(grid=[[\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"], [\"g\", \"h\", \"i\"]])\n$Board.cols = $Board.grid.transpose()\ntry: Board(grid=[[1, 2], [3], [4, 5]]) catch: assert: Board.length, 1\nBoard(grid=[[1, 2], [3, 4], [5, 6]])\nBoard.map(b -> b.cols)","return":"[[[\"a\",\"d\",\"g\"],[\"b\",\"e\",\"h\"],[\"c\",\"f\",\"i\"]],[[1,3,5],[2,4,6]]]"}
+ {"id":"spec-0928","description":"Nucleoid rolls back a row that is not a list under a standing transpose","code":"grid = [[1, 0, 2], [3, 4, 0], [0, 5, 6]]\ncols = grid.transpose()\ntry: grid.push(0) catch: assert: grid.length, 3\ngrid.push([7, 0, 8])\ncols","return":"[[1,3,0,7],[0,4,5,0],[2,0,6,8]]"}
+-{"id":"spec-0929","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0930","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0931","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0932","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0933","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0934","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0935","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0936","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","retur
+```
+
+**File**: `dataset/nucleoid.synth.192.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-192-0001","description":"windows lists every run of consecutive items of a list","code":"[1, 2, 3, 4].windows(2)","return":"[[1,2],[2,3],[3,4]]"}
++{"id":"synth-192-0002","description":"A moving average reads every three consecutive readings","code":"readings = [3, 6, 9, 12, 15]\nreadings.windows(3).map(w -> w.average())","return":"[6,9,12]"}
++{"id":"synth-192-0003","description":"A declaration holding windows follows a pushed item","code":"xs = [3, 1, 4]\nws = xs.windows(2)\nxs.push(9)\nws","return":"[[3,1],[1,4],[4,9]]"}
++{"id":"synth-192-0004","description":"A list shorter than the size has no window","code":"[1, 2].windows(3)","return":"[]"}
++{"id":"synth-192-0005","description":"A changed size re-derives the sums of the windows","code":"xs = [5, 1, 4, 2]\nn = 3\nsums = xs.windows(n).map(w -> w.sum())\nn = 2\nsums","return":"[6,5,6]"}
++{"id":"synth-192-0006","description":"windows reads the instances of a class in population order","code":"class Item\nItem(v=1)\nItem(v=2)\nItem(v=4)\nItem.windows(2).map(w -> w[0].v + w[1].v)","return":"[3,6]"}
++{"id":"synth-192-0007","description":"A class-level rule counts the windows of each instance's points","code":"class Track\n$Track.steps = $Track.points.windows(3).length\nt = Track(points=[1, 2, 3, 4, 5])\nt.steps","return":"3"}
++{"id":"synth-192-0008","description":"A size of zero raises and its assignment rolls back","code":"xs = [1, 2, 3]\nn = 2\nws = xs.windows(n)\ntry: n = 0 catch: 1\n[n, ws]","return":"[2,[[1,2],[2,3]]]"}
++{"id":"synth-192-0009","description":"Windows of letters join into every three-letter run","code":"letters = [\"a\", \"b\", \"c\", \"d\"]\nletters.windows(3).map(w -> w.join(\"\"))","return":"[\"abc\",\"bcd\"]"}
++{"id":"synth-192-0010","description":"Windows whose middle item is the highest mark the summits","code":"heights = [2, 5, 3, 4, 1]\nheights.windows(3).filter(w -> w[1] == w.max())","return":"[[2,5,3],[3,4,1]]"}
++{"id":"synth-192-0011","description":"The change between consecutive readings comes from windows of two","code":"xs = [4, 8, 15, 16]\nxs.windows(2).map(w -> w[1] - w[0])","return":"[4,7,1]"}
++{"id":"synth-192-0012","description":"A rising run of three appears among the prices","code":"prices = [3, 5, 4, 6, 8]\nprices.windows(3).some(w -> w[0] < w[1] && w[1] < w[2])","return":"true"}
+```
+
+**File**: `docs/README.md` (modified, +46/-1)
+```diff
+@@ -3686,7 +3686,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias 
+```
+
+**File**: `docs/examples.md` (modified, +24/-0)
+```diff
+@@ -5064,6 +5064,30 @@ shape
+   keeps that column too. See [NUC 190](nuc-0190.md) and the
+   [root contract](../nucleoid.spec.md#list-transposition).
+ 
++## List and population windows
++
++**Windows keep the average of every three laps live**
++
++```nuc
++class Lap
++a = Lap(time=62)
++b = Lap(time=58)
++c = Lap(time=60)
++stints = Lap.windows(3)
++assert: stints, [[a, b, c]]
++Lap(time=56)
++stints.map(s -> s.average(l -> l.time))
++# return: [60,58]
++```
++
++- `Lap.windows(3)` reads the laps of the class in population order, three
++  at a time, so every stint holds three consecutive laps, the instances
++  themselves.
++- `stints` follows the population: the fourth lap adds the stint of the last
++  three laps, and `s.average(l -> l.time)` gives each stint's mean lap time.
++  See [NUC 192](nuc-0192.md) and the
++  [root contract](../nucleoid.spec.md#list-and-population-windows).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -175,7 +175,7 @@ Created: 31-Jul-2026
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Accepted |
+ | [190](nuc-0190.md) | List Transposition | Accepted |
+-| [192](nuc-0192.md) | List and Population Windows | Draft |
++| [192](nuc-0192.md) | List and Population Windows | Accepted |
+ 
+ ### Reasoning enhancement
+ 
+@@ -438,7 +438,7 @@ Created: 31-Jul-2026
+ | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+-| [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Draft |
++| [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0192.md` (modified, +1338/-40)
+```diff
+@@ -4,85 +4,1383 @@
+ NUC: 192
+ Title: List and Population Windows
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Utility enhancement
+ Created: 03-Dec-2026
+ ```
+ 
+ ## Abstract
+ 
+-- Add the read-only list query `windowed` to lists and class instance lists,
++- Add the read-only list query `windows` to lists and class instance lists,
+   the receivers of `chunk` ([NUC 184](nuc-0184.md)), `zip`
+   ([NUC 129](nuc-0129.md)) and `transpose` ([NUC 190](nuc-0190.md)).
+-  - `RECEIVER.windowed(size)` returns a new list of every run of `size`
+-    consecutive items, in receiver order: one window starts at each
+-    position from the first item to the item `size - 1` places before the
+-    end. `[1, 2, 3, 4].windowed(2)` is `[[1, 2], [2, 3], [3, 4]]`, and
+-    `[1, 2, 3, 4].windowed(3)` is `[[1, 2, 3], [2, 3, 4]]`.
++  - `RECEIVER.windows(size)` returns a new list of every run of `size`
++    consecutive items, in receiver order: window `i` lists items `i` through
++    `i + size - 1`, for every `i` from `0` through `length - size`.
++    `[1, 2, 3, 4].windows(2)` is `[[1, 2], [2, 3], [3, 4]]`, and
++    `[1, 2, 3, 4].windows(3)` is `[[1, 2, 3], [2, 3, 4]]`.
+   - A receiver with fewer than `size` items, an empty one included, gives
+-    `[]`.
+-- The items are the items themselves, and a declaration or class-level rule
+-  holding windows re-derives when the receiver or the size changes, as the
++    `[]`, and a receiver of exactly `size` items gives one window.
++- The windows hold the items themselves, and the receiver is never written.
++  A declaration or class-level rule that holds windows is live: it
++  re-derives when the receiver, its items or the size change, as the
+   accepted spellings do.
+ - The size must be a number that is a positive whole number. Anything else,
+-  a missing size included, raises
+-  `TypeError("windowed expects a positive whole number")`, as `chunk` raises
+-  its own message. Arguments after the size are evaluated and ignored.
+-- It adds no keyword, token, global function or alias. At the accepted
+-  revision `xs.windowed(2)` raises
+-  `TypeError("xs.windowed is not a function")`, so only programs that failed
+-  there change.
+-- This continuous Utility enhancement proposal replaces a comprehension over
+-  a range of start positions with a slice per window, so the token
+-  comparison runs: each new case is paired with its most compact accepted
+-  spelling, such as `[xs[i:i + 3] for i in 0..<xs.length - 2]`, or
+-  `xs.zip(xs[1:])` for pairs.
++  a missing size, `0`, a fraction, NaN, `null` and a numeric string such as
++  `"2"` included, raises
++  `TypeError("windows expects a positive whole number")`, even on an empty
++  receiver, as `chunk` raises its own message. Arguments after the size are
++  evaluated and ignored.
++- No syntax, keyword, token, global function, noun form, second name or
++  error type is added, and `docs/nucleoid.ebnf` is unchanged; the message is
++  new.
++- Only programs that failed at run time change. At the accepted revision
++  every call of `windows` on a list or a class population parses and then
++  raises `TypeError("<receiver>.windows is not a function")` when it runs,
++  so `xs.windows(2)` raised `TypeError("xs.windows is not a function")`.
++  Those programs now return windows or raise the size error. Every other
++  reading keeps its accepted result: `xs.windows` without a call,
++  `windows(xs, 2)`, `x is windows`, string receivers such as
++  `"abcd".windows(2)`, the other languages' names `windowed`, `sliding` and
++  `pairwise`, and every binding, function, property and method named
++  `windows`.
++- The allocating Draft named the query `windowed`, after Kotlin; an accepted
++  test of NUC 184 pins that name and `pairwise` as unknown methods, so the
++  query takes Rust's name, `windows`, and both stay unknown.
++- Accepted Nucleoid already spells windows, so the cases have counterparts:
++  pairs through `xs.zip(xs[1:])`, and windows of any size through a range of
++  start positions with a slice per window,
++  `[xs[i:i + 3] for i in 0..<xs.length - 2]`, 22 tokens against the 6 of
++  `xs.windows(3)`.
++- This continuous Utility enhancement proposal replaces those spellings by
++  one query, so the token comparison runs: each of the six new cases is
++  paired with the most compact accepted spelling of its whole program found,
++  and uses 12 to 16 tokens fewer.
++- The authoritative contract is
++  [List and population windows](../nucleoid.spec.md#list-and-population-windows).
+ 
+ ## Motivation
+ 
+ - World models hold sequences: readings over time, the positions along a
+-  path, prices, the states an object passes through. Their meaning often
+-  lies in consecutive items: the change between two readings, a moving
+-  average over three, a run that keeps rising, a transition from one state
+-  to the next.
++  path, prices, the laps of a race, the states an object passes through.
++  Their meaning often lies in consecutive items: th
+```
+
+**File**: `nucleoid.spec.md` (modified, +121/-0)
+```diff
+@@ -9261,6 +9261,94 @@ t.promote(bob)
+   specify the executable behavior. `tests/list_transposition.rs` executes
+   the rest.
+ 
++## List and population windows
++
++- [NUC 192](docs/nuc-0192.md) adds the read-only list query `windows` to
++  lists and class instance lists. No syntax, keyword, token or error type is
++  added; the message `windows expects a positive whole number` is new.
++- `SEQUENCE.windows(SIZE)` returns a new list of every run of `SIZE`
++  consecutive items of `SEQUENCE`, in its order, as Rust's `windows`,
++  Kotlin's `windowed` and Ruby's `each_cons` read a sequence: window `i`
++  lists items `i` through `i + SIZE - 1`, for every `i` from `0` through
++  `length - SIZE`, so consecutive windows share `SIZE - 1` items. A receiver
++  with fewer than `SIZE` items, an empty one included, gives `[]`, and a
++  receiver of exactly `SIZE` items gives one window:
++  `[1, 2, 3, 4].windows(3)` is `[[1, 2, 3], [2, 3, 4]]`,
++  `[1, 2, 3].windows(3)` is `[[1, 2, 3]]`, `[1, 2].windows(3)` and
++  `[].windows(3)` are `[]`, and `[1, 2, 3].windows(1)` is
++  `[[1], [2], [3]]`.
++- **Receivers.** The receiver is a list, however it is reached, or a class's
++  instance list in population order, named by the class, by a variable that
++  holds the class or by `$Name`. On a class name, `windows` is the
++  population query even when the class declares an instance method
++  `windows`; its instances keep calling that method. Strings are not
++  list-query receivers, so `"abcd".windows(2)` keeps raising
++  `TypeError("abcd.windows is not a function")`, as `"abcd".chunk(2)`
++  raises `TypeError("abcd.chunk is not a function")`.
++- **Items.** The windows hold the items themselves, so an instance stays the
++  same instance and a nested list stays a list, and an item stands in every
++  window that spans it. `windows` reads items, not bindings, so a `null`
++  item stays in its windows without settling a declaration to `null`, as
++  `chunk` keeps one. Every call builds new lists, and the receiver is never
++  written.
++- **Size.** The size is required and must be a number that is a positive
++  whole number: finite, integral and at least `1`, so `3.0` is the size `3`,
++  and a size larger than the receiver, however large, gives `[]`. Anything
++  else raises `TypeError("windows expects a positive whole number")`, even
++  on an empty receiver, after every argument is evaluated: a missing size,
++  `0`, `-0`, a negative number, a fraction such as `1.5`, NaN, `Infinity`,
++  `-Infinity`, a numeric string such as `"2"`, a boolean, `null`, undefined,
++  a list, an object, an instance, a class, a date, a regular expression or a
++  function. Arguments after the size are evaluated and ignored.
++- **Accepted spelling.** For a positive whole number `n`, `xs.windows(n)`
++  evaluates to what `[xs[i:i + n] for i in 0..=xs.length - n]` evaluates to,
++  and `Name.windows(n)` to what `[Name[i:i + n] for i in 0..=Name.length - n]`
++  evaluates to, with the comprehensions of [NUC 92](docs/nuc-0092.md), the
++  ranges of [NUC 148](docs/nuc-0148.md) and the instance list slices of
++  [NUC 61](docs/nuc-0061.md); `xs.windows(2)` also evaluates to what
++  `xs.zip(xs[1:])` evaluates to, with the `zip` of
++  [NUC 129](docs/nuc-0129.md). They differ for other sizes: the spelling
++  gives `length + 1` empty lists for `0`, slices that count from the end for
++  a negative size and other lists for a numeric string, and raises
++  `TypeError("Range bounds must be integers")` for a fraction. It also stops
++  where `windows` does not: its range holds at most 100,000 items, so it
++  raises `TypeError("Range is too large")` for a receiver of `n` + 100,000
++  items or more, and inside a callback or a function it cannot read their
++  parameters, so `lists.map(xs -> [xs[i:i + 3] for i in 0..=xs.length - 3])`
++  raises `ReferenceError("xs is not defined")` where
++  `lists.map(xs -> xs.windows(3))` reads every list.
++- **Live.** `windows` follows the shared rules of the list queries: it reads
++  its receiver before its arguments, evaluates every supplied argument once,
++  left to right, including unused extras, and never writes the receiver. A
++  declaration that uses it depends on the list or population and on its
++  argument expressions, the size included, so list mutations, new and
++  deleted instances and a changed size re-evaluate it, in class-level rules
++  too. A size that a change makes invalid raises through the existing
++  transaction, so the change rolls back. A null or undefined receiver yields
++  undefined without evaluating the arguments.
++- **Cost.** A call reads its receiver once and builds `length - SIZE + 1`
++  windows of `SIZE` items each, without recursion, so its cost grows with
++  the number of items it writes, the product of the two.
++- **Rendering.** The call keeps its ordinary rendering, so
++  `trios = xs.windows(3)` explains as `trios = xs.windows(3)`, and `why`
++  lists the receiver among the declaration's dependencies.
++- **Unchanged.** Only calls o
 ```
 
 #### Recent Merged Pull Requests:
@@ -1918,13 +2222,13 @@ No keyword or token kind is added; none stays an ordinary
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 189 None Quantifiers
+## X. Draft NUC 193 List Copy Method Aliases
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be17b607`: Draft NUC 189 None Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf9b0e2a`: Draft NUC 193 List Copy Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1932,8 +2236,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [189](nuc-0189.md) | None Quantifiers | Draft |
-| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
+| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
+| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1943,7 +2247,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be17b607` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf9b0e2a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

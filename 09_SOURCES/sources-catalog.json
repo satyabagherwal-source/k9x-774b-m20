@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "3b7de99e",
+    "sourceVersion": "bf9b0e2a",
     "license": "Apache-2.0",
-    "contentHash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
-    "lastHarvestedAt": "2026-12-04T04:24:41.982Z",
+    "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
+    "lastHarvestedAt": "2026-12-04T10:40:03.798Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "e9065e59",
+    "sourceVersion": "19a665fe",
     "license": "Apache-2.0",
-    "contentHash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
-    "lastHarvestedAt": "2026-12-03T14:19:25.395Z",
+    "contentHash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
+    "lastHarvestedAt": "2026-12-04T10:39:56.349Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -12495,8 +12495,8 @@
     "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceVersion": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
     "license": "Open-Source",
-    "contentHash": "83b846db21178e4389671a4eab55e44d6fbdb4e44977df27071946662ca75943",
-    "lastHarvestedAt": "2026-11-29T17:09:28.911Z",
+    "contentHash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
+    "lastHarvestedAt": "2026-12-04T10:39:44.435Z",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized"
   },
   "hf-edge0-edge0-145b-nvfp4": {

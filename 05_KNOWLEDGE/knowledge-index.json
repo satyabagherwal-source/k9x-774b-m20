@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T10:18:53.358Z",
+  "last_updated": "2026-12-04T10:40:13.302Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30282,
+  "total_items": 30286,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "e9065e59",
-      "content_hash": "52d3a3d0e0352823b0b27aeb0477efacf8556669d48dc097d2c8bd20f9161ece",
+      "source_version": "19a665fe",
+      "content_hash": "826c6b4799eb2fed09c488622799774840da34e64b16271f840643bca9368973",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:19:25.878Z"
+      "persisted_at": "2026-12-04T10:39:57.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "e9065e59",
-      "content_hash": "815ff54b8add7e810a0895ebebf1577bcefe1d463cdfbd12400f961c90181d53",
+      "source_version": "19a665fe",
+      "content_hash": "4c70d263ced26c0d5a29c8d8a03953a7061d15860d25b0447490862568868e88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:19:26.067Z"
+      "persisted_at": "2026-12-04T10:39:57.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "50f9fb3f292c807368d2dfcfc8336d3c09ae613579cbb0f71da1bf5ab0475c2b",
+      "content_hash": "c338a30089226f512607b2b8cf46d608a706dd5e633bca4a11f6f7eaa08119c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:19:33.256Z"
+      "persisted_at": "2026-12-04T10:40:10.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cf748a9ee2f70c7f1a7bb576e2d8fcadb096d7579e60bac23885f4ff7c8aecf",
+      "content_hash": "29252a521e70b58b186a2e8df75e971e7f87046062297f5e6fa9a7d0dbfcf64b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:19:33.458Z"
+      "persisted_at": "2026-12-04T10:40:10.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -227310,7 +227310,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "83b846db21178e4389671a4eab55e44d6fbdb4e44977df27071946662ca75943",
+      "content_hash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
       "dossier_path": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "promoted_rules": [],
@@ -227319,7 +227319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T17:09:28.525Z",
+      "verified_at": "2026-12-04T10:39:44.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227336,9 +227336,9 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "bf7f9062497a03fbbd5c9c7062b4d7a311dc381bd567e5e1b6d41f205f7ceb48",
+      "content_hash": "19d84f1ed4f2a4d8cbdcd46509adb11d2e4b290d9f83d5d96def22b3e318425c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:09:29.226Z"
+      "persisted_at": "2026-12-04T10:39:44.850Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b-chat-hf": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -227387,9 +227387,9 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7013c1811f45069bbc2042b5d9ebcaa2a850d705905c049345ab28857b54769",
+      "content_hash": "ec6609398a8252f10d768a02c9d6f724d9fcc9b38a734d5d8447601a4f5027a2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:09:42.422Z"
+      "persisted_at": "2026-12-04T10:40:08.506Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-",
@@ -233621,8 +233621,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "3b7de99e",
-      "content_hash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
+      "source_version": "bf9b0e2a",
+      "content_hash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -234120,6 +234120,11 @@
           "number": 12143,
           "title": "Draft NUC 191 Fixed Runtime Clock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12205,
+          "title": "Draft NUC 193 List Copy Method Aliases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234127,7 +234132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:24:41.685Z",
+      "verified_at": "2026-12-04T10:40:03.401Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234169,10 +234174,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5cfd075e",
-      "content_hash": "2095cac87b0c23d4580084c243869395720911a9d4fe5608cf5845e0fd717687",
+      "source_version": "bf9b0e2a",
+      "content_hash": "745629384d1844456bbde99097bc61b28ecf82ea6cceaae7eb882088ca868b05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T00:55:21.719Z"
+      "persisted_at": "2026-12-04T10:40:04.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -234181,10 +234186,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3b7de99e",
-      "content_hash": "594e0dbcbb9b1c6539e6f7708faf20de4a0f0afb12765f81be52904f8b322d80",
+      "source_version": "bf9b0e2a",
+      "content_hash": "396c454f83a1e365894a813a5b1656936a8d6bdf6820c530e9a5847230096e58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:24:42.747Z"
+      "persisted_at": "2026-12-04T10:40:04.935Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -235487,9 +235492,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "302622b1c3be378bb48d7917059261502478c809d3640469a87efa5c5e71d038",
+      "content_hash": "17ea72717c47593d2f61f0d66874f8313b9d9c58eb72e9ac64773df6d3a2f042",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T03:33:10.091Z"
+      "persisted_at": "2026-12-04T10:40:12.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -235499,9 +235504,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c5efa6a503ab3b8f10d5096c97079f84917ddfba003696d904d964e7cabaf2d",
+      "content_hash": "b7f8dd59fcc4e1b8627dbf978d262fdbda04a33954c74c647ce9ed639cf33021",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:24:47.532Z"
+      "persisted_at": "2026-12-04T10:40:13.302Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244970,8 +244975,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "e9065e59",
-      "content_hash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
+      "source_version": "19a665fe",
+      "content_hash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -245074,6 +245079,11 @@
           "number": 12020,
           "title": "build(deps): bump com.autonomousapps.dependency-analysis",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12204,
+          "title": "build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245081,7 +245091,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:19:25.076Z",
+      "verified_at": "2026-12-04T10:39:55.947Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -419523,6 +419533,58 @@
       "content_hash": "6cba2781662717ed2db987bf2a3363e69c53c563334dca3a1291f2631c1e2154",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T10:18:51.201Z"
+    },
+    "rule-12204": {
+      "learning_id": "rule-12204",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12204,
+      "title": "build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "19a665fe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T10:39:55.947Z"
+    },
+    "candidate_directive-build-deps-ui-dev-bump-tilt-in-server-src-main-webapp-web-inf-rails": {
+      "item_id": "candidate_directive-build-deps-ui-dev-bump-tilt-in-server-src-main-webapp-web-inf-rails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R47T-build-deps-ui-dev-bump-tilt-in-server-src-main-webapp-web-inf-rails.md",
+      "title": "build(deps-ui-dev): bump tilt in /server/src/main/webapp/WEB-INF/rails",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c83408c0c66177dcd95342f5c8d7447cf73482abe7d064161ada66762f79103f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T10:40:10.266Z"
+    },
+    "rule-12205": {
+      "learning_id": "rule-12205",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12205,
+      "title": "Draft NUC 193 List Copy Method Aliases",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "bf9b0e2a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T10:40:03.401Z"
+    },
+    "candidate_directive-draft-nuc-193-list-copy-method-aliases": {
+      "item_id": "candidate_directive-draft-nuc-193-list-copy-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R5ZL-draft-nuc-193-list-copy-method-aliases.md",
+      "title": "Draft NUC 193 List Copy Method Aliases",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba05adf7ef8ca86470e71476d4b0792d135a8efc0bba6c1d5a762b2d078c45aa",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T10:40:12.569Z"
     }
   },
   "ai-builder-brain": {

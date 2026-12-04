@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T10:18:53.358Z",
+  "last_updated": "2026-12-04T10:40:12.964Z",
   "total_records": 3305,
   "domains": {
     "A": {
@@ -9699,8 +9699,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "52d3a3d0e0352823b0b27aeb0477efacf8556669d48dc097d2c8bd20f9161ece",
-      "created_at": "2026-12-03T14:19:25.878Z"
+      "content_hash": "826c6b4799eb2fed09c488622799774840da34e64b16271f840643bca9368973",
+      "created_at": "2026-12-04T10:39:57.175Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -9777,8 +9777,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "50f9fb3f292c807368d2dfcfc8336d3c09ae613579cbb0f71da1bf5ab0475c2b",
-      "created_at": "2026-12-03T14:19:33.256Z"
+      "content_hash": "c338a30089226f512607b2b8cf46d608a706dd5e633bca4a11f6f7eaa08119c7",
+      "created_at": "2026-12-04T10:40:10.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -14333,8 +14333,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "bf7f9062497a03fbbd5c9c7062b4d7a311dc381bd567e5e1b6d41f205f7ceb48",
-      "created_at": "2026-11-29T17:09:29.226Z"
+      "content_hash": "19d84f1ed4f2a4d8cbdcd46509adb11d2e4b290d9f83d5d96def22b3e318425c",
+      "created_at": "2026-12-04T10:39:44.850Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -14351,8 +14351,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "f7013c1811f45069bbc2042b5d9ebcaa2a850d705905c049345ab28857b54769",
-      "created_at": "2026-11-29T17:09:42.422Z"
+      "content_hash": "ec6609398a8252f10d768a02c9d6f724d9fcc9b38a734d5d8447601a4f5027a2",
+      "created_at": "2026-12-04T10:40:08.506Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -16384,8 +16384,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2095cac87b0c23d4580084c243869395720911a9d4fe5608cf5845e0fd717687",
-      "created_at": "2026-12-04T00:55:21.719Z"
+      "content_hash": "745629384d1844456bbde99097bc61b28ecf82ea6cceaae7eb882088ca868b05",
+      "created_at": "2026-12-04T10:40:04.611Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16834,8 +16834,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "302622b1c3be378bb48d7917059261502478c809d3640469a87efa5c5e71d038",
-      "created_at": "2026-12-03T03:33:10.091Z"
+      "content_hash": "17ea72717c47593d2f61f0d66874f8313b9d9c58eb72e9ac64773df6d3a2f042",
+      "created_at": "2026-12-04T10:40:12.964Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",

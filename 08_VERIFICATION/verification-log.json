@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-2UCM",
-    "timestamp": "2026-12-03T00:17:45.766Z",
-    "repository": "scrapy/scrapy",
-    "learningId": "learn-github-scrapy-scrapy",
-    "contentHash": "e60f31f7d0d47d07cad6762bf8f056bcffdee14e8e8f46f2b429cdbf05feb693",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-32KR",
-    "timestamp": "2026-12-03T00:17:56.427Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-IWQ3",
-    "timestamp": "2026-12-03T00:30:15.339Z",
-    "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
-    "learningId": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
-    "contentHash": "279e52c21f51e2087474399406e008eac51c1c9317bf9002055c9b20ce4efba7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-J95L",
     "timestamp": "2026-12-03T00:30:31.449Z",
     "repository": "tailscale/tailscale",
@@ -7490,6 +7445,51 @@
     "repository": "amir1376/ab-download-manager",
     "learningId": "learn-github-amir1376-ab-download-manager",
     "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QKA5",
+    "timestamp": "2026-12-04T10:39:44.429Z",
+    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+    "contentHash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QTH3",
+    "timestamp": "2026-12-04T10:39:56.343Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-QZ80",
+    "timestamp": "2026-12-04T10:40:03.792Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

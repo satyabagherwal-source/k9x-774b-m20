@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T10:18:45.485Z",
+  "last_updated": "2026-12-04T10:40:03.813Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
-      "verified_at": "2026-12-04T04:24:41.990Z",
+      "content_hash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
+      "verified_at": "2026-12-04T10:40:03.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:24:41.990Z"
+      "last_updated": "2026-12-04T10:40:03.812Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
-      "verified_at": "2026-12-03T14:19:25.401Z",
+      "content_hash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
+      "verified_at": "2026-12-04T10:39:56.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:19:25.401Z"
+      "last_updated": "2026-12-04T10:39:56.361Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -18801,14 +18801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "content_hash": "83b846db21178e4389671a4eab55e44d6fbdb4e44977df27071946662ca75943",
-      "verified_at": "2026-11-29T17:09:28.920Z",
+      "content_hash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
+      "verified_at": "2026-12-04T10:39:44.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T17:09:28.920Z"
+      "last_updated": "2026-12-04T10:39:44.447Z"
     },
     "Edge0/Edge0-145B-NVFP4": {
       "repository": "Edge0/Edge0-145B-NVFP4",

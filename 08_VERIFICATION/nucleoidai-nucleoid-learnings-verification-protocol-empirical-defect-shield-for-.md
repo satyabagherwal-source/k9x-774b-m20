@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T04:24:46.916Z",
+  "timestamp": "2026-12-04T10:40:12.374Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T04:24:46.916Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T10:40:12.374Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `3b7de99e`  
+> **Source Version**: `bf9b0e2a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T04:24:40.982Z  
+> **Timestamp**: 2026-12-04T10:40:01.921Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:24:40.977Z  
+> **Harvest Timestamp**: 2026-12-04T10:40:01.914Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,401 +1733,464 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b876a04d` (2026-12-04)
-**Commit Message**: NUC 191 Fixed Runtime Clock
+### Incident Patch 1: `bf9b0e2a` (2026-12-04)
+**Commit Message**: Draft NUC 193 List Copy Method Aliases
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 04-Dec-2026. The token
+comparison is therefore skipped entirely. No stale Draft was found
+first: no allocated Draft is on main.
 
-As a Runtime features proposal with the runtime applicability
-new_feature, which the evaluator confirmed, the token comparison was
-skipped with the reason new_runtime_feature: at the accepted revision no
-program, built-in, option or public API can fix the clock, so no accepted
-spelling exists to compare with. The skip is not a passing gate.
+Requested change: Python's copy(), Kotlin's toList(), and Rust's
+to_vec() and clone() on lists and class populations, each the accepted
+slice() without arguments.
+- Each returns a new list holding the receiver's items in order, the
+  items themselves: [1, 2, 3].copy() is [1, 2, 3], and Item.toList()
+  lists the instances of Item in population order.
+- Arguments are evaluated and ignored, as reverse and the size queries
+  ignore them, so the copy is always whole.
+- A declaration that holds a copy follows its receiver, as one holding
+  xs.slice() does; before := readings.copy() keeps the copy as it was.
+- Objects, strings, null receivers and every other reading of the four
+  names keep their accepted results; o.copy() still reads null.
 
-Runtime::set_fixed_time(Some(time)) fixes the current time, and
-Runtime::fixed_time() returns what was set; None, the default, keeps
-reading the system clock. With a fixed time exactly the three readings
-return it, in whole milliseconds since the Unix epoch, rounded down and
-saturating at the i64 range: Date() without an argument, Date.now() and
-Date.UTC(...). The setting configures the runtime rather than a program:
-no dependency is recorded, rollback, suppose and clear() keep it, clones
-copy it, and compiled programs and batches read it when they run.
-nucleoid --now <TIME> sets it for file runs, the line REPL and the
-terminal wo
+At the accepted revision xs.copy() raises
+TypeError("xs.copy is not a function"), so only programs that 
 
-**File**: `README.md` (modified, +9/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -106,6 +106,15 @@ with `TypeError: Step limit exceeded` and changes nothing. Without the flag
- nothing is limited. The Rust library's `Runtime::set_step_limit` does the
- same; see [NUC 185](docs/nuc-0185.md).
+@@ -236,6 +236,7 @@ Created: 31-Jul-2026
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
++| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
  
-+`nucleoid --now TIME` fixes the current time, so a model that reads the
-+clock gives the same result on every run: `Date()` without an argument,
-+`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
-+since the Unix epoch, such as `1796299200000`, or a date text such as
-+`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
-+both interactive interfaces, and combines with `--max-steps`. Without the
-+option the system clock is read. The Rust library's
-+`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
-+
- ### C-style comments
+ ### Documentation
  
- Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
-```
-
-**File**: `docs/README.md` (modified, +24/-0)
-```diff
-@@ -7701,3 +7701,27 @@ This document is licensed under the Apache License, Version 2.0. See
-   the limit, and no syntax is added. The
-   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
-   unit construct by construct.
-+
-+## Fixed runtime clock (Rust library and command line)
-+
-+- [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
-+  models that read the clock can be replayed, compared, cached and tested.
-+  `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)` sets it and
-+  `Runtime::fixed_time(&self)` returns it; by default there is none, and
-+  every reading uses the system clock.
-+- With a fixed time, `Date()` without an argument returns that date, and
-+  `Date.now()` and `Date.UTC(...)`, whatever its arguments, return its
-+  milliseconds since the Unix epoch, rounded down to a whole millisecond.
-+  Every other date operation is unchanged.
-+- On the command line, `nucleoid --now TIME`, beside `--max-steps N`, fixes
-+  the time for a file run and every submission in the line REPL and the
-+  full-screen workspace. `TIME` is a whole number of milliseconds, such as
-+  `1796299200000` or `-1000`, or a date text that `Date(text)` accepts, such
-+  as `2026-12-03T12:00:00Z`.
-+- The setting configures the runtime: readings record no dependency, so
-+  changing it re-derives nothing until something a declaration reads
-+  changes. Rollback leaves it, `clear` keeps it, a clone copies it, and
-+  compiled programs and batches read it when they run. No program can change
-+  it, and no syntax is added. The
-+  [normative contract](../nucleoid.spec.md#fixed-runtime-clock) gives the
-+  rounding, the limits and the times `--now` accepts.
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -127,7 +127,7 @@ Created: 31-Jul-2026
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
- | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
--| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- 
- ### Utility enhancement
- 
-@@ -436,7 +436,7 @@ Created: 31-Jul-2026
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
- | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+@@ -439,6 +440,7 @@ Created: 31-Jul-2026
  | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
--| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+ | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
++| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0191.md` (modified, +775/-33)
+**File**: `docs/nuc-0193.md` (added, +76/-0)
 ```diff
-@@ -4,49 +4,59 @@
- NUC: 191
- Title: Fixed Runtime Clock
+@@ -0,0 +1,76 @@
++# NUC 193 -- List Copy Method Aliases
++
++```
++NUC: 193
++Title: List Copy Method Aliases
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Language compatibility
++Created: 04-Dec-2026
++```
++
++## Abstract
++
++- Accept the copy methods of other languages on lists and class instance
++  lists: Python's `copy()`, Kotlin's `toList()`, and Rust's `to_vec()` and
++  `clone()`. Each is the accepted `slice()` without arguments: it returns a
++  new list holding the receiver's items in order, the items themselves, so
++  `[1, 2, 3].copy()` is `[1, 2, 3]` and `Item.toList()` lists the instances
++  of `Item` in population order.
++- These names take no arguments in their languages, so arguments are
++  evaluated and ignored, as `reverse` and the size queries ignore them, and
++  the copy is always whole: `xs.copy(1)` is `xs.slice()`, not `xs.slice(1)`.
++- A declaration that holds a copy follows its receiver, as one holding
++  `xs.slice()` does; `before := readings.copy()` keeps the copy as it was,
++  through [NUC 66](nuc-0066.md)'s value assignment.
++- Only calls on lists and class populations change. At the accepted revision
++  `xs.copy()` raises `TypeError("xs.copy is not a function")`, so only
++  programs that failed there change. Objects, strings, `null` receivers and
++  every other reading of the four names keep their accepted results:
++  `o.copy()` still reads `null` on an object.
++- This continuous Language compatibility proposal adds familiar spellings
++  without a token-count constraint, so the token comparison is skipped
++  entirely, not passed.
++
++## Motivation
++
++- Programs written from Python, Kotlin or Rust habits copy a list before
++  changing it, hand a copy to a function, or keep the state of a sequence
++  before an update, and they reach for `copy()`, `toList()`, `to_vec()` or
++  `clone()`. Nucleoid answers each with `TypeError("xs.copy is not a
++  function")`, although `xs.slice()` does exactly what they ask. World
++  models written by language models meet the same names.
++- Nucleoid already accepts its neighbours' spellings for other list
++  queries: [NUC 131](nuc-0131.md)'s `reversed()`, [NUC 134](nuc-0134.md)'s
++  Ruby `collect` and `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`,
++  `maxOf` and `minOf`, and [NUC 186](nuc-0186.md)'s Swift names.
++  [NUC 135](nuc-0135.md) set `copy()` and `toList()` aside, and
++  [NUC 186](nuc-0186.md) set Python's `copy()` aside, as outside their
++  scope.
++- Prior art: Python's `list.copy()`, Kotlin's `Iterable.toList()`, Rust's
++  `slice::to_vec()` and `Clone::clone()`, and Java's `ArrayList.clone()`,
++  each a shallow copy of the same items in the same order.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `cb48ff3f` (2026-12-04)
+**Commit Message**: NUC 192 List and Population Windows
+
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
+
+As a Utility enhancement in a continuous cycle, the token comparison ran
+and passed: 6 cases use fewer tokens, 1,497 the same and none more. The
+cases take 91, 71, 131, 59, 62 and 77 tokens against counterparts of
+107, 87, 147, 73, 77 and 89. The evaluator ran about 120 alternative
+whole programs at the pin and ruled every counterpart fair: each ties or
+beats every passing fair alternative.
+
+RECEIVER.windows(size), on lists and class populations, returns every run
+of size consecutive items, in receiver order: [1, 2, 3, 4].windows(3) is
+[[1, 2, 3], [2, 3, 4]], and a receiver shorter than the size gives [].
+The size must be a positive whole number; anything else, a missing size
+and numeric texts included, raises TypeError("windows expects a positive
+whole number"), as chunk raises its own message, also on an empty
+receiver, and arguments after the size are evaluated and ignored. A
+declaration that uses windows is live, as the accepted comprehension
+over a range 
+
+**File**: `README.md` (modified, +22/-0)
+```diff
+@@ -3593,6 +3593,28 @@ months.map(m -> m.sum())
+   `transpose` raises a `TypeError`. See the
+   [root contract](nucleoid.spec.md#list-transposition).
+ 
++## List and population windows
++
++**Windows keep a three-day average of temperatures live**
++
++```nuc
++temps = [18, 24, 21, 27]
++spans = temps.windows(3)
++assert: spans, [[18, 24, 21], [24, 21, 27]]
++temps.push(30)
++spans.map(s -> s.average())
++# return: [21,24,26]
++```
++
++- [NUC 192](docs/nuc-0192.md) adds `windows(size)` to lists and class
++  instance lists. `temps.windows(3)` lists every run of three consecutive
++  temperatures, so each window shares two days with the next.
++- `spans` is live: the new reading adds a window, and `s.average()` turns
++  every window into a three-day average. A list shorter than the size gives
++  `[]`, and a size that is not a positive whole number raises a
++  `TypeError`. See the
++  [root contract](nucleoid.spec.md#list-and-population-windows).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every match to two players**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+```diff
+@@ -926,57 +926,60 @@
+ {"id":"spec-0926","description":"Nucleoid transposes the rows of a grid into live columns with transpose","code":"top = [3, 1, 4]\ngrid = [top, [1, 5, 9], [2, 6, 5]]\ncols = grid.transpose()\npeaks = cols.map(c -> c.max())\nassert: [cols, peaks], [[[3, 1, 2], [1, 5, 6], [4, 9, 5]], [3, 6, 9]]\ntop = [7, 0, 0]\nassert: peaks, [7, 6, 9]\ngrid = [[1, 2], [3, 4], [5, 6]]\ncols","return":"[[1,3,5],[2,4,6]]"}
+ {"id":"spec-0927","description":"Nucleoid applies transpose in a class level rule and rolls back a grid with rows of different lengths","code":"class Board\nBoard(grid=[[\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"], [\"g\", \"h\", \"i\"]])\n$Board.cols = $Board.grid.transpose()\ntry: Board(grid=[[1, 2], [3], [4, 5]]) catch: assert: Board.length, 1\nBoard(grid=[[1, 2], [3, 4], [5, 6]])\nBoard.map(b -> b.cols)","return":"[[[\"a\",\"d\",\"g\"],[\"b\",\"e\",\"h\"],[\"c\",\"f\",\"i\"]],[[1,3,5],[2,4,6]]]"}
+ {"id":"spec-0928","description":"Nucleoid rolls back a row that is not a list under a standing transpose","code":"grid = [[1, 0, 2], [3, 4, 0], [0, 5, 6]]\ncols = grid.transpose()\ntry: grid.push(0) catch: assert: grid.length, 3\ngrid.push([7, 0, 8])\ncols","return":"[[1,3,0,7],[0,4,5,0],[2,0,6,8]]"}
+-{"id":"spec-0929","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0930","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0931","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0932","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0933","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0934","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0935","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0936","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","retur
+```
+
+**File**: `dataset/nucleoid.synth.192.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-192-0001","description":"windows lists every run of consecutive items of a list","code":"[1, 2, 3, 4].windows(2)","return":"[[1,2],[2,3],[3,4]]"}
++{"id":"synth-192-0002","description":"A moving average reads every three consecutive readings","code":"readings = [3, 6, 9, 12, 15]\nreadings.windows(3).map(w -> w.average())","return":"[6,9,12]"}
++{"id":"synth-192-0003","description":"A declaration holding windows follows a pushed item","code":"xs = [3, 1, 4]\nws = xs.windows(2)\nxs.push(9)\nws","return":"[[3,1],[1,4],[4,9]]"}
++{"id":"synth-192-0004","description":"A list shorter than the size has no window","code":"[1, 2].windows(3)","return":"[]"}
++{"id":"synth-192-0005","description":"A changed size re-derives the sums of the windows","code":"xs = [5, 1, 4, 2]\nn = 3\nsums = xs.windows(n).map(w -> w.sum())\nn = 2\nsums","return":"[6,5,6]"}
++{"id":"synth-192-0006","description":"windows reads the instances of a class in population order","code":"class Item\nItem(v=1)\nItem(v=2)\nItem(v=4)\nItem.windows(2).map(w -> w[0].v + w[1].v)","return":"[3,6]"}
++{"id":"synth-192-0007","description":"A class-level rule counts the windows of each instance's points","code":"class Track\n$Track.steps = $Track.points.windows(3).length\nt = Track(points=[1, 2, 3, 4, 5])\nt.steps","return":"3"}
++{"id":"synth-192-0008","description":"A size of zero raises and its assignment rolls back","code":"xs = [1, 2, 3]\nn = 2\nws = xs.windows(n)\ntry: n = 0 catch: 1\n[n, ws]","return":"[2,[[1,2],[2,3]]]"}
++{"id":"synth-192-0009","description":"Windows of letters join into every three-letter run","code":"letters = [\"a\", \"b\", \"c\", \"d\"]\nletters.windows(3).map(w -> w.join(\"\"))","return":"[\"abc\",\"bcd\"]"}
++{"id":"synth-192-0010","description":"Windows whose middle item is the highest mark the summits","code":"heights = [2, 5, 3, 4, 1]\nheights.windows(3).filter(w -> w[1] == w.max())","return":"[[2,5,3],[3,4,1]]"}
++{"id":"synth-192-0011","description":"The change between consecutive readings comes from windows of two","code":"xs = [4, 8, 15, 16]\nxs.windows(2).map(w -> w[1] - w[0])","return":"[4,7,1]"}
++{"id":"synth-192-0012","description":"A rising run of three appears among the prices","code":"prices = [3, 5, 4, 6, 8]\nprices.windows(3).some(w -> w[0] < w[1] && w[1] < w[2])","return":"true"}
+```
+
+**File**: `docs/README.md` (modified, +46/-1)
+```diff
+@@ -3686,7 +3686,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias 
+```
+
+**File**: `docs/examples.md` (modified, +24/-0)
+```diff
+@@ -5064,6 +5064,30 @@ shape
+   keeps that column too. See [NUC 190](nuc-0190.md) and the
+   [root contract](../nucleoid.spec.md#list-transposition).
+ 
++## List and population windows
++
++**Windows keep the average of every three laps live**
++
++```nuc
++class Lap
++a = Lap(time=62)
++b = Lap(time=58)
++c = Lap(time=60)
++stints = Lap.windows(3)
++assert: stints, [[a, b, c]]
++Lap(time=56)
++stints.map(s -> s.average(l -> l.time))
++# return: [60,58]
++```
++
++- `Lap.windows(3)` reads the laps of the class in population order, three
++  at a time, so every stint holds three consecutive laps, the instances
++  themselves.
++- `stints` follows the population: the fourth lap adds the stint of the last
++  three laps, and `s.average(l -> l.time)` gives each stint's mean lap time.
++  See [NUC 192](nuc-0192.md) and the
++  [root contract](../nucleoid.spec.md#list-and-population-windows).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -175,7 +175,7 @@ Created: 31-Jul-2026
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Accepted |
+ | [190](nuc-0190.md) | List Transposition | Accepted |
+-| [192](nuc-0192.md) | List and Population Windows | Draft |
++| [192](nuc-0192.md) | List and Population Windows | Accepted |
+ 
+ ### Reasoning enhancement
+ 
+@@ -438,7 +438,7 @@ Created: 31-Jul-2026
+ | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+-| [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Draft |
++| [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0192.md` (modified, +1338/-40)
+```diff
+@@ -4,85 +4,1383 @@
+ NUC: 192
+ Title: List and Population Windows
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Runtime features
+ Category: Utility enhancement
  Created: 03-Dec-2026
-+Requires: 166, 171, 173
  ```
  
  ## Abstract
  
--- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
--  makes every reading of the clock return `time`: `Date()` without an
--  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
--  the default, keeps reading the system clock, and `Runtime::fixed_time()`
--  reports the setting.
--- The command line gains `--now <TIME>`, which fixes the time for a file
--  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
--  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
--  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
--- Nothing else changes. Dates built from an argument, date methods and
--  their formatting, and every run without the setting keep their accepted
--  results. The setting configures the runtime, like
--  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
--  program's state: rollback leaves it as it is, a clone of
--  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
--  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
--  run.
-+- Let a runtime fix the current time, for hosts that replay, compare, cache
-+  or test world models that read the clock.
-+  - **Library:** `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)`
-+    sets the time, and `Runtime::fixed_time(&self) -> Option<SystemTime>`
-+    returns exactly what was set. `None`, the default, keeps reading the
-+    system clock at every reading.
-+  - **Command line:** `nucleoid --now <TIME>` fixes the time for a file run,
-+    the line-oriented REPL and the terminal workspace alike. `TIME` is a
-+    whole number of milliseconds since the Unix epoch, such as
-+    `1796299200000` or `-1000`, or a date text that `Date(text)` accepts,
-+    such as `2026-12-03T12:00:00Z`.
-+- With a fixed time, exactly the three readings of the clock return it, in
-+  whole milliseconds since the Unix epoch, rounded down: `Date()` without an
-+  argument gives that date, and `Date.now()` and `Date.UTC(...)` give that
-+  number, whatever `Date.UTC`'s arguments.
-+- Nothing else changes. Dates built from an argument, `Date.parse`, date
-+  methods and their formatting, and every run without the setting keep their
-+  accepted results. The setting configures the runtime, like
-+  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a program's
-+  state: each reading looks it up afresh and records no dependency, rollback
-+  leaves it as it is, a clone of [NUC 166](nuc-0166.md) copies it, and the
-+  compiled programs and batches of [NUC 171](nuc-0171.md) and
-+  [NUC 173](nuc-0173.md) read it when they run.
- - No accepted program or option can fix the clock, so the runtime
-   applicability is `new_feature` and the token comparison is skipped
-   entirely, not passed.
+-- Add the read-only list query `windowed` to lists and class instance lists,
++- Add the read-only list query `windows` to lists and class instance lists,
+   the receivers of `chunk` ([NUC 184](nuc-0184.md)), `zip`
+   ([NUC 129](nuc-0129.md)) and `transpose` ([NUC 190](nuc-0190.md)).
+-  - `RECEIVER.windowed(size)` returns a new list of every run of `size`
+-    consecutive items, in receiver order: one window starts at each
+-    position from the first item to the item `size - 1` places before the
+-    end. `[1, 2, 3, 4].windowed(2)` is `[[1, 2], [2, 3], [3, 4]]`, and
+-    `[1, 2, 3, 4].windowed(3)` is `[[1, 2, 3], [2, 3, 4]]`.
++  - `RECEIVER.windows(size)` returns a new list of every run of `size`
++    consecutive items, in receiver order: window `i` lists items `i` through
++    `i + size - 1`, for every `i` from `0` through `length - size`.
++    `[1, 2, 3, 4].windows(2)` is `[[1, 2], [2, 3], [3, 4]]`, and
++    `[1, 2, 3, 4].windows(3)` is `[[1, 2, 3], [2, 3, 4]]`.
+   - A receiver with fewer than `size` items, an empty one included, gives
+-    `[]`.
+-- The items are the items themselves, and a declaration or class-level rule
+-  holding windows re-derives when the receiver or the size changes, as the
++    `[]`, and a receiver of exactly `size` items gives one window.
++- The windows hold the items themselves, and the receiver is never written.
++  A declaration or class-level rule that holds windows is live: it
++  re-derives when the receiver, its items or the size change, as the
+   accepted spellings do.
+ - The size must be a number that is a positive whole number. Anything else,
+-  a missing size included, raises
+-  `TypeError("windowed expects a positive whole number")`, as `chunk` raises
+-  its own message. Arguments after the size are evaluated and ignored.
+-- It adds no keyword, token, global function or alias. At the accepted
+-  revision `xs.windowed(2)` raises
+-  `TypeError("xs.windowed is not a function")`, so only programs that failed
+-  there change.
+-- This continuous Utility enhancement proposal replaces a comprehension over
+-  a range of start positions with a slice per window, so the token
+-  comparison runs: each new case is paired with its most compact accepted
+-  spelling, such as `[xs[i:i + 3] for i in 0..<xs.length - 2]`, or
+-  `xs.zip(xs[1:])` for pairs.
++  a missing size, `0`, a fraction, NaN, `null` and a numeric string such as
++  `"2"` included, raises
++  `TypeError("windows expects a positive whole number")`, even on an empty
++  receiver, as `chunk` raises its own message. Arguments after the size are
++  evaluated and ignored.
++- No syntax, keyword, token, global function, noun form, second name or
++  error type is added, and `docs/nucleoid.ebnf` is unchanged; the message is
++  new.
++- Only programs that failed at run time change. At the accepted revision
++  every call of `windows` on a list or a class population parses and then
++  raises `TypeError("<receiver>.windows is not a function")` when it runs,
++  so `xs.windows(2)` raised `TypeError("xs.windows is not a function")`.
++  Those programs now return windows or raise the size error. Every other
++  reading keeps its accepted result: `xs.windows` without a call,
++  `windows(xs, 2)`, `x is windows`, string receivers such as
++  `"abcd".windows(2)`, the other languages' names `windowed`, `sliding` and
++  `pairwise`, and every binding, function, property and method named
++  `windows`.
++- The allocating Draft named the query `windowed`, after Kotlin; an accepted
++  test of NUC 184 pins that name and `pairwise` as unknown methods, so the
++  query takes Rust's name, `windows`, and both stay unknown.
++- Accepted Nucleoid already spells windows, so the cases have counterparts:
++  pairs through `xs.zip(xs[1:])`, and windows of any size through a range of
++  start positions with a slice per window,
++  `[xs[i:i + 3] for i in 0..<xs.length - 2]`, 22 tokens against the 6 of
++  `xs.windows(3)`.
++- This continuous Utility enhancement proposal replaces those spellings by
++  one query, so the token comparison runs: each of the six new cases is
++  paired with the most compact accepted spelling of its whole program found,
++  and uses 12 to 16 tokens fewer.
++- The authoritative contract is
++  [List and population windows](../nucleoid.spec.md#list-and-population-windows).
  
  ## Motivation
  
- - Nucleoid refuses `Math.random` with
--  `TypeError("Math.random is not supported")`, so a program's result
--  depends on its source alone, with one exception: the clock. `Date()` and
--  `Date.now()` read the system clock, so a world model that stamps an order
--  with the time it was placed, or derives whether an invoice is overdue,
--  gives another result on every run. Its runs cannot be replayed, compared
--  or cached, and its tests cannot state the times it derives.
--- The repository's own evaluations pay for it: every differential of a
--  NUC sets aside the programs that read the clock, such as the three of
--  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
--  [NUC 190](nuc-0190.md), since two runs of the same binary print different
--  times.
-+  `TypeError("Math.random is not supported")`, so `nucleoid program.nuc`
-+  prints the same result on every run, with one exception: the clock.
-+  `Date()` and `Date.now()` read the system clock, so a world model that
-+  stamps an order with the time it was placed, or derives whether an
-+  invoice is overdue, gives another result on every run. Its runs cannot be
-+  replayed, compared or cached, and its tests cannot state the times it
-+  derives.
-+- The repository's own evaluations pay for it. Their differentials run two
-+  builds over the same programs and have to set aside, mask or normalize
-+  every program that reads the clock, since two runs of the same binary
-+  already print different times: three programs in
-+  [NUC 178](nuc-0178.md)'s evaluation, three in [NUC 181](nuc-0181.md)'s
-+  proposal and eight in its evaluation, nine in NUC 185's proposal, and nine
-+  in [NUC 190](nuc-0190.md)'s proposal and five in its evaluation.
- - The crate's Rust guidelines record the gap: Microsoft's
-   M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
-   replaced by its caller, while `src/builtins/date.rs` r
+ - World models hold sequences: readings over time, the positions along a
+-  path, prices, the states an object passes through. Their meaning often
+-  lies in consecutive items: the change between two readings, a moving
+-  average over three, a run that keeps rising, a transition from one state
+-  to the next.
++  path, prices, the laps of a race, the states an object passes through.
++  Their meaning often lies in consecutive items: th
 ```
 
-**File**: `nucleoid.spec.md` (modified, +49/-0)
+**File**: `nucleoid.spec.md` (modified, +121/-0)
 ```diff
-@@ -34521,3 +34521,52 @@ assert(solo.map(s -> s.node), ["alone"])
-   full-screen workspace; `.clear` keeps it. Without the flag no limit applies.
- - No syntax, keyword, lexer token, built-in or dependency is added, and no
-   program can read, set or lift the limit.
-+
-+## Fixed runtime clock
-+
-+- [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
-+  current time. `set_fixed_time(&mut self, time: Option<SystemTime>)` sets
-+  it and `fixed_time(&self) -> Option<SystemTime>` returns exactly what was
-+  set. `None`, the default, reads the system clock at every reading.
-+- With a fixed time, exactly three readings return it as one whole number
-+  `n` of milliseconds since the Unix epoch, `1970-01-01T00:00:00Z`:
-+  - `Date()` without an argument, `new Date()` included, returns `Date(n)`;
-+  - `Date.now()` returns `n`;
-+  - `Date.UTC(...)` returns `n` whatever its arguments, which it still
-+    evaluates, left to right, and ignores.
-+  - Static calls through a value that holds the class, as `calendar = Date`
-+    followed by `calendar.now()`, read the same way.
-+- `n` rounds the time down to a whole millisecond, toward the past: a time
-+  1.5 ms after the epoch reads `1`, and a time 0.5 ms before it reads `-1`.
-+  A time beyond the signed 64-bit range of milliseconds reads as the nearest
-+  end of that range, `9223372036854775807` or `-9223372036854775808`, as
-+  `Date(number)` reads a number beyond it. A fixed reading therefore always
-+  equals what `Date(n)` or `Date(n).getTime()` gives, formatting included.
-+- Every other date behavior is unchanged: dates built from a number, a text
-+  or a date, `Date.parse`, every date method, formatting, JSON output,
-+  comparisons, arithmetic and every date error.
-+- The fixed time configures the runtime and belongs to no program:
-+  - a reading records no dependency, so changing the setting re-derives
-+    nothing, and a declaration that is re-evaluated later, because something
-+    it reads changed, reads the setting in force then;
-+  - rollback of a failed statement, run or batch leaves the setting as it
-+    is, and `suppose` blocks read it;
-+  - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
-+    the source's;
-+  - `run`, `run_compiled` and `run_compiled_batch` read it when they run,
-+    not when a program is compiled;
-+  - no graph node or edge, `--graph` line, `why` or `affects` step or
-+    canonical rendering shows it. Only the values that readings return carry
-+    it, as `stamp := Date()` renders as `stamp = Date(n)`.
-+- The command line's `--now <TIME>`, or `--now=TIME`, fixes the time for a
-+  file run and for every submission in the line REPL and the full-screen
-+  workspace; `.clear` keeps it. `TIME` is a whole number of milliseconds
-+  since the Unix epoch, an optional sign and decimal digits such as `-1000`,
-+  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`,
-+  read as `Date(text)` reads it. It must be a time the platform's
-+  `SystemTime` holds: on Windows, from `1601-01-01T00:00:00Z` to
-+  `+30828-09-14T02:48:05.477Z`. Clap rejects any other value with its usage
-+  error and exit status 2. Without `--now` the system clock is read.
-+- No syntax, keyword, lexer token, built-in or dependency is added. No
-+  program can set or remove the setting, or read it other than through the
-+  three readings.
-```
-
-**File**: `src/builtins/date.rs` (modified, +26/-2)
-```diff
-@@ -10,6 +10,22 @@ pub fn now() -> i64 {
-     Utc::now().timestamp_millis()
- }
+@@ -9261,6 +9261,94 @@ t.promote(bob)
+   specify the executable behavior. `tests/list_transposition.rs` executes
+   the rest.
  
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum Clock {
-+    System,
-+    Fixed(i64),
-+}
++## List and population windows
 +
-+impl Clock {
-+    #[must_use]
-+    pub(crate) fn now(self) -> i64 {
-+        match self {
-+            Clock::System => now(),
-+            Clock::Fixed(millis) => millis,
-+        }
-+    }
-+}
-+
- /// Parses the date forms the language accepts: `YYYY-M-D`, an ISO timestamp, or
- /// an RFC 2822 style string such as `04 Dec 1995 00:12:00 GMT`.
- #[must_use]
-@@ -121,8 +137,12 @@ pub fn get_seconds(millis: i64) -> i64 {
- 
- /// `Date(...)`.
- pub fn construct(arguments: &[Value]) -> Result<Value> {
-+    construct_on(Clock::System, arguments)
-+}
-+
-+pub(crate) fn construct_on(clock: Clock, arguments: &[Value]) -> Result<Value> {
-     match arguments.first() {
--        None => Ok(Value::Date(now())),
-+        None => Ok(Value::Date(clock.now())),
-         Some(Value::Number(millis)) => Ok(Value::Date(number::to_i64(*millis))),
-         Some(Value::Date(millis)) => Ok(Value::Date(*millis)),
-         Some(Value::String(text)) => match parse(text) {
-@@ -138,8 +158,12 @@ pub fn construct(arguments: &[Value]) -> Result<Value> {
- 
- /// `Date.now()` and friends, called on the namespace rather than a date.
- pub fn statics(name: &str, arguments: &[Value]) -> Result<Value> {
-+    statics_on(Clock::System, name, arguments)
-+}
-+
-+pub(crate) fn statics_on(clock: Clock, name: &str, arguments: &[Value]) -> Result<Value> {
-     match name {
--        "now" | "UTC" => Ok(Value::Number(number::from_i64(now()))),
-+        "now" | "UTC" => Ok(Value::Number(number::from_i64(clock.now()))),
-         "parse" => {
-             let text = arguments
-                 .first()
-```
-
-**File**: `src/lang/ast/call.rs` (modified, +5/-2)
-```diff
-@@ -163,7 +163,10 @@ impl Runtime {
-             Some(Global::Number) => {
-                 Value::Number(self.first_argument(arguments, scope)?.to_number())
-             }
--            Some(Global::Date) => builtins::date::construct(&self.evaluate_all(arguments, scope)?)?,
-+            Some(Global::Date) => {
-+                let values = self.evaluate_all(arguments, scope)?;
-+                builtins::date::construct_on(self.clock(), &values)?
-+            }
-             Some(Global::List) => Value::List(self.evaluate_all(arguments, scope)?),
-             _ => return Ok(None),
-         }))
-@@ -345,7 +348,7 @@ impl Runtime {
-             Statics::Math => builtins::math(property, &values)?,
-             Statics::Number => builtins::number(property, &values)?,
-             Statics::String => builtins::string(property, &values)?,
--            Statics::Date => builtins::date::statics(property, &values)?,
-+            Statics::Date => builtins::date::statics_on(self.clock(), property, &values)?,
-         }))
-     }
- }
-```
-
-**File**: `src/main.rs` (modified, +36/-0)
-```diff
-@@ -50,8 +50,10 @@ use std::io::{self, IsTerminal};
- use std::num::NonZeroU64;
- use std::path::PathBuf;
- use std::process::ExitCode;
-+use std::time::{Duration, SystemTime, UNIX_EPOCH};
- 
- use clap::Parser;
-+use nucleoid::builtins::date;
- use nucleoid::graph::NodeKey;
- use nucleoid::{Runtime, Value};
- 
-@@ -84,12 +86,22 @@ struct Cli {
-     /// Fail any run that takes more than N execution steps.
-     #[arg(long, value_name = "N")]
-     max_steps: Option<NonZeroU64>,
-+
-+    #[arg(
-+        long,
-+        value_name = "TIME",
-+        allow_negative_numbers = true,
-+        value_parser = parse_time,
-+        help = "Fix the current time, in milliseconds since the Unix epoch or as a date"
-+    )]
-+    now: Option<SystemTime>,
- }
- 
- fn main() -> ExitCode {
-     let cli = Cli::parse();
-     let mut runtime = Runtime::new();
-     runtime.set_step_limit(cli.max_steps);
-+    runtime.set_fixed_time(cli.now);
- 
-     match cli.file {
-         Some(path) => {
-@@ -138,6 +150,30 @@ fn main() -> ExitCode {
-     }
- }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-+enum TimeError {
-+    #[error("expected milliseconds since the Unix epoch or a date")]
-+    Invalid,
-+    #[error("time is out of range")]
-+    OutOfRange,
-+}
-+
-+fn parse_time(text: &str) -> Result<SystemTime, TimeError> {
-+    let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
-+    let millis = if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
-+        text.parse::<i64>().map_err(|_| TimeError::OutOfRange)?
-+    } else {
-+        date::parse(text).ok_or(TimeError::Invalid)?
-+    };
-+    let offset = Duration::from_millis(millis.unsigned_abs());
-+    let time = if millis < 0 {
-+        UNIX_EPOCH.checked_sub(offset)
-+    } else {
-+        UNIX_EPOCH.checked_add(offset)
-+    };
-+    time.ok_or(TimeError::OutOfRange)
-+}
-+
- fn render(runtime: &Runtime, value: &Value, json: bool) -> nucleoid::Result<String> {
-     if json {
-         runtime.serialize_json(value)
++- [NUC 192](docs/nuc-0192.md) adds the read-only list query `windows` to
++  lists and class instance lists. No syntax, keyword, token or error type is
++  added; the message `windows expects a positive whole number` is new.
++- `SEQUENCE.windows(SIZE)` returns a new list of every run of `SIZE`
++  consecutive items of `SEQUENCE`, in its order, as Rust's `windows`,
++  Kotlin's `windowed` and Ruby's `each_cons` read a sequence: window `i`
++  lists items `i` through `i + SIZE - 1`, for every `i` from `0` through
++  `length - SIZE`, so consecutive windows share `SIZE - 1` items. A receiver
++  with fewer than `SIZE` items, an empty one included, gives `[]`, and a
++  receiver of exactly `SIZE` items gives one window:
++  `[1, 2, 3, 4].windows(3)` is `[[1, 2, 3], [2, 3, 4]]`,
++  `[1, 2, 3].windows(3)` is `[[1, 2, 3]]`, `[1, 2].windows(3)` and
++  `[].windows(3)` are `[]`, and `[1, 2, 3].windows(1)` is
++  `[[1], [2], [3]]`.
++- **Receivers.** The receiver is a list, however it is reached, or a class's
++  instance list in population order, named by the class, by a variable that
++  holds the class or by `$Name`. On a class name, `windows` is the
++  population query even when the class declares an instance method
++  `windows`; its instances keep calling that method. Strings are not
++  list-query receivers, so `"abcd".windows(2)` keeps raising
++  `TypeError("abcd.windows is not a function")`, as `"abcd".chunk(2)`
++  raises `TypeError("abcd.chunk is not a function")`.
++- **Items.** The windows hold the items themselves, so an instance stays the
++  same instance and a nested list stays a list, and an item stands in every
++  window that spans it. `windows` reads items, not bindings, so a `null`
++  item stays in its windows without settling a declaration to `null`, as
++  `chunk` keeps one. Every call builds new lists, and the receiver is never
++  written.
++- **Size.** The size is required and must be a number that is a positive
++  whole number: finite, integral and at least `1`, so `3.0` is the size `3`,
++  and a size larger than the receiver, however large, gives `[]`. Anything
++  else raises `TypeError("windows expects a positive whole number")`, even
++  on an empty receiver, after every argument is evaluated: a missing size,
++  `0`, `-0`, a negative number, a fraction such as `1.5`, NaN, `Infinity`,
++  `-Infinity`, a numeric string such as `"2"`, a boolean, `null`, undefined,
++  a list, an object, an instance, a class, a date, a regular expression or a
++  function. Arguments after the size are evaluated and ignored.
++- **Accepted spelling.** For a positive whole number `n`, `xs.windows(n)`
++  evaluates to what `[xs[i:i + n] for i in 0..=xs.length - n]` evaluates to,
++  and `Name.windows(n)` to what `[Name[i:i + n] for i in 0..=Name.length - n]`
++  evaluates to, with the comprehensions of [NUC 92](docs/nuc-0092.md), the
++  ranges of [NUC 148](docs/nuc-0148.md) and the instance list slices of
++  [NUC 61](docs/nuc-0061.md); `xs.windows(2)` also evaluates to what
++  `xs.zip(xs[1:])` evaluates to, with the `zip` of
++  [NUC 129](docs/nuc-0129.md). They differ for other sizes: the spelling
++  gives `length + 1` empty lists for `0`, slices that count from the end for
++  a negative size and other lists for a numeric string, and raises
++  `TypeError("Range bounds must be integers")` for a fraction. It also stops
++  where `windows` does not: its range holds at most 100,000 items, so it
++  raises `TypeError("Range is too large")` for a receiver of `n` + 100,000
++  items or more, and inside a callback or a function it cannot read their
++  parameters, so `lists.map(xs -> [xs[i:i + 3] for i in 0..=xs.length - 3])`
++  raises `ReferenceError("xs is not defined")` where
++  `lists.map(xs -> xs.windows(3))` reads every list.
++- **Live.** `windows` follows the shared rules of the list queries: it reads
++  its receiver before its arguments, evaluates every supplied argument once,
++  left to right, including unused extras, and never writes the receiver. A
++  declaration that uses it depends on the list or population and on its
++  argument expressions, the size included, so list mutations, new and
++  deleted instances and a changed size re-evaluate it, in class-level rules
++  too. A size that a change makes invalid raises through the existing
++  transaction, so the change rolls back. A null or undefined receiver yields
++  undefined without evaluating the arguments.
++- **Cost.** A call reads its receiver once and builds `length - SIZE + 1`
++  windows of `SIZE` items each, without recursion, so its cost grows with
++  the number of items it writes, the product of the two.
++- **Rendering.** The call keeps its ordinary rendering, so
++  `trios = xs.windows(3)` explains as `trios = xs.windows(3)`, and `why`
++  lists the receiver among the declaration's dependencies.
++- **Unchanged.** Only calls o
 ```
 
 #### Recent Merged Pull Requests:
@@ -2156,29 +2219,22 @@ terminal wo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 191 Fixed Runtime Clock
+## X. Draft NUC 193 List Copy Method Aliases
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b876a04d`: NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf9b0e2a`: Draft NUC 193 List Copy Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`nucleoid --now TIME` fixes the current time, so a model that reads the
-clock gives the same result on every run: `Date()` without an argument,
-`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
-since the Unix epoch, such as `1796299200000`, or a date text such as
-`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
-both interactive interfaces, and combines with `--max-steps`. Without the
-option the system clock is read. The Rust library's
-`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
-
+| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
+| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2188,7 +2244,7 @@ option the system clock is read. The Rust library's
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b876a04d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf9b0e2a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

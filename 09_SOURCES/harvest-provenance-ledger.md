@@ -16049,3 +16049,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-04T10:01:20.062Z |
 | `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-04T10:18:38.352Z |
 | `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `f96b1687` | Multi-dimensional audit evidence | 2026-12-04T10:18:45.476Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-04T10:39:44.435Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `19a665fe` | Multi-dimensional audit evidence | 2026-12-04T10:39:56.349Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bf9b0e2a` | Multi-dimensional audit evidence | 2026-12-04T10:40:03.798Z |

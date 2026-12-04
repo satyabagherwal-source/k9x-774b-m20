@@ -16016,3 +16016,6 @@
 | `CYCLE-20261204-D67U` | `2026-12-04T10:01:20.058Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`dee19fb1...`) |
 | `CYCLE-20261204-ZFD7` | `2026-12-04T10:18:38.347Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`5e282f39...`) |
 | `CYCLE-20261204-ZKV3` | `2026-12-04T10:18:45.471Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3642` | Yes (`eea02558...`) |
+| `CYCLE-20261204-QKA5` | `2026-12-04T10:39:44.429Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`31272d7e...`) |
+| `CYCLE-20261204-QTH3` | `2026-12-04T10:39:56.343Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12204` | Yes (`5489a424...`) |
+| `CYCLE-20261204-QZ80` | `2026-12-04T10:40:03.792Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12205` | Yes (`259c71b4...`) |
