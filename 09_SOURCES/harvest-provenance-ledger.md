@@ -16047,3 +16047,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-04T09:39:55.260Z |
 | `learn-dom-f-d3b6077b` | `project://hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | 2026-12-04T09:40:26.828Z |
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-04T10:01:20.062Z |
+| `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-04T10:18:38.352Z |
+| `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `f96b1687` | Multi-dimensional audit evidence | 2026-12-04T10:18:45.476Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-RHJL",
-    "timestamp": "2026-12-03T00:08:55.953Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "31f0806172def55e1bc72efe6853a5e1a47a127cc5725d610cfaf78bc0a9e9cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RKLF",
-    "timestamp": "2026-12-03T00:08:59.907Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-2UCM",
     "timestamp": "2026-12-03T00:17:45.766Z",
     "repository": "scrapy/scrapy",
@@ -7492,6 +7462,36 @@
     "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZFD7",
+    "timestamp": "2026-12-04T10:18:38.347Z",
+    "repository": "meituan-longcat/LongCat-2.5",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+    "contentHash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ZKV3",
+    "timestamp": "2026-12-04T10:18:45.471Z",
+    "repository": "amir1376/ab-download-manager",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T10:01:20.068Z",
-  "total_cycles_completed": 15177,
-  "total_learnings_persisted": 15177,
-  "total_rules_promoted": 13225,
+  "last_updated": "2026-12-04T10:18:45.481Z",
+  "total_cycles_completed": 15179,
+  "total_learnings_persisted": 15179,
+  "total_rules_promoted": 13226,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:13:09.802Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:13:14.080Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:13:15.324Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1389,20 @@
       "repository": "thinkingmachines/Inkling-2-Small",
       "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T10:18:38.358Z",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T10:18:45.481Z",
+      "repository": "amir1376/ab-download-manager",
+      "learningId": "learn-github-amir1376-ab-download-manager",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

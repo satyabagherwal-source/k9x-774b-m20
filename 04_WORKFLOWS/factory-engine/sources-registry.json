@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T10:01:31.589Z",
-    "lastVerified": "2026-12-04T10:01:31.589Z",
+    "lastChecked": "2026-12-04T10:18:49.799Z",
+    "lastVerified": "2026-12-04T10:18:49.799Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T08:49:24.387Z",
+    "lastChecked": "2026-12-04T10:18:49.791Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T08:49:24.387Z"
+    "lastVerified": "2026-12-04T10:18:49.791Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1364,8 +1364,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T04:24:31.439Z",
-    "lastVerified": "2026-12-04T04:24:31.439Z",
+    "lastChecked": "2026-12-04T10:18:44.803Z",
+    "lastVerified": "2026-12-04T10:18:44.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -3834,9 +3834,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-03T12:43:14.834Z",
+    "lastChecked": "2026-12-04T10:18:47.387Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-03T12:43:14.834Z"
+    "lastVerified": "2026-12-04T10:18:47.387Z"
   },
   "fujiapple852-trippy": {
     "name": "trippy",
@@ -5287,9 +5287,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-03T14:10:10.641Z",
+    "lastChecked": "2026-12-04T10:18:42.198Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-03T14:10:10.641Z"
+    "lastVerified": "2026-12-04T10:18:42.198Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroachdb/cockroach",
@@ -6197,11 +6197,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "amir1376-ab-download-manager": {
-    "name": "ab-download-manager",
+    "name": "amir1376/ab-download-manager",
     "officialUrl": "https://github.com/amir1376/ab-download-manager",
-    "lastChecked": "2026-12-02T02:18:54.861Z",
-    "revisionIdentifier": "1b5bd27a",
-    "lastVerified": "2026-12-02T02:18:54.861Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-04T10:18:44.517Z",
+    "lastVerified": "2026-12-04T10:18:44.517Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "camptocamp-terraboard": {
     "name": "terraboard",
@@ -6590,9 +6600,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-03T05:44:38.268Z",
+    "lastChecked": "2026-12-04T10:18:34.751Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-03T05:44:38.268Z"
+    "lastVerified": "2026-12-04T10:18:34.751Z"
   },
   "hf-bingsu-adetailer": {
     "name": "Bingsu/adetailer",
@@ -14013,6 +14023,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
     "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meituan-longcat-longcat-2.5": {
+    "name": "meituan-longcat/LongCat-2.5",
+    "officialUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T10:18:37.585Z",
+    "lastVerified": "2026-12-04T10:18:37.585Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+    "contentHash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

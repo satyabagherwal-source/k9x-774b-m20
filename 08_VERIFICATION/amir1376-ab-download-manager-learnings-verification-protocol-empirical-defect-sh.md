@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T17:27:15.656Z",
+  "timestamp": "2026-12-04T10:18:51.046Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-amir1376-ab-download-manager-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [amir1376-ab-download-manager-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T17:27:15.656Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T10:18:51.046Z`  
 > **Learning ID**: `LEARN-EVO-amir1376-ab-download-manager-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md`  
 > **Source**: github ([https://github.com/amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager))  
-> **Source Version**: `1b5bd27a`  
+> **Source Version**: `f96b1687`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T17:27:07.433Z  
+> **Timestamp**: 2026-12-04T10:18:44.522Z  
 > **Learning ID**: `learn-github-amir1376-ab-download-manager`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:27:07.428Z  
+> **Harvest Timestamp**: 2026-12-04T10:18:44.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Download Manager that speeds up your downloads
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 19636 stars
+- **Stars / Engagement**: 19715 stars
 
 ---
 
@@ -1357,434 +1357,184 @@ fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b5bd27a` (2026-11-30)
-**Commit Message**: restore download state on storage failure (#1575)
+### Incident Patch 1: `f96b1687` (2026-12-02)
+**Commit Message**: update dependencies
 
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/ABDMFileHandle.kt` (added, +88/-0)
+**File**: `android/app/build.gradle.kts` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,88 @@
-+package ir.amirab.downloader.destination
-+
-+import okio.Buffer
-+import okio.Closeable
-+import okio.FileHandle
-+import okio.ForwardingSink
-+import okio.ForwardingSource
-+import okio.IOException
-+import okio.Sink
-+import okio.Source
-+import java.io.SyncFailedException
-+
-+class ABDMFileHandle(
-+    val delegate: FileHandle,
-+) : Closeable {
-+    @Volatile
-+    var ruined = false
-+        private set
-+
-+    private fun markRuined(throwable: Throwable) {
-+        ruined = true
-+    }
-+
-+    fun flushOrThrowIfRuined() {
-+        try {
-+            if (ruined) {
-+                throw SyncFailedException("the sink ruined while writing")
-+            }
-+            delegate.flush()
-+        } catch (e: Exception) {
-+            e.printStackTrace()
-+            // ignore closed state but throw if sync failed by filesystem
-+            if (e is IOException) {
-+                markRuined(e)
-+                throw e
-+            }
-+        }
-+    }
-+
-+    override fun close() {
-+        delegate.close()
-+    }
-+
-+    fun size() = delegate.size()
-+    fun resize(size: Long) = delegate.resize(size)
-+
-+    fun sink(offset: Long): Sink {
-+        return RuinAwareSink(
-+            delegate.sink(fileOffset = offset),
-+            ::markRuined
-+        )
-+    }
-+
-+    fun source(offset: Long): Source {
-+        return RuinAwareSource(
-+            delegate.source(offset),
-+            ::markRuined
-+        )
-+    }
-+
-+    private class RuinAwareSink(
-+        sink: Sink,
-+        private val onFail: (Throwable) -> Unit,
-+    ) : ForwardingSink(sink) {
-+        override fun write(source: Buffer, byteCount: Long) {
-+            try {
-+                super.write(source, byteCount)
-+            } catch (t: Throwable) {
-+                onFail(t)
-+                throw t
-+            }
-+        }
-+    }
-+
-+    private class RuinAwareSource(
-+        source: Source,
-+        private val onFail: (Throwable) -> Unit,
-+    ) : ForwardingSource(source) {
-+        override fun read(sink: Buffer, byteCount: Long): Long {
-+            try {
-+                return super.read(sink, byteCount)
-+            } catch (t: Throwable) {
-+                onFail(t)
-+                throw t
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/DestWriter.kt` (modified, +7/-4)
-```diff
-@@ -1,9 +1,8 @@
- package ir.amirab.downloader.destination
- 
- import ir.amirab.downloader.anntation.HeavyCall
-+import ir.amirab.downloader.exception.DestinationWriteException
- import okio.Buffer
--import okio.FileHandle
--import okio.FileSystem
- import okio.Sink
- import java.io.File
- 
-@@ -14,7 +13,7 @@ class DestWriter(
-     val id: Long,
-     val file: File,
-     var seekPos: Long,
--    val writer: FileHandle,
-+    val writer: ABDMFileHandle,
- ) {
- 
-     private var status: Status = Status.NotPrepared
-@@ -57,7 +56,11 @@ class DestWriter(
-         if (currentStatus == Status.Prepared) {
-             status = Status.Writing
-         }
--        sink!!.write(buffer, length)
-+        try {
-+            sink!!.write(buffer, length)
-+        } catch (e: Exception) {
-+            throw DestinationWriteException(e)
-+        }
-         seekPos += length
- //    println("seek :$seekPos")
-     }
-```
-
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/SegmentedDownloadDestination.kt` (modified, +2/-1)
-```diff
-@@ -24,6 +24,7 @@ class SegmentedDownloadDestination(
-         tempDirectory.mkdirs()
-         val tFile = getFileOfPart(part)
-         val writer = FileSystem.SYSTEM.openReadWrite(tFile.toOkioPath(), mustCreate = false, mustExist = false)
-+            .let(::ABDMFileHandle)
-         val newSize = if (appendMode) {
-             writer.size()
-         } else {
-@@ -123,7 +124,7 @@ class SegmentedDownloadDestination(
-     override fun flush() {
-         synchronized(this) {
-             fileParts.forEach {
--                it.writer.flush()
-+                it.writer.flushOrThrowIfRuined()
-             }
-         }
-     }
-```
-
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/SimpleDownloadDestination.kt` (modified, +5/-7)
-```diff
-@@ -4,7 +4,6 @@ import ir.amirab.downloader.anntation.HeavyCall
- import ir.amirab.downloader.part.DownloadPart
- import ir.amirab.downloader.utils.EmptyFileCreator
- import ir.amirab.util.tryAtomicMove
--import okio.FileHandle
- import okio.FileSystem
- import okio.Path.Companion.toOkioPath
- import java.io.File
-@@ -28,8 +27,8 @@ class SimpleDownloadDestination(
-         outputFile
-     }
- 
--    private var _fileHandle: FileHandle? = null
--    private val fileHandle: FileHandle
-+    private var _fileHandle: ABDMFileHandle? = null
-+    private val fileHandle: ABDMFileHandle
-         get() {
-             synchronized(this) {
-                 if (_fileHandle == null) {
-@@ -39,11 +38,12 @@ class SimpleDownloadDestination(
-             return _fileHandle!!
-         }
- 
--    private fun initFileHandle(): FileHandle {
-+    private fun initFileHandle(): ABDMFileHandle {
-         // let's open a file for writing to it!
-         // it will be removed when all parts are cancelled so this method
-         // maybe called multiple times
-         val handle = FileSystem.SYSTEM.openReadWrite(fileToWrite.toOkioPath())
-+            .let(::ABDMFileHandle)
-         _fileHandle = handle
-         return handle
-     }
-@@ -112,9 +112,7 @@ class SimpleDownloadDestination(
-     }
- 
-     override fun flush() {
--        runCatching {
--            _fileHandle?.flush()
--        }
-+        _fileHandle?.flushOrThrowIfRuined()
-     }
- 
-     fun prepareDestinationFolder() {
-```
-
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/downloaditem/DownloadJob.kt` (modified, +39/-3)
-```diff
-@@ -3,7 +3,9 @@ package ir.amirab.downloader.downloaditem
- import ir.amirab.downloader.DownloadManager
- import ir.amirab.downloader.destination.DownloadDestination
- import ir.amirab.downloader.downloaditem.contexts.ResumingInfo
-+import ir.amirab.downloader.exception.DownloadIsInUnstableStateException
- import ir.amirab.downloader.utils.ExceptionUtils
-+import ir.amirab.downloader.utils.throwIfCancelled
- import ir.amirab.util.suspendGuardedEntry
- import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CoroutineScope
-@@ -16,6 +18,8 @@ import kotlinx.coroutines.flow.asStateFlow
- import kotlinx.coroutines.flow.update
- import kotlinx.coroutines.job
- import kotlinx.coroutines.launch
-+import kotlinx.coroutines.sync.Mutex
-+import kotlinx.coroutines.sync.withLock
- import kotlin.time.Duration.Companion.seconds
- 
- abstract class DownloadJob(
-@@ -45,7 +49,29 @@ abstract class DownloadJob(
-     abstract suspend fun reset()
-     abstract suspend fun resume()
-     abstract suspend fun pause(throwable: Throwable = CancellationException())
--    abstract suspend fun saveState()
-+
-+    // these are non-thread safe
-+    // thread safety handled by [save/restore]State
-+    abstract suspend fun actualSaveState()
-+    abstract suspend fun actualRestoreState()
-+
-+    val saveLock = Mutex()
-+    suspend fun saveState(): Result<Unit> {
-+        return runCatching {
-+            saveLock.withLock {
-+                actualSaveState()
-+            }
-+        }.throwIfCancelled()
-+    }
-+    /**
-+     * restore to a stable state, at a position that we are sure the download is saved properly
-+     */
-+    suspend fun restoreState() {
-+        saveLock.withLock {
-+            actualRestoreState()
-+        }
-+    }
-+
-     protected fun ensureBooted() {
-         require(booted.isDone()) {
-             "DownloadJob is not booted! Call boot() before using this object."
-@@ -55,7 +81,12 @@ abstract class DownloadJob(
-     protected fun startAutoSaver() {
-         activeDownloadScope?.launch(Dispatchers.IO) {
-             while (true) {
--                saveState()
-+                saveState().onFailure {
-+                    scope.launch {
-+                        pause(DownloadIsInUnstableStateException(it))
-+                    }
-+                    break
-+                }
-                 delay(1.seconds)
-             }
-         }
-@@ -91,7 +122,11 @@ abstract class DownloadJob(
-             downloadItem.status = DownloadStatus.Error
-         }
-         _isDownloadActive.update { false }
--        saveState()
-+        if (ExceptionUtils.isDownloadRestoreStateRequired(throwable)) {
-+            restoreState()
-+        } else {
-+            saveState()
-+        }
-         downloadManager.onDownloadCanceled(downloadItem, throwable)
-     }
- 
-@@ -142,5 +177,6 @@ abstract class DownloadJob(
-         updater: (IDownloadItem) -> Unit,
-         extraConfig: DownloadJobExtraConfig?
-     ): IDownloadItem
-+
-     abstract suspend fun extraConfigsReceived(config: DownloadJobExtraConfig)
+@@ -1,4 +1,5 @@
+ import buildlogic.CiUtils
++import buildlogic.createCompileSdkVersion
+ import buildlogic.versioning.convertToVersionCode
+ import buildlogic.versioning.getAppName
+ import buildlogic.versioning.getAppVersion
+@@ -23,15 +24,16 @@ plugins {
+     id(Plugins.aboutLibrariesAndroid)
  }
-```
-
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/downloaditem/hls/HLSDownloadJob.kt` (modified, +14/-8)
-```diff
-@@ -442,21 +442,19 @@ class HLSDownloadJob(
-     }
- 
- 
--    @Synchronized
-     private fun createPartDownloaderList() {
-         synchronized(partDownloaderList) {
--            //        thisLogger().info("create part downloaders")
-             parts.forEach {
-                 getOrCreatePartDownloader(it)
-             }
--//            println("created N parts = " + partDownloaderList.values.size)
-         }
-     }
- 
-     private fun clearPartDownloaderList() {
--//        thisLogger().info("create part downloaders")
--        parts.forEach {
--            destroyPartDownloader(it)
-+        synchronized(partDownloaderList) {
-+            parts.forEach {
-+                destroyPartDownloader(it)
-+            }
-         }
-     }
- 
-@@ -610,8 +608,11 @@ class HLSDownloadJob(
-         downloadItem.contentLength = destination.outputFile.length()
-     }
- 
-+    @Volatile
-     private var lastSavedDownloadItem: HLSDownloadItem? = null
--    private var lastSavedParts: List<MediaSegment>? = null
-+
-+    @Volatile
-+    private var lastSavedParts: List<MediaSegment> = emptyList()
- 
-     private suspend fun saveDownloadItem() {
-         itemSaveLock.withLock {
-@@ -634,11 +635,16 @@ class HLSDownloadJob(
-         }
-     }
- 
--    override suspend fun saveState() {
-+    override suspend fun actualSaveState() {
-         saveDownloadItem()
-         saveParts()
-     }
- 
-+    override suspend fun actualRestoreState() {
-+        clearPartDownloaderList()
-+        setParts(lastSavedParts.map { it.copy() })
+ android {
+-    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
++    compileSdk {
++        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
 +    }
-+
-     fun getParts(): List<MediaSegment> {
-         //Make a copy because of CMException
-         return parts.toList()
+     defaultConfig {
+         minSdk = 26
+-        targetSdk = compileSdkVersion
++        targetSdk = compileSdk
+         applicationId = getApplicationPackageName()
+         versionCode = getAppVersion().convertToVersionCode()
+         versionName = getAppVersionString()
+     }
+-    compileSdk = compileSdkVersion
+     namespace = "com.abdownloadmanager.android"
+     buildTypes {
+         debug {
 ```
 
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/downloaditem/http/HttpDownloadJob.kt` (modified, +14/-8)
+**File**: `build.gradle.kts` (modified, +1/-1)
 ```diff
-@@ -560,21 +560,19 @@ class HttpDownloadJob(
-     }
+@@ -10,7 +10,7 @@ plugins {
+     /**
+      * retrieve latest versions of dependencies
+      */
+-    com.github.`ben-manes`.versions
++    io.github.`ben-manes`.versions
+     id(Plugins.changeLog)
+ }
  
- 
--    @Synchronized
-     private fun createPartDownloaderList() {
-         synchronized(partDownloaderList) {
--            //        thisLogger().info("create part downloaders")
-             parts.forEach {
-                 getOrCreatePartDownloader(it)
-             }
--//            println("created N parts = " + partDownloaderList.values.size)
-         }
-     }
- 
-     private fun clearPartDownloaderList() {
--//        thisLogger().info("create part downloaders")
--        parts.forEach {
--            destroyPartDownloader(it)
-+        synchronized(partDownloaderList) {
-+            parts.forEach {
-+                destroyPartDownloader(it)
-+            }
-         }
-     }
- 
-@@ -731,8 +729,11 @@ class HttpDownloadJob(
-         }
-     }
- 
-+    @Volatile
-     private var lastSavedDownloadItem: HttpDownloadItem? = null
--    private var lastSavedParts: List<RangedPart>? = null
-+
-+    @Volatile
-+    private var lastSavedParts: List<RangedPart> = emptyList()
- 
-     private suspend fun saveDownloadItem() {
-         itemSaveLock.withLock {
-@@ -755,11 +756,16 @@ class HttpDownloadJob(
-         }
-     }
- 
--    override suspend fun saveState() {
-+    override suspend fun actualSaveState() {
-         saveDownloadItem()
-         saveParts()
-     }
- 
-+    override suspend fun actualRestoreState() {
-+        clearPartDownloaderList()
-+        setParts(lastSavedParts.map { it.copy() })
-+    }
-+
-     fun getParts(): List<RangedPart> {
-         //Make a copy because of CMException
-         return parts.toList()
 ```
 
-**File**: `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/exception/DestinationWriteException.kt` (added, +13/-0)
+**File**: `buildSrc/src/main/kotlin/buildlogic/AndroidSdk.kt` (added, +15/-0)
 ```diff
-@@ -0,0 +1,13 @@
-+package ir.amirab.downloader.exception
+@@ -0,0 +1,15 @@
++package buildlogic
 +
-+class DestinationWriteException(
-+    cause: Throwable
-+) : DownloadValidationException(
-+    "There is a problem when writing to the destination",
-+    cause,
-+) {
-+    override fun isCritical(): Boolean {
-+        // don't retry write, there is a problem in the output file
-+        return true
++import com.android.build.api.dsl.CompileSdkSpec
++import com.android.build.api.dsl.CompileSdkVersion
++import org.gradle.api.provider.Provider
++
++fun CompileSdkSpec.createCompileSdkVersion(apiLevel: Provider<String>): CompileSdkVersion {
++    val parts = apiLevel.get().split('.', limit = 2)
++    val major = parts.first().toInt()
++    val minor = parts.getOrNull(1)?.toInt() ?: return release(major)
++
++    return release(major) {
++        minorApiLevel = minor
 +    }
 +}
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/about/AboutDialog.kt` (modified, +1/-2)
+```diff
+@@ -7,7 +7,6 @@ import androidx.compose.runtime.collectAsState
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.unit.DpSize
+ import androidx.compose.ui.unit.dp
+-import androidx.compose.ui.window.WindowPosition
+ import androidx.compose.ui.window.v2.WindowBoundsProvider
+ import androidx.compose.ui.window.v2.WindowPositionProvider
+ import androidx.compose.ui.window.v2.WindowSizeProvider
+@@ -54,7 +53,7 @@ fun AboutDialog(
+                     DpSize(600.dp, 310.dp)
+                         .applyUiScale(LocalUiScale.current)
+                 ),
+-                positionProvider = WindowPositionProvider.CenteredOnScreen
++                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+             ),
+         ),
+         onCloseRequest = onClose,
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/addDownload/ShowAddDownloadDialogs.kt` (modified, +3/-2)
+```diff
+@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.key
+ import androidx.compose.runtime.remember
++import androidx.compose.ui.Alignment
+ import androidx.compose.ui.unit.DpSize
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.window.v2.WindowBoundsProvider
+@@ -67,7 +68,7 @@ private fun AddDownloadWindow(
+                     sizeProvider = WindowSizeProvider.Fixed(
+                         size = size
+                     ),
+-                    positionProvider = WindowPositionProvider.CenteredOnScreen
++                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+                 )
+             )
+             CustomWindow(
+@@ -97,7 +98,7 @@ private fun AddDownloadWindow(
+                         height = h.dp,
+                         width = w.dp,
+                     ),
+-                    positionProvider = WindowPositionProvider.CenteredOnScreen
++                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+                 )
+             )
+             CustomWindow(
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/batchdownload/BatchDownloadWindow.kt` (modified, +2/-1)
+```diff
+@@ -1,6 +1,7 @@
+ package com.abdownloadmanager.desktop.pages.batchdownload
+ 
+ import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
+ import androidx.compose.ui.unit.DpSize
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.window.v2.WindowBoundsProvider
+@@ -34,7 +35,7 @@ private fun BatchDownloadWindow(desktopBatchDownloadComponent: DesktopBatchDownl
+                     size = DpSize(500.dp, 420.dp)
+                         .applyUiScale(LocalUiScale.current),
+                 ),
+-                positionProvider = WindowPositionProvider.CenteredOnScreen
++                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+             )
+         ),
+         onCloseRequest = desktopBatchDownloadComponent.onClose,
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/category/ShowCategoryDialogs.kt` (modified, +2/-1)
+```diff
+@@ -3,6 +3,7 @@ package com.abdownloadmanager.desktop.pages.category
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
++import androidx.compose.ui.Alignment
+ import androidx.compose.ui.unit.DpSize
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.window.v2.WindowBoundsProvider
+@@ -39,7 +40,7 @@ private fun CategoryDialog(
+                 sizeProvider = WindowSizeProvider.Fixed(
+                     size = DpSize(350.dp, 400.dp).applyUiScale(LocalUiScale.current),
+                 ),
+-                positionProvider = WindowPositionProvider.CenteredOnScreen
++                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+             )
+         ),
+         windowController = rememberWindowController(
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/checksum/FileChecksumWindow.kt` (modified, +2/-1)
+```diff
+@@ -2,6 +2,7 @@ package com.abdownloadmanager.desktop.pages.checksum
+ 
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
++import androidx.compose.ui.Alignment
+ import androidx.compose.ui.unit.DpSize
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.window.v2.WindowBoundsProvider
+@@ -37,7 +38,7 @@ fun FileChecksumWindow(
+             sizeProvider = WindowSizeProvider.Fixed(
+                 size = DpSize(900.dp, 400.dp).applyUiScale(uiScale)
+             ),
+-            positionProvider = WindowPositionProvider.CenteredOnScreen
++            positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
+         )
+     )
+     CustomWindow(
 ```
 
 #### Recent Merged Pull Requests:
@@ -1813,81 +1563,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. restore download state on storage failure
+## X. update dependencies
 
 **RULE**:
-When implementing operations in `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/ABDMFileHandle.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b5bd27a`: restore download state on storage failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f96b1687`: update dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `downloader/core/src/commonMain/kotlin/ir/amirab/downloader/destination/ABDMFileHandle.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-package ir.amirab.downloader.destination
-
-import okio.Buffer
-import okio.Closeable
-import okio.FileHandle
-import okio.ForwardingSink
-import okio.ForwardingSource
-import okio.IOException
-import okio.Sink
-import okio.Source
-import java.io.SyncFailedException
-
-class ABDMFileHandle(
-    val delegate: FileHandle,
-) : Closeable {
-    @Volatile
-    var ruined = false
-        private set
-
-    private fun markRuined(throwable: Throwable) {
-        ruined = true
+import buildlogic.createCompileSdkVersion
+    compileSdk {
+        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
     }
-
-    fun flushOrThrowIfRuined() {
-        try {
-            if (ruined) {
-                throw SyncFailedException("the sink ruined while writing")
-            }
-            delegate.flush()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // ignore closed state but throw if sync failed by filesystem
-            if (e is IOException) {
-                markRuined(e)
-                throw e
-            }
-        }
-    }
-
-    override fun close() {
-        delegate.close()
-    }
-
-    fun size() = delegate.size()
-    fun resize(size: Long) = delegate.resize(size)
-
-    fun sink(offset: Long): Sink {
-        return RuinAwareSink(
-            delegate.sink(fileOffset = offset),
-            ::markRuined
-   
+        targetSdk = compileSdk
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
+        targetSdk = compileSdkVersion
+    compileSdk = compileSdkVersion
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b5bd27a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f96b1687` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6533,10 +6533,10 @@
     "repository": "amir1376/ab-download-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/amir1376/ab-download-manager",
-    "sourceVersion": "1b5bd27a",
+    "sourceVersion": "f96b1687",
     "license": "Apache-2.0",
-    "contentHash": "546f12ebdf5668f7cd0c26701a82101b8a5bd11d1673173fcdf7effee6f689ab",
-    "lastHarvestedAt": "2026-11-30T17:27:08.785Z",
+    "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+    "lastHarvestedAt": "2026-12-04T10:18:45.476Z",
     "learningId": "learn-github-amir1376-ab-download-manager"
   },
   "bitnami-sealed-secrets": {
@@ -12485,8 +12485,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
     "sourceVersion": "hf-meituan-longcat-longcat-2.5",
     "license": "Open-Source",
-    "contentHash": "d4079be86cab5612909f982913617e94ab34a5f46c332407d4049badc27d5ce1",
-    "lastHarvestedAt": "2026-11-29T16:55:11.537Z",
+    "contentHash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
+    "lastHarvestedAt": "2026-12-04T10:18:38.352Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-2-5"
   },
   "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T10:01:20.071Z",
+  "last_updated": "2026-12-04T10:18:45.485Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9876,14 +9876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-amir1376-ab-download-manager",
-      "content_hash": "546f12ebdf5668f7cd0c26701a82101b8a5bd11d1673173fcdf7effee6f689ab",
-      "verified_at": "2026-11-30T17:27:08.794Z",
+      "content_hash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+      "verified_at": "2026-12-04T10:18:45.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:27:08.794Z"
+      "last_updated": "2026-12-04T10:18:45.484Z"
     },
     "bitnami/sealed-secrets": {
       "repository": "bitnami/sealed-secrets",
@@ -18786,14 +18786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "content_hash": "d4079be86cab5612909f982913617e94ab34a5f46c332407d4049badc27d5ce1",
-      "verified_at": "2026-11-29T16:55:11.548Z",
+      "content_hash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
+      "verified_at": "2026-12-04T10:18:38.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:55:11.548Z"
+      "last_updated": "2026-12-04T10:18:38.360Z"
     },
     "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized": {
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",

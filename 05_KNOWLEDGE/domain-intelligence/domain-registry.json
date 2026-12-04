@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T10:01:34.705Z",
+  "last_updated": "2026-12-04T10:18:53.358Z",
   "total_records": 3305,
   "domains": {
     "A": {
@@ -13701,8 +13701,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-research-knowledge-intelligence-meituan-longcat-l.md",
       "repository": "meituan-longcat/LongCat-2.5",
-      "content_hash": "e7f9eee6155477433cd355281793829f3bead3759ba0b33947f2719c5ca8e4b8",
-      "created_at": "2026-11-29T16:55:11.875Z"
+      "content_hash": "0ab1b51fc0a11a21c42d8dfd0c4dea0a1013d5c856eaa48c5eaf1076ddf3100b",
+      "created_at": "2026-12-04T10:18:38.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants",
@@ -13770,8 +13770,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-learnings-research-knowledge-intelligence-hf-meit.md",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
-      "content_hash": "75549ad8cd8d3b20ce51d415f801e50111acf81c147c8163b6e8be39f43a131a",
-      "created_at": "2026-11-29T16:55:35.174Z"
+      "content_hash": "eef3efcd856f3d7cba9f1b463ef203ea2a27f6f96242e9d486affd4eaa31f408",
+      "created_at": "2026-12-04T10:18:50.275Z"
     },
     "DOM-D-0D55DB0B": {
       "record_id": "DOM-D-0D55DB0B",
@@ -18955,8 +18955,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9ff17dcad79a79f664f5f20a753c7f06cabc051e0b6e52b944df03ecf22781a9",
-      "created_at": "2026-12-04T10:01:33.614Z"
+      "content_hash": "29bbf2ac6bd1d09d9e5e2137c34bec7958df460f1ed862c46439ac52eb66075a",
+      "created_at": "2026-12-04T10:18:53.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30861,8 +30861,8 @@
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "repository": "amir1376/ab-download-manager",
-      "content_hash": "96ee0c433e5d27842c864aeadc99fa9523ea524fdf4770148fb58d105c638028",
-      "created_at": "2026-11-30T17:27:09.273Z"
+      "content_hash": "1b20dcc51b5a39cdf9220a4f01da0de58899f61ed8814bec7b7966bf4ef50729",
+      "created_at": "2026-12-04T10:18:46.013Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants",
@@ -30879,8 +30879,8 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-learnings-architecture-intelligence-amir1376-ab-dow.md",
       "repository": "amir1376-ab-download-manager-learnings",
-      "content_hash": "d5566d890e2fc999789fa05a4d160a8d9268a4da1c0d8c95fd8936eb51a4c8bf",
-      "created_at": "2026-11-30T17:27:16.026Z"
+      "content_hash": "8c3d07143bf46ed87d669caea5c002ce681df2a213f7778a3a72dee52383438f",
+      "created_at": "2026-12-04T10:18:51.464Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari",

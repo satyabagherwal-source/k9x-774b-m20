@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T10:01:34.410Z",
+  "last_updated": "2026-12-04T10:18:51.929Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105329,6 +105329,35 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2EC11C-bump-version-number.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-ZPA9",
+      "directive_title": "update dependencies",
+      "source_repo": "amir1376-ab-download-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPA9-update-dependencies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-19F0A5",
+      "directive_title": "update dependencies",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "amir1376-ab-download-manager",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-19F0A5-update-dependencies.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-5C500C",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C500C-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-04"
     }
   ]
