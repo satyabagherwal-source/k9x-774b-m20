@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T15:26:01.733Z",
+  "timestamp": "2026-12-04T23:34:57.131Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-maka-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-maka-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T15:26:01.733Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T23:34:57.131Z`  
 > **Learning ID**: `LEARN-EVO-apache-maka-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-maka-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `9ac2f058`  
+> **Source Version**: `ad3dc67f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T15:25:47.046Z  
+> **Timestamp**: 2026-12-04T23:34:38.359Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:25:47.037Z  
+> **Harvest Timestamp**: 2026-12-04T23:34:38.353Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6031 stars
+- **Stars / Engagement**: 6029 stars
 
 ---
 
@@ -2917,1435 +2917,1715 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `353bc6e8` (2026-12-03)
-**Commit Message**: feat(room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI (#7567)
+### Incident Patch 1: `2908b64d` (2026-12-04)
+**Commit Message**: fix(web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, and macOS wasm32 builds (#7585)
 
-* feat(room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI
+* fix(web,workbench,nsh): resolve freeze, memory leaks, pull backpressure, and adapter contracts
 
-- Stream cross-root attachments bidirectionally (Action::Send and Action::Wake) over the native 64 MiB resource window with SHA-256 verification, MIME sniffing, deterministic dedup, and graceful PublishedEvidence URI fallback.
-- Make cross-root Room wakes first-class: pass root-qualified <room_context> envelopes and default Steer delivery (falling back to Queue on TurnStopped), and settle Room Action::Complete directly onto agent_cross_root_outbox.remote_status for deliveryStates pills instead of posting robot receipt spam.
-- Eliminate outbox head-of-line blocking and 2s polling storms via migration 0074 (target_root, attempts, last_error, remote_status, member_title, root_name), per-root concurrent dispatch, exponential backoff (2s..60s), and DirectoryRouter online broadcast wakeups.
-- Fix cross_root::READ root-qualified URIs and ?through=&before= Room pagination, and add read-only cross_root::LIST plus SessionList rootId/peers discovery (strictly e
+Address the remaining stability, resource-lifecycle, and contract defects across
+the NSH Web stack (#7576-#7582):
 
-**File**: `packages/plugin-sdk/scripts/generate.mjs` (modified, +2/-1)
+- NSH Web runtime (third-party/nsh/crates/nsh-platform-web):
+  - Normalize WASM i32 handle and node IDs with >>> 0 at the values.js ABI
+    boundary (fixing permanent slot leaks once generation >= 2048 passes
+    negative i32 into release()) and regenerate browser/bootstrap.js.
+  - Replace monotonic Vec<Option<...>> + disposed HashSet registries in
+    dom.rs and rows.rs with active HashMaps so released nodes/row lists do
+    not leave permanent tombstones or grow trace scans with historical counts.
+- Web RPC transport (products/maka/web-nsh/src/lib/webRpc.ts, webHost.tsx):
+  - Replace O(N^2) FrameDecoder buffer reallocation with O(N) chunked
+    length-prefixed frame assembly.
+  - Replace the push-to-unbounded-FIFO createPullSubscription bridge with
+    1-to-1 pull-driven openSubscription() that propagates normal finished EOF.
+  - Add openMutation() with real
+
+**File**: `.github/actions/build-distribution-target/action.yml` (modified, +12/-2)
 ```diff
-@@ -20,6 +20,7 @@
- // Schemas and built-in contracts come from the actual Rust application ABI.
- import { execFileSync } from 'node:child_process';
- import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-+import { join } from 'node:path';
- import { fileURLToPath } from 'node:url';
- import { compile } from 'json-schema-to-typescript';
+@@ -90,10 +90,20 @@ runs:
+       with:
+         tool: cargo-zigbuild
  
-@@ -257,7 +258,7 @@ for (const [url, source] of outputs) {
-   const content = execFileSync(
-     process.execPath,
-     [
--      fileURLToPath(new URL('../../../node_modules/@biomejs/biome/bin/biome', import.meta.url)),
-+      join(process.env.MAKA_JS_DEPS || root, 'node_modules/@biomejs/biome/bin/biome'),
-       'format',
-       '--stdin-file-path',
-       fileURLToPath(url),
+-    - name: Select libclang on macOS
++    - name: Select libclang and wasm32 C toolchain on macOS
+       if: runner.os == 'macOS'
+       shell: bash
+-      run: echo "LIBCLANG_PATH=$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib" >> "$GITHUB_ENV"
++      run: |
++        echo "LIBCLANG_PATH=$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib" >> "$GITHUB_ENV"
++        if ! clang --target=wasm32-unknown-unknown -x c -c /dev/null -o /dev/null 2>/dev/null; then
++          LLVM_BIN="$(brew --prefix llvm 2>/dev/null || true)/bin"
++          if [ ! -x "$LLVM_BIN/clang" ]; then
++            HOMEBREW_NO_AUTO_UPDATE=1 brew install llvm
++            LLVM_BIN="$(brew --prefix llvm)/bin"
++          fi
++          echo "CC_wasm32_unknown_unknown=$LLVM_BIN/clang" >> "$GITHUB_ENV"
++          echo "AR_wasm32_unknown_unknown=$LLVM_BIN/llvm-ar" >> "$GITHUB_ENV"
++        fi
+ 
+     - name: Configure Windows build environment
+       if: runner.os == 'Windows'
 ```
 
-**File**: `packages/plugin-sdk/src/contracts.ts` (modified, +459/-1)
+**File**: `.github/actions/ci-setup/action.yml` (modified, +13/-0)
 ```diff
-@@ -10449,6 +10449,12 @@ export const contracts: {
-                           },
-                         ],
-                       },
-+                      attachments: {
-+                        type: 'array',
-+                        items: {
-+                          $ref: '#/$defs/CrossRootAttachment',
-+                        },
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: ['kind', 'input'],
-@@ -10481,6 +10487,25 @@ export const contracts: {
-                           $ref: '#/$defs/AgentPublishedRoomEvidence',
-                         },
-                       },
-+                      contextEnvelope: {
-+                        type: ['string', 'null'],
-+                      },
-+                      delivery: {
-+                        anyOf: [
-+                          {
-+                            $ref: '#/$defs/AgentSendDelivery',
-+                          },
-+                          {
-+                            type: 'null',
-+                          },
-+                        ],
-+                      },
-+                      attachments: {
-+                        type: 'array',
-+                        items: {
-+                          $ref: '#/$defs/CrossRootAttachment',
-+                        },
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: [
-@@ -10516,6 +10541,9 @@ export const contracts: {
-                       status: {
-                         $ref: '#/$defs/CompletionStatus',
-                       },
-+                      error: {
-+                        type: ['string', 'null'],
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: [
-@@ -10957,6 +10985,38 @@ export const contracts: {
-                 additionalProperties: false,
-                 required: ['sessionId', 'turnId', 'runId'],
-               },
-+              CrossRootAttachment: {
-+                description:
-+                  'Metadata manifest for a binary attachment streamed alongside a cross-Root\nSend or Wake call. Only this manifest (never raw bytes) is persisted in the\noutbox and hashed into `request_digest`.',
-+                type: 'object',
-+                properties: {
-+                  key: {
-+                    description: 'Attachment stream key in the Host transport `Attachments` map.',
-+                    type: 'string',
-+                  },
-+                  sourceArtifactId: {
-+                    description:
-+                      'Source Session artifact ID on the originating Root (used when streaming on dispatch).',
-+                    type: 'string',
-+                  },
-+                  name: {
-+                    type: 'string',
-+                  },
-+                  mimeType: {
-+                    type: 'string',
-+                  },
-+                  bytes: {
-+                    type: 'integer',
-+                    format: 'uint64',
-+                    minimum: 0,
-+                  },
-+                  digest: {
-+                    type: 'string',
+@@ -95,6 +95,19 @@ runs:
+       if: runner.os == 'Windows' && inputs.compile == 'true'
+       shell: bash
+       run: echo 'LIBCLANG_PATH=C:\Program Files\LLVM\bin' >> "$GITHUB_ENV"
++    - name: Ensure wasm32-capable clang on macOS
++      if: runner.os == 'macOS' && inputs.compile == 'true'
++      shell: bash
++      run: |
++        if ! clang --target=wasm32-unknown-unknown -x c -c /dev/null -o /dev/null 2>/dev/null; then
++          LLVM_BIN="$(brew --prefix llvm 2>/dev/null || true)/bin"
++          if [ ! -x "$LLVM_BIN/clang" ]; then
++            HOMEBREW_NO_AUTO_UPDATE=1 brew install llvm
++            LLVM_BIN="$(brew --prefix llvm)/bin"
++          fi
++          echo "CC_wasm32_unknown_unknown=$LLVM_BIN/clang" >> "$GITHUB_ENV"
++          echo "AR_wasm32_unknown_unknown=$LLVM_BIN/llvm-ar" >> "$GITHUB_ENV"
++        fi
+     - name: Identify Cargo caches
+       id: keys
+       if: inputs.role != 'replay'
+```
+
+**File**: `plugins/application/quick-library/settings.tsx` (modified, +2/-1)
+```diff
+@@ -17,6 +17,7 @@
+  * under the License.
+  */
+ 
++import { randomUUID } from 'crypto';
+ import { createSettingsDiscard } from '../../../products/maka/workbench/app/settingsDiscard';
+ import type { SettingsPageInput } from '../../../packages/plugin-sdk/src/workbench-views';
+ import { cleanup, computed, signal, Text, type JSX, type Signal } from 'nsh';
+@@ -204,7 +205,7 @@ export function LibrarySettings(props: {
+     const value = current.kind === 'link' ? websiteUrl(current.value) : current.value;
+     if (value === null) return;
+     const item: LibraryItem = {
+-      id: current.id ?? crypto.randomUUID(),
++      id: current.id ?? randomUUID(),
+       kind: current.kind,
+       name: current.name.trim(),
+       value,
+```
+
+**File**: `plugins/application/quick-library/ui.tsx` (modified, +2/-1)
+```diff
+@@ -17,6 +17,7 @@
+  * under the License.
+  */
+ 
++import { randomUUID } from 'crypto';
+ import { Clipboard, computed, openUrl, signal, Storage, type JSX } from 'nsh';
+ import type {
+   UiEmbeddedViewProps,
+@@ -183,7 +184,7 @@ function LibraryTool(props: { input: QuickToolInput; library: Library; kind: Lib
+         action: tr('Create note'),
+         match: 0,
+         run: () => {
+-          const item: LibraryItem = { id: crypto.randomUUID(), kind, name: scoped, value: '' };
++          const item: LibraryItem = { id: randomUUID(), kind, name: scoped, value: '' };
+           library.save([...(library.items() ?? []), item]);
+           edit(item);
+         },
+```
+
+**File**: `plugins/shared/MirrorBrowser.tsx` (modified, +58/-14)
+```diff
+@@ -17,7 +17,18 @@
+  * under the License.
+  */
+ 
+-import { cleanup, effect, keymap, platform, Scroll, signal, Text, View, type JSX } from 'nsh';
++import {
++  cleanup,
++  effect,
++  keymap,
++  platform,
++  Scroll,
++  signal,
++  Text,
++  untracked,
++  View,
++  type JSX,
++} from 'nsh';
+ import { Button, Input } from 'nsh/base';
+ import {
+   formatCompactTime,
+@@ -93,11 +104,23 @@ export function MirrorBrowser(props: {
+   const title = signal('');
+   const failure = signal('');
+   const busy = signal(false);
+-  const scrollMetrics = signal({ offsetY: 0, contentHeight: 0, viewportHeight: 0 });
++  const renderedItemCount = () => (props.session() ? messages().length : sessions().length);
++  const scrollMetrics = signal({
++    offsetY: 0,
++    contentHeight: 0,
++    viewportHeight: 0,
++    measuredItems: -1,
++  });
+   effect(() => {
+     if (searched() || cursor() === null || busy() || failure()) return;
+-    const { offsetY, contentHeight, viewportHeight } = scrollMetrics();
+-    if (viewportHeight > 0 && contentHeight - viewportHeight - offsetY <= 240) {
++    const itemCount = renderedItemCount();
++    const { offsetY, contentHeight, viewportHeight, measuredItems } = scrollMetrics();
++    if (
++      viewportHeight > 0 &&
++      contentHeight > 0 &&
++      measuredItems === itemCount &&
++      contentHeight - viewportHeight - offsetY <= 240
++    ) {
+       void load(true);
+     }
+   });
+@@ -162,7 +185,10 @@ export function MirrorBrowser(props: {
+         failure.set(props.labels().tooLarge);
+         return;
+       }
+-      if (result.reply.kind !== 'ready') return;
++      if (result.reply.kind !== 'ready') {
++        failure.set(props.labels().loadFailed);
++        return;
++      }
+       const append = more && !result.restarted && attempt === 0;
+       if (session) {
+         const value = result.reply.value as MirrorTranscript;
+@@ -555,20 +581,38 @@ export function MirrorBrowser(props: {
+       <Scroll
+         style={{ flex: 1, minHeight: 0 }}
+         onLayout={({ bounds: frame }) =>
+-          scrollMetrics.update((prev) => ({ ...prev, viewportHeight: frame.size.height }))
++          scrollMetrics.update((prev) =>
++            prev.viewportHeight === frame.size.height
++              ? prev
++              : { ...prev, viewportHeight: frame.size.height },
++          )
+         }
+         onScroll={(event) => {
+-          scrollMetrics.set({
+-            offsetY: event.offset.y,
+-            contentHeight: event.contentSize.height,
+-            viewportHeight: event.size.height,
+-          });
++          const measuredItems = untracked(renderedItemCount);
++          scrollMetrics.update((prev) =>
++            prev.offsetY === event.offset.y &&
++            prev.contentHeight === event.contentSize.height &&
++            prev.viewportHeight === event.size.height &&
++            prev.measuredItems === measuredItems
++              ? prev
++              : {
++                  offsetY: event.offset.y,
++                  contentHeight: event.contentSize.height,
++                  viewportHeight: event.size.height,
++                  measuredItems,
++                },
++          );
+         }}
+       >
+         <View
+-          onLayout={({ bounds: frame }) =>
+-            scrollMetrics.update((prev) => ({ ...prev, contentHeight: frame.size.height }))
+-          }
++          onLayout={({ bounds: frame }) => {
++            const measuredItems = untracked(renderedItemCount);
++            scrollMetrics.update((prev) =>
++              prev.contentHeight === frame.size.height && prev.measuredItems === measuredItems
++                ? prev
++                : { ...prev, contentHeight: frame.size.height, measuredItems },
++            );
++          }}
+         >
+           <If
+             when={props.session()}
+```
+
+**File**: `products/maka/web-nsh/App.tsx` (modified, +197/-146)
+```diff
+@@ -192,12 +192,18 @@ export default function App() {
+   };
+ 
+   const handleSignOut = () => {
+-    void webHostRuntime.signOut().then(() => {
+-      if (!alive) return;
+-      authError.set('');
+-      surface.set('chat');
+-      void replaceBrowserHash('');
+-    });
++    void webHostRuntime
++      .signOut()
++      .then(() => {
++        if (!alive) return;
++        authError.set('');
++        surface.set('chat');
++        void replaceBrowserHash('');
++      })
++      .catch((cause) => {
++        if (!alive) return;
++        authError.set(cause instanceof Error ? cause.message : String(cause));
++      });
+   };
+ 
+   const consoleSections = (): {
+@@ -263,186 +269,231 @@ export default function App() {
+             />
+           }
+         >
+-          {/* Chat mode: 100% native Maka Workbench with zero extra outer top or bottom bars. */}
+-          <If
+-            when={surface() === 'chat'}
+-            else={
+-              /* Server Console: mirrors ModelSettings.tsx inverted-L two-column shell. */
++          <View style={{ flex: 1, minHeight: 0 }}>
++            <If when={authError().length > 0}>
+               <View
+                 style={{
+-                  flex: 1,
+-                  minHeight: 0,
+-                  flexDirection: isCompact() ? 'column' : 'row',
+-                  backgroundColor: C.chrome,
++                  flexShrink: 0,
++                  flexDirection: 'row',
++                  alignItems: 'center',
++                  justifyContent: 'space-between',
++                  gap: 12,
++                  paddingHorizontal: 14,
++                  paddingVertical: 8,
++                  backgroundColor: C.surface,
++                  borderBottomWidth: lineWidth(),
++                  borderBottomColor: C.line,
+                 }}
+               >
+-                <If
+-                  when={!isCompact()}
+-                  else={
+-                    <View
+-                      style={{
+-                        flexShrink: 0,
+-                        backgroundColor: C.chrome,
+-                        paddingHorizontal: 12,
+-                        paddingTop: 8,
+-                        paddingBottom: 8,
+-                        gap: 8,
+-                      }}
+-                    >
++                <Text style={{ flex: 1, fontSize: fontSizes.caption, color: C.danger }}>
++                  {authError()}
++                </Text>
++                <Button
++                  accessibilityLabel={tr('Dismiss')}
++                  onPress={() => authError.set('')}
++                  style={{
++                    height: 24,
++                    paddingHorizontal: 8,
++                    borderRadius: radius(6),
++                    alignItems: 'center',
++                    justifyContent: 'center',
++                  }}
++                  hoverStyle={{ backgroundColor: stateLayer('quiet') }}
++                  focusStyle={quietFocusStyle()}
++                >
++                  <Text style={{ fontSize: fontSizes.caption, color: C.secondary }}>
++                    {tr('Dismiss')}
++                  </Text>
++                </Button>
++              </View>
++            </If>
++            {/* Chat mode: 100% native Maka Workbench with zero extra outer top or bottom bars. */}
++            <If
++              when={surface() === 'chat'}
++              else={
++                /* Server Console: mirrors ModelSettings.tsx inverted-L two-column shell. */
++                <View
++                  style={{
++                    flex: 1,
++                    minHeight: 0,
++                    flexDirection: isCompact() ? 'column' : 'row',
++                    backgroundColor: C.chrome,
++                  }}
++                >
++                  <If
++                    when={!isCompact()}
++                    else={
+                       <View
+                         style={{
+-                          flexDirection: 'row',
+-                          alignItems: 'center',
+-                          justifyContent: 'space-between',
++                          flexShrink: 0,
++                          backgroundColor: C.chrome,
++                          paddingHorizontal: 12,
++                          paddingTop: 8,
++                          paddingBottom: 8,
+                           gap: 8,
+                         }}
+                       >
+-                        <Button
+-                          accessibilityLabel={tr('Back to app')}
+-                          onPress={() => navigate('chat')}
++                        <View
+                           style={{
+-                            height: 32,
+-                            paddingHorizontal: 8,
+-                            borderRadius: radius(8),
+                             flexDirection: 'row',
+                             alignItems: 'center',
+-                            gap: 6,
++                            justifyContent: 'space-between',
++                            gap: 8,
+                           }}
+-                         
+```
+
+**File**: `products/maka/web-nsh/host.js` (modified, +5/-42)
+```diff
+@@ -26,17 +26,7 @@ function bytesToBase64(bytes) {
+   return btoa(binary);
+ }
+ 
+-function base64ToBytes(b64) {
+-  const binary = atob(b64);
+-  const bytes = new Uint8Array(binary.length);
+-  for (let i = 0; i < binary.length; i += 1) {
+-    bytes[i] = binary.charCodeAt(i);
+-  }
+-  return bytes;
+-}
+-
+ export async function createHost(player) {
+-  const blobUrls = new Set();
+   const onHashChange = () => {
+     player.hostEvent('hashChanged', { hash: location.hash || '' });
+   };
+@@ -99,29 +89,17 @@ export async function createHost(player) {
+         }
+         case 'storageGet': {
+           const store = args?.session ? sessionStorage : localStorage;
+-          try {
+-            return store.getItem(String(args?.key || ''));
+-          } catch {
+-            return null;
+-          }
++          return store.getItem(String(args?.key || ''));
+         }
+         case 'storageSet': {
+           const store = args?.session ? sessionStorage : localStorage;
+-          try {
+-            store.setItem(String(args?.key || ''), String(args?.value ?? ''));
+-            return true;
+-          } catch {
+-            return false;
+-          }
++          store.setItem(String(args?.key || ''), String(args?.value ?? ''));
++          return true;
+         }
+         case 'storageRemove': {
+           const store = args?.session ? sessionStorage : localStorage;
+-          try {
+-            store.removeItem(String(args?.key || ''));
+-            return true;
+-          } catch {
+-            return false;
+-          }
++          store.removeItem(String(args?.key || ''));
++          return true;
+         }
+         case 'copyText': {
+           const text = String(args?.text ?? '');
+@@ -156,19 +134,6 @@ export async function createHost(player) {
+           }
+           return true;
+         }
+-        case 'createBlobUrl': {
+-          const bytes = base64ToBytes(String(args?.dataBase64 || ''));
+-          const url = URL.createObjectURL(
+-            new Blob([bytes], { type: String(args?.mimeType || 'application/octet-stream') }),
+-          );
+-          blobUrls.add(url);
+-          return url;
+-        }
+-        case 'revokeBlobUrl': {
+-          const url = String(args?.url || '');
+-          if (blobUrls.delete(url)) URL.revokeObjectURL(url);
+-          return true;
+-        }
+         default:
+           throw new Error(`unknown web host method: ${name}`);
+       }
+@@ -178,8 +143,6 @@ export async function createHost(player) {
+       window.removeEventListener('hashchange', onHashChange);
+       window.removeEventListener('online', onOnline);
+       document.removeEventListener('visibilitychange', onVisibility);
+-      for (const url of blobUrls) URL.revokeObjectURL(url);
+-      blobUrls.clear();
+     },
+   };
+ }
+```
+
+**File**: `products/maka/web-nsh/nsh.json` (modified, +1/-3)
+```diff
+@@ -18,9 +18,7 @@
+       "systemLocale",
+       "hashGet",
+       "hashSet",
+-      "hashReplace",
+-      "createBlobUrl",
+-      "revokeBlobUrl"
++      "hashReplace"
+     ]
+   },
+   "resolve": {
+```
+
+---
+
+### Incident Patch 2: `83e092ae` (2026-12-04)
+**Commit Message**: fix(web): fix file tree pathLabel, ComposerInput / and @ completion + paste, Markdown editor, Mermaid, and LiveImage (#7589)
+
+* fix(web): fix workspace pathLabel, ComposerInput completion/paste, Markdown preview, Mermaid, and LiveImage
+
+1. Workspace file tree & path decoding (contentDigest.ts, webHost.tsx): decode Host WorkspacePath ({ bytesBase64 }) into UTF-8 display strings with control-character sanitization matching Desktop files::path_label, fixing the "e.trim is not a function" and "Cannot read properties of undefined (reading 'items')" crashes when opening workspace files or project file browser.
+2. Web ComposerInput completion, replacement, auto-grow & clipboard/drop intake (webComponents.tsx, sessionOperations.ts, composerPaste.ts, SkillInput.tsx, Composer.tsx):
+   - Implement real caretBounds() via Input onCaretMove + measure() so "/" slash commands and "@" file/session completions open properly on Web.
+   - Align replaceRange(request) with Desktop's ComposerReplacement contract ({ start, end, text, expectedText, expectedSelection } => Promise<boolean>), keep status() live, sync controlled value updates, and compute multiline contentHeight().
+   - Wire Input onPaste, Web
+
+**File**: `packages/plugin-sdk/src/composer-view.ts` (modified, +1/-0)
+```diff
+@@ -120,6 +120,7 @@ export interface ComposerAttachmentTarget {
+ export interface ComposerPaste {
+   uris: string[];
+   files: { name: string; mime: string; data: Uint8Array }[];
++  tooLarge?: { name: string }[];
+ }
+ 
+ /**
+```
+
+**File**: `plugins/agent/composer/ui/Composer.tsx` (modified, +10/-1)
+```diff
+@@ -849,7 +849,16 @@ export function Composer(props: ComposerViewInput<JSX.Element>) {
+                 : null;
+               if (local && paste) {
+                 paste.bindClipboard();
+-                const drop = (event: { uris: string[] }) => paste.drop(local, event);
++                const drop = (event: {
++                  uris: string[];
++                  files?: {
++                    file: File | null;
++                    name: string;
++                    type: string;
++                    size: number;
++                    status?: string;
++                  }[];
++                }) => paste.drop(local, event);
+                 pendingDrop = drop;
+                 cleanup(() => {
+                   if (pendingDrop === drop) pendingDrop = null;
+```
+
+**File**: `products/maka/web-nsh/src/lib/contentDigest.ts` (modified, +61/-0)
+```diff
+@@ -41,3 +41,64 @@ export function bytesToBase64(bytes: Uint8Array): string {
+   }
+   return binary ? btoa(binary) : '';
+ }
++
++const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F-\u009F]/g;
++
++/**
++ * Decode a Host WorkspacePath (`{ bytesBase64 }`) into a display string,
++ * matching Desktop's `bindings/files.rs::path_label`.
++ */
++export function decodeWorkspacePathLabel(path: unknown): string {
++  if (typeof path === 'string') {
++    return path.replace(CONTROL_CHARS_RE, '\uFFFD');
++  }
++  if (!path || typeof path !== 'object' || !('bytesBase64' in path)) {
++    throw new Error('Invalid workspace path');
++  }
++  const encoded = (path as { bytesBase64?: unknown }).bytesBase64;
++  if (typeof encoded !== 'string') {
++    throw new Error('Invalid workspace path');
++  }
++  let bytes: Uint8Array;
++  try {
++    bytes = base64ToBytes(encoded);
++  } catch {
++    throw new Error('Invalid workspace path');
++  }
++  return new TextDecoder('utf-8', { fatal: false })
++    .decode(bytes)
++    .replace(CONTROL_CHARS_RE, '\uFFFD');
++}
++
++export function svgToDataUri(svg: string): string {
++  const bytes = new TextEncoder().encode(svg);
++  return `data:image/svg+xml;base64,${bytesToBase64(bytes)}`;
++}
++
++/**
++ * Restore the original line-ending convention (`\r\n` / `\r` / `\n`) after a browser
++ * `<textarea>` normalizes line breaks to `\n`, matching `CurrentFile.tsx::sourceLineEndings`.
++ */
++export function preserveLineEndings(previous: string, edited: string): string {
++  if (!previous.includes('\r')) return edited;
++  const endings = previous.match(/\r\n|[\r\n]/g);
++  if (!endings) return edited;
++  const before = previous.split(/\r\n|[\r\n]/);
++  const after = edited.split('\n');
++  let tail = 0;
++  while (
++    tail < Math.min(before.length, after.length) &&
++    before[before.length - 1 - tail] === after[after.length - 1 - tail]
++  ) {
++    tail += 1;
++  }
++  const delta = after.length - before.length;
++  const changedEnd = after.length - tail;
++  return after
++    .map((line, i) => {
++      if (i === after.length - 1) return line;
++      const old = i >= changedEnd - 1 ? i - delta : i;
++      return line + (endings[old] ?? endings[Math.max(0, changedEnd - delta - 1)] ?? endings[0]);
++    })
++    .join('');
++}
+```
+
+**File**: `products/maka/web-nsh/src/lib/sessionOperations.ts` (modified, +270/-58)
+```diff
+@@ -17,7 +17,7 @@
+  * under the License.
+  */
+ 
+-import { base64ToBytes, contentDigest } from './contentDigest.ts';
++import { base64ToBytes, bytesToBase64, contentDigest } from './contentDigest.ts';
+ import {
+   HostMutationRejectedError,
+   HostOfflineError,
+@@ -88,6 +88,135 @@ export type UploadStatusCallback = (status: {
+   error?: string;
+ }) => void;
+ 
++export type ByteUploadFile = {
++  name: string;
++  mime?: string;
++  bytes: Uint8Array;
++};
++
++type DeferredByteUploadFile = {
++  name: string;
++  mime?: string;
++  readBytes(): Uint8Array;
++};
++
++export interface WebStagedFile {
++  readonly id: string;
++  metadata(): { name: string; bytes: number };
++  imageUri(): string | null;
++  dispose(): void;
++  /** Snapshot payload for beginStagedUpload (read synchronously before dispose). */
++  snapshot(): ByteUploadFile | null;
++}
++
++export type WebIntakeInput =
++  | { kind: 'clipboard' }
++  | {
++      kind: 'paste';
++      uris: string[];
++      files: { name: string; mime: string; data: Uint8Array }[];
++      tooLarge?: { name: string }[];
++    }
++  | { kind: 'files'; paths: string[] };
++
++const MAX_STAGED_PREVIEW_BYTES = 20 * 1024 * 1024;
++
++export function stageWebIntake(
++  input: WebIntakeInput | null | undefined,
++): { kind: 'text'; text: string } | { kind: 'files'; files: WebStagedFile[] } {
++  if (!input || input.kind !== 'paste') {
++    return { kind: 'text', text: '' };
++  }
++  if (input.files.length > 0) {
++    const files: WebStagedFile[] = input.files.map((entry) => {
++      const id = randomUuid();
++      const name = entry.name || 'attachment';
++      const mime = entry.mime || 'application/octet-stream';
++      let bytes: Uint8Array | null =
++        entry.data instanceof Uint8Array ? new Uint8Array(entry.data) : new Uint8Array(entry.data);
++      const size = bytes.byteLength;
++      let cachedPreview: string | null | undefined;
++      return {
++        id,
++        metadata: () => ({ name, bytes: size }),
++        imageUri: () => {
++          if (cachedPreview !== undefined) return cachedPreview;
++          if (!bytes || !mime.startsWith('image/') || bytes.byteLength > MAX_STAGED_PREVIEW_BYTES) {
++            cachedPreview = null;
++            return null;
++          }
++          cachedPreview = `data:${mime};base64,${bytesToBase64(bytes)}`;
++          return cachedPreview;
++        },
++        snapshot: () => (bytes ? { name, mime, bytes } : null),
++        dispose: () => {
++          bytes = null;
++          cachedPreview = null;
++        },
++      };
++    });
++    return { kind: 'files', files };
++  }
++  if (input.uris.length > 0) {
++    return { kind: 'text', text: input.uris.join('\n') };
++  }
++  return { kind: 'text', text: '' };
++}
++
++export type UploadIntakeStream = {
++  next(): Promise<unknown>;
++  close(): void;
++};
++
++function createAsyncQueueStream(): {
++  stream: UploadIntakeStream;
++  push(value: unknown): void;
++  finish(): void;
++  closed(): boolean;
++} {
++  const queue: unknown[] = [];
++  let done = false;
++  let waiter: ((value: unknown) => void) | null = null;
++  const deliver = (value: unknown) => {
++    if (waiter) {
++      const resolve = waiter;
++      waiter = null;
++      resolve(value);
++    } else {
++      queue.push(value);
++    }
++  };
++  return {
++    stream: {
++      next() {
++        if (queue.length > 0) return Promise.resolve(queue.shift()!);
++        if (done) return Promise.resolve(null);
++        return new Promise((resolve) => {
++          waiter = resolve;
++        });
++      },
++      close() {
++        if (done) return;
++        done = true;
++        if (waiter) {
++          const resolve = waiter;
++          waiter = null;
++          resolve(null);
++        }
++      },
++    },
++    push(value: unknown) {
++      if (!done) deliver(value);
++    },
++    finish() {
++      if (done) return;
++      done = true;
++      deliver(null);
++    },
++    closed: () => done,
++  };
++}
++
+ export type SessionRpcAdapter = {
+   query?<T = unknown>(endpoint: string, method: string, input: unknown): Promise<T>;
+   mutateWithReceipt(
+@@ -459,6 +588,86 @@ export class SessionOperationStore {
+       }
+     };
+ 
++    const uploadByteFiles = async (
++      files: DeferredByteUploadFile[],
++      onStatus?: UploadStatusCallback,
++    ): Promise<MutationOperationReply[]> => {
++      assertLiveScope();
++      let map = state.uploads.get(skey);
++      if (!map) {
++        map = new Map();
++        state.uploads.set(skey, map);
++      }
++      const results: MutationOperationReply[] = [];
++      let firstError: unknown = null;
++      for (const file of files) {
++        assertLiveScope();
++        const opId = randomUuid();
++        let bytes: Uint8Array;
++        try {
++          bytes = file.readBytes();
++        } catch (cause) {
++          const msg = cause instanceof Error ? cause.message : String(cause);
++          onStatus?.({ kind: 'failed', operationId: opId, name: file.name, error: msg });
++          if (firstError === null) firstError = cause;
++          continue;
++      
+```
+
+**File**: `products/maka/web-nsh/src/webComponents.tsx` (modified, +329/-76)
+```diff
+@@ -18,25 +18,48 @@
+  */
+ 
+ import {
++  effect,
++  Image,
++  keymap,
+   Scroll,
+   signal,
+   Text,
+   View,
++  type Bounds,
++  type ImageStyle,
+   type InputRef,
++  type JSX,
+   type StyleProp,
+   type TextStyle,
+   type ViewRef,
+   type ViewStyle,
+ } from 'nsh';
+ import { Button, Input } from 'nsh/base';
++import { preserveLineEndings } from './lib/contentDigest';
+ import { randomUuid } from './lib/webRpc';
+ import { pickBrowserFiles, type PickedBrowserFile } from './webBridge';
+ 
++const MAX_COMPOSER_HEIGHT = 176;
++
+ export type ComposerInputState = {
+-  value: string;
+-  selection: { start: number; end: number };
+-  composing: boolean;
+-  count: number;
++  readonly value: string;
++  readonly selection: { start: number; end: number };
++  readonly composing: boolean;
++  readonly count: number;
++};
++
++export type ComposerReplacement = {
++  start: number;
++  end: number;
++  text: string;
++  expectedText: string;
++  expectedSelection: { start: number; end: number };
++};
++
++export type ComposerPastePayload = {
++  uris: string[];
++  files: { name: string; mime: string; data: Uint8Array }[];
++  tooLarge?: { name: string }[];
+ };
+ 
+ export type ComposerInputRef = {
+@@ -45,10 +68,10 @@ export type ComposerInputRef = {
+   blur(): void;
+   status(): Promise<ComposerInputState>;
+   setSelection(start: number, end?: number): void;
+-  replaceRange(start: number, end: number, text: string): void;
++  replaceRange(request: ComposerReplacement): Promise<boolean>;
+   insertText(text: string): void;
+   contentHeight(): Promise<number | null>;
+-  caretBounds(): Promise<{ x: number; y: number; width: number; height: number } | null>;
++  caretBounds(): Promise<Bounds | null>;
+ };
+ 
+ export type ComposerInputProps = {
+@@ -80,7 +103,7 @@ export type ComposerInputProps = {
+   onCompositionChange?(event: { composing: boolean }): void;
+   onSubmit?(event: { text: string }): void;
+   onKey?(event: { key: string }): void;
+-  onPasteFiles?(event: unknown): void;
++  onPasteFiles?(event: ComposerPastePayload): void;
+   onFocus?(): void;
+   onBlur?(): void;
+ };
+@@ -89,54 +112,146 @@ export function ComposerInput(props: ComposerInputProps) {
+   let inputRef: InputRef | undefined;
+   let containerRef: ViewRef | undefined;
+   let count = props.valueCount ?? 0;
+-  let selection = { start: props.value.length, end: props.value.length };
+   let currentValue = props.value;
++  let selection = { start: props.value.length, end: props.value.length };
+   let composing = false;
+-  let measuredHeight = 24;
++  let measuredContentHeight = 0;
++  let lastLocalCaret: Bounds | null = null;
++  let lastPageCaret: Bounds | null = null;
++  const focused = signal(false);
+ 
+-  const publishRef = () => {
+-    const handle: ComposerInputRef = {
+-      get node() {
+-        return inputRef ?? containerRef;
+-      },
+-      focus() {
+-        inputRef?.focus();
+-      },
+-      blur() {
+-        inputRef?.blur();
+-      },
+-      async status() {
+-        return { value: currentValue, selection: { ...selection }, composing, count };
+-      },
+-      setSelection(start: number, end?: number) {
+-        const s = Math.max(0, Math.min(start, currentValue.length));
+-        const e = Math.max(0, Math.min(end ?? s, currentValue.length));
+-        selection = { start: s, end: e };
+-        inputRef?.setSelection(s, e);
+-        props.onSelectionChange?.({ ...selection });
+-      },
+-      replaceRange(start: number, end: number, text: string) {
+-        const s = Math.max(0, Math.min(start, currentValue.length));
+-        const e = Math.max(s, Math.min(end, currentValue.length));
+-        const next = currentValue.slice(0, s) + text + currentValue.slice(e);
+-        currentValue = next;
+-        count += 1;
+-        const caret = s + text.length;
+-        selection = { start: caret, end: caret };
+-        props.onChange?.({ value: next, count });
+-        inputRef?.setSelection(caret, caret);
+-        props.onSelectionChange?.({ ...selection });
+-      },
+-      insertText(text: string) {
+-        handle.replaceRange(selection.start, selection.end, text);
+-      },
+-      async contentHeight() {
+-        return measuredHeight;
+-      },
+-      async caretBounds() {
+-        return null;
+-      },
++  const lineHeight = () => props.styles?.root?.lineHeight ?? 20;
++
++  // Keep internal shadow in sync when the parent resets or restores the controlled draft.
++  effect(() => {
++    const next = props.value;
++    if (next !== currentValue) {
++      currentValue = next;
++      const len = next.length;
++      if (selection.start > len || selection.end > len) {
++        selection = { start: len, end: len };
++      }
++    }
++  });
++
++  // Web Input.onKeyPress only emits printable chars, Backspace, Enter, and Escape — never arrow
++  // keys. Bind navigation captureKeys (up/down) via keymap ONLY while this input holds focus so
++  // completion menus can be navigated by keyboard without hijacking arrow keys elsewhere.
++  effect(() => {
++    const keys = (props.captureKeys ?? [])
++      .ma
+```
+
+**File**: `products/maka/web-nsh/src/webHost.tsx` (modified, +16/-5)
+```diff
+@@ -25,9 +25,19 @@ import {
+   type ServerHostEntry,
+   type WhoAmI,
+ } from './lib/api';
+-import { base64ToBytes, bytesToBase64, contentDigest } from './lib/contentDigest';
++import {
++  base64ToBytes,
++  bytesToBase64,
++  contentDigest,
++  decodeWorkspacePathLabel,
++  svgToDataUri,
++} from './lib/contentDigest';
+ import { collectCapturedFile } from './lib/fileCapture';
+-import { SessionOperationStore } from './lib/sessionOperations';
++import {
++  SessionOperationStore,
++  stageWebIntake,
++  type WebIntakeInput,
++} from './lib/sessionOperations';
+ import {
+   HostMutationRejectedError,
+   HostOfflineError,
+@@ -970,8 +980,9 @@ class WebHostRuntime {
+       },
+       markdownLink: parseMarkdownLink,
+       openBrowser: (url: string) => openBrowserUrl(url),
+-      diagramImage: async () => null,
+-      pathLabel: (p: string) => p,
++      loadDiagramSvg: () => import('../../workbench/app/mermaid'),
++      diagramImage: async (svg: string) => svgToDataUri(svg),
++      pathLabel: (path: unknown) => decodeWorkspacePathLabel(path),
+       recentModel: async () => this.recentModelCache,
+       setRecentModel: async (value: unknown) => {
+         this.recentModelCache = value;
+@@ -1223,7 +1234,7 @@ class WebHostRuntime {
+       joinMakaServer: async () => null,
+       leaveMakaServer: async () => null,
+       normalizeRemoteRelayUrl: (url: string) => url,
+-      stageIntake: async () => null,
++      stageIntake: async (input: WebIntakeInput) => stageWebIntake(input),
+       uploadBrowserFiles: async (sessionId: string, files: PickedBrowserFile[]) => {
+         const id = resolveRoot();
+         const uploaded = [];
+```
+
+**File**: `products/maka/web-nsh/tests/web-foundation.test.mjs` (modified, +350/-3)
+```diff
+@@ -19,9 +19,16 @@
+ 
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+-import { base64ToBytes, bytesToBase64, contentDigest } from '../src/lib/contentDigest.ts';
++import {
++  base64ToBytes,
++  bytesToBase64,
++  contentDigest,
++  decodeWorkspacePathLabel,
++  preserveLineEndings,
++  svgToDataUri,
++} from '../src/lib/contentDigest.ts';
+ import { collectCapturedFile } from '../src/lib/fileCapture.ts';
+-import { SessionOperationStore } from '../src/lib/sessionOperations.ts';
++import { SessionOperationStore, stageWebIntake } from '../src/lib/sessionOperations.ts';
+ import {
+   encodeFrame,
+   FrameDecoder,
+@@ -134,7 +141,13 @@ class MockWebSocket {
+     this.sent.push(bytes);
+     if (bytes.byteLength >= 4) {
+       const len = new DataView(bytes.buffer, bytes.byteOffset, 4).getUint32(0, false);
+-      const msg = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + len)));
++      const body = bytes.subarray(4, 4 + len);
++      let msg;
++      try {
++        msg = JSON.parse(new TextDecoder().decode(body));
++      } catch {
++        msg = { kind: 'binary_resource', bytes: body };
++      }
+       this.handler(msg, this);
+     }
+   }
+@@ -1382,3 +1395,337 @@ test('pre-ready aborted throws HostMutationRejectedError, query rejects on clean
+   );
+   client.close();
+ });
++
++test('decodeWorkspacePathLabel decodes UTF-8 base64 WorkspacePath, sanitizes control chars, and rejects invalid inputs', () => {
++  const encode = (s) => bytesToBase64(new TextEncoder().encode(s));
++  assert.equal(
++    decodeWorkspacePathLabel({ bytesBase64: encode('src/文档/README.md') }),
++    'src/文档/README.md',
++  );
++  assert.equal(decodeWorkspacePathLabel({ bytesBase64: encode('a\nb\u0000c') }), 'a\uFFFDb\uFFFDc');
++  assert.equal(decodeWorkspacePathLabel('plain/path.ts'), 'plain/path.ts');
++  assert.throws(() => decodeWorkspacePathLabel(null), /Invalid workspace path/);
++  assert.throws(() => decodeWorkspacePathLabel({}), /Invalid workspace path/);
++  assert.throws(
++    () => decodeWorkspacePathLabel({ bytesBase64: '!!!not-base64!!!' }),
++    /Invalid workspace path/,
++  );
++});
++
++test('svgToDataUri encodes UTF-8 SVG into a data URI', () => {
++  const svg = '<svg xmlns="http://www.w3.org/2000/svg"><text>图表</text></svg>';
++  const uri = svgToDataUri(svg);
++  assert.ok(uri.startsWith('data:image/svg+xml;base64,'));
++  const decoded = new TextDecoder().decode(
++    base64ToBytes(uri.slice('data:image/svg+xml;base64,'.length)),
++  );
++  assert.equal(decoded, svg);
++});
++
++test('beginIntake and stageWebIntake/beginStagedUpload upload pasted images and survive immediate dispose', async () => {
++  const uploads = [];
++  const store = new SessionOperationStore();
++  const scope = store.createSessionScope({
++    authScope: 'user-a',
++    authEpoch: 1,
++    rootId: 'root-1',
++    sessionId: 'sess-paste',
++    getRpc: async () => ({
++      async mutateWithReceipt(endpoint, method, input, options) {
++        uploads.push({ endpoint, method, input, bytes: options?.binaryAttachments?.file });
++        return {
++          reference: { op: options?.requestId },
++          receipt: {
++            kind: 'recorded',
++            outcome: {
++              kind: 'returned',
++              result: {
++                kind: 'success',
++                value: {
++                  kind: 'uploaded',
++                  attachment: {
++                    id: 'att-1',
++                    sessionId: 'sess-paste',
++                    name: input.name,
++                    mimeType: 'image/png',
++                    bytes: input.bytes,
 +                  },
 +                },
-+                additionalProperties: false,
-+                required: ['key', 'sourceArtifactId', 'name', 'mimeType', 'bytes', 'digest'],
 +              },
-               AgentRoomAuthor: {
-                 oneOf: [
-                   {
-@@ -11069,7 +11129,15 @@ export const contracts: {
-             $schema: 'https://json-schema.org/draft/2020-12/schema',
-             title: 'AnyValue',
-           },
--          resources: {},
-+          resources: {
-+            attachments: {
-+              type: {
-+                name: 'maka.bytes',
-+                version: 1,
-+              },
-+              optional: true,
 +            },
++            cleanup: { kind: 'confirmed' },
 +          },
-         },
-         diagnostics: {
-           mode: 'query',
-@@ -18984,6 +19052,9 @@ export const contracts: {
-                   rootId: {
-                     type: ['string', 'null'],
-                   },
-+                  rootName: {
-+                    type: ['string', 'null'],
-+                  },
-                   sessionId: {
-                     type: 'string',
-                   },
-@@ -27588,6 +27659,347 @@ export const contracts: {
-           },
-           resources: {},
-         },
-+        listRootSessions: {
-+          mode: 'query',
-+          input: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentSessionListInput',
-+            type: 'object',
-+            properties: {
-+              rootId: {
-+                description:
-+                  'Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.',
-+                type: ['string', 'null'],
-+              },
-+              kind: {
-+                anyOf: [
-+                  {
-+                    $ref: '#/$defs/AgentSessionKind'
-```
-
-**File**: `packages/plugin-sdk/src/generated/methods.ts` (modified, +151/-0)
-```diff
-@@ -419,6 +419,7 @@ export type AgentDeliverRootOperationInput_Action =
-       kind: 'send';
-       input: AgentDeliverRootOperationInput_AgentSessionSendInput;
-       caller?: AgentDeliverRootOperationInput_ExecutionIdentity | null;
-+      attachments?: AgentDeliverRootOperationInput_CrossRootAttachment[];
-     }
-   | {
-       kind: 'wake';
-@@ -428,6 +429,9 @@ export type AgentDeliverRootOperationInput_Action =
-       author: AgentDeliverRootOperationInput_AgentRoomAuthor;
-       message: string;
-       evidence: AgentDeliverRootOperationInput_AgentPublishedRoomEvidence[];
-+      contextEnvelope?: string | null;
-+      delivery?: AgentDeliverRootOperationInput_AgentSendDelivery | null;
-+      attachments?: AgentDeliverRootOperationInput_CrossRootAttachment[];
-     }
-   | {
-       kind: 'complete';
-@@ -436,6 +440,7 @@ export type AgentDeliverRootOperationInput_Action =
-       workerSessionId: string;
-       messageId: string;
-       status: AgentDeliverRootOperationInput_CompletionStatus;
-+      error?: string | null;
-     };
- export type AgentDeliverRootOperationInput_AgentSessionKind = 'agent' | 'room';
- export type AgentDeliverRootOperationInput_AgentSessionWorkspaceTarget =
-@@ -790,6 +795,48 @@ export type AgentHostPermissionsOutput_HostPermissionState =
-   | 'missing'
-   | 'effective'
-   | 'pendingHost';
-+export type AgentListRootSessionsInput_AgentSessionKind = 'agent' | 'room';
-+export type AgentListRootSessionsInput_AgentSessionToolScope = ('all' | 'archived') | 'children';
-+export type AgentListRootSessionsInput_AgentSessionActivity = 'idle' | 'working' | 'waiting';
-+export type AgentListRootSessionsOutput_AgentSessionKind = 'agent' | 'room';
-+export type AgentListRootSessionsOutput_AgentSessionActivity = 'idle' | 'working' | 'waiting';
-+/**
-+ * The next turn's choice, independent of an already admitted execution.
-+ * Model revisions are resolved afresh; preferences never grant execution authority.
-+ */
-+export type AgentListRootSessionsOutput_AgentBackendPreference =
-+  | {
-+      kind: 'model';
-+      connectionId: string;
-+      modelId: string;
-+      serviceTier?: string | null;
-+      thinkingLevel?: AgentListRootSessionsOutput_ThinkingLevel | null;
-+    }
-+  | {
-+      kind: 'executor';
-+      selection: AgentListRootSessionsOutput_AgentExecutorSelection;
-+    };
-+export type AgentListRootSessionsOutput_ThinkingLevel =
-+  | 'off'
-+  | 'minimal'
-+  | 'low'
-+  | 'medium'
-+  | 'high'
-+  | 'xhigh'
-+  | 'max'
-+  | 'ultra';
-+/**
-+ * Runtime-native effort, not a Host model's closed reasoning enum.
-+ */
-+export type AgentListRootSessionsOutput_ExecutorEffort = string;
-+/**
-+ * Session sandbox policy. Full access disables isolation and permits Computer Use
-+ * without additional application, browser or audio consent.
-+ */
-+export type AgentListRootSessionsOutput_AgentWorkspaceAccess =
-+  | 'read_only'
-+  | 'workspace_write'
-+  | 'danger_full_access';
- export type AgentLoadHistoryCheckpointOutput_AgentCheckpointLoadState =
-   | {
-       kind: 'preparing';
-@@ -1563,6 +1610,8 @@ export type AgentRoomManageInput_AgentRoomManageAction =
-       kind: 'add_remote_member';
-       rootId: string;
-       sessionId: string;
-+      memberTitle?: string | null;
-+      rootName?: string | null;
-     }
-   | {
-       kind: 'remove_remote_member';
-@@ -4111,6 +4160,37 @@ export interface ServiceMethods {
-       input: Runtime.AgentFileListRead;
-       output: Runtime.AgentFilePage;
-     };
-+    listRootSessions: {
-+      mode: 'query';
-+      input: {
-+        /**
-+         * Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.
-+         */
-+        rootId?: string | null;
-+        kind?: AgentListRootSessionsInput_AgentSessionKind | null;
-+        scope?: AgentListRootSessionsInput_AgentSessionToolScope & string;
-+        /**
-+         * Optional parent Session ID when scope is "children"; defaults to your own Session.
-+         */
-+        parentSessionId?: string | null;
-+        /**
-+         * Case-insensitive substring matched against title or workspace path.
-+         */
-+        query?: string | null;
-+        workspacePath?: string | null;
-+        activity?: AgentListRootSessionsInput_AgentSessionActivity | null;
-+        limit?: number | null;
-+        cursor?: string | null;
-+      };
-+      output: {
-+        sessions: AgentListRootSessionsOutput_AgentSessionSummary[];
-+        nextCursor?: string | null;
-+        /**
-+         * Other computers enrolled on the same Maka Server (returned on local listings).
-+         */
-+        peers?: AgentListRootSessionsOutput_AgentRemotePeerSummary[];
-+      };
-+    };
-     loadHistoryCheckpoint: {
-       mode: 'mutation';
-       input: {
-@@ -4887,6 +4967,10 @@ export interface ServiceMethods {
-     sessionList: {
-       mode: 'query';
-       input: {
-+        /**
-+         * Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.
-+         */
-+        rootId?: string | null;
-         kind?: AgentSessionL
-```
-
-**File**: `packages/plugin-sdk/src/generated/runtime.ts` (modified, +1/-0)
-```diff
-@@ -9261,6 +9261,7 @@ export interface AgentRoomReaction {
- }
- export interface AgentRoomMember {
-   rootId?: string | null;
-+  rootName?: string | null;
-   sessionId: string;
-   title: string;
-   presetName?: string | null;
-```
-
-**File**: `platform/host-runtime/src/application.rs` (modified, +3/-3)
-```diff
-@@ -37,8 +37,8 @@ pub use caller::Caller;
- pub use completion::{HandlerError, HandlerResult, HandlerValue};
- pub use context::Context;
- pub use native_context::{
--    NativeContext, NativePersistence, NativeRequest, NativeServices, RootCallError,
--    RootIngressGrant, RootRouter, SelectedNativeMethod,
-+    NativeContext, NativePersistence, NativeRequest, NativeServices, PeerRootSummary,
-+    RootCallError, RootIngressGrant, RootRouter, SelectedNativeMethod,
- };
- pub use resource_ingress::{
-     CallResources, RESOURCE_CHUNK_LIMIT, ResourceCapture, ResourceCapturer, ResourceDescriptor,
-@@ -49,7 +49,7 @@ pub use maka_plugin_core::contract::ServiceTarget;
- pub use subscriptions::Subscription;
- 
- use futures_util::future::BoxFuture;
--use maka_capabilities::call::Attachments;
-+pub use maka_capabilities::call::Attachments;
- use maka_capabilities::call::Issuer;
- use maka_capabilities::call::Scope;
- use maka_event_log::applications::intents::{CallerConfirmation, CallerIntent, RecordedIntent};
-```
-
-**File**: `platform/host-runtime/src/application/native_context.rs` (modified, +20/-0)
-```diff
-@@ -19,13 +19,32 @@
- 
- use super::*;
- 
-+/// Read-only summary of another enrolled Root reachable through the active router.
-+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct PeerRootSummary {
-+    pub root_id: String,
-+    pub name: String,
-+    pub online: bool,
-+}
-+
- /// An explicit Root route captured by a trusted embedding. The implementation
- /// owns connection selection and authentication and must verify the target Root.
- pub trait RootRouter: Send + Sync {
-     fn ingress_grant(&self) -> Option<RootIngressGrant> {
-         None
-     }
- 
-+    /// Snapshot of other enrolled Roots known to the directory router.
-+    fn peers(&self) -> Vec<PeerRootSummary> {
-+        Vec::new()
-+    }
-+
-+    /// Broadcast channel firing a target `root_id` whenever it transitions to online.
-+    fn subscribe_online(&self) -> Option<tokio::sync::broadcast::Receiver<String>> {
-+        None
-+    }
-+
-     /// A mutation ID names this transport attempt. Its input can also contain
-     /// a domain operation ID that remains stable across transport attempts.
-     fn call<'a>(
-@@ -34,6 +53,7 @@ pub trait RootRouter: Send + Sync {
-         endpoint: &'a str,
-         method: &'a str,
-         input: Value,
-+        attachments: Attachments,
-         mutation: Option<uuid::Uuid>,
-     ) -> BoxFuture<'a, std::result::Result<Value, RootCallError>>;
- }
-```
-
-**File**: `platform/remote-transport/migrations/0005_host_liveness.sql` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+ALTER TABLE hosts ADD COLUMN liveness_online INTEGER NOT NULL DEFAULT 0;
-+
-+UPDATE hosts SET liveness_online = 1 WHERE revoked_at_ms IS NULL AND last_heartbeat_at_ms IS NOT NULL;
-```
-
-**File**: `platform/remote-transport/src/maka_server/directory.rs` (modified, +232/-23)
-```diff
-@@ -61,6 +61,11 @@ const MIGRATIONS: &[Migration] = &[
-         "link companion devices to host root",
-         include_str!("../../migrations/0004_companion_device_host_root.sql"),
-     ),
-+    Migration::sql(
-+        5,
-+        "track published host liveness separately from last heartbeat",
-+        include_str!("../../migrations/0005_host_liveness.sql"),
-+    ),
- ];
- 
- pub(super) mod config;
-@@ -304,12 +309,22 @@ pub(super) fn require_host(db: &Connection, token: TokenHash) -> DbResult<()> {
- }
- 
- pub(super) fn offline(db: &Connection, token: TokenHash) -> DbResult<()> {
--    if db.execute(
--        "UPDATE hosts SET last_heartbeat_at_ms = NULL WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
--        [token.bytes()],
--    )? == 0
--    {
-+    let was_online: Option<bool> = db
-+        .query_row(
-+            "SELECT liveness_online != 0 FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
-+            [token.bytes()],
-+            |row| row.get(0),
-+        )
-+        .optional()?;
-+    let Some(was_online) = was_online else {
-         return Err(Error::Unauthorized);
-+    };
-+    if was_online {
-+        advance(db)?;
-+        db.execute(
-+            "UPDATE hosts SET liveness_online = 0 WHERE token_hash = ?1",
-+            [token.bytes()],
-+        )?;
-     }
-     Ok(())
- }
-@@ -328,14 +343,16 @@ pub(super) fn mirror_hosts(
-     authenticate(db, token)?;
-     Ok(db
-         .prepare_cached(
--            "SELECT root_id,display_name,CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-+            "SELECT root_id,display_name,
-+                    CASE WHEN revoked_at_ms IS NULL THEN liveness_online != 0 ELSE 0 END,
-+                    CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-              FROM hosts ORDER BY root_id",
-         )?
-         .query_map([], |row| {
-             Ok(MirrorHost {
-                 root_id: root_id(row, 0)?,
-                 display_name: row.get(1)?,
--                online: is_online(row.get(2)?, now),
-+                online: is_online(row.get(2)?, row.get(3)?, now),
-             })
-         })?
-         .collect::<rusqlite::Result<_>>()?)
-@@ -349,16 +366,19 @@ pub(super) fn mirror_host_online(
- ) -> DbResult<bool> {
-     authenticate(db, token)?;
-     db.query_row(
--        "SELECT CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END FROM hosts WHERE root_id=?1",
-+        "SELECT CASE WHEN revoked_at_ms IS NULL THEN liveness_online != 0 ELSE 0 END,
-+                CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-+         FROM hosts WHERE root_id=?1",
-         [root.as_str()],
--        |row| Ok(is_online(row.get(0)?, now)),
-+        |row| Ok(is_online(row.get(0)?, row.get(1)?, now)),
-     )
-     .optional()?
-     .ok_or(Error::NotFound)
- }
- 
--fn is_online(last_heartbeat_at_ms: Option<u64>, now: u64) -> bool {
--    last_heartbeat_at_ms.is_some_and(|last| now.saturating_sub(last) < ONLINE_FOR_MS)
-+fn is_online(liveness_online: bool, last_heartbeat_at_ms: Option<u64>, now: u64) -> bool {
-+    liveness_online
-+        && last_heartbeat_at_ms.is_some_and(|last| now.saturating_sub(last) < ONLINE_FOR_MS)
- }
- 
- pub(super) fn invite(
-@@ -545,7 +565,7 @@ pub(super) fn join_host(db: &Connection, params: HostJoinParams<'_>) -> DbResult
-          VALUES (?1, ?2, ?3, ?4, ?5, '[]', ?6, ?7)
-          ON CONFLICT (root_id) DO UPDATE SET token_hash = excluded.token_hash,
-          display_name = excluded.display_name, relay_urls_json = excluded.relay_urls_json,
--         capabilities_json = '[]', last_heartbeat_at_ms = NULL, revoked_at_ms = NULL,
-+         capabilities_json = '[]', last_heartbeat_at_ms = NULL, liveness_online = 0, revoked_at_ms = NULL,
-          revision = excluded.revision",
-         params![root, peer, member.bytes(), request.display_name, serde_json::to_string(relays)?, now, revision],
-     )?;
-@@ -584,22 +604,52 @@ pub(super) fn heartbeat(
- ) -> DbResult<Heartbeat> {
-     let routes = serde_json::to_string(&request.relay_urls)?;
-     let caps = serde_json::to_string(&request.capabilities)?;
--    let changed: bool = db.query_row(
--        "SELECT relay_urls_json != ?2 OR capabilities_json != ?3 FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
--        params![token.bytes(), routes, caps],
--        |row| row.get(0),
--    ).optional()?.ok_or(Error::Unauthorized)?;
-+    let (routes_or_caps_changed, prev_heartbeat, was_liveness_online): (bool, Option<u64>, bool) =
-+        db.query_row(
-+            "SELECT relay_urls_json != ?2 OR capabilities_json != ?3, last_heartbeat_at_ms, liveness_online != 0
-+             FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
-+            params![token.bytes(), routes, caps],
-+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
-+        )
-+        .optional()?
-+        .ok_or(Error::Unauthorized)?;
-+    let self_changed =
-+        routes_or_caps_changed || !is_online(was_liveness_online, prev_heartbeat, now);
-+    // Flip timed-out peers' pub
-```
-
----
-
-### Incident Patch 2: `e3108143` (2026-12-03)
-**Commit Message**: feat(remote-access): unified enrollment, built-in server invites, 3-mode UX & web composer polish (#7562)
-
-* feat(remote-access): unified enrollment, built-in server invites, 3-mode UX, and web composer polish
-
-- Keep separate Host (PeerGrant::Root) and Desktop client (PeerGrant::Device) Ed25519 keys while enrolling both atomically in a single Host join transaction and single invite use; add migration 0004 linking companion devices via devices.host_root_id with cascade revocation when revoking the owning Host.
-- Add Request::LeaveServer and Request::BuiltinServerInvite IPCs (local-only), ephemeral in-memory FleetClient binding for the built-in server, and a loopback 127.0.0.1 HTTP listener alongside LAN HTTPS so local Desktop Web Console/Storage links open without self-signed browser cert warnings.
-- Overhaul Remote Access settings into a 3-mode flow (Off / Host a Server / Join a Server) with in-place Host/Device invites (QR + CLI command), in-Desktop Server member directory & Revoke, unified Join/Leave, demoted Direct P2P & manual WebSocket connection disclosure, removal of duplicate sidebar dialogs, and 12-locale i18n.
-- Scope Web :focus-visible inside @layer base so Tailwind v4 
-
-**File**: `platform/host-runtime/src/application/host.rs` (modified, +10/-0)
-```diff
-@@ -806,6 +806,11 @@ impl Host {
-                 let result = self.request_server_join(request).await;
-                 wire::write(&mut output, &Response::ServerJoined(result)).await
-             }
-+            Request::LeaveServer => {
-+                authority.local()?;
-+                let result = self.request_server_leave().await;
-+                wire::write(&mut output, &Response::ServerLeft(result)).await
-+            }
-             Request::BuiltinServerStatus => {
-                 authority.local()?;
-                 wire::write(
-@@ -819,6 +824,11 @@ impl Host {
-                 let result = self.request_builtin_server_update(config).await;
-                 wire::write(&mut output, &Response::BuiltinServerUpdated(result)).await
-             }
-+            Request::BuiltinServerInvite(request) => {
-+                authority.local()?;
-+                let result = self.request_builtin_server_invite(request).await;
-+                wire::write(&mut output, &Response::BuiltinServerInvited(result)).await
-+            }
-             Request::PreparePeerPairing(options) => {
-                 authority.local()?;
-                 let result = self.prepare_peer_pairing(options).await;
-```
-
-**File**: `platform/host-runtime/src/application/host/client.rs` (modified, +18/-0)
-```diff
-@@ -711,6 +711,13 @@ impl Client {
-         }
-     }
- 
-+    pub async fn leave_server(address: &Path, epoch: Uuid) -> Result<()> {
-+        match control(address, Some(epoch), Request::LeaveServer).await? {
-+            Response::ServerLeft(result) => result,
-+            _ => Err("unexpected Host response to server leave".into()),
-+        }
-+    }
-+
-     pub async fn update_builtin_server(
-         address: &Path,
-         epoch: Uuid,
-@@ -722,6 +729,17 @@ impl Client {
-         }
-     }
- 
-+    pub async fn builtin_server_invite(
-+        address: &Path,
-+        epoch: Uuid,
-+        request: super::remote_access::BuiltinServerInviteRequest,
-+    ) -> Result<super::remote_access::BuiltinServerInvite> {
-+        match control(address, Some(epoch), Request::BuiltinServerInvite(request)).await? {
-+            Response::BuiltinServerInvited(result) => result,
-+            _ => Err("unexpected Host response to built-in server invite".into()),
-+        }
-+    }
-+
-     pub async fn prepare_peer_pairing(
-         address: &Path,
-         epoch: Uuid,
-```
-
-**File**: `platform/host-runtime/src/application/host/protocol.rs` (modified, +4/-0)
-```diff
-@@ -185,8 +185,10 @@ pub enum Request {
-     },
-     UpdateRemoteAccess(super::remote_access::RemoteAccessUpdate),
-     JoinServer(super::remote_access::JoinServer),
-+    LeaveServer,
-     BuiltinServerStatus,
-     UpdateBuiltinServer(super::remote_access::BuiltinServerConfig),
-+    BuiltinServerInvite(super::remote_access::BuiltinServerInviteRequest),
-     PreparePeerPairing(super::PeerPairingOptions),
-     ListPeerAccess,
-     RevokePeerAccess {
-@@ -231,8 +233,10 @@ pub enum Response {
-     RemoteAccessStatus(Result<super::remote_access::RemoteAccessStatus>),
-     RemoteAccessUpdated(Result<super::remote_access::RemoteAccessConfig>),
-     ServerJoined(Result<super::remote_access::JoinedServer>),
-+    ServerLeft(Result<()>),
-     BuiltinServerStatus(Result<super::remote_access::BuiltinServerStatus>),
-     BuiltinServerUpdated(Result<super::remote_access::BuiltinServerStatus>),
-+    BuiltinServerInvited(Result<super::remote_access::BuiltinServerInvite>),
-     PeerPairingInvite(Result<super::PeerPairingInvite>),
-     PeerAccess(Result<Vec<super::HostPeerAccess>>),
-     PeerPairingInfo(Option<maka_remote_pairing::HostPlatform>),
-```
-
-**File**: `platform/host-runtime/src/application/host/remote_access.rs` (modified, +132/-0)
-```diff
-@@ -47,6 +47,14 @@ pub enum ServerTrust {
-     LeafSha256([u8; 32]),
- }
- 
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+pub struct CompanionDeviceJoin {
-+    pub peer_id: maka_remote_pairing::directory::ServerPeerId,
-+    pub display_name: String,
-+    pub proof: String,
-+}
-+
- #[derive(Serialize, Deserialize)]
- #[serde(rename_all = "camelCase", deny_unknown_fields)]
- pub struct JoinServer {
-@@ -60,6 +68,8 @@ pub struct JoinServer {
-     pub no_config_sync: bool,
-     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-     pub allow_insecure_http: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub companion_device: Option<CompanionDeviceJoin>,
- }
- 
- #[derive(Serialize, Deserialize)]
-@@ -71,6 +81,72 @@ pub struct JoinedServer {
-     pub relay_urls: Vec<maka_remote_pairing::RelayEndpoint>,
-     pub mirror_enabled: bool,
-     pub config_sync_enabled: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub device_token: Option<String>,
-+}
-+
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct ExternalServerStatus {
-+    pub server_url: String,
-+    pub mirror_enabled: bool,
-+    pub config_sync_enabled: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub cert_sha256: Option<String>,
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(rename_all = "lowercase")]
-+pub enum BuiltinServerInviteRole {
-+    Host,
-+    Device,
-+    Any,
-+}
-+
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+pub struct BuiltinServerInviteRequest {
-+    pub role: BuiltinServerInviteRole,
-+    #[serde(default)]
-+    pub label: Option<String>,
-+    #[serde(default = "default_invite_ttl_secs")]
-+    pub ttl_secs: u64,
-+    #[serde(default = "default_invite_max_uses")]
-+    pub max_uses: u32,
-+    #[serde(default)]
-+    pub control: bool,
-+    /// Optional server instance fence: if set, the Host refuses to mint an invite when
-+    /// the running Built-in Server has switched to a different instance_id.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub expected_instance_id: Option<String>,
-+}
-+
-+fn default_invite_ttl_secs() -> u64 {
-+    3600
-+}
-+
-+fn default_invite_max_uses() -> u32 {
-+    1
-+}
-+
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct BuiltinServerInvite {
-+    pub instance_id: String,
-+    pub server_url: String,
-+    pub local_api_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_web_url: Option<String>,
-+    #[serde(default)]
-+    pub allow_insecure_http: bool,
-+    pub token: String,
-+    pub cert_sha256: Option<String>,
-+    pub role: BuiltinServerInviteRole,
-+    pub control: bool,
-+    pub expires_at_ms: u64,
-+    pub max_uses: u32,
-+    pub invite_uri: String,
-+    pub cli_command: Option<String>,
- }
- 
- fn default_true() -> bool {
-@@ -174,11 +250,17 @@ pub struct BuiltinServerStatus {
-     pub has_relay_auth_token: bool,
-     pub state: BuiltinServerState,
-     pub web_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_web_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_api_url: Option<String>,
-     pub server_url: Option<String>,
-     pub cert_sha256: Option<String>,
-     pub admin_token: Option<String>,
-     pub error: Option<String>,
-     pub blocked_reason: Option<BuiltinServerBlockedReason>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub instance_id: Option<String>,
- }
- 
- impl BuiltinServerStatus {
-@@ -201,10 +283,17 @@ pub enum RemoteAccessCommand {
-         request: JoinServer,
-         reply: oneshot::Sender<Result<JoinedServer>>,
-     },
-+    LeaveServer {
-+        reply: oneshot::Sender<Result<()>>,
-+    },
-     UpdateBuiltinServer {
-         config: BuiltinServerConfig,
-         reply: oneshot::Sender<Result<BuiltinServerStatus>>,
-     },
-+    BuiltinServerInvite {
-+        request: BuiltinServerInviteRequest,
-+        reply: oneshot::Sender<Result<BuiltinServerInvite>>,
-+    },
- }
- 
- #[derive(Default)]
-@@ -220,6 +309,7 @@ struct RuntimeState {
-     sas_generation: u64,
-     sas: Option<SasNotice>,
-     builtin_server: BuiltinServerStatus,
-+    external_server: Option<ExternalServerStatus>,
- }
- 
- #[derive(Default)]
-@@ -285,6 +375,8 @@ pub struct RemoteAccessStatus {
-     pub invite_state: Option<PairingInviteState>,
-     pub error: Option<String>,
-     pub cli_override: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub external_server: Option<ExternalServerStatus>,
- }
- 
- impl Host {
-@@ -337,6 +429,10 @@ impl Host {
-         self.remote_access.state.lock().unwrap().builtin_server = status.redacted();
-     }
- 
-+    pub fn set_external_server_status(&se
-```
-
-**File**: `platform/host-runtime/tests/integration/remote_host.rs` (modified, +12/-0)
-```diff
-@@ -1026,6 +1026,18 @@ async fn local_pairing_invite_grants_only_the_redeeming_native_peer_and_can_be_r
-                 no_mirror: false,
-                 no_config_sync: false,
-                 allow_insecure_http: false,
-+                companion_device: None,
-+            },
-+        ),
-+        Request::LeaveServer,
-+        Request::BuiltinServerInvite(
-+            maka_host_runtime::application::host::remote_access::BuiltinServerInviteRequest {
-+                role: maka_host_runtime::application::host::remote_access::BuiltinServerInviteRole::Device,
-+                label: None,
-+                ttl_secs: 60,
-+                max_uses: 1,
-+                control: false,
-+                expected_instance_id: None,
-             },
-         ),
-         Request::PreparePeerPairing(options(None, None)),
-```
-
-**File**: `platform/remote-client/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ pub use pairing::{PendingPairing, RedeemedPairing, RelayAuthorization};
- pub use root::{InvalidRootId, RootId};
- pub use server_read::{
-     MakaServerReadClient, MirrorReadFilter, MirrorRequest, ServerConnection, ServerDirectory,
--    ServerEnrollment, ServerReadError,
-+    ServerEnrollment, ServerReadError, sign_device_enrollment_proof,
- };
- pub use store::{HostProfile, SavedHosts};
- 
-```
-
-**File**: `platform/remote-client/src/server_read.rs` (modified, +199/-12)
-```diff
-@@ -55,6 +55,19 @@ pub enum ServerReadError {
-     Storage(#[from] io::Error),
- }
- 
-+impl ServerReadError {
-+    pub fn is_unauthorized(&self) -> bool {
-+        matches!(self, Self::Status(StatusCode::UNAUTHORIZED))
-+    }
-+
-+    pub fn is_auth_rejected(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Status(StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN)
-+        )
-+    }
-+}
-+
- #[derive(Debug, Default)]
- pub struct MirrorReadFilter<'a> {
-     pub repo_identity: Option<&'a str>,
-@@ -73,6 +86,14 @@ pub struct MakaServerReadClient {
- 
- impl MakaServerReadClient {
-     pub fn new(server_url: &str, trust: TlsTrust) -> Result<Self, ServerReadError> {
-+        Self::new_with_insecure_http(server_url, trust, false)
-+    }
-+
-+    pub fn new_with_insecure_http(
-+        server_url: &str,
-+        trust: TlsTrust,
-+        allow_insecure_http: bool,
-+    ) -> Result<Self, ServerReadError> {
-         let origin = Url::parse(server_url).map_err(|_| ServerReadError::InvalidOrigin)?;
-         let host = origin.host_str().ok_or(ServerReadError::InvalidOrigin)?;
-         if !origin.username().is_empty()
-@@ -83,15 +104,14 @@ impl MakaServerReadClient {
-         {
-             return Err(ServerReadError::InvalidOrigin);
-         }
-+        let is_loopback = host == "localhost"
-+            || host
-+                .trim_matches(['[', ']'])
-+                .parse::<IpAddr>()
-+                .is_ok_and(|ip| ip.is_loopback());
-         match origin.scheme() {
-             "https" => {}
--            "http"
--                if host == "localhost"
--                    || host
--                        .trim_matches(['[', ']'])
--                        .parse::<IpAddr>()
--                        .is_ok_and(|ip| ip.is_loopback()) =>
--            {
-+            "http" if is_loopback || allow_insecure_http => {
-                 if trust != TlsTrust::System {
-                     return Err(ServerReadError::InsecureTrust);
-                 }
-@@ -233,6 +253,61 @@ impl MakaServerReadClient {
-         Ok(joined.device_token)
-     }
- 
-+    pub async fn revoke_host(
-+        &self,
-+        token: &str,
-+        root_id: &str,
-+        purge_mirror: bool,
-+    ) -> Result<bool, ServerReadError> {
-+        if !valid_relay_bearer(token) {
-+            return Err(ServerReadError::InvalidToken);
-+        }
-+        #[derive(Deserialize)]
-+        struct Revoked {
-+            revoked: bool,
-+        }
-+        let url = self
-+            .origin
-+            .join("/api/v1/hosts/revoke")
-+            .expect("static API path");
-+        let mut req = self
-+            .http
-+            .post(url)
-+            .bearer_auth(token)
-+            .header(reqwest::header::CONTENT_TYPE, "application/json")
-+            .body(serde_json::to_vec(&serde_json::json!({
-+                "rootId": root_id,
-+                "purgeMirror": purge_mirror,
-+            }))?);
-+        if purge_mirror {
-+            req = req.timeout(Duration::from_secs(60));
-+        }
-+        Ok(Self::json::<Revoked>(req).await?.revoked)
-+    }
-+
-+    pub async fn revoke_device(&self, token: &str, peer_id: &str) -> Result<bool, ServerReadError> {
-+        if !valid_relay_bearer(token) {
-+            return Err(ServerReadError::InvalidToken);
-+        }
-+        #[derive(Deserialize)]
-+        struct Revoked {
-+            revoked: bool,
-+        }
-+        let url = self
-+            .origin
-+            .join("/api/v1/devices/revoke")
-+            .expect("static API path");
-+        let req = self
-+            .http
-+            .post(url)
-+            .bearer_auth(token)
-+            .header(reqwest::header::CONTENT_TYPE, "application/json")
-+            .body(serde_json::to_vec(&serde_json::json!({
-+                "peerId": peer_id,
-+            }))?);
-+        Ok(Self::json::<Revoked>(req).await?.revoked)
-+    }
-+
-     async fn relays(&self) -> Result<Vec<RelayEndpoint>, ServerReadError> {
-         #[derive(Deserialize)]
-         #[serde(rename_all = "camelCase")]
-@@ -267,6 +342,8 @@ struct Membership {
-     server_url: String,
-     device_token: String,
-     cert_sha256: Option<String>,
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    allow_insecure_http: bool,
- }
- 
- #[derive(Deserialize)]
-@@ -276,6 +353,8 @@ pub struct ServerEnrollment {
-     pub invite_token: String,
-     pub cert_sha256: Option<String>,
-     pub device_name: String,
-+    #[serde(default)]
-+    pub allow_insecure_http: bool,
- }
- 
- #[derive(Clone)]
-@@ -315,6 +394,10 @@ pub struct ServerDirectory {
- }
- 
- impl ServerConnection {
-+    pub fn server_url(&self) -> &str {
-+        self.client.origin.as_str()
-+    }
-+
-     pub async fn load(path: &Path) -> Result<Option<Self>, ServerReadError> {
-         let path = path.to_owned();
-         let membership = tokio::task::spawn_blocking(move || match std::fs::File::open(path) {
-@@ -328,7 +411,11 @@ impl ServerConnection {
-         membership
-             .map(|membership| {
-                 Ok(Self {
--        
-```
-
-**File**: `platform/remote-pairing/src/directory.rs` (modified, +2/-0)
-```diff
-@@ -140,6 +140,8 @@ pub struct ServerDeviceEntry {
-     pub joined_at_ms: u64,
-     pub revoked_at_ms: Option<u64>,
-     pub revision: u64,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub host_root_id: Option<RegisteredRootId>,
- }
- 
- /// The directory and heartbeat report revoked device IDs as JSON strings.
-```
-
----
-
-### Incident Patch 3: `252d9882` (2026-12-03)
-**Commit Message**: feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token (#7571)
-
-* feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token
-
-- Expose RootConnectionState (local/direct/relay/connecting/reconnecting/offline), live PathSummary RTT, and last_error on FleetClient RootInfo and workbench bindings; show Direct/Relay + RTT and Reconnecting status in RootSidebar
-- Add cross-platform clock-jump sleep-resume detection (sleep_resume_detected) and wire PeerEndpoint::network_change() into HostPeerTransport::serve, Host directory sync, Desktop FleetClient watcher, and Desktop focus recovery
-- Add a 4-second Reconnecting grace window in Desktop FleetClient + workbench App.tsx and a 4.2-second bounded reconnect grace window in Web Console LiveChatView (keeping active conversations mounted with browser online fast-retry) before downgrading to read-only Mirror
-- Surface Built-in Maka Server Admin token on the main Built-in Server panel in RemoteAccessSettings with Show/Hide toggle and Copy action
-
-Generated-by: Maka (gemini-4-neon)
-
-* fix(remote): address PR 3 review fi
-
-**File**: `platform/remote-client/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -45,4 +45,4 @@ pub use store::{HostProfile, SavedHosts};
- pub use maka_remote_pairing::{
-     DeviceIdentity, PairingNameError, directory::*, validate_pairing_name,
- };
--pub use maka_remote_transport::{PathSummary, TlsTrust};
-+pub use maka_remote_transport::{PathSummary, SLEEP_WATCH_TICK, TlsTrust, sleep_resume_detected};
-```
-
-**File**: `platform/remote-transport/src/host.rs` (modified, +21/-0)
-```diff
-@@ -132,13 +132,34 @@ impl HostPeerTransport {
-         });
-         let mut active: BTreeMap<PeerId, HashMap<Id, Connection>> = BTreeMap::new();
-         let mut home = self.peer.endpoint.home_relay_status();
-+        let mut sleep_tick = tokio::time::interval(crate::SLEEP_WATCH_TICK);
-+        sleep_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-+        let mut last_wall = std::time::SystemTime::now();
-+        let mut last_mono = std::time::Instant::now();
-         let result: Result<()> = async {
-             self.host.set_native_relays(self.peer.connected_relays(&home.get()))?;
-             loop {
-                 tokio::select! {
-                     biased;
-                     () = cancel.cancelled() => return Ok(()),
-                     () = ingress.closed() => return Ok(()),
-+                    _ = sleep_tick.tick() => {
-+                        let now_wall = std::time::SystemTime::now();
-+                        let now_mono = std::time::Instant::now();
-+                        let resumed = crate::sleep_resume_detected(
-+                            last_wall,
-+                            now_wall,
-+                            last_mono,
-+                            now_mono,
-+                            crate::SLEEP_WATCH_TICK,
-+                        );
-+                        last_wall = now_wall;
-+                        last_mono = now_mono;
-+                        if resumed {
-+                            tracing::info!("sleep resume detected on Host peer transport; refreshing network routes");
-+                            self.peer.network_change().await;
-+                        }
-+                    }
-                     statuses = home.updated() => {
-                         self.host.set_native_relays(self.peer.connected_relays(&statuses?))?;
-                     }
-```
-
-**File**: `platform/remote-transport/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ pub mod server;
- 
- pub use peer::{
-     HOST_ALPN, PathSummary, PeerAccessRevoked, PeerConnection, PeerEndpoint, PeerStream, Relay,
--    RelayAuthRejected,
-+    RelayAuthRejected, SLEEP_WATCH_TICK, sleep_resume_detected,
- };
- pub use tls::TlsTrust;
- 
-```
-
-**File**: `platform/remote-transport/src/peer.rs` (modified, +66/-1)
-```diff
-@@ -38,8 +38,30 @@ use maka_remote_pairing::{
- use rustls::pki_types::ServerName;
- use std::{
-     collections::{BTreeMap, HashMap},
--    time::Duration,
-+    time::{Duration, Instant, SystemTime},
- };
-+
-+/// Interval used by sleep-resume watchers to detect host suspension via clock jumps.
-+pub const SLEEP_WATCH_TICK: Duration = Duration::from_secs(2);
-+
-+const SLEEP_JUMP_MARGIN: Duration = Duration::from_secs(4);
-+
-+/// Returns true when either wall-clock or monotonic time jumped significantly further than
-+/// the expected sleep tick, indicating the OS suspended the process (e.g. laptop lid sleep).
-+pub fn sleep_resume_detected(
-+    prev_wall: SystemTime,
-+    now_wall: SystemTime,
-+    prev_mono: Instant,
-+    now_mono: Instant,
-+    tick: Duration,
-+) -> bool {
-+    let threshold = tick.saturating_add(SLEEP_JUMP_MARGIN);
-+    let wall_jumped = now_wall
-+        .duration_since(prev_wall)
-+        .is_ok_and(|delta| delta > threshold);
-+    let mono_jumped = now_mono.saturating_duration_since(prev_mono) > threshold;
-+    wall_jumped || mono_jumped
-+}
- use tokio::{
-     io::{Join, join},
-     task::JoinSet,
-@@ -722,4 +744,47 @@ mod tests {
-         .await
-         .expect("pinned relay validity check timed out");
-     }
-+
-+    #[test]
-+    fn sleep_resume_detected_triggers_only_on_clock_jumps_beyond_margin() {
-+        let base_wall = SystemTime::UNIX_EPOCH + Duration::from_secs(1_700_000_000);
-+        let base_mono = Instant::now();
-+        let tick = SLEEP_WATCH_TICK;
-+
-+        // Normal jitter within tick + margin does not trigger.
-+        assert!(!sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick + Duration::from_secs(1),
-+            base_mono,
-+            base_mono + tick + Duration::from_secs(1),
-+            tick,
-+        ));
-+
-+        // Wall-clock jump past threshold (macOS sleep where Instant pauses) triggers.
-+        assert!(sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick + Duration::from_secs(5),
-+            base_mono,
-+            base_mono + tick,
-+            tick,
-+        ));
-+
-+        // Monotonic jump past threshold (OSes where Instant includes suspend time) triggers.
-+        assert!(sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick,
-+            base_mono,
-+            base_mono + tick + Duration::from_secs(5),
-+            tick,
-+        ));
-+
-+        // Backward wall-clock adjustment (NTP step) does not spuriously trigger.
-+        assert!(!sleep_resume_detected(
-+            base_wall,
-+            base_wall - Duration::from_secs(30),
-+            base_mono,
-+            base_mono + tick,
-+            tick,
-+        ));
-+    }
- }
-```
-
-**File**: `products/maka/cli/src/serve/remote_access.rs` (modified, +34/-3)
-```diff
-@@ -1334,9 +1334,40 @@ async fn sync_directory(
-                 delay = (delay * 2).min(BACKOFF_LIMIT);
-             }
-         }
--        tokio::select! {
--            () = stop.cancelled() => break,
--            () = tokio::time::sleep(delay) => {}
-+        let mut remaining = delay;
-+        let mut resumed = false;
-+        while !remaining.is_zero() {
-+            let step = remaining.min(maka_remote_transport::SLEEP_WATCH_TICK);
-+            let before_wall = std::time::SystemTime::now();
-+            let before_mono = std::time::Instant::now();
-+            tokio::select! {
-+                () = stop.cancelled() => break,
-+                () = tokio::time::sleep(step) => {}
-+            }
-+            if stop.is_cancelled() {
-+                break;
-+            }
-+            if maka_remote_transport::sleep_resume_detected(
-+                before_wall,
-+                std::time::SystemTime::now(),
-+                before_mono,
-+                std::time::Instant::now(),
-+                step,
-+            ) {
-+                resumed = true;
-+                break;
-+            }
-+            remaining = remaining.saturating_sub(step);
-+        }
-+        if stop.is_cancelled() {
-+            break;
-+        }
-+        if resumed {
-+            log::info!(
-+                "Host resumed from sleep; refreshing PeerEndpoint routes and directory heartbeat"
-+            );
-+            router.network_change().await;
-+            delay = HEARTBEAT;
-         }
-     }
-     router.clear_hosts();
-```
-
-**File**: `products/maka/cli/src/serve/root_routes.rs` (modified, +7/-0)
-```diff
-@@ -130,6 +130,13 @@ impl DirectoryRouter {
-     pub(super) fn set_dialer(&self, dialer: Option<Arc<PeerEndpoint>>) {
-         *self.dialer.write().unwrap() = dialer;
-     }
-+
-+    pub(super) async fn network_change(&self) {
-+        let dialer = self.dialer.read().unwrap().clone();
-+        if let Some(dialer) = dialer {
-+            dialer.network_change().await;
-+        }
-+    }
- }
- 
- impl RootRouter for DirectoryRouter {
-```
-
-**File**: `products/maka/client/src/fleet.rs` (modified, +168/-13)
-```diff
-@@ -43,28 +43,43 @@ use std::{
-         Arc, Mutex as StdMutex,
-         atomic::{AtomicU64, Ordering},
-     },
--    time::Duration,
-+    time::{Duration, Instant},
- };
--use tokio::sync::{Mutex, OnceCell};
-+use tokio::sync::{Mutex, OnceCell, mpsc};
- use tokio_util::{sync::CancellationToken, task::TaskTracker};
- use uuid::Uuid;
- 
- #[cfg(test)]
- mod tests;
- 
- const WORKBENCH_SCOPE: &str = "workbench";
-+const RECONNECT_GRACE: Duration = Duration::from_secs(4);
- 
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- pub enum RootKind {
-     Local,
-     Remote,
- }
- 
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-+#[serde(rename_all = "snake_case")]
-+pub enum RootConnectionState {
-+    Local,
-+    ConnectedDirect,
-+    ConnectedRelay,
-+    Connecting,
-+    Reconnecting,
-+    Offline,
-+}
-+
- #[derive(Clone, Debug)]
- pub struct RootInfo {
-     pub root_id: RootId,
-     pub name: String,
-     pub kind: RootKind,
-+    pub state: RootConnectionState,
-+    pub rtt_ms: Option<u32>,
-+    pub last_error: Option<String>,
-     pub connected: bool,
-     pub connecting: bool,
-     pub mirrored: bool,
-@@ -156,6 +171,8 @@ pub struct FleetClient {
-     server_epoch: AtomicU64,
-     server_update: Mutex<()>,
-     revoked: StdMutex<HashSet<RootId>>,
-+    reconnect_tx: mpsc::Sender<()>,
-+    reconnect_rx: StdMutex<Option<mpsc::Receiver<()>>>,
-     shutdown: CancellationToken,
-     anchors: TaskTracker,
- }
-@@ -224,10 +241,16 @@ fn apply_directory_if_current(
-             continue;
-         }
-         let id: RootId = host.root_id.clone().into();
-+        let now = Instant::now();
-         let root = roots.entry(id.clone()).or_insert_with(|| Registration {
-             name: host.display_name.clone(),
-             server_peer: Some(host.peer_id.clone()),
--            online: host.online,
-+            disconnected: if host.online {
-+                DisconnectedState::Connecting
-+            } else {
-+                DisconnectedState::Offline
-+            },
-+            last_error: None,
-             endpoints: Vec::new(),
-             connection: None,
-         });
-@@ -238,30 +261,76 @@ fn apply_directory_if_current(
-         }
-         root.name.clone_from(&host.display_name);
-         root.server_peer = Some(host.peer_id.clone());
--        root.online = host.online;
-+        if !host.online {
-+            root.disconnected = DisconnectedState::Offline;
-+        } else if root.connection.is_none()
-+            && !matches!(root.disconnected, DisconnectedState::Reconnecting { until } if now < until)
-+        {
-+            root.disconnected = DisconnectedState::Connecting;
-+        }
-         if host.online && root.connection.is_none() {
-             to_dial.push((id, host.clone()));
-         }
-     }
-     Ok(to_dial)
- }
- 
-+#[derive(Clone, Copy, Debug)]
-+enum DisconnectedState {
-+    Offline,
-+    Connecting,
-+    Reconnecting { until: Instant },
-+}
-+
- struct Registration {
-     server_peer: Option<ServerPeerId>,
--    online: bool,
-+    disconnected: DisconnectedState,
-+    last_error: Option<String>,
-     name: String,
-     endpoints: Vec<String>,
-     connection: Option<Arc<RemoteRoot>>,
- }
- 
- impl Registration {
--    fn info(&self, root_id: &RootId) -> RootInfo {
-+    fn info(&self, root_id: &RootId, now: Instant) -> RootInfo {
-+        let (state, rtt_ms) = if let Some(conn) = &self.connection {
-+            match conn.calls.path_summary() {
-+                Some(summary) => {
-+                    let state = if summary.direct {
-+                        RootConnectionState::ConnectedDirect
-+                    } else {
-+                        RootConnectionState::ConnectedRelay
-+                    };
-+                    let rtt = summary.rtt.as_millis().min(u32::MAX as u128) as u32;
-+                    (state, Some(rtt))
-+                }
-+                None => (RootConnectionState::ConnectedDirect, None),
-+            }
-+        } else {
-+            // Once a Reconnecting grace window expires, transition directly to Offline rather
-+            // than falling back to Connecting so read-only Mirror browsing is never locked out.
-+            match self.disconnected {
-+                DisconnectedState::Reconnecting { until } if now < until => {
-+                    (RootConnectionState::Reconnecting, None)
-+                }
-+                DisconnectedState::Reconnecting { .. } | DisconnectedState::Offline => {
-+                    (RootConnectionState::Offline, None)
-+                }
-+                DisconnectedState::Connecting => (RootConnectionState::Connecting, None),
-+            }
 +        };
-         RootInfo {
-             root_id: root_id.clone(),
-             name: self.name.clone(),
-             kind: RootKind::Remote,
-+            state,
-+            rtt_ms,
-+            last_error: self.last_error.clone(),
-             connected: self.connection.is_some(),
--            connecting: self.online && self.connection.is_none(),
-+            connecting: matches!(
-+                state,
-+                Root
++      },
++      async readReceipt() {
++        return null;
++      },
++    }),
++  });
++
++  // 1. Direct paste into existing session via beginIntake
++  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2]);
++  const intake = scope.beginIntake({
++    kind: 'paste',
++    uris: [],
++    files: [{ name: 'clip.png', mime: 'image/png', data: png }],
++  });
++  const events = [];
++  for (;;) {
++    const next = await intake.next();
++    if (next === null) break;
++    events.push(next.kind);
++  }
++  assert.deepEqual(events, ['reading', 'uploading', 'complete']);
++  assert.equal(uploads.length, 1);
++  assert.equal(uploads[0].method, 'uploadAttachment');
++  assert.equal(uploads[0].input.name, 'clip.png');
++  assert.deepEqual(uploads[0].bytes, png);
++
++  // 2. Pending-session staging + beginStagedUpload followed immediately by dispose()
++  const staged = stageWebIntake({
++    kind: 'paste',
++    uris: [],
++    files: [{ name: 'staged.png', mime: 'image/png', data: png }],
++  });
++  assert.equal(staged.kind, 'files');
++  assert.equal(staged.files.length, 1);
++  assert.ok(staged.files[0].imageUri()?.startsWith('data:image/png;base64,'));
++  const stagedStream = scope.beginStagedUpload(staged.files[0]);
++  staged.files[0].dispose();
++  assert.equal(staged.files[0].imageUri(), nu
 ```
 
-**File**: `products/maka/client/src/fleet/tests.rs` (modified, +35/-0)
+**File**: `products/maka/workbench/app/MermaidView.tsx` (modified, +13/-6)
 ```diff
-@@ -201,3 +201,38 @@ fn stale_directory_response_after_rejection_cleanup_leaves_fleet_empty() {
-         "stale directory must not repopulate revoked set after cleanup"
-     );
+@@ -28,12 +28,19 @@ let mermaidModule: Promise<{ diagramSvg: typeof DiagramSvgFn }> | null = null;
+ 
+ function loadDiagramSvg() {
+   if (!mermaidModule) {
+-    mermaidModule = importModule<{ diagramSvg: typeof DiagramSvgFn }>(MERMAID_CHUNK_ID).catch(
+-      (error) => {
+-        mermaidModule = null;
+-        throw error;
+-      },
+-    );
++    const hostLoader = (
++      host as unknown as {
++        loadDiagramSvg?: () => Promise<{ diagramSvg: typeof DiagramSvgFn }>;
++      }
++    ).loadDiagramSvg;
++    const loader =
++      typeof hostLoader === 'function'
++        ? hostLoader()
++        : importModule<{ diagramSvg: typeof DiagramSvgFn }>(MERMAID_CHUNK_ID);
++    mermaidModule = loader.catch((error) => {
++      mermaidModule = null;
++      throw error;
++    });
+   }
+   return mermaidModule;
  }
-+
-+#[test]
-+fn registration_connection_state_honors_reconnect_grace_window() {
-+    let root_id: RootId = "c".repeat(64).parse().unwrap();
-+    let peer_id: ServerPeerId = DeviceIdentity::generate()
-+        .unwrap()
-+        .public_key()
-+        .to_string()
-+        .try_into()
-+        .unwrap();
-+    let now = Instant::now();
-+    let reg = Registration {
-+        server_peer: Some(peer_id),
-+        disconnected: DisconnectedState::Reconnecting {
-+            until: now + RECONNECT_GRACE,
-+        },
-+        last_error: Some("connection reset".into()),
-+        name: "Studio".into(),
-+        endpoints: Vec::new(),
-+        connection: None,
-+    };
-+
-+    let during_grace = reg.info(&root_id, now + Duration::from_secs(2));
-+    assert_eq!(during_grace.state, RootConnectionState::Reconnecting);
-+    assert!(during_grace.connecting);
-+    assert!(!during_grace.connected);
-+    assert_eq!(during_grace.last_error.as_deref(), Some("connection reset"));
-+
-+    // Once RECONNECT_GRACE expires, state transitions directly to Offline even if directory
-+    // refresh failed or never ran — never stalling in Connecting.
-+    let after_grace = reg.info(&root_id, now + RECONNECT_GRACE + Duration::from_millis(10));
-+    assert_eq!(after_grace.state, RootConnectionState::Offline);
-+    assert!(!after_grace.connecting);
-+    assert!(!after_grace.connected);
+```
+
+---
+
+### Incident Patch 3: `c5a90806` (2026-12-04)
+**Commit Message**: feat(workbench): add dedicated top chrome bar on Windows and Linux desktop (#7573)
+
+* feat(workbench): add dedicated top chrome bar on Windows and Linux desktop
+
+Introduce a dedicated 38pt global top chrome bar on Windows and Linux desktop
+so native right-edge window controls no longer overlap the rounded content card
+or Stage tab bar, while leaving macOS and terminal layouts unchanged:
+
+- Add hasTopChromeBar(), TOP_CHROME_HEIGHT, windowTitleBarHeight(), and
+  rawControlsRight() in chrome.ts; clear inner-panel controlsRight() when the
+  top chrome bar owns the title bar strip.
+- Render a draggable top chrome bar in App.tsx with live-synced app icon
+  (via appIcons.preview()), Maka brand label, and SidebarToggle.
+- Align conversation Header and ResourcePane tab bar to 36pt below the top
+  chrome bar, omit redundant 48pt sidebar/settings title rows on Windows/Linux,
+  and fix Stage tab focus-ring clipping.
+- Place top-toolbar tooltips downward (placement="bottom") so they never open
+  underneath OS window caption controls.
+- Add unit tests in chrome.test.mjs and app-icons.test.mjs.
+
+Generated-by: Antigravity
+
+* fix(workbench): address review feedback for top chrome bar
+
+- Route top-c
+
+**File**: `packages/plugin-sdk/src/workbench-views.ts` (modified, +15/-0)
+```diff
+@@ -56,6 +56,7 @@ export interface ConversationShell {
+   openSettings(model?: ModelSelection, page?: string): void;
+   sidebarShown(): boolean;
+   sidebarHover?(inside: boolean): void;
++  suppressSidebarHover?(): void;
+   sidebarDocked(): boolean;
+   previewDocked(): boolean;
+   showSidebar(): void;
+@@ -94,12 +95,24 @@ export interface SideQuestionRequest {
+   discard(sessionId: string): Promise<void>;
+ }
+ 
++/** Active workspace's sidebar visibility, toggle, and hover-peek controls for the global chrome bar. */
++export interface SidebarControl {
++  /** True when the sidebar is currently shown (docked or as a floating drawer). */
++  shown(): boolean;
++  /** Toggles the sidebar (docks/collapses when room allows, else toggles the floating drawer). */
++  toggle(options?: { suppressHover?: boolean }): void;
++  /** Drives temporary hover-peek while the sidebar is not docked or shown as a drawer. */
++  hover(inside: boolean): void;
 +}
++
+ export interface ConversationSessionHandle {
+   title(): string | null;
+   kind(sessionId: string): Promise<AgentSessionKind>;
+   leave(): Promise<boolean>;
+   /** Finds or creates the Maka Bot conversation and returns its id. */
+   openBot(): Promise<string>;
++  /** Sidebar controls for the global top chrome bar. */
++  sidebar?: SidebarControl;
+   /** Floating mini-conversation and composer overlaid when the workspace stage is fullscreen. */
+   floatingComposer?(): unknown;
+   /** Adds text to the end of the selected conversation's draft and focuses it. */
+@@ -287,6 +300,8 @@ export interface RoomWorkspaceHandle {
+   title(): string;
+   open(sessionId: string): Promise<boolean>;
+   flush(): Promise<void>;
++  /** Sidebar controls for the global top chrome bar. */
++  sidebar?: SidebarControl;
+   /** Agent conversation currently inspected beside the room, if any. */
+   agentPane?(): {
+     sessionId(): string | null;
+```
+
+**File**: `plugins/agent/conversations/ui/RoomView.tsx` (modified, +37/-9)
+```diff
+@@ -32,7 +32,11 @@ import { HostProvider, type Host } from '../../../../products/maka/workbench/app
+ import { ImageViewer } from '../../../../products/maka/workbench/app/ImageViewer';
+ import { WindowDialog } from '../../../../products/maka/workbench/app/ModalDialog';
+ import { C, Header } from '../../../../products/maka/workbench/app/ui';
+-import { PANEL_INSET } from '../../../../products/maka/workbench/app/chrome';
++import {
++  floatingSidebarDialogTop,
++  PANEL_INSET,
++  topChromeBar,
++} from '../../../../products/maka/workbench/app/chrome';
+ import { tr } from '../../../../products/maka/workbench/app/locale';
+ import { createResources } from '../../../workspace/workspace-files/ui/resources';
+ import { ResourcePane } from '../../../workspace/workspace-files/ui/ResourcePane';
+@@ -98,13 +102,28 @@ export function RoomView(props: {
+   const navigationDocked = () => input.sidebarExpanded() && navigationFits();
+   const floatingNavigation = signal(false);
+   const sidebarHover = createSidebarHover(
+-    () => !navigationDocked() && !floatingNavigation() && input.visible() && !input.blocked(),
++    () =>
++      !navigationDocked() &&
++      !floatingNavigation() &&
++      input.active() &&
++      input.visible() &&
++      !input.blocked(),
+   );
+   const closeNavigation = () => floatingNavigation.set(false);
+-  const toggleNavigation = () => {
+-    if (input.blocked() || !input.visible()) return;
+-    if (navigationFits()) input.setSidebarExpanded(!navigationDocked());
+-    else floatingNavigation.set(!floatingNavigation());
++  const toggleNavigation = (options?: { suppressHover?: boolean }) => {
++    if (input.blocked() || !input.active() || !input.visible()) return;
++    if (navigationFits()) {
++      if (navigationDocked()) {
++        if (options?.suppressHover) sidebarHover.suppressUntilExit();
++        input.setSidebarExpanded(false);
++      } else {
++        sidebarHover.close();
++        input.setSidebarExpanded(true);
++      }
++    } else {
++      sidebarHover.close();
++      floatingNavigation.set(!floatingNavigation());
++    }
+   };
+   const previewDocked = () => resources.shown() && canDockPreview();
+   const canOpenSideAgent = () =>
+@@ -113,7 +132,7 @@ export function RoomView(props: {
+     sidePaneRoom(navigationDocked(), previewDocked()) > 0;
+ 
+   effect(() => {
+-    if (navigationFits() || !input.visible()) closeNavigation();
++    if (navigationFits() || !input.active() || !input.visible()) closeNavigation();
+   });
+ 
+   const openAgentFromRoom = (id: string) => {
+@@ -160,6 +179,11 @@ export function RoomView(props: {
+   input.attach({
+     title: rooms.title,
+     open: rooms.open,
++    sidebar: {
++      shown: () => navigationDocked() || floatingNavigation(),
++      toggle: toggleNavigation,
++      hover: sidebarHover.hover,
++    },
+     async flush() {
+       await rooms.flush();
+       if (sideAgentId() !== null && sideHandle) {
+@@ -251,10 +275,14 @@ export function RoomView(props: {
+         <WindowDialog
+           animation="none"
+           onOpenChange={closeNavigation}
+-          style={{ flex: 1, backgroundColor: C.scrim }}
++          style={{
++            flex: 1,
++            paddingTop: floatingSidebarDialogTop(),
++            backgroundColor: C.scrim,
++          }}
+         >
+           <View style={{ flex: 1, width: '100%', maxWidth: 320, backgroundColor: C.chrome }}>
+-            <View style={{ paddingTop: PANEL_INSET }}>
++            <View style={{ paddingTop: topChromeBar ? 0 : PANEL_INSET }}>
+               <Header
+                 title={tr('Rooms')}
+                 browser={{
+```
+
+**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +29/-3)
+```diff
+@@ -204,8 +204,10 @@ import { createScopedCatalog } from '../../../../products/maka/workbench/app/sco
+ import { appUpdater } from '../../../../products/maka/workbench/app/appUpdater';
+ import {
+   applicationMenu,
++  floatingSidebarDialogTop,
+   ownTitleBar,
+   PANEL_INSET,
++  topChromeBar,
+ } from '../../../../products/maka/workbench/app/chrome';
+ import {
+   performSessionAction,
+@@ -2403,10 +2405,15 @@ export function createConversationUi(
+   };
+   const sidebarShown = () =>
+     overlay()?.kind === 'sessions' || (sidebarExpanded() && (shell()?.sidebarDocked() ?? false));
+-  const toggleSidebar = (request: { sessionId: string | null; expanded: boolean }) => {
++  const toggleSidebar = (request: {
++    sessionId: string | null;
++    expanded: boolean;
++    suppressHover?: boolean;
++  }) => {
+     if (
+       !alive ||
+       !(shell()?.visible() ?? false) ||
++      (shell()?.blocked() ?? false) ||
+       selected() !== request.sessionId ||
+       sidebarShown() !== request.expanded
+     )
+@@ -2420,7 +2427,10 @@ export function createConversationUi(
+     }
+     if (current) closeOverlay(current.instance);
+     if (current?.kind === 'sessions') handle()?.focus();
+-    else closeSidebar();
++    else {
++      if (request.suppressHover) shell()?.suppressSidebarHover?.();
++      closeSidebar();
++    }
+   };
+   const navigationDocked = () =>
+     (shell()?.sidebarShown() ?? false) &&
+@@ -2946,6 +2956,18 @@ export function createConversationUi(
+   };
+   const sessionHandle: ConversationSessionHandle = {
+     title: () => (automationsOpen() ? tr('Automations') : (handle()?.title() ?? null)),
++    sidebar: {
++      shown: sidebarShown,
++      toggle: (options) =>
++        toggleSidebar({
++          sessionId: selected(),
++          expanded: sidebarShown(),
++          suppressHover: options?.suppressHover,
++        }),
++      hover: (inside) => {
++        if (!overlay() || !inside) shell()?.sidebarHover?.(inside);
++      },
++    },
+     appendToDraft(text) {
+       const owner = handle();
+       if (!owner?.editable()) return false;
+@@ -4011,6 +4033,7 @@ export function createConversationUi(
+                       onOpenChange={() => closeOverlay(current.instance)}
+                       style={{
+                         flex: 1,
++                        paddingTop: floatingSidebarDialogTop(),
+                         backgroundColor: C.scrim,
+                       }}
+                     >
+@@ -4019,7 +4042,10 @@ export function createConversationUi(
+                           platform.idiom === 'terminal'
+                             ? { backgroundColor: C.background }
+                             : // The panel's inset keeps the header on the window controls' center line.
+-                              { backgroundColor: C.chrome, paddingTop: PANEL_INSET }
++                              {
++                                backgroundColor: C.chrome,
++                                paddingTop: topChromeBar ? 0 : PANEL_INSET,
++                              }
+                         }
+                       >
+                         <Header
+```
+
+**File**: `plugins/workspace/workspace-files/ui/ResourcePane.tsx` (modified, +37/-24)
+```diff
+@@ -31,8 +31,8 @@ import {
+ import { Button } from 'nsh/base';
+ import { ChangesStudio } from '../../../../products/maka/workbench/app/ChangesStudio';
+ import {
+-  controlsRight,
+-  PANEL_INSET,
++  inlineTitleBar,
++  PANEL_HEADER_HEIGHT,
+   windowDrag,
+ } from '../../../../products/maka/workbench/app/chrome';
+ import { CurrentDiff } from '../../../../products/maka/workbench/app/CurrentDiff';
+@@ -154,8 +154,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+     return 'file';
+   };
+ 
+-  const paddingRight = () =>
+-    props.docked ? Math.max(8, controlsRight(true) - PANEL_INSET) : controlsRight(false);
++  const paddingRight = () => (props.docked ? 8 : 0);
+ 
+   const inChangesOrPr = () => {
+     if (resources.active() === 'changes') return true;
+@@ -197,11 +196,11 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+         backgroundColor: C.panel,
+       }}
+     >
+-      {/* Unified Browser-Style Stage Tab Bar (32pt high, centered on 24pt title-bar line) */}
++      {/* Unified Browser-Style Stage Tab Bar (36pt high; aligned with conversation header) */}
+       <View
+-        desktop={props.docked ? windowDrag : undefined}
++        desktop={props.docked && inlineTitleBar ? windowDrag : undefined}
+         style={{
+-          height: 36,
++          height: PANEL_HEADER_HEIGHT,
+           paddingLeft: 8,
+           paddingRight: paddingRight(),
+           borderBottomWidth: 1,
+@@ -215,7 +214,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+         <If when={resources.canGoBack() || resources.canGoForward()}>
+           <Button
+             accessibilityLabel={tr('Go back')}
+-            tooltip={textTooltip(() => tr('Go back'))}
++            tooltip={textTooltip(() => tr('Go back'), 'bottom')}
+             disabled={!resources.canGoBack()}
+             onPress={resources.goBack}
+             style={{
+@@ -235,7 +234,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+           </Button>
+           <Button
+             accessibilityLabel={tr('Go forward')}
+-            tooltip={textTooltip(() => tr('Go forward'))}
++            tooltip={textTooltip(() => tr('Go forward'), 'bottom')}
+             disabled={!resources.canGoForward()}
+             onPress={resources.goForward}
+             style={{
+@@ -256,7 +255,15 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+         </If>
+ 
+         <Scroll horizontal focusable={false} style={{ flex: 1, minWidth: 0 }}>
+-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
++          <View
++            style={{
++              flexDirection: 'row',
++              alignItems: 'center',
++              gap: 4,
++              paddingVertical: 3,
++              paddingHorizontal: 2,
++            }}
++          >
+             {/* Section Stage Tabs */}
+             <Each of={resources.openSections()} key={(sec) => sec}>
+               {(sec, idx) => {
+@@ -265,7 +272,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+                 return (
+                   <View
+                     style={{
+-                      height: 28,
++                      height: 26,
+                       flexDirection: 'row',
+                       alignItems: 'center',
+                       borderRadius: radius(8),
+@@ -291,8 +298,8 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+                         kind: sec(),
+                       })}
+                       style={{
+-                        minHeight: 28,
+-                        height: 28,
++                        minHeight: 26,
++                        height: 26,
+                         paddingLeft: 8,
+                         paddingRight: 4,
+                         borderRadius: radius(8),
+@@ -303,7 +310,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+                         maxWidth: 176,
+                       }}
+                       hoverStyle={{ opacity: 0.9 }}
+-                      focusStyle={quietFocusStyle()}
++                      focusStyle={{ backgroundColor: C.pressed }}
+                     >
+                       <Icon name={meta().icon} size={13} color={selected() ? C.text : C.muted} />
+                       <Text
+@@ -353,7 +360,7 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+                 return (
+                   <View
+                     style={{
+-                      height: 28,
++                      height: 26,
+                       flexDirection: 'row',
+                       alignItems: 'center',
+                       borderRadius: radius(8),
+@@ -380,10 +387,10 @@ export function ResourcePane(props: { resources: Resources; docked: boolean }) {
+                       accessibilityLabel={tr('Preview {name}', {
+                         name: tab().title,
+  
+```
+
+**File**: `products/maka/workbench/app/App.tsx` (modified, +93/-2)
+```diff
+@@ -23,6 +23,7 @@ import {
+   computed,
+   createAnimatedValue,
+   effect,
++  Image,
+   keymap,
+   platform,
+   reduceMotion,
+@@ -64,14 +65,27 @@ import {
+ } from '../../../../packages/plugin-sdk/src/workbench-views.js';
+ import { currentWindow } from 'nsh/desktop';
+ import { QuickLauncher } from './QuickLauncher';
++import { appIcons } from './appIcons';
+ import { appUpdater } from './appUpdater';
+ import {
+   createQuickTools,
+   quickSettingsItems,
+   QuickToolsSettings,
+   type QuickTools,
+ } from './QuickTools';
+-import { ownTitleBar, routeRootCreation, windowTitle } from './chrome';
++import logo from './assets/maka.png';
++import {
++  controlsLeft,
++  controlsRight,
++  createTopChromeSidebar,
++  ownTitleBar,
++  routeRootCreation,
++  TOP_CHROME_HEIGHT,
++  topChromeBar,
++  topChromeEdgePadding,
++  windowDrag,
++  windowTitle,
++} from './chrome';
+ import {
+   createPreviewDialog,
+   createSidebarHover,
+@@ -100,7 +114,9 @@ import {
+   quietFocusStyle,
+   radius,
+   raisedControlStyle,
++  SidebarToggle,
+   fontSizes,
++  fontWeights,
+ } from './ui';
+ import { createHost, HostProvider, uiHost, type Output } from './host';
+ import { InteractionAction } from './InteractionComposer';
+@@ -1086,6 +1102,7 @@ function App(
+     },
+     sidebarShown: sidebarExpanded,
+     sidebarHover: (inside) => sidebarHover.hover(inside),
++    suppressSidebarHover: () => sidebarHover.suppressUntilExit(),
+     sidebarDocked: () => canDockBrowser(previewShown(), sideCardBudget()),
+     previewDocked: () =>
+       sideCardBudget() > 0 ||
+@@ -1123,9 +1140,43 @@ function App(
+     sessionRemoved,
+     sessionChanged,
+   };
++  const conversationSidebarDocked = () =>
++    sidebarExpanded() && canDockBrowser(previewShown(), sideCardBudget());
+   const sidebarHover = createSidebarHover(
+-    () => !sidebarExpanded() && conversationPaneVisible() && !blocked(),
++    () => !conversationSidebarDocked() && conversationPaneVisible() && !blocked(),
+   );
++  const topChromeSidebar = createTopChromeSidebar({
++    mode: workspaceMode,
++    blocked,
++    rooms: () => roomWorkspace()?.sidebar ?? null,
++    conversations: () => session()?.sidebar ?? null,
++    computersDrawer: () =>
++      showComputers() && !canDockBrowser(previewShown(), sideCardBudget())
++        ? {
++            shown: computersDialog,
++            toggle: () => {
++              sidebarHover.close();
++              computersDialog.set(!computersDialog());
++            },
++            hover: (inside) => {
++              if (!computersDialog() || !inside) sidebarHover.hover(inside);
++            },
++          }
++        : null,
++    fallback: {
++      shown: conversationSidebarDocked,
++      hover: (inside) => sidebarHover.hover(inside),
++      toggle: (options) => {
++        if (sidebarExpanded()) {
++          if (options?.suppressHover) sidebarHover.suppressUntilExit();
++          sidebarExpanded.set(false);
++        } else {
++          sidebarHover.close();
++          sidebarExpanded.set(true);
++        }
++      },
++    },
++  });
+   const switchWorkspace = (mode: 'conversations' | 'rooms') => {
+     if (mode === workspaceMode()) {
+       settingsOpened.set(false);
+@@ -1396,6 +1447,46 @@ function App(
+         backgroundColor: platform.idiom === 'terminal' ? C.background : C.chrome,
+       }}
+     >
++      <If when={topChromeBar}>
++        <View
++          testID="top-chrome-bar"
++          desktop={windowDrag}
++          style={{
++            height: TOP_CHROME_HEIGHT,
++            flexShrink: 0,
++            flexDirection: 'row',
++            alignItems: 'center',
++            paddingLeft: topChromeEdgePadding(controlsLeft(true)),
++            paddingRight: topChromeEdgePadding(controlsRight(true)),
++            gap: 8,
++            backgroundColor: C.chrome,
++          }}
++        >
++          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
++            <Image
++              src={appIcons.preview() ?? logo}
++              style={[{ width: 18, height: 18 }, { objectFit: 'contain' }]}
++            />
++            <Text
++              style={{
++                fontSize: fontSizes.caption,
++                fontWeight: fontWeights.semibold,
++                color: C.text,
++              }}
++            >
++              Maka
++            </Text>
++          </View>
++          <If when={!settingsOpened()}>
++            <SidebarToggle
++              expanded={topChromeSidebar.shown()}
++              hover={topChromeSidebar.hover}
++              toggle={topChromeSidebar.toggle}
++            />
++          </If>
++          <View style={{ flex: 1, minWidth: 0 }} />
++        </View>
++      </If>
+       <If when={ownTitleBar}>
+         <QuickLauncher
+           quick={props.quick}
+```
+
+**File**: `products/maka/workbench/app/Automations.tsx` (modified, +1/-1)
+```diff
+@@ -2602,7 +2602,7 @@ export function SessionAutomationsBadge(props: { sessionId: string; open(): void
+     <If when={activeCount() > 0}>
+       <Button
+         accessibilityLabel={tr('Automations ({count})', { count: activeCount() })}
+-        tooltip={textTooltip(() => tr('Automations ({count})', { count: activeCount() }))}
++        tooltip={textTooltip(() => tr('Automations ({count})', { count: activeCount() }), 'bottom')}
+         onPress={props.open}
+         style={{
+           ...toolbarControlStyle(),
+```
+
+**File**: `products/maka/workbench/app/Bootstrap.tsx` (modified, +2/-2)
+```diff
+@@ -30,7 +30,7 @@ import {
+ } from 'nsh';
+ import { Button } from 'nsh/base';
+ import { Window } from 'nsh/desktop';
+-import { TITLE_BAR_HEIGHT, WINDOW_MIN_SIZE } from './chrome';
++import { WINDOW_MIN_SIZE, windowTitleBarHeight } from './chrome';
+ import { delayed } from './delayed';
+ import { createPlugins } from './plugins/registry';
+ import { PluginInstances, renderContribution } from './plugins/RuntimeView';
+@@ -157,7 +157,7 @@ mount(() => (
+   <Window
+     id="main"
+     title="Maka"
+-    titleBar={{ style: 'hidden', height: TITLE_BAR_HEIGHT }}
++    titleBar={{ style: 'hidden', height: windowTitleBarHeight }}
+     minSize={WINDOW_MIN_SIZE}
+     restoreBounds
+     closeOnPress={false}
+```
+
+**File**: `products/maka/workbench/app/Feedback.tsx` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ import {
+   type ViewStyle,
+ } from 'nsh';
+ import { Button, Popover } from 'nsh/base';
+-import { PANEL_INSET, TITLE_BAR_HEIGHT } from './chrome';
++import { PANEL_INSET, TOASTER_TOP } from './chrome';
+ import { Icon } from './Icon';
+ import { tr } from './locale';
+ import {
+@@ -498,7 +498,7 @@ export function Toaster(props: {
+           style={[
+             {
+               position: 'absolute',
+-              top: props.top ?? PANEL_INSET + TITLE_BAR_HEIGHT + 8,
++              top: props.top ?? TOASTER_TOP,
+               right: props.right ?? PANEL_INSET + 16,
+               width: cardWidth(),
+               height: stackHeight(),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7575** (2026-12-03): fix(server): scope web_origins strictly to CORS and default built-in server to 0.0.0.0 (@M4n5ter)
-- **PR #7572** (2026-12-03): fix(computer-use): fix macOS NSOpenPanel/AXSheet bring_to_front and foreground typing (cua 63aa2b933) (@M4n5ter)
-- **PR #7571** (2026-12-03): feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token (@M4n5ter)
-- **PR #7570** (2026-12-03): feat(agent): replace subagent presets with file-driven Agent Roles (@M4n5ter)
-- **PR #7569** (2026-12-03): fix(workbench): keep flexDirection column on display-toggled conversation and workspace surfaces (@sunrioa)
-- **PR #7568** (2026-12-03): fix(workbench): keep the sidebar scrollbar off the conversation rows (@UncertaintyDeterminesYou4ndMe)
+- **PR #7596** (2026-12-04): fix(ui,workbench,ios,web): unify Button primitives with default interaction feedback (@M4n5ter)
+- **PR #7595** (2026-12-04): perf(agent): extend the previous Run's prompt prefix at the next Run's opening (@UncertaintyDeterminesYou4ndMe)
+- **PR #7594** (2026-12-04): style(workbench): align QuickLauncher and QuickTools UI with the #7515/#7566 design system (@ARE404)
+- **PR #7592** (2026-12-04): fix(host-runtime,cli): synchronize remote-access status queries with startup bootstrap (@M4n5ter)
+- **PR #7591** (2026-12-04): feat(clipboard-history): generate thumbnails for single local image files on Windows (@ARE404)
+- **PR #7590** (2026-12-04): feat(windows): show Ctrl+1..9 shortcut hints while Ctrl is held in QuickLauncher (@ARE404)
 
 ---
 
@@ -4365,32 +4645,43 @@ Generated-by: Maka (gemini-4-neon)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. room): upgrade cross-root rooms with streaming attachments, first-class wakes, p
+## X. web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an
 
 **RULE**:
-When implementing operations in `packages/plugin-sdk/scripts/generate.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/build-distribution-target/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `353bc6e8`: room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2908b64d`: web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, and macOS wasm32 builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/plugin-sdk/scripts/generate.mjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/build-distribution-target/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { join } from 'node:path';
-      join(process.env.MAKA_JS_DEPS || root, 'node_modules/@biomejs/biome/bin/biome'),
+    - name: Select libclang and wasm32 C toolchain on macOS
+      run: |
+        echo "LIBCLANG_PATH=$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib" >> "$GITHUB_ENV"
+        if ! clang --target=wasm32-unknown-unknown -x c -c /dev/null -o /dev/null 2>/dev/null; then
+          LLVM_BIN="$(brew --prefix llvm 2>/dev/null || true)/bin"
+          if [ ! -x "$LLVM_BIN/clang" ]; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install llvm
+            LLVM_BIN="$(brew --prefix llvm)/bin"
+          fi
+          echo "CC_wasm32_unknown_unknown=$LLVM_BIN/clang" >> "$GITHUB_ENV"
+          echo "AR_wasm32_unknown_unknown=$LLVM_BIN/llvm-ar" >> "$GITHUB_ENV"
+        fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      fileURLToPath(new URL('../../../node_modules/@biomejs/biome/bin/biome', import.meta.url)),
+    - name: Select libclang on macOS
+      run: echo "LIBCLANG_PATH=$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib" >> "$GITHUB_ENV"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `353bc6e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2908b64d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

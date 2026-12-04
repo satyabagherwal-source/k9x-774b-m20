@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:25:00.747Z",
+  "last_updated": "2026-12-04T23:34:58.948Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107535,6 +107535,59 @@
       "source_repo": "siderolabs-talos-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-2PJC-security-assert-pods-cannot-transition-to-other-domains.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FHTW",
+      "directive_title": "web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FHTW-web-workbench-nsh-ci-resolve-web-nsh-freezes-leaks-journal-rpc-contracts-an.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FCOX",
+      "directive_title": "hybrid X25519MLKEM768 key exchange for QUIC",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "6f16770e",
+      "staged_file": "11_INBOX/candidate-directives/CD-FCOX-hybrid-x25519mlkem768-key-exchange-for-quic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FEW4",
+      "directive_title": "Merge 'core: remove the built-in SQLite types' from Glauber Costa",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "1f03b579",
+      "staged_file": "11_INBOX/candidate-directives/CD-FEW4-merge-core-remove-the-built-in-sqlite-types-from-glauber-costa.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F2332D",
+      "directive_title": "web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-maka",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F2332D-web-workbench-nsh-ci-resolve-web-nsh-fre.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-FJ40",
+      "directive_title": "transport): hybrid X25519MLKEM768 key exchange for QUIC",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FJ40-transport-hybrid-x25519mlkem768-key-exchange-for-quic.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:24:54.757Z",
-  "total_cycles_completed": 15336,
-  "total_learnings_persisted": 15336,
-  "total_rules_promoted": 13343,
+  "last_updated": "2026-12-04T23:34:53.203Z",
+  "total_cycles_completed": 15340,
+  "total_learnings_persisted": 15340,
+  "total_rules_promoted": 13346,
   "history": [
-    {
-      "timestamp": "2026-12-04T05:45:07.498Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:45:19.105Z",
-      "repository": "giancarloerra/SocratiCode",
-      "learningId": "learn-github-giancarloerra-socraticode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:55:14.171Z",
-      "repository": "lingodotdev/lingo.dev",
-      "learningId": "learn-github-lingodotdev-lingo-dev",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:55:19.319Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T06:04:45.680Z",
       "repository": "INK-Q/agy-fast",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T23:24:54.757Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:34:37.257Z",
+      "repository": "inclusionAI/Ling-3.2-air",
+      "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:34:39.748Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:34:50.354Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:34:53.203Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

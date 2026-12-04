@@ -16194,3 +16194,7 @@
 | `CYCLE-20261204-2CTB` | `2026-12-04T23:24:44.255Z` | `TenStrip/10Eros-Max` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md` | Yes (`a5d7f4e1...`) |
 | `CYCLE-20261204-2F1K` | `2026-12-04T23:24:47.144Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12317` | Yes (`a5ba2f3d...`) |
 | `CYCLE-20261204-2KWQ` | `2026-12-04T23:24:54.746Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12318` | Yes (`0a98010e...`) |
+| `CYCLE-20261204-F2D9` | `2026-12-04T23:34:37.245Z` | `inclusionAI/Ling-3.2-air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md` | Yes (`31264f0f...`) |
+| `CYCLE-20261204-F4AG` | `2026-12-04T23:34:39.736Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12319` | Yes (`631ef82f...`) |
+| `CYCLE-20261204-FCH4` | `2026-12-04T23:34:50.344Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12320` | Yes (`4d5e066d...`) |
+| `CYCLE-20261204-FEO8` | `2026-12-04T23:34:53.192Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12321` | Yes (`d735af27...`) |

@@ -16227,3 +16227,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2026-12-04T23:24:44.261Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `d452c3b3` | Multi-dimensional audit evidence | 2026-12-04T23:24:47.149Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `dd07d4be` | Multi-dimensional audit evidence | 2026-12-04T23:24:54.751Z |
+| `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-04T23:34:37.251Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `ad3dc67f` | Multi-dimensional audit evidence | 2026-12-04T23:34:39.741Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6f16770e` | Multi-dimensional audit evidence | 2026-12-04T23:34:50.349Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `1f03b579` | Multi-dimensional audit evidence | 2026-12-04T23:34:53.197Z |

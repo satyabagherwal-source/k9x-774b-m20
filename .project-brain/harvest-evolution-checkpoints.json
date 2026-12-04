@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:25:01.460Z",
+  "last_updated": "2026-12-04T23:34:59.605Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-04T17:34:56.380Z",
+      "processed_at": "2026-12-04T23:34:58.552Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3703,7 +3703,7 @@
       "staged_for_review": 1
     },
     "apache-maka-learnings.md": {
-      "processed_at": "2026-12-03T15:26:01.317Z",
+      "processed_at": "2026-12-04T23:34:56.872Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3783,7 +3783,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-ling-3.2-air-learnings.md": {
-      "processed_at": "2026-11-27T07:03:56.222Z",
+      "processed_at": "2026-12-04T23:34:57.985Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4408,7 +4408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7773,
+  "total_dossiers_evaluated": 7776,
   "total_canonical_promoted": 732,
-  "total_staged_for_review": 5844
+  "total_staged_for_review": 5846
 }

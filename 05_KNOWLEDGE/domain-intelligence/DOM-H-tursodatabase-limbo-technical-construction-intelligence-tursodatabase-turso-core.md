@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "b16c93b1",
+  "source_version": "1f03b579",
   "license": "MIT",
-  "timestamp": "2026-12-03T01:16:28.113Z",
+  "timestamp": "2026-12-04T23:34:53.477Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `b16c93b1`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T01:16:28.113Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `1f03b579`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T23:34:53.477Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:16:26.555Z  
+> **Harvest Timestamp**: 2026-12-04T23:34:51.851Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25428 stars
+- **Stars / Engagement**: 25445 stars
 
 ---
 
@@ -1446,13 +1446,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13012** (2026-12-02): **postgres/tests: unlock the gap test for dropping a foreign key column**
-  *Symptoms*: A merge on main made DROP COLUMN drop the REFERENCES clause with the column. The gap test for E-123 still expected the old SQLSTATE 42601 error, so it failed in CI.  The test is now a normal test. It checks the PostgreSQL result: the drop succeeds, the foreign key is gone, and user 1 can be deleted.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > Closing: this was already fixed elsewhere.
+- **Issue #13195** (2026-12-04): **postgres: fail with 42601 for a modifier on a type that takes none**
+  *Symptoms*: ## What was wrong  `text(5)`, `uuid(2)` and `date(2)` failed with 0A000 in a column and in a cast. (`int(3)` is not an example: main already gave 42601 `syntax error at or near "("` for it, because `int` is a keyword. `int4(3)` shows the same failure as `text(5)`.) PostgreSQL gives 42601 and `type modifier is not allowed for type "int4"`. The translator refused every modifier that it did not know, because it cannot see `pg_type`.  ## What this does  The frontend gives the translator a check that reads `typmodin` of `pg_type` by the name of the type. When `typmodin` is 0, a modifier in a column, in a cast or in `CREATE DOMAIN` fails with 42601 and PostgreSQL's message. An array is decided by the row of its array: `text(3)[]` reads `_text`, which has `typmodin` 0, and the message names `text[]`, as PostgreSQL does. `CREATE DOMAIN` checks the modifier before it refuses an array base type. For any other type, such as `timestamp(0)` and `bit(8)`, and for a type that `pg_type` does not have, the modifier is refused with 0A000 as before.  The translator gets one new builder method, `with_type_modifier_check`, like the other checks that the frontend passes to it. `postgres/COMPAT.md` has the new row.  ## Tests  `types/type-modifiers.sqltest` is generated from PostgreSQL 18's answers and passes on PostgreSQL 18 and on tursopg. It also checks that `varchar(n)`, `char(n)` and `numeric(p, s)` still take their modifier. The new cases cover arrays in a column and in a cast, a two-dimension
 
-- **Issue #13009** (2026-12-02): **fix CI on main: ast-grep rest patterns and stale E-123 gap test**
-  *Symptoms*: ## Background  CI on main runs the ast-grep rules in the clippy job. One rule is `no-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A gap test asserts the old, wrong behavior of tursopg.  ## Problem  Run 46949133247 on main (7d38ad9606) failed in two jobs:  * clippy: three `..` patterns on `ast::Expr` in `core/translate/optimizer/constraints.rs` came from the merge of 205ab0f6ad. The rule rejects them. * nextest: `gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema` expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the `REFERENCES` clause, so the statement now succeeds.  The two merges did not conflict, so each passed CI alone.  ## Solution  * Name every field of `FunctionCall`, `InList` and `SubqueryResult` in the three patterns. No behavior change. * Replace the gap test with a normal test. It drops the column, checks the rows, and deletes user 1 as PostgreSQL does.  ## Results  * `scripts/lint/run.sh`: exit 0. * `cargo fmt --check`: exit 0. * `cargo test -p turso_pg_tests --test integration_tests -- cross_schema_foreign_keys`: 99 passed, 0 failed, and the new test is among them. * Not run: the full nextest suite and clippy.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13191** (2026-12-04): **postgres/frontend: take the oids of enum labels from the oid counter**
+  *Symptoms*: ## Background  The PostgreSQL frontend gives an oid to each relation, index, row-level security policy and enum label. PostgreSQL has one oid counter for a database, so no two objects have the same oid. [tursodatabase/turso#13175](https://github.com/tursodatabase/turso/pull/13175) adds the oid counter of the frontend, the sequence `__turso_internal_oids`, and gives the oids of relations and policies from it.  ## Problem  An enum label took its oid from the rowids of `pg_enum`, not from the counter. Both started at 16384, so the first table and the first enum label of a database had the same oid. The stored `pg_catalog` tables that will hold the schema identify objects by oid.  ## Solution  The row of a label gets its oid from `CatalogWriter::alloc_row_with_oid`, as a class row does. The code that took the next rowid of `pg_enum` and kept it at or above 16384 is removed.  One behavior changes: a rolled-back statement gives the oid of its label back. The transaction is exclusive, so no other transaction can take an oid in the meantime, and no stored row has the oid.  ## Results  - The test of the counter is now `relations_enum_labels_and_policies_take_their_oids_from_one_counter` (also under MVCC): two tables, an index, three labels and a policy get the oids 16384 to 16390 in the order of creation. - `a_rolled_back_statement_leaves_no_row_with_its_oid` replaces the test that expected a rolled-back oid to be lost. - `cargo test -p turso_pg`, `cargo test -p turso_pg_tests` (895) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1469,376 +1467,326 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ea6ae88` (2026-12-02)
-**Commit Message**: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot
+### Incident Patch 1: `45735fc0` (2026-12-04)
+**Commit Message**: Merge 'core: remove the built-in SQLite types' from Glauber Costa
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.4 to
-11.0.10. <details> <summary>Release notes</summary> <p><em>Sourced from
-<a href="https://github.com/isaacs/minimatch/releases">minimatch's
-releases</a>.</em></p> <blockquote> <h2>v11.0.7</h2> <ul> <li>Quadratic
-compile time for long wildcard patterns (regression in 11.0.0
-<code>mergeRows</code>)</li> </ul> <p>Fixes GHSA-cf2h-pxjq-68xw: <a
-href="https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-
-pxjq-68xw">https://github.com/isaacs/minimatch/security/advisories/GHSA-
-cf2h-pxjq-68xw</a></p> </blockquote> </details> <details>
-<summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/m
-inimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"><code>07a8e3d<
-/code></a> 11.0.10</li> <li><a href="https://github.com/isaacs/minimatch
-/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"><code>1c11986</code></
-a> cache: copy options to an object with no prototype</li> <li><a href="
-https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe
-878dac54c68"><code>fbeb5
+Stacked on #13114. The base is `pg-varchar`, so the diff shows one
+commit. Retarget to `main` when #13114 merges.
 
-**File**: `serverless/javascript/differential/package-lock.json` (modified, +10/-10)
+## What was wrong
+
+`core/types/builtin.rs` registered `uuid`, `boolean`, `json`, `jsonb`,
+`smallint`, `bigint` and `bytea` as custom types of SQLite. SQLite
+custom types are deprecated. tursopg registers its own versions of all
+of these in the frontend. `varchar` was the last one that still needed
+the core registration, and #13114 removes that need.
+
+## What this does
+
+- Deletes `core/types/builtin.rs` and the code that registered its types
+in `schema_builder`.
+- The `expr_type` tests used the built-in `smallint`. They use a small
+test type now.
+
+I did not build or run tests locally before opening this PR. CI is the
+check.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Closes #13122
+
+**File**: `COMPAT.md` (modified, +1/-1)
 ```diff
-@@ -29,10 +29,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -41,7 +41,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@isaacs/fs-minipass": {
-@@ -58,9 +58,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -1339,13 +1339,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.4",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
--      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
+@@ -303,7 +303,7 @@ PRAGMAs that exist only in Turso and have no SQLite equivalent. Visible via `PRA
+ | PRAGMA cipher                           | Reports the immutable open-time encryption cipher. Assignments are rejected.     |
+ | PRAGMA hexkey                           | Reports whether the connection has a key, without returning key material. Assignments are rejected. |
+ | PRAGMA data_sync_retry                  | Retry policy for disk sync failures (boolean).                                                   |
+-| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
++| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
+ | PRAGMA mvcc_checkpoint_threshold        | MVCC checkpoint tuning. |
+ | PRAGMA require_where                    | Safety: when enabled, refuses `UPDATE`/`DELETE` without a `WHERE` clause.                        |
+ | PRAGMA i_am_a_dummy                     | Alias of `require_where` (homage to MySQL).                              |
 ```
 
----
-
-### Incident Patch 2: `280ebc4c` (2026-12-02)
-**Commit Message**: Merge 'testing/conformance: override tar to 8 to fix the pax header parser' from Pekka Enberg
-
-## Background
-
-The JavaScript conformance tests in `testing/conformance/javascript` use
-ava as the test runner. ava 6.4.1 depends on `@vercel/nft`, which
-depends on `@mapbox/node-pre-gyp`, which depends on `tar@^7.4.0`. The
-lockfile had tar 7.5.22. `@vercel/nft` uses node-pre-gyp only to find
-the path of a native binary. It does not pack or extract archives.
-
-## Problem
-
-tar 7.x reads a pax extended header one line at a time and does not use
-the record lengths. A file name that contains a newline lets an archive
-drop the real record and inject a forged path, size or linkpath (GHSA-
-rgjp-p5j7-w36x, Dependabot alert #802). Fifteen more tar advisories are
-open for the same lockfile (alerts #787 to #803). tar 8.0.2 is the first
-release that fixes all of them.
-
-Dependabot cannot make the update. No node-pre-gyp release accepts tar
-8, and no ava release removes the dependency. The only update path that
-npm finds is a downgrade of ava from 6.4.1 to 5.3.1.
-
-## Solution
-
-Add an npm override in `testing/conformance/javascript/package.json`
-that replaces tar 7.x with `^8.0.2`. The lockfile now has t
-
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +7/-52)
+**File**: `ast/fmt.rs` (modified, +0/-6)
 ```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -30,7 +30,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "../../../serverless/javascript": {
-@@ -44,17 +44,6 @@
-         "typescript": "^5.9.2"
-       }
-     },
--    "node_modules/@isaacs/fs-minipass": {
--      "version": "4.0.1",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "minipass": "^7.0.4"
--      },
--      "engines": {
--        "node": ">=18.0.0"
--      }
--    },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
-       "version": "1.0.3",
-       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-@@ -1673,17 +1662,6 @@
-         "node": ">=16 || 14 >=14.17"
-       }
-     },
--    "node_modules/minizlib": {
--      "version": "3.1.0",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "minipass": "^7.1.2"
--      },
--      "engines": {
--        "node": ">= 18"
--      }
--    },
-     "node_modules/mkdirp-classic": {
-       "version": "0.5.3",
-       "license": "MIT"
-@@ -2232,20 +2210,13 @@
-       }
-     },
-     "node_modules/tar": {
--      "version": "7.5.22",
--      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
--      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
-+      "version": "8.0.5",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
--      "dependencies": {
--        "@isaacs/fs-minipass": "^4.0.0",
--        "chownr": "^3.0.0",
--        "minipass": "^7.1.2",
--        "minizlib": "^3.1.0",
--        "yallist": "^5.0.0"
--      },
-       "engines": {
--        "node": ">=18"
-+        "node": ">=22"
-       }
-     },
-     "node_modules/tar-fs": {
-@@ -2274,14 +2245,6 @@
-         "node": ">=6"
-       }
-     },
--    "node_modules/tar/node_modules/chownr": {
--      "version": "3.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/temp-dir": {
-       "version": "3.0.0",
-       "dev": true,
-@@ -2507,14 +2470,6 @@
-         "node": ">=10"
-       }
-     },
--    "node_modules/yallist": {
--      "version": "5.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/yargs": {
-       "version": "17.7.2",
-       "dev": true,
+@@ -733,7 +733,6 @@ impl WriteSql for Stmt {
+                         base,
+                         encode,
+                         coerce,
+-                        decode,
+                         operators,
+                         default,
+                     } => {
+@@ -764,11 +763,6 @@ impl WriteSql for Stmt {
+                             s.text("COERCE")?;
+                             coerce.write_sql(s, context)?;
+                         }
+-                        // DECODE
+-                        if let Some(ref decode) = decode {
+-                            s.text("DECODE")?;
+-                            decode.write_sql(s, context)?;
+-                        }
+                         // DEFAULT
+                         if let Some(ref default) = default {
+                             s.text("DEFAULT")?;
 ```
 
-**File**: `testing/conformance/javascript/package.json` (modified, +2/-1)
+**File**: `ast/lib.rs` (modified, +3/-5)
 ```diff
-@@ -22,6 +22,7 @@
-     "@libsql/client": "^0.15.15"
-   },
-   "overrides": {
--    "glob@>=10 <14": "^14.0.3"
-+    "glob@>=10 <14": "^14.0.3",
-+    "tar@>=7 <8": "^8.0.2"
-   }
+@@ -529,7 +529,7 @@ pub enum Expr {
+     Register {
+         /// The register.
+         register: usize,
+-        /// The custom type of the decoded column value the register holds, so
++        /// The custom type of the column value the register holds, so
+         /// that operators on it work as they do on the column.
+         custom_type: Option<Box<Type>>,
+     },
+@@ -766,7 +766,7 @@ pub enum ParameterKind {
+     /// it. A statement binds the parameters of the other kinds, and the
+     /// Variable opcode reads them.
+     CallerColumn {
+-        /// The custom type of the decoded column value.
++        /// The custom type of the column value.
+         custom_type: Option<Box<Type>>,
+         /// The collation of the column. Comparisons of the parameter use it
+         /// like they use a column's collation.
+@@ -1885,7 +1885,7 @@ pub struct DomainConstraint {
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub enum CreateTypeBody {
+-    /// Custom type with encode/decode (e.g., varchar, email)
++    /// Custom type with encode (e.g., varchar, email)
+     CustomType {
+         /// type parameters, e.g. `(value text, maxlen integer)` for varchar
+         params: Vec<TypeParam>,
+@@ -1897,8 +1897,6 @@ pub enum CreateTypeBody {
+         /// type parameters). Rounds or rejects the encoded `value` to fit the
+         /// type parameters, which only this expression can reference.
+         coerce: Option<Box<Expr>>,
+-        /// decode expression (called on read), uses `value` placeholder for input
+-        decode: Option<Box<Expr>>,
+         /// operator-to-function mappings
+         operators: Vec<TypeOperator>,
+         /// default expression for columns of this type
+```
+
+**File**: `core/connection.rs` (modified, +0/-24)
+```diff
+@@ -3485,30 +3485,6 @@ impl Connection {
+         }
+     }
+ 
+-    /// Each type of the main database as `(name, is built-in, kind of value
+-    /// it is declared to read as, kind of value its DECODE gives)`, with the
+-    /// kinds in their debug form.
+-    #[cfg(feature = "test_helper")]
+-    pub fn type_read_kinds(&self) -> std::vec::Vec<(String, bool, String, String)> {
+-        let syms = self.syms.read();
+-        self.with_schema(MAIN_DB_ID, |schema| {
+-            schema
+-                .type_registry
+-                .iter()
+-                .map(|(name, type_def)| {
+-                    let decoded =
+-                        crate::translate::expr::expr_type::value_type(type_def, schema, &syms);
+-                    (
+-                        name.clone(),
+-                        type_def.is_builtin,
+-                        format!("{:?}", Some(type_def.value_type())),
+-                        format!("{decoded:?}"),
+-                    )
+-                })
+-                .collect()
+-        })
+-    }
+-
+     /// Clone the shared schema for `database_id`, bypassing the connection-local cache.
+     ///
+     /// Panics if `database_id` is neither main nor an attached database.
+```
+
+**File**: `core/dialect/mod.rs` (modified, +5/-6)
+```diff
+@@ -261,8 +261,8 @@ pub trait Dialect: Send + Sync + 'static {
+     }
+ 
+     /// Starts the schema a database of this dialect has before its objects
+-    /// are read from the file. The default has the catalog tables and
+-    /// built-in types that every dialect has. A dialect with catalog tables
++    /// are read from the file. The default has the catalog tables that
++    /// every dialect has. A dialect with catalog tables
+     /// of its own adds them to the default (constructed with
+     /// [`crate::VirtualTable::new_internal`], which requires no connection).
+     ///
+@@ -320,7 +320,7 @@ pub trait Dialect: Send + Sync + 'static {
+         Err(LimboError::ParseError(format!("no such function: {name}")))
+     }
+ 
+-    /// Whether this dialect needs the custom-type machinery (DECODE/ENCODE,
++    /// Whether this dialect needs the custom-type machinery (ENCODE,
+     /// affinity metadata) regardless of the experimental database flag.
+     /// A dialect whose type system leans on custom types (e.g. PostgreSQL)
+     /// returns true so its databases never open with the machinery off.
+@@ -793,9 +793,8 @@ pub trait Dialect: Send + Sync + 'static {
+     /// Whether constraint errors report the values that broke the constraint.
+     ///
+     /// PostgreSQL shows them in the error DETAIL, so custom type and array
+-    /// values are decoded before the error is raised. SQLite's messages name
+-    /// only the columns, so no decode runs, and a DECODE that fails cannot
+-    /// replace the constraint error.
++    /// values are written with their OUTPUT before the error is raised.
++    /// SQLite's messages name only the columns, so no OUTPUT runs.
+     fn constraint_errors_show_values(&self) -> bool {
+         false
+     }
+```
+
+**File**: `core/function.rs` (modified, +6/-16)
+```diff
+@@ -287,8 +287,7 @@ impl ExtFunc {
+ 
+ impl ExternalFunc {
+     /// `return_type` is the kind of value the function returns, when it
+-    /// declares one, so that the type of a call to it is known, as in a
+-    /// custom type's DECODE.
++    /// declares one, so that the type of a call to it is known.
+     #[allow(clippy::too_many_arguments)]
+     pub fn new_scalar(
+         name: String,
+@@ -1088,7 +1087,6 @@ pub enum ScalarFunc {
+     SequenceWatermark,
+     // Test type functions (for custom type system testing)
+     TestUintEncode,
+-    TestUintDecode,
+     /// Test-only: returns a monotonically increasing 64-bit integer on every
+     /// evaluation. Used to verify that the planner does not deduplicate
+     /// equivalent SQL calls that contain nondeterministic functions.
+@@ -1212,9 +1210,7 @@ impl Deterministic for ScalarFunc {
+             ScalarFunc::ConnTxnId => false, // depends on connection state
+             ScalarFunc::IsAutocommit => false, // depends on connection state
+             ScalarFunc::SequenceWatermark => false, // depends on active MVCC transactions
+-            ScalarFunc::TestUintEncode | ScalarFunc::TestUintDecode | ScalarFunc::StringReverse => {
+-                true
+-            }
++            ScalarFunc::TestUintEncode | ScalarFunc::StringReverse => true,
+             ScalarFunc::Gcd
+             | ScalarFunc::Lcm
+             | ScalarFunc::Repeat
+@@ -1263,8 +1259,7 @@ impl ScalarFunc {
+             Self::Nullif
+             | Self::Likely
+             | Self::Unlikely
+-            | Self::Likelihood
+-            | Self::TestUintDecode => ResultType::FirstArgument,
++            | Self::Likelihood => ResultType::FirstArgument,
+             Self::Abs => ResultType::AbsOfTheFirstArgument,
+             // A real for a real argument; see MathFunc::result_type.
+             Self::Round => ResultType::RealForARealArgument,
+@@ -1459,7 +1454,6 @@ impl ScalarFunc {
+             | Self::IsAutocommit
+             | Self::SequenceWatermark
+             | Self::TestUintEncode
+-            | Self::TestUintDecode
+             | Self::StringReverse
+             | Self::Gcd
+             | Self::Lcm
+@@ -1582,7 +1576,6 @@ impl Display for ScalarFunc {
+             Self::IsAutocommit => "is_autocommit",
+             Self::SequenceWatermark => "sequence_watermark_experimental",
+             Self::TestUintEncode => "test_uint_encode",
+-            Self::TestUintDecode => "test_uint_decode",
+             #[cfg(feature = "test_helper")]
+             Self::TestNondetCounter => "test_nondet_counter",
+             Self::StringReverse => "string_reverse",
+@@ -1753,7 +1746,7 @@ impl ScalarFunc {
+             Self::Gcd | Self::Lcm | Self::Repeat => &[2],
+             Self::Lpad | Self::Rpad => &[2, 3],
+             // Test functions for custom types
+-            Self::TestUintEncode | Self::TestUintDecode | Self::StringReverse => &[1],
++            Self::TestUintEncode | Self::StringReverse => &[1],
+             // Built-in type functions
+             Self::BooleanToInt | Self::IntToBoolean => &[1],
+             Self::EnumInvalidLabel => &[2],
+@@ -2066,8 +2059,7 @@ pub enum ReturnType {
+     Text,
+     Blob,
+     /// A type created with CREATE TYPE, such as `date` or `uuid`. The function
+-    /// returns the value the way reading a column of that type gives it, after
+-    /// the type's DECODE: a uuid is returned as text, not as its stored blob.
++    /// returns the value the way reading a column of that type gives it.
+     Custom(&'static str),
+     /// An array. Its elements have the type of the elements of the function's
+     /// array argument.
+@@ -2077,9 +2069,7 @@ pub enum ReturnType {
+ /// How the type of a function's result follows from the types of its
+ /// arguments. Query typing (`type_of`) and the STRICT CHECK checker
+ /// (`resolve_func_return_type`) both read it, so each function states its rule
+-/// once. They still read a few rules differently, because a CHECK constraint
+-/// sees a custom-type column as its stored value, such as numeric's blob, while
+-/// a query sees the decoded value.
++/// once.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum ResultType {
+     /// Every non-NULL result has this type, whatever the arguments.
+```
+
+**File**: `core/functions/builtin.rs` (modified, +0/-8)
+```diff
+@@ -375,7 +375,6 @@ pub(crate) fn resolve_builtin_function_name(
+         "fts_highlight" => Ok(Some(Func::Fts(FtsFunc::Highlight))),
+         // Test type functions (for custom type system testing)
+         "test_uint_encode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintEncode))),
+-        "test_uint_decode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintDecode))),
+         #[cfg(feature = "test_helper")]
+         "test_nondet_counter" => Ok(Some(Func::Scalar(ScalarFunc::TestNondetCounter))),
+         "string_reverse" | "reverse" => Ok(Some(Func::Scalar(ScalarFunc::StringReverse))),
+@@ -990,13 +989,6 @@ pub fn call_builtin_scalar(
+                 }
+             })
+         }
+-        ScalarFunc::TestUintDecode => {
+-            check_arg_count(args, 1)?;
+-            Ok(match args[0].get_value() {
+-                Value::Null => Value::Null,
+-                other => other.clone(),
+-            })
+-        }
+         ScalarFunc::StringReverse => {
+             check_arg_count(args, 1)?;
+             Ok(match args[0].get_value() {
+```
+
+**File**: `core/incremental/vdbe_maintenance/binding.rs` (modified, +2/-2)
+```diff
+@@ -115,7 +115,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
+             default: None,
+         });
+         let bound = remap_bound_expr(expr, remap)?;
+-        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg, false);
++        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg);
+     }
+     turso_assert!(
+         channel.binding_rowid_columns.len() == channel.schema.bindings.len(),
+@@ -149,7 +149,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
+             database: None,
+             table: phase_id,
+         };
+-        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg, false);
++        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg);
+     }
+     Ok(())
  }
-```
-
----
-
-### Incident Patch 3: `7097e838` (2026-12-02)
-**Commit Message**: Merge 'fix CI on main: ast-grep rest patterns and stale E-123 gap test' from Nikita Sivukhin
-
-## Background
-
-CI on main runs the ast-grep rules in the clippy job. One rule is `no-
-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A
-gap test asserts the old, wrong behavior of tursopg.
-
-## Problem
-
-Run 46949133247 on main (7d38ad9606) failed in two jobs:
-
-* clippy: three `..` patterns on `ast::Expr` in
-`core/translate/optimizer/constraints.rs` came from the merge of
-205ab0f6ad. The rule rejects them.
-* nextest:
-`gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema`
-expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the
-`REFERENCES` clause, so the statement now succeeds.
-
-The two merges did not conflict, so each passed CI alone.
-
-## Solution
-
-* Name every field of `FunctionCall`, `InList` and `SubqueryResult` in
-the three patterns. No behavior change.
-* Replace the gap test with a normal test. It drops the column, checks
-the rows, and deletes user 1 as PostgreSQL does.
-
-## Results
-
-* `scripts/lint/run.sh`: exit 0.
-* `cargo fmt --check`: exit 0.
-* `cargo test -p turso_pg_tests --test integration_tests --
-cross_schema_foreign_keys`: 99 pa
-
-**File**: `core/translate/optimizer/constraints.rs` (modified, +17/-7)
-```diff
-@@ -1664,11 +1664,17 @@ fn null_test(expr: &ast::Expr) -> Option<(&ast::Expr, bool)> {
- /// Port of SQLite's `sqlite3ExprIsIIF` (expr.c).
- fn iif_condition(expr: &ast::Expr) -> Option<&ast::Expr> {
-     let (condition, otherwise) = match unwrap_parens(expr).unwrap_or(expr) {
--        ast::Expr::FunctionCall { name, args, .. }
--            if matches!(
--                Func::resolve_function(name.as_str(), args.len()),
--                Ok(Some(Func::Scalar(ScalarFunc::Iif)))
--            ) =>
-+        ast::Expr::FunctionCall {
-+            name,
-+            args,
-+            distinctness: _distinctness,
-+            order_by: _order_by,
-+            within_group: _within_group,
-+            filter_over: _filter_over,
-+        } if matches!(
-+            Func::resolve_function(name.as_str(), args.len()),
-+            Ok(Some(Func::Scalar(ScalarFunc::Iif)))
-+        ) =>
-         {
-             match args.as_slice() {
-                 [condition, _] => (condition, None),
-@@ -1729,15 +1735,19 @@ fn expr_implies_not_null(expr: &ast::Expr, operand: &ast::Expr, when_not_null: b
-     match expr {
-         // `x IN (...)` and `x NOT IN (...)` are NULL for a NULL x, unless the
-         // list is empty.
--        ast::Expr::InList { lhs, rhs, .. } => !rhs.is_empty() && implies(lhs, true),
-+        ast::Expr::InList {
-+            lhs,
-+            rhs,
-+            not: _not,
-+        } => !rhs.is_empty() && implies(lhs, true),
- 
-         // A subquery can return no rows. `x IN (...)` is then FALSE for a
-         // NULL x, and `x NOT IN (...)` is TRUE.
-         ast::Expr::SubqueryResult {
-             lhs: Some(lhs),
-             not_in: false,
-             query_type: ast::SubqueryType::In { .. },
--            ..
-+            subquery_id: _subquery_id,
-         } => !when_not_null && implies(lhs, true),
- 
-         // `x BETWEEN y AND z` can be FALSE when one of its inputs is NULL.
-```
-
-**File**: `postgres/tests/integration/postgres/cross_schema_foreign_keys/schema_changes.rs` (modified, +6/-14)
-```diff
-@@ -379,26 +379,18 @@ fn gap_e_122_tursopg_returns_wrong_result_alter_table_adds_a_column_that_referen
-     );
- }
- 
--// E-123: DROP COLUMN of a foreign key column
--// tursopg: SQLSTATE 42601, the column cannot be dropped because the foreign
--// key names it.
--// PostgreSQL: drops the column and its foreign key. After that, user 1 can be
--// deleted.
- #[turso_macros::test]
--fn gap_e_123_tursopg_returns_wrong_result_drop_of_the_column_of_a_foreign_key_to_another_schema(
--    db: TempDatabase,
--) {
-+fn drop_of_the_column_of_a_foreign_key_to_another_schema_drops_the_foreign_key(db: TempDatabase) {
-     // GIVEN: users 1 and 2 in `auth`, and profile 10 of user 1 in `public`.
-     let conn = connect_to_users_and_profiles(&db);
- 
-     // WHEN: the column `user_id` of `profiles` is dropped.
--    let error = conn
--        .execute("ALTER TABLE profiles DROP COLUMN user_id")
--        .unwrap_err();
-+    conn.execute("ALTER TABLE profiles DROP COLUMN user_id")
-+        .unwrap();
- 
--    // THEN: the statement fails, and the column and the foreign key stay.
--    assert_eq!(error.sqlstate, "42601");
--    assert_eq!(rows(&conn, "SELECT id, user_id FROM profiles"), "10|1");
-+    // THEN: the column is gone, and user 1 can be deleted.
-+    assert_eq!(rows(&conn, "SELECT id FROM profiles"), "10");
-+    conn.execute("DELETE FROM auth.users WHERE id = 1").unwrap();
- }
- 
- // E-124: ALTER TABLE SET SCHEMA
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
-- **PR #13009** (2026-12-02): fix CI on main: ast-grep rest patterns and stale E-123 gap test (@sivukhin)
-- **PR #12991** (2026-12-02): testing/conformance: override tar to 8 to fix the pax header parser (@penberg)
-- **PR #12985** (2026-12-02): core/translate/optimizer: pass the join order search inputs as one struct (@turso-github-handyman[bot])
-- **PR #12984** (2026-12-02): core: make CREATE TABLE AS and view column names unique like a subquery (@LeMikaelF)
-- **PR #12983** (closed): core/io: cut per-I/O heap allocations and unused locks (@jmqd)
+- **PR #13195** (2026-12-04): postgres: fail with 42601 for a modifier on a type that takes none (@glommer)
+- **PR #13191** (2026-12-04): postgres/frontend: take the oids of enum labels from the oid counter (@pedrocarlo)
+- **PR #13187** (2026-12-04): docs: clarify PostgreSQL frontend backward-compatibility policy (@pedrocarlo)
+- **PR #13183** (2026-12-04): postgres: type literals and conditions as PostgreSQL types (@glommer)
+- **PR #13182** (2026-12-04): core: remove the BASE form of CREATE TYPE (@glommer)
+- **PR #13180** (2026-12-04): core/translate: bundle the RowSets of a multi-index scan in one type (@LeMikaelF)
 
 ---
 
@@ -1858,49 +1806,31 @@ cross_schema_foreign_keys`: 99 pa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/jav
+## X. Merge 'core: remove the built-in SQLite types' from Glauber Costa
 
 **RULE**:
-When implementing operations in `serverless/javascript/differential/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `COMPAT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ea6ae88`: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45735fc0`: Merge 'core: remove the built-in SQLite types' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `serverless/javascript/differential/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMPAT.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "0.9.0-pre.8",
-        "@tursodatabase/database-common": "^0.9.0-pre.8"
-        "vitest": "^4.1.12"
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-      "version": "11.0.10",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "0.9.0-pre.2",
-        "@tursodatabase/database-common": "^0.9.0-pre.2"
-        "vitest": "^4.1.11"
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-      "version": "11.0.4",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
-      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
+| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ea6ae88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45735fc0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

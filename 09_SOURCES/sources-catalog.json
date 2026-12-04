@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "229e7cce",
+    "sourceVersion": "6f16770e",
     "license": "NOASSERTION",
-    "contentHash": "b0ac5a8907ce9c9f4cd6fb44e25f574b218e3b2736d9c3612670008f9bf61528",
-    "lastHarvestedAt": "2026-12-04T17:34:47.701Z",
+    "contentHash": "4d5e066de1647d0caa627829b5f0f933228afbcde24b9023c7f6e45431f4668b",
+    "lastHarvestedAt": "2026-12-04T23:34:50.349Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "60ec64a8",
+    "sourceVersion": "1f03b579",
     "license": "MIT",
-    "contentHash": "9980484fd190d52302505904638dcb58bb1e795880a9c72cffa9855d8644d3a2",
-    "lastHarvestedAt": "2026-12-03T22:18:07.337Z",
+    "contentHash": "d735af27f38700360838c7f0b5da8cda957bed92a644a06e1885d3f784319209",
+    "lastHarvestedAt": "2026-12-04T23:34:53.197Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "9ac2f058",
+    "sourceVersion": "ad3dc67f",
     "license": "Apache-2.0",
-    "contentHash": "53556664922f4cb191c27999978cb5484258bcaa76bc9f181b07dd8fe4252487",
-    "lastHarvestedAt": "2026-12-03T15:25:48.794Z",
+    "contentHash": "631ef82ff4e6ef4fa5888352742fab9eade868ec44933cff4038ddf1ccaf3446",
+    "lastHarvestedAt": "2026-12-04T23:34:39.741Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
@@ -13285,8 +13285,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
     "sourceVersion": "hf-inclusionai-ling-3.2-air",
     "license": "Open-Source",
-    "contentHash": "d5dae586c4120d0cb9d3e67cf5cfa1f8ca265efb2c3d8fbb87be838429bcd925",
-    "lastHarvestedAt": "2026-11-27T07:03:36.609Z",
+    "contentHash": "31264f0f6b9f10241fbce5e77d917a912589b2d1274a30cae26ddc12a226fa2b",
+    "lastHarvestedAt": "2026-12-04T23:34:37.251Z",
     "learningId": "learn-huggingface-inclusionai-ling-3-2-air"
   },
   "microfeed-microfeed": {

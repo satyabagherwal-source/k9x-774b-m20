@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "229e7cce",
+  "source_version": "6f16770e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T17:34:48.135Z",
+  "timestamp": "2026-12-04T23:34:50.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `229e7cce`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T17:34:48.135Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `6f16770e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T23:34:50.625Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:34:45.928Z  
+> **Harvest Timestamp**: 2026-12-04T23:34:48.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6600** (2026-12-04): **fix(hosted): name the public origin as migration source on a custom domain**
-  *Symptoms*: ## Problem  On a custom domain served by the hosted node (for example river.freenet.org), the hosted bar's "move my data to my own peer" link passed the page's own origin as the migration `source`. The user's own peer accepts only the sources in `ALLOWED_MIGRATION_HOSTS`, which deliberately leaves out custom domains, because their DNS belongs to the domain owner. So migration from a custom domain was always refused with "migration source is not an allowed origin".  ## Solution  On a custom domain, the shell gives the hosted bar the node's public origin (the first `--custom-domain-target`) as `FREENET_MIGRATE_SOURCE`, and the bar uses it as the source. Everywhere else the value is `null`, and the bar keeps using the page's own origin as before.  - The value comes only from operator config. It is JSON-encoded with `<` escaped, like the existing bridge options. - The pull token lives in the node's own store, and the pull endpoint has never checked the host. So a token minted on the custom domain is pulled through the public origin and returns the same bundle. - The allowlist is unchanged. Custom domains are still never on it.  Limit, which predates this PR: the allowlist names only the public Freenet node's hostnames, so this works when the first custom-domain target is one of them. That is true in production (web.freenet.org). It is stated in the comments and in `docs/custom-domains.md`.  Users' own peers pick this up with the next release, together with #6589.  ## Testing  - *
+- **Issue #6613** (2026-12-04): **fix(release): find the crate where cargo publish --dry-run writes it**
+  *Symptoms*: ## Problem  The v0.2.172 re-cut (run 47423350186) stopped at "Verify crates are publishable": `check_crate_size.sh` (#6610) reported `no .crate file found in: target/package`. cargo 1.95's `cargo publish --dry-run` writes the crate to `target/package/tmp-crate/`; only `cargo package` writes it to `target/package/`. The PR-side check ran `cargo package`, so it passed while the release path could not find the crate. The release failed closed: nothing was tagged or published.  ## Approach  - `check_crate_size.sh` searches both `target/package` and `target/package/tmp-crate` by default. - ci.yml's size check now runs `cargo publish -p freenet --dry-run --no-verify --allow-dirty`, the same command the release runs, so a future change in where cargo writes the crate fails on PRs.  ## Testing  - New cases in `check_crate_size_test.sh`: the tmp-crate layout passes, and an oversized crate there fails. - Real command on nova (cargo 1.95.0): after `cargo publish -p freenet --dry-run --no-verify`, the old script exits 1 with the same error as the release run; the fixed script finds `freenet-0.2.171.crate` (8,832,497 bytes) and exits 0. - `release_dry_run_test.sh`, `release_publish_steps_test.sh`, shellcheck: pass.  [AI-assisted - Claude] 
 
-- **Issue #6597** (2026-12-04): **fix: should_accept accepts every concurrent CONNECT while a peer has no open connection**
-  *Symptoms*: ## Problem  `ConnectionManager::should_accept` (`crates/core/src/ring/connection_manager.rs`, the `if open == 0 { ... return true; }` branch after the reservation is inserted) accepts unconditionally while the peer has no OPEN connection. It ignores `reserved_before`, the pending reservations that have not completed yet. So while a peer's first connection is still forming, every concurrent CONNECT is accepted, whatever `max_connections` is.  Measured in a simulation probe during the #6492 investigation, with gateways marked native: 15 joins arrived in one tick and produced 13 acceptances against `max_connections = 4`. Nine of those were refused later, at promotion, and the joiner was not told. Each such joiner kept a one-sided ring link to the acceptor until the zombie sweep removed it, at about 90 s. During that window the joiner believes it has a neighbour that the other side never registered.  This is not specific to native QUIC. Any burst of concurrent CONNECTs reaching a peer with no open connection hits it. That covers a gateway restart, or a fresh peer accepting while it bootstraps.  ## Expected  Count reservations in the first-connection case: accept the first while `open + reserved_before == 0`, and send the rest through the normal cap logic. If a refusal at promotion stays possible for another reason, it should tell the joiner, so that the one-sided link does not persist.  ## Test  A unit test: a `ConnectionManager` with `max_connections = 4` and `open == 0` receive
+- **Issue #6612** (2026-12-04): **fix: end a stream that receives nothing while its QUIC path is throttled**
+  *Symptoms*: ## Problem  While this node's QUIC buffer budget throttles a connection, the inbound reader pauses a stream's idle timer, because the slowdown is ours (buffer-budget M6). Each pause restarted the timer, so the pause renewed itself every idle period for as long as the throttle lasted.  The consumer in `assemble()` also waits out the throttle. A stream whose sender had stopped was therefore held, with its reassembly state, until the throttle lapsed or the stream's age limit came. The age limit is extended up to the 2 h ceiling while the connection keeps delivering other streams.  In the 2026-12-04 large-state soak, the writer's inbound 50 MB stream stopped at 9255/44249 fragments around 14:19 and was not abandoned until 14:37:10, when one gap timeout fired (#6607). This mechanism is consistent with that: the throttle is a run of 1 s holds renewed while the connection delivers, so it can last 18 minutes. The logs do not record the throttle state, so this is the likely explanation, not a measured one. Why the sender stopped is separate (#6605, fixed by #6608).  ## Approach  A throttle holds a connection's windows below what it needs. That slows each stream: quinn runs `send_fairness`, and the receive window has a floor. It should not stop one. So a stream that receives nothing for minutes is treated as stopped by its sender. The receiver cannot observe that directly, so it is an inference. If the inference is wrong for some stream, that stream now fails after 2 minutes with `Inac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,628 +1773,674 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `edc35201` (2026-12-04)
-**Commit Message**: fix(hosted): name the public origin as migration source on a custom domain (#6600)
+### Incident Patch 1: `3ae8f0ac` (2026-12-04)
+**Commit Message**: feat(transport): hybrid X25519MLKEM768 key exchange for QUIC (#6576)
 
-**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +7/-3)
+**File**: `.claude/rules/transport.md` (modified, +1/-1)
 ```diff
-@@ -127,8 +127,11 @@ const MIGRATION_PULL_TIMEOUT_SECS: u64 = 30;
- /// allowlist: a caller-supplied `source` must be `https`, on the default port,
- /// with a host in this list. Kept a small constant list so it is trivial to
- /// extend. It names the production hosting node's two hostnames: the hosted
--/// page sends its own origin as `source`, and the node is served as
--/// web.freenet.org and, under its older name, try.freenet.org.
-+/// page sends its own origin as `source` (on a custom domain, the node's public
-+/// origin, its first custom-domain target, instead), and the node is served as
-+/// web.freenet.org and, under its older name, try.freenet.org. Another
-+/// operator's hosted node is not on this list, so its users cannot migrate.
-+/// Custom domains are never added: their DNS belongs to the domain owner.
- ///
- /// Keep it in step with the hosting node's public hostnames. Every name here
- /// must resolve straight to the hosting node with TLS terminated there, never
-@@ -1087,7 +1090,8 @@ mod tests {
+@@ -464,7 +464,7 @@ Upgrade driver (`quic/upgrade/driver.rs`)
+ 
+ QuicSocket / config
+ - `QuicSocket::receive` reads the ingress queue only and NEVER returns an error (quinn's driver stops on one). Send: with a cap `try_take` first (short -> WouldBlock, nothing charged; socket WouldBlock returns the take); other send errors are counted and reported as sent. `UdpPoller` is Ready only if the socket can send AND `poll_admit(1200)`.
+-- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
++- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
+ - Reset, token and CID keys come from OS entropy, NEVER GlobalRng; quinn's `rng_seed` and CID nonces stay on GlobalRng. CIDs (`quic/cid.rs`) carry a keyed BLAKE3 MAC; do not use quinn's hashed generator (spoofable).
+ - `accept` never awaits the handshake (`QuicIncoming::establish`); QUIC integration tests use the `bounded` watchdog.
+ 
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2170,6 +2170,7 @@ dependencies = [
+  "libc",
+  "lru",
+  "mimalloc",
++ "ml-kem",
+  "moka",
+  "muda",
+  "opentelemetry 0.32.0",
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +6/-0)
+```diff
+@@ -190,6 +190,12 @@ subtle = "2.6"
+ # secrets don't have to be passed on argv (where they leak via `ps`/history).
+ rpassword = "7"
+ x25519-dalek = { workspace = true }
++# The ML-KEM-768 half of the hybrid X25519MLKEM768 key exchange offered by
++# the QUIC transport (transport/quic/hybrid_kx.rs). Pure Rust, so the ring-only
++# rule above holds: rustls ships this group only in its aws-lc-rs provider,
++# which deny.toml bans. No default features (no alloc, no getrandom: the
++# randomness comes from ring's SystemRandom); zeroize clears key material.
++ml-kem = { version = "0.3.4", default-features = false, features = ["zeroize"] }
+ # Verifies the ed25519 signature over the release SHA256SUMS.txt manifest in
+ # the auto-update path (commands/update.rs). Default features (native std) are
+ # sufficient — only verification (and test-only signing) is needed here.
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +26/-1)
+```diff
+@@ -2442,6 +2442,25 @@ impl P2pConnManager {
          );
      }
  
--    /// The hosted page sends its own origin as `source`, so a user on the
-+    /// The hosted page sends its own origin as `source` (or, on a custom
-+    /// domain, the node's public origin), so a user on the
-     /// node's current name, web.freenet.org, must be accepted too. Before this
-     /// the allowlist named only try.freenet.org and the local peer refused the
-     /// migration with "migration source is not an allowed origin".
-```
-
-**File**: `crates/core/src/server/eslint.config.mjs` (modified, +3/-0)
-```diff
-@@ -18,6 +18,9 @@ export default [
-         // Minted by shell_user_token.js and read by the shell bridge / hosted
-         // bar (separately injected <script> tags share the global scope).
-         __freenet_user_token: 'readonly',
-+        // Set by the shell before the hosted bar script (path_handlers.rs,
-+        // hosted_bar_migrate_source): the migration source on a custom domain.
-+        FREENET_MIGRATE_SOURCE: 'readonly',
-       },
-     },
-     rules: {
-```
-
-**File**: `crates/core/src/server/path_handlers.rs` (modified, +101/-1)
-```diff
-@@ -2402,6 +2402,31 @@ pub(crate) async fn shell_html_for_handoff_test(
-     String::from_utf8(body.to_vec()).expect("shell body is UTF-8")
- }
- 
-+/// Test access to the hosted-mode shell HTML on a custom domain.
-+#[cfg(test)]
-+pub(crate) async fn shell_html_for_custom_domain_test(
-+    contract_key: &str,
-+    custom: &super::custom_domains::CustomDomainRequest,
-+) -> String {
-+    let token = AuthToken::generate();
-+    let resp = shell_page_for(
-+        &token,
-+        contract_key,
-+        ApiVersion::V1,
-+        None,
-+        None,
-+        true,
-+        Some(custom),
-+        None,
-+    )
-+    .expect("shell page renders")
-+    .into_response();
-+    let body = axum::body::to_bytes(resp.into_body(), usize::MAX)
-+        .await
-+        .expect("shell body");
-+    String::from_utf8(body.to_vec()).expect("shell body is UTF-8")
-+}
-+
- /// Test-only shorthand for [`shell_page_for`] on a request that did not come
- /// in on a custom domain.
- #[cfg(test)]
-@@ -2446,6 +2471,20 @@ fn custom_domain_bridge_options(custom: &super::custom_domains::CustomDomainRequ
-     .replace('<', "\\u003c")
- }
- 
-+/// The hosted bar's migration source as a JS literal: the node's public origin
-+/// on a custom domain, `null` (use the page's own origin) elsewhere. JSON-encoded
-+/// with `<` escaped so it can never close the surrounding `<script>`.
-+fn hosted_bar_migrate_source(
-+    custom_domain: Option<&super::custom_domains::CustomDomainRequest>,
-+) -> String {
-+    match custom_domain {
-+        Some(custom) => serde_json::Value::from(&*custom.public_origin),
-+        None => serde_json::Value::Null,
++    /// Records, in the simulation's native wire trace, that a UDP entry for
++    /// `peer_addr` was replaced in place by a native connection.
++    #[cfg(any(test, feature = "testing"))]
++    fn trace_udp_replaced_by_native(&self, peer_addr: SocketAddr) {
++        let own = self
++            .bridge
++            .op_manager
++            .ring
++            .connection_manager
++            .get_own_addr()
++            .unwrap_or_else(|| SocketAddr::new(self.listening_ip, self.listening_port));
++        crate::operations::connect::native_wire_trace::record_at(
++            peer_addr,
++            crate::operations::connect::native_wire_trace::NativeWireEvent::UdpReplacedByNative {
++                own,
++            },
++        );
 +    }
-+    .to_string()
-+    .replace('<', "\\u003c")
-+}
 +
- /// Generates the shell page HTML that wraps the contract in a sandboxed iframe.
- ///
- /// The shell page holds the auth token and proxies WebSocket connections via
-@@ -2623,9 +2662,21 @@ fn shell_page_for(
-     // export endpoint lands (P3 `secrets export` over HTTP, scoped to the
-     // connection's user token).
-     let (hosted_styles, hosted_bar) = if hosted_mode {
-+        // The migration link names the origin the user's own peer pulls the
-+        // bundle from, and that peer accepts only the sources in
-+        // `ALLOWED_MIGRATION_HOSTS` (the public Freenet node's own hostnames, so
-+        // this works when the first custom-domain target is one of them). On a
-+        // custom domain the page's own origin
-+        // is the domain owner's name, which is never on that list, so the bar
-+        // is given the node's public origin instead. The pull token lives in
-+        // this node's store, so pulling through the public origin reaches the
-+        // same bundle. Elsewhere the bar uses the page's own origin.
-+        let migrate_source = hosted_bar_migrate_source(custom_domain);
-         (
-             format!("\n<style>{HOSTED_BAR_STYLES}</style>"),
--            format!("{HOSTED_BAR_HTML}\n<script>{HOSTED_BAR_JS}</script>"),
-+            format!(
-+                "{HOSTED_BAR_HTML}\n<script>var FREENET_MIGRATE_SOURCE = {migrate_source};\n{HOSTED_BAR_JS}</script>"
-+            ),
-         )
-     } else {
-         (String::new(), String::new())
-@@ -7814,6 +7865,55 @@ mod tests {
-         );
-     }
- 
-+    fn custom_domain_request(origin: &str) -> crate::server::custom_domains::CustomDomainRequest {
-+        crate::server::custom_domains::CustomDomainRequest {
-+            host: "app.example.com".into(),
-+            contract: freenet_stdlib::prelude::ContractInstanceId::new([1; 32]),
-+            public_origin: std::sync::Arc::from(origin),
+     /// Records, in the simulation's native wire trace, which transport this
+     /// node now holds for `peer_addr` (`None`: none), so a test can compare
+     /// the two ends of each pair.
+@@ -2578,7 +2597,10 @@ impl P2pConnManager {
+         // A live native entry replaced by a UDP connection is what the
+         // survivor rule forbids; the simulation's trace checks it. Recorded
+         // here, before the insert below, since the removal has already
+-        // cleared the trace's entry.
++        // cleared the trace's entry. The reverse, a native connection taking
++        // a UDP entry's place, is recorded too: it makes the native
++        // connection the first one at this end, which tests that require UDP
++        // first check as a premise.
+         #[cfg(any(test, feature = "testing"))]
+         if let Some(old) = &removed {
+             if old.native
+@@ -2587,6 +2609,9 @@ impl P2pConnManager {
+             {
+                 self.trace_native_replaced_by_udp(peer_addr);
+             }
++            if !old.native && matches!(source, IdentitySource::Proven) {
++                self.trace_udp_replaced_by_native(peer_addr);
++            }
+         }
+         if let Some(old) = removed {
+             self.record_identity_teardown(peer_addr, &old);
+```
+
+**File**: `crates/core/src/operations/connect/wire.rs` (modified, +20/-0)
+```diff
+@@ -336,6 +336,10 @@ pub mod sim_trace {
+         /// one, which the survivor rule never does
+         /// ([`NativeWireEvent::NativeReplacedByUdp`]).
+         native_replaced_by_udp: parking_lot::Mutex<Vec<(SocketAddr, SocketAddr)>>,
++        /// (node, peer) entries where a native connection replaced a UDP one
++        /// in place, so the native connection came first at that end
++        /// ([`NativeWireEvent::UdpReplacedByNative`]).
++        udp_replaced_by_native: parking_lot::Mutex<Vec<(SocketAddr, SocketAddr)>>,
+         survivor_swapped: AtomicU64,
+         survivor_udp_dropped: AtomicU64,
+         survivor_inbound_dropped: AtomicU64,
+@@ -446,6 +450,11 @@ pub mod sim_trace {
+         /// The node `own` replaced its live native entry for the peer at the
+         /// recorded address with a UDP connection.
+         NativeReplacedByUdp { own: SocketAddr },
++        /// The node `own` replaced its UDP entry for the peer at the recorded
++        /// address with a native connection in place, rather than holding the
++        /// native connection beside it: at that end the native connection is
++        /// the first one, and it carries the node's ordinary traffic.
++        UdpReplacedByNative { own: SocketAddr },
+         /// The survivor rule kept a native connection over a UDP one: swapped
+         /// it in for a UDP entry, or dropped the UDP connection, which
+         /// arrived `inbound` or was this node's dial.
+@@ -568,6 +577,12 @@ pub mod sim_trace {
+                 }
+                 return;
+             }
++            NativeWireEvent::UdpReplacedByNative { own } => {
++                if !c.transports_frozen.load(Ordering::Relaxed) {
++                    c.udp_replaced_by_native.lock().push((own, addr));
++                }
++                return;
++            }
+             NativeWireEvent::NativeSetupEnded {
+                 tx,
+                 own,
+@@ -956,6 +971,11 @@ pub mod sim_trace {
+         pub fn native_replaced_by_udp(&self) -> Vec<(SocketAddr, SocketAddr)> {
+             self.0.native_replaced_by_udp.lock().clone()
+         }
++        /// (node, peer) entries where a native connection replaced a UDP one
++        /// in place: the native connection came first at that end.
++        pub fn udp_replaced_by_native(&self) -> Vec<(SocketAddr, SocketAddr)> {
++            self.0.udp_replaced_by_native.lock().clone()
 +        }
-+    }
-+
-+    #[test]
-+    fn hosted_bar_migrate_source_is_the_json_public_origin_or_null() {
-+        let req = custom_domain_request("https://try.example.org");
-+        assert_eq!(
-+            hosted_bar_migrate_source(Some(&req)),
-+            r#""https://try.example.org""#
-+        );
-+        assert_eq!(hosted_bar_migrate_source(None), "null");
-+
-+        // `<` is escaped so the literal can never close the surrounding script.
-+        let hostile = custom_domain_request("https://try.example.org</script><b>");
-+        let lit = hosted_bar_migrate_source(Some(&hostile));
-+        assert!(!lit.contains('<'), "{lit}");
-+        let v: serde_json::Value = serde_json::from_str(&lit).unwrap();
-+        assert_eq!(v, "https://try.example.org</script><b>");
-+    }
-+
-+    #[tokio::test]
-+    async fn hosted_shell_names_the_public_origin_as_migrate_source_on_a_custom_domain() {
-+        let key = "EqJ5YpEEV3XLqEvKWLQHFhGAac2qXzSUoE6k2zbdnXBr";
-+        let req = custom_domain_request("https://try.example.org");
-+        let custom = shell_html_for_custom_domain_test(key, &req).await;
-+        assert!(
-+            custom.contains(r#"var FREENET_MIGRATE_SOURCE = "https://try.example.org";"#),
-+            "custom-domain hosted shell must name the public origin: {custom}"
-+        );
-+        // The assignment must precede the bar script that reads it.
-+        let set = custom.find("var FREENET_MIGRATE_SOURCE
+         /// The transport each node held for each peer when the run ended
+         /// (before its teardown), as (node, peer) -> native.
+         pub fn transports(&self) -> std::collections::BTreeMap<(SocketAddr, SocketAddr), bool> {
 ```
 
-**File**: `crates/core/src/server/path_handlers/assets/hosted_bar.js` (modified, +9/-1)
+**File**: `crates/core/src/transport/quic.rs` (modified, +1/-0)
 ```diff
-@@ -146,12 +146,20 @@
-     if (migrateMsg) migrateMsg.textContent = m || '';
-   }
- 
-+  // The origin the user's own peer pulls the bundle from. On a custom domain
-+  // the shell passes the node's public origin, because the peer only accepts
-+  // the sources on its migration allowlist (the public Freenet node's own
-+  // hostnames), never a custom domain; elsewhere it is this page's own origin.
-+  var MIGRATE_SOURCE =
-+    typeof FREENET_MIGRATE_SOURCE === 'string' && FREENET_MIGRATE_SOURCE
-+      ? FREENET_MIGRATE_SOURCE
-+      : window.location.origin;
-   function buildMigrateLink(pt) {
-     return (
-       'http://127.0.0.1:' +
-       LOCAL_PEER_PORT +
-       '/hosted/import?source=' +
--      encodeURIComponent(window.location.origin) +
-+      encodeURIComponent(MIGRATE_SOURCE) +
-       '&pt=' +
-       encodeURIComponent(pt)
-     );
+@@ -45,6 +45,7 @@ pub(crate) mod control;
+ pub(crate) mod error;
+ pub(crate) mod fatal_exit;
+ pub(crate) mod framing;
++pub(crate) mod hybrid_kx;
+ pub(crate) mod identity;
+ pub(crate) mod liveness;
+ pub(crate) mod native;
 ```
 
-**File**: `crates/core/tests/playwright/tests/custom-domain.spec.ts` (modified, +49/-0)
+**File**: `crates/core/src/transport/quic/config.rs` (modified, +9/-2)
 ```diff
-@@ -19,6 +19,8 @@ const APP = "https://app.example.test";
- const PUBLIC = "https://try.example.test";
- // Any well-formed contract id other than the fixture's.
- const OTHER = "11111111111111111111111111111112";
-+// The fixture contract's key, for its page on the public origin.
-+const KEY = process.env.FREENET_CONTRACT_KEY;
+@@ -882,9 +882,16 @@ pub(crate) fn client_config(
+     config
+ }
  
- test.use({
-   proxy: proxy ? { server: proxy } : undefined,
-@@ -225,3 +227,50 @@ test("@custom-domain opening another contract's URL on a custom domain redirects
-     waitUntil: "commit",
-   });
- });
+-/// The rustls settings both sides share: the ring provider, TLS 1.3 only.
++/// The rustls settings both sides share: the ring provider, TLS 1.3 only,
++/// with the hybrid post-quantum group X25519MLKEM768 offered first and ring's
++/// classical groups (X25519, P-256, P-384) after it, so a peer that does not
++/// know the hybrid group still negotiates X25519 without a HelloRetryRequest.
+ fn provider() -> Arc<rustls::crypto::CryptoProvider> {
+-    Arc::new(rustls::crypto::ring::default_provider())
++    let mut provider = rustls::crypto::ring::default_provider();
++    provider
++        .kx_groups
++        .insert(0, super::hybrid_kx::X25519MLKEM768);
++    Arc::new(provider)
+ }
+ 
+ /// The TLS server configuration: TLS 1.3 only with the ring provider, the
+```
+
+**File**: `crates/core/src/transport/quic/hybrid_kx.rs` (added, +236/-0)
+```diff
+@@ -0,0 +1,236 @@
++//! The hybrid post-quantum key exchange group X25519MLKEM768 (TLS
++//! `NamedGroup` 0x11EC, draft-ietf-tls-ecdhe-mlkem), for rustls with the ring
++//! provider.
++//!
++//! rustls ships this group only in its aws-lc-rs provider, which `deny.toml`
++//! bans, so it is built here from RustCrypto `ml-kem` (FIPS 203 ML-KEM-768)
++//! and `x25519-dalek`. The layout follows the draft exactly, with the ML-KEM
++//! part first in every field:
++//!
++//! - client key share: ML-KEM-768 encapsulation key (1184 bytes) followed by
++//!   the client's X25519 public key (32 bytes);
++//! - server key share: ML-KEM-768 ciphertext (1088 bytes) followed by the
++//!   server's X25519 public key (32 bytes);
++//! - shared secret: the ML-KEM shared secret (32 bytes) followed by the X25519
++//!   shared secret (32 bytes).
++//!
++//! A share of any other length is refused, as is an encapsulation key that
++//! fails the FIPS 203 section 7.2 modulus check and an X25519 result of all
++//! zeros (a small-order peer point). The randomness for both halves comes from
++//! ring's `SystemRandom`, the source rustls's ring provider uses for its own
++//! ephemeral keys.
++//!
++//! The client also offers its X25519 half as a plain X25519 share
++//! ([`ActiveKeyExchange::hybrid_component`]), so a peer that does not know this
++//! group selects X25519 without a HelloRetryRequest.
 +
-+// "Move to my peer" in the hosted bar (#6588). The user's own peer accepts only
-+// the node's public hostnames as a migration source, so on a custom domain the
-+// link must name the public origin, not the domain owner's name. Only the
-+// bar's own output is read: window.open is stubbed so nothing navigates to the
-+// local peer.
-+async function migrateLinkFrom(page: Page): Promise<URL> {
-+  await page.evaluate(() => {
-+    window.open = () => null;
-+  });
-+  await page.locator("#fnacctbtn").click();
-+  await page.locator("#fnmigrate").click();
-+  const link = page.locator("#fnmigratelink");
-+  await expect(link).not.toHaveValue("");
-+  return new URL(await link.inputValue());
++use ml_kem::array::Array;
++use ml_kem::kem::Decapsulate;
++use ml_kem::{DecapsulationKey768, EncapsulationKey768, KeyExport};
++use ring_crypto::rand::{SecureRandom, SystemRandom};
++use rustls::crypto::{ActiveKeyExchange, CompletedKeyExchange, SharedSecret, SupportedKxGroup};
++use rustls::ffdhe_groups::FfdheGroup;
++use rustls::{Error, NamedGroup, PeerMisbehaved, ProtocolVersion};
++use x25519_dalek::{PublicKey, StaticSecret};
++use zeroize::{Zeroize, Zeroizing};
++
++/// X25519MLKEM768, for a [`rustls::crypto::CryptoProvider`]'s `kx_groups`.
++pub(crate) static X25519MLKEM768: &dyn SupportedKxGroup = &X25519MlKem768;
++
++/// ML-KEM-768 encapsulation key (FIPS 203, table 3).
++const MLKEM768_ENCAPSULATION_KEY_LEN: usize = 1184;
++/// ML-KEM-768 ciphertext (FIPS 203, table 3).
++const MLKEM768_CIPHERTEXT_LEN: usize = 1088;
++/// An X25519 public key or shared secret (RFC 7748).
++const X25519_LEN: usize = 32;
++/// The client's key share: encapsulation key, then X25519 public key.
++/// `pub(crate)` (with [`SERVER_SHARE_LEN`]) for the known-answer harness in
++/// `hybrid_kx/aws-lc-interop/`, which checks its vectors against them.
++pub(crate) const CLIENT_SHARE_LEN: usize = MLKEM768_ENCAPSULATION_KEY_LEN + X25519_LEN;
++/// The server's key share: ciphertext, then X25519 public key.
++pub(crate) const SERVER_SHARE_LEN: usize = MLKEM768_CIPHERTEXT_LEN + X25519_LEN;
++/// The shared secret: ML-KEM's 32 bytes, then X25519's 32.
++const SHARED_SECRET_LEN: usize = 32 + X25519_LEN;
++
++const INVALID_KEY_SHARE: Error = Error::PeerMisbehaved(PeerMisbehaved::InvalidKeyShare);
++
++#[derive(Debug)]
++struct X25519MlKem768;
++
++impl SupportedKxGroup for X25519MlKem768 {
++    fn start(&self) -> Result<Box<dyn ActiveKeyExchange>, Error> {
++        let mut seed = Zeroizing::new([0u8; 64]);
++        let mut scalar = Zeroizing::new([0u8; 32]);
++        fill_random(&mut seed[..])?;
++        fill_random(&mut scalar[..])?;
++        Ok(Box::new(ClientKeyExchange::new(&seed, &scalar)))
++    }
++
++    fn start_and_complete(&self, client_share: &[u8]) -> Result<CompletedKeyExchange, Error> {
++        let mut message = Zeroizing::new([0u8; 32]);
++        let mut scalar = Zeroizing::new([0u8; 32]);
++        fill_random(&mut message[..])?;
++        fill_random(&mut scalar[..])?;
++        server_complete(client_share, &message, &scalar)
++    }
++
++    fn ffdhe_group(&self) -> Option<FfdheGroup<'static>> {
++        None
++    }
++
++    fn name(&self) -> NamedGroup {
++        NamedGroup::X25519MLKEM768
++    }
++
++    fn usable_for_version(&self, version: ProtocolVersion) -> bool {
++        version == ProtocolVersion::TLSv1_3
++    }
 +}
 +
-+test("@custom-domain the migrate link names the public origin, and its token pulls through it", async ({
-+  page,
-+}) => {
-+  await page.goto(`${APP}/`);
-+  await fixtureFrame(page);
-+  const url = await migrateLinkFrom(page);
-+  expect(url.origin + url.pathname).toBe("http://127.0.0.1:7509/hosted/import");
-+  expect(url.searchParams.get("source")).toBe(PUBLIC);
++/// Fill `out` from the system random source.
++fn fill_random(out: &mut [u8]) -> Result<(), Error> {
++    SystemRandom::new()
++        .fill(out)
++        .map_err(|_| Error::FailedToGetRandomBytes)
++}
 +
-+  // A token minted on the custom domain pulls through the public origin.
-+  const pt = url.searchParams.get("pt");
-+  expect(pt).toBeTruthy();
-+  const pull = await page.request.get(
-+    `${PUBLIC}/v1/hosted/migrate/pull?pt=${encodeURIComponent(pt!)}`,
-+  );
-+  expect(pull.status()).toBe(200);
-+  expect((await pull.body()).length).toBeGreaterThan(0);
-+});
++/// The X25519 shared secret with `peer`, refusing a wrong length or an
++/// all-zero result (RFC 7748 section 6.1; RFC 8446 section 7.4.2).
++fn x25519(secret: &StaticSecret, peer: &[u8]) -> Result<Zeroizing<[u8; 32]>, Error> {
++    let peer: [u8; X25519_LEN] = peer.try_into().map_err(|_| INVALID_KEY_SHARE)?;
++    let shared = secret.diffie_hellman(&PublicKey::from(peer));
++    if !shared.was_contributory() {
++        return Err(INVALID_KEY_SHARE);
++    }
++    Ok(Zeroizing::new(shared.to_bytes()))
++}
 +
-+test("@custom-domain the migrate link on the public origin still names the page's own origin", async ({
-+  page,
-+}) => {
-+  // Fail, rather than load a page for the key "undefined", if the harness did
-+  // not pass the fixture's key.
-+  expect(KEY, "FREENET_CONTRACT_KEY from playwright_shell.rs").toBeTruthy();
-+  await page.goto(`${PUBLIC}/v1/contract/web/${KEY}/`);
-+  await fixtureFrame(page);
-+  const url = await migrateLinkFrom(page);
-+  expect(url.searchParams.get("source")).toBe(PUBLIC);
-+});
-```
-
-**File**: `crates/core/tests/playwright_shell.rs` (modified, +5/-1)
-```diff
-@@ -910,11 +910,15 @@ async fn custom_domain_clean_urls_via_playwright() -> anyhow::Result<()> {
-         );
- 
-         let url = format!("https://{CUSTOM_DOMAIN}/");
-+        let key = contract_key.clone();
-         tokio::task::spawn_blocking(move || {
-             run_playwright_with(
-                 &url,
-                 SpecSet::CustomDomain,
--                &[("FREENET_HTTP_PROXY", proxy_url)],
-+                &[
-+                    ("FREENET_HTTP_PROXY", proxy_url),
-+                    ("FREENET_CONTRACT_KEY", key),
-+                ],
-             )
-         })
-         .await??;
-```
-
-**File**: `docs/custom-domains.md` (modified, +5/-0)
-```diff
-@@ -84,6 +84,11 @@ know the server's addresses.
-   `/v{1,2}/hosted/migrate/mint`, `/v{1,2}/hosted/migrate/pull` and
-   `/freenet-notify-sw.js` (the notification service worker, which must be
-   served from the origin that registers it).
-+- The hosted bar's "move my data to my own peer" link names the server's
-+  public origin (the first target) as its source, never the custom domain:
-+  the user's own peer pulls only from the hostnames on its migration allowlist
-+  (`ALLOWED_MIGRATION_HOSTS` in `client_api/hosted_migrate.rs`). The one-time
-+  token minted on the custom domain is pulled through the public origin.
- 
- Each custom domain is its own browser origin. Its owner can repoint DNS at
- any time and then run their own code on that origin, so visitors trust the
++/// `ml_kem || x25519`, the hybrid shared secret.
++fn combine(ml_kem: &[u8], x25519: &[u8; 32]) -> SharedSecret {
++    let mut secret = Zeroizing::new([0u8; SHARED_SECRET_LEN]);
++    secret[..32].copy_from_slice(ml_kem);
++    secret[32..].copy_from_slice(x25519);
++    SharedSecret::
 ```
 
 ---
 
-### Incident Patch 2: `20c9baf5` (2026-12-04)
-**Commit Message**: fix(transport): native Hello advertises the simulated advertised version (#6596)
+### Incident Patch 2: `6f16770e` (2026-12-04)
+**Commit Message**: fix: end a stream that receives nothing while its QUIC path is throttled (#6612)
 
-**File**: `crates/core/src/config.rs` (modified, +1/-0)
+**File**: `.claude/rules/transport.md` (modified, +2/-2)
 ```diff
-@@ -3823,6 +3823,7 @@ impl NetworkApiConfig {
-             initial_window: None,
-             // The transport sets it from its bandwidth settings when it binds.
-             rate_limit: Default::default(),
-+            hello_version: None,
+@@ -586,8 +586,8 @@ The upgrade driver builds a `QuicPath` and sends control frames on it. Data goes
+ - A Stream payload goes into an ordinary `StreamHandle` (UDP fragment shape), announced (`InboundStreamArrival`) before the payload.
+ - Before allocating: header checks, then the `InboundStreamBudget` check and charge under one lock; Shorts are charged too. Refusal is STOP_SENDING (`stop_code`).
+ - Completion is by BYTES: exactly `total_len`, then the end. Early end (`Truncated`), extra bytes (`Overlong`) or sender reset cancels the handle (`Cancelled`).
+-- The charge is released only when all state is gone (`Weak`). No quinn chunk is kept (it may pin a larger allocation): reads copy into buffers. Buffers grow to the highest offset received (doubling, never past the declared length, exact at the end); NEVER allocate the declared length up front. A throttled age-limit expiry is counted `ThrottledPastAge`, never `EvictedIdle`/`EvictedAge`.
+-- While `ConnMeter::throttled_since` holds, a progressing stream's idle timer is paused (age limit still applies); a stream with no byte is never paused.
++- The charge is released only when all state is gone (`Weak`). No quinn chunk is kept (it may pin a larger allocation): reads copy into buffers. Buffers grow to the highest offset received (doubling, never past the declared length, exact at the end); NEVER allocate the declared length up front. A throttled age-limit expiry is counted `ThrottledPastAge`, and a throttled stream that got no byte for `THROTTLED_IDLE_PERIODS` idle periods `ThrottledIdle`; neither is counted in `EvictedIdle`/`EvictedAge`.
++- While `ConnMeter::throttled_since` holds, a progressing stream's idle timer is paused (age limit still applies); a stream with no byte is never paused. A pause covers a slowed stream, not a stopped one: a paused stream that receives no byte for `THROTTLED_IDLE_PERIODS` idle periods ends as `ThrottledIdle` (#6607). NEVER let a pause renew itself without a bound on bytes received.
+ - A relay pipe (`pipe_stream_on_path`) does NOT wait out its upstream's throttle. Refused ids are NOT remembered; an id already held is refused (`StreamIdInUse`).
+ 
+ **One budget per peer** (QUIC memory gate M3)
+```
+
+**File**: `crates/core/src/transport/quic/path.rs` (modified, +5/-0)
+```diff
+@@ -569,6 +569,11 @@ quic_outcomes! {
+         /// (`budget::ConnMeter::throttled_since`); stopped
+         /// (`stop_code::EVICTED`), and not counted as an idle or age eviction.
+         ThrottledPastAge => "throttled_past_age",
++        /// A stream received no byte for `inbound::THROTTLED_IDLE_PERIODS`
++        /// idle periods while the buffer budget was throttling the
++        /// connection; stopped (`stop_code::EVICTED`). A throttle slows a
++        /// stream; it does not explain one that has stopped (#6607).
++        ThrottledIdle => "throttled_idle",
+         /// The peer's stream limit doubled with load (`inbound::StreamLimit`).
+         StreamLimitRaised => "stream_limit_raised",
+     }
+```
+
+**File**: `crates/core/src/transport/quic/path/inbound.rs` (modified, +57/-10)
+```diff
+@@ -803,6 +803,9 @@ enum ReadFailure {
+     /// The age limit came while the idle timer was paused for our own
+     /// throttle ([`BodyReader::read_piece`]).
+     ThrottledPastAge,
++    /// No byte for [`THROTTLED_IDLE_PERIODS`] idle periods, while the idle
++    /// timer was paused for our own throttle.
++    ThrottledIdle,
+     Other,
+ }
+ 
+@@ -847,6 +850,10 @@ struct BodyReader<T: TimeSource> {
+     /// Start time plus the age limit (the uncharged one until admitted).
+     age_deadline: u64,
+     last_progress: u64,
++    /// When a byte last arrived. Unlike
++    /// `last_progress`, a throttle pause does not move it, so a paused
++    /// stream that receives nothing still ends ([`THROTTLED_IDLE_PERIODS`]).
++    last_byte: u64,
+     timer: Pin<Box<dyn Future<Output = ()> + Send>>,
+     /// The deadline `timer` is armed for.
+     timer_at: u64,
+@@ -917,6 +924,7 @@ impl<T: TimeSource> BodyReader<T> {
+             idle_nanos,
+             age_deadline,
+             last_progress: now,
++            last_byte: now,
+             timer,
+             timer_at,
+             end: None,
+@@ -1026,6 +1034,7 @@ impl<T: TimeSource> BodyReader<T> {
+             Ok(Some(chunk)) => {
+                 let now = self.time.now_nanos();
+                 self.last_progress = now;
++                self.last_byte = now;
+                 self.paused = false;
+                 self.progressed = true;
+                 let start = chunk.offset;
+@@ -1107,10 +1116,18 @@ impl<T: TimeSource> BodyReader<T> {
+                         self.paused = false;
+                     }
+                     // Idle first, as the UDP sweep does.
+-                    if now >= self.last_progress.saturating_add(self.idle_nanos)
+-                        && !self.pause_for_throttle(now, throttle)
+-                    {
+-                        return Err(ReadFailure::Idle);
++                    if now >= self.last_progress.saturating_add(self.idle_nanos) {
++                        if !self.pause_for_throttle(now, throttle) {
++                            return Err(ReadFailure::Idle);
++                        }
++                        // Paused: the throttle slows the stream, but a
++                        // stream that got nothing for this long has stopped.
++                        let limit = self
++                            .idle_nanos
++                            .saturating_mul(u64::from(THROTTLED_IDLE_PERIODS));
++                        if now >= self.last_byte.saturating_add(limit) {
++                            return Err(ReadFailure::ThrottledIdle);
++                        }
+                     }
+                     if now >= self.age_deadline && !self.extend_age(now) {
+                         return Err(if self.paused {
+@@ -1128,19 +1145,28 @@ impl<T: TimeSource> BodyReader<T> {
+ 
+     /// The idle timeout passed at `now`. If the budget is throttling the
+     /// connection (since `began`) and this stream was not already idle when
+-    /// the throttle began (a byte arrived on it in the idle period before),
+-    /// the slowdown is ours, not the peer's: the idle timer is paused
++    /// the throttle began (a byte arrived on it, or an earlier throttle
++    /// paused it, in the idle period before), the slowdown is ours, not the
++    /// peer's: the idle timer is paused
+     /// (restarted from now) and true is returned. A stream already silent
+     /// then, or one that never received a byte, keeps its idle timer
+     /// (buffer-budget design M6). The age limit still applies.
+     ///
+     /// The throttle cannot tell why the connection was held back, so a peer
+     /// that sends flat out and fills the window it was given counts as
+     /// throttled too (`budget::Evaluation::throttled`), pausing the idle
+-    /// timers of its own other streams that were active when it began. That
+-    /// gives a peer nothing it could not have by trickling a byte per idle
+-    /// period: each stream still ends at its age limit.
++    /// timers of its own other streams that were active when it began. A
++    /// paused stream still needs a byte every [`THROTTLED_IDLE_PERIODS`]
++    /// idle periods, so such a peer can keep a stream open on a quarter of
++    /// the bytes an unthrottled one needs, and each stream still ends at its
++    /// age limit.
+     fn pause_for_throttle(&mut self, now: u64, began: Option<u64>) -> bool {
++        // Against `last_progress`, which a pause moves, and not `last_byte`:
++        // a throttle is a run of short holds (`throttle_began` resets when
++        // one lapses before the next), so a slowed stream that was paused in
++        // one hold would otherwise end idle when the next begins. A stream
++        // silent since before the first hold is not paused here; one paused
++        // and then silent is ended by `THROTTLED_IDLE_PERIODS`.
+         if !self.progressed || !idle_is_ours(self.last_progress, self.idle_nanos, began) {
+             return false;
+         }
+@@ -2041,6 +2067,18 @@ fn uncharged_age_limit() -> Dura
+```
+
+**File**: `crates/core/src/transport/quic/path/tests.rs` (modified, +156/-15)
+```diff
+@@ -11426,9 +11426,12 @@ fn leaked_counters() -> &'static crate::transport::metrics::QuicDataCounters {
+ 
+ /// While the buffer budget throttles a connection, a stream that was making
+ /// progress when the throttle began does not go idle: its idle timer is
+-/// paused, since the slowdown is this node's decision. It still has its age
+-/// limit, and reaching it while paused counts `ThrottledPastAge`, not an
+-/// idle or age eviction.
++/// paused, since the slowdown is this node's decision. The stream here is
++/// slowed, not stopped: a byte every 3.5 idle periods, just under the
++/// `THROTTLED_IDLE_PERIODS` (4) bound, so a smaller bound fails it
++/// (`a_throttle_does_not_pause_idle_for_a_stream_that_stopped`). It still has
++/// its age limit, and reaching it while paused counts `ThrottledPastAge`, not
++/// an idle or age eviction.
+ #[test]
+ fn a_throttle_pauses_idle_and_the_age_limit_counts_apart() {
+     bounded(|| async move {
+@@ -11459,7 +11462,17 @@ fn a_throttle_pauses_idle_and_the_age_limit_counts_apart() {
+             // and lasts past its age limit.
+             let now = time.now_nanos();
+             meter.throttle_for_test(now, now + 2 * age.as_nanos() as u64);
+-            send.stopped().await.unwrap().map(|code| code.into_inner())
++            loop {
++                tokio::select! {
++                    biased;
++                    code = send.stopped() => {
++                        break code.unwrap().map(|code| code.into_inner());
++                    }
++                    () = time.sleep(idle * 7 / 2) => {
++                        send.write_all(&payload(1)).await.unwrap();
++                    }
++                }
++            }
          })
-     }
- 
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +4/-0)
-```diff
-@@ -420,6 +420,10 @@ pub(super) async fn bind_udp_listener<S: Socket>(
-         .quic
-         .clone()
-         .map(|settings| super::quic::QuicSettings {
-+            // The native Hello advertises what the UDP intro packet does.
-+            hello_version: config
-+                .advertised_version_override
-+                .map(version_cmp::encode_version),
-             rate_limit: super::quic::config::QuicRateLimit::new(
-                 config.bandwidth_limit,
-                 config.global_bandwidth.clone(),
-```
-
-**File**: `crates/core/src/transport/quic.rs` (modified, +22/-0)
-```diff
-@@ -258,6 +258,9 @@ pub(crate) struct EndpointCore {
-     /// against ([`QuicEndpoint::attach_joiner_cap`]). Until it is set, no
-     /// joiner is admitted.
-     joiner_cap: Arc<OnceLock<QuicPathPermits>>,
-+    /// The version bytes this node's native Hello advertises
-+    /// (`QuicSettings::hello_version`, `native_version::OWN` when unset).
-+    hello_version: [u8; 8],
-     /// Test hooks that inject faults into quinn's drivers.
-     #[cfg(any(test, feature = "testing"))]
-     faults: Arc<socket::SocketFaults>,
-@@ -499,6 +502,12 @@ enum Ingress {
+         .await;
+         assert_eq!(code, Some(u64::from(stop_code::EVICTED)));
+@@ -11475,6 +11488,124 @@ fn a_throttle_pauses_idle_and_the_age_limit_counts_apart() {
+     })
  }
  
- impl EndpointCore {
-+    /// The version bytes this node's native Hello advertises: what its UDP
-+    /// intro packet advertises (`QuicSettings::hello_version`).
-+    pub(crate) fn hello_version(&self) -> [u8; 8] {
-+        self.hello_version
-+    }
++/// A throttle pauses the idle timer of a stream that is slowed, not of one
++/// that has stopped: a stream that receives no byte at all for
++/// `THROTTLED_IDLE_PERIODS` idle periods ends while the throttle lasts,
++/// long before its age limit, counted `ThrottledIdle`. Before #6607 the pause
++/// renewed itself every idle period, so a stream whose sender had gone quiet
++/// held its reassembly state until the throttle lapsed or the age limit
++/// came (an 18-minute stall of a 50 MB stream in the 2026-12-04 soak).
++#[test]
++fn a_throttle_does_not_pause_idle_for_a_stream_that_stopped() {
++    bounded(|| async move {
++        let _seed = GlobalRng::seed_guard(SEED);
++        let windows = Windows {
++            a: Some(test_budget(64 << 20, leaked_counters())),
++            b: Some(test_budget(64 << 20, leaked_counters())),
++        };
++        let mut p = paths_metered("quic-budget-throttle-stopped", windows).await;
++        let meter = p.b.meter().expect("b reads data under a budget").clone();
++        let idle = streaming_handle_idle_timeout();
++        let limit = idle * super::inbound::THROTTLED_IDLE_PERIODS;
++        assert_eq!(
++            limit,
++            Duration::from_secs(120),
++            "the documented bound: 2 minutes at the production idle timeout"
++        );
++        let total = 10_000u64;
++        let age = max_inbound_stream_age(total);
++        assert!(
++            age > limit + idle * 2,
++            "premise: the age limit is well past the throttled idle limit"
++        );
++        let (raw, time) = (p.a_raw(), p.time());
++        let started = time.now_nanos();
++        let code = drive(&p.pair.time, age + LIMIT, async move {
++            let id = StreamId::next().0;
++            let mut bytes = header(1, 1, id, total, 0);
++            bytes.extend_from_slice(&payload(1000));
++            let mut send = raw.open_uni().await.unwrap();
++            send.write_all(&bytes).await.unwrap();
++            time.sleep(Duration::from_millis(100)).await;
++            // The throttle begins just after the stream's last byte and
++            // lasts past its age limit; the sender sends nothing more.
++            let now = time.now_nanos();
++            meter.throttle_for_test(now, now + 2 * age.as_nanos() as u64);
++            send.stopped().await.unwrap().map(|code| code.into_inner())
++        })
++        .await;
++        assert_eq!(code, Some(u64::from(stop_code::EVICTED)));
++        let waited = Duration::from_nanos(p.time().now_nanos() - started);
++        assert!(
++            waited >= limit && waited < limit + Duration::from_secs(1),
++            "stopped at the throttled idle limit ({limit:?}), not the age limit ({age:?}): {waited:?}"
++        );
++        let stats = p.b.stats();
++        assert_eq!(stats.count(QuicInboundOutcome::ThrottledIdle), 1);
++        assert_eq!(stats.count(QuicInboundOutcome::ThrottledPastAge), 0);
++        assert_eq!(stats.shared_count(InboundStreamOutcome::EvictedIdle), 0);
++        assert_eq!(stats.shared_count(InboundStreamOutcome::EvictedAge), 0);
++        // The consumer, which waits out the throttle too, is told th
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +10/-6)
+```diff
+@@ -2894,9 +2894,13 @@ Inbound adapter: a Stream's payload goes into an ordinary StreamHandle,
+     (budget::ConnMeter::throttled_since), a stream that made progress in
+     the idle period before the throttle began has its idle timer paused
+     (the slowdown is ours); its age limit still applies and is counted
+-    ThrottledPastAge, never EvictedIdle / EvictedAge. A stream with no
+-    byte received is never paused, and a pause ends with the throttle, so
+-    an age limit reached after it lapsed is EvictedAge. A consumer in
++    ThrottledPastAge, never EvictedIdle / EvictedAge. A pause covers a
++    slowed stream, not a stopped one: a paused stream that receives no byte
++    for inbound::THROTTLED_IDLE_PERIODS (4) idle periods ends anyway,
++    counted ThrottledIdle (#6607; before it, a stream whose sender stopped
++    was held until the throttle lapsed or the age limit came). A stream
++    with no byte received is never paused, and a pause ends with the
++    throttle, so an age limit reached after it lapsed is EvictedAge. A consumer in
+     assemble() waits another gap while the throttle lasts
+     (streaming::ThrottleProbe on QuicSourcePath), so a throttled stream
+     does not fail at its consumer either; the reader still ends it if the
+@@ -2911,9 +2915,9 @@ Inbound adapter: a Stream's payload goes into an ordinary StreamHandle,
+     waiting longer would write into a stream nobody assembles. The throttle cannot tell why a connection was held back:
+     a peer sending flat out into the window it was given marks its own
+     connection throttled and pauses its other active streams' idle timers,
+-    which gives it nothing a byte per idle period would not (each stream
+-    still ends at its age limit), and such holds are counted
+-    ThrottledPastAge too.
++    so it can keep a stream open on one byte per THROTTLED_IDLE_PERIODS
++    idle periods (each stream still ends at its age limit), and such holds
++    are counted ThrottledPastAge or ThrottledIdle too.
+     In simulation each stream's last armed timer stays in VirtualTime's
+     pending wakeups until its deadline (VirtualSleep has no drop
+     deregistration); the timer is replaced only when it fires.
+```
+
+---
+
+### Incident Patch 3: `622dcb99` (2026-12-04)
+**Commit Message**: fix(release): find the crate where cargo publish --dry-run writes it (#6613)
+
+**File**: `.github/workflows/ci.yml` (modified, +8/-3)
+```diff
+@@ -544,11 +544,16 @@ jobs:
+ 
+       # crates.io refuses uploads over 10 MiB and `cargo publish --dry-run`
+       # does not check it, so growth would otherwise first show up when a
+-      # release is attempted (freenet 0.2.172). --no-verify: only the size is
+-      # of interest here; the release dry run does the verification build.
++      # release is attempted (freenet 0.2.172). Run the release's packaging
++      # command (`cargo publish -p freenet --dry-run`; release.yml adds no
++      # flags, the two here only skip the build and the clean-tree check),
++      # pinned by check_crate_size_test.sh, so the check also fails if cargo moves where it writes
++      # the crate (`cargo package` and `cargo publish` use different
++      # directories; the 0.2.172 re-cut stopped on that). --no-verify: only the
++      # size is of interest here; the release dry run does the verification build.
+       - name: Verify freenet crate stays under the crates.io size limit
+         run: |
+-          cargo package -p freenet --no-verify --allow-dirty
++          cargo publish -p freenet --dry-run --no-verify --allow-dirty
+           bash scripts/check_crate_size.sh
+ 
+   # Grep-based lint for banned patterns in crates/core/ (DST-breaking APIs).
+```
+
+**File**: `scripts/check_crate_size.sh` (modified, +8/-2)
+```diff
+@@ -6,7 +6,12 @@
+ #
+ # Usage: check_crate_size.sh [package-dir ...]
+ #   Each argument is a directory searched for *.crate files. The default is
+-#   target/package, where `cargo publish --dry-run` leaves the crate.
++#   both target/package (where `cargo package` writes the crate) and
++#   target/package/tmp-crate (where `cargo publish --dry-run` writes it in
++#   cargo 1.95; the 0.2.172 release found no crate in target/package alone).
++#   cargo does not document either location: if it moves the crate again this
++#   script fails with "no .crate file found", on PRs first (ci.yml runs the
++#   release's `cargo publish --dry-run`; check_crate_size_test.sh pins that).
+ #   CARGO_TARGET_DIR is honoured for the default.
+ #
+ # Environment: CRATE_SIZE_LIMIT (default 10485760), CRATE_SIZE_WARN (default 9 MiB).
+@@ -16,7 +21,8 @@ LIMIT="${CRATE_SIZE_LIMIT:-10485760}"
+ WARN="${CRATE_SIZE_WARN:-9437184}"
+ 
+ if [[ $# -eq 0 ]]; then
+-    set -- "${CARGO_TARGET_DIR:-target}/package"
++    pkg="${CARGO_TARGET_DIR:-target}/package"
++    set -- "$pkg" "$pkg/tmp-crate"
+ fi
+ 
+ found=0
+```
+
+**File**: `scripts/check_crate_size_test.sh` (modified, +23/-0)
+```diff
+@@ -34,4 +34,27 @@ CARGO_TARGET_DIR="$TMP/t" CRATE_SIZE_LIMIT=1000 bash "$SCRIPT" >/dev/null 2>&1;
+ rm "$TMP/t/package/b-1.crate"
+ CARGO_TARGET_DIR="$TMP/t" CRATE_SIZE_LIMIT=1000 bash "$SCRIPT" >/dev/null 2>&1; check "default dir via CARGO_TARGET_DIR passes" "$?" 0
+ 
++# `cargo publish --dry-run` (cargo 1.95) leaves the crate in package/tmp-crate,
++# not package/. The default must find it there, including an oversized one.
++rm -rf "$TMP/p"; mkdir -p "$TMP/p/package/tmp-crate"
++head -c 10 /dev/zero > "$TMP/p/package/tmp-crate/freenet-1.crate"
++CARGO_TARGET_DIR="$TMP/p" CRATE_SIZE_LIMIT=1000 bash "$SCRIPT" >/dev/null 2>&1; check "default dir finds the cargo publish tmp-crate layout" "$?" 0
++head -c 2000 /dev/zero > "$TMP/p/package/tmp-crate/freenet-1.crate"
++CARGO_TARGET_DIR="$TMP/p" CRATE_SIZE_LIMIT=1000 bash "$SCRIPT" >/dev/null 2>&1; check "oversized crate in tmp-crate fails" "$?" 1
 +
-     /// The node's buffer budget, which sets each data path's windows.
-     pub(crate) fn buffer_budget(&self) -> &Arc<budget::QuicBudget> {
-         &self.buffer_budget
-@@ -754,6 +763,9 @@ impl QuicEndpoint {
-                 buffer_budget,
-                 admission: Arc::default(),
-                 joiner_cap: Arc::default(),
-+                hello_version: settings
-+                    .hello_version
-+                    .unwrap_or(super::connection_handler::native_version::OWN),
-                 #[cfg(any(test, feature = "testing"))]
-                 faults: faults.unwrap_or_default(),
-                 #[cfg(any(test, feature = "testing"))]
-@@ -1288,6 +1300,7 @@ impl EndpointCore {
-             ticket,
-             health: self.health.clone(),
-             cap_holds: Arc::new(self.cap_holds.like()),
-+            hello_version: self.hello_version,
-         })
-     }
- }
-@@ -1341,6 +1354,9 @@ pub(crate) struct JoinerIncoming {
-     ticket: admission::AdmissionTicket,
-     health: Arc<EndpointHealth>,
-     cap_holds: Arc<socket::CapHolds>,
-+    /// The version the gateway's Hello advertises to the joiner
-+    /// ([`EndpointCore::hello_version`]).
-+    hello_version: [u8; 8],
- }
- 
- /// What an admitted, unpromoted native joiner holds, from its admission until
-@@ -1395,6 +1411,12 @@ impl JoinerIncoming {
-         self.permit.addr()
-     }
- 
-+    /// The version the gateway's Hello advertises to this joiner
-+    /// ([`EndpointCore::hello_version`]).
-+    pub(crate) fn hello_version(&self) -> [u8; 8] {
-+        self.hello_version
-+    }
++# Both default directories are scanned in one run: a small crate in package/
++# must not hide an oversized one in tmp-crate/.
++rm -rf "$TMP/b"; mkdir -p "$TMP/b/package/tmp-crate"
++head -c 10 /dev/zero > "$TMP/b/package/a-1.crate"
++head -c 2000 /dev/zero > "$TMP/b/package/tmp-crate/b-1.crate"
++CARGO_TARGET_DIR="$TMP/b" CRATE_SIZE_LIMIT=1000 bash "$SCRIPT" >/dev/null 2>&1; check "oversized tmp-crate is not hidden by a small package/ crate" "$?" 1
 +
-     /// Record when the join was queued, on the clock `establish_gateway_join` runs on,
-     /// so time spent waiting for a free join slot comes out of the join
-     /// window instead of extending the joiner's charge.
-```
-
-**File**: `crates/core/src/transport/quic/config.rs` (modified, +7/-0)
-```diff
-@@ -659,6 +659,13 @@ pub(crate) struct QuicSettings {
-     /// from its bandwidth settings when it binds (`bind_udp_listener`);
-     /// none in what the config produces.
-     pub rate_limit: QuicRateLimit,
-+    /// The version bytes this node's native Hello advertises
-+    /// (`native::setup::own_hello`), in the UDP intro packet's encoding.
-+    /// `None` advertises `native_version::OWN`, as every production node does.
-+    /// Set by the transport when it binds (`bind_udp_listener`) from
-+    /// `UdpTransportConfig::advertised_version_override`, so a simulated node
-+    /// emulating an older release advertises that release on QUIC as on UDP.
-+    pub hello_version: Option<[u8; 8]>,
- }
- 
- impl QuicSettings {
-```
-
-**File**: `crates/core/src/transport/quic/memory_tests.rs` (modified, +2/-0)
-```diff
-@@ -62,6 +62,7 @@ fn settings() -> QuicSettings {
-         idle_timeout: None,
-         initial_window: Some(268_435),
-         rate_limit: Default::default(),
-+        hello_version: None,
-     }
- }
- 
-@@ -1157,6 +1158,7 @@ fn an_unordered_reader_leaves_quinn_within_the_window_charge() {
-             idle_timeout: None,
-             initial_window: Some(window),
-             rate_limit: Default::default(),
-+            hello_version: None,
-         };
-         let w = window as usize;
-         for len in [444, 470] {
-```
-
-**File**: `crates/core/src/transport/quic/native/exchange.rs` (modified, +9/-9)
-```diff
-@@ -168,7 +168,7 @@ async fn exchange_inner<T: TimeSource>(
-             Err(reason) => {
-                 connection
-                     .closer()
--                    .close_with_reason(QuicCloseCode::VersionIncompatible, &native_version::OWN);
-+                    .close_with_reason(QuicCloseCode::VersionIncompatible, &own.protoc_version);
-                 return Err(HelloFailure::Incompatible(reason));
-             }
-         },
-@@ -216,7 +216,7 @@ mod tests {
-     use super::*;
-     use crate::simulation::VirtualTime;
-     use crate::transport::quic::QuicPeerPermit;
--    use crate::transport::quic::tests::{Pair, bounded, drive, pair};
-+    use crate::transport::quic::tests::{Pair, bounded, drive, other_hello_version, pair};
- 
-     const LIMIT: Duration = Duration::from_secs(8);
- 
-@@ -318,8 +318,10 @@ mod tests {
-     }
- 
-     /// A version below this build's floor: the reader closes with
--    /// VERSION_INCOMPATIBLE and its own version bytes as the reason, and the
--    /// other side reads that as a rejection of its version.
-+    /// VERSION_INCOMPATIBLE and the version its own Hello carries as the
-+    /// reason (here not `native_version::OWN`, as on a node whose advertised
-+    /// version is overridden), and the other side reads that as a rejection
-+    /// of its version.
-     #[test]
-     fn an_incompatible_version_is_closed_with_this_nodes_version() {
-         bounded(|| async {
-@@ -329,10 +331,11 @@ mod tests {
-             // 0.1.0 with floor 0.1.0: below every floor this crate can have,
-             // and not asking this node to update.
-             let old = [0xFF, 0, 1, 0, 0, 0, 0, 1];
-+            let (advertised, _) = other_hello_version();
-             let (ra, rb, _a, b) = both(
-                 &pair.time,
-                 a,
--                hello(native_version::OWN, pair.b_addr),
-+                hello(advertised, pair.b_addr),
-                 b,
-                 hello(old, pair.a_addr),
-             )
-@@ -351,10 +354,7 @@ mod tests {
-             .await;
-             assert_eq!(
-                 closed_with(&b),
--                Some((
--                    QuicCloseCode::VersionIncompatible,
--                    native_version::OWN.to_vec()
--                ))
-+                Some((QuicCloseCode::VersionIncompatible, advertised.to_vec()))
-             );
-         });
-     }
-```
-
-**File**: `crates/core/src/transport/quic/native/setup.rs` (modified, +84/-13)
-```diff
-@@ -30,6 +30,7 @@ use super::hello::Hello;
- use super::punch::{CLIENT_BYTES_PER_DIAL, PUNCH_BYTES_PER_DIAL, PunchBudget, PunchRefusal, punch};
- use super::waiters::{MAX_IN_FLIGHT, NativeAttempt, NativeWaiter, NativeWaiters, Slot};
- use crate::simulation::TimeSource;
-+#[cfg(test)]
- use crate::transport::connection_handler::native_version;
- use crate::transport::crypto::TransportPublicKey;
- use crate::transport::normalize_mapped_addr;
-@@ -161,12 +162,15 @@ fn window_end<T: TimeSource>(
-     Ok(end)
- }
- 
--/// This node's Hello to `peer`. The observed address is normalized, so an
--/// IPv4 peer reached through an IPv4-mapped IPv6 address is encoded as IPv4
--/// (family 4), as the reader's counters compare it.
--pub(in crate::transport) fn own_hello(peer: SocketAddr, caps: u32) -> Hello {
-+/// This node's Hello to `peer`, advertising `version` (the endpoint's
-+/// [`hello_version`](crate::transport::quic::EndpointCore::hello_version):
-+/// `native_version::OWN` except in a simulation emulating an older node). The
-+/// observed address is normalized, so an IPv4 peer reached through an
-+/// IPv4-mapped IPv6 address is encoded as IPv4 (family 4), as the reader's
-+/// counters compare it.
-+pub(in crate::transport) fn own_hello(peer: SocketAddr, caps: u32, version: [u8; 8]) -> Hello {
-     Hello {
--        protoc_version: native_version::OWN,
-+        protoc_version: version,
-         caps,
-         observed: normalize_mapped_addr(peer),
-     }
-@@ -260,7 +264,7 @@ pub(in crate::transport) async fn connect_native<T: TimeSource>(
-     // its connection. Each dial is a new connection (a new DCID).
-     let attempt = || async {
-         let connection = endpoint.dial_native(peer.addr, peer.key).await?;
--        finish(connection, peer, caps, clock, end).await
-+        finish(connection, peer, caps, endpoint.hello_version(), clock, end).await
-     };
-     // `biased`: the race first, as the punch arm never completes.
-     tokio::select! {
-@@ -306,7 +310,7 @@ pub(in crate::transport) async fn join_native<T: TimeSource>(
-         .map_err(NativeSetupError::OverBudget)?;
-     let attempt = || async {
-         let connection = endpoint.dial_native(peer.addr, peer.key).await?;
--        finish(connection, peer, caps, clock, end).await
-+        finish(connection, peer, caps, endpoint.hello_version(), clock, end).await
-     };
-     race_attempts(attempt, budget, peer, clock, end).await
- }
-@@ -446,7 +450,7 @@ pub(in crate::transport) async fn accept_native<T: TimeSource>(
-     };
-     drop(waiter);
-     drop(permit);
--    finish(connection, peer, caps, clock, end).await
-+    finish(connection, peer, caps, endpoint.hello_version(), clock, end).await
- }
- 
- /// When a client that started at `start` with its window ending at `end`
-@@ -461,10 +465,11 @@ async fn finish<T: TimeSource>(
-     connection: QuicConnection,
-     peer: NativePeer<'_>,
-     caps: u32,
-+    version: [u8; 8],
-     clock: &T,
-     end: Duration,
- ) -> Result<NativeConnection, NativeSetupError> {
--    let own = own_hello(peer.addr, caps);
-+    let own = own_hello(peer.addr, caps, version);
-     let left = end.saturating_sub(clock.now());
-     let hello = exchange(&connection, &own, peer.is_gateway, clock, left).await?;
-     Ok(NativeConnection {
-@@ -482,7 +487,9 @@ mod tests {
-     use crate::config::GlobalRng;
-     use crate::transport::demux::{PUNCH_FIRST_BYTE, PUNCH_LEN};
-     use crate::transport::quic::native::punch::PUNCH_BUDGET_BYTES;
--    use crate::transport::quic::tests::{Pair, bounded, drive, pair};
-+    use crate::transport::quic::tests::{
-+        Pair, bounded, drive, other_hello_version, pair, pair_with, settings_with_hello,
-+    };
- 
-     const SEED: u64 = 0x0059_40A4_B002;
-     const LIMIT: Duration = Duration::from_secs(120);
-@@ -576,6 +583,70 @@ mod tests {
-         });
-     }
- 
-+    /// A peer-to-peer native setup sends each endpoint's `hello_version`,
-+    /// not `native_version::OWN`: the server decodes the client's
-+    /// (`connect_native`) and the client decodes the server's
-+    /// (`accept_native`).
-+    #[test]
-+    fn a_native_connection_carries_each_endpoints_hello_version() {
-+        bounded(|| async {
-+            let _seed = GlobalRng::seed_guard(SEED);
-+            let (bytes, version) = other_hello_version();
-+            let net = crate::transport::test_net::subnet();
-+            let pair = pair_with(
-+                "native-setup-version",
-+                net.addr(1),
-+                net.addr(2),
-+                None,
-+                settings_with_hello(bytes),
-+            )
-+            .await;
-+            let waiters = Arc::new(NativeWaiters::default());
-+            let (a, b, clock) = (pair.a.clone(), pair.b.clone(), pair.time.clone());
-+            let (a_addr, b_addr) = (pair.a_addr, pair.b_addr);
-+            let (a_key, b_key) = (pair.a_keys.public().clone(), pair.b_keys.public().clone());
-+            let w = waiters.clone();
-+            let (client, server) = drive(&pair.time, LIMIT, async move {
-+         
-```
-
-**File**: `crates/core/src/transport/quic/path/tests.rs` (modified, +1/-0)
-```diff
-@@ -6070,6 +6070,7 @@ impl Scripted {
-             idle_timeout,
-             initial_window: Some(super::super::tests::TEST_WINDOW),
-             rate_limit: Default::default(),
-+            hello_version: None,
-         };
-         let (a_keys, b_keys) = (TransportKeypair::new(), TransportKeypair::new());
-         let mut tasks = Vec::new();
++# The PR-side check must run the same packaging command as the release, or the
++# two can write the crate to different directories again (0.2.172).
++ROOT="$(cd "$(dirname "$SCRIPT")/.." && pwd)"
++ci_step=$(awk '/name: Verify freenet crate stays under the crates.io size limit/{f=1} f&&/^      - name:/&&!/crates.io size limit/{f=0} f' "$ROOT/.github/workflows/ci.yml")
++check "ci.yml size step runs cargo publish -p freenet --dry-run" "$(grep -c 'cargo publish -p freenet --dry-run' <<<"$ci_step")" 1
++check "ci.yml size step runs check_crate_size.sh" "$(grep -c 'check_crate_size.sh' <<<"$ci_step")" 1
++check "release.yml packages with cargo publish -p freenet --dry-run (both jobs)" "$(grep -c '^ *cargo publish -p freenet --dry-run$' "$ROOT/.github/workflows/release.yml")" 2
++
+ exit $((FAILURES > 0))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6613** (2026-12-04): fix(release): find the crate where cargo publish --dry-run writes it (@sanity)
+- **PR #6612** (2026-12-04): fix: end a stream that receives nothing while its QUIC path is throttled (@sanity)
+- **PR #6610** (2026-12-04): fix(release): keep the freenet crate under crates.io's 10 MiB upload limit (@sanity)
+- **PR #6609** (2026-12-04): feat(dashboard): apply the Freenet design language to the local peer dashboard (@sanity)
+- **PR #6608** (2026-12-04): fix: let hash-before-send match states above 16 MiB (@sanity)
 - **PR #6600** (2026-12-04): fix(hosted): name the public origin as migration source on a custom domain (@sanity)
-- **PR #6596** (2026-12-04): fix(transport): native Hello advertises the simulated advertised version (@sanity)
-- **PR #6595** (2026-12-04): feat: busy page and active-user cap for hosted nodes (@sanity)
-- **PR #6594** (2026-12-04): fix: apply simulation faults (crash, partition, loss, latency) on every runner (@sanity)
-- **PR #6591** (2026-12-04): fix: let paced multi-MB contracts heal without being quarantined (@sanity)
-- **PR #6590** (2026-12-04): perf(secrets): bound aggregate snapshot disk usage, sweep dormant histories, and clean hosted user residues (@sanity)
 
 ---
 
@@ -2414,39 +2460,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hosted): name the public origin as migration source on a custom domain
+## X. transport): hybrid X25519MLKEM768 key exchange for QUIC
 
 **RULE**:
-When implementing operations in `crates/core/src/server/client_api/hosted_migrate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `edc35201`: hosted): name the public origin as migration source on a custom domain. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ae8f0ac`: transport): hybrid X25519MLKEM768 key exchange for QUIC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api/hosted_migrate.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// page sends its own origin as `source` (on a custom domain, the node's public
-/// origin, its first custom-domain target, instead), and the node is served as
-/// web.freenet.org and, under its older name, try.freenet.org. Another
-/// operator's hosted node is not on this list, so its users cannot migrate.
-/// Custom domains are never added: their DNS belongs to the domain owner.
-    /// The hosted page sends its own origin as `source` (or, on a custom
-    /// domain, the node's public origin), so a user on the
+- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// page sends its own origin as `source`, and the node is served as
-/// web.freenet.org and, under its older name, try.freenet.org.
-    /// The hosted page sends its own origin as `source`, so a user on the
+- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `edc35201` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ae8f0ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

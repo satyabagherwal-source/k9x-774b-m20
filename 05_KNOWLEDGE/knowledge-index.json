@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T23:25:01.247Z",
+  "last_updated": "2026-12-04T23:34:59.412Z",
   "total_verified_learnings": 9221,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30609,
+  "total_items": 30616,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113010,25 +113010,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "d54f14fc",
-      "content_hash": "9c1a6a69f026391c5c881da25e411d9ca51dd177db278d24707872325cb2d332",
+      "source_version": "1f03b579",
+      "content_hash": "7c9d5694d4c8ef0e9bd1fd8c068fdb8e6b5007ed3ab69c70f812528d73b64bc8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:32:47.812Z"
+      "persisted_at": "2026-12-04T23:34:53.709Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "d54f14fc",
-      "content_hash": "95b109bc817449c17c07321d6b3d5e7ca74576e9a0a640b94491166015cddf6e",
+      "source_version": "1f03b579",
+      "content_hash": "c7e27102c1df25b52dbbf4712742dc4127533bc69c907fa515739e151c224a0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:32:48.048Z"
+      "persisted_at": "2026-12-04T23:34:53.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "229e7cce",
-      "content_hash": "463d6032e7216e5a753cb01827c09a26a6085a08e64744d069bacad557f6fcd8",
+      "source_version": "6f16770e",
+      "content_hash": "f94de05c46892eae2e74e00a3d2d5bded8fc7cd8bb5694684a68250c5ae9d9aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T17:34:48.474Z"
+      "persisted_at": "2026-12-04T23:34:50.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "014f59e9",
-      "content_hash": "15c4405f905aa8a39cba7b9d64812d91dc00053da9fe5875ec507c7d6796b52c",
+      "source_version": "6f16770e",
+      "content_hash": "f77376436e48f26cbafb6e1a7abdba2617dbdfa537158935a55cb5090ab53ff3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T09:35:29.869Z"
+      "persisted_at": "2026-12-04T23:34:51.102Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaf50453b3448e2c36c23a49482bae09c91dd722ac637d7223c4568fbcbc204d",
+      "content_hash": "50de20b35abff67efed9b74639ae4d57e0fe31a579b3af7e52ba48b6e1d2972b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T17:34:57.920Z"
+      "persisted_at": "2026-12-04T23:34:59.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff4a4099b6903e96f8ebc7654bb5e7ab78392267c3c9d8862b02ff9ad9fd01ed",
+      "content_hash": "34a0b511e38561de8ca58703ab14e20ebf5304620fddd5c17fb63933d273b71b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:34:58.228Z"
+      "persisted_at": "2026-12-04T23:34:59.412Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -214021,13 +214021,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "d54f14fc",
-      "content_hash": "a94ab406618e3b8d03878cea6fec55c14c5a34722d6add594b5f7b5dbf520ea9",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "1f03b579",
+      "content_hash": "d735af27f38700360838c7f0b5da8cda957bed92a644a06e1885d3f784319209",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214163,6 +214163,11 @@
           "number": 12156,
           "title": "Merge 'postgres/frontend: register date, timestamp and timestamptz types' from G",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12321,
+          "title": "Merge 'core: remove the built-in SQLite types' from Glauber Costa",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214170,7 +214175,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:32:46.994Z",
+      "verified_at": "2026-12-04T23:34:52.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222656,8 +222661,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "229e7cce",
-      "content_hash": "b0ac5a8907ce9c9f4cd6fb44e25f574b218e3b2736d9c3612670008f9bf61528",
+      "source_version": "6f16770e",
+      "content_hash": "4d5e066de1647d0caa627829b5f0f933228afbcde24b9023c7f6e45431f4668b",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223010,6 +223015,11 @@
           "number": 12257,
           "title": "name the public origin as migration source on a custom domain",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12320,
+          "title": "hybrid X25519MLKEM768 key exchange for QUIC",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223017,7 +223027,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:34:47.331Z",
+      "verified_at": "2026-12-04T23:34:50.068Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330889,8 +330899,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "9ac2f058",
-      "content_hash": "53556664922f4cb191c27999978cb5484258bcaa76bc9f181b07dd8fe4252487",
+      "source_version": "ad3dc67f",
+      "content_hash": "631ef82ff4e6ef4fa5888352742fab9eade868ec44933cff4038ddf1ccaf3446",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -330948,6 +330958,11 @@
           "number": 12034,
           "title": "upgrade cross-root rooms with streaming attachments, first-class wakes, p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12319,
+          "title": "web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -330955,7 +330970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:25:48.414Z",
+      "verified_at": "2026-12-04T23:34:39.458Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330997,10 +331012,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "9ac2f058",
-      "content_hash": "06da40615bdfd9701bd674844a65f215ab7194c4ae1c3407dfbc2637f929f073",
+      "source_version": "ad3dc67f",
+      "content_hash": "2a7d2ca56b976141cf3b4cd705683c62a9b7e50832ce7e3f8aee7ae3d80d4d95",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:25:49.627Z"
+      "persisted_at": "2026-12-04T23:34:40.281Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -331009,10 +331024,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "9ac2f058",
-      "content_hash": "980370b97ef2efa5dd4d034af24d3c3711fe1ccb60ce9395b16188227f8cf14e",
+      "source_version": "ad3dc67f",
+      "content_hash": "fbdd711f62c45fd1367d22a12b57d4c03fb031d7e9370cc850dd75ce980f87a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:25:50.280Z"
+      "persisted_at": "2026-12-04T23:34:40.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -331022,9 +331037,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "3202e52a73d1760e5911169fc2094c05bcd187064f599e9e44e9dee2fa2432e9",
+      "content_hash": "db6674501bb434b5e163ffd72450a7835ddd675ff72383122aed56c7fe3b5b0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:26:02.243Z"
+      "persisted_at": "2026-12-04T23:34:57.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -331034,9 +331049,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "17c2d867c8658935dca11c0796e0d5763e2aa31f553115d4e6a164c9dc376e32",
+      "content_hash": "54b56147b7a46d60690bf3d704629628d836632ad5903c069507a729809abe22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:26:02.865Z"
+      "persisted_at": "2026-12-04T23:34:57.767Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -340615,7 +340630,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
       "source_version": "hf-inclusionai-ling-3.2-air",
-      "content_hash": "d5dae586c4120d0cb9d3e67cf5cfa1f8ca265efb2c3d8fbb87be838429bcd925",
+      "content_hash": "31264f0f6b9f10241fbce5e77d917a912589b2d1274a30cae26ddc12a226fa2b",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md",
       "promoted_rules": [],
@@ -340624,7 +340639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T07:03:36.344Z",
+      "verified_at": "2026-12-04T23:34:36.934Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340641,9 +340656,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.2-air Core Invariants",
       "repository": "inclusionAI/Ling-3.2-air",
       "source_version": "hf-inclusionai-ling-3.2-air",
-      "content_hash": "7a3eedb84be1d3410ec2109e62a782774de74de1a5ff7572770d8ddf247f8690",
+      "content_hash": "d96cd0d240b41910812770154db20fd7c1f2d6f43c923ee1958dba4067714f41",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:03:36.847Z"
+      "persisted_at": "2026-12-04T23:34:37.533Z"
     },
     "rule-10130": {
       "learning_id": "rule-10130",
@@ -340691,9 +340706,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.2-air-learnings Core Invariants",
       "repository": "hf-inclusionai-ling-3.2-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d4c35650c76855544ce5ac3bc474bcb666fdf671e6f56dcc48d9838d699e522",
+      "content_hash": "b1f83857d82fa4f148a49926210c758a8481ddfa3b25134a61ce7d0c686df0c1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:03:56.473Z"
+      "persisted_at": "2026-12-04T23:34:58.284Z"
     },
     "candidate_directive-connect-bound-per-joiner-native-setups-decide-udp-when-there-is-no-room": {
       "item_id": "candidate_directive-connect-bound-per-joiner-native-setups-decide-udp-when-there-is-no-room",
@@ -424377,6 +424392,96 @@
       "content_hash": "4ec1817a0a705a513e373f7063d8427839eeb93f6639d7ddab21ff84a3b34761",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T23:25:00.747Z"
+    },
+    "rule-12319": {
+      "learning_id": "rule-12319",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12319,
+      "title": "web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "ad3dc67f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:34:39.458Z"
+    },
+    "candidate_directive-web-workbench-nsh-ci-resolve-web-nsh-freezes-leaks-journal-rpc-contracts-an": {
+      "item_id": "candidate_directive-web-workbench-nsh-ci-resolve-web-nsh-freezes-leaks-journal-rpc-contracts-an",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FHTW-web-workbench-nsh-ci-resolve-web-nsh-freezes-leaks-journal-rpc-contracts-an.md",
+      "title": "web,workbench,nsh,ci): resolve Web NSH freezes, leaks, journal/RPC contracts, an",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "449bb2dfe1290c1a590757e1fd3e9bf37c13ccac573df6d649c90fec438083da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:34:57.288Z"
+    },
+    "rule-12320": {
+      "learning_id": "rule-12320",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12320,
+      "title": "hybrid X25519MLKEM768 key exchange for QUIC",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "6f16770e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:34:50.068Z"
+    },
+    "candidate_directive-hybrid-x25519mlkem768-key-exchange-for-quic": {
+      "item_id": "candidate_directive-hybrid-x25519mlkem768-key-exchange-for-quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FCOX-hybrid-x25519mlkem768-key-exchange-for-quic.md",
+      "title": "hybrid X25519MLKEM768 key exchange for QUIC",
+      "repository": "freenet/freenet-core",
+      "source_version": "6f16770e",
+      "content_hash": "456f91d5e28a55358c5ffaf403ef2ef6eaf0536241eae7b9d77b72b0357b9884",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:34:50.629Z"
+    },
+    "rule-12321": {
+      "learning_id": "rule-12321",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12321,
+      "title": "Merge 'core: remove the built-in SQLite types' from Glauber Costa",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "1f03b579",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:34:52.921Z"
+    },
+    "candidate_directive-merge-core-remove-the-built-in-sqlite-types-from-glauber-costa": {
+      "item_id": "candidate_directive-merge-core-remove-the-built-in-sqlite-types-from-glauber-costa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEW4-merge-core-remove-the-built-in-sqlite-types-from-glauber-costa.md",
+      "title": "Merge 'core: remove the built-in SQLite types' from Glauber Costa",
+      "repository": "tursodatabase/turso",
+      "source_version": "1f03b579",
+      "content_hash": "7ea9e39dbe2bd27b369ecd66912d2e8e71618ec61924c500017060338ffd3d7a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:34:53.480Z"
+    },
+    "candidate_directive-transport-hybrid-x25519mlkem768-key-exchange-for-quic": {
+      "item_id": "candidate_directive-transport-hybrid-x25519mlkem768-key-exchange-for-quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJ40-transport-hybrid-x25519mlkem768-key-exchange-for-quic.md",
+      "title": "transport): hybrid X25519MLKEM768 key exchange for QUIC",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8bfc84dc00b94c0c999372883fa14b2334d95dcae4b51165c12d0815fb3656c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:34:58.948Z"
     }
   },
   "ai-builder-brain": {
