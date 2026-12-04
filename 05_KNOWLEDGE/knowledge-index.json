@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T12:13:10.492Z",
+  "last_updated": "2026-12-04T12:31:06.773Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30312,
+  "total_items": 30315,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232512,9 +232512,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8618aaa273da7b33b56e94b00f129641c62f5f4ee73e556bb4405885fac9288",
+      "content_hash": "390df3cb298150665fa53770f5fbf44e15a10edc8ab83eb6f250b51f1ae50913",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T10:01:34.705Z"
+      "persisted_at": "2026-12-04T12:31:06.539Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232524,9 +232524,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9391dd67929cb9426858cfcae28116780eb214c929d656f4acfb097086bad04",
+      "content_hash": "abe05083dacd6cc4eecf6d73610f05ad439e9a7410bf8ce7a46cfaf36c7c6682",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T10:01:34.916Z"
+      "persisted_at": "2026-12-04T12:31:06.773Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -232620,7 +232620,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
       "source_version": "hf-adventists-ai-sophon-realtime-v1",
-      "content_hash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
+      "content_hash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
       "dossier_path": "07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md",
       "promoted_rules": [
@@ -232640,7 +232640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T17:56:46.457Z",
+      "verified_at": "2026-12-04T12:30:50.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232657,9 +232657,9 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "repository": "adventists-ai/Sophon-Realtime-v1",
       "source_version": "hf-adventists-ai-sophon-realtime-v1",
-      "content_hash": "d891480aa340c7d7ab4886ccc08fa70cc2eb93b296c1905799f40d8b091e2fb8",
+      "content_hash": "c296ca5d609d88ca9bdb97bceab728626c95ce788ec31af5a2e72f0b439c00b2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:56:47.144Z"
+      "persisted_at": "2026-12-04T12:30:51.588Z"
     },
     "learn-github-software-mansion-react-native-gesture-handler": {
       "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
@@ -232876,9 +232876,9 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6bd608b269cdfe8c5ffb1d82f36ab4161a02b1ffd5f5e4f72913efd9e77c05e",
+      "content_hash": "1ff69e042492d9cbc123c33bf5b82824c68a726cc3597f178f213d39fbfc78d0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:56:58.856Z"
+      "persisted_at": "2026-12-04T12:31:03.473Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "item_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -244378,8 +244378,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "834bcc3c",
-      "content_hash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
+      "source_version": "79937002",
+      "content_hash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -244412,6 +244412,11 @@
           "number": 11682,
           "title": "support shouldNotBe with power-assert",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12215,
+          "title": "avoid InaccessibleObjectException in withEnvironment on Java 16+",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244419,7 +244424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:06:00.935Z",
+      "verified_at": "2026-12-04T12:30:57.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244473,10 +244478,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "834bcc3c",
-      "content_hash": "3e1598524e133ea786c10f1bffccba56cd4408be9dfb75cfb0f5155d2dbacfdb",
+      "source_version": "79937002",
+      "content_hash": "fcd50025ffae0b70c3fcab493cc5e7b1eeb575bea7cd8009aeb18b57bcc747c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:01.924Z"
+      "persisted_at": "2026-12-04T12:30:58.954Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -244715,9 +244720,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b4557f7e468df3d4c8ade7f0ab8d5a58822f648de4acb338d978f42deea4556",
+      "content_hash": "33251f8d4ce966a98a145fd929f69b49ee486f28df0ca135c7f6b7185ebd726b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:16.454Z"
+      "persisted_at": "2026-12-04T12:31:05.494Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -294850,10 +294855,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "834bcc3c",
-      "content_hash": "0d841ebfd09b12c379b48565ddc90862274332bb3ea7c21b268f59cab166f107",
+      "source_version": "79937002",
+      "content_hash": "127afa3a4e27327ebf1d5b1f7cfa1ce74940773089bca89a199f0075635236a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:01.712Z"
+      "persisted_at": "2026-12-04T12:30:58.712Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -294990,9 +294995,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "f96219e509cfdaf6af7430e5042f3d092f386474e92265c1057ee42808809a4a",
+      "content_hash": "2f4c6c665277915669fe6ad9b63146e994b38449eb4a6a4968d873154722bf11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:16.237Z"
+      "persisted_at": "2026-12-04T12:31:05.264Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -356587,13 +356592,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DHAH-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PS1B-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9eb8f727d6fcdd7e1beaf62c2db89c690ff8fd4f64f4b5634e9a5e991ae24b5d",
+      "content_hash": "943ae6c96528e3a93dad3715edd5cad2cb513eda99361f0a0c6918085d3277cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T10:01:34.410Z"
+      "persisted_at": "2026-12-04T12:31:06.287Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -419961,6 +419966,44 @@
       "content_hash": "06689443904f61ff1c47697faa6dda6e89bc3a3db65b1f6d17fc018971f977c2",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T12:13:07.916Z"
+    },
+    "rule-12215": {
+      "learning_id": "rule-12215",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12215,
+      "title": "avoid InaccessibleObjectException in withEnvironment on Java 16+",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "79937002",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T12:30:57.876Z"
+    },
+    "candidate_directive-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16": {
+      "item_id": "candidate_directive-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLZW-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16.md",
+      "title": "avoid InaccessibleObjectException in withEnvironment on Java 16+",
+      "repository": "kotest/kotest",
+      "source_version": "79937002",
+      "content_hash": "9d12e9f990b73d212923c7653eb776f7cae472fc66480988f31e93c809fbc4ed",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T12:30:58.461Z"
+    },
+    "candidate_directive-extensions-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16": {
+      "item_id": "candidate_directive-extensions-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PR1X-extensions-avoid-inaccessibleobjectexception-in-withenvironment-on-java-16.md",
+      "title": "extensions): avoid InaccessibleObjectException in withEnvironment on Java 16+",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd4af0b9d499eafd3a22214149416708668ab5b4600e90155a14cf3bf2a12e3c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T12:31:05.014Z"
     }
   },
   "ai-builder-brain": {

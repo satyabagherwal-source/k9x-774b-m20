@@ -16031,3 +16031,5 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:53:08.073Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-517CC451` [Domain I] | Yes (`888a60f2...`) |
 | `CYCLE-20261204-2B1Y` | `2026-12-04T12:12:51.190Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`56e28ca3...`) |
 | `CYCLE-20261204-2JZ5` | `2026-12-04T12:13:02.753Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12214` | Yes (`d0ea8677...`) |
+| `CYCLE-20261204-PGGW` | `2026-12-04T12:30:51.296Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`fff7995f...`) |
+| `CYCLE-20261204-PLRW` | `2026-12-04T12:30:58.172Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12215` | Yes (`c36a231d...`) |

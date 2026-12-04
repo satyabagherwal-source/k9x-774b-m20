@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T10:40:09.798Z",
+  "updated_at": "2026-12-04T12:31:04.687Z",
   "stats": {
-    "total_discovered": 14179,
-    "approved_pending_harvest": 13474,
+    "total_discovered": 14181,
+    "approved_pending_harvest": 13476,
     "harvested_count": 0,
     "rejected_count": 705,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13478,
+      "COMMUNITY_AND_EXPERT": 13480,
       "OFFICIAL_DOCUMENTATION": 407,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -307033,6 +307033,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
         "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-38AC1FD6428F": {
+      "id": "SRC-38AC1FD6428F",
+      "url": "https://developer.android.com/kotlin/multiplatform/plugin",
+      "title": "https://developer.android.com/kotlin/multiplatform/plugin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T12:31:04.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kotest-kotest-learnings.md",
+        "fileName": "kotest-kotest-learnings.md"
+      }
+    },
+    "SRC-8D870F409EFE": {
+      "id": "SRC-8D870F409EFE",
+      "url": "https://developer.android.com/develop/ui/compose/bom/bom-mapping",
+      "title": "https://developer.android.com/develop/ui/compose/bom/bom-mapping",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T12:31:04.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kotest-kotest-learnings.md",
+        "fileName": "kotest-kotest-learnings.md"
       }
     }
   }

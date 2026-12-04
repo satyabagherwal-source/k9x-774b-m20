@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "834bcc3c",
+    "sourceVersion": "79937002",
     "license": "Apache-2.0",
-    "contentHash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
-    "lastHarvestedAt": "2026-12-02T03:06:01.211Z",
+    "contentHash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
+    "lastHarvestedAt": "2026-12-04T12:30:58.177Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
-    "lastHarvestedAt": "2026-11-29T17:56:46.811Z",
+    "contentHash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
+    "lastHarvestedAt": "2026-12-04T12:30:51.302Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {

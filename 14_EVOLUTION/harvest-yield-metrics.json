@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T12:13:02.764Z",
-  "total_cycles_completed": 15188,
-  "total_learnings_persisted": 15188,
-  "total_rules_promoted": 13237,
+  "last_updated": "2026-12-04T12:30:58.183Z",
+  "total_cycles_completed": 15190,
+  "total_learnings_persisted": 15190,
+  "total_rules_promoted": 13238,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:36:51.801Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:49:13.835Z",
-      "repository": "FastVideo/FastH3-Omni-Comfy",
-      "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:49:22.932Z",
       "repository": "feathersjs/feathers",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T12:13:02.764Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T12:30:51.308Z",
+      "repository": "adventists-ai/Sophon-Realtime-v1",
+      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T12:30:58.183Z",
+      "repository": "kotest/kotest",
+      "learningId": "learn-github-kotest-kotest",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

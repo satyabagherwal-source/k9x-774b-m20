@@ -16064,3 +16064,5 @@ Every entry in this ledger must capture:
 | `learn-dom-i-517cc451` | `project://risingwavelabs-risingwave` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md` | 2026-12-04T11:53:08.073Z |
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-04T12:12:51.195Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `90d96641` | Multi-dimensional audit evidence | 2026-12-04T12:13:02.758Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-04T12:30:51.302Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `79937002` | Multi-dimensional audit evidence | 2026-12-04T12:30:58.177Z |

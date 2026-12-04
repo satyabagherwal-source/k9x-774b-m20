@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T12:13:02.768Z",
+  "last_updated": "2026-12-04T12:30:58.186Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
-      "verified_at": "2026-12-02T03:06:01.219Z",
+      "content_hash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
+      "verified_at": "2026-12-04T12:30:58.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:06:01.219Z"
+      "last_updated": "2026-12-04T12:30:58.185Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -18891,14 +18891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "content_hash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
-      "verified_at": "2026-11-29T17:56:46.821Z",
+      "content_hash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
+      "verified_at": "2026-12-04T12:30:51.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T17:56:46.821Z"
+      "last_updated": "2026-12-04T12:30:51.311Z"
     },
     "deepseek-ai/DeepSeek-V3.2": {
       "repository": "deepseek-ai/DeepSeek-V3.2",

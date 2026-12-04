@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T12:13:10.742Z",
+  "last_updated": "2026-12-04T12:31:06.982Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -193,7 +193,7 @@
       "staged_for_review": 1
     },
     "kotest-kotest-learnings.md": {
-      "processed_at": "2026-12-02T03:06:15.011Z",
+      "processed_at": "2026-12-04T12:31:03.742Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-04T10:01:33.914Z",
+      "processed_at": "2026-12-04T12:31:05.737Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2533,7 +2533,7 @@
       "staged_for_review": 1
     },
     "hf-adventists-ai-sophon-realtime-v1-learnings.md": {
-      "processed_at": "2026-11-29T17:56:58.497Z",
+      "processed_at": "2026-12-04T12:31:03.175Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7632,
+  "total_dossiers_evaluated": 7635,
   "total_canonical_promoted": 717,
-  "total_staged_for_review": 5756
+  "total_staged_for_review": 5758
 }

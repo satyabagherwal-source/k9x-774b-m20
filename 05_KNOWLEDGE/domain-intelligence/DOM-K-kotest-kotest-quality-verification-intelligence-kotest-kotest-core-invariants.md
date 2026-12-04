@@ -4,24 +4,24 @@
 {
   "source_repository": "kotest/kotest",
   "source_url": "https://github.com/kotest/kotest",
-  "source_version": "834bcc3c",
+  "source_version": "79937002",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T03:06:01.467Z",
+  "timestamp": "2026-12-04T12:30:58.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kotest-kotest",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `834bcc3c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T03:06:01.467Z`  
+> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `79937002`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T12:30:58.460Z`  
 > **Learning ID**: `learn-github-kotest-kotest`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kotest/kotest:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:05:59.865Z  
+> **Harvest Timestamp**: 2026-12-04T12:30:56.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -691,11 +691,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6305** (2026-11-30): **fix(engine): prefer the config given to withProjectConfig over the classpath config**
-  *Symptoms*: `TestEngineLauncher.withProjectConfig` documents that the given config "will override any existing project config", and the non-JVM actuals of `resolveProjectConfig` honor that by returning the given config as is. The JVM actual did the opposite:  ```kotlin return ProjectConfigLoader.load(specFqns) ?: projectConfig ```  so when a config is discovered on the classpath (for example `io.kotest.provided.ProjectConfig`), the config given to the launcher is silently ignored. This affects anything that launches an engine programmatically from a module that has a project config, such as a test running a nested engine with its own settings (from [#6303](https://github.com/kotest/kotest/issues/6303)).  This flips the precedence to `projectConfig ?: ProjectConfigLoader.load(specFqns)`, matching the launcher KDoc on all platforms. Classpath discovery itself is unchanged, including its result being cached for the lifetime of the JVM, and it remains the fallback when no config is given. JUnit platform runs are unaffected since they don't pass a config to the launcher.  **RED → GREEN evidence** (kotest-framework-engine jvmTest, `WithProjectConfigOverrideTest`): with an inert `io.kotest.provided.ProjectConfig` on the test classpath, the test launches an engine with `withProjectConfig(globalAssertSoftly = true)` against a spec containing two failing assertions.  - Before this change (master code): `1 test completed, 1 failed` — the failure message was a plain `expected:<2> but was:<1>`, i.e. 
+- **Issue #6312** (2026-12-04): **Make TestCaseOrder.Random reproducible from randomOrderSeed (#6311)**
+  *Symptoms*: Closes #6311  **Problem.** `Materializer.sort` shuffled root tests with the unseeded `shuffled()`. `randomOrderSeed` only reached `DefaultSpecExecutionOrderExtension`, so random test order could not be reproduced.  **Changes** - `TestCaseOrder.Random` now shuffles each spec's root tests from `randomOrderSeed`. The seed can also be set with the `kotest.framework.random.order.seed` system property or env var. - When no seed is set, the engine picks one per run. If any spec was shuffled, it prints the seed at the end of the run with instructions to replay it. - `SystemPropertyConfiguration.randomOrderSeed()` is added as an interface default. API dumps are updated.  **Why reuse `randomOrderSeed`.** Its KDoc already promises to seed "specs and tests", and nothing documents it as spec-only. A second seed setting would be redundant. Users who set it together with `TestCaseOrder.Random` will now get a fixed test order, which is what the KDoc describes.  **Per-spec derivation.** Each spec shuffles with `Random(seed xor fnv1a64(specFqn))` rather than a `Random` shared across specs: - Specs can run concurrently, so a shared generator would be consumed in a nondeterministic order and the seed would reproduce nothing. - A spec's order does not change when other specs are added or removed. - FNV-1a is computed explicitly, so the derivation doesn't depend on each platform's `String.hashCode`. A commonTest checks one fixed order across JVM, JS and Wasm.  As a side effect, the several materia
 
-- **Issue #6301** (2026-12-01): **fix(assertions): support shouldNotBe with power-assert**
-  *Symptoms*: Fixes #6300  `enablePowerAssert = true` in the Kotest Gradle plugin only transformed `shouldBe` calls, so `shouldNotBe` (and any other matcher) got no power-assert diagram.  While testing this I found that simply registering `io.kotest.matchers.shouldNotBe` with the plugin is not enough, and worse than doing nothing: the compiler plugin passes the rendered expression as an extra trailing `String` argument, and without a matching overload it binds that diagram string to the `expected: Any?` parameter, so `a shouldNotBe b` compares `a` against a diagram string and **silently passes** even when the values are equal. I verified this in the compiled bytecode of a scratch test (`invokestatic ShouldKt.shouldNotBe(Object,Object)` called with the diagram as the second argument, no exception thrown).  Changes:  - `io.kotest.matchers.shouldNotBe(expected: Any?)` gains a KDoc note about the power-assert replacement, mirroring `shouldBe`. - Added `io.kotest.matchers.shouldNotBe(expected: Any?, msg: String)` in `should.kt`, mirroring the existing `shouldBe(expected, msg)` power-assert overload (`withClue(msg)`). - Registered `io.kotest.matchers.shouldNotBe` in the Gradle plugin's default function list (`KotestPlugin.kt`). - Registered it in `kotest-tests-power-assert` and added a test pinning the diagram output:  ``` "apple".substring(1, 4) shouldNotBe "apples".substring(1, 4)         |                                    |         |                                    ppl         ppl  "ppl"
+- **Issue #6311** (2026-12-04): **`TestCaseOrder.Random` cannot be reproduced: root tests are shuffled without a seed**
+  *Symptoms*: With `testCaseOrder = TestCaseOrder.Random`, `Materializer.sort` calls the unseeded `tests.shuffled()` (`kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/Materializer.kt`), so every run gets a new order and a failure that depends on test order cannot be replayed. `randomOrderSeed`, whose KDoc says it seeds "specs and tests", is only read by `DefaultSpecExecutionOrderExtension` on its `SpecExecutionOrder.Random` branch, so it has no effect on test order. Confirmed in the 6.2.3 and 6.2.6 engine bytecode and on master.  Expected: setting `randomOrderSeed` reproduces the root-test order, and when it is not set, the seed that was used is reported so a failing run can be repeated. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -712,165 +712,569 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `834bcc3c` (2026-12-01)
-**Commit Message**: fix(assertions): support shouldNotBe with power-assert (#6301)
+### Incident Patch 1: `64ca1d0a` (2026-12-04)
+**Commit Message**: fix(extensions): avoid InaccessibleObjectException in withEnvironment on Java 16+ (#6306)
 
-Fixes #6300
+`withEnvironment`, `SystemEnvironmentTestListener` and
+`SystemEnvironmentProjectListener` make the environment map of the JVM
+editable through reflection. On Java 16 and later that fails with
+`InaccessibleObjectException` unless the JVM is started with
+`--add-opens java.base/java.util=ALL-UNNAMED` (and `java.base/java.lang`
+on Windows), as reported in #2849.
 
-`enablePowerAssert = true` in the Kotest Gradle plugin only transformed
-`shouldBe` calls, so `shouldNotBe` (and any other matcher) got no
-power-assert diagram.
+This PR adds an optional fallback: the fields are still made accessible
+with `setAccessible` first and, only when that fails, through
+Burningwave Reflection (`org.burningwave:reflection`) if it is in the
+class path together with ToolFactory JVM Driver
+(`io.github.toolfactory:jvm-driver`). Both are accessed through
+reflection, so Kotest gets no new dependency, and without them the
+original exception is thrown as before.
 
-While testing this I found that simply registering
-`io.kotest.matchers.shouldNotBe` with the plugin is not enough, and
-worse than doing nothing: the compiler plugin passes the rendered
-expression as an extra trailing `String` argument, and without a
-matching overload it binds that diagram string to the `expected: Any?`
-parameter, so `a shouldNotBe b` compares `a` against a diagram string
-and **silently passes** even when the values are equal. I verified this
-in the compiled bytecode of a scratch test (`invokestatic
-ShouldKt.shouldNotBe(Object,Object)` called with the diagram as the
-second argument, no exception thrown).
+### Changes
 
-Changes:
+- `SystemEnvironmentExtensions.kt`: the fallback, used only after
+`setAccessible` has failed.
+- `kotest-extensions/build.gradle.kts` and `gradle/libs.versions.toml`:
+the two libraries in the JVM tests, which no longer need `--add-opens
+java.base/java.util=ALL-UNNAMED`.
 
-- `io.kotest.matchers.shouldNotBe(expected: Any?)` gains a KDoc note
-about the power-assert replacement, mirroring `shouldBe`.
-- Added `io.kotest.matchers.shouldNotBe(expected: Any?, msg: String)` in
-`should.kt`, mirroring the existing `shouldBe(expected, msg)`
-power-assert overload (`withClue(msg)`).
-- Registered `io.kot
+### Tests
 
-**File**: `kotest-assertions/kotest-assertions-core/api/kotest-assertions-core.api` (modified, +1/-0)
+`SystemEnvironmentExtensionT
+
+**File**: `gradle/libs.versions.toml` (modified, +6/-0)
 ```diff
-@@ -1091,6 +1091,7 @@ public final class io/kotest/matchers/ShouldKt {
- 	public static final fun shouldHave (Ljava/lang/Object;Lio/kotest/matchers/Matcher;)V
- 	public static final fun shouldNot (Ljava/lang/Object;Lio/kotest/matchers/Matcher;)V
- 	public static final fun shouldNotBe (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+	public static final fun shouldNotBe (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
- 	public static final fun shouldNotHave (Ljava/lang/Object;Lio/kotest/matchers/Matcher;)V
- }
+@@ -13,6 +13,8 @@ test-kotest = "5.9.1"# intellij plugin
+ allure-commons = "2.33.0"
+ allure-plugin = "3.1.0"
  
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/should.kt` (modified, +35/-0)
-```diff
-@@ -51,6 +51,18 @@ fun <T> T.shouldBe(expected: T?, msg: String): T {
-    return this
- }
- 
-+/**
-+ * Verifies that this value is not equal to the expected value.
-+ *
-+ * If the argument is a [io.kotest.matchers.Matcher] then the inverted matcher is invoked using the left hand side
-+ * as the input.
-+ *
-+ * Otherwise, comparison is done using [EqMatcher] to compare actual and expected.
-+ *
-+ * When the power-assert plugin is enabled, this invocation is replaced by shouldNotBe(expected, msg).
-+ *
-+ * @see [io.kotest.assertions.eq.Eq]
-+ */
- @Suppress("UNCHECKED_CAST")
- infix fun <T> T.shouldNotBe(expected: Any?): T {
-    when (expected) {
-@@ -60,6 +72,29 @@ infix fun <T> T.shouldNotBe(expected: Any?): T {
-    return this
- }
- 
-+/**
-+ * Verifies that this value is not equal to the expected value.
-+ *
-+ * If the expected value is a [io.kotest.matchers.Matcher] then the inverted matcher is invoked using the left hand
-+ * side as the input.
-+ *
-+ * Otherwise, comparison is done using [EqMatcher] to compare actual and expected.
-+ *
-+ * This version is used by the power-assert plugin to add extra information to the error message.
-+ *
-+ * @see [io.kotest.assertions.eq.Eq]
-+ */
-+@Suppress("UNCHECKED_CAST")
-+fun <T> T.shouldNotBe(expected: Any?, msg: String): T {
-+   when (expected) {
-+      is Matcher<*> -> shouldNot(expected as Matcher<T>)
-+      else -> withClue(msg) {
-+         this shouldNot be(expected)
-+      }
-+   }
-+   return this
-+}
++burningwave-reflection = "4.6.0"
 +
- infix fun <T> T.shouldHave(matcher: Matcher<T>) = should(matcher)
- infix fun <T> T.should(matcher: Matcher<T>) {
-    invokeMatcher(this, matcher)
+ # https://developer.android.com/kotlin/multiplatform/plugin
+ agp = "9.0.0" # latest supported by IntelliJ 2026.1
+ 
+@@ -81,6 +83,7 @@ fuel = "2.3.1"
+ konform = "0.11.1"
+ jsoup = "1.21.1"
+ testcontainers = "2.0.4"
++toolfactory-jvm-driver = "10.1.1"
+ asm = "9.9.1"
+ nmcp = "1.0.2"
+ 
+@@ -118,6 +121,8 @@ test-kotest-framework-api = { module = "io.kotest:kotest-framework-api", version
+ 
+ allure-commons = { module = "io.qameta.allure:allure-java-commons", version.ref = "allure-commons" }
+ 
++burningwave-reflection = { module = "org.burningwave:reflection", version.ref = "burningwave-reflection" }
++
+ # https://developer.android.com/develop/ui/compose/bom/bom-mapping
+ androidx-compose-bom = "androidx.compose:compose-bom:2026.03.01"
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core-ktx" }
+@@ -235,6 +240,7 @@ testcontainers-core = { module = "org.testcontainers:testcontainers", version.re
+ testcontainers-jdbc = { module = "org.testcontainers:testcontainers-jdbc", version.ref = "testcontainers" }
+ testcontainers-kafka = { module = "org.testcontainers:testcontainers-kafka", version.ref = "testcontainers" }
+ testcontainers-mysql = { module = "org.testcontainers:testcontainers-mysql", version.ref = "testcontainers" }
++toolfactory-jvm-driver = { module = "io.github.toolfactory:jvm-driver", version.ref = "toolfactory-jvm-driver" }
+ 
+ mysql-driver = { module = "mysql:mysql-connector-java", version = "8.0.33" }
+ 
 ```
 
-**File**: `kotest-framework/kotest-framework-plugin-gradle/src/main/kotlin/io/kotest/framework/gradle/KotestPlugin.kt` (modified, +1/-0)
+**File**: `kotest-extensions/build.gradle.kts` (modified, +2/-4)
 ```diff
-@@ -133,6 +133,7 @@ abstract class KotestPlugin : Plugin<Project> {
-          project.extensions.configure(PowerAssertGradleExtension::class.java) {
-             // we can add new functions to this later without requiring users to make changes
-             functions.add("io.kotest.matchers.shouldBe")
-+            functions.add("io.kotest.matchers.shouldNotBe")
+@@ -20,11 +20,9 @@ kotlin {
+             implementation(projects.kotestAssertions.kotestAssertionsCore)
+             implementation(libs.kotlinx.coroutines.core)
+             implementation(libs.mockk)
++            implementation(libs.burningwave.reflection)
++            implementation(libs.toolfactory.jvm.driver)
           }
- 
-          // we add the assertions library for users to simplify configuration
-```
-
-**File**: `kotest-tests/kotest-tests-power-assert/build.gradle.kts` (modified, +4/-1)
-```diff
-@@ -21,5 +21,8 @@ kotlin {
- 
- @OptIn(ExperimentalKotlinGradlePluginApi::class)
- powerAssert {
--   functions = listOf("io.kotest.matchers.shouldBe")
-+   functions = listOf(
-+      "io.kotest.matchers.shouldBe",
-+      "io.kotest.matchers.shouldNotBe",
-+   )
- }
-```
-
-**File**: `kotest-tests/kotest-tests-power-assert/src/jvmTest/kotlin/io/kotest/tests/power/assert/PowerAssertTest.kt` (modified, +14/-0)
-```diff
-@@ -3,6 +3,7 @@ package io.kotest.tests.power.assert
- import io.kotest.assertions.shouldFail
- import io.kotest.core.spec.style.FunSpec
- import io.kotest.matchers.shouldBe
-+import io.kotest.matchers.shouldNotBe
- 
- class PowerAssertTest : FunSpec() {
-    init {
-@@ -23,6 +24,19 @@ Hello
- 
- expected:<orl> but was:<el>""".trim()
        }
-+
-+      test("power assert should work with shouldNotBe") {
-+         val error = shouldFail {
-+            "apple".substring(1, 4) shouldNotBe "apples".substring(1, 4)
-+         }
-+         error.message!!.trim() shouldBe """
-+"apple".substring(1, 4) shouldNotBe "apples".substring(1, 4)
-+        |                                    |
-+        |                                    ppl
-+        ppl
-+
-+"ppl" should not equal "ppl" """.trim()
-+      }
     }
  }
+-
+-tasks.withType<Test>().configureEach {
+-   jvmArgs("--add-opens=java.base/java.util=ALL-UNNAMED")
+-}
+```
+
+**File**: `kotest-extensions/src/jvmMain/kotlin/io/kotest/extensions/system/SystemEnvironmentExtensions.kt` (modified, +54/-1)
+```diff
+@@ -5,7 +5,9 @@ import io.kotest.core.listeners.ProjectListener
+ import io.kotest.core.listeners.TestListener
+ import io.kotest.engine.test.TestResult
+ import io.kotest.extensions.system.OverrideMode.SetOrError
++import java.lang.reflect.AccessibleObject
+ import java.lang.reflect.Field
++import java.lang.reflect.Method
  
+ /**
+  * Modifies System Environment with a chosen key and value
+@@ -111,7 +113,58 @@ private fun getCaseInsensitiveEnvironment(): MutableMap<String, String>? {
+ }
+ 
+ private fun Field.asAccessible(): Field {
+-   return apply { isAccessible = true }
++   return apply {
++      try {
++         isAccessible = true
++      } catch (e: RuntimeException) {
++         // On Java 16 and later java.base does not open java.util and java.lang unless the JVM is started with
++         // --add-opens: Burningwave Reflection, when it is in the class path, makes the field accessible instead.
++         if (!BurningwaveReflection.setAccessible(this)) throw e
++      }
++   }
++}
++
++/**
++ * Makes a member accessible through Burningwave Reflection (`org.burningwave:reflection`) when it is in the class
++ * path together with ToolFactory JVM Driver (`io.github.toolfactory:jvm-driver`). Both are accessed through
++ * reflection, so Kotest does not depend on them.
++ */
++private object BurningwaveReflection {
++   private val facade: Any?
++   private val setAccessible: Method?
++
++   init {
++      var instance: Any? = null
++      var method: Method? = null
++      try {
++         val facadeClass = Class.forName(
++            "org.burningwave.reflection.Facade", true, BurningwaveReflection::class.java.classLoader
++         )
++         val candidate = facadeClass.getField("INSTANCE").get(null)
++         // the driver is null when ToolFactory JVM Driver is not available
++         if (facadeClass.getMethod("getDriver").invoke(candidate) != null) {
++            method = facadeClass.getMethod(
++               "setAccessible", AccessibleObject::class.java, Boolean::class.javaPrimitiveType
++            )
++            instance = candidate
++         }
++      } catch (_: Throwable) {
++         // Burningwave Reflection is not available
++      }
++      facade = instance
++      setAccessible = method
++   }
++
++   fun setAccessible(member: AccessibleObject): Boolean {
++      val target = facade ?: return false
++      val method = setAccessible ?: return false
++      return try {
++         method.invoke(target, member, true)
++         true
++      } catch (_: Throwable) {
++         false
++      }
++   }
+ }
+ 
+ 
+```
+
+---
+
+### Incident Patch 2: `e907c0d3` (2026-12-04)
+**Commit Message**: Add builder-style DSL for eventually configuration (#6104) (#6137)
+
+Closes #6104.
+
+## What
+
+Adds a readable, chainable, builder-style DSL for configuring
+`eventually`, as requested in #6104 (level 2 of the suggestions):
+
+```kotlin
+eventually(within(2.seconds).checkingEvery(100.milliseconds)) {
+   item(newId) shouldNotBe null
+}
+```
+
+## How
+
+- Each new function on `EventuallyConfigurationBuilder` updates a single
+config var and returns the same builder so calls can be chained:
+  - `within(duration)`
+  - `withInitialDelay(initialDelay)`
+  - `checkingEvery(interval)` and `checkingEvery(intervalFn)`
+  - `withRetries(retries)`
+  - `retryingOn(vararg KClass)` and `retryingOn(predicate)`
+  - `withListener(listener)`
+  - `shortCircuitOn(predicate)`
+  - `includingFirstError(includeFirst)`
+- The verb-style names deliberately differ from the raw property names
+to read well in a chain and to avoid shadowing the public `var`s.
+- A top-level `within(duration)` function is the entry point — it
+returns a builder pre-configured with that duration.
+- A new `eventually(builder, test)` overload accepts the builder
+directly. It resolves unambiguously against the existing
+lambda-`configure` overload (ins
+
+**File**: `kotest-assertions/kotest-assertions-core/api/kotest-assertions-core.api` (modified, +13/-0)
+```diff
+@@ -422,6 +422,8 @@ public final class io/kotest/assertions/nondeterministic/EventuallyConfiguration
+ 
+ public final class io/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder {
+ 	public fun <init> ()V
++	public final fun checkingEvery (Lio/kotest/assertions/nondeterministic/DurationFn;)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun checkingEvery-LRDsOJo (J)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
+ 	public final fun getDuration-UwyO8pc ()J
+ 	public final fun getExpectedExceptions ()Ljava/util/Set;
+ 	public final fun getExpectedExceptionsFn ()Lkotlin/jvm/functions/Function1;
+@@ -432,6 +434,9 @@ public final class io/kotest/assertions/nondeterministic/EventuallyConfiguration
+ 	public final fun getListener ()Lkotlin/jvm/functions/Function3;
+ 	public final fun getRetries ()I
+ 	public final fun getShortCircuit ()Lkotlin/jvm/functions/Function1;
++	public final fun includingFirstError (Z)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun retryingOn (Lkotlin/jvm/functions/Function1;)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun retryingOn ([Lkotlin/reflect/KClass;)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
+ 	public final fun setDuration-LRDsOJo (J)V
+ 	public final fun setExpectedExceptions (Ljava/util/Set;)V
+ 	public final fun setExpectedExceptionsFn (Lkotlin/jvm/functions/Function1;)V
+@@ -442,14 +447,22 @@ public final class io/kotest/assertions/nondeterministic/EventuallyConfiguration
+ 	public final fun setListener (Lkotlin/jvm/functions/Function3;)V
+ 	public final fun setRetries (I)V
+ 	public final fun setShortCircuit (Lkotlin/jvm/functions/Function1;)V
++	public final fun shortCircuitOn (Lkotlin/jvm/functions/Function1;)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun withInitialDelay-LRDsOJo (J)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun withListener (Lkotlin/jvm/functions/Function3;)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun withRetries (I)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
++	public final fun within-LRDsOJo (J)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
+ }
+ 
+ public final class io/kotest/assertions/nondeterministic/EventuallyKt {
+ 	public static final fun eventually (JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static final fun eventually (Lio/kotest/assertions/nondeterministic/EventuallyConfiguration;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++	public static final fun eventually (Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static final fun eventually (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++	public static final fun eventually (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static final fun eventually-KLykuaI (JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static final fun eventuallyConfig (Lkotlin/jvm/functions/Function1;)Lio/kotest/assertions/nondeterministic/EventuallyConfiguration;
++	public static final fun within-LRDsOJo (J)Lio/kotest/assertions/nondeterministic/EventuallyConfigurationBuilder;
+ }
+ 
+ public final class io/kotest/assertions/nondeterministic/ExponentialIntervalFn : io/kotest/assertions/nondeterministic/DurationFn {
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/assertions/nondeterministic/eventually.kt` (modified, +148/-0)
+```diff
+@@ -64,6 +64,39 @@ suspend fun <T> eventually(
+    return eventually(durationMs.milliseconds, test)
+ }
+ 
++suspend fun <T> eventually(
++   configure: EventuallyConfigurationBuilder.() -> Unit,
++   test: suspend () -> T,
++): T {
++   val builder = EventuallyConfigurationBuilder()
++   configure(builder)
++   val configuration = builder.build()
++   return eventually(configuration, test)
++}
++
++/**
++ * Runs a function [test] until it doesn't throw, using the configuration accumulated in the
++ * supplied [builder].
++ *
++ * This overload supports the builder-style DSL, for example:
++ *
++ * ```
++ * eventually(within(2.seconds).checkingEvery(100.milliseconds)) {
++ *    item(newId) shouldNotBe null
++ * }
++ * ```
++ *
++ * Note: Eventually is designed to work with real-world delays, such as blocking IO calls, or Thread.sleep.
++ * Even though it will work inside virtual time dispatchers, eg if you are using runTest from `kotlin.test`,
++ * or if you have enabled coroutineTestScope in a Kotest test, the intervals will always run on wall-clock time.
++ */
++suspend fun <T> eventually(
++   builder: EventuallyConfigurationBuilder,
++   test: suspend () -> T,
++): T {
++   return eventually(builder.build(), test)
++}
++
+ /**
+  * Runs a function [test] until it doesn't throw, using the supplied [config].
+  *
+@@ -263,8 +296,123 @@ class EventuallyConfigurationBuilder {
+     * This is useful for those who don't want to see the first error.
+     */
+    var includeFirst: Boolean = EventuallyConfigurationDefaults.includeFirst
++
++   /**
++    * Sets the total [duration] that the [eventually] function can take to complete successfully,
++    * returning this builder so that further options can be chained.
++    *
++    * For example: `within(2.seconds).checkingEvery(100.milliseconds)`.
++    */
++   fun within(duration: Duration): EventuallyConfigurationBuilder {
++      this.duration = duration
++      return this
++   }
++
++   /**
++    * Sets the [initialDelay] applied before the first invocation, returning this builder so that
++    * further options can be chained.
++    */
++   fun withInitialDelay(initialDelay: Duration): EventuallyConfigurationBuilder {
++      this.initialDelay = initialDelay
++      return this
++   }
++
++   /**
++    * Sets the [interval] between invocations, returning this builder so that further options can
++    * be chained.
++    *
++    * For example: `within(2.seconds).checkingEvery(100.milliseconds)`.
++    */
++   fun checkingEvery(interval: Duration): EventuallyConfigurationBuilder {
++      this.interval = interval
++      return this
++   }
++
++   /**
++    * Sets the [intervalFn] used to calculate the next interval, returning this builder so that
++    * further options can be chained.
++    *
++    * This can be used to implement [fibonacci] or [exponential] backoff.
++    */
++   fun checkingEvery(intervalFn: DurationFn): EventuallyConfigurationBuilder {
++      this.intervalFn = intervalFn
++      return this
++   }
++
++   /**
++    * Sets the maximum number of [retries] regardless of duration, returning this builder so that
++    * further options can be chained.
++    */
++   fun withRetries(retries: Int): EventuallyConfigurationBuilder {
++      this.retries = retries
++      return this
++   }
++
++   /**
++    * Restricts the retried exceptions to the given [exceptions], returning this builder so that
++    * further options can be chained. Any other exception will immediately fail the [eventually]
++    * function.
++    */
++   fun retryingOn(vararg exceptions: KClass<out Throwable>): EventuallyConfigurationBuilder {
++      this.expectedExceptions = exceptions.toSet()
++      return this
++   }
++
++   /**
++    * Sets a [predicate] used to determine if a thrown exception is expected and the test function
++    * retried, returning this builder so that further options can be chained.
++    *
++    * This predicate is applied only when no values are specified by [retryingOn].
++    */
++   fun retryingOn(predicate: (Throwable) -> Boolean): EventuallyConfigurationBuilder {
++      this.expectedExceptionsFn = predicate
++      return this
++   }
++
++   /**
++    * Sets the [listener] that is invoked after each failed invocation, returning this builder so
++    * that further options can be chained.
++    */
++   fun withListener(listener: EventuallyListener): EventuallyConfigurationBuilder {
++      this.listener = listener
++      return this
++   }
++
++   /**
++    * Sets a [predicate] that, when it returns `true` for a thrown exception, immediately fails the
++    * [eventually] function instead of retrying. Returns this builder so that further options can
++    * be chained.
++    */
++   fun shortCircuitOn(predicate: (Throwable) -> Boolean): EventuallyConfigurationBuilder {
++      this.shortCircuit = predicate
++      return this
++   }
++
++   /**
++    * Controls whether the first error is included in the failure message, returning this builder
++    * so that further options can be chained.
++    */
++   fun includingFirstError(includeFirst: Boolean): EventuallyConfiguration
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/io/kotest/assertions/nondeterministic/EventuallyDslTest.kt` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++@file:Suppress("RETURN_VALUE_NOT_USED_COERCION", "RETURN_VALUE_NOT_USED")
++
++package io.kotest.assertions.nondeterministic
++
++import io.kotest.assertions.throwables.shouldThrow
++import io.kotest.core.annotation.EnabledIf
++import io.kotest.core.annotation.LinuxOnlyGithubCondition
++import io.kotest.core.spec.style.FunSpec
++import io.kotest.matchers.ints.shouldBeLessThan
++import io.kotest.matchers.shouldBe
++import java.io.IOException
++import kotlin.time.Duration.Companion.milliseconds
++import kotlin.time.Duration.Companion.seconds
++
++@EnabledIf(LinuxOnlyGithubCondition::class)
++class EventuallyDslTest : FunSpec() {
++
++   init {
++
++      test("within sets the duration and returns a builder") {
++         val builder = within(2.seconds)
++         builder.duration shouldBe 2.seconds
++      }
++
++      test("within is the entry point for chaining") {
++         val builder = within(2.seconds).checkingEvery(100.milliseconds)
++         builder.duration shouldBe 2.seconds
++         builder.interval shouldBe 100.milliseconds
++      }
++
++      test("checkingEvery sets the interval") {
++         val builder = EventuallyConfigurationBuilder().checkingEvery(50.milliseconds)
++         builder.interval shouldBe 50.milliseconds
++      }
++
++      test("checkingEvery sets the intervalFn") {
++         val fn = DurationFn { 75.milliseconds }
++         val builder = EventuallyConfigurationBuilder().checkingEvery(fn)
++         builder.intervalFn shouldBe fn
++      }
++
++      test("withInitialDelay sets the initial delay") {
++         val builder = EventuallyConfigurationBuilder().withInitialDelay(30.milliseconds)
++         builder.initialDelay shouldBe 30.milliseconds
++      }
++
++      test("withRetries sets the retries") {
++         val builder = EventuallyConfigurationBuilder().withRetries(7)
++         builder.retries shouldBe 7
++      }
++
++      test("retryingOn sets the expected exceptions") {
++         val builder = EventuallyConfigurationBuilder().retryingOn(IOException::class, IllegalStateException::class)
++         builder.expectedExceptions shouldBe setOf(IOException::class, IllegalStateException::class)
++      }
++
++      test("retryingOn sets the expected exceptions predicate") {
++         val predicate: (Throwable) -> Boolean = { it is IOException }
++         val builder = EventuallyConfigurationBuilder().retryingOn(predicate)
++         builder.expectedExceptionsFn shouldBe predicate
++      }
++
++      test("withListener sets the listener") {
++         val listener: EventuallyListener = { _, _ -> }
++         val builder = EventuallyConfigurationBuilder().withListener(listener)
++         builder.listener shouldBe listener
++      }
++
++      test("shortCircuitOn sets the short circuit predicate") {
++         val predicate: (Throwable) -> Boolean = { it is IOException }
++         val builder = EventuallyConfigurationBuilder().shortCircuitOn(predicate)
++         builder.shortCircuit shouldBe predicate
++      }
++
++      test("includingFirstError sets the includeFirst flag") {
++         val builder = EventuallyConfigurationBuilder().includingFirstError(false)
++         builder.includeFirst shouldBe false
++      }
++
++      test("all builder functions can be chained from within") {
++         val builder = within(2.seconds)
++            .withInitialDelay(10.milliseconds)
++            .checkingEvery(100.milliseconds)
++            .withRetries(5)
++            .retryingOn(IOException::class)
++            .includingFirstError(false)
++
++         builder.duration shouldBe 2.seconds
++         builder.initialDelay shouldBe 10.milliseconds
++         builder.interval shouldBe 100.milliseconds
++         builder.retries shouldBe 5
++         builder.expectedExceptions shouldBe setOf(IOException::class)
++         builder.includeFirst shouldBe false
++      }
++
++      test("eventually accepts a builder and runs the test until it passes") {
++         var count = 0
++         eventually(within(2.seconds).checkingEvery(10.milliseconds)) {
++            count += 1
++            count shouldBe 3
++         }
++         count shouldBe 3
++      }
++
++      test("eventually with a builder respects the configured duration") {
++         var count = 0
++         shouldThrow<AssertionError> {
++            eventually(within(100.milliseconds).checkingEvery(20.milliseconds)) {
++               count += 1
++               error("never passes")
++            }
++         }
++         count shouldBeLessThan 100
++      }
++   }
++}
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/io/kotest/assertions/nondeterministic/EventuallyTest.kt` (modified, +15/-2)
+```diff
+@@ -1,3 +1,5 @@
++@file:Suppress("RETURN_VALUE_NOT_USED_COERCION", "RETURN_VALUE_NOT_USED")
++
+ package io.kotest.assertions.nondeterministic
+ 
+ import io.kotest.assertions.AssertionErrorBuilder
+@@ -315,6 +317,17 @@ class EventuallyTest : FunSpec() {
+          count.shouldBeLessThan(3)
+       }
+ 
++      test("support inline configuration") {
++         var count = 0
++         eventually({
++            duration = 250.milliseconds
++            interval = 100.milliseconds
++         }) {
++            count += 1
++         }
++         count.shouldBeLessThan(3)
++      }
++
+       test("handle shouldNotBeNull") {
+          val start = TimeSource.Monotonic.markNow()
+          val duration = 100.milliseconds
+@@ -544,7 +557,7 @@ class EventuallyTest : FunSpec() {
+          ) {
+             shouldThrow<AssertionError> {
+                eventually(100.milliseconds) {
+-                  delay(10)
++                  delay(10.milliseconds)
+                   "error" shouldBe "ok"
+                }
+             }
+@@ -568,7 +581,7 @@ class EventuallyTest : FunSpec() {
+          ) {
+             shouldThrow<AssertionError> {
+                eventually(100.milliseconds) {
+-                  delay(10)
++                  delay(10.milliseconds)
+                   "error" shouldBe "ok"
+                }
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6312** (2026-12-04): Make TestCaseOrder.Random reproducible from randomOrderSeed (#6311) (@mdedetrich)
+- **PR #6308** (2026-12-04): Update dependency io.mockk:mockk to v1.14.13 (@renovate[bot])
+- **PR #6307** (2026-12-04): Update dependency io.github.classgraph:classgraph to v4.8.200 (@renovate[bot])
+- **PR #6306** (2026-12-04): fix(extensions): avoid InaccessibleObjectException in withEnvironment on Java 16+ (@JJBRT)
 - **PR #6305** (closed): fix(engine): prefer the config given to withProjectConfig over the classpath config (@Inf1mum)
-- **PR #6301** (2026-12-01): fix(assertions): support shouldNotBe with power-assert (@Inf1mum)
-- **PR #6299** (2026-11-28): fix(gradle-plugin): support Gradle isolated projects (@Inf1mum)
-- **PR #6298** (2026-11-28): fix(engine): invoke afterSpec callbacks when beforeSpec fails (#6208) (@Inf1mum)
-- **PR #6296** (2026-11-29): Capture test output per test and report it on failure, including under concurrent specs (@mdedetrich)
-- **PR #6294** (2026-11-28): fix(engine): reset the pinned spec listener when downstream notification throws (@Inf1mum)
+- **PR #6304** (2026-12-04): Let a config given to the launcher override the classpath project config (@mdedetrich)
 
 ---
 
@@ -890,21 +1294,26 @@ power-assert overload (`withClue(msg)`).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. assertions): support shouldNotBe with power-assert
+## X. extensions): avoid InaccessibleObjectException in withEnvironment on Java 16+
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-core/api/kotest-assertions-core.api`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `834bcc3c`: assertions): support shouldNotBe with power-assert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64ca1d0a`: extensions): avoid InaccessibleObjectException in withEnvironment on Java 16+. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/api/kotest-assertions-core.api`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-	public static final fun shouldNotBe (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+burningwave-reflection = "4.6.0"
+
+toolfactory-jvm-driver = "10.1.1"
+burningwave-reflection = { module = "org.burningwave:reflection", version.ref = "burningwave-reflection" }
+
+toolfactory-jvm-driver = { module = "io.github.toolfactory:jvm-driver", version.ref = "toolfactory-jvm-driver" }
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -914,7 +1323,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `834bcc3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64ca1d0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

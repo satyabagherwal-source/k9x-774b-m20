@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T12:13:06.581Z",
-    "lastVerified": "2026-12-04T12:13:06.581Z",
+    "lastChecked": "2026-12-04T12:31:02.998Z",
+    "lastVerified": "2026-12-04T12:31:02.998Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -300,12 +300,12 @@
     "lastVerified": "2026-12-04T00:18:01.507Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T10:40:01.914Z",
-    "lastVerified": "2026-12-04T10:40:01.914Z",
+    "lastChecked": "2026-12-04T12:31:02.990Z",
+    "lastVerified": "2026-12-04T12:31:02.990Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -314,7 +314,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bf9b0e2a"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1765,8 +1766,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:15:50.635Z",
-    "lastVerified": "2026-12-04T05:15:50.635Z",
+    "lastChecked": "2026-12-04T12:30:58.003Z",
+    "lastVerified": "2026-12-04T12:30:58.003Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -4139,9 +4140,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-03T13:38:15.655Z",
+    "lastChecked": "2026-12-04T12:31:00.604Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-03T13:38:15.655Z"
+    "lastVerified": "2026-12-04T12:31:00.604Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -5601,9 +5602,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-03T15:00:40.108Z",
+    "lastChecked": "2026-12-04T12:30:55.486Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-03T15:00:40.108Z"
+    "lastVerified": "2026-12-04T12:30:55.486Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -6504,14 +6505,14 @@
     "officialUrl": "https://github.com/kotest/kotest",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T03:05:59.865Z",
-    "lastVerified": "2026-12-02T03:05:59.865Z",
+    "lastChecked": "2026-12-04T12:30:56.752Z",
+    "lastVerified": "2026-12-04T12:30:56.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kotest-kotest",
-    "contentHash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
+    "contentHash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6935,9 +6936,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-03T06:33:22.889Z",
+    "lastChecked": "2026-12-04T12:30:47.985Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-03T06:33:22.889Z"
+    "lastVerified": "2026-12-04T12:30:47.985Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -14106,6 +14107,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-laion-clap-htsat-fused",
     "contentHash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-adventists-ai-sophon-realtime-v1": {
+    "name": "adventists-ai/Sophon-Realtime-v1",
+    "officialUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T12:30:50.519Z",
+    "lastVerified": "2026-12-04T12:30:50.519Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+    "contentHash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
