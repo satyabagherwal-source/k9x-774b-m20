@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T16:06:49.218Z",
+  "last_updated": "2026-12-04T16:18:40.153Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30401,
+  "total_items": 30405,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213631,8 +213631,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "cf7f54eb",
-      "content_hash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
+      "source_version": "e6263817",
+      "content_hash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -213702,7 +213702,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:34:03.659Z",
+      "verified_at": "2026-12-04T16:17:54.139Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213756,10 +213756,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "cf7f54eb",
-      "content_hash": "04630ee4fd9b859b6a76b302d177694909f1fce781cee0c0bcce1cc99acf48fe",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:34:04.730Z"
+      "source_version": "e6263817",
+      "content_hash": "e462a7a47844a4258e0baa459e0bedc93ccbffb7aab24c6ab65f8f6d98928648",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:17:55.228Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -233319,8 +233319,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "10d324b3",
-      "content_hash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
+      "source_version": "60696b7d",
+      "content_hash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -233388,6 +233388,11 @@
           "number": 11953,
           "title": "scrolling when hidden",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12244,
+          "title": "text with an ellipsis shrinks in a row",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233395,7 +233400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:05:54.313Z",
+      "verified_at": "2026-12-04T16:17:49.032Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233437,10 +233442,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "10d324b3",
-      "content_hash": "98e7a1b7f0098c2dd448351689f1db87cf1360bd87d1cd15a0d03bc7a4d47f14",
+      "source_version": "60696b7d",
+      "content_hash": "6d5dbd42312996ee339ea828e0acbe0c0a70e5923e3727ff277304ec87a4e7a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T09:05:55.140Z"
+      "persisted_at": "2026-12-04T16:17:50.101Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -233449,10 +233454,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "10d324b3",
-      "content_hash": "3c5a3f39e8799357aae3c4644e1064f9131a39e27a50a1321336478809f9428a",
+      "source_version": "60696b7d",
+      "content_hash": "04752b627360ee426d4dea8979ee967d0a6be1cc3c90da848adea90dda959585",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:05:55.373Z"
+      "persisted_at": "2026-12-04T16:17:50.412Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -234331,9 +234336,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "7080c8e7f1903715c2506e402c97d03b12c477d1a8ea361fe60df7cd6b7dc573",
+      "content_hash": "f4d952d25ede15fd4ee02807d990aef7269ea5a4ae74df77c57dd6454ae1122c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T09:06:05.161Z"
+      "persisted_at": "2026-12-04T16:17:59.288Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -234343,9 +234348,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a484c0e9b51f1a66a8e41902a455222286788220a23ea3d8ad9fa8ed519d104",
+      "content_hash": "6bffb32fa0784c97a4e896a2d1468129ff0cbcf14bc3f203209558e0ace241af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:06:05.402Z"
+      "persisted_at": "2026-12-04T16:17:59.594Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -250390,9 +250395,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dc8a5484ef15d849c8d549cdf5f7846313f141f1618d920da422ce2f03f4866",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:05:57.855Z"
+      "content_hash": "489dc9354e5f3433026c63ed0dc65426d65f2784f0f737e101f917e6f98f4cb1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:18:40.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -284024,7 +284029,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
+      "content_hash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
       "dossier_path": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "promoted_rules": [],
@@ -284033,7 +284038,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:13:45.629Z",
+      "verified_at": "2026-12-04T16:17:44.182Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284050,9 +284055,9 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "repository": "internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "231a4ecbcf4371aa687dfb58835193bbedf259a226dfed67881bf8d95e7093c5",
+      "content_hash": "ff2aea52acc7628fc073aa836e3407023e38929fa322c912ec9b06c030259221",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:13:46.078Z"
+      "persisted_at": "2026-12-04T16:17:44.954Z"
     },
     "learn-github-diggerhq-digger": {
       "learning_id": "learn-github-diggerhq-digger",
@@ -284195,9 +284200,9 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f42ef0e9f945ea4ec52dc9df73d72e9bb0cdd84375b1c6d44a8a5a3ea53de4ab",
+      "content_hash": "44e2e83eade5fdc5960734c8c83c8d6621940ca7fc338008294d205daf0dd351",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:13:59.410Z"
+      "persisted_at": "2026-12-04T16:18:00.310Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -421235,6 +421240,56 @@
       "content_hash": "492a676bbf9b0ab6d06387b4b897e4569199514cfa96dffc29458742febabdcf",
       "domain_letter": "I",
       "persisted_at": "2026-12-04T16:06:49.009Z"
+    },
+    "rule-12244": {
+      "learning_id": "rule-12244",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12244,
+      "title": "text with an ellipsis shrinks in a row",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "60696b7d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T16:17:49.032Z"
+    },
+    "candidate_directive-text-with-an-ellipsis-shrinks-in-a-row": {
+      "item_id": "candidate_directive-text-with-an-ellipsis-shrinks-in-a-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TJMS-text-with-an-ellipsis-shrinks-in-a-row.md",
+      "title": "text with an ellipsis shrinks in a row",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3bc08d80cff12ef24dc210671d8214e49d9f89817ee1538b0242403a1fc285e5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T16:17:58.956Z"
+    },
+    "domain_intelligence-content-information-intelligence-rook-rook-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-rook-rook-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rook-rook-content-information-intelligence-rook-rook-core-invariants.md",
+      "title": "Content & Information Intelligence: rook/rook Core Invariants",
+      "repository": "rook/rook",
+      "source_version": "e6263817",
+      "content_hash": "7a174440c44ef3ab0810f7f43f67eb052a0e4908e3b2b45724ad6816f4a4705d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:17:54.896Z"
+    },
+    "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rook-rook-learnings-content-information-intelligence-rook-rook-learnings-core-in.md",
+      "title": "Content & Information Intelligence: rook-rook-learnings Core Invariants",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "496c6078e8c7fe183a13de7e8c868cf56c80ee9b836cd329b8ace50c65d66f83",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:18:39.833Z"
     }
   },
   "ai-builder-brain": {

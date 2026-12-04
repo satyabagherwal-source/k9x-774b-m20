@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T15:08:53.907Z",
+    "lastChecked": "2026-12-04T16:17:56.176Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T15:08:53.907Z"
+    "lastVerified": "2026-12-04T16:17:56.176Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T16:06:46.283Z",
-    "lastVerified": "2026-12-04T16:06:46.283Z",
+    "lastChecked": "2026-12-04T16:17:58.051Z",
+    "lastVerified": "2026-12-04T16:17:58.051Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -628,9 +628,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-04T07:27:37.779Z",
+    "lastChecked": "2026-12-04T16:17:51.466Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-04T07:27:37.779Z"
+    "lastVerified": "2026-12-04T16:17:51.466Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -4917,9 +4917,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-03T15:57:05.250Z",
+    "lastChecked": "2026-12-04T16:17:53.378Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-03T15:57:05.250Z"
+    "lastVerified": "2026-12-04T16:17:53.378Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -6412,13 +6412,13 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T17:34:02.482Z",
-    "lastVerified": "2026-12-03T17:34:02.482Z",
+    "lastChecked": "2026-12-04T16:17:53.625Z",
+    "lastVerified": "2026-12-04T16:17:53.625Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
-    "promotedRulesCount": 1,
+    "contentHash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -7371,9 +7371,9 @@
   "mobilenativefoundation-store": {
     "name": "Store",
     "officialUrl": "https://github.com/MobileNativeFoundation/Store",
-    "lastChecked": "2026-12-02T05:11:03.778Z",
+    "lastChecked": "2026-12-04T16:17:46.087Z",
     "revisionIdentifier": "74a5988f",
-    "lastVerified": "2026-12-02T05:11:03.778Z"
+    "lastVerified": "2026-12-04T16:17:46.087Z"
   },
   "apache-pinot": {
     "name": "apache/pinot",
@@ -7686,14 +7686,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T09:05:52.995Z",
-    "lastVerified": "2026-12-03T09:05:52.995Z",
+    "lastChecked": "2026-12-04T16:17:47.639Z",
+    "lastVerified": "2026-12-04T16:17:47.639Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
+    "contentHash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14363,6 +14363,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
     "contentHash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-internlm-sage-s2.1-flash": {
+    "name": "internlm/Sage-S2.1-Flash",
+    "officialUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T16:17:43.543Z",
+    "lastVerified": "2026-12-04T16:17:43.543Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T16:06:42.771Z",
+  "last_updated": "2026-12-04T16:17:54.509Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
-      "verified_at": "2026-12-03T17:34:03.974Z",
+      "content_hash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
+      "verified_at": "2026-12-04T16:17:54.508Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:34:03.974Z"
+      "last_updated": "2026-12-04T16:17:54.508Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
-      "verified_at": "2026-12-03T09:05:54.621Z",
+      "content_hash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
+      "verified_at": "2026-12-04T16:17:49.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:05:54.621Z"
+      "last_updated": "2026-12-04T16:17:49.406Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -19266,14 +19266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
-      "content_hash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
-      "verified_at": "2026-11-29T20:13:45.865Z",
+      "content_hash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
+      "verified_at": "2026-12-04T16:17:44.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:13:45.865Z"
+      "last_updated": "2026-12-04T16:17:44.584Z"
     },
     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic": {
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",

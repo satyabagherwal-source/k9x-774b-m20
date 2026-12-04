@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "cf7f54eb",
+    "sourceVersion": "e6263817",
     "license": "Apache-2.0",
-    "contentHash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
-    "lastHarvestedAt": "2026-12-03T17:34:03.965Z",
+    "contentHash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
+    "lastHarvestedAt": "2026-12-04T16:17:54.496Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "10d324b3",
+    "sourceVersion": "60696b7d",
     "license": "MIT",
-    "contentHash": "03d5061b0dbcf0a2f051066e40c25159caa94e8411d615310c663a59c56e3839",
-    "lastHarvestedAt": "2026-12-03T09:05:54.613Z",
+    "contentHash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
+    "lastHarvestedAt": "2026-12-04T16:17:49.396Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -12785,8 +12785,8 @@
     "sourceUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceVersion": "hf-internlm-sage-s2.1-flash",
     "license": "Open-Source",
-    "contentHash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
-    "lastHarvestedAt": "2026-11-29T20:13:45.858Z",
+    "contentHash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
+    "lastHarvestedAt": "2026-12-04T16:17:44.573Z",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash"
   },
   "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {

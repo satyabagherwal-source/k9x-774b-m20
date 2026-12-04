@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:06:49.409Z",
+  "last_updated": "2026-12-04T16:18:40.456Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T15:19:09.560Z",
@@ -133,9 +133,9 @@
       "staged_for_review": 0
     },
     "rook-rook-learnings.md": {
-      "processed_at": "2026-12-02T22:05:56.322Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-04T16:18:37.897Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "facebook-folly-learnings.md": {
       "processed_at": "2026-12-03T13:17:50.585Z",
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-03T09:06:04.447Z",
+      "processed_at": "2026-12-04T16:17:58.276Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3298,7 +3298,7 @@
       "staged_for_review": 0
     },
     "hf-internlm-sage-s2.1-flash-learnings.md": {
-      "processed_at": "2026-11-29T20:13:59.176Z",
+      "processed_at": "2026-12-04T16:17:59.891Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7671,
-  "total_canonical_promoted": 724,
-  "total_staged_for_review": 5781
+  "total_dossiers_evaluated": 7674,
+  "total_canonical_promoted": 725,
+  "total_staged_for_review": 5782
 }

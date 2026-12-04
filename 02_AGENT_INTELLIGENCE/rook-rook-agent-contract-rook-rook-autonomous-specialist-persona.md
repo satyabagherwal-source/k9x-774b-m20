@@ -4,17 +4,17 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "cf7f54eb",
+  "source_version": "e6263817",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:34:04.253Z",
+  "timestamp": "2026-12-04T16:17:54.895Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `cf7f54eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:34:04.253Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `e6263817`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T16:17:54.895Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:34:02.482Z  
+> **Harvest Timestamp**: 2026-12-04T16:17:53.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13727 stars
+- **Stars / Engagement**: 13729 stars
 
 ---
 
@@ -1439,726 +1439,693 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf7f54eb` (2026-12-03)
-**Commit Message**: Merge pull request #18878 from jhoblitt/osd-redact-lvm-prepare-output
+### Incident Patch 1: `e6263817` (2026-12-04)
+**Commit Message**: Merge pull request #18131 from jhoblitt/document-inert-fields
 
-osd: redact the output of an lvm mode prepare
+docs: mark inert CR fields as not implemented
 
-**File**: `pkg/daemon/ceph/osd/volume.go` (modified, +16/-3)
+**File**: `Documentation/CRDs/Object-Storage/ceph-object-store-crd.md` (modified, +0/-2)
 ```diff
-@@ -694,7 +694,8 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 	}
+@@ -123,7 +123,6 @@ spec:
+         - member
+         - service
+       implicitTenants: "swift"
+-      revocationInterval: 1200
+       serviceUserSecretName: usersecret
+       tokenCacheSize: 1000
+       url: https://keystone.example-namespace.svc/
+@@ -140,7 +139,6 @@ The following options can be configured in the `keystone`-section:
  
- 	// Use stdbuf to capture the python output buffer such that we can write to the pod log as the logging happens
--	// instead of using the default buffering that will log everything after ceph-volume exits
-+	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
-+	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
- 	baseCommand := "stdbuf"
- 	baseArgs := []string{"-oL", cephVolumeCmd, "--log-path", logPath, "lvm", "batch", "--prepare", storeFlag, "--yes"}
- 	if a.storeConfig.EncryptedDevice {
-@@ -845,7 +846,7 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 				}
- 
- 				// execute ceph-volume immediately with the device-specific setting instead of batching up multiple devices together
--				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
-+				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
- 					cvLog := readCVLogContent(filepath.Join(cephVolumeTmpLogDir, "ceph-volume.log"))
- 					if cvLog != "" {
- 						logger.Errorf("%s", cvLog)
-@@ -974,14 +975,26 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 		}
- 
- 		// execute ceph-volume batching up multiple devices
--		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
-+		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
- 			return errors.Wrap(err, "failed ceph-volume") // fail return here as validation provided by ceph-volume
- 		}
- 	}
- 
- 	return nil
- }
- 
-+// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
-+// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
-+// the output of a command that fails, which can carry a secret.
-+func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
-+	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
-+	if op != "" {
-+		logger.Infof("%s", redactCephVolumeOutput(op))
-+	}
-+
-+	return err
-+}
-+
- // findDeviceClass returns the CR-declared deviceClass for the OSD, or "" if not found.
- func findDeviceClass(devices []DesiredDevice, blockPath, kernelName, devLinks string) string {
- 	short := strings.TrimPrefix(blockPath, "/dev/")
+ * `acceptedRoles`: The OpenStack Keystone [roles](https://docs.openstack.org/keystone/latest/admin/cli-manage-projects-users-and-roles.html#roles-and-role-assignments) accepted by RGW when authenticating against Keystone.
+ * `implicitTenants`: Indicates whether to use implicit tenants. This can be `true`, `false`, `swift` and `s3`. For more details see the Ceph RadosGW documentation on [multitenancy](https://docs.ceph.com/en/latest/radosgw/multitenancy/).
+-* `revocationInterval`: The number of seconds between token revocation checks.
+ * `serviceUserSecretName`: the name of the user secret containing the credentials for the admin user to use by rgw when communicating with Keystone. See [Object Store with Keystone and Swift](../../Storage-Configuration/Object-Storage-RGW/ceph-object-swift.md) for more details on what the secret must contain.
+ * `tokenCacheSize`: specifies the maximum number of entries in each Keystone token cache.
+ * `url`: The url of the Keystone API endpoint to use.
 ```
 
-**File**: `pkg/daemon/ceph/osd/volume_test.go` (modified, +101/-4)
+**File**: `Documentation/CRDs/specification.md` (modified, +9/-9)
 ```diff
-@@ -832,6 +832,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed default behavior test")
- 		logger.Info("success, go to next test")
-@@ -864,6 +865,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: true, StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed encryption test")
- 		logger.Info("success, go to next test")
-@@ -907,6 +909,7 @@ func TestInitializeBlock(t *testing.T) {
- 			a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: globalEncryption, StoreType: "bluestore"}}
- 			context := &clusterd.Context{Executor: executor}
- 
-+			forwardCombinedOutput(executor)
- 			err := a.initializeDevicesLVMMode(context, devices)
- 			assert.NoError(t, err, "failed per-device encryption test, global encryption %t", globalEncryption)
- 		}
-@@ -961,6 +964,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed per-device encryption with metadata device test")
- 		logger.Info("success, go to next test")
-@@ -984,6 +988,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.ErrorContains(t, err, "has more than 1 encryptedDevice value set")
- 		logger.Info("success, go to next test")
-@@ -1022,6 +1027,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed per-device encryption with metadata partition device test")
- 		logger.Info("success, go to next test")
-@@ -1054,6 +1060,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{OSDsPerDevice: 3, StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed multiple osd test")
- 		logger.Info("success, go to next test")
-@@ -1085,6 +1092,7 @@ func TestInitializeBlock(t *testing.T) {
- 		}
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{DeviceClass: "hybrid", StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed crush device class test")
- 		logger.Info("success, go to next test")
-@@ -1145,6 +1153,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1208,6 +1217,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1278,6 +1288,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1319,6 +1330,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1379,6 +1391,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1453,6 +1466,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata device by-id test")
-@@ -1505,6 +1519,7 @@ func TestInitializeBlock(t *testing.T
+@@ -7394,7 +7394,7 @@ time.Duration
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>DEPRECATED: PGHealthCheckTimeout is no longer implemented</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -7419,7 +7419,7 @@ bool
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Deprecated. This enables management of machinedisruptionbudgets.</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -7431,7 +7431,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -9723,7 +9723,7 @@ int
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>The number of seconds between token revocation checks.</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -12126,7 +12126,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Filters based on the object&rsquo;s metadata</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/18360">https://github.com/rook/rook/issues/18360</a>.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -12140,7 +12140,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Filters based on the object&rsquo;s tags</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/18360">https://github.com/rook/rook/issues/18360</a>.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -12497,7 +12497,7 @@ bool
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Whether the RADOS namespaces should be preserved on deletion of the object store</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/13921">https://github.com/rook/rook/issues/13921</a>.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -15774,7 +15774,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>PersistentVolumeClaims to use as storage</p>
++<p>NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -16409,7 +16409,7 @@ map[string]string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Provider-specific device configuration</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
+```
+
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/ceph-object-bucket-notifications.md` (modified, +2/-12)
+```diff
+@@ -150,16 +150,8 @@ spec:
+       # match objects with keys with only lowercase characters
+       - name: regex
+         value: "[a-z]*\\.*"
+-    metadataFilters: [6]
+-      - name: x-amz-meta-color
+-        value: blue
+-      - name: x-amz-meta-user-type
+-        value: free
+-    tagFilters: [7]
+-      - name: project
+-        value: brown
+   # notification apply for any of the events
+-  events: [8]
++  events: [6]
+     - s3:ObjectCreated:Put
+     - s3:ObjectCreated:Copy
+ ```
+@@ -169,9 +161,7 @@ spec:
+ 3. `topic` to which the notifications should be sent
+ 4. `filter` (optional) holds a list of filtering rules of different types. Only objects that match all the filters will trigger notification sending
+ 5. `keyFilter` (optional) are filters based on the object key. There could be up to 3 key filters defined: `prefix`, `suffix` and `regex`
+-6. `metadataFilters` (optional) are filters based on the object metadata. All metadata fields defined as filters must exists in the object, with the values defined in the filter. Other metadata fields may exist in the object
+-7. `tagFilters` (optional) are filters based on object tags. All tags defined as filters must exists in the object, with the values defined in the filter. Other tags may exist in the object
+-8. `events` (optional) is a list of events that should trigger the notifications. The S3 API requires a non-empty list, so when this field is unset or empty Rook sends `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` itself rather than deferring to RGW. Those are the same two families [RGW uses as its own default](https://docs.ceph.com/en/latest/radosgw/notifications/). The lifecycle, replication and sync events are not included in that fallback and must be listed explicitly. RGW accepts the following, which is what its parser recognizes on the Ceph releases Rook supports (`NonCurrent` and `Noncurrent` are both accepted where they appear):
++6. `events` (optional) is a list of events that should trigger the notifications. The S3 API requires a non-empty list, so when this field is unset or empty Rook sends `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` itself rather than deferring to RGW. Those are the same two families [RGW uses as its own default](https://docs.ceph.com/en/latest/radosgw/notifications/). The lifecycle, replication and sync events are not included in that fallback and must be listed explicitly. RGW accepts the following, which is what its parser recognizes on the Ceph releases Rook supports (`NonCurrent` and `Noncurrent` are both accepted where they appear):
+     * s3:ObjectCreated:*
+     * s3:ObjectCreated:Put
+     * s3:ObjectCreated:Post
+```
+
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/ceph-object-swift.md` (modified, +0/-1)
+```diff
+@@ -69,7 +69,6 @@ spec:
+         - member
+         - service
+       implicitTenants: "swift"
+-      revocationInterval: 1200
+       serviceUserSecretName: usersecret
+       tokenCacheSize: 1000
+       url: https://keystone.rook-ceph.svc/
+```
+
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/object-storage.md` (modified, +0/-1)
+```diff
+@@ -168,7 +168,6 @@ spec:
+   sharedPools:
+     metadataPoolName: rgw-meta-pool
+     dataPoolName: rgw-data-pool
+-    preserveRadosNamespaceDataOnDelete: true
+   gateway:
+     # sslCertificateRef:
+     port: 80
+```
+
+**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +11/-11)
+```diff
+@@ -1019,7 +1019,7 @@ spec:
+                         type: object
+                       type: array
+                     metadataFilters:
+-                      description: Filters based on the object's metadata
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1036,7 +1036,7 @@ spec:
+                         type: object
+                       type: array
+                     tagFilters:
+-                      description: Filters based on the object's tags
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1793,10 +1793,10 @@ spec:
+                   nullable: true
+                   properties:
+                     machineDisruptionBudgetNamespace:
+-                      description: Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: string
+                     manageMachineDisruptionBudgets:
+-                      description: Deprecated. This enables management of machinedisruptionbudgets.
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: boolean
+                     managePodBudgets:
+                       description: This enables management of poddisruptionbudgets
+@@ -1809,7 +1809,7 @@ spec:
+                       format: int64
+                       type: integer
+                     pgHealthCheckTimeout:
+-                      description: 'DEPRECATED: PGHealthCheckTimeout is no longer implemented'
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       format: int64
+                       type: integer
+                     pgHealthyRegex:
+@@ -4577,7 +4577,7 @@ spec:
+                             description: Whether to consume all the storage devices found on a machine
+                             type: boolean
+                           volumeClaimTemplates:
+-                            description: PersistentVolumeClaims to use as storage
++                            description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                             items:
+                               description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                               properties:
+@@ -4831,7 +4831,7 @@ spec:
+                           config:
+                             additionalProperties:
+                               type: string
+-                            description: Provider-specific device configuration
++                            description: 'NOT IMPLEMENTED: This setting has no effect.'
+                             nullable: true
+                             type: object
+                             x-kubernetes-preserve-unknown-fields: true
+@@ -6191,7 +6191,7 @@ spec:
+                     useAllNodes:
+                       type: boolean
+                     volumeClaimTemplates:
+-                      description: PersistentVolumeClaims to use as storage
++                      description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                       items:
+                         description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                         properties:
+@@ -13796,7 +13796,7 @@ spec:
+                           description: Create new users in their own tenants of the same name. Possible values are true, false, swift and s3. The latter have the effect of splitting the identity space such that only the indicated protocol will use implicit tenants.
+                           type: string
+                         revocationInterval:
+-                          description: The number of seconds between token revocation checks.
++                          description: 'NOT IMPLEMENTED: This setting has no effect.'
+                           nullable: true
+                           type: integer
+                         serviceUserSecretName:
+@@ -16051,7 +16051,7 @@ spec:
+                         type: object
+                       type: array
+                     preserveRadosNamespaceDataOnDelete:
+-                      description: Whether the RADOS namespaces should be preserved on deletion of the object store
++         
+```
+
+**File**: `deploy/examples/bucket-notification.yaml` (modified, +0/-12)
+```diff
+@@ -17,18 +17,6 @@ spec:
+       # match objects with keys with only lowercase characters
+       - name: regex
+         value: "[a-z]*\\.*"
+-    metadataFilters:
+-      # match objects that have the below metadata fields and values
+-      # (other metadata fields may exist for the object)
+-      - name: x-amz-meta-color
+-        value: blue
+-      - name: x-amz-meta-user-type
+-        value: free
+-    tagFilters:
+-      # match objects that have the below tags
+-      # (other tags may exist for the object)
+-      - name: project
+-        value: brown
+   # notification apply for any of the events
+   # full list of supported events, including which are not usable on the Ceph
+   # releases Rook supports:
+```
+
+**File**: `deploy/examples/crds.yaml` (modified, +11/-11)
+```diff
+@@ -1020,7 +1020,7 @@ spec:
+                         type: object
+                       type: array
+                     metadataFilters:
+-                      description: Filters based on the object's metadata
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1037,7 +1037,7 @@ spec:
+                         type: object
+                       type: array
+                     tagFilters:
+-                      description: Filters based on the object's tags
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1791,10 +1791,10 @@ spec:
+                   nullable: true
+                   properties:
+                     machineDisruptionBudgetNamespace:
+-                      description: Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: string
+                     manageMachineDisruptionBudgets:
+-                      description: Deprecated. This enables management of machinedisruptionbudgets.
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: boolean
+                     managePodBudgets:
+                       description: This enables management of poddisruptionbudgets
+@@ -1807,7 +1807,7 @@ spec:
+                       format: int64
+                       type: integer
+                     pgHealthCheckTimeout:
+-                      description: 'DEPRECATED: PGHealthCheckTimeout is no longer implemented'
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       format: int64
+                       type: integer
+                     pgHealthyRegex:
+@@ -4575,7 +4575,7 @@ spec:
+                             description: Whether to consume all the storage devices found on a machine
+                             type: boolean
+                           volumeClaimTemplates:
+-                            description: PersistentVolumeClaims to use as storage
++                            description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                             items:
+                               description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                               properties:
+@@ -4829,7 +4829,7 @@ spec:
+                           config:
+                             additionalProperties:
+                               type: string
+-                            description: Provider-specific device configuration
++                            description: 'NOT IMPLEMENTED: This setting has no effect.'
+                             nullable: true
+                             type: object
+                             x-kubernetes-preserve-unknown-fields: true
+@@ -6189,7 +6189,7 @@ spec:
+                     useAllNodes:
+                       type: boolean
+                     volumeClaimTemplates:
+-                      description: PersistentVolumeClaims to use as storage
++                      description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                       items:
+                         description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                         properties:
+@@ -13785,7 +13785,7 @@ spec:
+                           description: Create new users in their own tenants of the same name. Possible values are true, false, swift and s3. The latter have the effect of splitting the identity space such that only the indicated protocol will use implicit tenants.
+                           type: string
+                         revocationInterval:
+-                          description: The number of seconds between token revocation checks.
++                          description: 'NOT IMPLEMENTED: This setting has no effect.'
+                           nullable: true
+                           type: integer
+                         serviceUserSecretName:
+@@ -16040,7 +16040,7 @@ spec:
+                         type: object
+                       type: array
+                     preserveRadosNamespaceDataOnDelete:
+-                      description: Whether the RADOS namespaces should be preserved on deletion of the object store
++         
 ```
 
 ---
 
-### Incident Patch 2: `4944e6d5` (2026-12-02)
-**Commit Message**: Merge pull request #18900 from BlaineEXE/improve-cephx-keytype-for-mgr
+### Incident Patch 2: `07b1f1b4` (2026-12-03)
+**Commit Message**: Merge pull request #18785 from jhoblitt/osd-redact-cv-log-dumps
 
-core: revise mgr cephx keyType detection and reporting
+osd: redact secrets from the ceph-volume log and output rook prints
 
-**File**: `Documentation/CRDs/specification.md` (modified, +4/-1)
+**File**: `pkg/daemon/ceph/osd/remove.go` (modified, +2/-2)
 ```diff
-@@ -5462,6 +5462,8 @@ Supported values: aes, aes256k.</p>
- <td></td>
- </tr><tr><td><p>&#34;aes256k&#34;</p></td>
- <td></td>
-+</tr><tr><td><p>&#34;Multiple&#34;</p></td>
-+<td></td>
- </tr><tr><td><p>&#34;&#34;</p></td>
- <td></td>
- </tr></tbody>
-@@ -5524,7 +5526,8 @@ CephxKeyType
- <td>
- <em>(Optional)</em>
- <p>KeyType identifies the CephX key type for the current generation&rsquo;s keys, if known.
--If unknown, the value will be empty.</p>
-+If unknown, the value will be empty.
-+If multiple types are found, &ldquo;Multiple&rdquo; is shown; this is generally an error.</p>
- </td>
- </tr>
- </tbody>
-```
-
-**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +37/-21)
-```diff
-@@ -683,7 +683,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1452,7 +1453,7 @@ spec:
-                           enum:
-                             - aes
-                             - aes256k
--                          maxLength: 7
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1490,7 +1491,8 @@ spec:
-                       description: |-
-                         KeyType identifies the CephX key type for the current generation's keys, if known.
-                         If unknown, the value will be empty.
--                      maxLength: 7
-+                        If multiple types are found, "Multiple" is shown; this is generally an error.
-+                      maxLength: 8
-                       minLength: 3
-                       type: string
-                   type: object
-@@ -4000,7 +4002,7 @@ spec:
-                             enum:
-                               - aes
-                               - aes256k
--                            maxLength: 7
-+                            maxLength: 8
-                             minLength: 3
-                             type: string
-                           maxItems: 2
-@@ -4059,7 +4061,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4106,7 +4108,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4155,7 +4157,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -6346,7 +6348,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6390,7 +6393,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6419,7 +6423,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6448,7 +6453,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: s
-```
-
-**File**: `deploy/examples/crds.yaml` (modified, +37/-21)
-```diff
-@@ -685,7 +685,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1451,7 +1452,7 @@ spec:
-                           enum:
-                             - aes
-                             - aes256k
--                          maxLength: 7
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1489,7 +1490,8 @@ spec:
-                       description: |-
-                         KeyType identifies the CephX key type for the current generation's keys, if known.
-                         If unknown, the value will be empty.
--                      maxLength: 7
-+                        If multiple types are found, "Multiple" is shown; this is generally an error.
-+                      maxLength: 8
-                       minLength: 3
-                       type: string
-                   type: object
-@@ -3998,7 +4000,7 @@ spec:
-                             enum:
-                               - aes
-                               - aes256k
--                            maxLength: 7
-+                            maxLength: 8
-                             minLength: 3
-                             type: string
-                           maxItems: 2
-@@ -4057,7 +4059,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4104,7 +4106,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4153,7 +4155,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -6344,7 +6346,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6388,7 +6391,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6417,7 +6421,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6446,7 +6451,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: s
-```
-
-**File**: `pkg/apis/ceph.rook.io/v1/types.go` (modified, +3/-1)
-```diff
-@@ -426,7 +426,7 @@ type CephxKeyRotationPolicy string
- // A CephX key type represents a cipher type for CephX keys.
- // Supported values: aes, aes256k.
- // +kubebuilder:validation:MinLength=3
--// +kubebuilder:validation:MaxLength=7
-+// +kubebuilder:validation:MaxLength=8
- type CephxKeyType string
- 
- const (
-@@ -436,6 +436,7 @@ const (
- 	CephxKeyTypeUndefined CephxKeyType = ""
- 	CephxKeyTypeAes       CephxKeyType = "aes"
- 	CephxKeyTypeAes256k   CephxKeyType = "aes256k"
-+	CephxKeyTypeMultiple  CephxKeyType = "Multiple" // used for output only
- )
- 
- // ObjectStoreSecuritySpec is spec to define security features like encryption
-@@ -902,6 +903,7 @@ type CephxStatus struct {
- 
- 	// KeyType identifies the CephX key type for the current generation's keys, if known.
- 	// If unknown, the value will be empty.
-+	// If multiple types are found, "Multiple" is shown; this is generally an error.
- 	// +optional
- 	KeyType CephxKeyType `json:"keyType,omitempty"`
- }
-```
-
-**File**: `pkg/operator/ceph/cluster/mgr/mgr.go` (modified, +20/-22)
-```diff
-@@ -145,7 +145,8 @@ func (c *Cluster) Start() error {
- 	metricsTLSSecretResourceVersion := ""
- 	if c.isMetricsTLSEnabled() {
- 		secret, err := c.context.Clientset.CoreV1().Secrets(c.clusterInfo.Namespace).Get(
--			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{})
-+			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{},
-+		)
- 		if err == nil {
- 			metricsTLSSecretResourceVersion = secret.ResourceVersion
- 		}
-@@ -212,8 +213,7 @@ func (c *Cluster) Start() error {
- 		}
- 	}
- 
--	err = updateMgrCephxStatus(c.context, c.clusterInfo, c.shouldRotateCephxKeys)
--	if err != nil {
-+	if err = c.updateMgrCephxStatus(); err != nil {
- 		return errors.Wrap(err, "failed to update cephx status for mgr daemons")
- 	}
- 
-@@ -668,7 +668,8 @@ func applyMonitoringLabels(c *Cluster, serviceMonitor *monitoringv1.ServiceMonit
- 					Replacement: &managedBy,
- 				}
- 				serviceMonitor.Spec.Endpoints[0].RelabelConfigs = append(
--					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig)
-+					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig,
-+				)
- 			} else {
- 				log.NamespacedInfo(serviceMonitor.Namespace, logger, "rook.io/managedBy not specified in monitoring labels")
- 			}
-@@ -689,39 +690,36 @@ func shouldRotateMgrKeys(c *clusterd.Context, clusterInfo *cephclient.ClusterInf
- 
- 	// daemon key type always takes the default from setDefaultCephxKeyType()
- 	shouldRotateKeys, err := keyring.ShouldRotateCephxKeys(
--		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace)
-+		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace,
-+	)
+@@ -467,10 +467,10 @@ func DestroyOSD(context *clusterd.Context, clusterInfo *client.ClusterInfo, id i
+ 	logger.Infof("zap OSD.%d path %q", osdInfo.ID, osdInfo.BlockPath)
+ 	output, err := context.Executor.ExecuteCommandWithCombinedOutput("stdbuf", "-oL", "ceph-volume", "lvm", "zap", osdInfo.BlockPath, "--destroy")
  	if err != nil {
- 		return false, errors.Wrap(err, "failed to check if mgr daemon keys should be rotated or not")
+-		return nil, errors.Wrapf(err, "failed to zap osd.%d path %q. %s.", osdInfo.ID, osdInfo.BlockPath, output)
++		return nil, errors.Wrapf(err, "failed to zap osd.%d path %q. %s.", osdInfo.ID, osdInfo.BlockPath, redactCephVolumeOutput(output))
  	}
  
- 	return shouldRotateKeys, nil
- }
+-	logger.Infof("%s\n", output)
++	logger.Infof("%s\n", redactCephVolumeOutput(output))
+ 	logger.Infof("successfully zapped osd.%d path %q", osdInfo.ID, osdInfo.BlockPath)
  
--func updateMgrCephxStatus(c *clusterd.Context, clusterInfo *cephclient.ClusterInfo, didRotate bool) error {
-+func (c *Cluster) updateMgrCephxStatus() error {
- 	err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
- 		cluster := &cephv1.CephCluster{}
--		if err := c.Client.Get(clusterInfo.Context, clusterInfo.NamespacedName(), cluster); err != nil {
--			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", clusterInfo.NamespacedName())
-+		if err := c.context.Client.Get(c.clusterInfo.Context, c.clusterInfo.NamespacedName(), cluster); err != nil {
-+			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", c.clusterInfo.NamespacedName())
- 		}
--		keyType := cephv1.CephxKeyTypeUndefined // daemon key type always takes the default from setDefaultCephxKeyType()
--		updatedStatus := keyring.UpdatedCephxStatus(didRotate, cluster.Spec.Security.CephX.Daemon, clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
--		cluster.Status.Cephx.Mgr = updatedStatus
- 
--		// Attempt to determine the authoritative key type of the mgr reported by ceph
--		// If this fails, leave the key type as it would have been.
--		mgrKeyType, err := keyring.DetermineCephxKeyTypesForEntityType(c, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "")
--		if err == nil && len(mgrKeyType) == 1 {
--			log.NamespacedDebug(clusterInfo.Namespace, logger, "determined authoritative cephx key type for mgrs is %q", mgrKeyType[0])
--			cluster.Status.Cephx.Mgr.KeyType = cephv1.CephxKeyType(mgrKeyType[0])
--		} else {
--			log.NamespacedInfo(clusterInfo.Namespace, logger, "failed to determine authoritative cephx key type for mgrs having key types [%v]: %v", mgrKeyType, err)
-+		keyType, err := keyring.DetermineSingleCephxKeyType(c.context, c.clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, c.getDaemonIDs()...)
-+		if err != nil {
-+			return err
- 		}
- 
--		log.NamespacedDebug(clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
--		if err := reporting.UpdateStatus(c.Client, cluster); err != nil {
-+		updatedStatus := keyring.UpdatedCephxStatus(c.shouldRotateCephxKeys, cluster.Spec.Security.CephX.Daemon, c.clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
-+		updatedStatus.KeyType = keyType
-+		cluster.Status.Cephx.Mgr = updatedStatus
-+
-+		log.NamespacedDebug(c.clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
-+		if err := reporting.UpdateStatus(c.context.Client, cluster); err != nil {
- 			return errors.Wrap(err, "failed to update cluster cephx status for mgr daemon")
- 		}
--		log.NamespacedInfo(clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
-+		log.NamespacedInfo(c.clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
- 
- 		return nil
- 	})
+ 	return osdInfo, nil
 ```
 
-**File**: `pkg/operator/ceph/config/keyring/cephx.go` (modified, +62/-1)
+**File**: `pkg/daemon/ceph/osd/replace.go` (modified, +2/-2)
 ```diff
-@@ -18,6 +18,7 @@ package keyring
+@@ -387,12 +387,12 @@ func (a *OsdAgent) provisionReplacedOSD(context *clusterd.Context, osdID int, en
+ 		if cvLog != "" {
+ 			logger.Errorf("%s", cvLog)
+ 		}
+-		return errors.Wrapf(err, "failed to run ceph-volume prepare for replacement osd.%d. %s", osdID, op)
++		return errors.Wrapf(err, "failed to run ceph-volume prepare for replacement osd.%d. %s", osdID, redactCephVolumeOutput(op))
+ 	}
+ 	if cvLog != "" {
+ 		logger.Infof("%s", cvLog)
+ 	}
+-	logger.Infof("%v", op)
++	logger.Infof("%v", redactCephVolumeOutput(op))
+ 
+ 	return nil
+ }
+```
+
+**File**: `pkg/daemon/ceph/osd/replace_test.go` (modified, +62/-0)
+```diff
+@@ -18,8 +18,12 @@ package osd
  
  import (
- 	"fmt"
+ 	"encoding/json"
++	"os"
++	"path/filepath"
 +	"slices"
- 	"strconv"
- 	"strings"
- 	"sync"
-@@ -27,6 +28,7 @@ import (
+ 	"testing"
+ 
++	"github.com/coreos/pkg/capnslog"
+ 	"github.com/pkg/errors"
  	"github.com/rook/rook/pkg/clusterd"
  	cephclient "github.com/rook/rook/pkg/daemon/ceph/client"
- 	"github.com/rook/rook/pkg/operator/ceph/version"
-+	"github.com/rook/rook/pkg/util/log"
- )
+@@ -733,3 +737,61 @@ func TestCephVolumeLVMListParseFailureDoesNotLeakLockboxSecret(t *testing.T) {
+ 	assert.Equal(t, "number", typeErr.Value)
+ 	assert.Equal(t, "string", typeErr.Type.String())
+ }
++
++func TestProvisionReplacedOSDDoesNotLogSecrets(t *testing.T) {
++	// the replacement prints the ceph-volume log on success as well as on failure, so a
++	// routine replacement of an encrypted OSD logged its new lockbox secret and cephx key
++	lockboxSecret := fakeCephxKey(2, 32, 0x33)
++	osdKey := fakeCephxKey(2, 32, 0x44)
++
++	tests := []struct {
++		name       string
++		prepareErr error
++	}{
++		{name: "success"},
++		{name: "failure", prepareErr: errors.New("exit status 1")},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			origLogDir := cephVolumeTmpLogDir
++			cephVolumeTmpLogDir = t.TempDir()
++			t.Cleanup(func() { cephVolumeTmpLogDir = origLogDir })
++
++			executor := &exectest.MockExecutor{}
++			executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
++				if command == "stdbuf" && slices.Contains(args, "list") {
++					return "{}", nil
++				}
++				return "", errors.Errorf("unknown command %s %v", command, args)
++			}
++			executor.MockExecuteCommandWithCombinedOutput = func(command string, args ...string) (string, error) {
++				if command == "stdbuf" && slices.Contains(args, "prepare") {
++					logDir := args[slices.Index(args, "--log-path")+1]
++					require.NoError(t, os.WriteFile(filepath.Join(logDir, "ceph-volume.log"), []byte(cephVolumeLogWithSecrets(lockboxSecret, osdKey)), 0o600))
++					return cephVolumeOutputWithSecret(osdKey), tc.prepareErr
++				}
++				return "", errors.Errorf("unknown command %s %v", command, args)
++			}
++			agent := &OsdAgent{}
++			entry := &DeviceOsdIDEntry{DeviceInfo: &sys.LocalDisk{Name: "sdf"}}
++			logBuf := captureLogsAtLevel(t, capnslog.INFO)
++
++			err := agent.provisionReplacedOSD(&clusterd.Context{Executor: executor}, 1, entry)
++
++			if tc.prepareErr != nil {
++				require.Error(t, err)
++				assert.NotContains(t, err.Error(), lockboxSecret)
++				assert.NotContains(t, err.Error(), osdKey)
++				assert.Contains(t, err.Error(), "can't decode key '*****'")
++			} else {
++				require.NoError(t, err)
++				assert.Contains(t, logBuf.String(), "can't decode key '*****'")
++			}
++			logOutput := logBuf.String()
++			assert.NotContains(t, logOutput, lockboxSecret)
++			assert.NotContains(t, logOutput, osdKey)
++			// the log is still printed, masked rather than withheld
++			assert.Contains(t, logOutput, "--name osd.1 --add-key *****")
++		})
++	}
++}
+```
+
+**File**: `pkg/daemon/ceph/osd/volume.go` (modified, +19/-12)
+```diff
+@@ -408,9 +408,9 @@ func (a *OsdAgent) initializeBlockPVC(context *clusterd.Context, devices *Device
+ 				}
  
- // CephAuthRotateSupportedVersion identifies the first ceph release in which the `ceph auth rotate`
-@@ -118,7 +120,8 @@ func ShouldRotateCephxKeys(cfg v1.CephxConfig, runningCephVersion, desiredCephVe
- 		// if keyType requested but ceph doesn't support key-type, return a useful error
- 		return false, fmt.Errorf(
- 			"ceph version %#v does not support key type %q; change the requested keyType or upgrade Ceph",
--			&runningCephVersion, cfg.KeyType)
-+			&runningCephVersion, cfg.KeyType,
-+		)
+ 				// Return failure
+-				return "", "", "", errors.Wrapf(err, "failed to run ceph-volume. %s. debug logs below:\n%s", op, cvLog)
++				return "", "", "", errors.Wrapf(err, "failed to run ceph-volume. %s. debug logs below:\n%s", redactCephVolumeOutput(op), cvLog)
+ 			}
+-			logger.Infof("%v", op)
++			logger.Infof("%v", redactCephVolumeOutput(op))
+ 			if !isEncrypted {
+ 				blockPath = deviceArg
+ 			} else {
+@@ -674,9 +674,9 @@ func (a *OsdAgent) initializeDevicesRawMode(context *clusterd.Context, devices *
+ 				}
+ 
+ 				// Return failure
+-				return nil, errors.Wrapf(err, "failed to run ceph-volume raw command. %s", op) // fail return here as validation provided by ceph-volume
++				return nil, errors.Wrapf(err, "failed to run ceph-volume raw command. %s", redactCephVolumeOutput(op)) // fail return here as validation provided by ceph-volume
+ 			}
+-			logger.Infof("%v", op)
++			logger.Infof("%v", redactCephVolumeOutput(op))
+ 			preparedDevices = append(preparedDevices, deviceArg)
+ 		} else {
+ 			logger.Infof("skipping device %q with osd %d already configured", deviceArg, device.Data)
+@@ -1362,7 +1362,8 @@ func readCVLogContent(cvLogFilePath string) string {
+ 		return ""
  	}
  
- 	if status.KeyCephVersion == v1.UninitializedCephxKeyCephVersion {
-@@ -337,3 +340,61 @@ func DetermineCephxKeyTypesForEntityType(
- 
- 	return outp, nil
+-	return string(b)
++	// every caller prints the log, and it holds whatever secrets ceph-volume put on a command line
++	return redactCephVolumeOutput(string(b))
  }
-+
-+// DetermineSingleCephxKeyType returns the CephX key type associated with the given
-+// entities. Takes a list of entities to query of a given type.
-+// Returns "Multiple" with no error when multiple types are found.
-+// Returns "" (Undefined) with no error when the Ceph version does not support AES256K keys.
-+func DetermineSingleCephxKeyType(
-+	context *clusterd.Context, clusterInfo *cephclient.ClusterInfo,
-+	entityType cephclient.AuthDumpKeysEntityType,
-+	entityIds ...string,
-+) (v1.CephxKeyType, error) {
-+	if !cephclient.Aes256kKeysSupported(clusterInfo.CephVersion) {
-+		// cannot determine key types for older versions, return undefined to make output usable
-+		return v1.CephxKeyTypeUndefined, nil
-+	}
-+
-+	if len(entityIds) == 0 {
-+		return "", fmt.Errorf("at least one entityIds must be given")
-+	}
-+
-+	dump, err := cephclient.AuthDumpKeys(context, clusterInfo)
-+	if err != nil {
-+		return "", errors.Wrap(err, "failed to dump ceph auth keys")
-+	}
-+
-+	seenKeyTypes := make(map[string]int)
-+	for _, secret := range dump.Data.Secrets {
-+		entity := secret.Entity.TypeStr
-+		if entity != string(entityType) {
-+			continue
-+		}
-+
-+		if !slices.Contains(entityIds, secret.Entity.Id) {
-+			continue
-+		}
-+
-+		keyType := secret.Auth.Key.TypeStr
-+		seenKeyTypes[keyType]++
-+	}
-+
-+	if len(seenKeyTypes) == 0 {
-+		return "", fmt.Errorf(`no matching cephx keys found for entities %q %v`, entityType, entityIds)
-+	}
-+
-+	if len(seenKeyTypes) > 1 {
-+		log.NamespacedInfo(clusterInfo.Namespace, logger,
-+			"found multiple key types for entity type %q ids %v: %v", entityType, entityIds, seenKeyTypes)
-+		// Returning an error could cause Rook to get stuck. Return "Multiple" to inform users when
-+		// multiple values are found, a condition they should treat as an error. This might come up,
-+		// for example, due to do-not-reconcile label on a pod.
-+		return v1.CephxKeyTypeMultiple, nil
-+	}
-+
-+	outp := v1.CephxKeyType("")
-+	for t := range seenKeyTypes {
-+		outp = v1.CephxKeyType(t) // fine b/c len==1
-+	}
-+	return outp, nil
-+}
+ 
+ // GetCephVolumeRawOSDs lists OSDs prepared with raw mode.
+@@ -1625,19 +1626,25 @@ func GetCephVolumeRawOSDs(context *clusterd.Context, clusterInfo *client.Cluster
+ }
+ 
+ // the ceph-volume list and zap output reports the cephx lockbox secret of every encrypted OSD, both
+-// as a json tag map and as the raw lv_tags string, and none of it belongs in a pod log
++// as a json tag map and as the raw lv_tags string, and ceph-volume before v22 logs every command it
++// runs at INFO, among them the lvchange that sets that tag and the ceph-authtool that writes an OSD
++// keyring. None of it belongs in a pod log.
+ var (
+ 	lockboxSecretTagRegex = regexp.MustCompile(`("ceph\.cephx_lockbox_secret"\s*:\s*")[^"]*(")`)
+-	// a negated class matches a newline, so the end of the line has to terminate the secret
+-	// explicitly: in line-oriented output such as "lvm zap" a secret that ends a line would
+-	// otherwise consume everything up to the next comma or quote, taking the diagnostics with it
+-	lockboxSecretLVTagRegex = regexp.MustCompile(`(ceph\.cephx_lockbox_secret=)[^,"\n]*`)
++	// a negated class matches whitespace, so whitespace has to terminate the secret explicitly: a
++	// secret that ends a line of "lvm zap" output, or that a logged lvchange follows with its next
++	// --addtag, would otherwise consume everything up to the next comma or quote
++	lockboxSecretLVTagRegex = regexp.MustCompile(`(ceph\.cephx_lockbox_secret=)[^,"\s]*`)
++	// a cephx key wherever it appears: base64 of a key type, a creation time, a length and the
++	// secret, 40 characters for an AES key (type 1) and 60 for an AES-256 key (type 2)
++	cephxKeyRegex = regexp.MustCompile(`\bAQ[A-Za-z0-9+/]{36}==|\bAg[A-Za-z0-9+/]{57}=`)
+ )
+ 
+ func redactCephVolumeOutput(output string) string {
+ 	output = lockboxSecretTagRegex.ReplaceAllString(output, "${1}*****${2}")
++	output = lockboxSecretLVTagRegex.ReplaceAllString(output, "${1}*****")
+ 
+-	return lockboxSecretLVTagRegex.ReplaceAllString(output, "${1}*****")
++	return cephxKeyRegex.ReplaceAllString(output, "*****")
+ }
+ 
+ func callCephVolume(context *clusterd.Context, args ...string) (string, error) {
+@@ -1663,7 +1670,7 @@ func callCephVolume(context *clusterd.Context, args ...string) (string, error) {
+ 		cvLog := readCVLogContent(filepath.Join(cephVolumeTmpLogDir, "ceph-volume.log"))
+ 		logger.Errorf("%s", redactCephVolumeOutput(co))
+ 		if cvLog != "" {
+-			logger.Errorf("%s", redactCephVolumeOutput(cvLog))
++			logger.Errorf("%s", cvLog)
+ 		}
+ 
+ 		return "", errors.Wrapf(err, "failed ceph-volume call (see ceph-volume log above for more details)")
 ```
 
-**File**: `pkg/operator/ceph/config/keyring/cephx_test.go` (modified, +60/-0)
+**File**: `pkg/daemon/ceph/osd/volume_test.go` (modified, +141/-0)
 ```diff
-@@ -358,6 +358,66 @@ func TestDetermineCephxKeyTypesForEntityType(t *testing.T) {
- 	assert.Equal(t, []string{}, mdsTypes)
+@@ -19,10 +19,13 @@ package osd
+ import (
+ 	"bytes"
+ 	"context"
++	"encoding/base64"
++	"encoding/binary"
+ 	"encoding/json"
+ 	"fmt"
+ 	"os"
+ 	"path"
++	"path/filepath"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -2159,6 +2162,65 @@ func TestRedactCephVolumeOutputKeepsFollowingLines(t *testing.T) {
+ 	assert.Equal(t, "ceph.cephx_lockbox_secret=*****\n--> Zapping successful for: <Raw Device: /dev/vdb>\n", redacted)
  }
  
-+func TestDetermineSingleCephxKeyType(t *testing.T) {
-+	executor := &exectest.MockExecutor{}
-+	context := &clusterd.Context{Executor: executor}
-+	executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
-+		logger.Infof("Command: %s %v", command, args)
-+		if args[0] == "auth" && args[1] == "dump-keys" {
-+			return authDumpKeysRawJsonTrimmed, nil
-+		}
-+		panic("should not get to here")
-+	}
-+
-+	clusterInfo := cephclient.AdminTestClusterInfo("mycluster")
-+	clusterInfo.CephVersion = version.Umbrella
-+
-+	osdType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "0", "1", "2")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("Multiple"), osdType)
-+
-+	osdType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "1", "2")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), osdType)
-+
-+	mgrType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes256k"), mgrType)
-+
-+	mgrType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "b") // not exist
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mgrType)
-+
-+	mdsType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes256k"), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "not-present-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	clientType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient,
-+		"csi-cephfs-node.1", "csi-cephfs-provisioner.1", "csi-rbd-node.1", "csi-rbd-provisioner.1")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), clientType)
-+
-+	clientType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient)
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), clientType)
++// fakeCephxKey renders a key the way ceph-authtool --gen-print-key does: base64 of a little-endian
++// key type, an 8-byte creation time, a little-endian secret length, and the secret
++func fakeCephxKey(keyType, secretLen uint16, fill byte) string {
++	raw := binary.LittleEndian.AppendUint16(nil, keyType)
++	raw = append(raw, bytes.Repeat([]byte{fill}, 8)...)
++	raw = binary.LittleEndian.AppendUint16(raw, secretLen)
++	raw = append(raw, bytes.Repeat([]byte{fill}, int(secretLen))...)
++	return base64.StdEncoding.EncodeToString(raw)
 +}
 +
- // rotating service key info has been trimmed from this output
- // additional information has been trimmed from each secret as well, to keep this test definition short
- const authDumpKeysRawJsonTrimmed = `{
-```
-
-**File**: `tests/integration/ceph_base_deploy_test.go` (modified, +2/-0)
-```diff
-@@ -81,6 +81,8 @@ func checkRookClusterCephxStatus(s *suite.Suite, k8sh *utils.K8sHelper, clusterN
- 	require.NoError(s.T(), err)
- 
- 	assert.ElementsMatch(s.T(), []string{"aes", "aes256k"}, cluster.Status.Cephx.AllowedCiphers)
++// cephVolumeLogWithSecrets is what ceph-volume v20 writes to its log while preparing an encrypted
++// OSD: it logs every command it runs at INFO, so the lvchange that tags the block LV carries the
++// lockbox secret and the ceph-authtool that writes the OSD keyring carries the OSD's cephx key
++func cephVolumeLogWithSecrets(lockboxSecret, osdKey string) string {
++	return "[2026-11-12 17:48:14,050][ceph_volume.process][INFO  ] Running command: /sbin/lvchange --addtag ceph.osd_id=1 --addtag ceph.cephx_lockbox_secret=" + lockboxSecret + " --addtag ceph.encrypted=1 /dev/ceph-2bd5a361/osd-block-04a967e3\n" +
++		"[2026-11-12 17:48:25,431][ceph_volume.process][INFO  ] Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key " + osdKey + "\n"
++}
 +
-+	assert.Equal(s.T(), "aes256k", string(cluster.Status.Cephx.Mgr.KeyType))
++func TestRedactCephVolumeOutputMasksCephxKeys(t *testing.T) {
++	tests := []struct {
++		name       string
++		key        string
++		wantPrefix string
++		wantLen    int
++	}{
++		{name: "aes", key: fakeCephxKey(1, 16, 0x5a), wantPrefix: "AQ", wantLen: 40},
++		{name: "aes-256", key: fakeCephxKey(2, 32, 0x5a), wantPrefix: "Ag", wantLen: 60},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			require.True(t, strings.HasPrefix(tc.key, tc.wantPrefix))
++			require.Len(t, tc.key, tc.wantLen)
++			output := "Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key " + tc.key + "\n" +
++				"[osd.1]\n\tkey = " + tc.key + "\n"
++
++			redacted := redactCephVolumeOutput(output)
++
++			assert.Equal(t, "Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key *****\n"+
++				"[osd.1]\n\tkey = *****\n", redacted)
++		})
++	}
++}
++
++func TestReadCVLogContentRedactsSecrets(t *testing.T) {
++	// every caller prints the log it reads
++	lockboxSecret := fakeCephxKey(2, 32, 0x11)
++	osdKey := fakeCephxKey(2, 32, 0x22)
++	logPath := filepath.Join(t.TempDir(), "ceph-volume.log")
++	require.NoError(t, os.WriteFile(logPath, []byte(cephVolumeLogWithSecrets(lockboxSecret, osdKey)), 0o600))
++
++	cvLog := readCVLogContent(logPath)
++
++	assert.NotContains(t, cvLog, lockboxSecret)
++	assert.NotContains(t, cvLog, osdKey)
++	// only the secrets are masked: the tags after the lockbox secret survive
++	assert.Contains(t, cvLog, "--addtag ceph.cephx_lockbox_secret=***** --addtag ceph.encrypted=1 /dev/ceph-2bd5a361/osd-block-04a967e3\n")
++	assert.Contains(t, cvLog, "--name osd.1 --add-key *****\n")
++}
++
+ func TestZapDeviceDoesNotLogLockboxSecret(t *testing.T) {
+ 	// "ceph-volume lvm zap" reports the logical volume's lv_tags, which for an encrypted OSD carry
+ 	// the dm-crypt lockbox secret. Both zap log lines are at WARNING and INFO, so they leak with no
+@@ -3137,3 +3199,82 @@ func TestInitializeDevicesLVMModeRedactsPrepareOutput(t *testing.T) {
+ 		}
+ 	}
  }
- 
- func checkIfRookClusterHasHealthyIngress(s *suite.Suite, k8sh *utils.K8sHelper, clusterNamespace string) {
++
++// cephVolumeOutputWithSecret stands for any secret reaching ceph-volume's terminal output, which it
++// echoes from a command that fails: ceph-authtool quotes the key it could not decode
++func cephVolumeOutputWithSecret(osdKey string) string {
++	return "--> Creating keyring file for osd.1\n stderr: can't decode key '" + osdKey + "'\n"
++}
++
++func TestPrepareOutputIsRedacted(t *testing.T) {
++	// the output of a prepare is logged, and wrapped into the error a failed prepare returns, which
++	// is recorded in the OSD status ConfigMap
++	osdKey := fakeCephxKey(2, 32, 0x55)
++	newAgent := func() *OsdAgent {
++		return &OsdAgent{
++			clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 20, Minor: 2, Extra: 0}},
++			nodeName:    "node1",
++			storeConfig: config.StoreConfig{StoreType: "bluestore"},
++		}
++	}
++	prepares := []struct {
++		name string
++		run  func(context *clusterd.Context) error
++	}{
++		{
++			name: "pvc",
++			run: func(context *clusterd.Context) error {
++				devices := &DeviceOsdMapping{Entries: map[string]*DeviceOsdIDEntry{
++					"data": {Data: -1, Config: DesiredDevice{Name: "/mnt/set1-data-0-rpf2k"}},
++				}}
++				_, _, _, e
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18911** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
-- **PR #18910** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
-- **PR #18908** (closed): core: add ceph_cluster and k8s_cluster ServiceMonitor labels (@travisn)
-- **PR #18907** (2026-12-03): test: add a leak guard to the integration suites (backport #18855) (@mergify[bot])
-- **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
-- **PR #18900** (2026-12-02): core: revise mgr cephx keyType detection and reporting (@BlaineEXE)
+- **PR #18921** (2026-12-04): docs: mark inert CR fields as not implemented (backport #18131) (@mergify[bot])
+- **PR #18919** (2026-12-04): osd: redact secrets from the ceph-volume log and output rook prints (backport #18785) (@mergify[bot])
+- **PR #18918** (2026-12-04): osd: redact secrets from the ceph-volume log and output rook prints (backport #18785) (@mergify[bot])
+- **PR #18917** (2026-12-03): monitoring: allow custom relabeling and a scrape class on ServiceMonitors (backport #18913) (@mergify[bot])
+- **PR #18915** (2026-12-03): helm: remove the dead csi.serviceMonitor setting (backport #18906) (@mergify[bot])
+- **PR #18913** (2026-12-03): monitoring: allow custom relabeling and a scrape class on ServiceMonitors (@jhoblitt)
 
 ---
 
@@ -2172,54 +2139,6 @@ core: revise mgr cephx keyType detection and reporting
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in volume.go
-
-**RULE**:
-When implementing operations in `pkg/daemon/ceph/osd/volume.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `cf7f54eb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/daemon/ceph/osd/volume.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
-	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
-				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
-		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
-// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
-// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
-// the output of a command that fails, which can carry a secret.
-func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
-	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
-	if op != "" {
-		logger.Infof("%s", redactCephVolumeOutput(op))
-	}
-
-	return err
-}
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	// instead of using the default buffering that will log everything after ceph-volume exits
-				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
-		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf7f54eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

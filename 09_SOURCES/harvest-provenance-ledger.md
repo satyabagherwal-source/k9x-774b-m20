@@ -16103,3 +16103,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-04T16:06:24.214Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `983abf6e` | Multi-dimensional audit evidence | 2026-12-04T16:06:34.282Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4aa81721` | Multi-dimensional audit evidence | 2026-12-04T16:06:42.764Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-04T16:17:44.573Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `60696b7d` | Multi-dimensional audit evidence | 2026-12-04T16:17:49.396Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `e6263817` | Multi-dimensional audit evidence | 2026-12-04T16:17:54.496Z |
+| `learn-dom-d-ed2f3e2f` | `project://rook-rook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md` | 2026-12-04T16:18:37.897Z |

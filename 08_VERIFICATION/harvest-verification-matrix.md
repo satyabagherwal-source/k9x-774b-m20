@@ -16070,3 +16070,7 @@
 | `CYCLE-20261204-ENKI` | `2026-12-04T16:06:24.210Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`27d83b07...`) |
 | `CYCLE-20261204-EVC6` | `2026-12-04T16:06:34.278Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12242` | Yes (`47a0eb6b...`) |
 | `CYCLE-20261204-F1VS` | `2026-12-04T16:06:42.760Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12243` | Yes (`50a6dbfd...`) |
+| `CYCLE-20261204-T8JC` | `2026-12-04T16:17:44.568Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`80ef4412...`) |
+| `CYCLE-20261204-TC9A` | `2026-12-04T16:17:49.390Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12244` | Yes (`7245985c...`) |
+| `CYCLE-20261204-TG6Z` | `2026-12-04T16:17:54.491Z` | `rook/rook` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rook-rook-learnings.md` | Yes (`49cad3a1...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T16:18:37.897Z` | `rook-rook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-ED2F3E2F` [Domain D] | Yes (`cb467624...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T16:06:49.009Z",
-  "total_records": 3330,
+  "last_updated": "2026-12-04T16:18:39.833Z",
+  "total_records": 3333,
   "domains": {
     "A": {
       "total": 32,
@@ -92,7 +92,7 @@
       ]
     },
     "D": {
-      "total": 1197,
+      "total": 1198,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1290,7 +1290,8 @@
         "DOM-D-6D928793",
         "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria",
         "DOM-D-552ABB73",
-        "DOM-D-A7F2FFC8"
+        "DOM-D-A7F2FFC8",
+        "DOM-D-ED2F3E2F"
       ]
     },
     "E": {
@@ -2824,7 +2825,7 @@
       ]
     },
     "I": {
-      "total": 199,
+      "total": 201,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3024,7 +3025,9 @@
         "DOM-I-E2E7E848",
         "DOM-I-517CC451",
         "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
-        "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-rook-rook-core-invariants",
+        "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants"
       ]
     },
     "J": {
@@ -16382,8 +16385,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "98e7a1b7f0098c2dd448351689f1db87cf1360bd87d1cd15a0d03bc7a4d47f14",
-      "created_at": "2026-12-03T09:05:55.140Z"
+      "content_hash": "6d5dbd42312996ee339ea828e0acbe0c0a70e5923e3727ff277304ec87a4e7a3",
+      "created_at": "2026-12-04T16:17:50.101Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -16418,8 +16421,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "7080c8e7f1903715c2506e402c97d03b12c477d1a8ea361fe60df7cd6b7dc573",
-      "created_at": "2026-12-03T09:06:05.161Z"
+      "content_hash": "f4d952d25ede15fd4ee02807d990aef7269ea5a4ae74df77c57dd6454ae1122c",
+      "created_at": "2026-12-04T16:17:59.288Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -28602,8 +28605,8 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internlm-sage-s2-1-flash-research-knowledge-intelligence-internlm-sage-s2-1-f.md",
       "repository": "internlm/Sage-S2.1-Flash",
-      "content_hash": "231a4ecbcf4371aa687dfb58835193bbedf259a226dfed67881bf8d95e7093c5",
-      "created_at": "2026-11-29T20:13:46.078Z"
+      "content_hash": "ff2aea52acc7628fc073aa836e3407023e38929fa322c912ec9b06c030259221",
+      "created_at": "2026-12-04T16:17:44.954Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-core-invariants",
@@ -28713,8 +28716,8 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internlm-sage-s2-1-flash-learnings-research-knowledge-intelligence-hf-internl.md",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
-      "content_hash": "f42ef0e9f945ea4ec52dc9df73d72e9bb0cdd84375b1c6d44a8a5a3ea53de4ab",
-      "created_at": "2026-11-29T20:13:59.410Z"
+      "content_hash": "44e2e83eade5fdc5960734c8c83c8d6621940ca7fc338008294d205daf0dd351",
+      "created_at": "2026-12-04T16:18:00.310Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -57499,6 +57502,66 @@
       "repository": "nucleoidai-nucleoid-learnings",
       "content_hash": "492a676bbf9b0ab6d06387b4b897e4569199514cfa96dffc29458742febabdcf",
       "created_at": "2026-12-04T16:06:49.009Z"
+    },
+    "domain_intelligence-content-information-intelligence-rook-rook-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-rook-rook-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: rook/rook Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rook-rook-content-information-intelligence-rook-rook-core-invariants.md",
+      "repository": "rook/rook",
+      "content_hash": "7a174440c44ef3ab0810f7f43f67eb052a0e4908e3b2b45724ad6816f4a4705d",
+      "created_at": "2026-12-04T16:17:54.896Z"
+    },
+    "DOM-D-ED2F3E2F": {
+      "record_id": "DOM-D-ED2F3E2F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): rook/rook",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  \n> **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  \n> **Source Version**: `e6263817`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timesta",
+      "content_hash": "cb4676242852bb4f3ac9a3bf42c0621587ca91a7d51f830de02b951505ea2d8c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  \n> **Source**: github ([https://github.com/rook/rook](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  \n> **Source**: github ([https://github.com/rook/rook](https",
+      "provenance": {
+        "source_uri": "project://rook-rook/rook-rook-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T16:18:00.615Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rook-rook)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of rook-rook"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T16:18:37.845Z"
+    },
+    "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: rook-rook-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rook-rook-learnings-content-information-intelligence-rook-rook-learnings-core-in.md",
+      "repository": "rook-rook-learnings",
+      "content_hash": "496c6078e8c7fe183a13de7e8c868cf56c80ee9b836cd329b8ace50c65d66f83",
+      "created_at": "2026-12-04T16:18:39.833Z"
     }
   }
 }

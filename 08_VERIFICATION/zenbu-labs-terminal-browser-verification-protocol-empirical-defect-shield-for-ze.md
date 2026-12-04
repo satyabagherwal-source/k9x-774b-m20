@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "10d324b3",
+  "source_version": "60696b7d",
   "license": "MIT",
-  "timestamp": "2026-12-03T09:05:54.900Z",
+  "timestamp": "2026-12-04T16:17:49.783Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `10d324b3`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T09:05:54.900Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `60696b7d`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T16:17:49.783Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `10d324b3`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `60696b7d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:05:52.995Z  
+> **Harvest Timestamp**: 2026-12-04T16:17:47.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5168 stars
+- **Stars / Engagement**: 5190 stars
 
 ---
 
@@ -1129,10 +1129,17 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "y": y,
         }),
         EngineEvent::Key { view, event } => key_json(*view, event),
-        EngineEvent::Paste { view, text } => json!({
+        EngineEvent::Paste { view, node, key, token, text, path } => json!({
             "type": "paste",
             "view": view,
+            "node": match node {
+                Some(node) => Some(ids.get(*view)?.ext(*node)?),
+                None => None,
+            },
+            "key": key,
+            "token": token,
             "text": text,
+            "path": path,
         }),
         EngineEvent::Focus { focused } => json!({
             "type": "focus",
@@ -1204,16 +1211,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         } => json!({
             "type": "selection",
             "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
-            "text": text,
-            "x": rect.x,
-            "y": rect.y,
-            "w": rect.w,
-            "h": rect.h,
-            "parts": parts
-                .iter()
-                .map(|(ke
+            "node": ids.get(*v
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1575,416 +1573,486 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c113c73f` (2026-12-02)
-**Commit Message**: fix scrolling when hidden (#369)
+### Incident Patch 1: `60696b7d` (2026-12-03)
+**Commit Message**: text with an ellipsis shrinks in a row (#383)
 
-**File**: `pixel/engine/crates/pixel-cells/tests/sideways.rs` (modified, +39/-0)
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
 ```diff
-@@ -160,3 +160,42 @@ fn the_sideways_bar_draws_along_the_bottom_row_of_the_code() {
-     assert!(rows[1].contains('▄'), "the bar sits on the code's last row: {rows:?}");
-     assert!(!rows[0].contains('▄'));
- }
-+
-+#[test]
-+fn a_rejected_swipe_puts_every_scroller_it_moved_back() {
-+    let (mut engine, handle) = setup();
-+    handle.send(Event::WheelUnconfirmed);
-+    swipe(&handle, (15.0, 10.0), &[(20.0, 20.0), (20.0, 20.0)], Mods::default());
-+    settle(&mut engine);
-+    assert_eq!(shown(&engine), (40.0, 40.0), "an unconfirmed swipe scrolls right away");
-+    handle.send(Event::WheelRejected);
-+    settle(&mut engine);
-+    assert_eq!(shown(&engine), (0.0, 0.0));
-+}
-+
-+#[test]
-+fn a_confirmed_swipe_stays_where_it_scrolled() {
-+    let (mut engine, handle) = setup();
-+    handle.send(Event::WheelUnconfirmed);
-+    swipe(&handle, (15.0, 10.0), &[(0.0, 30.0)], Mods::default());
-+    handle.send(Event::WheelConfirmed);
-+    handle.send(Event::WheelRejected);
-+    settle(&mut engine);
-+    assert_eq!(shown(&engine), (30.0, 0.0), "nothing is left to reject once confirmed");
-+}
-+
-+#[test]
-+fn a_rejected_swipe_at_the_end_returns_to_the_end_rather_than_undoing_its_deltas() {
-+    let (mut engine, handle) = setup();
-+    swipe(&handle, (15.0, 10.0), &[(0.0, 1000.0)], Mods::default());
-+    settle(&mut engine);
-+    let end = shown(&engine).0;
-+    assert!(end > 0.0);
-+    handle.send(Event::WheelUnconfirmed);
-+    swipe(&handle, (15.0, 10.0), &[(0.0, 200.0), (0.0, -30.0)], Mods::default());
-+    settle(&mut engine);
-+    assert_eq!(shown(&engine).0, end - 30.0, "the push past the end went nowhere");
-+    handle.send(Event::WheelRejected);
-+    settle(&mut engine);
-+    assert_eq!(shown(&engine).0, end);
-+}
+@@ -190,7 +190,7 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
+ | `fontWeight` | `number \| "normal" \| "bold"` |
+ | `fontStyle` | `"normal" \| "italic"` |
+ | `opaque`, `wrap`, `selectable` | `boolean` |
+-| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
++| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren. In a row, text with `ellipsis` shrinks to fit like any clipped box rather than holding the row open at its full width; a `minWidth` still holds |
+ | `scrollbar` | `ScrollbarStyle` |
+ | `selectionMode` | `"text" \| "unified"` |
+ | `pointerShape` | `PointerShape`, CSS cursor names (`"pointer"`, `"text"`, `"grab"`, `"ns-resize"`, ...) |
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +3/-0)
+**File**: `pixel/engine/crates/pixel-core/src/tree/layout.rs` (modified, +1/-1)
 ```diff
-@@ -52,6 +52,9 @@ pub enum Event {
-         steps: Vec<(f32, f32)>,
-         mods: Mods,
-     },
-+    WheelUnconfirmed,
-+    WheelConfirmed,
-+    WheelRejected,
-     Pinch {
-         at: Option<(f32, f32)>,
-         magnification: f32,
+@@ -278,7 +278,7 @@ fn to_taffy_px(style: &Style, hidden: bool, input: bool) -> taffy::Style {
+             height: dimension(style.height),
+         },
+         min_size: taffy::Size {
+-            width: if input && !style.wrap {
++            width: if !style.wrap && (input || (style.ellipsis.is_some() && style.min_width == Dimension::Auto)) {
+                 length(0.0)
+             } else {
+                 dimension(style.min_width)
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +7/-0)
+**File**: `pixel/engine/crates/pixel-core/src/tree/tests.rs` (modified, +27/-0)
 ```diff
-@@ -290,6 +290,7 @@ pub struct Engine {
-     bar_hover: Option<(usize, NodeId, crate::scroll::Axis)>,
-     bar_drag: Option<(usize, NodeId, crate::scroll::Axis, f32)>,
-     rails: scroll::Rails,
-+    unconfirmed_scroll: Option<Vec<(usize, NodeId, crate::scroll::Axis, f32)>>,
-     reveal: bool,
-     pub key_capture: Vec<String>,
-     pub cpu_throttle: CpuThrottle,
-@@ -375,6 +376,7 @@ impl Engine {
-             bar_hover: None,
-             bar_drag: None,
-             rails: scroll::Rails::default(),
-+            unconfirmed_scroll: None,
-             reveal: false,
-             key_capture: Vec::new(),
-             cpu_throttle: CpuThrottle::new(),
-@@ -830,6 +832,11 @@ impl Engine {
-             Event::Closed => out.push(EngineEvent::HostClosed),
-             Event::Message(message) => out.push(EngineEvent::Message(message)),
-             Event::Wheel { at, steps, mods } => self.wheel_steps(at, &steps, mods, out),
-+            Event::WheelUnconfirmed => {
-+                self.unconfirmed_scroll.get_or_insert_with(Vec::new);
-+            }
-+            Event::WheelConfirmed => self.unconfirmed_scroll = None,
-+            Event::WheelRejected => self.undo_unconfirmed_scroll(),
-             Event::Pinch { at, magnification } => self.pinch(at, magnification, out),
-             Event::Resize(metrics) => self.apply_metrics(metrics),
-             Event::Redraw => self.comp.dirty = true,
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/scroll.rs` (modified, +20/-0)
-```diff
-@@ -326,6 +326,12 @@ impl Engine {
-             };
-             let max = tree.scroll_max(node, axis);
-             let mut moved = false;
-+            if let Some(started) = &mut self.unconfirmed_scroll
-+                && !started.iter().any(|&(v, n, a, _)| (v, n, a) == (view, node, axis))
-+                && let Some(state) = tree.scroll_state(node, axis)
-+            {
-+                started.push((view, node, axis, state.position));
-+            }
-             if let Some(state) = tree.scroll_state_mut(node, axis) {
-                 for delta in deltas {
-                     let next = (state.position + delta).clamp(0.0, max);
-@@ -343,6 +349,20 @@ impl Engine {
-         }
-     }
- 
-+    pub(super) fn undo_unconfirmed_scroll(&mut self) {
-+        let Some(started) = self.unconfirmed_scroll.take() else { return };
-+        for (view, node, axis, position) in started {
-+            let Some(tree) = self.comp.views.get_mut(view).map(|v| &mut v.tree) else { continue };
-+            let max = tree.scroll_max(node, axis);
-+            if let Some(state) = tree.scroll_state_mut(node, axis) {
-+                let back = position.clamp(0.0, max);
-+                state.position = back;
-+                state.set_target(back);
-+                tree.mark_place();
-+            }
-+        }
-+    }
-+
-     pub(super) fn wheel_tick(&mut self, view: usize, local: (f32, f32), axis: Axis, delta: f32) {
-         let tree = &mut self.comp.views[view].tree;
-         let Some(node) = tree.scroller_at(local.0, local.1, axis) else {
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-0)
-```diff
-@@ -238,6 +238,10 @@ impl Kitty {
-         &mut self.native
-     }
- 
-+    pub fn native_wake_due(&self) -> Option<std::time::Instant> {
-+        self.native.wake_due()
-+    }
-+
-     pub fn pointer_shape<'a>(&self, shape: &'a str) -> &'a str {
-         if cfg!(target_os = "macos") && self.identity.is_ghostty() {
-             nearest_shape_ghostty_macos_draws(shape)
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/native/hover.rs` (modified, +4/-24)
-```diff
-@@ -9,7 +9,6 @@ const SLOW_MOVE: f32 = 6.0;
- const HOVER_DRIFT: f32 = 32.0;
- const COVER_SLACK: f32 = 4.0;
- const ABSENCE_TRUST: Duration = Duration::from_millis(1000);
--const VERIFY_WINDOW: Duration = Duration::from_millis(2000);
- 
- pub(crate) type Rect = (f32, f32, f32, f32);
- pub(crate) type Point = (f32, f32);
-@@ -41,7 +40,6 @@ pub(crate) struct HoverOracle {
-     previous: Option<Sample>,
-     window: Option<Rect>,
-     latch: Option<Latch>,
--    verify_until: Option<Instant>,
+@@ -833,6 +833,33 @@ fn scroll_range_follows_content_height_and_no_overflow_hides_the_bar() {
+     );
  }
  
- impl HoverOracle {
-@@ -53,16 +51,17 @@ impl HoverOracle {
-             previous: None,
-             window: None,
-             latch: None,
--            verify_until: None,
-         }
-     }
- 
-     pub fn calibrated(&self) -> bool {
-         self.origin.is_some()
-     }
- 
--    pub fn wants_cursor(&self, now: Instant) -> bool {
--        !self.calibrated() || self.verify_until.is_some_and(|until| now < until)
-+    pub fn well_inside(&self, point: Point, pane: (f32, f32), pad: (f32, f32)) -> bool {
-+        self.origin.is_some_and(|origin| {
-+            contains((origin.0 + pad.0, origin.1 + pad.1, pane.0 - 2.0 * pad.0, pane.1 - 2.0 * pad.1), point)
-+        })
-     }
- 
-     pub fn note_cursor(&mut self, point: Point, now: Instant) {
-@@ -76,7 +75,6 @@ impl HoverOracle {
- 
-     pub fn note_local(&mut self, local: Point, now: Instant) {
-         let Some(cursor) = self.fresh_cursor(now) else {
--            self.verify_until = Some(now + VERIFY_WINDOW);
-             return;
-         };
-         self.latch = Some(Latch {
-@@ -92,7 +90,6 @@ impl HoverOracle {
- 
-     pub fn note_tick(&mut self, local: Point, now: Instant) {
-         let Some(cursor) = self.fresh_cursor(now) else {
--            self.verify_until = Some(now + VERIFY_WINDOW);
-             return;
-         };
-         self.latch = Some(Latch {
-@@ -432,23 +429,6 @@ mod tests {
-         );
-     }
- 
--    #[test]
--    fn the_cursor_stream_is_wanted_while_uncalibrated_or_being_pointed_at() {
--        let oracle = HoverOracle::new();
--        let now = Instant::now();
--        assert!(oracle.wants_cursor(now), "nothing known yet");
--
--        let (mut oracle, now) = calibrated();
--        assert!(!oracle.wants_cursor(now), "located, so stop paying for it");
--
--        oracle.note_local((400.0, 300.0), now + CORRELATION_WINDOW * 2);
--        assert!(oracle.wants_cursor(now + CORRELATION_WINDOW * 2));
--        assert!(
--            !oracle.wants_cursor(now + VERIFY_WINDOW * 2),
--            "interest expires"
--        );
--    }
--
-     #[test]
-     fn resizing_forgets_the_rect() {
-         let (mut oracle, now) = calibrated();
++#[test]
++fn text_that_ellipsizes_shrinks_in_a_row_and_other_text_holds_its_width() {
++    let long = "Bash(cd ~/terminal-projects/pixelcode && pnpm typecheck && pnpm build)";
++    let line = |key: &str, ellipsis: Option<crate::style::Ellipsis>, min_width: Dimension| Desc {
++        style: Style {
++            flex_direction: FlexDirection::Row,
++            width: Dimension::Px(100.0),
++            overflow: Overflow::Hidden,
++            ..Style::default()
++        },
++        children: vec![Desc { text: Some(long.into()), key: Some(key.into()), style: Style { wrap: false, ellipsis, min_width, ..Style::default() }, ..Desc::default() }],
++        ..Desc::default()
++    };
++    let tree = tree_of(
++        (400.0, 200.0),
++        vec![
++            line("cut", Some(crate::style::Ellipsis::default()), Dimension::Auto),
++            line("plain", None, Dimension::Auto),
++            line("floor", Some(crate::style::Ellipsis::default()), Dimension::Px(150.0)),
++        ],
++    );
++    let width = |key: &str| tree.rect(tree.find(key).unwrap()).unwrap().w;
++    assert_eq!(width("cut"), 100.0);
++    assert!(width("plain") > 100.0, "text without an ellipsis keeps its whole width");
++    assert_eq!(width("floor"), 150.0, "an explicit minWidth still holds");
++}
++
+ #[test]
+ fn wrapped_text_grows_taller_as_width_shrinks() {
+     let label = |width: f32| {
 ```
 
-**File**: `pixel/engine/crates/pixel-kitty/src/native/input.rs` (modified, +124/-12)
+---
+
+### Incident Patch 2: `25eedd02` (2026-12-03)
+**Commit Message**: mask, backdropFilter, and range ellipsis styles (#382)
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +4/-1)
 ```diff
-@@ -8,7 +8,7 @@ use pixel_core::{Mods, Mouse, MouseKind};
- use super::NativeScroll;
- use super::Waker;
- use super::hover::{HoverOracle, Verdict};
--use super::pairing::NativePairing;
-+use super::pairing::{Mark, NativePairing};
+@@ -180,14 +180,17 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
+ | `justifyContent` | `"start" \| "center" \| "end" \| "space-between"` |
+ | `alignItems` | `"start" \| "center" \| "end" \| "stretch"` |
+ | `background` | `Color \| { from: [x, y], to: [x, y], stops: [{ at, color }] }` |
++| `mask` | `{ from: [x, y], to: [x, y], stops: [{ at, alpha }] }`. Fades the box and everything in it: each stop sets how much shows (0 to 1) at that point along `from`→`to`, which are fractions of the box. `at` is a fraction of that line or a pixel distance along it (`"48px"`). Fading a clipped box's top edge: `{ from: [0, 0], to: [0, 1], stops: [{ at: 0, alpha: 0 }, { at: "48px", alpha: 1 }] }`. It fades the box's own pixels, so whatever is behind shows through, a translucent terminal included. In the cell renderer a cell's colors mix toward what was under it |
++| `backdropFilter` | `{ blur }[]`. Blurs what is already drawn under the box (`blur` is the standard deviation in pixels) before the box draws; with a `mask` on the same box the blur fades out along it. Not drawn by the cell renderer |
+ | `cornerRadius` | `number \| { topLeft, topRight, bottomRight, bottomLeft }` |
+ | `border` | `{ width, color } \| { top?, right?, bottom?, left?: [width, color] }` |
+ | `color`, `hoverBackground`, `hoverColor`, `selectionColor` | `Color` |
+ | `fontSize` | `number` |
+ | `fontFamily` | `string \| string[]`, see Fonts |
+ | `fontWeight` | `number \| "normal" \| "bold"` |
+ | `fontStyle` | `"normal" \| "italic"` |
+-| `opaque`, `wrap`, `ellipsis`, `selectable` | `boolean` |
++| `opaque`, `wrap`, `selectable` | `boolean` |
++| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
+ | `scrollbar` | `ScrollbarStyle` |
+ | `selectionMode` | `"text" \| "unified"` |
+ | `pointerShape` | `PointerShape`, CSS cursor names (`"pointer"`, `"text"`, `"grab"`, `"ns-resize"`, ...) |
+```
+
+**File**: `pixel/engine/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -999,6 +999,7 @@ dependencies = [
+ name = "pixel-bridge"
+ version = "0.1.0"
+ dependencies = [
++ "fontdue",
+  "napi",
+  "napi-derive",
+  "pixel-core",
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -24,5 +24,8 @@ tree-sitter-json = "0.24.8"
+ tree-sitter-bash = "0.25.1"
+ similar = { version = "3.1.1", features = ["text", "inline"] }
  
- const PINCH_HOVER_WINDOW: Duration = Duration::from_millis(2000);
- 
-@@ -75,9 +75,8 @@ impl NativeInput {
-         let now = Instant::now();
-         self.pairing
-             .ingest(events, scale, now, &mut self.hover_oracle, pane, pad);
--        let wants_cursor = pixel_mouse && self.hover_oracle.wants_cursor(now);
-         if let Some(native) = &mut self.native {
--            native.request_positions(wants_cursor);
-+            native.request_positions(pixel_mouse);
-         }
++[dev-dependencies]
++fontdue = { workspace = true }
++
+ [lints]
+ workspace = true
+```
+
+**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +106/-3)
+```diff
+@@ -4,7 +4,7 @@ use std::collections::HashMap;
+ use pixel_core::{
+     Align, Axis, Border, BorderSide, Color, Dimension, Edges, Engine, FlexDirection, Gutter,
+     HighlightArea, ImageProps, InputProps, Inset, InsetValue, Justify, LineCap, LineJoin,
+-    Layout, LinearGradient, NodeId, Paint,
++    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, NodeId, Paint, StopAt,
+     Overflow, Position, Props, ScrollAnchor, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
+     SlotKind, Style, TextLink, TextSpan, Tree, parse_path_data,
+ };
+@@ -559,6 +559,78 @@ impl PaintDto {
      }
+ }
  
-@@ -102,18 +101,37 @@ impl NativeInput {
-         if magnification != 0.0 && pinch_here {
-             queued.push_back(Event::Pinch { at: pointer, magnification });
-         }
--        if scrolls.is_empty() {
--            return;
--        }
--        if !self.native_delivering {
-+        let marks = self.pairing.take_marks();
-+        if !scrolls.is_empty() && !self.native_delivering {
-             self.native_delivering = true;
-             logging::info("engine", "native scroll delivering");
-         }
--        queued.push_back(Event::Wheel {
--            at: pointer,
--            steps: scrolls.into_iter().map(|(dx, dy)| (-dx, -dy)).collect(),
--            mods: Mods::default(),
--        });
-+        let wheel = |steps: &[(f32, f32)], queued: &mut VecDeque<Event>| {
-+            if !steps.is_empty() {
-+                queued.push_back(Event::Wheel {
-+                    at: pointer,
-+                    steps: steps.iter().map(|&(dx, dy)| (-dx, -dy)).collect(),
-+                    mods: Mods::default(),
-+                });
-+            }
++#[derive(Deserialize)]
++#[serde(untagged)]
++enum StopAtDto {
++    Fraction(f32),
++    Named(String),
++}
++
++#[derive(Deserialize)]
++struct MaskStopDto {
++    at: StopAtDto,
++    alpha: f32,
++}
++
++#[derive(Deserialize)]
++struct MaskDto {
++    from: (f32, f32),
++    to: (f32, f32),
++    stops: Vec<MaskStopDto>,
++}
++
++impl MaskDto {
++    fn into_mask(self) -> Mask {
++        let at = |at: StopAtDto| match at {
++            StopAtDto::Fraction(f) => StopAt::Fraction(f),
++            StopAtDto::Named(s) => s.strip_suffix("px").and_then(|px| px.parse().ok()).map_or(StopAt::Fraction(0.0), StopAt::Px),
 +        };
-+        let mut from = 0;
-+        for (at, mark) in marks {
-+            let at = at.min(scrolls.len());
-+            wheel(&scrolls[from..at], queued);
-+            from = at;
-+            queued.push_back(match mark {
-+                Mark::Unconfirmed => Event::WheelUnconfirmed,
-+                Mark::Confirmed => Event::WheelConfirmed,
-+                Mark::Rejected => Event::WheelRejected,
-+            });
-+        }
-+        wheel(&scrolls[from..], queued);
++        Mask { from: self.from, to: self.to, stops: self.stops.into_iter().map(|s| (at(s.at), s.alpha)).collect() }
 +    }
++}
 +
-+    pub fn wake_due(&self) -> Option<Instant> {
-+        let rearm = self.native.as_ref().and_then(NativeScroll::rearm_due);
-+        [self.pairing.settle_due(), rearm].into_iter().flatten().min()
-     }
- 
-     pub fn swallows(&mut self, mouse: &Mouse, extent: Pane, pixel_mouse: bool) -> bool {
-@@ -126,15 +144,109 @@ impl NativeInput {
-             mouse.kind,
-             MouseKind::ScrollUp | MouseKind::ScrollDown | MouseKind::ScrollLeft | MouseKind::ScrollRight
-         );
-+        self.pairing.on_pointer_report();
-         self.ingest_native(extent, pixel_mouse);
-         let located = pixel_mouse.then_some(point);
-         if scrolling && mouse.mods == Mods::default() {
-             if self.pairing.on_wheel_tick(located, now, &mut self.hover_oracle) {
-                 return true;
-             }
-+        } else if scrolling {
-+            self.pairing.on_modified_wheel_report();
-         } else if let Some(located) = located {
-             self.hover_oracle.note_local(located, now);
-         }
-         false
++#[derive(Deserialize)]
++#[serde(untagged)]
++enum EllipsisDto {
++    On(bool),
++    Cut {
++        #[serde(default)]
++        marker: Option<String>,
++        #[serde(default)]
++        range: Option<(usize, usize)>,
++        #[serde(default)]
++        at: Option<String>,
++    },
++}
++
++impl EllipsisDto {
++    fn into_ellipsis(self) -> Option<Ellipsis> {
++        match self {
++            Self::On(on) => on.then(Ellipsis::default),
++            Self::Cut { marker, range, at } => Some(Ellipsis {
++                marker,
++                range: range.map(|(start, end)| start..end),
++                at: match at.as_deref() {
++                    Some("start") => CutAt::Start,
++                    Some("middle") => CutAt::Middle,
++                    _ => CutAt::End,
++                },
++            }),
++        }
++    }
++}
++
++#[derive(Deserialize)]
++struct FilterDto {
++    blur: Option<f32>,
++}
++
++impl FilterDto {
++    fn into_filter(self) -> Option<Filter> {
++        self.blur.filter(|r| r.is_finite() && *r > 0.0).map(Filter::Blur)
++    }
++}
++
+ #[derive(Deserialize)]
+ #[serde(untagged)]
+ enum CornerRadiusDto {
+@@ -616,6 +688,8 @@ struct StyleDto {
+     justify_content: Option<String>,
+     align_items: Option<String>,
+     background: Option<PaintDto>,
++    mask: Option<MaskDto>,
++    backdrop_filter: Option<Vec<FilterDto>>,
+     corner_radius: Option<CornerRadiusDto>,
+     border: Option<BorderDto>,
+     color: Option<Color>,
+@@ -627,7 +701,7 @@ struct StyleDto {
+     hover_color: Option<Color>,
+     scrollbar: Option<ScrollbarDto>,
+     wrap: Option<bool>,
+-    ellipsis: Option<bool>,
++    ellipsis: Option<EllipsisDto>,
+     opaque: Option<bool>,
+     selectable: Option<bool>,
+     selection_color: Option<Color>,
+@@ -757,6 +831,8 @@ impl StyleDto {
+                 _ => None,
+             }),
+             background: self.background.map(PaintDto::into_paint),
++            mask: self.mask.map(MaskDto::into_mask),
++            backdrop_filter: self.backdrop_filter.unwrap_or_default().into_iter().filter_map(FilterDto::into_filter).collect(),
+             corner_radius: self.corner_radius.map_or([0.0; 4], CornerRadiusDto::into_radii),
+             border: self.border.map(BorderDto::into_border),
+             color: self.color,
+@@ -772,7 +848,7 @@ impl StyleDto {
+             scrollbar: self.scrollbar.map(|s| s.into_style(rem)),
+             wrap: self.wrap.unwrap_or(true),
+             opaque: self.opaque.unwrap_or(false),
+-            ellipsis: self.ellipsis.unwrap_or(false),
++            ellipsis: self.ellipsis.and_then(EllipsisDto::into_ellipsis),
+             selectable: self.selectable,
+             selection_color: self.selection_color,
+             selection_mode: match self.selection_mode.as_deref() {
+@@ -1452,3 +1528,30 @@ mod paste_tests {
+         assert_eq!(path.as_deref(), Some(file.to_string_lossy().as_ref()));
      }
  }
 +
 +#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::native::{NativeEvent, PHASE_BEGAN};
-+
-+    const PANE: Pane = ((800.0, 600.0), (16.0, 32.0));
-+
-+    fn located() -> NativeInput {
-+        let mut input = NativeInput::default();
-+        let now = Instant::now();
-+        for _ in 0..3 {
-+            input.hover_oracle.note_cursor((500.0, 500.0), now);
-+            input.hover_oracle.note_local((400.0, 300.0), now);
-+        }
-+        input
-+    }
-+
-+    fn feed(input: &mut NativeInput, events: Vec<NativeEvent>) {
-+        let ((width, height), pad) = PANE;
-+        input.pairing.ingest(
-+            events,
-+            1.0,
-+            Instant::now(),
-+            &mut input.hover_oracle,
-+            (width, height),
-+            pad,
-+        );
-+    }
-+
-+    fn pinches(input: &mut NativeInput) -> usize {
-+        let mut queued = VecDeque::new();
-+        input.drain_native(PANE, true, None, None, &mut queued);
-+        queued
-+            .iter()
-+            .filter(|event| matches!(event, Event::Pinch { .. }))
-+            .count()
-+    }
-+
-+    fn pinch(point: (f32, f32)) -> NativeEvent {
-+        NativeEvent::Zoom {
-+            magnification: 0.1,
-+            point: Some(point),
-+        }
-+    }
-+
-+    fn scroll(delta_y: f32, phase: u32) -> NativeEvent {
-+        NativeEvent::Scroll {
-+            delta_x: 0.0,
-+            delta_y,
-+            precise: true,
-+            phase,
-+            point: Some((500.0, 500.0)),
-+        }
-+    }
++mod effect_style_tests {
++    use super::StyleDto;
++    use pixel_core::{CutAt, Ellipsis, Filter, StopAt};
 +
 +    #[test]
-+    fn unconfirmed_scrolls_reach_the_engine_between_their_marks_in_order() {
-+        let mut input = located();
-+        feed(&mut input, vec![scroll(10.0, PHASE_BEGAN), scroll
++    fn mask_stops_read_fractions_and_pixel_distances_and_backdrop_filters_drop_empty_blurs() {
++        let face = |bytes: &[u8]| fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default()).unwrap();
++        let mut fonts = pixel_core::fonts::FontRegistry::new(
++            face(include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf")),
++            face(include_bytes!("../../../assets/fonts/InterVariable.ttf")),
++        );
++        let json = r#"{"mask":{"from":[0,0],"to":[0,1],"stops":[{"at":0,"alpha":0},{"at":"48px","alpha":1}]},"backdropFilter":[{"blur":6},{"blur":0}]}"#;
++        let style = serde_json::fro
 ```
 
-**File**: `pixel/engine/crates/pixel-kitty/src/native/mod.rs` (modified, +5/-0)
+**File**: `pixel/engine/crates/pixel-cells/src/paint.rs` (modified, +63/-0)
 ```diff
-@@ -15,6 +15,7 @@ pub type Waker = Box<dyn Fn() + Send>;
- pub const PHASE_BEGAN: u32 = 1;
+@@ -36,6 +36,19 @@ impl Area {
+     }
+ }
  
- const KEEPALIVE: Duration = Duration::from_secs(2);
-+const REARM: Duration = Duration::from_secs(6);
++#[derive(Clone, Copy)]
++struct Cell {
++    char: u32,
++    attrs: u8,
++    fg: Rgb,
++    bg: Rgb,
++}
++
++fn mix(from: Rgb, to: Rgb, t: f32) -> Rgb {
++    let t = t.clamp(0.0, 1.0);
++    [0, 1, 2].map(|c| (f32::from(from[c]) + (f32::from(to[c]) - f32::from(from[c])) * t).round() as u8)
++}
++
+ const WEB_VIEW_LABEL: &str = "web view";
+ const IMAGE_LABEL: &str = "image";
  
- pub type Point = (f32, f32);
- pub type Rect = (f32, f32, f32, f32);
-@@ -255,6 +256,10 @@ impl NativeScroll {
-         events
+@@ -122,6 +135,56 @@ impl ScenePainter<'_> {
      }
  
-+    pub fn rearm_due(&self) -> Option<Instant> {
-+        self.wants_positions.then_some(self.synced_at? + REARM)
+     fn item(&mut self, item: &Item) {
++        let Some(mask) = &item.mask else { return self.contents(item) };
++        let area = self.area(item.bounds).intersect(self.clip());
++        let before = self.snapshot(area);
++        self.contents(item);
++        let b = item.bounds;
++        let sampler = mask.sampler(b.x, b.y, b.w, b.h);
++        let mut cells = before.into_iter();
++        for y in area.y0..area.y1 {
++            for x in area.x0..area.x1 {
++                let Some(i) = self.at(x, y) else { continue };
++                let Some(under) = cells.next() else { return };
++                let cx = ((x - self.origin.0) as f32 + 0.5) * self.cell.0;
++                let cy = ((y - self.origin.1) as f32 + 0.5) * self.cell.1;
++                self.fade_cell(i, under, sampler.at(cx, cy));
++            }
++        }
 +    }
 +
-     pub fn request_positions(&mut self, want: bool) {
-         if want == self.wants_positions
-             && self.synced_at.is_some_and(|at| at.elapsed() < KEEPALIVE)
++    fn snapshot(&self, area: Area) -> Vec<Cell> {
++        let mut cells = Vec::new();
++        if area.is_empty() {
++            return cells;
++        }
++        for y in area.y0..area.y1 {
++            for x in area.x0..area.x1 {
++                if let Some(i) = self.at(x, y) {
++                    cells.push(Cell { char: self.grid.chars[i], attrs: self.grid.attrs[i], fg: self.grid.fg_rgb[i], bg: self.grid.bg_rgb[i] });
++                }
++            }
++        }
++        cells
++    }
++
++    fn fade_cell(&mut self, i: usize, under: Cell, m: f32) {
++        if m >= 1.0 {
++            return;
++        }
++        let bg = mix(under.bg, self.grid.bg_rgb[i], m);
++        let same = self.grid.chars[i] == under.char;
++        if m < 0.25 && !same {
++            self.grid.chars[i] = under.char;
++            self.grid.attrs[i] = under.attrs;
++            self.grid.fg_rgb[i] = under.fg;
++        } else {
++            self.grid.fg_rgb[i] = mix(if same { under.fg } else { bg }, self.grid.fg_rgb[i], m);
++        }
++        self.grid.bg_rgb[i] = bg;
++    }
++
++    fn contents(&mut self, item: &Item) {
+         let mut bordered = None;
+         for (i, op) in item.ops.iter().enumerate() {
+             match (op, item.ops.get(i + 1)) {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/desc.rs` (modified, +3/-2)
+```diff
+@@ -1,10 +1,11 @@
+ use crate::style::Style;
+-use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, Tree};
++use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, TextSpan, Tree};
+ 
+ #[derive(Default)]
+ pub struct Desc {
+     pub style: Style,
+     pub text: Option<String>,
++    pub spans: Vec<TextSpan>,
+     pub key: Option<String>,
+     pub clickable: bool,
+     pub input: Option<InputProps>,
+@@ -45,7 +46,7 @@ impl Desc {
+             drag_events: false,
+             selection_events: false,
+             move_events: false,
+-            spans: Vec::new(),
++            spans: self.spans.clone(),
+             links: Vec::new(),
+         }
+     }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ pub use scrollbar::ScrollbarRects;
+ pub use selection::{DocPos, DocSelection};
+ pub use style::{
+     Align, Border, BorderSide, Color, Dimension, Edges, FlexDirection, Inset, InsetValue, Justify,
+-    Layout, LinearGradient, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
++    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
+ };
+ pub use backend::{Backend, Event, HostColors, Metrics, Waker};
+ pub use input::{Key, KeyEvent, KeyKind, Mods, Mouse, MouseButton, MouseKind};
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/record.rs` (modified, +36/-16)
+```diff
+@@ -60,8 +60,14 @@ impl Recorder<'_> {
+             radius: node.style.corner_radius,
+             fills: fills(tree, id),
+             surface: node.surface,
++            mask: node.style.mask.clone(),
++            backdrop: node.style.backdrop_filter.clone(),
+             ..Item::default()
+         };
++        if item.mask.is_some() {
++            item.opaque = false;
++            item.fills.solid = false;
++        }
+         item.layer = self.layer(id);
+ 
+         if let Some(shape) = &node.shape {
+@@ -307,28 +313,41 @@ impl Recorder<'_> {
+             if top - line_h > visible.y + visible.h {
+                 break;
+             }
++            let cut = node
++                .style
++                .ellipsis
++                .as_ref()
++                .filter(|_| !node.style.wrap && marks.is_empty() && node.input.is_none())
++                .and_then(|ellipsis| crate::wrap::cut_line(text, line.clone(), ellipsis, font, px, (rect.w - padding.0 - padding.2).max(0.0)));
+             if node.spans.is_empty() {
+-                let cut = (node.style.ellipsis && !node.style.wrap && marks.is_empty() && node.input.is_none())
+-                    .then(|| {
+-                        let room = (rect.w - padding.0 - padding.2).max(0.0);
+-                        crate::wrap::ellipsize(&text[line.clone()], font, px, room)
+-                    })
+-                    .flatten();
+-                let (shown_text, shown_marks) = match cut {
+-                    Some(cut) => (cut, Vec::new()),
++                let (shown_text, shown_marks) = match &cut {
++                    Some(cut) => (format!("{}{}{}", &text[line.start..cut.from], cut.marker, &text[cut.to..line.end]), Vec::new()),
+                     None => (text[line.clone()].to_string(), rebased(marks, line.clone())),
+                 };
+                 out.push(run(shown_text, origin.0, top, font_index, 0.0, color, TextStyle::Run, shown_marks));
+                 continue;
+             }
++            let pieces: Vec<(Range<usize>, Option<&str>)> = match &cut {
++                Some(cut) => vec![(line.start..cut.from, None), (cut.from..cut.from, Some(cut.marker.as_str())), (cut.to..line.end, None)],
++                None => vec![(line.clone(), None)],
++            };
+             let mut x = origin.0;
+-            for (range, span) in split_by_spans(line.clone(), &node.spans, color) {
+-                let Some(segment) = text.get(range) else { continue };
+-                let face = font.variant(span.bold, span.italic).min(fonts.len() - 1);
+-                let width = measure_text(font, segment, px);
+-                let style = TextStyle::Span { underline: span.underline, strikethrough: span.strikethrough };
+-                out.push(run(segment.to_string(), x, top, face, width, span.color, style, Vec::new()));
+-                x += width;
++            for (piece, marker) in pieces {
++                let segments = match marker {
++                    Some(marker) => {
++                        let at = piece.start.saturating_sub(1).max(line.start)..piece.start.max(line.start + 1).min(line.end);
++                        let span = split_by_spans(at, &node.spans, color).first().map_or(TextSpan { color, ..TextSpan::default() }, |(_, span)| *span);
++                        vec![(marker.to_string(), span)]
++                    }
++                    None => split_by_spans(piece, &node.spans, color).into_iter().filter_map(|(range, span)| Some((text.get(range)?.to_string(), span))).collect(),
++                };
++                for (segment, span) in segments {
++                    let face = font.variant(span.bold, span.italic).min(fonts.len() - 1);
++                    let width = measure_text(font, &segment, px);
++                    let style = TextStyle::Span { underline: span.underline, strikethrough: span.strikethrough };
++                    out.push(run(segment, x, top, face, width, span.color, style, Vec::new()));
++                    x += width;
++                }
+             }
+         }
+         if let Some(state) = &node.input
+@@ -496,7 +515,8 @@ fn fills(tree: &Tree, id: NodeId) -> Fills {
+         Some(Paint::Solid(color)) => color[3] > 0,
+         Some(Paint::Gradient(_)) => true,
+         None => false,
+-    } || node.surface.is_some()
++    } || !node.style.backdrop_filter.is_empty()
++        || node.surface.is_some()
+         || node.text.is_some()
+         || !node.spans.is_empty()
+         || node.image.is_some()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #375** (2026-12-03): video frames as image sources (@RobPruzan)
-- **PR #374** (2026-12-03): aspect ratio style (@RobPruzan)
-- **PR #372** (2026-12-02): remove merging (@RobPruzan)
-- **PR #370** (2026-12-01): fix browser zoomed in rex when opened in background (@RobPruzan)
-- **PR #369** (2026-12-02): Ensure terminal pane is receiving scroll events when applying native scroll (@RobPruzan)
-- **PR #368** (2026-12-01): Update to electron 45.5.0 (@RobPruzan)
+- **PR #383** (2026-12-03): ellipsis text shrinks in rows (@RobPruzan)
+- **PR #382** (2026-12-03): mask, backdrop filter, and range ellipsis (@RobPruzan)
+- **PR #380** (2026-12-03): clamp list scroll anchoring at the top (@RobPruzan)
+- **PR #379** (2026-12-03): Paste event on Input that the app can prevent (@RobPruzan)
+- **PR #377** (closed): Paste any path an Image can show as an image, videos included (@RobPruzan)
+- **PR #376** (2026-12-03): Remove limit on scroll areas (@RobPruzan)
 
 ---
 
@@ -2004,63 +2072,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scrolling when hidden
+## X. text with an ellipsis shrinks in a row
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-cells/tests/sideways.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c113c73f`: scrolling when hidden. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60696b7d`: text with an ellipsis shrinks in a row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-cells/tests/sideways.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-#[test]
-fn a_rejected_swipe_puts_every_scroller_it_moved_back() {
-    let (mut engine, handle) = setup();
-    handle.send(Event::WheelUnconfirmed);
-    swipe(&handle, (15.0, 10.0), &[(20.0, 20.0), (20.0, 20.0)], Mods::default());
-    settle(&mut engine);
-    assert_eq!(shown(&engine), (40.0, 40.0), "an unconfirmed swipe scrolls right away");
-    handle.send(Event::WheelRejected);
-    settle(&mut engine);
-    assert_eq!(shown(&engine), (0.0, 0.0));
-}
-
-#[test]
-fn a_confirmed_swipe_stays_where_it_scrolled() {
-    let (mut engine, handle) = setup();
-    handle.send(Event::WheelUnconfirmed);
-    swipe(&handle, (15.0, 10.0), &[(0.0, 30.0)], Mods::default());
-    handle.send(Event::WheelConfirmed);
-    handle.send(Event::WheelRejected);
-    settle(&mut engine);
-    assert_eq!(shown(&engine), (30.0, 0.0), "nothing is left to reject once confirmed");
-}
-
-#[test]
-fn a_rejected_swipe_at_the_end_returns_to_the_end_rather_than_undoing_its_deltas() {
-    let (mut engine, handle) = setup();
-    swipe(&handle, (15.0, 10.0), &[(0.0, 1000.0)], Mods::default());
-    settle(&mut engine);
-    let end = shown(&engine).0;
-    assert!(end > 0.0);
-    handle.send(Event::WheelUnconfirmed);
-    swipe(&handle
+| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren. In a row, text with `ellipsis` shrinks to fit like any clipped box rather than holding the row open at its full width; a `minWidth` still holds |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c113c73f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60696b7d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

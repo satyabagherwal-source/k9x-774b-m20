@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:05:57.067Z",
+  "timestamp": "2026-12-04T16:18:39.656Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:05:57.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T16:18:39.656Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `7b52d9fc`  
+> **Source Version**: `e6263817`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:05:41.869Z  
+> **Timestamp**: 2026-12-04T16:17:53.631Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:41.862Z  
+> **Harvest Timestamp**: 2026-12-04T16:17:53.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13727 stars
+- **Stars / Engagement**: 13729 stars
 
 ---
 
@@ -1453,737 +1453,693 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b52d9fc` (2026-12-02)
-**Commit Message**: Merge pull request #18855 from jhoblitt/test-leak-guard
+### Incident Patch 1: `e6263817` (2026-12-04)
+**Commit Message**: Merge pull request #18131 from jhoblitt/document-inert-fields
 
-test: add a leak guard to the integration suites
+docs: mark inert CR fields as not implemented
 
-**File**: `AGENTS.md` (modified, +2/-0)
+**File**: `Documentation/CRDs/Object-Storage/ceph-object-store-crd.md` (modified, +0/-2)
 ```diff
-@@ -20,6 +20,8 @@ Read the relevant section of the
- | write a commit message | [Commit structure](Documentation/Contributing/development-flow.md#commit-structure) |
- | fill in the pull request checklist | [the pull request template](.github/PULL_REQUEST_TEMPLATE.md), which says what each item claims |
- | write tests | [Assertions](Documentation/Contributing/rook-test-framework.md#assertions) |
-+| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-+| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
+@@ -123,7 +123,6 @@ spec:
+         - member
+         - service
+       implicitTenants: "swift"
+-      revocationInterval: 1200
+       serviceUserSecretName: usersecret
+       tokenCacheSize: 1000
+       url: https://keystone.example-namespace.svc/
+@@ -140,7 +139,6 @@ The following options can be configured in the `keystone`-section:
  
- Two of these are easy to miss. Building or testing with a bare `go` command does not necessarily
- match what CI runs, so use `make`. Changing a godoc comment under `pkg/apis` counts as changing the
+ * `acceptedRoles`: The OpenStack Keystone [roles](https://docs.openstack.org/keystone/latest/admin/cli-manage-projects-users-and-roles.html#roles-and-role-assignments) accepted by RGW when authenticating against Keystone.
+ * `implicitTenants`: Indicates whether to use implicit tenants. This can be `true`, `false`, `swift` and `s3`. For more details see the Ceph RadosGW documentation on [multitenancy](https://docs.ceph.com/en/latest/radosgw/multitenancy/).
+-* `revocationInterval`: The number of seconds between token revocation checks.
+ * `serviceUserSecretName`: the name of the user secret containing the credentials for the admin user to use by rgw when communicating with Keystone. See [Object Store with Keystone and Swift](../../Storage-Configuration/Object-Storage-RGW/ceph-object-swift.md) for more details on what the secret must contain.
+ * `tokenCacheSize`: specifies the maximum number of entries in each Keystone token cache.
+ * `url`: The url of the Keystone API endpoint to use.
 ```
 
-**File**: `Documentation/Contributing/development-flow.md` (modified, +4/-4)
+**File**: `Documentation/CRDs/specification.md` (modified, +9/-9)
 ```diff
-@@ -232,7 +232,7 @@ Every one of them can be run locally, and doing so before pushing saves a full C
- 
- | Check | Run it locally | Applies to |
- | ----- | -------------- | ---------- |
--| Unit tests | `make test` | Go changes under `cmd/` and `pkg/` |
-+| Unit tests | `make test` | Go changes under `cmd/`, `pkg/`, `build/` and `tests/framework/` |
- | Go linters | `make golangci-lint` | any Go change |
- | Generated client and deepcopy code | `make codegen` | any change under `pkg/apis` |
- | CRD manifests and reference docs | `make crds` | any change under `pkg/apis` |
-@@ -245,9 +245,9 @@ Every one of them can be run locally, and doing so before pushing saves a full C
-     runs. Run `make help` to see all targets.
- 
- !!! note
--    `make test` only runs the unit tests under `cmd/` and `pkg/` (the `GO_SUBDIRS`). Test files
--    elsewhere, such as under `tests/framework/`, are compiled by the linters but are never run by
--    the unit test CI.
-+    `make test` runs the unit tests under `cmd/`, `pkg/`, `build/` and `tests/framework/` (the
-+    `GO_SUBDIRS`). The integration suites under `tests/integration/` are compiled by the linters but
-+    are never run by the unit test CI.
- 
- ## Unit Tests
- 
+@@ -7394,7 +7394,7 @@ time.Duration
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>DEPRECATED: PGHealthCheckTimeout is no longer implemented</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -7419,7 +7419,7 @@ bool
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Deprecated. This enables management of machinedisruptionbudgets.</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -7431,7 +7431,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -9723,7 +9723,7 @@ int
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>The number of seconds between token revocation checks.</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -12126,7 +12126,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Filters based on the object&rsquo;s metadata</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/18360">https://github.com/rook/rook/issues/18360</a>.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -12140,7 +12140,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Filters based on the object&rsquo;s tags</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/18360">https://github.com/rook/rook/issues/18360</a>.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -12497,7 +12497,7 @@ bool
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Whether the RADOS namespaces should be preserved on deletion of the object store</p>
++<p>NOT IMPLEMENTED: This setting has no effect. See <a href="https://github.com/rook/rook/issues/13921">https://github.com/rook/rook/issues/13921</a>.</p>
+ </td>
+ </tr>
+ <tr>
+@@ -15774,7 +15774,7 @@ string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>PersistentVolumeClaims to use as storage</p>
++<p>NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.</p>
+ </td>
+ </tr>
+ </tbody>
+@@ -16409,7 +16409,7 @@ map[string]string
+ </td>
+ <td>
+ <em>(Optional)</em>
+-<p>Provider-specific device configuration</p>
++<p>NOT IMPLEMENTED: This setting has no effect.</p>
+ </td>
+ </tr>
+ <tr>
 ```
 
-**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +113/-0)
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/ceph-object-bucket-notifications.md` (modified, +2/-12)
 ```diff
-@@ -89,6 +89,119 @@ go test -v -timeout 1800s -run CephSmokeSuite github.com/rook/rook/tests/integra
- !!! info
-     Only the golang test suites are documented to run locally. Canary and other tests have only ever been supported in the CI.
- 
-+## Leak guard
-+
-+Every integration suite runs the leak guard. From the install of Rook it captures what the cluster
-+writes, and after the uninstall it searches the capture for the cluster's secrets, so that a test
-+fails when Rook leaks one.
-+
-+### What the leak guard searches
-+
-+It watches the operator and cluster namespaces of the suite; `default`, where the bucket client
-+creates ObjectBucketClaims and Kubernetes records the Events of cluster-scoped objects such as nodes;
-+and the namespaces a test adds, such as the ones the object tests create and the external cluster's
-+namespace of the multi-cluster suite. In those namespaces it captures, from the install of Rook until
-+the check:
-+
-+* **Container logs**: the log of every container, init and ephemeral containers included, followed
-+    from the moment the container starts. After a restart the log of the instance before it is
-+    fetched as well.
-+* **Pod specs**: the annotations of each pod and, for each of its containers, the command, args,
-+    literal env values (not those from a Secret or ConfigMap reference), and the exec command and
-+    HTTP header values of its liveness, readiness and startup probes and of its postStart and preStop
-+    hooks. The spec is recorded again on every update, which is how ephemeral containers are seen.
-+* **ConfigMaps**: every `data` and `binaryData` value.
-+* **Events**: the message of each Event.
-+* **Ceph custom resources**: every field under `status`, conditions included, of every resource of
-+    every `ceph.rook.io` kind.
-+
-+ConfigMaps, Events and Ceph resource status are recorded each time they change, so an object deleted
-+before the end of the test, such as the OSD orchestration status ConfigMap, or an Event that expired,
-+is still searched.
-+
-+It searches that capture for:
-+
-+* **The cluster's secrets, by exact match**: the value of each key of every Kubernetes Secret it sees
-+    in those namespaces, each key of a keyring separately; the cephx keys `ceph auth ls` lists in the
-+    toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
-+    and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
-+    renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
-+    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
-+    identifiers by design (see below), are not searched for.
-+* **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
-+    and Rook's own rules for cephx keys and S3 secret keys.
-+
-+It does not search other namespaces, such as `kube-system`, the fields of an Event other than its
-+message, the pod spec fields not listed above, or the test's own output.
-+
-+### Results
-+
-+An exact-match or pattern finding fails the test, unless `LEAK_GUARD_MODE=report` is set, which
-+only reports it. The test fails in either mode if the guard captured no container log, collected no
-+secret from the cluster, found no cephx keys in the toolbox of a namespace, or hit an error.
-+
-+The evidence is under `tests/integration/_output/tests/leakguard-<test>/`, which CI uploads as the
-+job artifact on failure:
-+
-+* `logs/<namespace>_<pod>_<pod UID>_<container>_<restart count>.log` holds each container log,
-+    `specs/<namespace>_<pod>_<pod UID>.txt` each pod spec, and `snapshots/<namespace>_<kind>_<name>.txt`
-+    each ConfigMap, Event and Ceph resource status.
-+* `findings.txt` lists every finding.
-+
-+The report in the test log groups the findings by secret and shows a few locations of each.
-+Neither the report nor `findings.txt` prints a secret value, only the name of the secret, or the
-+name of the rule for a pattern finding, and the `file:line` of the finding.
-+
-+When the test had otherwise passed, a leak fails it after the uninstall, so the cluster is already
-+torn down and the usual failure-time log gathering finds nothing of it. When the test had already
-+failed, the uninstall skips the teardown and leaves the cluster as it is, and the guard still checks
-+what it captured. Either way the `leakguard-<test>/` directory is the evidence. A `go test -timeout`
-+that expires during the teardown loses the verdict.
-+
-+### Handling a finding
-+
-+The captured files hold the test cluster's real credentials. Look at a finding's line where it is,
-+and never copy a captured value into a commit, a pull request, an issue, a chat or a log: name it by
-+the secret and the `file:line`, as the report does.
-+
-+Open the named file at the named line and decide what the value is, then take the first of these
-+that applies:
-+
-+1. **A leak Rook can fix: fix it.** The lists below are never a way to pas
+@@ -150,16 +150,8 @@ spec:
+       # match objects with keys with only lowercase characters
+       - name: regex
+         value: "[a-z]*\\.*"
+-    metadataFilters: [6]
+-      - name: x-amz-meta-color
+-        value: blue
+-      - name: x-amz-meta-user-type
+-        value: free
+-    tagFilters: [7]
+-      - name: project
+-        value: brown
+   # notification apply for any of the events
+-  events: [8]
++  events: [6]
+     - s3:ObjectCreated:Put
+     - s3:ObjectCreated:Copy
+ ```
+@@ -169,9 +161,7 @@ spec:
+ 3. `topic` to which the notifications should be sent
+ 4. `filter` (optional) holds a list of filtering rules of different types. Only objects that match all the filters will trigger notification sending
+ 5. `keyFilter` (optional) are filters based on the object key. There could be up to 3 key filters defined: `prefix`, `suffix` and `regex`
+-6. `metadataFilters` (optional) are filters based on the object metadata. All metadata fields defined as filters must exists in the object, with the values defined in the filter. Other metadata fields may exist in the object
+-7. `tagFilters` (optional) are filters based on object tags. All tags defined as filters must exists in the object, with the values defined in the filter. Other tags may exist in the object
+-8. `events` (optional) is a list of events that should trigger the notifications. The S3 API requires a non-empty list, so when this field is unset or empty Rook sends `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` itself rather than deferring to RGW. Those are the same two families [RGW uses as its own default](https://docs.ceph.com/en/latest/radosgw/notifications/). The lifecycle, replication and sync events are not included in that fallback and must be listed explicitly. RGW accepts the following, which is what its parser recognizes on the Ceph releases Rook supports (`NonCurrent` and `Noncurrent` are both accepted where they appear):
++6. `events` (optional) is a list of events that should trigger the notifications. The S3 API requires a non-empty list, so when this field is unset or empty Rook sends `s3:ObjectCreated:*` and `s3:ObjectRemoved:*` itself rather than deferring to RGW. Those are the same two families [RGW uses as its own default](https://docs.ceph.com/en/latest/radosgw/notifications/). The lifecycle, replication and sync events are not included in that fallback and must be listed explicitly. RGW accepts the following, which is what its parser recognizes on the Ceph releases Rook supports (`NonCurrent` and `Noncurrent` are both accepted where they appear):
+     * s3:ObjectCreated:*
+     * s3:ObjectCreated:Put
+     * s3:ObjectCreated:Post
 ```
 
-**File**: `Makefile` (modified, +3/-2)
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/ceph-object-swift.md` (modified, +0/-1)
 ```diff
-@@ -118,8 +118,9 @@ ifneq ($(filter $(PLATFORM),$(SERVER_PLATFORMS)),)
- GO_STATIC_PACKAGES += $(SERVER_PACKAGES)
- endif
- 
--# build holds the toolbox manifest generator, so it belongs in the test and vet sweeps
--GO_SUBDIRS=cmd pkg build
-+# build holds the toolbox manifest generator, and tests/framework the unit-tested parts of the
-+# integration test framework, so both belong in the test and vet sweeps
-+GO_SUBDIRS=cmd pkg build tests/framework
- 
- GO_BUILDFLAGS=$(BUILDFLAGS)
- GO_LDFLAGS=$(LDFLAGS)
+@@ -69,7 +69,6 @@ spec:
+         - member
+         - service
+       implicitTenants: "swift"
+-      revocationInterval: 1200
+       serviceUserSecretName: usersecret
+       tokenCacheSize: 1000
+       url: https://keystone.rook-ceph.svc/
 ```
 
-**File**: `tests/framework/installer/ceph_installer.go` (modified, +14/-0)
+**File**: `Documentation/Storage-Configuration/Object-Storage-RGW/object-storage.md` (modified, +0/-1)
 ```diff
-@@ -32,6 +32,7 @@ import (
- 	"github.com/rook/rook/pkg/daemon/ceph/client"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster/mon"
-+	"github.com/rook/rook/tests/framework/leakguard"
- 	"github.com/rook/rook/tests/framework/utils"
- 	"github.com/stretchr/testify/assert"
- 	v1 "k8s.io/api/core/v1"
-@@ -91,6 +92,8 @@ type CephInstaller struct {
- 	k8sVersion       string
- 	changeHostnames  bool
- 	T                func() *testing.T
-+	leakGuard        *leakguard.Guard
-+	leakGuardCancel  context.CancelFunc
- }
- 
- func ReturnCephVersion() cephv1.CephVersionSpec {
-@@ -354,6 +357,9 @@ func (h *CephInstaller) waitForCluster() error {
- func (h *CephInstaller) CreateRookExternalCluster(externalManifests CephManifests) error {
- 	var err error
- 	externalSettings := externalManifests.Settings()
-+	if h.leakGuard != nil {
-+		h.leakGuard.AddNamespace(externalSettings.Namespace)
-+	}
- 	externalSettings.DataDirHostPath, err = h.initTestDir(externalSettings.Namespace)
- 	if err != nil {
- 		return errors.Errorf("failed to create test dir. %+v", err)
-@@ -604,6 +610,8 @@ func (h *CephInstaller) InstallRook() (bool, error) {
- 
- 	k8sversion := h.k8shelper.GetK8sServerVersion()
- 
-+	h.startLeakGuard()
-+
- 	logger.Infof("Installing rook on K8s %s", k8sversion)
- 	success, err := h.installRookOperator()
- 	if err != nil {
-@@ -694,6 +702,12 @@ func (h *CephInstaller) UninstallRookFromMultipleNS(manifests ...CephManifests)
- 
- 	}
- 
-+	// The toolbox, whose cephx keys the leak guard reads now, does not survive
-+	// the teardown, but the guard keeps following the cluster through it, so
-+	// the check runs on every return, once the teardown is done.
-+	checkLeaks := h.prepareLeakCheck(clusterNamespaces)
-+	defer checkLeaks()
-+
- 	// Gather logs after status checks
- 	h.GatherAllRookLogs(h.T().Name(), append([]string{h.settings.OperatorNamespace}, clusterNamespaces...)...)
- 
+@@ -168,7 +168,6 @@ spec:
+   sharedPools:
+     metadataPoolName: rgw-meta-pool
+     dataPoolName: rgw-data-pool
+-    preserveRadosNamespaceDataOnDelete: true
+   gateway:
+     # sslCertificateRef:
+     port: 80
 ```
 
-**File**: `tests/framework/installer/known_leaks.go` (added, +45/-0)
+**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +11/-11)
 ```diff
-@@ -0,0 +1,45 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import "github.com/rook/rook/tests/framework/leakguard"
-+
-+const rgwLogs = "logs/*_rook-ceph-rgw-*_rgw_*.log"
-+
-+// knownLeaks are the leaks the integration tests cannot fix yet. Each names
-+// the leak it covers, and its reason says where the leak comes from. The
-+// guard's report lists an entry that matched nothing as unused, so that one
-+// whose leak is fixed is noticed and removed.
-+var knownLeaks = []leakguard.KnownLeak{
-+	{
-+		Name:    "rgw-admin-ops-access-log",
-+		Reason:  "RGW's beast access log records each admin ops request line, query string included, so the secret key Rook sends when it sets a CephObjectStoreUser's spec.keys appears in the RGW log.",
-+		What:    []string{"k8s-secret/*/*:SecretKey", "k8s-secret/*/*:AWS_SECRET_ACCESS_KEY", "rook-s3-secret-key"},
-+		File:    rgwLogs,
-+		Markers: [][]string{{" beast: ", `"PUT /admin/user?`}},
-+	},
-+	{
-+		Name:   "rgw-keystone-password-config-log",
-+		Reason: "RGW logs config values at debug level 10, rgw_keystone_admin_password included, which Rook sets in the mon config store from the keystone service user's Secret; Ceph's recent-events dump writes those lines to the log.",
-+		What:   []string{"k8s-secret/*/*:OS_PASSWORD", "k8s-secret/*/keystone-user-passwords:*", "generic-password"},
-+		File:   rgwLogs,
-+		Markers: [][]string{
-+			{"set_mon_vals rgw_keystone_admin_password = "},
-+			{"rgw_keystone_admin_password cleared (was "},
-+		},
-+	},
-+}
+@@ -1019,7 +1019,7 @@ spec:
+                         type: object
+                       type: array
+                     metadataFilters:
+-                      description: Filters based on the object's metadata
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1036,7 +1036,7 @@ spec:
+                         type: object
+                       type: array
+                     tagFilters:
+-                      description: Filters based on the object's tags
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1793,10 +1793,10 @@ spec:
+                   nullable: true
+                   properties:
+                     machineDisruptionBudgetNamespace:
+-                      description: Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: string
+                     manageMachineDisruptionBudgets:
+-                      description: Deprecated. This enables management of machinedisruptionbudgets.
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: boolean
+                     managePodBudgets:
+                       description: This enables management of poddisruptionbudgets
+@@ -1809,7 +1809,7 @@ spec:
+                       format: int64
+                       type: integer
+                     pgHealthCheckTimeout:
+-                      description: 'DEPRECATED: PGHealthCheckTimeout is no longer implemented'
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       format: int64
+                       type: integer
+                     pgHealthyRegex:
+@@ -4577,7 +4577,7 @@ spec:
+                             description: Whether to consume all the storage devices found on a machine
+                             type: boolean
+                           volumeClaimTemplates:
+-                            description: PersistentVolumeClaims to use as storage
++                            description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                             items:
+                               description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                               properties:
+@@ -4831,7 +4831,7 @@ spec:
+                           config:
+                             additionalProperties:
+                               type: string
+-                            description: Provider-specific device configuration
++                            description: 'NOT IMPLEMENTED: This setting has no effect.'
+                             nullable: true
+                             type: object
+                             x-kubernetes-preserve-unknown-fields: true
+@@ -6191,7 +6191,7 @@ spec:
+                     useAllNodes:
+                       type: boolean
+                     volumeClaimTemplates:
+-                      description: PersistentVolumeClaims to use as storage
++                      description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                       items:
+                         description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                         properties:
+@@ -13796,7 +13796,7 @@ spec:
+                           description: Create new users in their own tenants of the same name. Possible values are true, false, swift and s3. The latter have the effect of splitting the identity space such that only the indicated protocol will use implicit tenants.
+                           type: string
+                         revocationInterval:
+-                          description: The number of seconds between token revocation checks.
++                          description: 'NOT IMPLEMENTED: This setting has no effect.'
+                           nullable: true
+                           type: integer
+                         serviceUserSecretName:
+@@ -16051,7 +16051,7 @@ spec:
+                         type: object
+                       type: array
+                     preserveRadosNamespaceDataOnDelete:
+-                      description: Whether the RADOS namespaces should be preserved on deletion of the object store
++         
 ```
 
-**File**: `tests/framework/installer/known_leaks_test.go` (added, +132/-0)
+**File**: `deploy/examples/bucket-notification.yaml` (modified, +0/-12)
 ```diff
-@@ -0,0 +1,132 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestKnownLeaksAreValid(t *testing.T) {
-+	names := map[string]bool{}
-+	for _, k := range knownLeaks {
-+		assert.NoError(t, k.Validate())
-+		assert.False(t, names[k.Name], "known leak %q is listed twice", k.Name)
-+		names[k.Name] = true
-+	}
-+}
-+
-+// The evidence lines have the shapes of the lines CI captured each known leak
-+// on, with VALUE in place of each secret and the fields after it shortened.
-+func TestKnownLeaksMatchTheirEvidence(t *testing.T) {
-+	const (
-+		rgwLog      = "logs/object-ns_rook-ceph-rgw-sharedstore-a-79b6f44759-rzvqh_5c3e1f7a-2b4d-4e8f-9a1c-6d7e8f9a0b1c_rgw_0.log"
-+		keystoneLog = "logs/keystoneauth-ns_rook-ceph-rgw-default-a-569dfc54f5-4pvqm_8a9b0c1d-3e4f-4a5b-8c6d-7e8f9a0b1c2d_rgw_0.log"
-+		cleanupSpec = "specs/smoke-ns_cluster-cleanup-job-kind-control-plane-s547l_0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0.txt"
-+	)
-+	tests := []struct {
-+		name string
-+		what string
-+		file string
-+		line string
-+		want string
-+	}{
-+		{
-+			name: "object user keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/rook-ceph-object-user-sharedstore-test-userkeys-user1:SecretKey",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "user-provided keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/test-userkeys-secret1:AWS_SECRET_ACCESS_KEY",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:38.608+0000 7fe06012f640  1 beast: 0x7fded04091d0: 10.244.0.6 - admin [21/Nov/2026:16:00:38.605 +0000] "PUT /admin/user?key&uid=user2&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "keystone password set from the mon config store",
-+			what: "k8s-secret/keystoneauth-ns/usersecret:OS_PASSWORD",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keystone password cleared from the config",
-+			what: "k8s-secret/keystoneauth-ns/keystone-user-passwords:rook-user",
-+			file: keystoneLog,
-+			line: `debug   -138> 2026-11-21T16:05:15.472+0000 7f8cc143e640 10 operator() rgw_keystone_admin_password cleared (was VALUE)`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "object user keys in the RGW access log, by pattern",
-+			what: "rook-s3-secret-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "another rule's finding in the RGW access log",
-+			what: "generic-api-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+		},
-+		{
-+			name: "keystone password set from the mon config store, by pattern",
-+			what: "generic-password",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keypairs in an operator log",
-+			what: "k8s-secret/smoke-ns/rook-ceph-object-user-store-user:SecretKey",
-+			file: "logs/smoke-system_rook-ceph-operator-7fb49fdb4f-bj6r9_d4c3b2a1-9f8e-4d7c-b6a5-0e1f2a3b4c5d_rook-ceph-operator_0.log",
-+			line: `2026-11-21 16:02:12.800171 D | ceph-object-store-user-controller: [smoke-ns/user] reducing user "user" keypairs to [{user a VALUE    <nil>}]`,
-+		},
-+		{
-+			name: "mon secret of the cleanup Job",
-+			what: "k8s-secret/smoke-ns/rook-ceph-mon:mon-secret",
-+			file: cleanupSpec,
-+			line: `containers.host-cleanup.env.ROOK_MON_SECRET: VALUE`,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			detector := "exact"
-+			if !strings.Contains(tt.what, "/") {
-+				de
+@@ -17,18 +17,6 @@ spec:
+       # match objects with keys with only lowercase characters
+       - name: regex
+         value: "[a-z]*\\.*"
+-    metadataFilters:
+-      # match objects that have the below metadata fields and values
+-      # (other metadata fields may exist for the object)
+-      - name: x-amz-meta-color
+-        value: blue
+-      - name: x-amz-meta-user-type
+-        value: free
+-    tagFilters:
+-      # match objects that have the below tags
+-      # (other tags may exist for the object)
+-      - name: project
+-        value: brown
+   # notification apply for any of the events
+   # full list of supported events, including which are not usable on the Ceph
+   # releases Rook supports:
 ```
 
-**File**: `tests/framework/installer/leak_guard.go` (added, +156/-0)
+**File**: `deploy/examples/crds.yaml` (modified, +11/-11)
 ```diff
-@@ -0,0 +1,156 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"context"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"time"
-+
-+	"github.com/pkg/errors"
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/rook/rook/tests/framework/utils"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+const (
-+	leakGuardToolboxRetries = 3
-+	// leakGuardPrepareTimeout bounds the cephx reads before the teardown, so a
-+	// stuck API call fails the guard instead of hanging the uninstall until
-+	// the go test timeout loses the verdict.
-+	leakGuardPrepareTimeout = 5 * time.Minute
-+)
-+
-+// toolboxExec runs command with args in the toolbox of namespace until ctx is
-+// done and returns its stdout.
-+type toolboxExec func(ctx context.Context, namespace, command string, args []string) (string, error)
-+
-+// newToolboxRunner adapts exec to a leakguard.ToolboxRunner, whose first
-+// argument is the command.
-+func newToolboxRunner(exec toolboxExec) leakguard.ToolboxRunner {
-+	return func(ctx context.Context, namespace string, args ...string) (string, error) {
-+		if err := ctx.Err(); err != nil {
-+			return "", err
-+		}
-+		if len(args) == 0 {
-+			return "", errors.New("no toolbox command given")
-+		}
-+		return exec(ctx, namespace, args[0], args[1:])
-+	}
-+}
-+
-+const defaultNamespace = "default"
-+
-+// leakGuardDir is where the leak guard of the test named testName captures,
-+// under outputDir.
-+func leakGuardDir(outputDir, testName string) string {
-+	return filepath.Join(outputDir, "leakguard-"+strings.ReplaceAll(testName, "/", "_"))
-+}
-+
-+// startLeakGuard follows the operator and cluster namespaces until the guard
-+// is checked by UninstallRookFromMultipleNS.
-+func (h *CephInstaller) startLeakGuard() {
-+	dir := leakGuardDir(utils.TestOutputDir(), h.T().Name())
-+	// A capture left by an earlier run in the same directory would be scanned
-+	// as this run's.
-+	if err := os.RemoveAll(dir); err != nil {
-+		logger.Warningf("failed to clear the leak guard directory %q. %v", dir, err)
-+	}
-+	ctx, cancel := context.WithCancel(context.Background())
-+	h.leakGuardCancel = cancel
-+	// Start dedupes the namespaces, which are the same in the helm suite. The
-+	// bucket client creates ObjectBucketClaims, and so their Secrets, in
-+	// default, where Kubernetes also records the Events of cluster-scoped
-+	// objects such as nodes.
-+	h.leakGuard = leakguard.Start(ctx, h.k8shelper.Clientset, h.k8shelper.RookClientset, dir, knownLeaks,
-+		h.settings.OperatorNamespace, h.settings.Namespace, defaultNamespace)
-+	logger.Infof("leak guard capturing into %q", dir)
-+}
-+
-+// LeakGuard returns the guard InstallRook started, so a test can register the
-+// secrets it creates. It is nil before InstallRook and once the uninstall has
-+// prepared its check.
-+func (h *CephInstaller) LeakGuard() *leakguard.Guard {
-+	return h.leakGuard
-+}
-+
-+func (h *CephInstaller) leakGuardToolboxRunner() leakguard.ToolboxRunner {
-+	return newToolboxRunner(func(ctx context.Context, namespace, command string, args []string) (string, error) {
-+		return h.k8shelper.ExecToolboxWithRetryContext(ctx, leakGuardToolboxRetries, namespace, command, args)
-+	})
-+}
-+
-+// CheckLeaksNow scans what the leak guard has captured so far and keeps it
-+// running. The cephx keys are read from the toolbox of each of
-+// toolboxNamespaces.
-+func (h *CephInstaller) CheckLeaksNow(ctx context.Context, toolboxNamespaces ...string) leakguard.Result {
-+	if h.leakGuard == nil {
-+		return leakguard.Result{Err: errors.New("no leak guard is running")}
-+	}
-+	return h.leakGuard.CheckNow(ctx, h.leakGuardToolboxRunner(), toolboxNamespaces)
-+}
-+
-+// leakGuardFailure describes a failed check in one line, pointing at the full
-+// report, which the check has already logged.
-+func leakGuardFailure(r leakguard.Result) string {
-+	msg := r.Summary() + "; the report is logged above"
-+	if r.FindingsFile != "" {
-+		msg += " and every finding is listed in " + r.FindingsFile
-+	}
-+	return msg
-+}
-+
-+// prepareLeakCheck prepares the leak guard's check, reading the cephx keys
-+// from the toolbox of each of toolboxNamespaces, and returns the check, which
-+// stops the guard and fails the test on what it found. Only the first call
-+// prepares; the check it returns after that does nothing.
-+func (h *CephInstaller) prepareLeakCheck(toolboxNamespaces []string) (check func()) {
-+	guard := h.leakGuard
-+	if guard == nil {
-+		return func() {}
-+	}
-+	h.leakGuard = nil
-+	retu
+@@ -1020,7 +1020,7 @@ spec:
+                         type: object
+                       type: array
+                     metadataFilters:
+-                      description: Filters based on the object's metadata
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1037,7 +1037,7 @@ spec:
+                         type: object
+                       type: array
+                     tagFilters:
+-                      description: Filters based on the object's tags
++                      description: 'NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.'
+                       items:
+                         description: NotificationFilterRule represents a single rule in the Notification Filter spec
+                         properties:
+@@ -1791,10 +1791,10 @@ spec:
+                   nullable: true
+                   properties:
+                     machineDisruptionBudgetNamespace:
+-                      description: Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: string
+                     manageMachineDisruptionBudgets:
+-                      description: Deprecated. This enables management of machinedisruptionbudgets.
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       type: boolean
+                     managePodBudgets:
+                       description: This enables management of poddisruptionbudgets
+@@ -1807,7 +1807,7 @@ spec:
+                       format: int64
+                       type: integer
+                     pgHealthCheckTimeout:
+-                      description: 'DEPRECATED: PGHealthCheckTimeout is no longer implemented'
++                      description: 'NOT IMPLEMENTED: This setting has no effect.'
+                       format: int64
+                       type: integer
+                     pgHealthyRegex:
+@@ -4575,7 +4575,7 @@ spec:
+                             description: Whether to consume all the storage devices found on a machine
+                             type: boolean
+                           volumeClaimTemplates:
+-                            description: PersistentVolumeClaims to use as storage
++                            description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                             items:
+                               description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                               properties:
+@@ -4829,7 +4829,7 @@ spec:
+                           config:
+                             additionalProperties:
+                               type: string
+-                            description: Provider-specific device configuration
++                            description: 'NOT IMPLEMENTED: This setting has no effect.'
+                             nullable: true
+                             type: object
+                             x-kubernetes-preserve-unknown-fields: true
+@@ -6189,7 +6189,7 @@ spec:
+                     useAllNodes:
+                       type: boolean
+                     volumeClaimTemplates:
+-                      description: PersistentVolumeClaims to use as storage
++                      description: 'NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.'
+                       items:
+                         description: VolumeClaimTemplate is a simplified version of K8s corev1's PVC. It has no type meta or status.
+                         properties:
+@@ -13785,7 +13785,7 @@ spec:
+                           description: Create new users in their own tenants of the same name. Possible values are true, false, swift and s3. The latter have the effect of splitting the identity space such that only the indicated protocol will use implicit tenants.
+                           type: string
+                         revocationInterval:
+-                          description: The number of seconds between token revocation checks.
++                          description: 'NOT IMPLEMENTED: This setting has no effect.'
+                           nullable: true
+                           type: integer
+                         serviceUserSecretName:
+@@ -16040,7 +16040,7 @@ spec:
+                         type: object
+                       type: array
+                     preserveRadosNamespaceDataOnDelete:
+-                      description: Whether the RADOS namespaces should be preserved on deletion of the object store
++         
 ```
 
 ---
 
-### Incident Patch 2: `78b3faa0` (2026-12-02)
-**Commit Message**: Merge pull request #18620 from sp98/fix-key-rotation
+### Incident Patch 2: `07b1f1b4` (2026-12-03)
+**Commit Message**: Merge pull request #18785 from jhoblitt/osd-redact-cv-log-dumps
 
- core: wait for osds, mgrs, mons and mds to support aes256k befor setting service cipher
+osd: redact secrets from the ceph-volume log and output rook prints
 
-**File**: `Documentation/Storage-Configuration/Advanced/cephx-key-rotation.md` (modified, +8/-0)
+**File**: `pkg/daemon/ceph/osd/remove.go` (modified, +2/-2)
 ```diff
-@@ -31,6 +31,14 @@ When keys are rotated from AES to AES256K, Ceph daemons and clients will continu
- type internally for two to three hours. This is normal. Ceph refers to these as rotating service
- tokens.
+@@ -467,10 +467,10 @@ func DestroyOSD(context *clusterd.Context, clusterInfo *client.ClusterInfo, id i
+ 	logger.Infof("zap OSD.%d path %q", osdInfo.ID, osdInfo.BlockPath)
+ 	output, err := context.Executor.ExecuteCommandWithCombinedOutput("stdbuf", "-oL", "ceph-volume", "lvm", "zap", osdInfo.BlockPath, "--destroy")
+ 	if err != nil {
+-		return nil, errors.Wrapf(err, "failed to zap osd.%d path %q. %s.", osdInfo.ID, osdInfo.BlockPath, output)
++		return nil, errors.Wrapf(err, "failed to zap osd.%d path %q. %s.", osdInfo.ID, osdInfo.BlockPath, redactCephVolumeOutput(output))
+ 	}
  
-+!!! note
-+    Rook only switches Ceph's rotating service tickets to AES256K once all mon, mgr, OSD, and MDS
-+    daemons run a Ceph version that supports AES256K. Key rotations from AES to AES256K are not
-+    supported while any of these daemons are not updated, e.g., due to the
-+    `ceph.rook.io/do-not-reconcile` label or a cordoned node. If daemons are unreconciled,
-+    restart the Rook operator after they are updated to trigger a reconcile that will upgrade
-+    service tickets to AES256K.
-+
- ## Key rotation overview
+-	logger.Infof("%s\n", output)
++	logger.Infof("%s\n", redactCephVolumeOutput(output))
+ 	logger.Infof("successfully zapped osd.%d path %q", osdInfo.ID, osdInfo.BlockPath)
  
- CephX authentication keys can be rotated when desired on a one-off basis. To provide this
+ 	return osdInfo, nil
 ```
 
-**File**: `pkg/daemon/ceph/client/upgrade.go` (modified, +4/-0)
+**File**: `pkg/daemon/ceph/osd/replace.go` (modified, +2/-2)
 ```diff
-@@ -270,8 +270,12 @@ func daemonMapEntry(versions *cephv1.CephDaemonsVersions, daemonType string) (ma
- 	switch daemonType {
- 	case "mon":
- 		return versions.Mon, nil
-+	case "mgr":
-+		return versions.Mgr, nil
- 	case "osd":
- 		return versions.Osd, nil
-+	case "mds":
-+		return versions.Mds, nil
+@@ -387,12 +387,12 @@ func (a *OsdAgent) provisionReplacedOSD(context *clusterd.Context, osdID int, en
+ 		if cvLog != "" {
+ 			logger.Errorf("%s", cvLog)
+ 		}
+-		return errors.Wrapf(err, "failed to run ceph-volume prepare for replacement osd.%d. %s", osdID, op)
++		return errors.Wrapf(err, "failed to run ceph-volume prepare for replacement osd.%d. %s", osdID, redactCephVolumeOutput(op))
  	}
+ 	if cvLog != "" {
+ 		logger.Infof("%s", cvLog)
+ 	}
+-	logger.Infof("%v", op)
++	logger.Infof("%v", redactCephVolumeOutput(op))
  
- 	return nil, errors.Errorf("invalid daemonType %s", daemonType)
-```
-
-**File**: `pkg/daemon/ceph/client/upgrade_test.go` (modified, +5/-1)
-```diff
-@@ -128,14 +128,18 @@ func TestFindFSName(t *testing.T) {
- func TestDaemonMapEntry(t *testing.T) {
- 	dummyVersions := cephv1.CephDaemonsVersions{
- 		Mon: map[string]int{"mon": 1},
-+		Mgr: map[string]int{"mgr": 1},
- 		Osd: map[string]int{"osd": 1},
-+		Mds: map[string]int{"mds": 1},
- 	}
- 	tests := []struct {
- 		daemonType string
- 		expected   map[string]int
- 	}{
- 		{"mon", dummyVersions.Mon},
-+		{"mgr", dummyVersions.Mgr},
- 		{"osd", dummyVersions.Osd},
-+		{"mds", dummyVersions.Mds},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.daemonType, func(t *testing.T) {
-@@ -397,7 +401,7 @@ func TestLeastUptodateDaemonVersion(t *testing.T) {
- 	assert.NoError(t, err)
- 	assert.Zero(t, got)
- 
--	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "mgr")
-+	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "rgw")
- 	assert.Error(t, err)
- 	assert.Equal(t, cephver.CephVersion{}, got)
+ 	return nil
  }
 ```
 
-**File**: `pkg/operator/ceph/cluster/cephx.go` (modified, +18/-0)
+**File**: `pkg/daemon/ceph/osd/replace_test.go` (modified, +62/-0)
 ```diff
-@@ -143,6 +143,24 @@ func setRotatingServiceKeyType(clusterdCtx *clusterd.Context, clusterInfo *cephc
- 		return nil
- 	}
+@@ -18,8 +18,12 @@ package osd
  
-+	// Skip setting auth_service_cipher to AES256K if any daemon that uses rotating service keys
-+	// (mon, mgr, OSD, MDS) doesn't support it yet (e.g., a daemon on a cordoned node or with the
-+	// ceph.rook.io/do-not-reconcile label). Such daemons can't use AES256K service keys and become
-+	// unreachable once their old keys expire.
-+	for _, daemonType := range []string{config.MonType, config.MgrType, config.OsdType, config.MdsType} {
-+		leastVer, err := cephclient.LeastUptodateDaemonVersion(clusterdCtx, clusterInfo, daemonType)
-+		if err != nil {
-+			return errors.Wrapf(err, "failed to determine the least-versioned %s before setting service cephx key type (auth_service_cipher)", daemonType)
-+		}
-+		if version.IsIdentical(leastVer, version.CephVersion{}) {
-+			continue // no daemons of this type are running
-+		}
-+		if !cephclient.Aes256kKeysSupported(leastVer) {
-+			logger.Warningf("not setting service cephx key type (auth_service_cipher) for cluster in namespace %q because at least one %s (low version %q) does not support AES256K keys. once all mon, mgr, osd, and mds daemons are updated, trigger a CephCluster reconcile (e.g., restart the Rook operator) to apply it", clusterInfo.Namespace, daemonType, &leastVer)
-+			return nil
-+		}
-+	}
-+
- 	keyType := cephv1.PreferredCephxKeyType()
- 	if cephxConfig.Daemon.KeyType != "" {
- 		logger.Infof("cluster in namespace %q will use the user-specified %q cephx key type (auth_service_cipher) by default instead of the Rook default %q key type", clusterInfo.Namespace, cephxConfig.Daemon.KeyType, keyType)
-```
-
-**File**: `pkg/operator/ceph/cluster/cephx_test.go` (modified, +100/-0)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"os"
- 	"slices"
+ import (
+ 	"encoding/json"
++	"os"
++	"path/filepath"
++	"slices"
  	"testing"
-+	"time"
  
- 	"github.com/coreos/pkg/capnslog"
- 	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"
-@@ -1141,3 +1142,102 @@ func Test_adminRotationLock(t *testing.T) {
- 
- 	assert.Equal(t, map[string]struct{}{}, adminRotationInProgress)
++	"github.com/coreos/pkg/capnslog"
+ 	"github.com/pkg/errors"
+ 	"github.com/rook/rook/pkg/clusterd"
+ 	cephclient "github.com/rook/rook/pkg/daemon/ceph/client"
+@@ -733,3 +737,61 @@ func TestCephVolumeLVMListParseFailureDoesNotLeakLockboxSecret(t *testing.T) {
+ 	assert.Equal(t, "number", typeErr.Value)
+ 	assert.Equal(t, "string", typeErr.Type.String())
  }
 +
-+func Test_setRotatingServiceKeyType(t *testing.T) {
-+	const (
-+		v1925 = "ceph version 19.2.5 (abc) squid (stable)"
-+		v1926 = "ceph version 19.2.6 (def) squid (stable)"
-+	)
-+
-+	cephVersion := version.CephVersion{Major: 19, Minor: 2, Extra: 6}
++func TestProvisionReplacedOSDDoesNotLogSecrets(t *testing.T) {
++	// the replacement prints the ceph-volume log on success as well as on failure, so a
++	// routine replacement of an encrypted OSD logged its new lockbox secret and cephx key
++	lockboxSecret := fakeCephxKey(2, 32, 0x33)
++	osdKey := fakeCephxKey(2, 32, 0x44)
 +
 +	tests := []struct {
-+		name          string
-+		versions      string
-+		versionsErr   error
-+		cephVersion   version.CephVersion
-+		wantErr       bool
-+		wantCipherSet bool
++		name       string
++		prepareErr error
 +	}{
-+		{
-+			name:          "all mons, mgrs, osds, and mdses support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:2},"osd":{%q:4},"mds":{%q:2}}`, v1926, v1926, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "some osds do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:1,%q:3}}`, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mons do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:1,%q:2},"osd":{%q:4}}`, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mgrs do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:1,%q:1},"osd":{%q:4}}`, v1926, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mdses do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4},"mds":{%q:1,%q:1}}`, v1926, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "no osds running",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3}}`, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "ceph image does not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4}}`, v1925, v1925),
-+			cephVersion:   version.CephVersion{Major: 19, Minor: 2, Extra: 5},
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "failure to get ceph versions",
-+			versionsErr:   fmt.Errorf("induced error"),
-+			cephVersion:   cephVersion,
-+			wantErr:       true,
-+			wantCipherSet: false,
-+		},
++		{name: "success"},
++		{name: "failure", prepareErr: errors.New("exit status 1")},
 +	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			origLogDir := cephVolumeTmpLogDir
++			cephVolumeTmpLogDir = t.TempDir()
++			t.Cleanup(func() { cephVolumeTmpLogDir = origLogDir })
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cipherSet := false
-+			executor := &exectest.MockExecutor{
-+				MockExecuteCommandWithOutput: func(command string, args ...string) (string, error) {
-+					if args[0] == "versions" {
-+						return tt.versions, tt.versionsErr
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
-+				MockExecuteCommandWithTimeout: func(timeout time.Duration, command string, args ...string) (string, error) {
-+					if isCommand(append([]string{command}, args...), "ceph", "mon", "set", "auth_service_cipher") {
-+						cipherSet = true
-+						return "", nil
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
++			executor := &exectest.MockExecutor{}
++			executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
++				if command == "stdbuf" && slices.Contains(args, "list") {
++					return "{}", nil
++				}
++				return "", errors.Errorf("unknown command %s %v", command, args)
 +			}
-+			clusterdCtx := &clusterd.Context{Executor: executor}
-+			clusterInfo := client.AdminTestClusterInfo("ns")
++			executor.MockExecuteCommandWithCombinedOutput = func(command string, args ...string) (string, error) {
++				if command == "stdbuf" && slices.Contains(args, "prepare") {
++					logDir := args[slices.Index(args, "--log-path")+1]
++					require.NoError(t, os.WriteFile(filepath.Join(logDir, "ceph-volume.log"), []byte(cephVolumeLogWithSecrets(lockboxSecret, osdKey)), 0o600))
++					return cephVolumeOutputWithSecret(osdKey), tc.prepareErr
++				}
++				return "", errors.Errorf("unknown command %s %v", command, args)
++			}
++			agent := &OsdAgent{}
++			entry := &DeviceOsdIDEntry{DeviceInfo: &sys.LocalDisk{Name: "sdf"}}
++			logBuf := captureLogsAtLevel(t, capnslog.INFO)
 +
-+			err := setRotatingServiceKeyType(clusterdCtx, clusterInfo, &tt.cephVersion, cephv1.ClusterCephxConfig{})
-+			if tt.wantErr {
-+				assert.Error(t, err)
++			err := agent.provisionReplacedOSD(&clusterd.Context{Executor: executor}, 1, entry)
++
++			if tc.prepareErr != nil {
++				require.Error(t, err)
++				assert.NotContains(t, err.Error(), lockboxSecret)
++				assert.NotContains(t, err.Error(), osdKey)
++				assert.Contains(t, err.Error(), "can't decode key '*****'")
 +			} else {
-+				assert.NoError(t, err)
++				require.NoError(t, err)
++				assert.Contains(t, logBuf.String(), "can't decode key '*****'")
 +			}
-+			assert.Equal(t, tt.wantCipherSet, cipherSet)
++			logOutput := logBuf.String()
++			assert.NotContains(t, logOutput, lockboxSecret)
++			assert.NotContains(t, logOutput, osdKey)
++			// the log is still printed, masked rather than withheld
++			assert.Contains(t, logOutput, "--name osd.1 --add-key *****")
 +		})
 +	}
 +}
 ```
 
+**File**: `pkg/daemon/ceph/osd/volume.go` (modified, +19/-12)
+```diff
+@@ -408,9 +408,9 @@ func (a *OsdAgent) initializeBlockPVC(context *clusterd.Context, devices *Device
+ 				}
+ 
+ 				// Return failure
+-				return "", "", "", errors.Wrapf(err, "failed to run ceph-volume. %s. debug logs below:\n%s", op, cvLog)
++				return "", "", "", errors.Wrapf(err, "failed to run ceph-volume. %s. debug logs below:\n%s", redactCephVolumeOutput(op), cvLog)
+ 			}
+-			logger.Infof("%v", op)
++			logger.Infof("%v", redactCephVolumeOutput(op))
+ 			if !isEncrypted {
+ 				blockPath = deviceArg
+ 			} else {
+@@ -674,9 +674,9 @@ func (a *OsdAgent) initializeDevicesRawMode(context *clusterd.Context, devices *
+ 				}
+ 
+ 				// Return failure
+-				return nil, errors.Wrapf(err, "failed to run ceph-volume raw command. %s", op) // fail return here as validation provided by ceph-volume
++				return nil, errors.Wrapf(err, "failed to run ceph-volume raw command. %s", redactCephVolumeOutput(op)) // fail return here as validation provided by ceph-volume
+ 			}
+-			logger.Infof("%v", op)
++			logger.Infof("%v", redactCephVolumeOutput(op))
+ 			preparedDevices = append(preparedDevices, deviceArg)
+ 		} else {
+ 			logger.Infof("skipping device %q with osd %d already configured", deviceArg, device.Data)
+@@ -1362,7 +1362,8 @@ func readCVLogContent(cvLogFilePath string) string {
+ 		return ""
+ 	}
+ 
+-	return string(b)
++	// every caller prints the log, and it holds whatever secrets ceph-volume put on a command line
++	return redactCephVolumeOutput(string(b))
+ }
+ 
+ // GetCephVolumeRawOSDs lists OSDs prepared with raw mode.
+@@ -1625,19 +1626,25 @@ func GetCephVolumeRawOSDs(context *clusterd.Context, clusterInfo *client.Cluster
+ }
+ 
+ // the ceph-volume list and zap output reports the cephx lockbox secret of every encrypted OSD, both
+-// as a json tag map and as the raw lv_tags string, and none of it belongs in a pod log
++// as a json tag map and as the raw lv_tags string, and ceph-volume before v22 logs every command it
++// runs at INFO, among them the lvchange that sets that tag and the ceph-authtool that writes an OSD
++// keyring. None of it belongs in a pod log.
+ var (
+ 	lockboxSecretTagRegex = regexp.MustCompile(`("ceph\.cephx_lockbox_secret"\s*:\s*")[^"]*(")`)
+-	// a negated class matches a newline, so the end of the line has to terminate the secret
+-	// explicitly: in line-oriented output such as "lvm zap" a secret that ends a line would
+-	// otherwise consume everything up to the next comma or quote, taking the diagnostics with it
+-	lockboxSecretLVTagRegex = regexp.MustCompile(`(ceph\.cephx_lockbox_secret=)[^,"\n]*`)
++	// a negated class matches whitespace, so whitespace has to terminate the secret explicitly: a
++	// secret that ends a line of "lvm zap" output, or that a logged lvchange follows with its next
++	// --addtag, would otherwise consume everything up to the next comma or quote
++	lockboxSecretLVTagRegex = regexp.MustCompile(`(ceph\.cephx_lockbox_secret=)[^,"\s]*`)
++	// a cephx key wherever it appears: base64 of a key type, a creation time, a length and the
++	// secret, 40 characters for an AES key (type 1) and 60 for an AES-256 key (type 2)
++	cephxKeyRegex = regexp.MustCompile(`\bAQ[A-Za-z0-9+/]{36}==|\bAg[A-Za-z0-9+/]{57}=`)
+ )
+ 
+ func redactCephVolumeOutput(output string) string {
+ 	output = lockboxSecretTagRegex.ReplaceAllString(output, "${1}*****${2}")
++	output = lockboxSecretLVTagRegex.ReplaceAllString(output, "${1}*****")
+ 
+-	return lockboxSecretLVTagRegex.ReplaceAllString(output, "${1}*****")
++	return cephxKeyRegex.ReplaceAllString(output, "*****")
+ }
+ 
+ func callCephVolume(context *clusterd.Context, args ...string) (string, error) {
+@@ -1663,7 +1670,7 @@ func callCephVolume(context *clusterd.Context, args ...string) (string, error) {
+ 		cvLog := readCVLogContent(filepath.Join(cephVolumeTmpLogDir, "ceph-volume.log"))
+ 		logger.Errorf("%s", redactCephVolumeOutput(co))
+ 		if cvLog != "" {
+-			logger.Errorf("%s", redactCephVolumeOutput(cvLog))
++			logger.Errorf("%s", cvLog)
+ 		}
+ 
+ 		return "", errors.Wrapf(err, "failed ceph-volume call (see ceph-volume log above for more details)")
+```
+
+**File**: `pkg/daemon/ceph/osd/volume_test.go` (modified, +141/-0)
+```diff
+@@ -19,10 +19,13 @@ package osd
+ import (
+ 	"bytes"
+ 	"context"
++	"encoding/base64"
++	"encoding/binary"
+ 	"encoding/json"
+ 	"fmt"
+ 	"os"
+ 	"path"
++	"path/filepath"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -2159,6 +2162,65 @@ func TestRedactCephVolumeOutputKeepsFollowingLines(t *testing.T) {
+ 	assert.Equal(t, "ceph.cephx_lockbox_secret=*****\n--> Zapping successful for: <Raw Device: /dev/vdb>\n", redacted)
+ }
+ 
++// fakeCephxKey renders a key the way ceph-authtool --gen-print-key does: base64 of a little-endian
++// key type, an 8-byte creation time, a little-endian secret length, and the secret
++func fakeCephxKey(keyType, secretLen uint16, fill byte) string {
++	raw := binary.LittleEndian.AppendUint16(nil, keyType)
++	raw = append(raw, bytes.Repeat([]byte{fill}, 8)...)
++	raw = binary.LittleEndian.AppendUint16(raw, secretLen)
++	raw = append(raw, bytes.Repeat([]byte{fill}, int(secretLen))...)
++	return base64.StdEncoding.EncodeToString(raw)
++}
++
++// cephVolumeLogWithSecrets is what ceph-volume v20 writes to its log while preparing an encrypted
++// OSD: it logs every command it runs at INFO, so the lvchange that tags the block LV carries the
++// lockbox secret and the ceph-authtool that writes the OSD keyring carries the OSD's cephx key
++func cephVolumeLogWithSecrets(lockboxSecret, osdKey string) string {
++	return "[2026-11-12 17:48:14,050][ceph_volume.process][INFO  ] Running command: /sbin/lvchange --addtag ceph.osd_id=1 --addtag ceph.cephx_lockbox_secret=" + lockboxSecret + " --addtag ceph.encrypted=1 /dev/ceph-2bd5a361/osd-block-04a967e3\n" +
++		"[2026-11-12 17:48:25,431][ceph_volume.process][INFO  ] Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key " + osdKey + "\n"
++}
++
++func TestRedactCephVolumeOutputMasksCephxKeys(t *testing.T) {
++	tests := []struct {
++		name       string
++		key        string
++		wantPrefix string
++		wantLen    int
++	}{
++		{name: "aes", key: fakeCephxKey(1, 16, 0x5a), wantPrefix: "AQ", wantLen: 40},
++		{name: "aes-256", key: fakeCephxKey(2, 32, 0x5a), wantPrefix: "Ag", wantLen: 60},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			require.True(t, strings.HasPrefix(tc.key, tc.wantPrefix))
++			require.Len(t, tc.key, tc.wantLen)
++			output := "Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key " + tc.key + "\n" +
++				"[osd.1]\n\tkey = " + tc.key + "\n"
++
++			redacted := redactCephVolumeOutput(output)
++
++			assert.Equal(t, "Running command: /usr/bin/ceph-authtool /var/lib/ceph/osd/ceph-1/keyring --create-keyring --name osd.1 --add-key *****\n"+
++				"[osd.1]\n\tkey = *****\n", redacted)
++		})
++	}
++}
++
++func TestReadCVLogContentRedactsSecrets(t *testing.T) {
++	// every caller prints the log it reads
++	lockboxSecret := fakeCephxKey(2, 32, 0x11)
++	osdKey := fakeCephxKey(2, 32, 0x22)
++	logPath := filepath.Join(t.TempDir(), "ceph-volume.log")
++	require.NoError(t, os.WriteFile(logPath, []byte(cephVolumeLogWithSecrets(lockboxSecret, osdKey)), 0o600))
++
++	cvLog := readCVLogContent(logPath)
++
++	assert.NotContains(t, cvLog, lockboxSecret)
++	assert.NotContains(t, cvLog, osdKey)
++	// only the secrets are masked: the tags after the lockbox secret survive
++	assert.Contains(t, cvLog, "--addtag ceph.cephx_lockbox_secret=***** --addtag ceph.encrypted=1 /dev/ceph-2bd5a361/osd-block-04a967e3\n")
++	assert.Contains(t, cvLog, "--name osd.1 --add-key *****\n")
++}
++
+ func TestZapDeviceDoesNotLogLockboxSecret(t *testing.T) {
+ 	// "ceph-volume lvm zap" reports the logical volume's lv_tags, which for an encrypted OSD carry
+ 	// the dm-crypt lockbox secret. Both zap log lines are at WARNING and INFO, so they leak with no
+@@ -3137,3 +3199,82 @@ func TestInitializeDevicesLVMModeRedactsPrepareOutput(t *testing.T) {
+ 		}
+ 	}
+ }
++
++// cephVolumeOutputWithSecret stands for any secret reaching ceph-volume's terminal output, which it
++// echoes from a command that fails: ceph-authtool quotes the key it could not decode
++func cephVolumeOutputWithSecret(osdKey string) string {
++	return "--> Creating keyring file for osd.1\n stderr: can't decode key '" + osdKey + "'\n"
++}
++
++func TestPrepareOutputIsRedacted(t *testing.T) {
++	// the output of a prepare is logged, and wrapped into the error a failed prepare returns, which
++	// is recorded in the OSD status ConfigMap
++	osdKey := fakeCephxKey(2, 32, 0x55)
++	newAgent := func() *OsdAgent {
++		return &OsdAgent{
++			clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 20, Minor: 2, Extra: 0}},
++			nodeName:    "node1",
++			storeConfig: config.StoreConfig{StoreType: "bluestore"},
++		}
++	}
++	prepares := []struct {
++		name string
++		run  func(context *clusterd.Context) error
++	}{
++		{
++			name: "pvc",
++			run: func(context *clusterd.Context) error {
++				devices := &DeviceOsdMapping{Entries: map[string]*DeviceOsdIDEntry{
++					"data": {Data: -1, Config: DesiredDevice{Name: "/mnt/set1-data-0-rpf2k"}},
++				}}
++				_, _, _, e
+```
+
 #### Recent Merged Pull Requests:
-- **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
-- **PR #18897** (2026-12-01): doc: clarify that RBD QoS changes apply on pod restart (backport #18886) (@mergify[bot])
-- **PR #18896** (2026-12-01): mon: remove redundant deprecated serviceAccount in floating-mon template (backport #18879) (@mergify[bot])
-- **PR #18895** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18894** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18887** (2026-11-30): osd: truncate luks label to  47 characters for encryptd OSD (@sp98)
+- **PR #18921** (2026-12-04): docs: mark inert CR fields as not implemented (backport #18131) (@mergify[bot])
+- **PR #18919** (2026-12-04): osd: redact secrets from the ceph-volume log and output rook prints (backport #18785) (@mergify[bot])
+- **PR #18918** (2026-12-04): osd: redact secrets from the ceph-volume log and output rook prints (backport #18785) (@mergify[bot])
+- **PR #18917** (2026-12-03): monitoring: allow custom relabeling and a scrape class on ServiceMonitors (backport #18913) (@mergify[bot])
+- **PR #18915** (2026-12-03): helm: remove the dead csi.serviceMonitor setting (backport #18906) (@mergify[bot])
+- **PR #18913** (2026-12-03): monitoring: allow custom relabeling and a scrape class on ServiceMonitors (@jhoblitt)
 
 ---
 
@@ -2197,38 +2153,6 @@ test: add a leak guard to the integration suites
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in AGENTS.md
-
-**RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `7b52d9fc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b52d9fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
