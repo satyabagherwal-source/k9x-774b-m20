@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-6WFX",
-    "timestamp": "2026-12-02T22:56:56.253Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-73SV",
-    "timestamp": "2026-12-02T22:57:05.791Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-LIYM",
-    "timestamp": "2026-12-02T23:08:18.622Z",
-    "repository": "kamgurgul/cpu-info",
-    "learningId": "learn-github-kamgurgul-cpu-info",
-    "contentHash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-LPLY",
     "timestamp": "2026-12-02T23:08:27.238Z",
     "repository": "temporalio/temporal",
@@ -7490,6 +7445,51 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-0W9G",
+    "timestamp": "2026-12-04T07:59:48.820Z",
+    "repository": "Comfy-Org/RelayVSR",
+    "learningId": "learn-huggingface-comfy-org-relayvsr",
+    "contentHash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-0Y6I",
+    "timestamp": "2026-12-04T07:59:51.306Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-14EL",
+    "timestamp": "2026-12-04T07:59:59.373Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

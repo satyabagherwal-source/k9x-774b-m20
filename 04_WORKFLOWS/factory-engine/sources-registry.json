@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T07:17:54.288Z",
+    "lastChecked": "2026-12-04T08:00:00.544Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T07:17:54.288Z"
+    "lastVerified": "2026-12-04T08:00:00.544Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T07:50:15.478Z",
-    "lastVerified": "2026-12-04T07:50:15.478Z",
+    "lastChecked": "2026-12-04T08:00:02.927Z",
+    "lastVerified": "2026-12-04T08:00:02.928Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -866,9 +866,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-04T03:23:28.659Z",
+    "lastChecked": "2026-12-04T07:59:55.157Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-04T03:23:28.659Z"
+    "lastVerified": "2026-12-04T07:59:55.157Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3491,9 +3491,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-03T11:34:13.938Z",
+    "lastChecked": "2026-12-04T07:59:57.657Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-03T11:34:13.938Z"
+    "lastVerified": "2026-12-04T07:59:57.657Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -4903,14 +4903,14 @@
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T13:07:17.258Z",
-    "lastVerified": "2026-12-03T13:07:17.258Z",
+    "lastChecked": "2026-12-04T07:59:57.958Z",
+    "lastVerified": "2026-12-04T07:59:57.958Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "a8ddec2bb69782ebb92f88c01917a91a8706e42aa58efbd15272bfdb01a8a9ff",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5855,9 +5855,9 @@
   "gkd-kit-gkd": {
     "name": "gkd",
     "officialUrl": "https://github.com/gkd-kit/gkd",
-    "lastChecked": "2026-12-02T01:16:07.584Z",
+    "lastChecked": "2026-12-04T07:59:50.278Z",
     "revisionIdentifier": "301e7e0a",
-    "lastVerified": "2026-12-02T01:16:07.584Z"
+    "lastVerified": "2026-12-04T07:59:50.278Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -6229,14 +6229,14 @@
     "officialUrl": "https://github.com/yvgude/lean-ctx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T04:44:14.072Z",
-    "lastVerified": "2026-12-03T04:44:14.072Z",
+    "lastChecked": "2026-12-04T07:59:49.852Z",
+    "lastVerified": "2026-12-04T07:59:49.852Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13908,6 +13908,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cactus-compute-mirage",
     "contentHash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-relayvsr": {
+    "name": "Comfy-Org/RelayVSR",
+    "officialUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T07:59:47.959Z",
+    "lastVerified": "2026-12-04T07:59:47.959Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-relayvsr",
+    "contentHash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

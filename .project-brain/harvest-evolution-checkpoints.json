@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:50:19.204Z",
+  "last_updated": "2026-12-04T08:00:06.117Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -223,7 +223,7 @@
       "staged_for_review": 1
     },
     "hf-comfy-org-relayvsr-learnings.md": {
-      "processed_at": "2026-11-29T15:11:13.997Z",
+      "processed_at": "2026-12-04T08:00:04.235Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1018,9 +1018,9 @@
       "staged_for_review": 1
     },
     "aws-aws-cdk-learnings.md": {
-      "processed_at": "2026-12-03T13:07:54.769Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-04T08:00:04.837Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "infracost-infracost-learnings.md": {
       "processed_at": "2026-12-03T13:18:24.066Z",
@@ -1128,7 +1128,7 @@
       "staged_for_review": 1
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-03T04:44:32.879Z",
+      "processed_at": "2026-12-04T08:00:03.108Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7599,
+  "total_dossiers_evaluated": 7602,
   "total_canonical_promoted": 710,
-  "total_staged_for_review": 5734
+  "total_staged_for_review": 5736
 }

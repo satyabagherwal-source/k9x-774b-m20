@@ -16035,3 +16035,6 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e430bee8` | Multi-dimensional audit evidence | 2026-12-04T07:40:05.675Z |
 | `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-04T07:49:56.484Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `74fc1a7d` | Multi-dimensional audit evidence | 2026-12-04T07:50:11.708Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-04T07:59:48.826Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `694671fb` | Multi-dimensional audit evidence | 2026-12-04T07:59:51.312Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `8290ffe6` | Multi-dimensional audit evidence | 2026-12-04T07:59:59.379Z |

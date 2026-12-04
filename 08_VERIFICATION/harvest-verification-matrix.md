@@ -16002,3 +16002,6 @@
 | `CYCLE-20261204-BJC5` | `2026-12-04T07:40:05.669Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12194` | Yes (`eda73e4b...`) |
 | `CYCLE-20261204-O77J` | `2026-12-04T07:49:56.479Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`07f95a74...`) |
 | `CYCLE-20261204-OIYF` | `2026-12-04T07:50:11.703Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12195` | Yes (`c09085a3...`) |
+| `CYCLE-20261204-0W9G` | `2026-12-04T07:59:48.820Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`da78a9e3...`) |
+| `CYCLE-20261204-0Y6I` | `2026-12-04T07:59:51.306Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12196` | Yes (`de8494fe...`) |
+| `CYCLE-20261204-14EL` | `2026-12-04T07:59:59.373Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12197` | Yes (`b1de710a...`) |

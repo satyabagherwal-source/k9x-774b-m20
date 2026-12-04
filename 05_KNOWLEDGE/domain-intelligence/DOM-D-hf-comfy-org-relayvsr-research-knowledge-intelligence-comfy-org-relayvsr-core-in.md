@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Comfy-Org/RelayVSR",
   "source_version": "hf-comfy-org-relayvsr",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T15:11:02.430Z",
+  "timestamp": "2026-12-04T07:59:49.112Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-comfy-org-relayvsr",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR) (Revision: `hf-comfy-o`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T15:11:02.430Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T07:59:49.112Z`  
 > **Learning ID**: `learn-huggingface-comfy-org-relayvsr`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:11:01.509Z  
+> **Harvest Timestamp**: 2026-12-04T07:59:47.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: unconditional-image-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 459274 downloads | 270 likes
+- **Stars / Engagement**: 541948 downloads | 223 likes
 
 ---
 

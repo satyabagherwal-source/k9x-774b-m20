@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T07:50:16.566Z",
+  "updated_at": "2026-12-04T08:00:05.028Z",
   "stats": {
-    "total_discovered": 14167,
-    "approved_pending_harvest": 13463,
+    "total_discovered": 14168,
+    "approved_pending_harvest": 13464,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 13467,
-      "OFFICIAL_DOCUMENTATION": 406,
+      "OFFICIAL_DOCUMENTATION": 407,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -306776,6 +306776,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
         "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-86565CA2BDA1": {
+      "id": "SRC-86565CA2BDA1",
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html",
+      "title": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T08:00:05.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
       }
     }
   }

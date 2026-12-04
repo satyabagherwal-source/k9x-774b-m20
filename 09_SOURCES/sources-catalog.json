@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "dc647e9d",
+    "sourceVersion": "8290ffe6",
     "license": "Apache-2.0",
-    "contentHash": "a8ddec2bb69782ebb92f88c01917a91a8706e42aa58efbd15272bfdb01a8a9ff",
-    "lastHarvestedAt": "2026-12-03T13:07:17.884Z",
+    "contentHash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
+    "lastHarvestedAt": "2026-12-04T07:59:59.379Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "6be14ea4",
+    "sourceVersion": "694671fb",
     "license": "Apache-2.0",
-    "contentHash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
-    "lastHarvestedAt": "2026-12-03T04:44:14.862Z",
+    "contentHash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
+    "lastHarvestedAt": "2026-12-04T07:59:51.312Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -12365,8 +12365,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceVersion": "hf-comfy-org-relayvsr",
     "license": "Open-Source",
-    "contentHash": "c36603ea469ee0f7d29465ef0f85c4aeb6586e543d8ef6d6ce1271bd943b32b6",
-    "lastHarvestedAt": "2026-11-29T15:11:02.200Z",
+    "contentHash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
+    "lastHarvestedAt": "2026-12-04T07:59:48.826Z",
     "learningId": "learn-huggingface-comfy-org-relayvsr"
   },
   "hf-zyphra-zonos3-mini": {

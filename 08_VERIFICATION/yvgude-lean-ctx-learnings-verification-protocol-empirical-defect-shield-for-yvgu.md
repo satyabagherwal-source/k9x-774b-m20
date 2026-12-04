@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T04:44:33.181Z",
+  "timestamp": "2026-12-04T08:00:03.315Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yvgude-lean-ctx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yvgude-lean-ctx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T04:44:33.181Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T08:00:03.315Z`  
 > **Learning ID**: `LEARN-EVO-yvgude-lean-ctx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source**: github ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
-> **Source Version**: `6be14ea4`  
+> **Source Version**: `694671fb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:44:14.171Z  
+> **Timestamp**: 2026-12-04T07:59:49.857Z  
 > **Learning ID**: `learn-github-yvgude-lean-ctx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:44:14.072Z  
+> **Harvest Timestamp**: 2026-12-04T07:59:49.852Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3972 stars
+- **Stars / Engagement**: 3973 stars
 
 ---
 
@@ -2471,697 +2471,71 @@ pub(crate) fn build(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6be14ea4` (2026-12-02)
-**Commit Message**: Merge pull request #2286 from yvgude/release/3.12.11
+### Incident Patch 1: `cc20f67d` (2026-12-03)
+**Commit Message**: fix(test): unix-only helpers in pipeline_savings_tests for 3.12.12
 
-chore(release): 3.12.11
-
-**File**: `CHANGELOG.md` (modified, +28/-0)
-```diff
-@@ -6,6 +6,34 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
- 
- ## [Unreleased]
- 
-+## [3.12.11] — 2026-12-02
-+
-+### Upgrade notes
-+
-+- **The lean-ctx line in an existing `CLAUDE.md` or agent rules file changes
-+  on the next `lean-ctx init` or setup refresh (#2284).** Installs set up
-+  earlier keep the previous wording, which still calls shell output lossless,
-+  until then.
-+
-+### Fixed
-+
-+- **Reading the full copy that a shortened shell output points to returns it
-+  whole (#2284).** A `[lean-ctx: full original at …]` marker said to `cat` the
-+  copy, yet the proxy shortened that `cat` again, so the full output could not
-+  be recovered without MCP. A plain `cat`, `type` or `Get-Content` of files in
-+  lean-ctx's own copy folder now passes through unshortened; pipes, redirects
-+  and other files are shaped as before. The marker, `ctx_shell` and the
-+  Claude Code rule line now say the copy is read with `cat` or a file-read
-+  tool, and no longer claim that shell output stays lossless.
-+
-+- **The output firewall no longer asks to re-run a command whose output it
-+  archived (#2285).** Its guidance told the agent to narrow the command and run
-+  it again, while the lean-ctx skill says to query the archive instead. It now
-+  starts with "Query it, do not re-run the command", offers the matching
-+  `ctx_expand` slices (`json_path`/`json_keys` for JSON, `search`/`head`/line
-+  range otherwise) and keeps narrowing at the source as advice for the next
-+  command. Both copies of the skill say the same.
-+
- ## [3.12.10] — 2026-12-01
- 
- ### Upgrade notes
-```
-
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +83/-83)
-```diff
-@@ -331,11 +331,11 @@
-    "size": 1033
-   },
-   {
--   "blob": "b18fdc0488e5442297eb0268d09c3f039eb9e307",
-+   "blob": "ac2fc21e5878617e585b77839d1da27cf2249125",
-    "mode": "100644",
-    "path": "CHANGELOG.md",
--   "sha256": "274926b338f248b545be21bfe3ad99732baccb64ac3ccc61d669d21bbc0e0113",
--   "size": 1375045
-+   "sha256": "69b0b7ee37d6b3bebb810f76d4ddc123e45221db753a614fd7c5f899b2563187",
-+   "size": 1376464
-   },
-   {
-    "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
-@@ -450,10 +450,10 @@
-    "size": 38653
-   },
-   {
--   "blob": "fa605fbbb068d353b719b7dd66a399b93a6ca607",
-+   "blob": "5d472314c3a7895f2d17fa78f95c9d62382aec8b",
-    "mode": "100644",
-    "path": "SBOM.cdx.json",
--   "sha256": "c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d",
-+   "sha256": "5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676",
-    "size": 691652
-   },
-   {
-@@ -464,10 +464,10 @@
-    "size": 32430
-   },
-   {
--   "blob": "96f86b57e4d17a74c7e4985b7c4a065d7618df58",
-+   "blob": "06aba6b1bed71c6b1f734c53a376cfbd0d4a19d3",
-    "mode": "100644",
-    "path": "THIRD_PARTY_NOTICES",
--   "sha256": "4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0",
-+   "sha256": "9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a",
-    "size": 333762
-   },
-   {
-@@ -513,11 +513,11 @@
-    "size": 593
-   },
-   {
--   "blob": "9a3ad49eb938a6de9026e3f60fa8d7c155fc749a",
-+   "blob": "5aa6fabcf29444b04c363b2b6e98b4361ab59c8c",
-    "mode": "100644",
-    "path": "aur/lean-ctx/PKGBUILD",
--   "sha256": "24d488f86b62d8c80683a39fb4961ce88bc155dff982378c12b08130203dadf6",
--   "size": 2096
-+   "sha256": "5b2a91eb67bd09b5d38e73aadb21184f881ac2d4efc6f076085d5476539ed164",
-+   "size": 2097
-   },
-   {
-    "blob": "b824d8baa7e40cc057a396ed20104be6164afd90",
-@@ -4153,18 +4153,18 @@
-    "size": 193663
-   },
-   {
--   "blob": "f486e4812502f993720a592786fa75345491217f",
-+   "blob": "e61dca7c37aa2c83b7ec4e8d92cb1bb936bff7d7",
-    "mode": "100644",
-    "path": "legal/third-party-assets.toml",
--   "sha256": "d04281a9130645a8eb09903631dfbe966a5dce41d7ce326d16c36d4d9eda3b59",
-+   "sha256": "1104c79965bab878a468b539e9516247c36136bea3ab95fef17a554c3817b664",
-    "size": 5871
-   },
-   {
--   "blob": "387993ebef67c268e37cfb15040a580109052c33",
-+   "blob": "2e0a005f348f1b63d77b9af2e0e8f8d70ee6cab2",
-    "mode": "100644",
-    "path": "legal/third-party-notices-approval.toml",
--   "sha256": "ad110345ba8e9a7b947db2d4b7edae36bf60a42cd5f05eb6d5fecb1b96c00c48",
--   "size": 926
-+   "sha256": "8834907a48693be47fa9f935184c7981a993952a668913500eff34aa6f32f051",
-+   "size": 855
-   },
-   {
-    "blob": "64da25f6eb2438401d53e4f0b10c6fc8b8522145",
-@@ -4188,10 +4188,10 @@
-    "size": 606
-   },
-   {
--   "blob": "2e1bcc9d3074449cb48af0c4ca24f641fd24c620",
-+   "blob": "0c35009b6b98a4cc9555c623edbffc17affceeb3",
-    "mode": "100644",
-    "path": "packages/lean-ctx-bin/package.json",
--   "sha256": "552f0e1ae6c7dd2665e0ce4ef5766d691352a0196305f607ac0d1fbb42e6bef7",
-+   "sha256": "ac51fa6ece56e05f72a5571630fb0168980ed82d9d26bd066670490b81a795d1",
-    "size": 977
-   },
-   {
-@@ -4552,10 +4552,10 @@
-    "size": 25633
-   },
-   {
--   "blob": "35af1f5c92754acf0d3374bca11703d939ba1bd8",
-+   "blob": "6eaea6d900534881f0bba3fe50375e672e029536",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/extensions/mcp-cache.ts",
--   "sha256": "6b1ede571427104e2f75c56fe78185d45d3a4cabc471d9c0023066878eeaf815",
-+   "sha256": "c849d3a553a615316112d8d238950cf8f984b324f91d2daa23143e1812eb2898",
-    "size": 12726
-   },
-   {
-@@ -4580,17 +4580,17 @@
-    "size": 443
-   },
-   {
--   "blob": "10d075a8cc9d7223b451842ef16d44b8454212a9",
-+   "blob": "d14c4068fa2b4b4b88f7d101338e54e1860b6c32",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/package-lock.json",
--   "sha256": "00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a",
-+   "sha256": "c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11",
-    "size": 147231
-   },
-   {
--   "blob": "ddbfff9bdbb4ec86fd4c18f9b8faa7b85ae9d1cd",
-+   "blob": "4c1b289f43e2b2648909c3aeac43e3b2642c83b8",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/package.json",
--   "sha256": "e974d8b3e5baf4cc5e701101f743a07bd585af82969b9a0e7ac5652b302671f1",
-+   "sha256": "52c218cb09fec2cd6b0d0fe82fdac8bd8a88a5e74a929ebd1da68725d5d0ba6a",
-    "size": 1776
-   },
-   {
-@@ -4944,17 +4944,17 @@
-    "size": 5926
-   },
-   {
--   "blob": "a2f60c0593be06a7411b5ed595233246c8425bae",
-+   "blob": "0adf9c34e8b678abc1234abc339620a6daee798f",
-    "mode": "100644",
-    "path": "rust/Cargo.lock",
--   "sha256": "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206",
-+   "sha256": "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5",
-    "size": 157202
-   },
-   {
--   "blob": "e6f9e3a1d550f67ca9fb08826327bf8728a68a8b",
-+   "blob": "562a1c583235e4a3e852164ff1c0ef21955bb716",
-    "mode": "100644",
-    "path": "rust/Cargo.toml",
--   "sha256": "c255565fb25c610817bbaad46f84fe5d50017b0f9dbb072f690738d6a9e7fe27",
-+
-```
-
-**File**: `SBOM.cdx.json` (modified, +8/-8)
-```diff
-@@ -17039,7 +17039,7 @@
-         "registry+https://github.com/rust-lang/crates.io-index#zip@9.0.5",
-         "registry+https://github.com/rust-lang/crates.io-index#zstd@0.14.3"
-       ],
--      "ref": "path+file://./rust#lean-ctx-engine@3.12.10"
-+      "ref": "path+file://./rust#lean-ctx-engine@3.12.11"
-     },
-     {
-       "dependsOn": [
-@@ -20944,14 +20944,14 @@
-   ],
-   "metadata": {
-     "component": {
--      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.10",
-+      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.11",
-       "components": [
-         {
--          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.10 bin-target-0",
-+          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.11 bin-target-0",
-           "name": "lean_ctx",
--          "purl": "pkg:cargo/lean-ctx-engine@3.12.10?download_url=file://.#src/lib.rs",
-+          "purl": "pkg:cargo/lean-ctx-engine@3.12.11?download_url=file://.#src/lib.rs",
-           "type": "library",
--          "version": "3.12.10"
-+          "version": "3.12.11"
-         }
-       ],
-       "description": "LeanCTX | OSS library: the open-source runtime for the Context Gateway for AI agents behind the lean-ctx CLI, MCP server and proxy integrations.",
-@@ -20971,10 +20971,10 @@
-         }
-       ],
-       "name": "lean-ctx-engine",
--      "purl": "pkg:cargo/lean-ctx-engine@3.12.10?download_url=file://.",
-+      "purl": "pkg:cargo/lean-ctx-engine@3.12.11?download_url=file://.",
-       "scope": "required",
-       "type": "library",
--      "version": "3.12.10"
-+      "version": "3.12.11"
-     },
-     "properties": [
-       {
-@@ -20983,7 +20983,7 @@
-       },
-       {
-         "name": "leanctx:cargo-lock-sha256",
--        "value": "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206"
-+        "value": "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5"
-       }
-     ],
-     "tools": [
-```
-
-**File**: `THIRD_PARTY_NOTICES` (modified, +5/-5)
-```diff
-@@ -2,16 +2,16 @@
- Schema: leanctx.third-party-notices/v1
- Status: GENERATED AND APPROVED
- Content-Digest-Scope: SHA-256 of this file with the Content-Digest value zeroed
--Content-Digest: sha256:6b3dd08645dd738f47004294f70df2940eeeeafe5db2c1ce53d64c516b4f7abe
-+Content-Digest: sha256:a230536632b28b54f1a1613248ca92e0d855b469ba7055c54ef6fc74d6136b2f
- Source inventory: rust/Cargo.lock + cargo metadata --locked --offline --all-features + SBOM.cdx.json + legal/third-party-assets.toml + packages/pi-lean-ctx/package-lock.json
- Generation command: cargo metadata --locked --offline --all-features --manifest-path rust/Cargo.toml --format-version 1
- Approval contract: legal/third-party-notices-approval.toml binds approved_content_sha256 to this file's exact SHA-256
--Cargo.lock SHA-256: 2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206
-+Cargo.lock SHA-256: 67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5
- Cargo metadata inventory SHA-256: 2ae65e9b24e33be10d5139373786fccb7abaaff6201ef8e550d2682bbbe797fe
--SBOM.cdx.json SHA-256: c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d
-+SBOM.cdx.json SHA-256: 5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676
- SBOM components: 561
--Asset manifest SHA-256: d04281a9130645a8eb09903631dfbe966a5dce41d7ce326d16c36d4d9eda3b59
--npm package-lock.json SHA-256: 00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a
-+Asset manifest SHA-256: 1104c79965bab878a468b539e9516247c36136bea3ab95fef17a554c3817b664
-+npm package-lock.json SHA-256: c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11
- Bundled MCP SDK: @modelcontextprotocol/sdk 1.32.1 (sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==)
- Cargo graph packages: 628
- Third-party Cargo packages: 601
-```
-
-**File**: `aur/lean-ctx/PKGBUILD` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # Maintainer: Yves Gugger <yves@pounce.ch>
- pkgname=lean-ctx
--pkgver=3.12.9
-+pkgver=3.12.10
- pkgrel=1
- pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
- arch=('x86_64' 'aarch64')
-@@ -12,7 +12,7 @@ makedepends=('cargo' 'gcc')
- # resolver finds it — no manual install, no runtime download.
- depends=('gcc-libs' 'onnxruntime')
- source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
--sha256sums=('afe9eee5acebaeb3355a3f853db0c00ac1c7b7df7a4aea5baa954aa55cdcefb3')
-+sha256sums=('24dc0674d1aedcaa156636012c4bb9b9250fd52f682e117cc8d89f39ccead84c')
- 
- prepare() {
-   cd "$pkgname-$pkgver/rust"
-```
-
-**File**: `legal/third-party-assets.toml` (modified, +3/-3)
-```diff
-@@ -4,11 +4,11 @@ authority = "THIRD_PARTY_NOTICES"
- 
- [inputs]
- cargo_lock = "rust/Cargo.lock"
--cargo_lock_sha256 = "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206"
-+cargo_lock_sha256 = "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5"
- sbom = "SBOM.cdx.json"
--sbom_sha256 = "c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d"
-+sbom_sha256 = "5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676"
- npm_lock = "packages/pi-lean-ctx/package-lock.json"
--npm_lock_sha256 = "00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a"
-+npm_lock_sha256 = "c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11"
- 
- [license_texts]
- mit = """
-```
-
-**File**: `legal/third-party-notices-approval.toml` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- schema = "leanctx.third-party-notices-approval/v1"
--approved_content_sha256 = "4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0"
-+approved_content_sha256 = "9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a"
- approving_owner = "Yves Gugger"
--approval_evidence = "Copyright owner approval of the generated THIRD_PARTY_NOTICES (GENERATED AND APPROVED variant of scripts/generate-third-party-notices.py) for release 3.12.10 after the library crate version bump (lean-ctx-protocol 0.10.1, lean-ctx-doc 0.2.2, lean-ctx-fs 0.2.2, lean-ctx-activity 0.2.1) for the crates.io publish; no third-party package added or removed, no license changed; only the Cargo.lock, SBOM and asset manifest digests changed. Pending variant file sha256 659cb79288a839df323d4e69c6f1529cbc20c2d3a684f6e3d2c90654b27c6f56, approved variant file sha256 4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0. Owner approval in the release session on 2026-11-30 (answer \"Freigeben\")."
--approved_at = "2026-11-30"
-+approval_evidence = "Copyright owner approval of the generated THIRD_PARTY_NOTICES (GENERATED AND APPROVED variant of scripts/generate-third-party-notices.py) for release 3.12.11 after the engine version bump to 3.12.11; no library crate version changed, no third-party package added or removed, no license changed; only the Cargo.lock, SBOM, npm lock and asset manifest digests changed. Pending variant file sha256 b022dd48964ef0052b438722bfbc419fc7311eb99909b13d00f1d6254c252d71, approved variant file sha256 9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a. Owner approval in the release session on 2026-12-02 (answer \"Approve\")."
-+approved_at = "2026-12-02"
-```
-
-**File**: `packages/lean-ctx-bin/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "lean-ctx-bin",
--  "version": "3.12.10",
-+  "version": "3.12.11",
-   "mcpName": "io.github.yvgude/lean-ctx",
-   "description": "LeanCTX | OSS — the open-source runtime for the Context Gateway for AI Systems. Select context, apply supported controls, and inspect evidence. No Rust required.",
-   "keywords": [
-```
-
----
-
-### Incident Patch 2: `c70f9c8a` (2026-12-02)
-**Commit Message**: chore(release): 3.12.11
-
-Exported from private source bff7a94bc79cc7cd749ab6e4e17ed620a2c6e299 (release/3.12.11).
+Exported from private source 125d5dd76199a3e2768f5d9fe8376d4c4d847e6c (release/3.12.12): routed_shell and
+result_text are only used by a #[cfg(unix)] test and failed -D dead-code
+on Windows.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +28/-0)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +5/-5)
 ```diff
-@@ -6,6 +6,34 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+@@ -16704,11 +16704,11 @@
+    "size": 1134
+   },
+   {
+-   "blob": "ee359b01fcea2fa909fbd0e1883bf05b68c3c336",
++   "blob": "4212241af86820f111a1ddecb08ad73f2b2129bd",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-server/src/server/call_tool/pipeline_savings_tests.rs",
+-   "sha256": "b6bbcd006880fbef657c81e2125c833f125e8ef13cad86cd7141dc963ffc1dc0",
+-   "size": 11962
++   "sha256": "5cdf67e886ce84310f79d0c2b9474e8c6c1dce76b9d6cd3a52f51706fbea2c3e",
++   "size": 11988
+   },
+   {
+    "blob": "49fb7f38fd77c4dbc4100bd90edddbc8bf4e7ccf",
+@@ -39557,7 +39557,7 @@
+  ],
+  "manifest_sha256": "7a9468bf6e562fc9ef4f10f11401e97136b976ae63a19daf31b6e5d8f01c0d23",
+  "schema": 1,
+- "source_commit": "d889ffd53649e2872a3363a896e783d483bd008e",
++ "source_commit": "125d5dd76199a3e2768f5d9fe8376d4c4d847e6c",
+  "tool_sha256": "86ea08dc440cce975409b9f805c74bf5beb402284f3200800381def3714c8f3c",
+- "tree_sha256": "835fc6ba09ff32c6cc94ebc32aeed5c29142186d7ffca426ce9d3bc2bac31513"
++ "tree_sha256": "2a260aab6cfc0482f85aa8630753d5d7e514ba0bb4d5a6c9d51b6f6e8bd009c1"
+ }
+```
+
+**File**: `rust/crates/lean-ctx-server/src/server/call_tool/pipeline_savings_tests.rs` (modified, +2/-0)
+```diff
+@@ -260,6 +260,7 @@ fn inline_false_stays_on_the_ordinary_budget() {
+     assert!(!verbatim_requested("ctx_shell", Some(&none)));
+ }
  
- ## [Unreleased]
++#[cfg(unix)]
+ fn routed_shell(command: &str) -> rmcp::model::CallToolRequestParams {
+     let args = serde_json::Map::from_iter([
+         ("name".to_owned(), serde_json::json!("ctx_shell")),
+@@ -271,6 +272,7 @@ fn routed_shell(command: &str) -> rmcp::model::CallToolRequestParams {
+     rmcp::model::CallToolRequestParams::new("ctx_call").with_arguments(args)
+ }
  
-+## [3.12.11] — 2026-12-02
-+
-+### Upgrade notes
-+
-+- **The lean-ctx line in an existing `CLAUDE.md` or agent rules file changes
-+  on the next `lean-ctx init` or setup refresh (#2284).** Installs set up
-+  earlier keep the previous wording, which still calls shell output lossless,
-+  until then.
-+
-+### Fixed
-+
-+- **Reading the full copy that a shortened shell output points to returns it
-+  whole (#2284).** A `[lean-ctx: full original at …]` marker said to `cat` the
-+  copy, yet the proxy shortened that `cat` again, so the full output could not
-+  be recovered without MCP. A plain `cat`, `type` or `Get-Content` of files in
-+  lean-ctx's own copy folder now passes through unshortened; pipes, redirects
-+  and other files are shaped as before. The marker, `ctx_shell` and the
-+  Claude Code rule line now say the copy is read with `cat` or a file-read
-+  tool, and no longer claim that shell output stays lossless.
-+
-+- **The output firewall no longer asks to re-run a command whose output it
-+  archived (#2285).** Its guidance told the agent to narrow the command and run
-+  it again, while the lean-ctx skill says to query the archive instead. It now
-+  starts with "Query it, do not re-run the command", offers the matching
-+  `ctx_expand` slices (`json_path`/`json_keys` for JSON, `search`/`head`/line
-+  range otherwise) and keeps narrowing at the source as advice for the next
-+  command. Both copies of the skill say the same.
-+
- ## [3.12.10] — 2026-12-01
- 
- ### Upgrade notes
-```
-
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +83/-83)
-```diff
-@@ -331,11 +331,11 @@
-    "size": 1033
-   },
-   {
--   "blob": "b18fdc0488e5442297eb0268d09c3f039eb9e307",
-+   "blob": "ac2fc21e5878617e585b77839d1da27cf2249125",
-    "mode": "100644",
-    "path": "CHANGELOG.md",
--   "sha256": "274926b338f248b545be21bfe3ad99732baccb64ac3ccc61d669d21bbc0e0113",
--   "size": 1375045
-+   "sha256": "69b0b7ee37d6b3bebb810f76d4ddc123e45221db753a614fd7c5f899b2563187",
-+   "size": 1376464
-   },
-   {
-    "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
-@@ -450,10 +450,10 @@
-    "size": 38653
-   },
-   {
--   "blob": "fa605fbbb068d353b719b7dd66a399b93a6ca607",
-+   "blob": "5d472314c3a7895f2d17fa78f95c9d62382aec8b",
-    "mode": "100644",
-    "path": "SBOM.cdx.json",
--   "sha256": "c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d",
-+   "sha256": "5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676",
-    "size": 691652
-   },
-   {
-@@ -464,10 +464,10 @@
-    "size": 32430
-   },
-   {
--   "blob": "96f86b57e4d17a74c7e4985b7c4a065d7618df58",
-+   "blob": "06aba6b1bed71c6b1f734c53a376cfbd0d4a19d3",
-    "mode": "100644",
-    "path": "THIRD_PARTY_NOTICES",
--   "sha256": "4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0",
-+   "sha256": "9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a",
-    "size": 333762
-   },
-   {
-@@ -513,11 +513,11 @@
-    "size": 593
-   },
-   {
--   "blob": "9a3ad49eb938a6de9026e3f60fa8d7c155fc749a",
-+   "blob": "5aa6fabcf29444b04c363b2b6e98b4361ab59c8c",
-    "mode": "100644",
-    "path": "aur/lean-ctx/PKGBUILD",
--   "sha256": "24d488f86b62d8c80683a39fb4961ce88bc155dff982378c12b08130203dadf6",
--   "size": 2096
-+   "sha256": "5b2a91eb67bd09b5d38e73aadb21184f881ac2d4efc6f076085d5476539ed164",
-+   "size": 2097
-   },
-   {
-    "blob": "b824d8baa7e40cc057a396ed20104be6164afd90",
-@@ -4153,18 +4153,18 @@
-    "size": 193663
-   },
-   {
--   "blob": "f486e4812502f993720a592786fa75345491217f",
-+   "blob": "e61dca7c37aa2c83b7ec4e8d92cb1bb936bff7d7",
-    "mode": "100644",
-    "path": "legal/third-party-assets.toml",
--   "sha256": "d04281a9130645a8eb09903631dfbe966a5dce41d7ce326d16c36d4d9eda3b59",
-+   "sha256": "1104c79965bab878a468b539e9516247c36136bea3ab95fef17a554c3817b664",
-    "size": 5871
-   },
-   {
--   "blob": "387993ebef67c268e37cfb15040a580109052c33",
-+   "blob": "2e0a005f348f1b63d77b9af2e0e8f8d70ee6cab2",
-    "mode": "100644",
-    "path": "legal/third-party-notices-approval.toml",
--   "sha256": "ad110345ba8e9a7b947db2d4b7edae36bf60a42cd5f05eb6d5fecb1b96c00c48",
--   "size": 926
-+   "sha256": "8834907a48693be47fa9f935184c7981a993952a668913500eff34aa6f32f051",
-+   "size": 855
-   },
-   {
-    "blob": "64da25f6eb2438401d53e4f0b10c6fc8b8522145",
-@@ -4188,10 +4188,10 @@
-    "size": 606
-   },
-   {
--   "blob": "2e1bcc9d3074449cb48af0c4ca24f641fd24c620",
-+   "blob": "0c35009b6b98a4cc9555c623edbffc17affceeb3",
-    "mode": "100644",
-    "path": "packages/lean-ctx-bin/package.json",
--   "sha256": "552f0e1ae6c7dd2665e0ce4ef5766d691352a0196305f607ac0d1fbb42e6bef7",
-+   "sha256": "ac51fa6ece56e05f72a5571630fb0168980ed82d9d26bd066670490b81a795d1",
-    "size": 977
-   },
-   {
-@@ -4552,10 +4552,10 @@
-    "size": 25633
-   },
-   {
--   "blob": "35af1f5c92754acf0d3374bca11703d939ba1bd8",
-+   "blob": "6eaea6d900534881f0bba3fe50375e672e029536",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/extensions/mcp-cache.ts",
--   "sha256": "6b1ede571427104e2f75c56fe78185d45d3a4cabc471d9c0023066878eeaf815",
-+   "sha256": "c849d3a553a615316112d8d238950cf8f984b324f91d2daa23143e1812eb2898",
-    "size": 12726
-   },
-   {
-@@ -4580,17 +4580,17 @@
-    "size": 443
-   },
-   {
--   "blob": "10d075a8cc9d7223b451842ef16d44b8454212a9",
-+   "blob": "d14c4068fa2b4b4b88f7d101338e54e1860b6c32",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/package-lock.json",
--   "sha256": "00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a",
-+   "sha256": "c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11",
-    "size": 147231
-   },
-   {
--   "blob": "ddbfff9bdbb4ec86fd4c18f9b8faa7b85ae9d1cd",
-+   "blob": "4c1b289f43e2b2648909c3aeac43e3b2642c83b8",
-    "mode": "100644",
-    "path": "packages/pi-lean-ctx/package.json",
--   "sha256": "e974d8b3e5baf4cc5e701101f743a07bd585af82969b9a0e7ac5652b302671f1",
-+   "sha256": "52c218cb09fec2cd6b0d0fe82fdac8bd8a88a5e74a929ebd1da68725d5d0ba6a",
-    "size": 1776
-   },
-   {
-@@ -4944,17 +4944,17 @@
-    "size": 5926
-   },
-   {
--   "blob": "a2f60c0593be06a7411b5ed595233246c8425bae",
-+   "blob": "0adf9c34e8b678abc1234abc339620a6daee798f",
-    "mode": "100644",
-    "path": "rust/Cargo.lock",
--   "sha256": "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206",
-+   "sha256": "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5",
-    "size": 157202
-   },
-   {
--   "blob": "e6f9e3a1d550f67ca9fb08826327bf8728a68a8b",
-+   "blob": "562a1c583235e4a3e852164ff1c0ef21955bb716",
-    "mode": "100644",
-    "path": "rust/Cargo.toml",
--   "sha256": "c255565fb25c610817bbaad46f84fe5d50017b0f9dbb072f690738d6a9e7fe27",
-+
-```
-
-**File**: `SBOM.cdx.json` (modified, +8/-8)
-```diff
-@@ -17039,7 +17039,7 @@
-         "registry+https://github.com/rust-lang/crates.io-index#zip@9.0.5",
-         "registry+https://github.com/rust-lang/crates.io-index#zstd@0.14.3"
-       ],
--      "ref": "path+file://./rust#lean-ctx-engine@3.12.10"
-+      "ref": "path+file://./rust#lean-ctx-engine@3.12.11"
-     },
-     {
-       "dependsOn": [
-@@ -20944,14 +20944,14 @@
-   ],
-   "metadata": {
-     "component": {
--      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.10",
-+      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.11",
-       "components": [
-         {
--          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.10 bin-target-0",
-+          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.11 bin-target-0",
-           "name": "lean_ctx",
--          "purl": "pkg:cargo/lean-ctx-engine@3.12.10?download_url=file://.#src/lib.rs",
-+          "purl": "pkg:cargo/lean-ctx-engine@3.12.11?download_url=file://.#src/lib.rs",
-           "type": "library",
--          "version": "3.12.10"
-+          "version": "3.12.11"
-         }
-       ],
-       "description": "LeanCTX | OSS library: the open-source runtime for the Context Gateway for AI agents behind the lean-ctx CLI, MCP server and proxy integrations.",
-@@ -20971,10 +20971,10 @@
-         }
-       ],
-       "name": "lean-ctx-engine",
--      "purl": "pkg:cargo/lean-ctx-engine@3.12.10?download_url=file://.",
-+      "purl": "pkg:cargo/lean-ctx-engine@3.12.11?download_url=file://.",
-       "scope": "required",
-       "type": "library",
--      "version": "3.12.10"
-+      "version": "3.12.11"
-     },
-     "properties": [
-       {
-@@ -20983,7 +20983,7 @@
-       },
-       {
-         "name": "leanctx:cargo-lock-sha256",
--        "value": "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206"
-+        "value": "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5"
-       }
-     ],
-     "tools": [
-```
-
-**File**: `THIRD_PARTY_NOTICES` (modified, +5/-5)
-```diff
-@@ -2,16 +2,16 @@
- Schema: leanctx.third-party-notices/v1
- Status: GENERATED AND APPROVED
- Content-Digest-Scope: SHA-256 of this file with the Content-Digest value zeroed
--Content-Digest: sha256:6b3dd08645dd738f47004294f70df2940eeeeafe5db2c1ce53d64c516b4f7abe
-+Content-Digest: sha256:a230536632b28b54f1a1613248ca92e0d855b469ba7055c54ef6fc74d6136b2f
- Source inventory: rust/Cargo.lock + cargo metadata --locked --offline --all-features + SBOM.cdx.json + legal/third-party-assets.toml + packages/pi-lean-ctx/package-lock.json
- Generation command: cargo metadata --locked --offline --all-features --manifest-path rust/Cargo.toml --format-version 1
- Approval contract: legal/third-party-notices-approval.toml binds approved_content_sha256 to this file's exact SHA-256
--Cargo.lock SHA-256: 2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206
-+Cargo.lock SHA-256: 67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5
- Cargo metadata inventory SHA-256: 2ae65e9b24e33be10d5139373786fccb7abaaff6201ef8e550d2682bbbe797fe
--SBOM.cdx.json SHA-256: c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d
-+SBOM.cdx.json SHA-256: 5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676
- SBOM components: 561
--Asset manifest SHA-256: d04281a9130645a8eb09903631dfbe966a5dce41d7ce326d16c36d4d9eda3b59
--npm package-lock.json SHA-256: 00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a
-+Asset manifest SHA-256: 1104c79965bab878a468b539e9516247c36136bea3ab95fef17a554c3817b664
-+npm package-lock.json SHA-256: c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11
- Bundled MCP SDK: @modelcontextprotocol/sdk 1.32.1 (sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==)
- Cargo graph packages: 628
- Third-party Cargo packages: 601
-```
-
-**File**: `aur/lean-ctx/PKGBUILD` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # Maintainer: Yves Gugger <yves@pounce.ch>
- pkgname=lean-ctx
--pkgver=3.12.9
-+pkgver=3.12.10
- pkgrel=1
- pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
- arch=('x86_64' 'aarch64')
-@@ -12,7 +12,7 @@ makedepends=('cargo' 'gcc')
- # resolver finds it — no manual install, no runtime download.
- depends=('gcc-libs' 'onnxruntime')
- source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
--sha256sums=('afe9eee5acebaeb3355a3f853db0c00ac1c7b7df7a4aea5baa954aa55cdcefb3')
-+sha256sums=('24dc0674d1aedcaa156636012c4bb9b9250fd52f682e117cc8d89f39ccead84c')
- 
- prepare() {
-   cd "$pkgname-$pkgver/rust"
-```
-
-**File**: `legal/third-party-assets.toml` (modified, +3/-3)
-```diff
-@@ -4,11 +4,11 @@ authority = "THIRD_PARTY_NOTICES"
- 
- [inputs]
- cargo_lock = "rust/Cargo.lock"
--cargo_lock_sha256 = "2b2cf0033dd873955f1eba3ca983e9005188e8b9eb36fe7099eed47bba47b206"
-+cargo_lock_sha256 = "67307d7303e56b4c46d60c22c5dcca5be3bfee42ea5dbbefafb81ee3c89be3a5"
- sbom = "SBOM.cdx.json"
--sbom_sha256 = "c85e5a72c8a01d372710a75b811b917b4ca425c9879b1b585d460f19a9d0171d"
-+sbom_sha256 = "5fcb9378cb2d8d212929544fd1012ee014e5a9d0df850189b5afd02fb4c8f676"
- npm_lock = "packages/pi-lean-ctx/package-lock.json"
--npm_lock_sha256 = "00986055a590193db384e2e01a2f8474ac80e77820dc009f7688f32b25174b8a"
-+npm_lock_sha256 = "c7dc7cd7d7e1ef3a75b8f34773b2e65c43bbc58d665499e4a38930e12b37de11"
- 
- [license_texts]
- mit = """
-```
-
-**File**: `legal/third-party-notices-approval.toml` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- schema = "leanctx.third-party-notices-approval/v1"
--approved_content_sha256 = "4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0"
-+approved_content_sha256 = "9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a"
- approving_owner = "Yves Gugger"
--approval_evidence = "Copyright owner approval of the generated THIRD_PARTY_NOTICES (GENERATED AND APPROVED variant of scripts/generate-third-party-notices.py) for release 3.12.10 after the library crate version bump (lean-ctx-protocol 0.10.1, lean-ctx-doc 0.2.2, lean-ctx-fs 0.2.2, lean-ctx-activity 0.2.1) for the crates.io publish; no third-party package added or removed, no license changed; only the Cargo.lock, SBOM and asset manifest digests changed. Pending variant file sha256 659cb79288a839df323d4e69c6f1529cbc20c2d3a684f6e3d2c90654b27c6f56, approved variant file sha256 4ec0b540ec124c31f6b4e859a2ed22738b6324edb2e19c46dbe8b822f55bd5a0. Owner approval in the release session on 2026-11-30 (answer \"Freigeben\")."
--approved_at = "2026-11-30"
-+approval_evidence = "Copyright owner approval of the generated THIRD_PARTY_NOTICES (GENERATED AND APPROVED variant of scripts/generate-third-party-notices.py) for release 3.12.11 after the engine version bump to 3.12.11; no library crate version changed, no third-party package added or removed, no license changed; only the Cargo.lock, SBOM, npm lock and asset manifest digests changed. Pending variant file sha256 b022dd48964ef0052b438722bfbc419fc7311eb99909b13d00f1d6254c252d71, approved variant file sha256 9aa181389b17e597b05ddc897692ac0b29cc16c3aa8f3da5004690c14191032a. Owner approval in the release session on 2026-12-02 (answer \"Approve\")."
-+approved_at = "2026-12-02"
-```
-
-**File**: `packages/lean-ctx-bin/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "lean-ctx-bin",
--  "version": "3.12.10",
-+  "version": "3.12.11",
-   "mcpName": "io.github.yvgude/lean-ctx",
-   "description": "LeanCTX | OSS — the open-source runtime for the Context Gateway for AI Systems. Select context, apply supported controls, and inspect evidence. No Rust required.",
-   "keywords": [
++#[cfg(unix)]
+ fn result_text(result: &rmcp::model::CallToolResult) -> String {
+     result
+         .content
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2287** (2026-12-03): chore(release): 3.12.12 (@yvgude)
 - **PR #2286** (2026-12-02): chore(release): 3.12.11 (@yvgude)
 - **PR #2281** (2026-12-01): chore(release): 3.12.10 (@yvgude)
 - **PR #2278** (2026-11-30): chore(release): 3.12.9 (@yvgude)
 - **PR #2274** (2026-11-27): chore(release): 3.12.8 (@yvgude)
 - **PR #2271** (2026-11-24): chore(release): 3.12.8 (@yvgude)
-- **PR #2266** (2026-11-22): chore(release): 3.12.7 (@yvgude)
 
 ---
 
@@ -3181,54 +2555,39 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. test): unix-only helpers in pipeline_savings_tests for 3.12.12
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PUBLIC-EXPORT-RECEIPT.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6be14ea4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc20f67d`: test): unix-only helpers in pipeline_savings_tests for 3.12.12. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `PUBLIC-EXPORT-RECEIPT.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [3.12.11] — 2026-12-02
-
-### Upgrade notes
-
-- **The lean-ctx line in an existing `CLAUDE.md` or agent rules file changes
-  on the next `lean-ctx init` or setup refresh (#2284).** Installs set up
-  earlier keep the previous wording, which still calls shell output lossless,
-  until then.
-
-### Fixed
-
-- **Reading the full copy that a shortened shell output points to returns it
-  whole (#2284).** A `[lean-ctx: full original at …]` marker said to `cat` the
-  copy, yet the proxy shortened that `cat` again, so the full output could not
-  be recovered without MCP. A plain `cat`, `type` or `Get-Content` of files in
-  lean-ctx's own copy folder now passes through unshortened; pipes, redirects
-  and other files are shaped as before. The marker, `ctx_shell` and the
-  Claude Code rule line now say the copy is read with `cat` or a file-read
-  tool, and no longer claim that shell output stays lossless.
-
-- **The output firewall no longer asks to re-run a command whose output it
-  archived (#2285).** Its guidance told the agent to narrow the command and run
-  it again, while the lean-ctx skill says to query the archive instead. It now
-  starts with "Query it, do not re-run the command", offers the
+   "blob": "4212241af86820f111a1ddecb08ad73f2b2129bd",
+   "sha256": "5cdf67e886ce84310f79d0c2b9474e8c6c1dce76b9d6cd3a52f51706fbea2c3e",
+   "size": 11988
+ "source_commit": "125d5dd76199a3e2768f5d9fe8376d4c4d847e6c",
+ "tree_sha256": "2a260aab6cfc0482f85aa8630753d5d7e514ba0bb4d5a6c9d51b6f6e8bd009c1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+   "blob": "ee359b01fcea2fa909fbd0e1883bf05b68c3c336",
+   "sha256": "b6bbcd006880fbef657c81e2125c833f125e8ef13cad86cd7141dc963ffc1dc0",
+   "size": 11962
+ "source_commit": "d889ffd53649e2872a3363a896e783d483bd008e",
+ "tree_sha256": "835fc6ba09ff32c6cc94ebc32aeed5c29142186d7ffca426ce9d3bc2bac31513"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6be14ea4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc20f67d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

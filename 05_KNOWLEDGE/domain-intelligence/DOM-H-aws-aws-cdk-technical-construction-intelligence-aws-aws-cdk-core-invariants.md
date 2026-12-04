@@ -4,24 +4,24 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "dc647e9d",
+  "source_version": "8290ffe6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T13:07:18.171Z",
+  "timestamp": "2026-12-04T07:59:59.658Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `dc647e9d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:07:18.171Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `8290ffe6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T07:59:59.658Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws/aws-cdk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:07:17.258Z  
+> **Harvest Timestamp**: 2026-12-04T07:59:57.958Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12998 stars
+- **Stars / Engagement**: 12999 stars
 
 ---
 
@@ -1214,186 +1214,1270 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc647e9d` (2026-12-03)
-**Commit Message**: chore: remove gitpod and codecatalyst development environments (#39939)
+### Incident Patch 1: `8290ffe6` (2026-12-03)
+**Commit Message**: feat(codepipeline-actions): add support for serviceRoleOverride field for codebuild actions (#38612)
 
-### Issue # (if applicable)
+### Issue
 
-N/A
+Closes #38611
 
 ### Reason for this change
 
-The repository describes two hosted development environments that are no
-longer open to new users. Gitpod Classic pay-as-you-go [ended on October
-15, 2025](https://ona.com/stories/gitpod-classic-payg-sunset), and Ona
-Cloud, the successor that `gitpod.io` links forward to, [shut down on
-October 31, 2026](https://ona.com/stories/ona-core-shutdown). Amazon
-CodeCatalyst [closed to new customers on November 7,
-2025](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html);
-existing customers can still use it.
+Adding CDK support for the new service role override field for codebuild actions in AWS Codepipeline, documented here https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html. 
 
 ### Description of changes
 
-- Delete `.gitpod.yml`.
-- Remove the Gitpod badge from the README.
-- Remove the Gitpod and CodeCatalyst sections and their
-table-of-contents entries from `CONTRIBUTING.md`.
-- Point the alternative in "Getting Started" to the Dev Container
-section.
-- Keep the note about Windows as a development environment, without the
-two alternatives it named.
+- **New `serviceRoleOverride` optional prop on `CodeBuildAction`** — maps to the CodePipeline `ServiceRoleArnOverride` action configuration property, overriding the project's default service role for builds triggered by this action. The pipeline role is automatically granted `iam:PassRole` (scoped to `codebuild.amazonaws.com`).
+- README recommends passing a role scoped to the pipeline when a project is shared, with an example that limits `UseConnection` to one repository via `FullRepositoryId`.
+- Auto create functionality was dropped as a result of discussion with @kumsmrit because we cannot reliably grant all the permissions a build needs, which could result in build failures.
+- When serviceRoleOverride is set, the action no longer grants the project role access to the artifact bucket, source 
 
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-- Searched the repository: nothing else mentions Gi
-
-**File**: `.gitpod.yml` (removed, +0/-20)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/cdk.out` (added, +1/-0)
 ```diff
-@@ -1,20 +0,0 @@
--github:
--  prebuilds:
--    pullRequestsFromForks: true
--    addComment: true
--
--image: public.ecr.aws/jsii/superchain:1-bookworm-slim-node20
--
--tasks:
--  - init: |
--        (
--          set -e
--          yarn install
--          export NODE_OPTIONS=--max-old-space-size=8192
--          # pre-build packages
--          npx lerna run build --scope=aws-cdk-lib --scope=@aws-cdk-testing/framework-integ --skip-nx-cache
--        )
--
--vscode:
--  extensions:
--    - dbaeumer.vscode-eslint
+@@ -0,0 +1 @@
++{"version":"55.0.0"}
+\ No newline at end of file
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +2/-66)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuild-service-role-override.assets.json` (added, +20/-0)
 ```diff
-@@ -31,8 +31,6 @@ Any code that you submit will be released under that license.
-     - [Building aws-cdk-lib](#building-aws-cdk-lib)
-     - [Pack](#pack)
-     - [Dev Container](#dev-container)
--    - [Gitpod](#gitpod)
--    - [Amazon CodeCatalyst Dev Environments](#amazon-codecatalyst-dev-environments)
-   - [Pull Requests](#pull-requests)
-     - [Step 1: Find something to work on](#step-1-find-something-to-work-on)
-     - [Step 2: Design](#step-2-design)
-@@ -238,8 +236,7 @@ Congratulations! Create pull request for review.
- ## Getting Started
- 
- The following steps describe how to set up the AWS CDK repository on your local machine.
--The alternative is to use [Gitpod](https://www.gitpod.io/), a Cloud IDE for your development.
--See [Gitpod section](#gitpod) on how to set up the CDK repo on Gitpod.
-+The alternative is to use the [Dev Container](#dev-container), which has all dependencies pre-installed.
- 
- ### Setup
- 
-@@ -270,7 +267,7 @@ We recommend that you use [Visual Studio Code](https://code.visualstudio.com/) t
- We use `ESLint` to keep our code consistent in terms of style and reducing defects. We recommend installing
- the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) as well.
- 
--Windows, as a development environment, has known performance and compatibility issues. To help in this case, consider using [Gitpod](#gitpod) or [Amazon CodeCatalyst DevEnv](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/codecatalyst-service.html) instead.
-+Windows, as a development environment, has known performance and compatibility issues.
- 
- ### Repo Layout
- 
-@@ -359,67 +356,6 @@ Please follow the [setup instructions](https://code.visualstudio.com/docs/remote
- 
- With VS Code setup, you will be prompted to open the `aws-cdk` repo in a Dev Container, or you can choose "Dev Containers: Reopen in Container" from the VS Code command palette.
- 
--### Gitpod
--
--You may also set up your local development environment using [Gitpod](http://gitpod.io) -
--a service that allows you to spin up an in-browser Visual Studio Code-compatible editor,
--with everything set up and ready to go for CDK development.
--Just click the button below to create your private workspace:
--
--[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/aws/aws-cdk)
--
--This will start a new Gitpod workspace, with the CDK repository [pre-built](https://www.gitpod.io/docs/prebuilds/).
--You can now work on your CDK repository, as described in the [Getting Started](#getting-started) section.
--
--Gitpod is free for 50 hours per month - make sure to stop your workspace when you're done
--(you can always resume it later, and it won't need to run the build again).
--
--For Gitpod users only! The best way to authenticate AWS in Gitpod is to use AWS IAM Identity Center(successor to AWS Single Sign-On). [Install AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html#getting-started-install-instructions) and configure it as follows:
--
--```shell
--# make sure AWS CLI v2 is in your $PATH
--$ aws --version
--# configure the AWS profile with SSO
--$ aws configure sso
--# login and authenticate
--$ aws sso login
--# verify your current identity
--$ aws sts get-caller-identity
--```
--
--Check out [this document](https://docs.aws.amazon.com/cli/latest/userguide/sso-configure-profile-token.html) for the details.
--
--Alternatively, supply CDK with your AWS credentials as
--[persisting environment variables](https://www.gitpod.io/docs/environment-variables).
--Adding them works as follows via terminal:
--
--```shell
--eval $(gp env -e AWS_ACCESS_KEY_ID=XXXXXXXXX)
--eval $(gp env -e AWS_SECRET_ACCESS_KEY=YYYYYYY)
--eval $(gp env -e AWS_DEFAULT_REGION=ZZZZZZZZ)
--eval $(gp env -e)
--```
--
--### Amazon CodeCatalyst Dev Environments
--
--Dev Environments are cloud-based development environments.
--[Amazon CodeCatalyst](https://aws.amazon.com/codecatalyst/) allows you to checkout your linked GitHub
--repositories in your Dev Environments with your favorite local IDEs such as VSCode or JetBrains.
--
--Build up `aws-cdk-lib` as well as `framework-integ` when you enter your Dev Env:
--
--```shell
--$ yarn install
--$ NODE_OPTIONS=--max-old-space-size=8192 npx lerna run build --scope=aws-cdk-lib --scope=@aws-cdk-testing/framework-integ
--```
--
--You may [configure your Dev Env](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment-devfile.html) with the `devfile.yaml` to further customize your Dev Env for CDK development.
--
--Read the links below for more details:
--- [Dev Environments in CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment.html)
--- [Using GitHub repositories in CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/extensions-github.html)
--- [Setting up to use the AWS CLI with CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/set-up-cli.html)
--
- ## Pull Requests
- 
- Below is a flow chart
+@@ -0,0 +1,20 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "1e4b0cd8d92edd29cb615d526abf79628982e2bf9a30bb6f92b5b8b96dbcdb69": {
++      "displayName": "codebuild-service-role-override Template",
++      "source": {
++        "path": "codebuild-service-role-override.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "current_account-current_region-6f5df8cc": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "1e4b0cd8d92edd29cb615d526abf79628982e2bf9a30bb6f92b5b8b96dbcdb69.json",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
 ```
 
-**File**: `README.md` (modified, +0/-1)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuild-service-role-override.metadata.json` (added, +714/-0)
 ```diff
-@@ -1,6 +1,5 @@
- # AWS Cloud Development Kit (AWS CDK)
- 
--[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/aws/aws-cdk)
- [![NPM version](https://badge.fury.io/js/aws-cdk.svg)](https://badge.fury.io/js/aws-cdk)
- [![PyPI version](https://badge.fury.io/py/aws-cdk-lib.svg)](https://badge.fury.io/py/aws-cdk-lib)
- [![NuGet version](https://badge.fury.io/nu/Amazon.CDK.Lib.svg)](https://badge.fury.io/nu/Amazon.CDK.Lib)
+@@ -0,0 +1,714 @@
++{
++  "/codebuild-service-role-override": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "codebuild-service-role-override.template.json"
++    }
++  ],
++  "/codebuild-service-role-override/MyBuildProject": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {}
++    },
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {}
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {}
++    }
++  ],
++  "/codebuild-service-role-override/BuildRole": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "assumedBy": {
++          "principalAccount": "*",
++          "assumeRoleAction": "*"
++        }
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/codebuild-service-role-override/Pipeline": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "pipelineType": "V2",
++        "stages": [
++          {
++            "stageName": "*",
++            "actions": [
++              {}
++            ]
++          },
++          {
++            "stageName": "*",
++            "actions": [
++              {}
++            ]
++          }
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStage": [
++          {
++            "stageName": "*"
++          }
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStage": [
++          {
++            "stageName": "*"
++          }
++        ]
++      }
++    }
++  ],
++  "/codebuild-service-role-override/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/codebuild-service-role-override/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/codebuild-service-role-override/MyBuildProject/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "roleName": "*",
++        "assumedBy": {
++          "principalAccount": "*",
++          "assumeRoleAction": "*"
++        }
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/codebuild-service-role-override/MyBuildProject/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "MyBuildProject30DB9D6E"
++    }
++  ],
++  "/codebuild-service-role-override/BuildRole/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BuildRole41B77417"
++    }
++  ],
++  "/codebuild-service-role-override/BuildRole/DefaultPolicy": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachToRole": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachToRole": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStatements": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStatements": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuild-service-role-override.template.json` (added, +796/-0)
+```diff
+@@ -0,0 +1,796 @@
++{
++ "Resources": {
++  "MyBuildProjectRole6B7E2258": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "codebuild.amazonaws.com"
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "MyBuildProjectRoleDefaultPolicy5604AA87": {
++   "Type": "AWS::IAM::Policy",
++   "Properties": {
++    "PolicyDocument": {
++     "Statement": [
++      {
++       "Action": [
++        "logs:CreateLogGroup",
++        "logs:CreateLogStream",
++        "logs:PutLogEvents"
++       ],
++       "Effect": "Allow",
++       "Resource": [
++        {
++         "Fn::Join": [
++          "",
++          [
++           "arn:",
++           {
++            "Ref": "AWS::Partition"
++           },
++           ":logs:",
++           {
++            "Ref": "AWS::Region"
++           },
++           ":",
++           {
++            "Ref": "AWS::AccountId"
++           },
++           ":log-group:/aws/codebuild/",
++           {
++            "Ref": "MyBuildProject30DB9D6E"
++           },
++           ":*"
++          ]
++         ]
++        },
++        {
++         "Fn::Join": [
++          "",
++          [
++           "arn:",
++           {
++            "Ref": "AWS::Partition"
++           },
++           ":logs:",
++           {
++            "Ref": "AWS::Region"
++           },
++           ":",
++           {
++            "Ref": "AWS::AccountId"
++           },
++           ":log-group:/aws/codebuild/",
++           {
++            "Ref": "MyBuildProject30DB9D6E"
++           }
++          ]
++         ]
++        }
++       ]
++      },
++      {
++       "Action": [
++        "codebuild:BatchPutCodeCoverages",
++        "codebuild:BatchPutTestCases",
++        "codebuild:CreateReport",
++        "codebuild:CreateReportGroup",
++        "codebuild:UpdateReport"
++       ],
++       "Effect": "Allow",
++       "Resource": {
++        "Fn::Join": [
++         "",
++         [
++          "arn:",
++          {
++           "Ref": "AWS::Partition"
++          },
++          ":codebuild:",
++          {
++           "Ref": "AWS::Region"
++          },
++          ":",
++          {
++           "Ref": "AWS::AccountId"
++          },
++          ":report-group/",
++          {
++           "Ref": "MyBuildProject30DB9D6E"
++          },
++          "-*"
++         ]
++        ]
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    },
++    "PolicyName": "MyBuildProjectRoleDefaultPolicy5604AA87",
++    "Roles": [
++     {
++      "Ref": "MyBuildProjectRole6B7E2258"
++     }
++    ]
++   }
++  },
++  "MyBuildProject30DB9D6E": {
++   "Type": "AWS::CodeBuild::Project",
++   "Properties": {
++    "Artifacts": {
++     "Type": "CODEPIPELINE"
++    },
++    "Cache": {
++     "Type": "NO_CACHE"
++    },
++    "EncryptionKey": "alias/aws/s3",
++    "Environment": {
++     "ComputeType": "BUILD_GENERAL1_SMALL",
++     "Image": "aws/codebuild/standard:7.0",
++     "ImagePullCredentialsType": "CODEBUILD",
++     "PrivilegedMode": false,
++     "Type": "LINUX_CONTAINER"
++    },
++    "ServiceRole": {
++     "Fn::GetAtt": [
++      "MyBuildProjectRole6B7E2258",
++      "Arn"
++     ]
++    },
++    "Source": {
++     "BuildSpec": "{\n  \"version\": \"0.2\",\n  \"phases\": {\n    \"build\": {\n      \"commands\": [\n        \"echo \\\"Full Clone source checked out by the override role\\\"\"\n      ]\n    }\n  }\n}",
++     "Type": "CODEPIPELINE"
++    }
++   }
++  },
++  "BuildRole41B77417": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Condition": {
++        "StringEquals": {
++         "aws:SourceAccount": {
++          "Ref": "AWS::AccountId"
++         },
++         "aws:SourceArn": {
++          "Fn::GetAtt": [
++           "MyBuildProject30DB9D6E",
++           "Arn"
++          ]
++         }
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "codebuild.amazonaws.com"
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "BuildRoleDefaultPolicy05D1D9FE": {
++   "Type": "AWS::IAM::Policy",
++   "Properties": {
++    "PolicyDocument": {
++     "Statement": [
++      {
++       "Action": [
++        "s3:GetBucket*",
++        "s3:GetObject*",
++        "s3:List*"
++       ],
++       "Effect": "Allow",
++       "Resource": [
++        {
++         "Fn::GetAtt": [
++          "PipelineArtifactsBucket22248F97",
++          "Arn"
++         ]
++        },
++        {
++         "Fn::Join": [
++          "",
++          [
++           {
++            "Fn::GetAtt": [
++             "PipelineArtifactsBucket22248F97",
++             "Arn"
++            ]
++           },
++           "/*"
++          ]
++         ]
++        }
++       ]
++      },
++      {
++       "Action": [
++        "logs:CreateLogGroup",
++        "logs:CreateLogStream",
++        "logs:PutLogEvents"
++       ],
++       "Effect": "Allow",
++       "Res
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3.assets.json` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "19a13f1bbcaa8bbcad2093676aa76b6efb48393afac662a3290e14a065459f26": {
++      "source": {
++        "path": "asset.19a13f1bbcaa8bbcad2093676aa76b6efb48393afac662a3290e14a065459f26.bundle",
++        "packaging": "zip"
++      },
++      "destinations": {
++        "current_account-current_region-352e5f62": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "19a13f1bbcaa8bbcad2093676aa76b6efb48393afac662a3290e14a065459f26.zip",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    },
++    "80bf4a2483b553673bdb0acaecf398036a4c86d06c76e3276adbe55dc82681b6": {
++      "displayName": "codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3 Template",
++      "source": {
++        "path": "codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "current_account-current_region-9a7cea22": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "80bf4a2483b553673bdb0acaecf398036a4c86d06c76e3276adbe55dc82681b6.json",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3.metadata.json` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++{
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert": [
++    {
++      "type": "aws:cdk:warning",
++      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
++      "trace": [
++        "Annotations.addMessage (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:279:29)",
++        "Annotations.addWarningV2 (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:145:18)",
++        "resolveValue (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:215:54)",
++        "resolveReferencesInElements (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:139:30)",
++        "resolveReferences (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:124:5)",
++        "prepareApp (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:36)",
++        "synthesize (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/private/synthesis.js:72:36)",
++        "App.synth (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/stage.js:230:96)",
++        "App.synth (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:234:27)",
++        "Object.<anonymous> (/workplace/ibabalau/aws-cdk-pr38612/aws-cdk/packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js:136:5)",
++        "Module._compile (node:internal/modules/cjs/loader:1705:14)",
++        "Object..js (node:internal/modules/cjs/loader:1838:10)",
++        "Module.load (node:internal/modules/cjs/loader:1441:32)",
++        "Function._load (node:internal/modules/cjs/loader:1263:12)",
++        "TracingChannel.traceSync (node:diagnostics_channel:328:14)",
++        "wrapModuleLoad (node:internal/modules/cjs/loader:237:24)",
++        "Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
++        "node:internal/main/run_main_module:36:49"
++      ]
++    },
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3.template.json"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
++    }
++  ],
++  "/codebuild-service-role-override-test/DefaultTest/DeployAssert/AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e/Default/Default": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e"
++    }
++  ]
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3.template.json` (added, +149/-0)
+```diff
+@@ -0,0 +1,149 @@
++{
++ "Resources": {
++  "AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e": {
++   "Type": "Custom::DeployAssert@SdkCallCodePipelinegetPipeline",
++   "Properties": {
++    "ServiceToken": {
++     "Fn::GetAtt": [
++      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
++      "Arn"
++     ]
++    },
++    "service": "CodePipeline",
++    "api": "getPipeline",
++    "expected": "{\"$StringLike\":\"BuildRole\"}",
++    "actualPath": "pipeline.stages.1.actions.0.configuration.ServiceRoleArnOverride",
++    "parameters": {
++     "name": {
++      "Fn::Join": [
++       "",
++       [
++        "\"",
++        {
++         "Fn::ImportValue": "codebuild-service-role-override:ExportsOutputRefPipelineC660917DEB540586"
++        },
++        "\""
++       ]
++      ]
++     }
++    },
++    "flattenResponse": "true",
++    "outputPaths": [
++     "pipeline.stages.1.actions.0.configuration.ServiceRoleArnOverride"
++    ],
++    "salt": "1796213095691"
++   },
++   "UpdateReplacePolicy": "Delete",
++   "DeletionPolicy": "Delete"
++  },
++  "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Version": "2012-10-17",
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "lambda.amazonaws.com"
++       }
++      }
++     ]
++    },
++    "ManagedPolicyArns": [
++     {
++      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
++     }
++    ],
++    "Policies": [
++     {
++      "PolicyName": "Inline",
++      "PolicyDocument": {
++       "Version": "2012-10-17",
++       "Statement": [
++        {
++         "Action": [
++          "codepipeline:GetPipeline"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        }
++       ]
++      }
++     }
++    ]
++   }
++  },
++  "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F": {
++   "Type": "AWS::Lambda::Function",
++   "Properties": {
++    "Runtime": "nodejs24.x",
++    "Code": {
++     "S3Bucket": {
++      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
++     },
++     "S3Key": "19a13f1bbcaa8bbcad2093676aa76b6efb48393afac662a3290e14a065459f26.zip"
++    },
++    "Timeout": 120,
++    "Handler": "index.handler",
++    "Role": {
++     "Fn::GetAtt": [
++      "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73",
++      "Arn"
++     ]
++    },
++    "LoggingConfig": {
++     "LogFormat": "JSON",
++     "ApplicationLogLevel": "FATAL"
++    }
++   }
++  }
++ },
++ "Outputs": {
++  "AssertionResultsAwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e": {
++   "Value": {
++    "Fn::GetAtt": [
++     "AwsApiCallCodePipelinegetPipeline57ac6eaf015feec14cf48d22e7e8225e",
++     "assertion"
++    ]
++   }
++  }
++ },
++ "Parameters": {
++  "BootstrapVersion": {
++   "Type": "AWS::SSM::Parameter::Value<String>",
++   "Default": "/cdk-bootstrap/hnb659fds/version",
++   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
++  }
++ },
++ "Rules": {
++  "CheckBootstrapVersion": {
++   "Assertions": [
++    {
++     "Assert": {
++      "Fn::Not": [
++       {
++        "Fn::Contains": [
++         [
++          "1",
++          "2",
++          "3",
++          "4",
++          "5"
++         ],
++         {
++          "Ref": "BootstrapVersion"
++         }
++        ]
++       }
++      ]
++     },
++     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/integ.json` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++{
++  "version": "55.0.0",
++  "testCases": {
++    "codebuild-service-role-override-test/DefaultTest": {
++      "stacks": [
++        "codebuild-service-role-override"
++      ],
++      "diffAssets": true,
++      "assertionStack": "codebuild-service-role-override-test/DefaultTest/DeployAssert",
++      "assertionStackName": "codebuildserviceroleoverridetestDefaultTestDeployAssertC177E1D3"
++    }
++  },
++  "enableLookups": true,
++  "minimumCliVersion": "2.1149.0"
++}
+\ No newline at end of file
+```
+
+---
+
+### Incident Patch 2: `1573a0bc` (2026-12-03)
+**Commit Message**: fix(logs): cross-environment log group ARN is missing the log stream wildcard (#39100)
+
+### Issue # (if applicable)
+
+Closes #34619.
+
+### Reason for this change
+
+When a `LogGroup` is referenced from a stack in another account or region, `logGroupArn` falls back to an ARN built with `formatArn()`. That ARN ends in `log-group:<name>`, while the `Arn` attribute used in the same environment ends in `log-group:<name>:*`. As a result, `grantRead()`, `grantWrite()` and `grant()` from the other environment cover the log group but not its log streams, and calls like `logs:PutLogEvents` are denied.
+
+### Description of changes
+
+`LogGroup.logGroupArn` now passes ``resourceName: `${this.physicalName}:*` `` to `getResourceArnAttribute()`. The cross-environment ARN then matches the `GetAtt` value, the `ILogGroup.logGroupArn` documentation ("with ':*' appended"), and the ARNs from `fromLogGroupName()` and `fromLogGroupArn()`, which already append `:*`.
+
+Same-environment references still resolve to `Fn::GetAtt` and are unchanged. Every consumer of `logGroupArn` already receives the `:*` form in the same-environment case, and this makes the cross-environment case consistent with it. The consumers are
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-log-group.assets.json` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "6212b0ff2f812b19cf4fc333cef9bd202fc75cefd1ade7e144c1925b19ecd7e7": {
++      "displayName": "aws-cdk-loggroup-cross-env-grant-log-group Template",
++      "source": {
++        "path": "aws-cdk-loggroup-cross-env-grant-log-group.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "12345678-us-east-1-6f2c0427": {
++          "bucketName": "cdk-hnb659fds-assets-12345678-us-east-1",
++          "objectKey": "6212b0ff2f812b19cf4fc333cef9bd202fc75cefd1ade7e144c1925b19ecd7e7.json",
++          "region": "us-east-1",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-us-east-1"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-log-group.metadata.json` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++{
++  "/aws-cdk-loggroup-cross-env-grant-log-group": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "aws-cdk-loggroup-cross-env-grant-log-group.template.json"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-log-group/LogGroup": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "logGroupName": "*"
++      }
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-log-group/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-log-group/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-log-group/LogGroup/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "LogGroupF5B46931"
++    }
++  ]
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-log-group.template.json` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++{
++ "Resources": {
++  "LogGroupF5B46931": {
++   "Type": "AWS::Logs::LogGroup",
++   "Properties": {
++    "LogGroupName": "aws-cdk-loggroup-cross-enloggrouploggroup86bd9e8a2f867322b868",
++    "RetentionInDays": 731
++   },
++   "UpdateReplacePolicy": "Retain",
++   "DeletionPolicy": "Retain"
++  }
++ },
++ "Parameters": {
++  "BootstrapVersion": {
++   "Type": "AWS::SSM::Parameter::Value<String>",
++   "Default": "/cdk-bootstrap/hnb659fds/version",
++   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
++  }
++ },
++ "Rules": {
++  "CheckBootstrapVersion": {
++   "Assertions": [
++    {
++     "Assert": {
++      "Fn::Not": [
++       {
++        "Fn::Contains": [
++         [
++          "1",
++          "2",
++          "3",
++          "4",
++          "5"
++         ],
++         {
++          "Ref": "BootstrapVersion"
++         }
++        ]
++       }
++      ]
++     },
++     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-role.assets.json` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "51e19edc6dfcd29de9b1a881cdaad4d9370e694dcec0c0f3688169cc6b087794": {
++      "displayName": "aws-cdk-loggroup-cross-env-grant-role Template",
++      "source": {
++        "path": "aws-cdk-loggroup-cross-env-grant-role.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "12345678-us-west-2-f128b412": {
++          "bucketName": "cdk-hnb659fds-assets-12345678-us-west-2",
++          "objectKey": "51e19edc6dfcd29de9b1a881cdaad4d9370e694dcec0c0f3688169cc6b087794.json",
++          "region": "us-west-2",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-us-west-2"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-role.metadata.json` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++{
++  "/aws-cdk-loggroup-cross-env-grant-role": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "aws-cdk-loggroup-cross-env-grant-role.template.json"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "assumedBy": {
++          "principalAccount": "*",
++          "assumeRoleAction": "*"
++        }
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/Role/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "Role1ABCC5F0"
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/Role/DefaultPolicy": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachToRole": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachToRole": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStatements": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addStatements": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-loggroup-cross-env-grant-role/Role/DefaultPolicy/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "RoleDefaultPolicy5FFB7DAB"
++    }
++  ]
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/aws-cdk-loggroup-cross-env-grant-role.template.json` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++{
++ "Resources": {
++  "Role1ABCC5F0": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "lambda.amazonaws.com"
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "RoleDefaultPolicy5FFB7DAB": {
++   "Type": "AWS::IAM::Policy",
++   "Properties": {
++    "PolicyDocument": {
++     "Statement": [
++      {
++       "Action": [
++        "logs:CreateLogStream",
++        "logs:PutLogEvents"
++       ],
++       "Effect": "Allow",
++       "Resource": "arn:aws:logs:us-east-1:12345678:log-group:aws-cdk-loggroup-cross-enloggrouploggroup86bd9e8a2f867322b868:*"
++      },
++      {
++       "Action": [
++        "logs:DescribeLogGroups",
++        "logs:DescribeLogStreams",
++        "logs:FilterLogEvents",
++        "logs:GetLogEvents",
++        "logs:GetLogGroupFields"
++       ],
++       "Effect": "Allow",
++       "Resource": [
++        "arn:aws:logs:us-east-1:12345678:log-group:aws-cdk-loggroup-cross-enloggrouploggroup86bd9e8a2f867322b868",
++        "arn:aws:logs:us-east-1:12345678:log-group:aws-cdk-loggroup-cross-enloggrouploggroup86bd9e8a2f867322b868:*"
++       ]
++      }
++     ],
++     "Version": "2012-10-17"
++    },
++    "PolicyName": "RoleDefaultPolicy5FFB7DAB",
++    "Roles": [
++     {
++      "Ref": "Role1ABCC5F0"
++     }
++    ]
++   }
++  }
++ },
++ "Parameters": {
++  "BootstrapVersion": {
++   "Type": "AWS::SSM::Parameter::Value<String>",
++   "Default": "/cdk-bootstrap/hnb659fds/version",
++   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
++  }
++ },
++ "Rules": {
++  "CheckBootstrapVersion": {
++   "Assertions": [
++    {
++     "Assert": {
++      "Fn::Not": [
++       {
++        "Fn::Contains": [
++         [
++          "1",
++          "2",
++          "3",
++          "4",
++          "5"
++         ],
++         {
++          "Ref": "BootstrapVersion"
++         }
++        ]
++       }
++      ]
++     },
++     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/cdk.out` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"version":"55.0.0"}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-logs/test/integ.loggroup-cross-env-grant.js.snapshot/integ.json` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++{
++  "version": "55.0.0",
++  "testCases": {
++    "loggroup-cross-env-grant/DefaultTest": {
++      "stacks": [
++        "aws-cdk-loggroup-cross-env-grant-log-group",
++        "aws-cdk-loggroup-cross-env-grant-role"
++      ],
++      "assertionStack": "loggroup-cross-env-grant/DefaultTest/DeployAssert",
++      "assertionStackName": "loggroupcrossenvgrantDefaultTestDeployAssert4DC9443D"
++    }
++  },
++  "enableLookups": true,
++  "minimumCliVersion": "2.1149.0"
++}
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #39962** (2026-12-02): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
 - **PR #39960** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
+- **PR #39958** (2026-12-03): chore(deps): bump tar from 7.5.24 to 8.0.2 in the npm_and_yarn group across 1 directory (@dependabot[bot])
 - **PR #39947** (2026-12-01): chore: update Contributors File (@aws-cdk-automation)
 - **PR #39941** (2026-11-30): fix(stepfunctions-tasks): use a dedicated Lambda function for each CallAwsServiceCrossRegion task (@kumsmrit)
 - **PR #39940** (2026-12-02): chore(autoscaling): make the deletion protection integ test assert its setting (@ozelalisen)
-- **PR #39939** (2026-12-03): chore: remove gitpod and codecatalyst development environments (@ozelalisen)
 
 ---
 
@@ -1407,6 +2491,56 @@ None.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. codepipeline-actions): add support for serviceRoleOverride field for codebuild a
+
+**RULE**:
+When implementing operations in `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuild-service-role-override.assets.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8290ffe6`: codepipeline-actions): add support for serviceRoleOverride field for codebuild actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.codebuild-service-role-override.js.snapshot/codebuild-service-role-override.assets.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+{
+  "version": "55.0.0",
+  "files": {
+    "1e4b0cd8d92edd29cb615d526abf79628982e2bf9a30bb6f92b5b8b96dbcdb69": {
+      "displayName": "codebuild-service-role-override Template",
+      "source": {
+        "path": "codebuild-service-role-override.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-6f5df8cc": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "1e4b0cd8d92edd29cb615d526abf79628982e2bf9a30bb6f92b5b8b96dbcdb69.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8290ffe6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T07:50:11.718Z",
+  "last_updated": "2026-12-04T07:59:59.388Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "a8ddec2bb69782ebb92f88c01917a91a8706e42aa58efbd15272bfdb01a8a9ff",
-      "verified_at": "2026-12-03T13:07:17.892Z",
+      "content_hash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
+      "verified_at": "2026-12-04T07:59:59.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:07:17.892Z"
+      "last_updated": "2026-12-04T07:59:59.387Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
-      "verified_at": "2026-12-03T04:44:14.924Z",
+      "content_hash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
+      "verified_at": "2026-12-04T07:59:51.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:44:14.924Z"
+      "last_updated": "2026-12-04T07:59:51.320Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -18606,14 +18606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
-      "content_hash": "c36603ea469ee0f7d29465ef0f85c4aeb6586e543d8ef6d6ce1271bd943b32b6",
-      "verified_at": "2026-11-29T15:11:02.207Z",
+      "content_hash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
+      "verified_at": "2026-12-04T07:59:48.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T15:11:02.207Z"
+      "last_updated": "2026-12-04T07:59:48.835Z"
     },
     "Zyphra/ZONOS3-Mini": {
       "repository": "Zyphra/ZONOS3-Mini",
