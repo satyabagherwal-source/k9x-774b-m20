@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "6ddad44c",
+    "sourceVersion": "c47bc6cf",
     "license": "Apache-2.0",
-    "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
-    "lastHarvestedAt": "2026-12-03T06:04:18.763Z",
+    "contentHash": "a0f6c0dd89d7088b9a70857462ff6426d7e1053b50ebb4e2faa885516158371b",
+    "lastHarvestedAt": "2026-12-04T01:54:21.198Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "ba9d7ff9",
+    "sourceVersion": "de345a19",
     "license": "NOASSERTION",
-    "contentHash": "175c17e6d358097bfbc4c73bdfa08f26ed4a9d19e29bb5512fbd73e736138eb4",
-    "lastHarvestedAt": "2026-12-03T04:44:29.213Z",
+    "contentHash": "4caec4c8e320bcdec6e0b191750fe6a39c24358292ef59241805d4499aaa0aa7",
+    "lastHarvestedAt": "2026-12-04T01:54:26.833Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "647a3e093427d69a679d88378900b63779359ac2da1e0a1ecd3878a87beb92a2",
-    "lastHarvestedAt": "2026-11-29T05:02:29.537Z",
+    "contentHash": "f38d6c993900be53fc3d8f3462beff876cc139150e539445032bd376d991a891",
+    "lastHarvestedAt": "2026-12-04T01:54:11.544Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {

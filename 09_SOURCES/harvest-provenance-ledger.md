@@ -15938,3 +15938,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-04T01:38:10.525Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `01dac834` | Multi-dimensional audit evidence | 2026-12-04T01:38:19.631Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1c085398` | Multi-dimensional audit evidence | 2026-12-04T01:38:21.518Z |
+| `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-04T01:54:11.544Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `c47bc6cf` | Multi-dimensional audit evidence | 2026-12-04T01:54:21.198Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `de345a19` | Multi-dimensional audit evidence | 2026-12-04T01:54:26.833Z |

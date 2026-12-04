@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T01:38:29.546Z",
+  "last_updated": "2026-12-04T01:54:33.977Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -10812,8 +10812,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "c63070589b7b46d200a1d1e3dcf322c18f98ee03f194cccfa5ad8f757a4b76ea",
-      "created_at": "2026-12-03T04:44:29.729Z"
+      "content_hash": "32b2161c08270475bca850380ee31263fc631b721a72082614ac1d9b52c28597",
+      "created_at": "2026-12-04T01:54:27.552Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -22076,8 +22076,8 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-research-knowledge-intelligence-xiaomi-research-.md",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "content_hash": "072f27dbf6bade4808c23ccea7cb5754ae554a9af5b5ad71ba2c423a3349a4cb",
-      "created_at": "2026-11-29T05:02:29.871Z"
+      "content_hash": "6b0715e54e39339a840236fcbe5afa4ebb73b06c6768f718e0c6a1b7d30a26fe",
+      "created_at": "2026-12-04T01:54:11.922Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants",
@@ -22196,8 +22196,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-learnings-research-knowledge-intelligence-hf-xia.md",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
-      "content_hash": "ac2d386f7cbfe68f7b33f2804bf662245c97a4d6d41c712c850927b26d13eba8",
-      "created_at": "2026-11-29T05:02:48.750Z"
+      "content_hash": "eb63e1e8b92c611dc7e7db634cd1edbc4d9413680f7e68260c13215211cee882",
+      "created_at": "2026-12-04T01:54:31.363Z"
     },
     "DOM-D-F3C32546": {
       "record_id": "DOM-D-F3C32546",
@@ -29498,8 +29498,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "0f8701460aca72aaa3c64564e13dc749cb06fc97c4852204b1b90d30c4c3d7a9",
-      "created_at": "2026-12-02T07:45:30.940Z"
+      "content_hash": "41ee978172c3d502925bfad6ee51e69e8be58620c742b92513ef3ac1d599e8aa",
+      "created_at": "2026-12-04T01:54:33.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -37668,8 +37668,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-technical-construction-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "c87096dfe7ec18b4fa597825d376d99d5f5f732daf7eba4ce7b2fd88a6d28d73",
-      "created_at": "2026-11-23T23:18:21.369Z"
+      "content_hash": "1ec6edd31e2d142dc1ac52f466dc0a97c8cf831865a06a8ed74b1ed8b4f540cd",
+      "created_at": "2026-12-04T01:54:21.921Z"
     },
     "DOM-D-F66E1D4B": {
       "record_id": "DOM-D-F66E1D4B",
@@ -37728,8 +37728,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-learnings-technical-construction-intelligence-kgateway-dev.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "3c1d88b772110772fdeb991c04c82c026a074c078a445ce83853a54aa66f988a",
-      "created_at": "2026-11-23T23:18:29.853Z"
+      "content_hash": "c897e244083d6505265b8982d27379b29d3eaf24ff55be143dbeaec0f8c8093b",
+      "created_at": "2026-12-04T01:54:32.595Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants",

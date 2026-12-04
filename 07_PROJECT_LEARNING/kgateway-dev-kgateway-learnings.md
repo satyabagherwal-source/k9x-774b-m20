@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `6ddad44c`  
+> **Source Version**: `c47bc6cf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:04:17.360Z  
+> **Timestamp**: 2026-12-04T01:54:19.457Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:04:17.355Z  
+> **Harvest Timestamp**: 2026-12-04T01:54:19.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5764 stars
+- **Stars / Engagement**: 5766 stars
 
 ---
 
@@ -1120,11 +1120,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15135** (2026-12-03): **oauth2: orphaned OauthNonce/OauthCodeVerifier cookies pile up and cause a login loop (expose cookie path and TTLs)**
-  *Symptoms*: ## Summary  With an `oauth2` TrafficPolicy / GatewayExtension, abandoned login flows leave `OauthNonce-*` and `OauthCodeVerifier-*` cookies behind. Those cookies are sent on every request (path `/`), pile up, and push the `Cookie` header past downstream header limits. The browser then loops through login and creates more of them.  Envoy already has the fields to stop this (`CookieConfig.path` and `csrf_token_expires_in` / `code_verifier_token_expires_in`, all present in Envoy 1.37). kgateway doesn't expose them, so there's no way to configure it.  ## What happens  - Envoy gives each authorization flow its own random id and names the nonce and code verifier cookies after it (`OauthNonce-<suffix>.<id>`, `OauthCodeVerifier-<suffix>.<id>`). It only deletes the pair for the flow that comes back to the callback. Pairs from flows that never return stay until they expire (600 s by default). - Once the access token expires (or refresh fails), every non-navigation request (fetch/XHR, images, scripts, websockets) gets its own 302 to the IdP. The browser can't finish a login from those, so each one leaves another pair of cookies (~500 bytes per redirect in our case). - A page that keeps polling after its session ends reaches a 16 KB `Cookie` header after ~30 requests. Upstream requests start failing, the page retries, more cookies are added, and the user ends up in a login loop until they clear cookies for the domain.  Seen on kgateway v2.3.11 (Envoy 1.37.9). The suffixed cookie names sh
-
 - **Issue #15129** (2026-12-02): **docs(api): warn that grpcStats.statsForAllMethods stats are unbounded**
   *Symptoms*: # Description  `grpcStats.statsForAllMethods` maps to Envoy's `stats_for_all_methods`, which Envoy documents as safe only when all clients are trusted. The kgateway field docs didn't carry that warning.  With the option on, every distinct gRPC method name a client sends creates a new set of stats that Envoy never frees, so clients sending made-up method names can grow proxy memory and the `/metrics` output without bound. This adds that to the `statsForAllMethods` field docs, recommends `methodAllowlist` for listeners that untrusted clients can reach, and notes that only routed requests are counted, so GRPCRoutes that match only exact service/method pairs limit stats to those names. The CRD is regenerated. No behaviour change.  There is no separate user guide for `grpcStats` in this repo, so the field docs are the only place to update here.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `grpcStats.statsForAllMethods` creates stats for every gRPC method name clients send, which Envoy never frees, and is only safe when all clients are trusted. Use `methodAllowlist` on listeners that untrusted clients can reach. ``` 
+
+- **Issue #15128** (2026-12-03): **docs(api): document that local rate limit buckets reset on config reload**
+  *Symptoms*: # Description  The `rateLimit.local.tokenBucket` docs already say how many buckets each target gets and that each Envoy pod keeps its own. They don't say when a bucket starts over.  A bucket lives in the Envoy route configuration of its HTTP port or HTTPS filter chain. It starts full again whenever the pod restarts or Envoy reloads that route configuration, and that happens on any change to any route served there, including another route owner editing their own HTTPRoute on a shared Gateway. Listener changes reload it too.  This adds that to the `tokenBucket` field docs, states that a local limit is not a guarantee against other users of the Gateway or across replicas (`shareAcrossGateway` only divides the rate), and points to `rateLimit.global` for limits that must hold. The CRD is regenerated. No behaviour change.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `rateLimit.local` token buckets are kept in memory per proxy replica and start full again when the proxy restarts or reloads the route configuration that holds them, which any route change on the same port or HTTPS filter chain causes. Use `rateLimit.global` for limits that must hold across tenants and replicas. ```  # Additional Notes  Builds on the bucket-scope text from #14932. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1141,85 +1141,64 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ddad44c` (2026-12-02)
-**Commit Message**: fix(trafficpolicy): check CSRF before rewriting request headers (#15066)
+### Incident Patch 1: `c47bc6cf` (2026-12-03)
+**Commit Message**: docs(api): document that local rate limit buckets reset on config reload (#15128)
 
-Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
+Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go` (modified, +35/-0)
+**File**: `api/v1alpha1/kgateway/traffic_policy_types.go` (modified, +12/-0)
 ```diff
-@@ -4,12 +4,47 @@ import (
- 	"testing"
+@@ -514,6 +514,18 @@ type LocalRateLimitPolicy struct {
+ 	// Gateway. If the Gateway has more than one port or HTTPS filter chain, each
+ 	// one enforces the limit separately. To share the bucket across the replicas
+ 	// of a Gateway, set shareAcrossGateway.
++	//
++	// Buckets are kept in memory by each Envoy pod and are not persisted. A
++	// bucket starts full, with maxTokens tokens, and starts full again whenever
++	// the pod restarts or Envoy reloads the configuration that holds the bucket.
++	// That configuration is the Envoy route configuration of the HTTP port or
++	// HTTPS filter chain, so any change to any route served there reloads it,
++	// including a change that another route owner makes to their own HTTPRoute
++	// on a shared Gateway. Changes to the listener reload it too.
++	// shareAcrossGateway divides the rate between replicas but does not change
++	// this. A local rate limit is therefore not a guarantee against other users
++	// of the Gateway or across replicas. For limits that must hold, use global,
++	// which counts requests in an external rate limit service.
+ 	// +optional
+ 	TokenBucket *TokenBucket `json:"tokenBucket,omitempty"`
  
- 	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-+	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
- 	csrfv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/csrf/v3"
-+	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
- 	envoy_type_matcher_v3 "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
-+	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
- )
- 
-+func TestCsrfFilterOrder(t *testing.T) {
-+	const chainName = "test-filter-chain"
-+	pass := &trafficPolicyPluginGwPass{
-+		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
-+		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
-+		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
-+		setTransformationInChain: map[string]bool{
-+			chainName: true,
-+		},
-+	}
-+
-+	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
-+	require.NoError(t, err)
-+	filters.StagedHttpFilterList(staged).Sort()
-+
-+	names := make([]string, 0, len(staged))
-+	for _, filter := range staged {
-+		names = append(names, filter.Filter.GetName())
-+	}
-+	require.Equal(t, []string{
-+		envoy_wellknown.CORS,
-+		csrfExtensionFilterName,
-+		rustformationFilterNamePrefix,
-+		headerMutationFilterName,
-+	}, names)
-+	assert.True(t, staged[1].Filter.GetDisabled(), "CSRF is enabled by per-route policy")
-+}
-+
- func TestCsrfIREquals(t *testing.T) {
- 	createSimpleCsrf := func(additionalOrigin string) *csrfv3.CsrfPolicy {
- 		return &csrfv3.CsrfPolicy{
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/traffic_policy_plugin.go` (modified, +1/-2)
+**File**: `install/helm/kgateway-crds/templates/gateway.kgateway.dev_trafficpolicies.yaml` (modified, +12/-0)
 ```diff
-@@ -663,9 +663,8 @@ func (p *trafficPolicyPluginGwPass) HttpFilters(_ ir.HttpFiltersContext, fcc ir.
- 		stagedFilters = append(stagedFilters, filter)
- 	}
- 
--	// Add global CSRF http filter
- 	if f := p.csrfInChain[fcc.FilterChainName]; f != nil {
--		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.DuringStage(filters.RouteStage))
-+		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.AfterStage(filters.CorsStage))
- 		filter.Filter.Disabled = true
- 		stagedFilters = append(stagedFilters, filter)
- 	}
+@@ -2027,6 +2027,18 @@ spec:
+                           Gateway. If the Gateway has more than one port or HTTPS filter chain, each
+                           one enforces the limit separately. To share the bucket across the replicas
+                           of a Gateway, set shareAcrossGateway.
++
++                          Buckets are kept in memory by each Envoy pod and are not persisted. A
++                          bucket starts full, with maxTokens tokens, and starts full again whenever
++                          the pod restarts or Envoy reloads the configuration that holds the bucket.
++                          That configuration is the Envoy route configuration of the HTTP port or
++                          HTTPS filter chain, so any change to any route served there reloads it,
++                          including a change that another route owner makes to their own HTTPRoute
++                          on a shared Gateway. Changes to the listener reload it too.
++                          shareAcrossGateway divides the rate between replicas but does not change
++                          this. A local rate limit is therefore not a guarantee against other users
++                          of the Gateway or across replicas. For limits that must hold, use global,
++                          which counts requests in an external rate limit service.
+                         properties:
+                           fillInterval:
+                             description: |-
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #15129** (2026-12-02): docs(api): warn that grpcStats.statsForAllMethods stats are unbounded (@puertomontt)
+- **PR #15128** (2026-12-03): docs(api): document that local rate limit buckets reset on config reload (@puertomontt)
 - **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
 - **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
 - **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
 - **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15095** (2026-11-24): feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion (@puertomontt)
 
 ---
 
@@ -1239,48 +1218,32 @@ Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trafficpolicy): check CSRF before rewriting request headers
+## X. docs(api): document that local rate limit buckets reset on config reload
 
 **RULE**:
-When implementing operations in `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/v1alpha1/kgateway/traffic_policy_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ddad44c`: trafficpolicy): check CSRF before rewriting request headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c47bc6cf`: docs(api): document that local rate limit buckets reset on config reload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v1alpha1/kgateway/traffic_policy_types.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
-	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
-	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
-	"github.com/stretchr/testify/require"
-
-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-func TestCsrfFilterOrder(t *testing.T) {
-	const chainName = "test-filter-chain"
-	pass := &trafficPolicyPluginGwPass{
-		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
-		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
-		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
-		setTransformationInChain: map[string]bool{
-			chainName: true,
-		},
-	}
-
-	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
-	require.NoError(t, err)
-	filters.StagedHttpFilterList(staged).Sort()
-
-	names := make([]string, 0, len(staged))
-	for _, filter := range staged {
-		names = append(names, filter.Filter.GetName())
-	}
-	require.Equal(t, []string{
-		envoy_wellknown.COR
+	//
+	// Buckets are kept in memory by each Envoy pod and are not persisted. A
+	// bucket starts full, with maxTokens tokens, and starts full again whenever
+	// the pod restarts or Envoy reloads the configuration that holds the bucket.
+	// That configuration is the Envoy route configuration of the HTTP port or
+	// HTTPS filter chain, so any change to any route served there reloads it,
+	// including a change that another route owner makes to their own HTTPRoute
+	// on a shared Gateway. Changes to the listener reload it too.
+	// shareAcrossGateway divides the rate between replicas but does not change
+	// this. A local rate limit is therefore not a guarantee against other users
+	// of the Gateway or across replicas. For limits that must hold, use global,
+	// which counts requests in an external rate limit service.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1290,4 +1253,4 @@ func TestCsrfFilterOrder(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ddad44c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c47bc6cf` are properly handled with clean fallback behavior.

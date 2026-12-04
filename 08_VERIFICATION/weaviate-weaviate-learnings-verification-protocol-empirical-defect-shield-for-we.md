@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T07:45:30.562Z",
+  "timestamp": "2026-12-04T01:54:33.486Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T07:45:30.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T01:54:33.486Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `8220b05c`  
+> **Source Version**: `de345a19`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T07:45:24.935Z  
+> **Timestamp**: 2026-12-04T01:54:25.136Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:45:24.929Z  
+> **Harvest Timestamp**: 2026-12-04T01:54:25.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16976 stars
+- **Stars / Engagement**: 16982 stars
 
 ---
 
@@ -1759,698 +1759,301 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4250042e` (2026-11-30)
-**Commit Message**: fix(db): GetIndex waits on the caller's context, never inside the apply loop
+### Incident Patch 1: `8edbf087` (2026-12-02)
+**Commit Message**: Read a shard whose idle unload panicked after the shut mark as shut
 
-GetIndex waited for a missing class version on context.Background(), so
-callers could not cancel it. A wait from inside the RAFT apply loop
-blocked the loop for up to RAFT_CONSISTENCY_WAIT_TIMEOUT (10s): the
-version it waits for is applied only after that apply returns.
-
-GetIndex now takes a ctx and waits on it. SchemaManager.apply passes a
-ctx marked with types.WithinApply, and a version wait on a marked ctx
-fails at once with ErrWaitWithinApply. It is logged and counted under the
-within_apply outcome of the wait metric.
-
-**File**: `adapters/handlers/rest/handlers_debug.go` (modified, +7/-7)
+**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +10/-0)
 ```diff
-@@ -92,7 +92,7 @@ func setupDebugHandlers(appState *state.State) {
- 
- 	http.HandleFunc("/debug/index/rebuild/vector", newRebuildVectorIndexHandler(logger, appState.DB.AsyncIndexingEnabled,
- 		func(name schema.ClassName) debugVectorIndexResetter {
--			idx := appState.DB.GetIndex(name)
-+			idx := appState.DB.GetIndex(context.Background(), name)
- 			if idx == nil {
- 				return nil
- 			}
-@@ -119,7 +119,7 @@ func setupDebugHandlers(appState *state.State) {
- 			return
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -164,7 +164,7 @@ func setupDebugHandlers(appState *state.State) {
- 			return
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -202,7 +202,7 @@ func setupDebugHandlers(appState *state.State) {
- 	// curl -X POST "localhost:6060/debug/index/reassign/vector?collection=Foo&shard=abc123&vector=default"
- 	// Omit shard to enqueue all local shards of the collection.
- 	http.HandleFunc("/debug/index/reassign/vector", newHFreshReassignHandler(logger, func(name schema.ClassName) hfreshReassignIndex {
--		idx := appState.DB.GetIndex(name)
-+		idx := appState.DB.GetIndex(context.Background(), name)
- 		if idx == nil {
- 			return nil
- 		}
-@@ -224,7 +224,7 @@ func setupDebugHandlers(appState *state.State) {
- 			targetVector = parts[3]
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -438,7 +438,7 @@ func setupDebugHandlers(appState *state.State) {
- 		}
- 
- 		className := schema.ClassName(colName)
--		idx := appState.DB.GetIndex(className)
-+		idx := appState.DB.GetIndex(r.Context(), className)
- 
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found or not ready")
-@@ -695,7 +695,7 @@ func setupDebugHandlers(appState *state.State) {
- 		switch r.Method {
- 		case http.MethodPost:
- 			// Resolve bucket
--			idx := appState.DB.GetIndex(schema.ClassName(colName))
-+			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 			if idx == nil {
- 				writeJSON(w, http.StatusNotFound, map[string]any{"error": "collection not found"})
- 				return
-```
-
-**File**: `adapters/repos/db/backup.go` (modified, +3/-3)
-```diff
-@@ -98,7 +98,7 @@ func (db *DB) Backupable(ctx context.Context, classes []string) error {
- 	var errs []error
- 	for _, c := range classes {
- 		className := schema.ClassName(c)
--		idx := db.GetIndex(className)
-+		idx := db.GetIndex(ctx, className)
- 		if idx == nil || idx.Config.ClassName != className {
- 			// No node/class prefix here: the message already names the
- 			// class, and the integration test casing-permutation case
-@@ -155,7 +155,7 @@ func (db *DB) BackupDescriptors(ctx context.Context, bakid string, classes []str
- 			}
- 			desc := backup.ClassDescriptor{Name: c, BackupID: bakid}
- 			func() {
--				idx := db.GetIndex(schema.ClassName(c))
-+				idx := db.GetIndex(ctx, schema.ClassName(c))
- 				if idx == nil {
- 					desc.Error = fmt.Errorf("class %v doesn't exist any more", c)
- 					return
-@@ -208,7 +208,7 @@ func (db *DB) ReleaseBackup(ctx context.Context, bakID, class string) (err error
- 		l.Debug("finish")
- 	}()
- 
--	idx := db.GetIndex(schema.ClassName(class))
-+	idx := db.GetIndex(ctx, schema.ClassName(class))
- 	if idx != nil {
- 		return idx.ReleaseBackup(ctx, bakID)
+@@ -228,6 +228,15 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
+ 		compression = compressionBeforeTeardown(shard)
  	}
-```
-
-**File**: `adapters/repos/db/backup_integration_test.go` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ func TestBackup_DBLevel(t *testing.T) {
- 		shards, err := db.schemaReader.Shards(className)
- 		require.Nil(t, err)
- 		expectedShardName := shards[0]
--		testShd := db.GetIndex(schema.ClassName(className)).shards.Load(expectedShardName)
-+		testShd := db.GetIndex(context.Background(), schema.ClassName(className)).shards.Load(expectedShardName)
- 		expectedCounterPath, _ := filepath.Rel(testShd.Index().Config.RootPath, testShd.Counter().FileName())
- 		expectedCounter, err := os.ReadFile(testShd.Counter().FileName())
- 		require.Nil(t, err)
-```
-
-**File**: `adapters/repos/db/backup_test.go` (modified, +1/-1)
-```diff
-@@ -1625,7 +1625,7 @@ func backupTestDBWithLoadedShards(t *testing.T, classNames []string, state *shar
- 	db := openTestDatabase(t, t.TempDir(), state, monitoring.GetMetrics(), nil, nil, classes...)
- 	t.Cleanup(func() { require.NoError(t, db.Shutdown(context.Background())) })
- 	for _, className := range classNames {
--		idx := db.GetIndex(schema.ClassName(className))
-+		idx := db.GetIndex(context.Background(), schema.ClassName(className))
- 		require.NotNil(t, idx)
- 		for _, name := range state.AllPhysicalShards() {
- 			require.NoError(t, idx.LoadLocalShardForTenantAdd(context.Background(), name))
-```
-
-**File**: `adapters/repos/db/batch.go` (modified, +1/-1)
-```diff
-@@ -204,7 +204,7 @@ func (db *DB) BatchDeleteObjects(ctx context.Context, params objects.BatchDelete
- 	start := time.Now()
- 	// get index for a given class
- 	className := params.ClassName
--	idx := db.GetIndex(className)
-+	idx := db.GetIndex(ctx, className)
- 	if idx == nil {
- 		return objects.BatchDeleteResult{}, errors.Errorf("cannot find index for class %v", className)
- 	}
-```
-
-**File**: `adapters/repos/db/batch_delete_limit_integration_test.go` (modified, +3/-3)
-```diff
-@@ -397,7 +397,7 @@ func shardsAtTheResolveLimit(t *testing.T, repo *DB, className string, limit int
- 	perShard := perShardResolveLimit(limit)
- 	require.Positive(t, perShard, "an uncapped resolve caps no shard")
- 
--	index := repo.GetIndex(schema.ClassName(className))
-+	index := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, index)
- 
- 	atLimit := 0
-@@ -864,7 +864,7 @@ func TestObjectsTTLSweepResolvesPastDeadDocIDs(t *testing.T) {
- 			repo = newTTLRepo()
- 			t.Cleanup(func() { require.NoError(t, repo.Shutdown(context.Background())) })
- 
--			index := repo.GetIndex(schema.ClassName(batchDeleteTTLClassName))
-+			index := repo.GetIndex(context.Background(), schema.ClassName(batchDeleteTTLClassName))
- 			require.NotNil(t, index)
- 			logger, ok := repo.logger.(*logrus.Logger)
- 			require.True(t, ok, "the test DB logs through a *logrus.Logger")
-@@ -1102,7 +1102,7 @@ func corruptObjectRow(t *testing.T, repo *DB, className string, id strfmt.UUID)
- func loadedShard(t *testing.T, repo *DB, className string) *Shard {
- 	t.Helper()
- 
--	idx := repo.GetIndex(schema.ClassName(className))
-+	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, idx)
- 
- 	var found *Shard
-```
-
-**File**: `adapters/repos/db/batch_integration_test.go` (modified, +1/-1)
-```diff
-@@ -1566,7 +1566,7 @@ func testBatchDeleteObjectsJourney(repo *DB, queryMaximumResults int64) func(t *
- func storedObjectCount(t *testing.T, repo *DB, className string) int {
- 	t.Helper()
- 
--	index := repo.GetIndex(schema.ClassName(className))
-+	index := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, index)
- 
- 	stored := 0
-```
-
-**File**: `adapters/repos/db/bm25_block_memtable_prune_test.go` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ func setupSingleTextClass(t *testing.T, repo *DB, schemaGetter *fakeSchemaGetter
- 	migrator := NewMigrator(repo, logger, "node1")
- 	migrator.AddClass(context.Background(), class)
- 
--	idx := repo.GetIndex(schema.ClassName(className))
-+	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, idx)
- 	var shard ShardLike
- 	require.NoError(t, idx.ForEachShard(func(_ string, s ShardLike) error {
++	settled := false
++	defer func() {
++		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
++		if !settled && shard.shut.Load() {
++			l.idleUnloaded.Store(false)
++			l.coldCount.Store(-1)
++			l.markUnloaded()
++		}
++	}()
+ 	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
+ 		// Saved, and idleUnloaded published, before Tearing, from which readers take
+ 		// the shard as unloaded and status reads go to coldStatus.
+@@ -243,6 +252,7 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 			l.unloadMarkedHook()
+ 		}
+ 	})
++	settled = true
+ 	switch {
+ 	case unloaded:
+ 		if count := l.coldCount.Load(); count >= 0 {
 ```
 
 ---
 
-### Incident Patch 2: `6f960c62` (2026-12-01)
-**Commit Message**: fix(db): a sorted class-less list skips a class a delete took out
+### Incident Patch 2: `e7e50300` (2026-12-02)
+**Commit Message**: Pin requests spinning on a shard whose idle unload panicked after the shut mark
 
-Review on #14109: validateSort ran before the class-less list's guard and
-read the schema again, under indexLock. A class a delete had taken out of
-the schema, before its index was dropped, failed the whole sorted list
-with "class does not exist in schema", even for a sort by an internal
-property.
-
-The list now reads each class once, leaves out classes already gone, and
-validates the sort against that same snapshot before it scans it.
-
-**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +58/-25)
+**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +25/-0)
 ```diff
-@@ -31,6 +31,7 @@ import (
- 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
- 	"github.com/weaviate/weaviate/usecases/namespaces"
-+	schemaUC "github.com/weaviate/weaviate/usecases/schema"
- )
+@@ -15,6 +15,7 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"math"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  
- // TestLookupsWithoutClass pins that a lookup naming no collection searches
-@@ -153,17 +154,20 @@ func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
- 	assert.Equal(t, int64(len(classes)), probe.reads.Load())
+@@ -354,3 +355,27 @@ func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing
+ 		}
+ 	}
+ }
++
++func TestLazyLoadShard_PanicAfterTheShutMarkAnswersLikeAShutShard(t *testing.T) {
++	f := newUnloadFixture(t)
++	f.put(t)
++	var flights atomic.Int64
++	f.lazy.reloadFlightHook = func() { flights.Add(1) }
++	f.lazy.unloadMarkedHook = func() { panic("injected teardown panic") }
++	func() {
++		defer func() { require.NotNil(t, recover()) }()
++		f.lazy.TryUnload(testCtx(), UnloadRequest{})
++	}()
++	f.lazy.unloadMarkedHook = nil
++
++	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
++	defer cancel()
++	_, release, err := f.index.GetShard(ctx, f.name)
++	release()
++	require.ErrorIs(t, err, errAlreadyShutdown)
++	_, release, err = f.index.getOrInitShard(ctx, f.name)
++	release()
++	require.NotErrorIs(t, err, context.DeadlineExceeded)
++	require.Zero(t, flights.Load())
++	require.Zero(t, f.unloader.registry.Loaded())
++}
+```
+
+---
+
+### Incident Patch 3: `3df9a35b` (2026-12-02)
+**Commit Message**: Keep the shard serving when saving its figures at an idle unload panics
+
+**File**: `adapters/repos/db/shard_lazyloader.go` (modified, +2/-2)
+```diff
+@@ -93,7 +93,7 @@ type LazyLoadShard struct {
+ 	loadWaiters atomic.Int32
+ 	// unloadMarkedHook, set only by tests, runs inside TryUnload once shardCreateLocks is released.
+ 	unloadMarkedHook func()
+-	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shut shard.
++	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shard it is about to mark shut.
+ 	unloadCountHook func()
+ 	// idleUnloaded is set from a TryUnload's teardown until a load publishes the shard again; see coldStatus.
+ 	idleUnloaded atomic.Bool
+@@ -1409,7 +1409,7 @@ func (l *LazyLoadShard) loadState() (loaded, tearing bool) {
+ 		case unloadPhaseTearing:
+ 			return false, true
+ 		case unloadPhaseDeciding:
+-			// TryUnload holds the mutex only for try-locks, atomics and counting the shut shard here.
++			// TryUnload holds the mutex only for try-locks, atomics and counting the shard here.
+ 			runtime.Gosched()
+ 			continue
+ 		default:
+```
+
+**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +21/-12)
+```diff
+@@ -214,18 +214,27 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 		// Checked where no pin can start: only a load re-derives the hold, and queued records would wait for the next load.
+ 		return len(shard.migrationMirrors.heldUnarmed()) == 0 && !shard.indexQueuesHoldWork()
+ 	}
+-	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, func() {
+-		// Shut, so no pin can change what is saved. Saved, and idleUnloaded published, before
+-		// Tearing, from which readers take the shard as unloaded and status reads go to coldStatus.
+-		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
++	// No pin is left or can start, so the figures are exact; read before shut, so a panic leaves the shard serving.
++	var count int64
++	var dims *map[string]usagetypes.Dimensionality
++	var compression *map[string]bool
++	capture := func() {
+ 		if l.unloadCountHook != nil {
+ 			l.unloadCountHook()
+ 		}
+ 		// Not cancellable, like the teardown: a stopped policy must not leave the figures unknown.
+ 		captureCtx := context.WithoutCancel(ctx)
+-		l.coldCount.Store(l.countBeforeTeardown(captureCtx, shard))
+-		l.savedDims.Store(l.dimensionsBeforeTeardown(captureCtx, shard))
+-		l.savedCompression.Store(compressionBeforeTeardown(shard))
++		count = l.countBeforeTeardown(captureCtx, shard)
++		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
++		compression = compressionBeforeTeardown(shard)
++	}
++	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
++		// Saved, and idleUnloaded published, before Tearing, from which readers take
++		// the shard as unloaded and status reads go to coldStatus.
++		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
++		l.coldCount.Store(count)
++		l.savedDims.Store(dims)
++		l.savedCompression.Store(compression)
+ 		l.idleUnloaded.Store(true)
+ 		l.unloadPhase.Store(unloadPhaseTearing)
+ 		releaseCreateLock()
+@@ -257,8 +266,8 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 	return unloaded
  }
  
--// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
--// copy of the index map, leaves out a collection whose delete has begun.
-+// TestObjectSearchWithoutClassDuringADelete pins that the list, sorted or not,
-+// which walks a copy of the index map, leaves out a collection whose delete
-+// has begun.
- func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
- 	unreadable := func(t *testing.T, idx *Index) {
- 		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
+-// countBeforeTeardown is the exact object count of a shard an unload just marked
+-// shut, or -1 if it cannot be read. No pin is left or can start, so no write
++// countBeforeTeardown is the exact object count of a shard an unload is about to
++// mark shut, or -1 if it cannot be read. No pin is left or can start, so no write
+ // changes it. A disk count after the teardown would miss the memtable it
+ // flushes: that segment gets the sidecar a cold count reads only at its next load.
+ func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) int64 {
+@@ -272,7 +281,7 @@ func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) i
+ }
+ 
+ // dimensionsBeforeTeardown is each target vector's raw dimensionality of a shard
+-// an unload just marked shut, read like countBeforeTeardown, or nil if one cannot
++// an unload is about to mark shut, read like countBeforeTeardown, or nil if one cannot
+ // be read or the gauges are off, which the disk fallback covers once they are
+ // back on. The figures are raw, so the observer applies the vector index config
+ // current at each pass, as a reload would.
+@@ -307,8 +316,8 @@ func compressesAtLoad(cfg schemaConfig.VectorIndexConfig) bool {
  	}
- 	cases := []struct {
--		name    string
--		second  func(t *testing.T, idx *Index)
--		want    []string
--		wantErr error
-+		name   string
-+		second func(t *testing.T, idx *Index)
-+		// leftNodeSchema also takes Second out of the DB's schema
-+		leftNodeSchema bool
-+		want           []string
-+		wantErr        error
- 	}{
- 		{
- 			name: "every collection is listed",
-@@ -182,32 +186,61 @@ func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
- 			second: func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
- 			want:   []string{"First"},
- 		},
-+		{
-+			// the sort was validated against the node's schema, not the collection's
-+			name:           "a collection whose class left the node's schema too is left out",
-+			second:         func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
-+			leftNodeSchema: true,
-+			want:           []string{"First"},
-+		},
- 		{
- 			name:    "a collection that cannot be read fails the list",
- 			second:  unreadable,
- 			wantErr: errAlreadyShutdown,
- 		},
+ }
+ 
+-// compressionBeforeTeardown is, per target vector of a shard an unload just
+-// marked shut, whether its index holds compressed data a load restores, which
++// compressionBeforeTeardown is, per target vector of a shard an unload is about
++// to mark shut, whether its index holds compressed data a load restores, which
+ // excludes the BQ a load builds from the config of the moment.
+ func compressionBeforeTeardown(shard *Shard) *map[string]bool {
+ 	configs := shard.index.GetVectorIndexConfigs()
+```
+
+**File**: `adapters/repos/db/shard_lazyloader_unload_test.go` (modified, +1/-1)
+```diff
+@@ -435,7 +435,7 @@ func TestTryShutdownIdleChecksInUseBeforeIdle(t *testing.T) {
+ 			release()
+ 		}
+ 		ran := false
+-		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil)
++		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil, nil)
+ 		require.NoError(t, err)
+ 		require.False(t, unloaded)
+ 		require.Equal(t, !pinned, ran, "the idle check runs only once the in-use check passed")
+```
+
+**File**: `adapters/repos/db/shard_shutdown.go` (modified, +5/-1)
+```diff
+@@ -356,9 +356,10 @@ func (s *Shard) performShutdown(ctx context.Context) (err error) {
+ // a shard that is shut, pinned or asked to shut down or drop, and never sets
+ // shutdownRequested, so a concurrent pin is never answered errShutdownInProgress.
+ // stillIdle runs once no pin is left or can start, so it sees every stamp made under one.
++// capture runs next, before shut is set, so a panic in it leaves the shard serving.
+ // marked runs once shut is set, before the teardown; the caller releases
+ // shardCreateLocks there.
+-func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, marked func()) (bool, error) {
++func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, capture, marked func()) (bool, error) {
+ 	if !s.shutdownLock.TryLock() {
+ 		return false, nil
  	}
--	for _, tc := range cases {
--		t.Run(tc.name, func(t *testing.T) {
--			db := listTestDB(t, "First", "Second")
--			if tc.second != nil {
--				tc.second(t, db.indices[indexID("Second")])
--			}
--
--			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
--			if tc.wantErr != nil {
--				require.ErrorIs(t, err, tc.wantErr)
--				return
--			}
--			require.NoError(t, err)
--			var got []string
--			for _, res := range results {
--				got = append(got, res.ClassName)
--			}
--			assert.ElementsMatch(t, tc.want, got)
--		})
-+	sorts := map[string][]filters.Sort{
-+		"unsorted":       nil,
-+		"sorted by time": {{Path: []string{filters.InternalPropCreationTimeUnix}, Order: "asc"}},
+@@ -372,6 +373,9 @@ func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, mark
+ 	if !stillIdle() {
+ 		return false, nil
+ 	}
++	if capture != nil {
++		capture()
 +	}
-+	for sortName, sort := range sorts {
-+		for _, tc := range cases {
-+			t.Run(sortName+"/"+tc.name, func(t *testing.T) {
-+				db := listTestDB(t, "First", "Second")
-+				if tc.second != nil {
-+					tc.second(t, db.indices[indexID("Second")])
-+				}
-+				if tc.leftNodeSchema {
-+					db.schemaGetter = withoutClassNamed{SchemaGetter: db.schemaGetter, name: "Second"}
-+				}
+ 	if err := s.teardownLocked(ctx, marked); err != nil {
+ 		if s.teardownErr == nil {
+ 			s.teardownErr = err
+```
+
+**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +57/-10)
+```diff
+@@ -296,14 +296,61 @@ func TestNodesStatusReleasesItsPinOnPanic(t *testing.T) {
+ }
+ 
+ func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing.T) {
+-	f := newUnloadFixture(t)
+-	id := f.put(t)
+-	s := f.lazy.currentShard()
+-	restore := replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
+-	func() {
+-		defer func() { require.NotNil(t, recover()) }()
+-		f.lazy.TryUnload(testCtx(), UnloadRequest{})
+-	}()
+-	restore()
+-	require.True(t, f.exists(t, id), "the collector logs a panicked unload as a shard that stays loaded")
++	for _, tt := range []struct {
++		name string
++		arm  func(t *testing.T, f *unloadFixture, s *Shard) func()
++	}{
++		{name: "count", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
++			f.lazy.unloadCountHook = func() { panic("injected count panic") }
++			return func() { f.lazy.unloadCountHook = nil }
++		}},
++		{name: "compression", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
++			return replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
++		}},
++	} {
++		for _, shutdown := range []bool{false, true} {
++			t.Run(fmt.Sprintf("%s, shutdown=%v", tt.name, shutdown), func(t *testing.T) {
++				f := newUnloadFixture(t)
++				id := f.put(t)
++				s := f.lazy.currentShard()
++				undo := tt.arm(t, f, s)
++				func() {
++					defer func() { require.NotNil(t, recover()) }()
++					f.lazy.TryUnload(testCtx(), UnloadRequest{})
++				}()
++				undo()
 +
-+				results, err := db.ObjectSearch(t.Context(), 0, 10, nil, sort, additional.Properties{}, "")
-+				if tc.wantErr != nil {
-+					require.ErrorIs(t, err, tc.wantErr)
++				require.Same(t, s, f.lazy.currentShard())
++				require.False(t, s.teardownFinished(), "a vector index drop takes the loaded path")
++				require.EqualValues(t, 1, f.unloader.registry.Loaded())
++				require.False(t, f.lazy.idleUnloaded.Load())
++				require.EqualValues(t, -1, f.lazy.coldCount.Load())
++				require.Nil(t, f.lazy.savedDims.Load())
++				require.Nil(t, f.lazy.savedCompression.Load())
++				node, _ := f.index.shardNodeStatus(testCtx(), f.name, f.lazy, 1, 1)
++				require.True(t, node.Loaded)
++				require.True(t, f.exists(t, id))
++				f.put(t)
++				_, release, err := f.index.getOrInitShard(testCtx(), f.name)
++				require.NoError(t, err)
++				release()
++				require.Same(t, f.lazy, f.index.shards.Load(f.name))
++				require.Same(t, s, f.lazy.currentShard())
++
++				if shutdown {
++					require.NoError(t, f.lazy.Shutdown(testCtx()))
++					require.True(t, s.shut.Load())
++					require.NoError(t, s.teardownError())
++					require.Zero(t, f.unloader.registry.Loaded())
 +					return
 +				}
-+				require.NoError(t, err)
-+				var got []string
-+				for _, res := range results {
-+					got = append(got, res.ClassName)
-+				}
-+				assert.ElementsMatch(t, tc.want, got)
++				require.True(t, f.lazy.TryUnload(testCtx(), UnloadRequest{}))
++				count, ok := f.lazy.idleUnloadedCount()
++				require.True(t, ok)
++				require.EqualValues(t, 2, count)
++				require.True(t, f.exists(t, id))
++				require.EqualValues(t, 1, f.unloader.registry.Loaded())
 +			})
 +		}
 +	}
-+}
-+
-+// withoutClassNamed is a schema that no longer holds the class name.
-+type withoutClassNamed struct {
-+	schemaUC.SchemaGetter
-+	name string
-+}
-+
-+func (s withoutClassNamed) ReadOnlyClass(name string) *models.Class {
-+	if name == s.name {
-+		return nil
- 	}
-+	return s.SchemaGetter.ReadOnlyClass(name)
  }
- 
- type unreadableShard struct{ ShardLike }
-```
-
-**File**: `adapters/repos/db/search.go` (modified, +32/-15)
-```diff
-@@ -385,21 +385,18 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
- 
- 	var found []*storobj.Object
- 
--	if err := db.validateSort(sort); err != nil {
-+	// Not under indexLock: a remote read can wait on a lagging peer, and a
-+	// queued collection create/drop then blocks every lookup on this node.
-+	collections := db.listedCollections()
-+	if err := validateSort(collections, sort); err != nil {
- 		return nil, errors.Wrap(err, "search")
- 	}
- 
- 	totalLimit := offset + limit
- 	// TODO: Search in parallel, rather than sequentially or this will be
- 	// painfully slow on large schemas
--	// Not under indexLock: a remote read can wait on a lagging peer, and a
--	// queued collection create/drop then blocks every lookup on this node.
--	for _, index := range db.copyIndices() {
--		class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName))
--		if class == nil {
--			// a delete took the class out of the schema; the drop follows
--			continue
--		}
-+	for _, c := range collections {
-+		index, class := c.index, c.class
- 		// TODO support all additional props
- 		propsNames := make([]string, len(class.Properties))
- 		for i, prop := range class.Properties {
-@@ -481,18 +478,38 @@ func (db *DB) ResolveReferences(ctx context.Context, objs search.Results,
- 	return res, nil
- }
- 
--func (db *DB) validateSort(sort []filters.Sort) error {
-+// listedCollection is a collection the class-less list reads, with its class
-+// read once.
-+type listedCollection struct {
-+	index *Index
-+	class *models.Class
-+}
-+
-+// listedCollections reads each collection's class once, so a delete that lands
-+// later cannot fail the list after its sort was validated. A collection whose
-+// class already left the schema is left out: the drop follows.
-+func (db *DB) listedCollections() []listedCollection {
-+	indices := db.copyIndices()
-+	collections := make([]listedCollection, 0, len(indices))
-+	for _, index := range indices {
-+		if class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)); class != nil {
-+			collections = append(collections, listedCollection{index: index, class: class})
-+		}
-+	}
-+	return collections
-+}
-+
-+func validateSort(collections []listedCollection, sort []filters.Sort) error {
- 	if len(sort) > 0 {
- 		var errorMsgs []string
--		db.indexLock.RLock()
--		for _, index := range db.indices {
--			err := filters.ValidateSort(db.schemaGetter.ReadOnlyClass, index.Config.ClassName, sort)
-+		for _, c := range collections {
-+			getClass := func(string) *models.Class { return c.class }
-+			err := filters.ValidateSort(getClass, c.index.Config.ClassName, sort)
- 			if err != nil {
--				errorMsg := errors.Wrapf(err, "search index %s", index.ID()).Error()
-+				errorMsg := errors.Wrapf(err, "search index %s", c.index.ID()).Error()
- 				errorMsgs = append(errorMsgs, errorMsg)
- 			}
- 		}
--		db.indexLock.RUnlock()
- 		if len(errorMsgs) > 0 {
- 			return errors.Errorf("%s", strings.Join(errorMsgs, ", "))
- 		}
-```
-
----
-
-### Incident Patch 3: `e2cb0c89` (2026-11-30)
-**Commit Message**: fix(db): list objects without a class outside indexLock
-
-objectSearch held db.indexLock across every collection's reads, remote
-ones included. A collection create or delete queued for the write lock
-then blocked every lookup on the node, the apply loop included, until a
-slow peer answered. Walk copyIndices() as Exists, ObjectsByID and
-MultiGet do, and leave out a collection being dropped.
-
-**File**: `adapters/repos/db/crud_exists_test.go` (modified, +10/-0)
-```diff
-@@ -26,10 +26,12 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/weaviate/weaviate/entities/additional"
-+	"github.com/weaviate/weaviate/entities/filters"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/entities/multi"
- 	"github.com/weaviate/weaviate/entities/schema"
- 	"github.com/weaviate/weaviate/entities/search"
-+	"github.com/weaviate/weaviate/entities/searchparams"
- 	"github.com/weaviate/weaviate/entities/storobj"
- 	schemaUC "github.com/weaviate/weaviate/usecases/schema"
- )
-@@ -438,6 +440,14 @@ func (s lockProbeShard) ObjectByID(ctx context.Context, id strfmt.UUID,
- 	return s.ShardLike.ObjectByID(ctx, id, props, addl)
- }
- 
-+func (s lockProbeShard) ObjectSearch(ctx context.Context, limit int, filters *filters.LocalFilter,
-+	keywordRanking *searchparams.KeywordRanking, sort []filters.Sort, cursor *filters.Cursor,
-+	addl additional.Properties, properties []string,
-+) ([]*storobj.Object, []float32, error) {
-+	s.probe.check()
-+	return s.ShardLike.ObjectSearch(ctx, limit, filters, keywordRanking, sort, cursor, addl, properties)
-+}
-+
- func (s lockProbeShard) MultiObjectByID(ctx context.Context, query []multi.Identifier) ([]*storobj.Object, error) {
- 	s.probe.check()
- 	return s.ShardLike.MultiObjectByID(ctx, query)
-```
-
-**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +111/-0)
-```diff
-@@ -16,14 +16,18 @@ import (
- 	"testing"
- 
- 	"github.com/go-openapi/strfmt"
-+	"github.com/google/uuid"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/weaviate/weaviate/cluster/proto/api"
- 	"github.com/weaviate/weaviate/entities/additional"
-+	"github.com/weaviate/weaviate/entities/filters"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/entities/search"
-+	"github.com/weaviate/weaviate/entities/searchparams"
-+	"github.com/weaviate/weaviate/entities/storobj"
- 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
- 	"github.com/weaviate/weaviate/usecases/namespaces"
-@@ -101,3 +105,110 @@ func TestLookupsWithoutClass(t *testing.T) {
- 		})
- 	}
- }
-+
-+// listTestDB holds one object in each of the given collections.
-+func listTestDB(t *testing.T, classes ...string) *DB {
-+	t.Helper()
-+	var classModels []*models.Class
-+	for _, name := range classes {
-+		classModels = append(classModels, &models.Class{
-+			Class:               name,
-+			VectorIndexConfig:   enthnsw.NewDefaultUserConfig(),
-+			InvertedIndexConfig: invertedConfig(),
-+		})
-+	}
-+	db := createTestDatabaseWithClass(t, monitoring.GetMetrics(), classModels...)
-+	for _, name := range classes {
-+		require.NoError(t, db.PutObject(t.Context(), &models.Object{Class: name, ID: strfmt.UUID(uuid.NewString())},
-+			[]float32{1, 0, 0}, nil, nil, nil, 0))
-+	}
-+	return db
-+}
-+
-+// wrapShards replaces every shard of the collection with wrap(shard).
-+func wrapShards(t *testing.T, idx *Index, wrap func(ShardLike) ShardLike) {
-+	t.Helper()
-+	var names []string
-+	require.NoError(t, idx.ForEachShard(func(name string, _ ShardLike) error {
-+		names = append(names, name)
-+		return nil
-+	}))
-+	for _, name := range names {
-+		idx.shards.Store(name, wrap(idx.shards.Load(name)))
-+	}
-+}
-+
-+// A remote read can wait on a lagging peer, so the list must not hold indexLock.
-+func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
-+	classes := []string{"First", "Second", "Third"}
-+	db := listTestDB(t, classes...)
-+	probe := &indexLockProbe{t: t, db: db}
-+	for _, idx := range db.copyIndices() {
-+		wrapShards(t, idx, func(s ShardLike) ShardLike { return lockProbeShard{ShardLike: s, probe: probe} })
-+	}
-+
-+	results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
-+	require.NoError(t, err)
-+	assert.Len(t, results, len(classes))
-+	assert.Equal(t, int64(len(classes)), probe.reads.Load())
-+}
-+
-+// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
-+// copy of the index map, leaves out a collection whose delete has begun.
-+func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
-+	unreadable := func(t *testing.T, idx *Index) {
-+		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
-+	}
-+	cases := []struct {
-+		name    string
-+		second  func(t *testing.T, idx *Index)
-+		want    []string
-+		wantErr error
-+	}{
-+		{
-+			name: "every collection is listed",
-+			want: []string{"First", "Second"},
-+		},
-+		{
-+			name: "a collection being dropped is left out",
-+			second: func(t *testing.T, idx *Index) {
-+				unreadable(t, idx)
-+				idx.signalCloseRequested(errIndexDropped)
-+			},
-+			want: []string{"First"},
-+		},
-+		{
-+			name:    "a collection that cannot be read fails the list",
-+			second:  unreadable,
-+			wantErr: errAlreadyShutdown,
-+		},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			db := listTestDB(t, "First", "Second")
-+			if tc.second != nil {
-+				tc.second(t, db.indices[indexID("Second")])
-+			}
-+
-+			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
-+			if tc.wantErr != nil {
-+				require.ErrorIs(t, err, tc.wantErr)
-+				return
-+			}
-+			require.NoError(t, err)
-+			var got []string
-+			for _, res := range results {
-+				got = append(got, res.ClassName)
-+			}
-+			assert.ElementsMatch(t, tc.want, got)
-+		})
-+	}
-+}
-+
-+type unreadableShard struct{ ShardLike }
-+
-+func (unreadableShard) ObjectSearch(context.Context, int, *filters.LocalFilter, *searchparams.KeywordRanking,
-+	[]filters.Sort, *filters.Cursor, additional.Properties, []string,
-+) ([]*storobj.Object, []float32, error) {
-+	return nil, nil, errAlreadyShutdown
-+}
-```
-
-**File**: `adapters/repos/db/search.go` (modified, +35/-39)
-```diff
-@@ -392,50 +392,46 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
- 	totalLimit := offset + limit
- 	// TODO: Search in parallel, rather than sequentially or this will be
- 	// painfully slow on large schemas
--	// wrapped in func to unlock mutex within defer
--	if err := func() error {
--		db.indexLock.RLock()
--		defer db.indexLock.RUnlock()
--
--		for _, index := range db.indices {
--			// TODO support all additional props
--			props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
--			propsNames := make([]string, len(props))
--			for i, prop := range props {
--				propsNames[i] = prop.Name
--			}
-+	// Not under indexLock: a remote read can wait on a lagging peer, and a
-+	// queued collection create/drop then blocks every lookup on this node.
-+	for _, index := range db.copyIndices() {
-+		// TODO support all additional props
-+		props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
-+		propsNames := make([]string, len(props))
-+		for i, prop := range props {
-+			propsNames[i] = prop.Name
-+		}
- 
--			res, _, err := index.objectSearch(ctx, totalLimit,
--				filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
--			if err != nil {
--				// Multi tenancy specific errors
--				if errors.As(err, &objects.ErrMultiTenancy{}) {
--					// validation failed (either MT class without tenant or non-MT class with tenant)
--					if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
--						strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
--						continue
--					}
--					// tenant not added to class
--					if strings.Contains(err.Error(), "no tenant found with key") {
--						continue
--					}
--					// tenant does belong to this class
--					if errors.Is(err, enterrors.ErrTenantNotFound) {
--						continue // tenant does belong to this class
--					}
-+		res, _, err := index.objectSearch(ctx, totalLimit,
-+			filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
-+		if err != nil {
-+			// Multi tenancy specific errors
-+			if errors.As(err, &objects.ErrMultiTenancy{}) {
-+				// validation failed (either MT class without tenant or non-MT class with tenant)
-+				if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
-+					strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
-+					continue
-+				}
-+				// tenant not added to class
-+				if strings.Contains(err.Error(), "no tenant found with key") {
-+					continue
-+				}
-+				// tenant does belong to this class
-+				if errors.Is(err, enterrors.ErrTenantNotFound) {
-+					continue // tenant does belong to this class
- 				}
--				return errors.Wrapf(err, "search index %s", index.ID())
- 			}
--
--			found = append(found, res...)
--			if len(found) >= totalLimit {
--				// we are done
--				break
-+			if ctx.Err() == nil && index.beingDropped() {
-+				continue
- 			}
-+			return nil, errors.Wrapf(err, "search index %s", index.ID())
-+		}
-+
-+		found = append(found, res...)
-+		if len(found) >= totalLimit {
-+			// we are done
-+			break
- 		}
--		return nil
--	}(); err != nil {
--		return nil, err
- 	}
- 
- 	return db.getSearchResults(storobj.SearchResults(found, additional, tenant), offset, limit), nil
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14135** (2026-12-01): test(acceptance): stop asserting the transient drop-vector "none" marker (@antas-marcin)
-- **PR #14132** (2026-12-01): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14123** (2026-12-01): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14121** (2026-12-01): Merge stable/v1.38 into stable/v1.39 (@antas-marcin)
-- **PR #14120** (2026-12-01): fix(auth): stop reading request bodies when looking up bearer tokens (@antas-marcin)
-- **PR #14118** (2026-12-01): Use OIDC to pull from and push to Dockerhub (@dirkkul)
+- **PR #14161** (2026-12-03): traverser: look up a nearObject beacon's class by name before scanning the schema (@g-despot)
+- **PR #14157** (2026-12-03): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14156** (2026-12-03): backup: make BACKUP_DEDUPE_ENABLED a runtime config (@jeroiraz)
+- **PR #14152** (2026-12-03): fix(objects): key batch reference authorization by class and tenant (@amourao)
+- **PR #14149** (2026-12-02): mcp: refuse tool calls the operational mode forbids (@g-despot)
+- **PR #14147** (2026-12-02): fix: add Content-Type: application/json to Weaviate Embeddings requests (@danmichaeljones)
 
 ---
 
@@ -2470,43 +2073,40 @@ MultiGet do, and leave out a collection being dropped.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): GetIndex waits on the caller's context, never inside the apply loop
+## X. Read a shard whose idle unload panicked after the shut mark as shut
 
 **RULE**:
-When implementing operations in `adapters/handlers/rest/handlers_debug.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_lazyloader_unload.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4250042e`: db): GetIndex waits on the caller's context, never inside the apply loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8edbf087`: Read a shard whose idle unload panicked after the shut mark as shut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/handlers_debug.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			idx := appState.DB.GetIndex(context.Background(), name)
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(context.Background(), name)
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(r.Context(), className)
-			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+	settled := false
+	defer func() {
+		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
+		if !settled && shard.shut.Load() {
+			l.idleUnloaded.Store(false)
+			l.coldCount.Store(-1)
+			l.markUnloaded()
+		}
+	}()
+	settled = true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			idx := appState.DB.GetIndex(name)
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(name)
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(className)
-			idx := appState.DB.GetIndex(schema.ClassName(colName))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4250042e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8edbf087` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

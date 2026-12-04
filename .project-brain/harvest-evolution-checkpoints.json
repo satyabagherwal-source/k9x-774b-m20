@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:38:30.043Z",
+  "last_updated": "2026-12-04T01:54:34.589Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -638,7 +638,7 @@
       "staged_for_review": 1
     },
     "kgateway-dev-kgateway-learnings.md": {
-      "processed_at": "2026-12-03T06:04:24.050Z",
+      "processed_at": "2026-12-04T01:54:31.736Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1158,7 +1158,7 @@
       "staged_for_review": 1
     },
     "weaviate-weaviate-learnings.md": {
-      "processed_at": "2026-12-02T07:45:30.423Z",
+      "processed_at": "2026-12-04T01:54:33.244Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2963,7 +2963,7 @@
       "staged_for_review": 0
     },
     "hf-xiaomi-research-xiaomi-ocr-0-learnings.md": {
-      "processed_at": "2026-11-29T05:02:48.371Z",
+      "processed_at": "2026-12-04T01:54:30.950Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7491,
+  "total_dossiers_evaluated": 7494,
   "total_canonical_promoted": 704,
-  "total_staged_for_review": 5662
+  "total_staged_for_review": 5664
 }

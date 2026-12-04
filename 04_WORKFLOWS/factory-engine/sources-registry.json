@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T01:06:54.324Z",
+    "lastChecked": "2026-12-04T01:54:23.247Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T01:06:54.324Z"
+    "lastVerified": "2026-12-04T01:54:23.247Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T01:38:25.236Z",
-    "lastVerified": "2026-12-04T01:38:25.236Z",
+    "lastChecked": "2026-12-04T01:54:30.724Z",
+    "lastVerified": "2026-12-04T01:54:30.724Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -94,12 +94,12 @@
     "lastVerified": "2026-12-03T19:52:07.268Z"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T21:01:50.770Z",
-    "lastVerified": "2026-12-03T21:01:50.770Z",
+    "lastChecked": "2026-12-04T01:54:17.950Z",
+    "lastVerified": "2026-12-04T01:54:17.950Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -108,7 +108,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "537f03ee"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -873,14 +874,14 @@
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T04:44:27.802Z",
-    "lastVerified": "2026-12-03T04:44:27.802Z",
+    "lastChecked": "2026-12-04T01:54:25.129Z",
+    "lastVerified": "2026-12-04T01:54:25.129Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "175c17e6d358097bfbc4c73bdfa08f26ed4a9d19e29bb5512fbd73e736138eb4",
+    "contentHash": "4caec4c8e320bcdec6e0b191750fe6a39c24358292ef59241805d4499aaa0aa7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2726,14 +2727,14 @@
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T06:04:17.355Z",
-    "lastVerified": "2026-12-03T06:04:17.355Z",
+    "lastChecked": "2026-12-04T01:54:19.450Z",
+    "lastVerified": "2026-12-04T01:54:19.450Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "5cebdf2512333e9bc4e5dc1d076a7c3797923ff5567ddf6c60f60e7f4e7e873d",
+    "contentHash": "a0f6c0dd89d7088b9a70857462ff6426d7e1053b50ebb4e2faa885516158371b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3638,9 +3639,9 @@
   "gorhom-react-native-bottom-sheet": {
     "name": "react-native-bottom-sheet",
     "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
-    "lastChecked": "2026-12-01T19:11:33.249Z",
+    "lastChecked": "2026-12-04T01:54:13.115Z",
     "revisionIdentifier": "9bfbeb52",
-    "lastVerified": "2026-12-01T19:11:33.249Z"
+    "lastVerified": "2026-12-04T01:54:13.115Z"
   },
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
@@ -4012,9 +4013,9 @@
   "timvisee-ffsend": {
     "name": "ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-02T22:45:45.866Z",
+    "lastChecked": "2026-12-04T01:54:07.880Z",
     "revisionIdentifier": "85aae2f3",
-    "lastVerified": "2026-12-02T22:45:45.866Z"
+    "lastVerified": "2026-12-04T01:54:07.880Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -13211,6 +13212,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fusioncow-sulphur-3",
     "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xiaomi-research-xiaomi-ocr-0": {
+    "name": "xiaomi-research/Xiaomi-OCR-0",
+    "officialUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T01:54:10.549Z",
+    "lastVerified": "2026-12-04T01:54:10.549Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
+    "contentHash": "f38d6c993900be53fc3d8f3462beff876cc139150e539445032bd376d991a891",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

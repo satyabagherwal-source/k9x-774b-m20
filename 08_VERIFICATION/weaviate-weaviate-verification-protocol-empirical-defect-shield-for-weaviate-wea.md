@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "ba9d7ff9",
+  "source_version": "de345a19",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T04:44:29.503Z",
+  "timestamp": "2026-12-04T01:54:27.231Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `ba9d7ff9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T04:44:29.503Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `de345a19`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T01:54:27.231Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `ba9d7ff9`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `de345a19`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:44:27.802Z  
+> **Harvest Timestamp**: 2026-12-04T01:54:25.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1745,881 +1745,301 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba9d7ff9` (2026-12-02)
-**Commit Message**: Merge pull request #14129 from weaviate/claude/quizzical-franklin-54a86b
+### Incident Patch 1: `8edbf087` (2026-12-02)
+**Commit Message**: Read a shard whose idle unload panicked after the shut mark as shut
 
-fix(search): order tied multi-target results by doc id
-
-**File**: `adapters/repos/db/priorityqueue/queue.go` (modified, +15/-0)
+**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +10/-0)
 ```diff
-@@ -55,6 +55,21 @@ func NewMinWithId[T supportedValueType](capacity int) *Queue[T] {
+@@ -228,6 +228,15 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
+ 		compression = compressionBeforeTeardown(shard)
  	}
- }
- 
-+// NewMinWithIdAscending pops the smallest distance first and breaks exact
-+// distance ties by ascending ID, so the pop order does not depend on the
-+// insertion order.
-+func NewMinWithIdAscending[T supportedValueType](capacity int) *Queue[T] {
-+	return &Queue[T]{
-+		items: make([]Item[T], 0, capacity),
-+		less: func(items []Item[T], i, j int) bool {
-+			if items[i].Dist == items[j].Dist {
-+				return items[i].ID < items[j].ID
-+			}
-+			return items[i].Dist < items[j].Dist
-+		},
-+	}
-+}
-+
- // NewMax constructs a priority queue which prioritizes items with greater distance
- func NewMax[T supportedValueType](capacity int) *Queue[T] {
- 	return &Queue[T]{
-```
-
-**File**: `adapters/repos/db/priorityqueue/queue_test.go` (modified, +33/-0)
-```diff
-@@ -225,3 +225,36 @@ func assertPqElementsMatch(t *testing.T, expectedResults []Item[any], pq *Queue[
- 
- 	assert.ElementsMatch(t, expectedResults, results)
- }
-+
-+func TestPriorityQueueMinWithIdAscending(t *testing.T) {
-+	// ids inserted in descending order within each distance group
-+	inserts := []Item[any]{
-+		{ID: 7, Dist: 0.5},
-+		{ID: 3, Dist: 0.5},
-+		{ID: 5, Dist: 0.5},
-+		{ID: 9, Dist: 0.1},
-+		{ID: 1, Dist: 0.1},
-+		{ID: 4, Dist: 0.9},
-+	}
-+	expected := []Item[any]{
-+		{ID: 1, Dist: 0.1},
-+		{ID: 9, Dist: 0.1},
-+		{ID: 3, Dist: 0.5},
-+		{ID: 5, Dist: 0.5},
-+		{ID: 7, Dist: 0.5},
-+		{ID: 4, Dist: 0.9},
-+	}
-+
-+	perms := [][]int{{0, 1, 2, 3, 4, 5}, {5, 4, 3, 2, 1, 0}, {3, 0, 5, 1, 4, 2}, {1, 4, 0, 2, 5, 3}}
-+	for _, perm := range perms {
-+		pq := NewMinWithIdAscending[any](len(inserts))
-+		for _, i := range perm {
-+			pq.Insert(inserts[i].ID, inserts[i].Dist)
++	settled := false
++	defer func() {
++		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
++		if !settled && shard.shut.Load() {
++			l.idleUnloaded.Store(false)
++			l.coldCount.Store(-1)
++			l.markUnloaded()
 +		}
-+		got := make([]Item[any], 0, pq.Len())
-+		for pq.Len() > 0 {
-+			got = append(got, pq.Pop())
-+		}
-+		assert.Equal(t, expected, got, "insertion order %v", perm)
-+	}
-+}
-```
-
-**File**: `adapters/repos/db/shard_combine_multi_target.go` (modified, +17/-9)
-```diff
-@@ -12,8 +12,10 @@
- package db
- 
- import (
-+	"cmp"
- 	"context"
- 	"fmt"
-+	"slices"
- 	"sync"
- 
- 	"github.com/google/uuid"
-@@ -167,6 +169,15 @@ func CombineMultiTargetResults(ctx context.Context, shard DistanceForVector, log
++	}()
+ 	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
+ 		// Saved, and idleUnloaded published, before Tearing, from which readers take
+ 		// the shard as unloaded and status reads go to coldStatus.
+@@ -243,6 +252,7 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 			l.unloadMarkedHook()
  		}
- 
- 		joined := hybrid.FusionRelativeScore(weights, fusionInput, targetVectors, false)
-+		// FusionRelativeScore breaks near-equal scores by the last target's raw
-+		// distance and the hashed uuid, which mean nothing across targets. Sort
-+		// strictly by (score, doc id) so ties are ordered like the other methods.
-+		slices.SortFunc(joined, func(a, b *search.Result) int {
-+			if c := cmp.Compare(a.Score, b.Score); c != 0 {
-+				return c
-+			}
-+			return cmp.Compare(*a.DocID, *b.DocID)
-+		})
- 		joinedResults := make([]uint64, len(joined))
- 		joinedDists := make([]float32, len(joined))
- 		for i := range joined {
-@@ -233,25 +244,22 @@ func CombineMultiTargetResults(ctx context.Context, shard DistanceForVector, log
- 		limit = len(combinedResults)
- 	}
- 
--	queue := priorityqueue.NewMin[float32](limit)
--	uuidCounter := make([]uint64, len(combinedResults))
--	count := uint64(0)
-+	// the map is drained in random order; the queue breaks distance ties by id
-+	// so tied objects always come out in the same order
-+	queue := priorityqueue.NewMinWithIdAscending[float32](len(combinedResults))
- 	for id, res := range combinedResults {
- 		if targetDist > 0 && res.distance > targetDist { // targetDist == 0 means no target distance is set
- 			continue
- 		}
--		uuidCounter[count] = id
--		queue.Insert(count, res.distance)
--		count++
--
-+		queue.Insert(id, res.distance)
- 	}
- 	returnResults := make([]uint64, 0, queue.Len())
- 	returnDists := make([]float32, 0, queue.Len())
- 	lim := queue.Len()
- 	for i := 0; i < lim; i++ {
- 		item := queue.Pop()
--		returnResults = append(returnResults, combinedResults[uuidCounter[item.ID]].docId)
--		returnDists = append(returnDists, combinedResults[uuidCounter[item.ID]].distance)
-+		returnResults = append(returnResults, item.ID)
-+		returnDists = append(returnDists, item.Dist)
- 	}
- 
- 	if limit > len(returnResults) {
-```
-
-**File**: `adapters/repos/db/shard_combine_multi_target_test.go` (modified, +119/-0)
-```diff
-@@ -14,6 +14,7 @@ package db
- import (
- 	"context"
- 	"fmt"
-+	"math"
- 	"testing"
- 
- 	"github.com/go-openapi/strfmt"
-@@ -294,3 +295,121 @@ func (f fakeS) VectorDistanceForQuery(ctx context.Context, id uint64, searchVect
- 	}
- 	return returns, nil
- }
-+
-+// TestCombinerTieOrderIsDeterministic pins the order of objects with exactly
-+// equal combined distances to (distance, docID) ascending.
-+func TestCombinerTieOrderIsDeterministic(t *testing.T) {
-+	logger, _ := test.NewNullLogger()
-+	// 0.25 + quarterPlusTwoULP is the next float32 above 0.5
-+	quarterPlusTwoULP := math.Nextafter32(math.Nextafter32(0.25, 1), 1)
-+	targets := []string{"target1", "target2"}
-+	searchVectors := []models.Vector{[]float32{1, 0, 0}, []float32{0, 1, 0}}
-+
-+	cases := []struct {
-+		name       string
-+		joinMethod *dto.TargetCombination
-+		in         [][]search.Result
-+		limit      int
-+		out        []search.Result
-+	}{
-+		{
-+			name:       "sum: three pairs tied, ids inserted out of order",
-+			joinMethod: &dto.TargetCombination{Type: dto.Sum, Weights: []float32{1, 1}},
-+			in: [][]search.Result{
-+				{res(30, 0.1), res(10, 0.1), res(40, 0.2), res(20, 0.2), res(60, 0.3), res(50, 0.3)},
-+				{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2), res(50, 0.3), res(60, 0.3)},
-+			},
-+			limit: 6,
-+			out:   []search.Result{res(10, 0.2), res(30, 0.2), res(20, 0.4), res(40, 0.4), res(50, 0.6), res(60, 0.6)},
-+		},
-+		{
-+			name:       "manual weights: isolation weights {1, 0} leave every pair tied",
-+			joinMethod: &dto.TargetCombination{Type: dto.ManualWeights, Weights: []float32{1, 0}},
-+			in: [][]search.Result{
-+				{res(30, 0.25), res(10, 0.25), res(40, 0.5), res(20, 0.5)},
-+				{res(10, 0.9), res(30, 0.1), res(20, 0.7), res(40, 0.3)},
-+			},
-+			limit: 4,
-+			out:   []search.Result{res(10, 0.25), res(30, 0.25), res(20, 0.5), res(40, 0.5)},
-+		},
-+		{
-+			name:       "sum with limit: the tie straddling the cut keeps the lower id",
-+			joinMethod: &dto.TargetCombination{Type: dto.Sum, Weights: []float32{1, 1}},
-+			in: [][]search.Result{
-+				{res(30, 0.1), res(10, 0.1), res(40, 0.2), res(20, 0.2)},
-+				{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2)},
-+			},
-+			limit: 3,
-+			out:   []search.Result{res(10, 0.2), res(30, 0.2), res(20, 0.4)},
-+		},
-+		{
-+			name:       "minimum: tied minima",
-+			joinMethod: &dto.TargetCombination{Type: dto.Minimum},
-+			in: [][]search.Result{
-+				{res(30, 0.1), res(10, 0.5), res(40, 0.2), res(20, 0.6)},
-+				{res(10, 0.1), res(30, 0.5), res(20, 0.2), res(40, 0.6)},
-+			},
-+			limit: 4,
-+			out:   []search.Result{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2)},
-+		},
-+		{
-+			name:       "relative score: every object fuses to the same score",
-+			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
-+			in: [][]search.Result{
-+				// min 0 and max 1 in both targets, so each pair sums to exactly 1
-+				{res(10, 0), res(30, 1), res(20, 0.5), res(40, 0.25), res(50, 0.75)},
-+				{res(10, 1), res(30, 0), res(20, 0.5), res(40, 0.75), res(50, 0.25)},
-+			},
-+			limit: 5,
-+			out:   []search.Result{res(10, 1), res(20, 1), res(30, 1), res(40, 1), res(50, 1)},
-+		},
-+		{
-+			name:       "relative score: exact ties separated by a near-equal score",
-+			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
-+			in: [][]search.Result{
-+				// 10 and 30 fuse to 0.5, 20 to the next float32 above it; fusion
-+				// treats all three as tied and orders them 30, 20, 10
-+				{res(30, 0.5), res(10, 0), res(20, 0.25), res(40, 0), res(50, 1)},
-+				{res(30, 0), res(10, 0.5), res(20, quarterPlusTwoULP), res(40, 1), res(50, 0)},
-+			},
-+			limit: 5,
-+			out:   []search.Result{res(10, 0.5), res(30, 0.5), res(20, 0.5), res(40, 1), res(50, 1)},
-+		},
-+		{
-+			name:       "relative score: limit cuts through ties separated by a near-equal score",
-+			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
-+			in: [][]search.Result{
-+				{res(30, 0.5), res(10, 0), res(20, 0.25), res(40, 0), res(50, 1)},
-+				{res(30, 0), res(10, 0.5), res(20, quarterPlusTwoULP), res(40, 1), res(50, 0)},
-+			},
-+			limit: 2,
-+			out:   []search.Result{res(10, 0.5), res(30, 0.5)},
-+		},
-+	}
-+
-+	for _, tt := range cases {
-+		t.Run(tt.name, func(t *testing.T) {
-+			idsIn := make([][]uint64, len(tt.in))
-+			distsIn := make([][]float32, len(tt.in))
-+			for i := range tt.in {
-+				distsIn[i] = make([]float32, len(tt.in[i]))
-+				idsIn[i] = make([]uint64, len(tt.in[i]))
-+				for j := range tt.in[i] {
-+					distsIn[i][j] = tt.in[i][j].Dist
-+					idsIn[i][j] = *tt.in[i][j].DocID
-+				}
-+			}
-+
-+			// repeated calls surface any map-iteration-order dependence
-+			for run := 0; run < 50; run++ {
-+				ids, dists, err := CombineMultiTargetResults(context.Background(), fakeS{}, logger, idsIn, distsIn, targets, searchVectors, tt.joinMethod, tt.limit, 0)
-+				require.NoError(t, err)
-+				require.Len(t, ids, len(tt.out), "run %d", run)
-+				for i := range tt.ou
+ 	})
++	settled = true
+ 	switch {
+ 	case unloaded:
+ 		if count := l.coldCount.Load(); count >= 0 {
 ```
 
 ---
 
-### Incident Patch 2: `f2ebff8f` (2026-12-01)
-**Commit Message**: Merge branch 'main' into claude/quizzical-franklin-54a86b
+### Incident Patch 2: `e7e50300` (2026-12-02)
+**Commit Message**: Pin requests spinning on a shard whose idle unload panicked after the shut mark
 
-**File**: `adapters/clients/cluster_node.go` (modified, +6/-2)
+**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +25/-0)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	replicationTypes "github.com/weaviate/weaviate/cluster/replication/types"
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
- 	"github.com/weaviate/weaviate/entities/models"
-+	"github.com/weaviate/weaviate/usecases/replica"
- )
- 
- type RemoteNode struct {
-@@ -33,13 +34,16 @@ func NewRemoteNode(httpClient *http.Client) *RemoteNode {
- 	return &RemoteNode{client: httpClient}
- }
- 
--func (c *RemoteNode) GetNodeStatus(ctx context.Context, hostName, className, shardName, output string) (*models.NodeStatus, error) {
-+func (c *RemoteNode) GetNodeStatus(ctx context.Context, hostName, className, shardName, output string, schemaVersion uint64) (*models.NodeStatus, error) {
- 	p := "/nodes/status"
- 	if className != "" {
- 		p = path.Join(p, className)
- 	}
- 	method := http.MethodGet
--	params := url.Values{"output": []string{output}}
-+	params := url.Values{
-+		"output":                 []string{output},
-+		replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
-+	}
- 	if shardName != "" {
- 		params.Add("shard", shardName)
- 	}
-```
-
-**File**: `adapters/clients/cluster_node_test.go` (modified, +18/-0)
-```diff
-@@ -23,6 +23,8 @@ import (
- 
- 	replicationTypes "github.com/weaviate/weaviate/cluster/replication/types"
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
-+	"github.com/weaviate/weaviate/entities/verbosity"
-+	"github.com/weaviate/weaviate/usecases/replica"
- )
- 
- func TestRemoteNode_GetRebalanceDraft(t *testing.T) {
-@@ -93,3 +95,19 @@ func TestRemoteNode_GetRebalanceDraft(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestRemoteNodeStatusCarriesTheSchemaVersion checks a node status request
-+// puts the asking node's class version on the wire.
-+func TestRemoteNodeStatusCarriesTheSchemaVersion(t *testing.T) {
-+	var got string
-+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		got = r.URL.Query().Get(replica.SchemaVersionKey)
-+		_, _ = w.Write([]byte(`{}`))
-+	}))
-+	defer ts.Close()
-+
-+	_, err := NewRemoteNode(ts.Client()).GetNodeStatus(t.Context(), ts.URL[7:], "C1", "", verbosity.OutputVerbose, 7)
-+
-+	require.NoError(t, err)
-+	require.Equal(t, "7", got)
-+}
-```
-
-**File**: `adapters/clients/remote_index.go` (modified, +27/-12)
-```diff
-@@ -62,6 +62,13 @@ func NewRemoteIndex(httpClient *http.Client) *RemoteIndex {
- 	}}
- }
- 
-+// schemaVersionQuery carries the coordinator's class version, so a receiving
-+// node that has not applied the class yet waits for it instead of reporting the
-+// index missing.
-+func schemaVersionQuery(schemaVersion uint64) string {
-+	return url.Values{replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)}}.Encode()
-+}
-+
- func (c *RemoteIndex) PutObject(ctx context.Context, host, index,
- 	shard string, obj *storobj.Object, schemaVersion uint64,
- ) error {
-@@ -187,7 +194,7 @@ func (c *RemoteIndex) BatchAddReferences(ctx context.Context, hostName, indexNam
- 
- func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
- 	shardName string, id strfmt.UUID, selectProps search.SelectProperties,
--	additional additional.Properties,
-+	additional additional.Properties, schemaVersion uint64,
- ) (*storobj.Object, error) {
- 	selectPropsBytes, err := json.Marshal(selectProps)
- 	if err != nil {
-@@ -205,8 +212,9 @@ func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
- 	req, err := setupRequest(ctx, http.MethodGet, hostName,
- 		fmt.Sprintf("/indices/%s/shards/%s/objects/%s", indexName, shardName, id),
- 		url.Values{
--			"additional":       []string{additionalEncoded},
--			"selectProperties": []string{selectPropsEncoded},
-+			"additional":             []string{additionalEncoded},
-+			"selectProperties":       []string{selectPropsEncoded},
-+			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
- 		}.Encode(),
- 		nil)
- 	if err != nil {
-@@ -250,11 +258,14 @@ func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
- }
- 
- func (c *RemoteIndex) Exists(ctx context.Context, hostName, indexName,
--	shardName string, id strfmt.UUID,
-+	shardName string, id strfmt.UUID, schemaVersion uint64,
- ) (bool, error) {
- 	req, err := setupRequest(ctx, http.MethodGet, hostName,
- 		fmt.Sprintf("/indices/%s/shards/%s/objects/%s", indexName, shardName, id),
--		url.Values{"check_exists": []string{"true"}}.Encode(),
-+		url.Values{
-+			"check_exists":           []string{"true"},
-+			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
-+		}.Encode(),
- 		nil)
- 	if err != nil {
- 		return false, fmt.Errorf("create http request: %w", err)
-@@ -334,7 +345,7 @@ func (c *RemoteIndex) MergeObject(ctx context.Context, hostName, indexName,
- }
- 
- func (c *RemoteIndex) MultiGetObjects(ctx context.Context, hostName, indexName,
--	shardName string, ids []strfmt.UUID,
-+	shardName string, ids []strfmt.UUID, schemaVersion uint64,
- ) ([]*storobj.Object, error) {
- 	idsBytes, err := json.Marshal(ids)
- 	if err != nil {
-@@ -343,7 +354,10 @@ func (c *RemoteIndex) MultiGetObjects(ctx context.Context, hostName, indexName,
- 	idsEncoded := base64.StdEncoding.EncodeToString(idsBytes)
- 	req, err := setupRequest(ctx, http.MethodGet, hostName,
- 		fmt.Sprintf("/indices/%s/shards/%s/objects", indexName, shardName),
--		url.Values{"ids": []string{idsEncoded}}.Encode(),
-+		url.Values{
-+			"ids":                    []string{idsEncoded},
-+			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
-+		}.Encode(),
- 		nil)
- 	if err != nil {
- 		return nil, errors.Wrap(err, "open http request")
-@@ -399,6 +413,7 @@ func (c *RemoteIndex) SearchShard(ctx context.Context, host, index, shard string
- 	targetCombination *dto.TargetCombination,
- 	properties []string,
- 	vectorIndexParams *searchparams.VectorIndexParams,
-+	schemaVersion uint64,
- ) ([]*storobj.Object, []float32, []helpers.ShardQueryProfile, error) {
- 	// new request
- 	body, err := clusterapi.IndicesPayloads.SearchParams.
-@@ -408,7 +423,7 @@ func (c *RemoteIndex) SearchShard(ctx context.Context, host, index, shard string
- 	}
- 	req, err := setupRequest(ctx, http.MethodPost, host,
- 		fmt.Sprintf("/indices/%s/shards/%s/objects/_search", index, shard),
--		"", bytes.NewReader(body))
-+		schemaVersionQuery(schemaVersion), bytes.NewReader(body))
- 	if err != nil {
- 		return nil, nil, nil, fmt.Errorf("create http request: %w", err)
- 	}
-@@ -448,7 +463,7 @@ func (r *aggregateResp) decode(data []byte) (err error) {
- }
- 
- func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
--	shard string, params aggregation.Params,
-+	shard string, params aggregation.Params, schemaVersion uint64,
- ) (*aggregation.Result, error) {
- 	// create new request
- 	body, err := clusterapi.IndicesPayloads.AggregationParams.Marshal(params)
-@@ -457,7 +472,7 @@ func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
- 	}
- 	req, err := setupRequest(ctx, http.MethodPost, hostName,
- 		fmt.Sprintf("/indices/%s/shards/%s/objects/_aggregations", index, shard),
--		"", bytes.NewReader(body))
-+		schemaVersionQuery(schemaVersion), bytes.NewReader(body))
- 	if err != nil {
- 		return nil, fmt.Errorf("create http request: %w", err)
- 	}
-@@ -483,15 +498,15 @@ func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
- }
- 
- func (c *RemoteIndex
-```
-
-**File**: `adapters/clients/remote_index_test.go` (modified, +46/-7)
-```diff
-@@ -30,6 +30,7 @@ import (
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync"
- 	"sync/atomic"
+@@ -15,6 +15,7 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"math"
++	"sync/atomic"
  	"testing"
  	"time"
-@@ -42,6 +43,7 @@ import (
- 	clusterapi "github.com/weaviate/weaviate/adapters/handlers/rest/clusterapi/shared"
- 	"github.com/weaviate/weaviate/entities/aggregation"
- 	"github.com/weaviate/weaviate/usecases/queryadmission"
-+	"github.com/weaviate/weaviate/usecases/replica"
- )
  
- func TestRemoteIndexReInitShardIn(t *testing.T) {
-@@ -308,7 +310,7 @@ func TestRemoteIndexExistsFailedCheck(t *testing.T) {
- 	client := newRemoteIndex(ts.Client())
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			exists, err := client.Exists(context.Background(), tt.host, "C1", "S1", id)
-+			exists, err := client.Exists(context.Background(), tt.host, "C1", "S1", id, 0)
- 			require.Error(t, err)
- 			assert.False(t, exists)
- 		})
-@@ -484,7 +486,7 @@ func TestRemoteIndexSearchShardShedRehydratesOverloaded(t *testing.T) {
- 	}
- 
- 	_, _, _, err := client.SearchShard(ctx, fs.host, "C1", "S1",
--		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil)
-+		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 0)
- 	require.Error(t, err)
- 	require.ErrorIs(t, err, queryadmission.ErrOverloaded,
- 		"a cross-node admission shed (429) surviving retry exhaustion must carry ErrOverloaded, got: %v", err)
-@@ -510,7 +512,7 @@ func TestRemoteIndexSearchShardNon429NotOverloaded(t *testing.T) {
- 	}
- 
- 	_, _, _, err := client.SearchShard(ctx, fs.host, "C1", "S1",
--		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil)
-+		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 0)
- 	require.Error(t, err)
- 	require.NotErrorIs(t, err, queryadmission.ErrOverloaded)
- }
-@@ -533,7 +535,7 @@ func TestRemoteIndexAggregateShedRehydratesOverloaded(t *testing.T) {
- 		_, _ = w.Write([]byte("node overloaded, request shed"))
- 	}
- 
--	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
-+	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
- 	require.Error(t, err)
- 	require.ErrorIs(t, err, queryadmission.ErrOverloaded,
- 		"a cross-node aggregation shed (429) surviving retry exhaustion must carry ErrOverloaded, got: %v", err)
-@@ -555,7 +557,7 @@ func TestRemoteIndexAggregateNon429NotOverloaded(t *testing.T) {
- 		_, _ = w.Write([]byte("boom"))
- 	}
- 
--	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
-+	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
- 	require.Error(t, err)
- 	require.NotErrorIs(t, err, queryadmission.ErrOverloaded)
- }
-@@ -582,7 +584,7 @@ func TestRemoteIndexAggregateRetriesOnce(t *testing.T) {
- 				w.WriteHeader(code)
- 			}
- 
--			_, err := client.Aggregate(t.Context(), fs.host, "C1", "S1", aggregation.Params{})
-+			_, err := client.Aggregate(t.Context(), fs.host, "C1", "S1", aggregation.Params{}, 0)
- 			require.Error(t, err)
- 			require.Equal(t, int64(2), attempts.Load())
- 		})
-@@ -634,7 +636,7 @@ func TestRemoteIndexAggregateBoundedByCallerDeadline(t *testing.T) {
- 				defer cancel()
- 			}
- 
--			res, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
-+			res, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
- 			if tt.wantErr != nil {
- 				require.ErrorIs(t, err, tt.wantErr)
- 				return
-@@ -645,3 +647,40 @@ func TestRemoteIndexAggregateBoundedByCallerDeadline(t *testing.T) {
- 		})
+@@ -354,3 +355,27 @@ func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing
+ 		}
  	}
  }
 +
-+// TestRemoteIndexReadsCarryTheSchemaVersion checks each shard read puts the
-+// coordinator's class version on the wire, as writes do.
-+func TestRemoteIndexReadsCarryTheSchemaVersion(t *testing.T) {
-+	var mu sync.Mutex
-+	got := map[string]string{}
-+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		mu.Lock()
-+		defer mu.Unlock()
-+		read := r.URL.Path
-+		if r.URL.Query().Get("check_exists") == "true" {
-+			read += "?exists"
-+		}
-+		got[read] = r.URL.Query().Get(replica.SchemaVersionKey)
-+		w.WriteHeader(http.StatusNotFound)
-+	}))
-+	defer ts.Close()
-+	host, client, ctx := ts.URL[7:], newRemoteIndex(ts.Client()), t.Context()
-+	const id = strfmt.UUID("c5e2ea4f-7d4c-4b6e-8a1e-2a9b1f0d3c11")
++func TestLazyLoadShard_PanicAfterTheShutMarkAnswersLikeAShutShard(t *testing.T) {
++	f := newUnloadFixture(t)
++	f.put(t)
++	var flights atomic.Int64
++	f.lazy.reloadFlightHook = func() { flights.Add(1) }
++	f.lazy.unloadMarkedHook = func() { panic("injected teardown panic") }
++	func() {
++		defer func() { require.NotNil(t, recover()) }()
++		f.lazy.TryUnload(testCtx(), UnloadRequest{})
++	}()
++	f.lazy.unloadMarkedHook = nil
 +
-+	_, _ = client.GetObject(ctx, host, "C1", "S1", id, nil, additional.Properties{}, 7)
-+	_, _ = client.Exists(ctx, host, "C1", "S1", id, 7)
-+	_, _ = client.MultiGetObjects(ctx, host, "C1", "S1", []strfmt.UUID{id}, 7)
-+	_, _, _, _ = client.SearchShard(ctx, host, "C1", "S1", nil, nil, 0, 1, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 7)
-+	_, _ = client.Aggregate(ctx, host, "C1", "S1", aggregation.Params{}, 7)
-+	_, _ = client.FindUUIDs(ctx, host, "C1", "S1", nil, 1, 7)
-+
-+	objects := "/indices/C1/shards/S1/objects"
-+	require.Equal(t, map[string]string{
-+		objects + "/" + id.String():             "7",
-+		objects + "/" + id.String() + "?exists": "7",
-+		objects:                                 "7",
-+		objects + "/_search":                    "
++	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
++	defer cancel()
++	_, release, err := f.index.GetShard(ctx, f.name)
++	release()
++	require.ErrorIs(t, err, errAlreadyShutdown)
++	_, release, err = f.index.getOrInitShard(ctx, f.name)
++	release()
++	require.NotErrorIs(t, err, context.DeadlineExceeded)
++	require.Zero(t, flights.Load())
++	require.Zero(t, f.unloader.registry.Loaded())
++}
 ```
 
-**File**: `adapters/clients/replication.go` (modified, +11/-9)
+---
+
+### Incident Patch 3: `3df9a35b` (2026-12-02)
+**Commit Message**: Keep the shard serving when saving its figures at an idle unload panics
+
+**File**: `adapters/repos/db/shard_lazyloader.go` (modified, +2/-2)
 ```diff
-@@ -85,10 +85,10 @@ func NewReplicationClient(httpClient *http.Client) (*replicationClient, error) {
- // FetchObject fetches one object it exits
- func (c *replicationClient) FetchObject(ctx context.Context, host, index,
- 	shard string, id strfmt.UUID, selectProps search.SelectProperties,
--	additional additional.Properties, numRetries int,
-+	additional additional.Properties, numRetries int, schemaVersion uint64,
- ) (replica.Replica, error) {
- 	resp := replica.Replica{}
--	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", id.String(), nil, 0)
-+	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", id.String(), nil, schemaVersion)
- 	if err != nil {
- 		return resp, fmt.Errorf("create http request: %w", err)
- 	}
-@@ -97,7 +97,7 @@ func (c *replicationClient) FetchObject(ctx context.Context, host, index,
- }
- 
- func (c *replicationClient) DigestObjects(ctx context.Context,
--	host, index, shard string, ids []strfmt.UUID, numRetries int,
-+	host, index, shard string, ids []strfmt.UUID, numRetries int, schemaVersion uint64,
- ) (result []types.RepairResponse, err error) {
- 	var resp []types.RepairResponse
- 	body, err := json.Marshal(ids)
-@@ -106,7 +106,7 @@ func (c *replicationClient) DigestObjects(ctx context.Context,
- 	}
- 	req, err := newHttpReplicaRequest(
- 		ctx, http.MethodGet, host, index, shard,
--		"", "_digest", bytes.NewReader(body), 0)
-+		"", "_digest", bytes.NewReader(body), schemaVersion)
- 	if err != nil {
- 		return resp, fmt.Errorf("create http request: %w", err)
- 	}
-@@ -115,7 +115,7 @@ func (c *replicationClient) DigestObjects(ctx context.Context,
- }
- 
- func (c *replicationClient) DigestObjectsInRange(ctx context.Context,
--	host, index, shard string, initialUUID, finalUUID strfmt.UUID, limit int,
-+	host, index, shard string, initialUUID, finalUUID strfmt.UUID, limit int, schemaVersion uint64,
- ) ([]types.RepairDigest, error) {
- 	body, err := json.Marshal(replica.DigestObjectsInRangeReq{
- 		InitialUUID: initialUUID,
-@@ -131,7 +131,7 @@ func (c *replicationClient) DigestObjectsInRange(ctx context.Context,
- 
- 	req, err := newHttpReplicaRequest(
- 		ctx, http.MethodPost, host, index, shard,
--		"", "digestsInRange", bytes.NewReader(body), 0)
-+		"", "digestsInRange", bytes.NewReader(body), schemaVersion)
- 	if err != nil {
- 		return nil, fmt.Errorf("create http request: %w", err)
- 	}
-@@ -655,7 +655,7 @@ func (c *replicationClient) OverwriteObjects(ctx context.Context,
- }
- 
- func (c *replicationClient) FetchObjects(ctx context.Context, host,
--	index, shard string, ids []strfmt.UUID,
-+	index, shard string, ids []strfmt.UUID, schemaVersion uint64,
- ) ([]replica.Replica, error) {
- 	resp := make(replica.Replicas, len(ids))
- 	idsBytes, err := json.Marshal(ids)
-@@ -665,12 +665,14 @@ func (c *replicationClient) FetchObjects(ctx context.Context, host,
- 
- 	idsEncoded := base64.StdEncoding.EncodeToString(idsBytes)
- 
--	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", "", nil, 0)
-+	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", "", nil, schemaVersion)
- 	if err != nil {
- 		return nil, fmt.Errorf("create http request: %w", err)
- 	}
- 
--	req.URL.RawQuery = url.Values{"ids": []string{idsEncoded}}.Encode()
-+	query := req.URL.Query()
-+	query.Set("ids", idsEncoded)
-+	req.URL.RawQuery = query.Encode()
- 	err = c.doCustomUnmarshal(c.timeoutUnit*COMMIT_TIMEOUT_VALUE, req, nil, resp.UnmarshalBinary, MAX_RETRIES)
- 	return resp, err
- }
+@@ -93,7 +93,7 @@ type LazyLoadShard struct {
+ 	loadWaiters atomic.Int32
+ 	// unloadMarkedHook, set only by tests, runs inside TryUnload once shardCreateLocks is released.
+ 	unloadMarkedHook func()
+-	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shut shard.
++	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shard it is about to mark shut.
+ 	unloadCountHook func()
+ 	// idleUnloaded is set from a TryUnload's teardown until a load publishes the shard again; see coldStatus.
+ 	idleUnloaded atomic.Bool
+@@ -1409,7 +1409,7 @@ func (l *LazyLoadShard) loadState() (loaded, tearing bool) {
+ 		case unloadPhaseTearing:
+ 			return false, true
+ 		case unloadPhaseDeciding:
+-			// TryUnload holds the mutex only for try-locks, atomics and counting the shut shard here.
++			// TryUnload holds the mutex only for try-locks, atomics and counting the shard here.
+ 			runtime.Gosched()
+ 			continue
+ 		default:
 ```
 
-**File**: `adapters/clients/replication_count_objects_test.go` (modified, +1/-0)
+**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +21/-12)
 ```diff
-@@ -76,6 +76,7 @@ func TestFinderCountObjects_ReplicaInMaintenance(t *testing.T) {
- 			metrics, err := replica.NewMetrics(nil)
- 			require.NoError(t, err)
- 			finder := replica.NewFinder("C1", nil, nil, "node0", newReplicationClient(t, http.DefaultClient),
-+				nil,
- 				metrics, logger, func() string { return "" })
+@@ -214,18 +214,27 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 		// Checked where no pin can start: only a load re-derives the hold, and queued records would wait for the next load.
+ 		return len(shard.migrationMirrors.heldUnarmed()) == 0 && !shard.indexQueuesHoldWork()
+ 	}
+-	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, func() {
+-		// Shut, so no pin can change what is saved. Saved, and idleUnloaded published, before
+-		// Tearing, from which readers take the shard as unloaded and status reads go to coldStatus.
+-		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
++	// No pin is left or can start, so the figures are exact; read before shut, so a panic leaves the shard serving.
++	var count int64
++	var dims *map[string]usagetypes.Dimensionality
++	var compression *map[string]bool
++	capture := func() {
+ 		if l.unloadCountHook != nil {
+ 			l.unloadCountHook()
+ 		}
+ 		// Not cancellable, like the teardown: a stopped policy must not leave the figures unknown.
+ 		captureCtx := context.WithoutCancel(ctx)
+-		l.coldCount.Store(l.countBeforeTeardown(captureCtx, shard))
+-		l.savedDims.Store(l.dimensionsBeforeTeardown(captureCtx, shard))
+-		l.savedCompression.Store(compressionBeforeTeardown(shard))
++		count = l.countBeforeTeardown(captureCtx, shard)
++		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
++		compression = compressionBeforeTeardown(shard)
++	}
++	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
++		// Saved, and idleUnloaded published, before Tearing, from which readers take
++		// the shard as unloaded and status reads go to coldStatus.
++		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
++		l.coldCount.Store(count)
++		l.savedDims.Store(dims)
++		l.savedCompression.Store(compression)
+ 		l.idleUnloaded.Store(true)
+ 		l.unloadPhase.Store(unloadPhaseTearing)
+ 		releaseCreateLock()
+@@ -257,8 +266,8 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
+ 	return unloaded
+ }
  
- 			plan := types.ReadRoutingPlan{
+-// countBeforeTeardown is the exact object count of a shard an unload just marked
+-// shut, or -1 if it cannot be read. No pin is left or can start, so no write
++// countBeforeTeardown is the exact object count of a shard an unload is about to
++// mark shut, or -1 if it cannot be read. No pin is left or can start, so no write
+ // changes it. A disk count after the teardown would miss the memtable it
+ // flushes: that segment gets the sidecar a cold count reads only at its next load.
+ func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) int64 {
+@@ -272,7 +281,7 @@ func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) i
+ }
+ 
+ // dimensionsBeforeTeardown is each target vector's raw dimensionality of a shard
+-// an unload just marked shut, read like countBeforeTeardown, or nil if one cannot
++// an unload is about to mark shut, read like countBeforeTeardown, or nil if one cannot
+ // be read or the gauges are off, which the disk fallback covers once they are
+ // back on. The figures are raw, so the observer applies the vector index config
+ // current at each pass, as a reload would.
+@@ -307,8 +316,8 @@ func compressesAtLoad(cfg schemaConfig.VectorIndexConfig) bool {
+ 	}
+ }
+ 
+-// compressionBeforeTeardown is, per target vector of a shard an unload just
+-// marked shut, whether its index holds compressed data a load restores, which
++// compressionBeforeTeardown is, per target vector of a shard an unload is about
++// to mark shut, whether its index holds compressed data a load restores, which
+ // excludes the BQ a load builds from the config of the moment.
+ func compressionBeforeTeardown(shard *Shard) *map[string]bool {
+ 	configs := shard.index.GetVectorIndexConfigs()
 ```
 
-**File**: `adapters/clients/replication_grpc.go` (modified, +17/-13)
+**File**: `adapters/repos/db/shard_lazyloader_unload_test.go` (modified, +1/-1)
 ```diff
-@@ -283,7 +283,7 @@ func (c *grpcReplicationClient) Abort(ctx context.Context, host, index, shard, r
- // ── Read operations (RClient) ────────────────────────────────────────────────
- 
- func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, shard string,
--	id strfmt.UUID, _ search.SelectProperties, _ additional.Properties, numRetries int,
-+	id strfmt.UUID, _ search.SelectProperties, _ additional.Properties, numRetries int, schemaVersion uint64,
- ) (replica.Replica, error) {
- 	client, err := c.getClient(host)
- 	if err != nil {
-@@ -294,9 +294,10 @@ func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, sh
- 	defer cancel()
- 
- 	resp, err := client.FetchObject(ctx, &protocol.FetchObjectRequest{
--		Index: index,
--		Shard: shard,
--		Uuid:  id.String(),
-+		Index:         index,
-+		Shard:         shard,
-+		Uuid:          id.String(),
-+		SchemaVersion: schemaVersion,
- 	}, grpc_retry.WithMax(uint(numRetries)))
- 	if err != nil {
- 		return replica.Replica{}, fmt.Errorf("gRPC FetchObject: %w", err)
-@@ -310,7 +311,7 @@ func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, sh
- }
- 
- func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, shard string,
--	ids []strfmt.UUID,
-+	ids []strfmt.UUID, schemaVersion uint64,
- ) ([]replica.Replica, error) {
- 	client, err := c.getClient(host)
- 	if err != nil {
-@@ -323,9 +324,10 @@ func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, s
- 	defer cancel()
- 
- 	resp, err := client.FetchObjects(ctx, &protocol.FetchObjectsRequest{
--		Index: index,
--		Shard: shard,
--		Uuids: clusterapi.UUIDsToStrings(ids),
-+		Index:         index,
-+		Shard:         shard,
-+		Uuids:         clusterapi.UUIDsToStrings(ids),
-+		SchemaVersion: schemaVersion,
- 	})
- 	if err != nil {
- 		return nil, fmt.Errorf("gRPC FetchObjects: %w", err)
-@@ -339,7 +341,7 @@ func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, s
- }
- 
- func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index, shard string,
--	ids []strfmt.UUID, numRetries int,
-+	ids []strfmt.UUID, numRetries int, schemaVersion uint64,
- ) ([]types.RepairResponse, error) {
- 	client, err := c.getClient(host)
- 	if err != nil {
-@@ -350,9 +352,10 @@ func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index,
- 	defer cancel()
- 
- 	resp, err := client.DigestObjects(ctx, &protocol.DigestObjectsRequest{
--		Index: index,
--		Shard: shard,
--		Ids:   clusterapi.UUIDsToStrings(ids),
-+		Index:         index,
-+		Shard:         shard,
-+		Ids:           clusterapi.UUIDsToStrings(ids),
-+		SchemaVersion: schemaVersion,
- 	}, grpc_retry.WithMax(uint(numRetries)))
- 	if err != nil {
- 		return nil, fmt.Errorf("gRPC DigestObjects: %w", err)
-@@ -362,7 +365,7 @@ func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index,
- }
- 
- func (c *grpcReplicationClient) DigestObjectsInRange(ctx context.Context, host, index, shard string,
--	initialUUID, finalUUID strfmt.UUID, limit int,
-+	initialUUID, finalUUID strfmt.UUID, limit int, schemaVersion uint64,
- ) ([]types.RepairDigest, error) {
- 	client, err := c.getClient(host)
- 	if err != nil {
-@@ -379,6 +382,7 @@ func (c *grpcReplicationClient) DigestObjectsInRange(ctx context.Context, host,
- 		FinalUuid:      finalUUID.String(),
- 		Limit:          int32(limit),
- 		AcceptEncoding: replica.RepairDigestsEncodingPacked,
-+		SchemaVersion:  schemaVersion,
- 	})
- 	if err != nil {
- 		if nrErr := asyncNotReadyGRPCError(err); nrErr != nil {
-```
-
-**File**: `adapters/clients/replication_grpc_test.go` (modified, +64/-12)
-```diff
-@@ -86,6 +86,9 @@ type fakeGRPCReplicationServer struct {
- 	lastCompareDigestsReq atomic.Pointer[pb.CompareDigestsRequest]
- 	lastDigestsInRangeReq atomic.Pointer[pb.DigestObjectsInRangeRequest]
- 
-+	// readSchemaVersion holds the schema_version of the last FetchObject, FetchObjects and DigestObjects.
-+	readSchemaVersion atomic.Uint64
-+
- 	countObjectsErr error
- 
- 	compareRootsMultiErr     error
-@@ -268,6 +271,7 @@ func (f *fakeGRPCReplicationServer) Abort(_ context.Context, req *pb.AbortReques
- }
- 
- func (f *fakeGRPCReplicationServer) FetchObject(_ context.Context, req *pb.FetchObjectRequest) (*pb.FetchObjectResponse, error) {
-+	f.readSchemaVersion.Store(req.GetSchemaVersion())
- 	assert.Equal(f.t, "C1", req.GetIndex())
- 	assert.Equal(f.t, "S1", req.GetShard())
- 
-@@ -278,6 +282,7 @@ func (f *fakeGRPCReplicationServer) FetchObject(_ context.Context, req *pb.Fetch
- }
- 
- func (f *fakeGRPCReplicationServer) FetchObjects(_ context.Context, req *pb.FetchObjectsRequest) (*pb.FetchObjectsResponse, error) {
-+	f.readSchemaVersion.Store(req.GetSchemaVersion())
- 	assert.Equal(f.t, "C1", req.GetIndex())
- 	assert.Equal(f.t, "S1", req.GetShard())
- 
-@@ -288,6 +293,7 @@ func (f *fakeGRPCReplicationServer) FetchObjects(_ context.Context, req *pb.Fetc
- }
- 
- func (f *fakeGRPCReplicationServer) DigestObjects(_ context.Context, req *pb.DigestObjectsRequest) (*pb.DigestObjectsResponse, error) {
-+	f.readSchemaVersion.Store(req.GetSchemaVersion())
- 	assert.Equal(f.t, "C1", req.GetIndex())
- 	assert.Equal(f.t, "S1", req.GetShard())
- 
-@@ -716,7 +722,7 @@ func TestGRPCReplicationFetchObject(t *testing.T) {
- 
- 	t.Run("Success", func(t *testing.T) {
- 		resp, err := client.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
--			expected.ID, nil, additional.Properties{}, 9)
-+			expected.ID, nil, additional.Properties{}, 9, 0)
- 		require.Nil(t, err)
- 		assert.Equal(t, expected.ID, resp.ID)
- 		assert.Equal(t, expected.Deleted, resp.Deleted)
-@@ -725,15 +731,15 @@ func TestGRPCReplicationFetchObject(t *testing.T) {
- 
- 	t.Run("DecodeResponse", func(t *testing.T) {
- 		_, err := client.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
--			strfmt.UUID(RequestMalFormedResponse), nil, additional.Properties{}, 9)
-+			strfmt.UUID(RequestMalFormedResponse), nil, additional.Properties{}, 9, 0)
- 		assert.NotNil(t, err)
- 		assert.Contains(t, err.Error(), "unmarshal")
- 	})
- 
- 	t.Run("ConnectionError", func(t *testing.T) {
- 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
- 		_, err := closedClient.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
--			UUID1, nil, additional.Properties{}, 9)
-+			UUID1, nil, additional.Properties{}, 9, 0)
- 		assert.NotNil(t, err)
- 		assert.Contains(t, err.Error(), "connection")
- 	})
-@@ -786,7 +792,7 @@ func TestGRPCReplicationFetchObjects(t *testing.T) {
- 
- 	t.Run("Success", func(t *testing.T) {
- 		resp, err := client.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
--			[]strfmt.UUID{expected[0].ID})
-+			[]strfmt.UUID{expected[0].ID}, 0)
- 		require.Nil(t, err)
- 		require.Len(t, resp, 2)
- 		assert.Equal(t, expected[0].ID, resp[0].ID)
-@@ -799,15 +805,15 @@ func TestGRPCReplicationFetchObjects(t *testing.T) {
- 
- 	t.Run("DecodeResponse", func(t *testing.T) {
- 		_, err := client.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
--			[]strfmt.UUID{strfmt.UUID(RequestMalFormedResponse)})
-+			[]strfmt.UUID{strfmt.UUID(RequestMalFormedResponse)}, 0)
- 		assert.NotNil(t, err)
- 		assert.Contains(t, err.Error(), "unmarshal")
- 	})
- 
- 	t.Run("ConnectionError", func(t *testing.T) {
- 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
- 		_, err := closedClient.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
--			[]strfmt.UUID{UUID1})
-+			[]strfmt.UUID{UUID1}, 0)
- 		assert.NotNil(t, err)
- 		assert.Contains(t, err.Error(), "connection")
- 	})
-@@ -855,7 +861,7 @@ func TestGRPCReplicationDigestObjects(t *testing.T) {
- 			[]strfmt.UUID{
- 				strfmt.UUID(expected[0].ID),
- 				strfmt.UUID(expected[1].ID),
--			}, 9)
-+			}, 9, 0)
- 		require.Nil(t, err)
- 		require.Len(t, resp, 2)
- 		assert.Equal(t, expected[0].ID, resp[0].ID)
-@@ -871,7 +877,7 @@ func TestGRPCReplicationDigestObjects(t *testing.T) {
- 	t.Run("ConnectionError", func(t *testing.T) {
- 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
- 		_, err := closedClient.DigestObjects(ctx, "passthrough:bufnet", "C1", "S1",
--			[]strfmt.UUID{UUID1}, 9)
-+			[]strfmt.UUID{UUID1}, 9, 0)
- 		assert.NotNil(t, err)
- 		assert.Contains(t, err.Error(), "connection")
- 	})
-@@ -1342,7 +1348,7 @@ func TestGRPCReplicationDigestObjectsInRangeEncoding(t *testing.T) {
- 		client, cleanup := setupGRPCTestServer(t, fake)
- 		defer cleanup()
- 
--		resp, err := client.DigestObjectsInRange(context.Background(), "passthrough:bufnet", "C1", "S1", initial, final, 10)
-+		resp, err := client.DigestObjectsInRange(context.Background(), "passthrough:bufnet", "C1", "S1", initial, final, 10, 0)
+@@ -435,7 +435,7 @@ func TestTryShutdownIdleChecksInUseBeforeIdle(t *testing.T) {
+ 			release()
+ 		}
+ 		ran := false
+-		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil)
++		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil, nil)
  		require.NoError(t, err)
- 		require.Equal(t, digests, resp)
+ 		require.False(t, unloaded)
+ 		require.Equal(t, !pinned, ran, "the idle check runs only once the in-use check passed")
+```
+
+**File**: `adapters/repos/db/shard_shutdown.go` (modified, +5/-1)
+```diff
+@@ -356,9 +356,10 @@ func (s *Shard) performShutdown(ctx context.Context) (err error) {
+ // a shard that is shut, pinned or asked to shut down or drop, and never sets
+ // shutdownRequested, so a concurrent pin is never answered errShutdownInProgress.
+ // stillIdle runs once no pin is left or can start, so it sees every stamp made under one.
++// capture runs next, before shut is set, so a panic in it leaves the shard serving.
+ // marked runs once shut is set, before the teardown; the caller releases
+ // shardCreateLocks there.
+-func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, marked func()) (bool, error) {
++func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, capture, marked func()) (bool, error) {
+ 	if !s.shutdownLock.TryLock() {
+ 		return false, nil
+ 	}
+@@ -372,6 +373,9 @@ func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, mark
+ 	if !stillIdle() {
+ 		return false, nil
+ 	}
++	if capture != nil {
++		capture()
++	}
+ 	if err := s.teardownLocked(ctx, marked); err != nil {
+ 		if s.teardownErr == nil {
+ 			s.teardownErr = err
+```
+
+**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +57/-10)
+```diff
+@@ -296,14 +296,61 @@ func TestNodesStatusReleasesItsPinOnPanic(t *testing.T) {
+ }
  
-@@ -1359,7 +1365,7 @@ func TestGRPC
+ func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing.T) {
+-	f := newUnloadFixture(t)
+-	id := f.put(t)
+-	s := f.lazy.currentShard()
+-	restore := replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
+-	func() {
+-		defer func() { require.NotNil(t, recover()) }()
+-		f.lazy.TryUnload(testCtx(), UnloadRequest{})
+-	}()
+-	restore()
+-	require.True(t, f.exists(t, id), "the collector logs a panicked unload as a shard that stays loaded")
++	for _, tt := range []struct {
++		name string
++		arm  func(t *testing.T, f *unloadFixture, s *Shard) func()
++	}{
++		{name: "count", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
++			f.lazy.unloadCountHook = func() { panic("injected count panic") }
++			return func() { f.lazy.unloadCountHook = nil }
++		}},
++		{name: "compression", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
++			return replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
++		}},
++	} {
++		for _, shutdown := range []bool{false, true} {
++			t.Run(fmt.Sprintf("%s, shutdown=%v", tt.name, shutdown), func(t *testing.T) {
++				f := newUnloadFixture(t)
++				id := f.put(t)
++				s := f.lazy.currentShard()
++				undo := tt.arm(t, f, s)
++				func() {
++					defer func() { require.NotNil(t, recover()) }()
++					f.lazy.TryUnload(testCtx(), UnloadRequest{})
++				}()
++				undo()
++
++				require.Same(t, s, f.lazy.currentShard())
++				require.False(t, s.teardownFinished(), "a vector index drop takes the loaded path")
++				require.EqualValues(t, 1, f.unloader.registry.Loaded())
++				require.False(t, f.lazy.idleUnloaded.Load())
++				require.EqualValues(t, -1, f.lazy.coldCount.Load())
++				require.Nil(t, f.lazy.savedDims.Load())
++				require.Nil(t, f.lazy.savedCompression.Load())
++				node, _ := f.index.shardNodeStatus(testCtx(), f.name, f.lazy, 1, 1)
++				require.True(t, node.Loaded)
++				require.True(t, f.exists(t, id))
++				f.put(t)
++				_, release, err := f.index.getOrInitShard(testCtx(), f.name)
++				require.NoError(t, err)
++				release()
++				require.Same(t, f.lazy, f.index.shards.Load(f.name))
++				require.Same(t, s, f.lazy.currentShard())
++
++				if shutdown {
++					require.NoError(t, f.lazy.Shutdown(testCtx()))
++					require.True(t, s.shut.Load())
++					require.NoError(t, s.teardownError())
++					require.Zero(t, f.unloader.registry.Loaded())
++					return
++				}
++				require.True(t, f.lazy.TryUnload(testCtx(), UnloadRequest{}))
++				count, ok := f.lazy.idleUnloadedCount()
++				require.True(t, ok)
++				require.EqualValues(t, 2, count)
++				require.True(t, f.exists(t, id))
++				require.EqualValues(t, 1, f.unloader.registry.Loaded())
++			})
++		}
++	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14161** (2026-12-03): traverser: look up a nearObject beacon's class by name before scanning the schema (@g-despot)
+- **PR #14157** (2026-12-03): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14156** (2026-12-03): backup: make BACKUP_DEDUPE_ENABLED a runtime config (@jeroiraz)
+- **PR #14152** (2026-12-03): fix(objects): key batch reference authorization by class and tenant (@amourao)
 - **PR #14149** (2026-12-02): mcp: refuse tool calls the operational mode forbids (@g-despot)
 - **PR #14147** (2026-12-02): fix: add Content-Type: application/json to Weaviate Embeddings requests (@danmichaeljones)
-- **PR #14145** (2026-12-02): Look up a classless beacon's ref2vec vector only in its property's targets (@amourao)
-- **PR #14139** (2026-12-02): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14135** (2026-12-01): test(acceptance): stop asserting the transient drop-vector "none" marker (@antas-marcin)
-- **PR #14132** (2026-12-01): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
 
 ---
 
@@ -2639,35 +2059,30 @@ fix(search): order tied multi-target results by doc id
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in queue.go
+## X. Read a shard whose idle unload panicked after the shut mark as shut
 
 **RULE**:
-When implementing operations in `adapters/repos/db/priorityqueue/queue.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_lazyloader_unload.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba9d7ff9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8edbf087`: Read a shard whose idle unload panicked after the shut mark as shut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/priorityqueue/queue.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// NewMinWithIdAscending pops the smallest distance first and breaks exact
-// distance ties by ascending ID, so the pop order does not depend on the
-// insertion order.
-func NewMinWithIdAscending[T supportedValueType](capacity int) *Queue[T] {
-	return &Queue[T]{
-		items: make([]Item[T], 0, capacity),
-		less: func(items []Item[T], i, j int) bool {
-			if items[i].Dist == items[j].Dist {
-				return items[i].ID < items[j].ID
-			}
-			return items[i].Dist < items[j].Dist
-		},
-	}
-}
-
+	settled := false
+	defer func() {
+		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
+		if !settled && shard.shut.Load() {
+			l.idleUnloaded.Store(false)
+			l.coldCount.Store(-1)
+			l.markUnloaded()
+		}
+	}()
+	settled = true
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2677,7 +2092,7 @@ func NewMinWithIdAscending[T supportedValueType](capacity int) *Queue[T] {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba9d7ff9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8edbf087` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
