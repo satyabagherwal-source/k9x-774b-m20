@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "82ba6c36",
+    "sourceVersion": "f8accbe3",
     "license": "BSD-3-Clause",
-    "contentHash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
-    "lastHarvestedAt": "2026-12-04T13:36:00.982Z",
+    "contentHash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
+    "lastHarvestedAt": "2026-12-04T20:25:03.203Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "534d2f0c",
+    "sourceVersion": "52235e00",
     "license": "Apache-2.0",
-    "contentHash": "2d51d4de57a6a2caa77e2625cc7044e08de95de3c721ba122a87454af7219db4",
-    "lastHarvestedAt": "2026-12-03T01:16:19.706Z",
+    "contentHash": "a9b488e7cd7f8ea4faa173018425f77888addc0b5285f64f1e0745c408cf369a",
+    "lastHarvestedAt": "2026-12-04T20:25:00.518Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "ce55dc88",
+    "sourceVersion": "bb50785e",
     "license": "MIT",
-    "contentHash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
-    "lastHarvestedAt": "2026-12-03T12:43:51.674Z",
+    "contentHash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
+    "lastHarvestedAt": "2026-12-04T20:24:53.404Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -13025,8 +13025,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4",
     "sourceVersion": "hf-tencent-hy4",
     "license": "Open-Source",
-    "contentHash": "3d0884494fdb1c3a67d3e7ad99671e8aa2ebdc28643935951934da542aca6f9a",
-    "lastHarvestedAt": "2026-11-27T22:14:02.797Z",
+    "contentHash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
+    "lastHarvestedAt": "2026-12-04T20:24:50.200Z",
     "learningId": "learn-huggingface-tencent-hy4"
   },
   "hf-harness-hub-qwen3.8-27b-opencode-adapted": {

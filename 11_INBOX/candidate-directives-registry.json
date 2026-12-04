@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:12:43.158Z",
+  "last_updated": "2026-12-04T20:25:10.077Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106890,6 +106890,57 @@
       "source_repo": "trufflesecurity-trufflehog",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-75B38F-resume-gcs-units-after-a-restart.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-NDOM",
+      "directive_title": "Store the resolved output dtype of anonymous functions on the IR node",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NDOM-store-the-resolved-output-dtype-of-anonymous-functions-on-the-ir-node.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NFEL",
+      "directive_title": "update curl version to latest (8.23.0)",
+      "source_repo": "open-policy-agent-gatekeeper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NFEL-update-curl-version-to-latest-8-23-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-NAEG",
+      "directive_title": "wgengine/router: accept loopback traffic from Service VIPs",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "f8accbe3",
+      "staged_file": "11_INBOX/candidate-directives/CD-NAEG-wgengine-router-accept-loopback-traffic-from-service-vips.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-1A26B3",
+      "directive_title": "Store the resolved output dtype of anonymous functions on the IR node",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A26B3-store-the-resolved-output-dtype-of-anony.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-CD9684",
+      "directive_title": "update curl version to latest (8.23.0)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-policy-agent-gatekeeper",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD9684-update-curl-version-to-latest-8-23-0-.md",
       "staged_date": "2026-12-04"
     }
   ]

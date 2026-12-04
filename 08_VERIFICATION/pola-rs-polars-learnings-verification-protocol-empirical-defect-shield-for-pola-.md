@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T12:43:55.564Z",
+  "timestamp": "2026-12-04T20:25:07.669Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T12:43:55.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T20:25:07.669Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `ce55dc88`  
+> **Source Version**: `bb50785e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:43:50.326Z  
+> **Timestamp**: 2026-12-04T20:24:51.638Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:43:09.224Z  
+> **Harvest Timestamp**: 2026-12-04T20:24:51.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40684 stars
+- **Stars / Engagement**: 40716 stars
 
 ---
 
@@ -1722,11 +1722,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31300** (2026-12-02): **The supertype of UInt64 and a negative dynamic integer literal is Int64**
-  *Symptoms*: The supertype of a `UInt64` column and a negative dynamic integer literal is `Int64`, so values above `Int64::MAX` become null or raise:  ```python lf = pl.LazyFrame({"x": pl.Series([2**64 - 1], dtype=pl.UInt64)}) lf.select(pl.col("x") + pl.lit(-1)).collect()                       # Int64 [None] lf.select(pl.coalesce("x", pl.lit(-1))).collect()                   # InvalidOperationError ```  Expected: `Int128`, as for a `UInt64` column and an `Int64` column (#28257): `18446744073709551614`. 
+- **Issue #31346** (2026-12-04): **Building a Series from a list of Series panics or loses values when their dtypes differ**
+  *Symptoms*: Building a Series from a list of Series takes the dtype of the first Series and fails on, or silently loses, later ones:  ```python pl.Series([pl.Series([1]), pl.Series([2.5])]) # PanicException: cannot build list with different dtypes (named_from.rs:175)  pl.Series([pl.Series([None]), pl.Series(["a"])]) # List(Null) [[None], [None]] ```  Expected: the same dtype as `pl.Series([[1], [2.5]])` and `pl.Series([[None], ["a"]])` give, or an error, never a panic or a lost value. 
 
-- **Issue #31299** (2026-12-02): **strict=True is ignored for nested values when building a DataFrame from rows**
-  *Symptoms*: `from_dicts`, `from_records` and row-oriented `DataFrame` construction ignore `strict=True` for nested values, so a value that doesn't fit becomes null:  ```python pl.from_dicts([{"a": ["x", "y"]}], schema={"a": pl.Array(pl.Int64, 2)}, strict=True) # [{'a': [None, None]}] ```  Expected: raises, as `pl.Series([["x", "y"]], dtype=pl.Array(pl.Int64, 2), strict=True)` does. 
+- **Issue #31345** (2026-12-04): **Nested values that don't fit the dtype are silently converted or nulled when building a Series**
+  *Symptoms*: Nested values that don't match the inferred or given dtype are converted or nulled without an error, while the same values at the top level raise:  ```python pl.Series([1, 2.5])                        # TypeError pl.Series([[1], [2.5]])                    # List(Int64) [[1], [2]]  pl.Series([{"a": 1}, {"a": "x"}])          # TypeError pl.Series([[{"a": 1}], [{"a": "x"}]])      # [[{'a': 1}], [{'a': None}]]  pl.Series([[1]], dtype=pl.List(pl.String))                          # TypeError pl.from_dicts([{"a": [1]}], schema={"a": pl.List(pl.String)})       # [['1']] ```  Expected: the nested cases raise like the top-level ones. 
+  **Post-Mortem & Fix Analysis**:
+  > Hi @dancsi — I'd like to work on this one if you're not already planning to, since I see #31345/#31346 are the items on #31301 without a PR yet.  My plan would be to stop `pl.Series([pl.Series(...), ...])` from taking the dtype of the first inner Series. Instead it would compute the supertype across the inner Series (matching what `pl.Series([[1], [2.5]])` and `pl.Series([[None], ["a"]])` return), and raise a normal error instead of panicking when no supertype exists. I'd add Python tests covering both examples in the issue plus the no-supertype error case.  Happy to leave it if you already have a fix in progress, or adjust if you'd rather it error instead of upcasting.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1743,162 +1745,770 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba4141d5` (2026-12-02)
-**Commit Message**: fix: Parquet `is_in` with a null needle panics on pages without validity (#31280)
+### Incident Patch 1: `bb50785e` (2026-12-04)
+**Commit Message**: fix: Store the resolved output dtype of anonymous functions on the IR node (#31380)
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs` (modified, +2/-0)
+**File**: `crates/polars-expr/src/planner.rs` (modified, +3/-6)
 ```diff
-@@ -102,6 +102,8 @@ impl BinViewDecoder {
+@@ -585,16 +585,13 @@ fn create_physical_expr_inner(
+             function,
+             options,
+             fmt_str: _,
++            output_field,
+         } => {
+             let is_scalar = is_scalar_ae(expression, expr_arena);
+-            let output_field = expr_arena
+-                .get(expression)
+-                .to_field(&ToFieldContext::new(expr_arena, schema))?;
+-
+             let input = create_physical_expressions_from_irs(&input, expr_arena, schema, state)?;
  
-     fn initialize_predicate_equals_one_of(&mut self, needles: &[ParquetScalar]) -> &EqualsOneOf {
-         self.equals_one_of.get_or_insert_with(|| {
-+            // Only called for pages without validity, where a null needle never matches.
-+            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
-             if needles.is_empty() {
-                 return Box::new(EqualsOneOf::Empty);
+             let function = function.clone().materialize()?;
+-            let function = function.into_inner().as_column_udf();
++            let function = function.into_inner().as_column_udf(output_field.dtype());
+ 
+             Ok(Arc::new(ApplyExpr::new(
+                 input,
+@@ -604,7 +601,7 @@ fn create_physical_expr_inner(
+                 options,
+                 state.allow_threading,
+                 schema.clone(),
+-                output_field,
++                Arc::unwrap_or_clone(output_field),
+                 is_scalar,
+                 true,
+                 false,
+```
+
+**File**: `crates/polars-plan/src/dsl/expr/anonymous/expr.rs` (modified, +4/-13)
+```diff
+@@ -10,9 +10,9 @@ use polars_error::{PolarsResult, feature_gated, polars_bail};
+ use super::serde_expr;
+ use crate::dsl::LazySerde;
+ 
+-pub trait AnonymousColumnsUdf: ColumnsUdf {
+-    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf>;
+-    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf>;
++pub trait AnonymousColumnsUdf: Send + Sync {
++    /// Returns the function to call, for an output dtype that `get_field` resolved earlier.
++    fn as_column_udf(self: Arc<Self>, output_dtype: &DataType) -> Arc<dyn ColumnsUdf>;
+ 
+     fn try_serialize(&self, _buf: &mut Vec<u8>) -> PolarsResult<()> {
+         polars_bail!(ComputeError: "serialization not supported for this 'opaque' function")
+@@ -60,12 +60,6 @@ impl<T> SpecialEq<T> {
+     }
+ }
+ 
+-impl SpecialEq<Arc<dyn AnonymousColumnsUdf>> {
+-    pub fn deep_clone(self) -> Self {
+-        SpecialEq(self.0.deep_clone())
+-    }
+-}
+-
+ impl<T: ?Sized> PartialEq for SpecialEq<Arc<T>> {
+     fn eq(&self, other: &Self) -> bool {
+         Arc::ptr_eq(&self.0, &other.0)
+@@ -126,12 +120,9 @@ where
+     F: Fn(&mut [Column]) -> PolarsResult<Column> + 'static + Send + Sync,
+     DT: Fn(&Schema, &[Field]) -> PolarsResult<Field> + 'static + Send + Sync,
+ {
+-    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf> {
++    fn as_column_udf(self: Arc<Self>, _output_dtype: &DataType) -> Arc<dyn ColumnsUdf> {
+         self as _
+     }
+-    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf> {
+-        self
+-    }
+ 
+     fn get_field(&self, input_schema: &Schema, fields: &[Field]) -> PolarsResult<Field> {
+         (self.dt)(input_schema, fields)
+```
+
+**File**: `crates/polars-plan/src/dsl/python_dsl/python_udf.rs` (modified, +36/-53)
+```diff
+@@ -27,7 +27,6 @@ pub use polars_utils::python_function::{PYTHON_SERDE_MAGIC_BYTE_MARK, PYTHON3_VE
+ pub struct PythonUdfExpression {
+     python_function: Py<PyAny>,
+     output_type: Option<DataTypeExpr>,
+-    materialized_field: OnceLock<Field>,
+     is_elementwise: bool,
+     returns_scalar: bool,
+ }
+@@ -43,7 +42,6 @@ impl PythonUdfExpression {
+         Self {
+             python_function: lambda,
+             output_type,
+-            materialized_field: OnceLock::new(),
+             is_elementwise,
+             returns_scalar,
+         }
+@@ -60,7 +58,8 @@ impl PythonUdfExpression {
+ 
+         // Load UDF metadata
+         let mut reader = Cursor::new(buf);
+-        let (output_type, materialized, is_elementwise, returns_scalar): (
++        // The second value is unused; it was the cached output field.
++        let (output_type, _, is_elementwise, returns_scalar): (
+             Option<DataTypeExpr>,
+             Option<Field>,
+             bool,
+@@ -70,12 +69,12 @@ impl PythonUdfExpression {
+         let buf = &buf[reader.position() as usize..];
+         let python_function = pl_serialize::python_object_deserialize(buf)?;
+ 
+-        let mut udf = Self::new(python_function, output_type, is_elementwise, returns_scalar);
+-        if let Some(materialized) = materialized {
+-            udf.materialized_field = OnceLock::from(materialized);
+-        }
+-
+-        Ok(Arc::new(udf))
++        Ok(Arc::new(Self::new(
++            python_function,
++            output_type,
++            is_elementwise,
++            returns_scalar,
++        )))
+     }
+ }
+ 
+@@ -103,45 +102,38 @@ impl DataFrameUdf for polars_utils::python_function::PythonFunction {
+     }
+ }
+ 
+-impl ColumnsUdf for PythonUdfExpression {
++/// A Python UDF with its output dtype resolved for one use.
++struct ResolvedPythonUdf {
++    udf: Arc<PythonUdfExpression>,
++    output_dtype: DataType,
++}
++
++impl ColumnsUdf for ResolvedPythonUdf {
+     fn call_udf(&self, s: &mut [Column]) -> PolarsResult<Column> {
+         let func = CALL_PYTHON_COLUMNS_UDF.get().unwrap();
+-        let field = self
+-            .materialized_field
+-            .get()
+-            .expect("should have been materialized at this point");
+-        let mut out = func(
+-            s,
+-            self.materialized_field.get().map(|f| f.dtype.clone()),
+-            &self.python_function,
+-        )?;
++        let dtype = &self.output_dtype;
++        let mut out = func(s, Some(dtype.clone()), &self.udf.python_function)?;
+ 
+-        let must_cast = out.dtype().matches_schema_type(field.dtype()).map_err(|_| {
++        let must_cast = out.dtype().matches_schema_type(dtype).map_err(|_| {
+             polars_err!(
+                 SchemaMismatch: "expected output type '{:?}', got '{:?}'; set `return_dtype` to the proper datatype",
+-                field.dtype(), out.dtype(),
++                dtype, out.dtype(),
+             )
+         })?;
+         if must_cast {
+-            out = out.cast(field.dtype())?;
++            out = out.cast(dtype)?;
+         }
+ 
+         Ok(out)
+     }
+ }
+ 
+ impl AnonymousColumnsUdf for PythonUdfExpression {
+-    fn as_column_udf(self: Arc<Self>) -> Arc<dyn ColumnsUdf> {
+-        self as _
+-    }
+-    fn deep_clone(self: Arc<Self>) -> Arc<dyn AnonymousColumnsUdf> {
+-        Arc::new(Self {
+-            python_function: Python::attach(|py| self.python_function.clone_ref(py)),
+-            output_type: self.output_type.clone(),
+-            materialized_field: OnceLock::new(),
+-            is_elementwise: self.is_elementwise,
+-            returns_scalar: self.returns_scalar,
+-        }) as _
++    fn as_column_udf(self: Arc<Self>, output_dtype: &DataType) -> Arc<dyn ColumnsUdf> {
++        Arc::new(ResolvedPythonUdf {
++            udf: self,
++            output_dtype: output_dtype.clone(),
++        })
+     }
+ 
+     #[cfg(feature = "serde")]
+@@ -156,7 +148,7 @@ impl AnonymousColumnsUdf for PythonUdfExpression {
+             &mut *buf,
+             &(
+                 self.output_type.clone(),
+-                self.materialized_field.get().cloned(),
++                None::<Field>,
+                 self.is_elementwise,
+                 self.returns_scalar,
+             ),
+@@ -167,28 +159,19 @@ impl AnonymousColumnsUdf for PythonUdfExpression {
+     }
+ 
+     fn get_field(&self, input_schema: &Schema, fields: &[Field]) -> PolarsResult<Field> {
+-        let field = match self.materialized_field.get() {
+-            Some(f) => f.clone(),
++        let dtype = match self.output_type.as_ref() {
+             None => {
+-                let dtype = match self.output_type.as_ref() {
+-                    None => {
+-                        let func = CALL_PYTHON_COLUMNS_UDF.get().unwrap();
+-                        let f = |s: &[Column]| func(s, None, &self.python_function);
+-                        try_infer_udf_output_dtype(&f as _, fields)?
+-                    },
+-                    Some(output_type) => output_type
+-                        .clone()
+-                        .into_dat
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/equality.rs` (modified, +1/-1)
+```diff
+@@ -93,7 +93,7 @@ impl AExpr {
+             E::SortBy { expr: _, by: l_by, sort_options: l_sort_options } => matches!(other, E::SortBy { expr: _, by: r_by, sort_options: r_sort_options } if l_by.len() == r_by.len() && l_sort_options == r_sort_options),
+             E::Agg(l_agg) => matches!(other, E::Agg(r_agg) if l_agg.is_agg_equal_shallow(r_agg)),
+             E::AnonymousAgg { input: l_input, fmt_str: l_fmt_str, function: l_function } => matches!(other, E::AnonymousAgg { input: r_input, fmt_str: r_fmt_str, function: r_function } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_fmt_str == r_fmt_str),
+-            E::AnonymousFunction { input: l_input, function: l_function, options: l_options, fmt_str: l_fmt_str } => matches!(other, E::AnonymousFunction { input: r_input, function: r_function, options: r_options, fmt_str: r_fmt_str } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_options == r_options && l_fmt_str == r_fmt_str),
++            E::AnonymousFunction { input: l_input, function: l_function, options: l_options, fmt_str: l_fmt_str, output_field: l_output_field } => matches!(other, E::AnonymousFunction { input: r_input, function: r_function, options: r_options, fmt_str: r_fmt_str, output_field: r_output_field } if cmp_arg_counts_names(l_input, r_input, true) && l_function == r_function && l_options == r_options && l_fmt_str == r_fmt_str && l_output_field == r_output_field),
+             E::Eval { expr: _, evaluation: _, variant: l_variant, columns: l_columns } => matches!(other, E::Eval { expr: _, evaluation: _, variant: r_variant, columns: r_columns } if l_variant == r_variant && cmp_arg_counts_names(l_columns, r_columns, true)),
+             E::Function { input: l_input, function: l_function, options: l_options } => matches!(other, E::Function { input: r_input, function: r_function, options: r_options } if cmp_arg_counts_names(l_input, r_input, l_function.output_depends_on_input_names()) && l_function == r_function && l_options == r_options),
+             #[cfg(feature = "dynamic_group_by")]
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/hash.rs` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ impl Hash for AExpr {
+                 fmt_str,
+                 function,
+                 input: _,
++                output_field: _,
+             } => {
+                 fmt_str.hash(state);
+                 options.hash(state);
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +2/-0)
+```diff
+@@ -237,6 +237,8 @@ pub enum AExpr {
+         function: OpaqueColumnUdf,
+         options: FunctionOptions,
+         fmt_str: Box<PlSmallStr>,
++        /// Resolved when converting from the DSL, as it can depend on the input dtypes.
++        output_field: FieldRef,
+     },
+     /// Evaluates the `evaluation` expression on the output of the `expr`.
+     ///
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/properties/expr_properties.rs` (modified, +1/-0)
+```diff
+@@ -190,6 +190,7 @@ impl ExprProperties {
+                 function: _,
+                 options: _,
+                 fmt_str: _,
++                output_field: _,
              }
+             | AExpr::AnonymousAgg {
+                 input,
 ```
 
-**File**: `crates/polars-parquet/src/arrow/read/deserialize/primitive/integer.rs` (modified, +11/-7)
+**File**: `crates/polars-plan/src/plans/aexpr/schema.rs` (modified, +1/-12)
 ```diff
-@@ -1,4 +1,3 @@
--use bytemuck::Zeroable;
- use polars_arrow::array::PrimitiveArray;
- use polars_arrow::bitmap::{Bitmap, BitmapBuilder};
- use polars_arrow::datatypes::ArrowDataType;
-@@ -274,14 +273,19 @@ where
-                 );
+@@ -270,18 +270,7 @@ impl AExpr {
+                 truthy.set_dtype(st);
+                 Ok(truthy)
              },
-             (StateTranslation::Plain(values), S::EqualOneOf(needles))
--                if (1..=8).contains(&needles.len()) =>
-+                if needles.iter().filter(|n| !n.is_null()).count() <= 8 =>
-             {
-                 let values = ArrayChunks::new(values).unwrap();
--                let mut needles_array = [<T::AlignedBytes>::zeroed(); 8];
--                for i in 0..8 {
--                    needles_array[i] = needles[i.min(needles.len() - 1)]
--                        .to_aligned_bytes::<T::AlignedBytes>()
--                        .unwrap();
-+                // This page has no validity, so a null needle can never match.
-+                let mut needles = needles.iter().filter(|n| !n.is_null());
-+                let Some(first) = needles.next() else {
-+                    pred_true_mask.extend_constant(values.len(), false);
-+                    return Ok(true);
+-            AnonymousFunction {
+-                input,
+-                function,
+-                fmt_str,
+-                ..
+-            } => {
+-                let fields = func_args_to_fields(input, ctx)?;
+-                polars_ensure!(!fields.is_empty(), ComputeError: "expression: '{}' didn't get any inputs", fmt_str);
+-                let function = function.clone().materialize()?;
+-                let out = function.get_field(ctx.schema, &fields)?;
+-                Ok(out)
+-            },
++            AnonymousFunction { output_field, .. } => Ok(output_field.as_ref().clone()),
+             AnonymousAgg {
+                 input,
+                 function,
+```
+
+---
+
+### Incident Patch 2: `e8dde264` (2026-12-04)
+**Commit Message**: perf: Probe all in-memory semi/anti join partitions in one pass (#31375)
+
+**File**: `crates/polars-expr/src/groups/binview.rs` (modified, +45/-0)
+```diff
+@@ -370,6 +370,51 @@ impl Grouper for BinviewHashGrouper {
+         }
+     }
+ 
++    /// # Safety
++    /// All groupers must be a BinviewHashGrouper.
++    unsafe fn mark_groups_partitioned_groupers(
++        &self,
++        groupers: &[Box<dyn Grouper>],
++        hash_keys: &HashKeys,
++        partitioner: &HashPartitioner,
++        marks: &mut [MutableBitmap],
++    ) {
++        let HashKeys::Binview(hash_keys) = hash_keys else {
++            unreachable!()
++        };
++        assert!(partitioner.num_partitions() == groupers.len());
++        assert!(marks.len() == groupers.len());
++
++        unsafe {
++            let null_p = partitioner.null_partition();
++            let buffers = hash_keys.keys.data_buffers();
++            let views = hash_keys.keys.views().as_slice();
++            hash_keys.for_each_hash(|idx, opt_h| {
++                let (p, group_idx) = if let Some(h) = opt_h {
++                    let p = partitioner.hash_to_partition(h);
++                    let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(p);
++                    let grouper =
++                        &*(dyn_grouper as *const dyn Grouper as *const BinviewHashGrouper);
++                    let view = views.get_unchecked(idx as usize);
++                    (p, grouper.group_idx(h, view, buffers))
++                } else if hash_keys.null_is_valid {
++                    let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(null_p);
++                    let grouper =
++                        &*(dyn_grouper as *const dyn Grouper as *const BinviewHashGrouper);
++                    (null_p, grouper.null_group_idx())
++                } else {
++                    (null_p, None)
 +                };
-+                let first = first.to_aligned_bytes::<T::AlignedBytes>().unwrap();
-+                let mut needles_array = [first; 8];
-+                for (slot, needle) in needles_array[1..].iter_mut().zip(needles) {
-+                    *slot = needle.to_aligned_bytes::<T::AlignedBytes>().unwrap();
-                 }
-                 super::plain::predicate::decode_is_in(values, &needles_array, pred_true_mask);
-             },
++
++                if let Some(group_idx) = group_idx {
++                    marks
++                        .get_unchecked_mut(p)
++                        .set_unchecked(group_idx as usize, true);
++                }
++            });
++        }
++    }
++
+     unsafe fn probe_subset(
+         &self,
+         hash_keys: &HashKeys,
 ```
 
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +33/-0)
+**File**: `crates/polars-expr/src/groups/key_rows.rs` (modified, +24/-0)
 ```diff
-@@ -7367,3 +7367,36 @@ def test_dict_strings_selected_nulls_do_not_keep_dictionary(tmp_path: Path) -> N
-     assert_frame_equal(out, df.filter(pl.col("a") == 51))
-     arr = out["s"].to_arrow(compat_level=pl.CompatLevel.newest())
-     assert sum(b.size for b in arr.buffers()[2:] if b is not None) < 1000
+@@ -191,6 +191,30 @@ impl Grouper for KeyRowHashGrouper {
+         }
+     }
+ 
++    /// # Safety
++    /// All groupers must be a KeyRowHashGrouper for the key schema of `keys`.
++    unsafe fn mark_groups_partitioned_groupers(
++        &self,
++        groupers: &[Box<dyn Grouper>],
++        keys: &HashKeys,
++        partitioner: &HashPartitioner,
++        marks: &mut [MutableBitmap],
++    ) {
++        let HashKeys::KeyRows(keys) = keys else {
++            unreachable!()
++        };
++        assert!(marks.len() == groupers.len());
++        unsafe {
++            Self::probe_partitions(groupers, keys, partitioner, |_, found| {
++                if let Some((p, group_idx)) = found {
++                    marks
++                        .get_unchecked_mut(p)
++                        .set_unchecked(group_idx as usize, true);
++                }
++            });
++        }
++    }
 +
+     unsafe fn probe_subset(
+         &self,
+         keys: &HashKeys,
+```
+
+**File**: `crates/polars-expr/src/groups/mod.rs` (modified, +15/-0)
+```diff
+@@ -77,6 +77,21 @@ pub trait Grouper: Any + Send + Sync {
+         contains_key: &mut BitmapBuilder,
+     );
+ 
++    /// Marks the group of each key found in the groupers, in the marks of
++    /// that group's partition. A null key whose nulls are not valid marks
++    /// nothing.
++    /// # Safety
++    /// All groupers must be of the type of this grouper and made for the key
++    /// encoding of `keys`, and marks[p] must have a bit for every group of
++    /// groupers[p].
++    unsafe fn mark_groups_partitioned_groupers(
++        &self,
++        groupers: &[Box<dyn Grouper>],
++        keys: &HashKeys,
++        partitioner: &HashPartitioner,
++        marks: &mut [MutableBitmap],
++    );
 +
-+@pytest.mark.parametrize("version", ["1.0", "2.0"])
-+@pytest.mark.parametrize("required", [False, True])
-+@pytest.mark.parametrize("dtype", [pa.int64(), pa.string()])
-+def test_is_in_null_needle_page_without_validity(
-+    tmp_path: Path, version: str, required: bool, dtype: pa.DataType
-+) -> None:
-+    # A nullable column whose pages hold no nulls has no validity bitmap, where the
-+    # null needle must be ignored rather than unwrapped.
-+    values = [1, 2, 3, 4, 5] if dtype == pa.int64() else ["a", "b", "c", "d", "e"]
-+    needles: list[int | str | None] = [1, None] if dtype == pa.int64() else ["a", None]
-+    path = tmp_path / "t.parquet"
-+    pq.write_table(
-+        pa.table(
-+            {"v": values},
-+            schema=pa.schema([pa.field("v", dtype, nullable=not required)]),
-+        ),
-+        path,
-+        data_page_version=version,
-+        use_dictionary=False,
-+    )
-+    pred = pl.col("v").is_in(needles, nulls_equal=True)
-+    expected = pl.read_parquet(path).filter(pred)
-+    assert expected.height == 1
-+    assert_frame_equal(
-+        pl.scan_parquet(path).filter(pred).collect(engine="streaming"), expected
-+    )
-+    # Only null needles.
-+    only_null = pl.col("v").is_in([None], nulls_equal=True)
-+    assert (
-+        pl.scan_parquet(path).filter(only_null).collect(engine="streaming").height == 0
-+    )
+     /// Pushes the indices in `subset` of the keys found in this grouper, or of
+     /// those not found if `invert`. A null key whose nulls are not valid is
+     /// never found.
+```
+
+**File**: `crates/polars-expr/src/groups/row_encoded.rs` (modified, +41/-0)
+```diff
+@@ -233,6 +233,47 @@ impl Grouper for RowEncodedHashGrouper {
+         }
+     }
+ 
++    /// # Safety
++    /// All groupers must be a RowEncodedHashGrouper.
++    unsafe fn mark_groups_partitioned_groupers(
++        &self,
++        groupers: &[Box<dyn Grouper>],
++        keys: &HashKeys,
++        partitioner: &HashPartitioner,
++        marks: &mut [MutableBitmap],
++    ) {
++        let HashKeys::RowEncoded(keys) = keys else {
++            unreachable!()
++        };
++        assert!(partitioner.num_partitions() == groupers.len());
++        assert!(marks.len() == groupers.len());
++
++        unsafe {
++            let mut mark = |hash: u64, key: &[u8]| {
++                let p = partitioner.hash_to_partition(hash);
++                let dyn_grouper: &dyn Grouper = &**groupers.get_unchecked(p);
++                let grouper = &*(dyn_grouper as *const dyn Grouper as *const RowEncodedHashGrouper);
++                if let Some(group_idx) = grouper.group_idx(hash, key) {
++                    marks
++                        .get_unchecked_mut(p)
++                        .set_unchecked(group_idx as usize, true);
++                }
++            };
++
++            if keys.keys.has_nulls() {
++                for (idx, hash) in keys.hashes.values_iter().enumerate_idx() {
++                    if let Some(key) = keys.keys.get_unchecked(idx as usize) {
++                        mark(*hash, key);
++                    }
++                }
++            } else {
++                for (hash, key) in keys.hashes.values_iter().zip(keys.keys.values_iter()) {
++                    mark(*hash, key);
++                }
++            }
++        }
++    }
++
+     unsafe fn probe_subset(
+         &self,
+         keys: &HashKeys,
+```
+
+**File**: `crates/polars-expr/src/groups/single_key.rs` (modified, +19/-0)
+```diff
+@@ -516,6 +516,25 @@ where
+         });
+     }
+ 
++    /// # Safety
++    /// All groupers must be a SingleKeyHashGrouper<T>.
++    unsafe fn mark_groups_partitioned_groupers(
++        &self,
++        groupers: &[Box<dyn Grouper>],
++        hash_keys: &HashKeys,
++        partitioner: &HashPartitioner,
++        marks: &mut [MutableBitmap],
++    ) {
++        assert!(marks.len() == groupers.len());
++        Self::probe_partitions(groupers, hash_keys, partitioner, |_idx, found| {
++            if let Some((p, group_idx)) = found {
++                marks
++                    .get_unchecked_mut(p)
++                    .set_unchecked(group_idx as usize, true);
++            }
++        });
++    }
++
+     unsafe fn probe_subset(
+         &self,
+         hash_keys: &HashKeys,
+```
+
+**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/build.rs` (modified, +15/-4)
+```diff
+@@ -335,14 +335,25 @@ impl BuildState {
+         } else {
+             Vec::new()
+         };
+-        // Ordered joins and `is_in` probe the groupers of all partitions at once.
+-        let groupers = if can_store {
+-            Vec::new()
+-        } else {
++        // Ordered joins and `is_in` probe the groupers of all partitions at once, and so do
++        // unordered joins with several partitions, all in memory. Their tables keep an empty
++        // grouper.
++        let groupers = if !can_store {
+             partitions
+                 .drain(..)
+                 .map(|p| p.table.unwrap().grouper)
+                 .collect()
++        } else if writers.is_empty() && partitions.len() > 1 {
++            partitions
++                .iter_mut()
++                .map(|p| {
++                    let table = p.table.as_mut().unwrap();
++                    let empty = table.grouper.new_empty();
++                    core::mem::replace(&mut table.grouper, empty)
++                })
++                .collect()
++        } else {
++            Vec::new()
+         };
+         Ok(ProbeState {
+             partitions,
+```
+
+**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/mod.rs` (modified, +2/-0)
+```diff
+@@ -820,6 +820,7 @@ impl ComputeNode for SemiAntiJoinNode {
+                             ProbeState::partition_and_mark(
+                                 recv,
+                                 partitions,
++                                groupers,
+                                 marks,
+                                 partitioner,
+                                 writers.next(),
+@@ -840,6 +841,7 @@ impl ComputeNode for SemiAntiJoinNode {
+                                     recv,
+                                     send,
+                                     partitions,
++                                    groupers,
+                                     partitioner,
+                                     writers.next(),
+                                     &self.params,
+```
+
+**File**: `crates/polars-stream/src/nodes/joins/semi_anti_join/probe.rs` (modified, +58/-23)
+```diff
+@@ -31,7 +31,8 @@ pub struct SemiAntiTable {
+ pub struct ProbeState {
+     /// The partitions of an unordered join that outputs rows.
+     pub partitions: Vec<JoinPartition<SemiAntiTable>>,
+-    /// The grouper of each partition of an ordered join or `is_in`.
++    /// The grouper of each partition of an ordered join, `is_in`, or a join with several
++    /// partitions, all in memory. Empty otherwise.
+     pub groupers: Vec<Box<dyn Grouper>>,
+     pub partitioner: HashPartitioner,
+     /// When the left side is built: per probe pipeline and partition, the groups of the tables in
+@@ -137,11 +138,14 @@ impl ProbeState {
+     }
+ 
+     /// Probes the tables in memory with the left rows and writes the rows of the stored partitions
+-    /// with `writer`. Returns the max morsel sequence sent.
++    /// with `writer`. Probes `groupers` at once if they're given. Returns the max morsel sequence
++    /// sent.
++    #[allow(clippy::too_many_arguments)]
+     pub async fn partition_and_probe(
+         mut recv: PortReceiver,
+         mut send: PortSender,
+         partitions: &[JoinPartition<SemiAntiTable>],
++        groupers: &[Box<dyn Grouper>],
+         partitioner: &HashPartitioner,
+         mut writer: Option<&mut PartitionedWriter>,
+         params: &SemiAntiJoinParams,
+@@ -179,29 +183,45 @@ impl ProbeState {
+                 keys,
+                 mask: None,
+             };
+-            frame.frame.rechunk_mut();
+-            let split = split(&frame.keys, None, partitioner, nulls);
+-
+             probe_match.clear();
+-            if params.is_anti
+-                && let Some(split) = &split
+-            {
+-                probe_match.extend_from_slice(split.partition(partitioner.num_partitions()));
+-            }
+-            for p in partitions {
+-                let Some(table) = &p.table else {
+-                    continue;
+-                };
+-                let rows = split
+-                    .as_ref()
+-                    .map(|split| split.partition(p.stored.index()));
+-                let rows = rows_or_all(rows, &mut all_rows, df_height);
++            let split = if !groupers.is_empty() {
+                 unsafe {
+-                    table
+-                        .grouper
+-                        .probe_subset(&frame.keys, rows, params.is_anti, &mut probe_match)
++                    groupers[0].probe_partitioned_groupers(
++                        groupers,
++                        &frame.keys,
++                        partitioner,
++                        params.is_anti,
++                        &mut probe_match,
++                    )
+                 };
+-            }
++                None
++            } else {
++                frame.frame.rechunk_mut();
++                let split = split(&frame.keys, None, partitioner, nulls);
++                if params.is_anti
++                    && let Some(split) = &split
++                {
++                    probe_match.extend_from_slice(split.partition(partitioner.num_partitions()));
++                }
++                for p in partitions {
++                    let Some(table) = &p.table else {
++                        continue;
++                    };
++                    let rows = split
++                        .as_ref()
++                        .map(|split| split.partition(p.stored.index()));
++                    let rows = rows_or_all(rows, &mut all_rows, df_height);
++                    unsafe {
++                        table.grouper.probe_subset(
++                            &frame.keys,
++                            rows,
++                            params.is_anti,
++                            &mut probe_match,
++                        )
++                    };
++                }
++                split
++            };
+ 
+             if !probe_match.is_empty() {
+                 let out_df = unsafe { frame.frame.take_slice_unchecked(&probe_match) };
+@@ -226,10 +246,12 @@ impl ProbeState {
+     }
+ 
+     /// Marks the groups of the tables in memory that the right rows match, and writes the rows of
+-    /// the stored partitions with `writer`.
++    /// the stored partitions with `writer`. Probes `groupers` at once if they're given.
++    #[allow(clippy::too_many_arguments)]
+     pub async fn partition_and_mark(
+         mut recv: PortReceiver,
+         partitions: &[JoinPartition<SemiAntiTable>],
++        groupers: &[Box<dyn Grouper>],
+         marks: &mut [MutableBitmap],
+         partitioner: &HashPartitioner,
+         mut writer: Option<&mut PartitionedWriter>,
+@@ -253,6 +275,18 @@ impl ProbeState {
+                 &state.in_memory_exec_state,
+             )
+             .await?;
++            if !groupers.is_empty() {
++                unsafe {
++                    groupers[0].mark_groups_partitioned_groupers(
++                        groupers,
++                        &keys,
++                        partitioner,
++                        marks,
++                    )
++                };
++                continue;
++            }
++
+             let 
 ```
 
 ---
 
-### Incident Patch 2: `ce55dc88` (2026-12-03)
-**Commit Message**: chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (#31327)
+### Incident Patch 3: `ab14f980` (2026-12-04)
+**Commit Message**: fix: Return a scalar from `gather` with a scalar index (#31340)
 
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-
----
-
-### Incident Patch 3: `12b99352` (2026-12-03)
-**Commit Message**: fix: Fix evaluation of `str.json_decode` in `scan_parquet` filters on columns with nulls (#31266)
-
-**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +4/-0)
+**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/expr_to_ir.rs` (modified, +1/-1)
 ```diff
-@@ -368,6 +368,10 @@ impl AExpr {
-                     },
-                     #[cfg(feature = "string_to_integer")]
-                     IRStringFunction::ToInteger { strict: true, .. } => true,
-+                    #[cfg(feature = "extract_jsonpath")]
-+                    IRStringFunction::JsonDecode(_) => {
-+                        !matches!(arena.get(input[0].node()), AExpr::Literal(_))
-+                    },
-                     _ => false,
+@@ -215,7 +215,7 @@ fn to_aexpr_impl_inner(expr: &Expr, ctx: &mut ExprToIRContext) -> PolarsResult<(
+                 AExpr::Gather {
+                     expr,
+                     idx,
+-                    returns_scalar: *returns_scalar,
++                    returns_scalar: *returns_scalar || is_scalar_ae(idx, ctx.arena),
+                     null_on_oob: *null_on_oob,
                  },
-                 _ => false,
+                 output_name,
 ```
 
-**File**: `py-polars/tests/unit/functions/test_when_then.py` (modified, +8/-0)
+**File**: `py-polars/tests/unit/datatypes/test_list.py` (modified, +1/-1)
 ```diff
-@@ -1169,3 +1169,11 @@ def test_when_then_guards_fallible_arm_on_dense_condition(engine: EngineType) ->
-     q = lf.select(pl.when("m").then(pl.col("s").cast(pl.Int64)))
-     expected = pl.DataFrame({"s": [1, None] * 4})
-     assert_frame_equal(q.collect(engine=engine), expected)
-+
-+
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_when_then_guards_json_decode_arm_31239(engine: EngineType) -> None:
-+    lf = pl.LazyFrame({"m": [True, False] * 4, "s": ["1", "bad"] * 4})
-+    q = lf.select(pl.when("m").then(pl.col("s").str.json_decode(pl.Int64)))
-+    expected = pl.DataFrame({"s": [1, None] * 4})
-+    assert_frame_equal(q.collect(engine=engine), expected)
+@@ -695,7 +695,7 @@ def test_list_series_construction_with_dtype_11849_11878() -> None:
+ def test_as_list_logical_type() -> None:
+     df = pl.select(timestamp=pl.date(2000, 1, 1), value=0)
+     assert df.group_by(True).agg(
+-        pl.col("timestamp").gather(pl.col("value").arg_max())
++        pl.col("timestamp").gather(pl.col("value").arg_sort())
+     ).to_dict(as_series=False) == {"literal": [True], "timestamp": [[date(2000, 1, 1)]]}
+ 
+ 
 ```
 
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +1/-0)
+**File**: `py-polars/tests/unit/operations/test_gather.py` (modified, +40/-0)
 ```diff
-@@ -4440,6 +4440,7 @@ def test_prefiltering_fallible_predicate_skips_null_slots_28521(
-         pl.col("d").str.to_date("%Y-%m-%d") > date(2021, 1, 1),
-         pl.col("n").str.to_integer() > 5,
-         pl.col("n").cast(pl.Int64) > 5,
-+        pl.col("n").str.json_decode(pl.Int64) > 5,
-     ]:
-         f.seek(0)
-         q = pl.scan_parquet(f, parallel="prefiltered", use_statistics=False)
+@@ -865,3 +865,43 @@ def test_gather_nulls_at_one_end_keeps_sorted_flag_30428() -> None:
+     all_null = s[pl.Series([None, 0], dtype=pl.UInt32).sort()]
+     assert all_null.to_list() == [None, None]
+     assert all_null.max() is None
++
++
++def test_gather_scalar_index_is_scalar() -> None:
++    lf = pl.LazyFrame({"g": [1, 1, 2, 2], "x": [1, 2, 3, 4]})
++    x = pl.col("x")
++
++    q = lf.group_by("g", maintain_order=True).agg(
++        lit=x.gather(1), agg=x.gather(x.arg_max())
++    )
++    expected = pl.DataFrame({"g": [1, 2], "lit": [2, 4], "agg": [2, 4]})
++    assert q.collect_schema() == expected.schema
++    assert_frame_equal(q.collect(), expected)
++
++    q = lf.select(
++        over=x.gather(1).over("g"), broadcast=x.gather(1), index=x.get(x.gather(0))
++    )
++    expected = pl.DataFrame(
++        {"over": [2, 2, 4, 4], "broadcast": [2] * 4, "index": [2] * 4}
++    )
++    assert q.collect_schema() == expected.schema
++    assert_frame_equal(q.collect(), expected)
++
++
++def test_gather_non_scalar_index_per_group() -> None:
++    lf = pl.LazyFrame({"g": [1, 1, 2, 2], "x": [1, 2, 3, 4], "i": [1, 0, 0, 0]})
++    x = pl.col("x")
++
++    q = lf.group_by("g", maintain_order=True).agg(
++        column=x.gather(pl.col("i")), series=x.gather([1, 0]), one_row=x.gather([1])
++    )
++    expected = pl.DataFrame(
++        {
++            "g": [1, 2],
++            "column": [[2, 1], [3, 3]],
++            "series": [[2, 1], [4, 3]],
++            "one_row": [[2], [4]],
++        }
++    )
++    assert q.collect_schema() == expected.schema
++    assert_frame_equal(q.collect(), expected)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31329** (2026-12-03): chore: Update pin-project-lite (@orlp)
-- **PR #31328** (2026-12-03): test(rust): Remove a stray debug file-write from the Parquet `round_trip` test (@alexander-beedie)
-- **PR #31327** (2026-12-03): chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (@alexander-beedie)
-- **PR #31313** (closed): fix: make scan_parquet integer/float upcast independent of file order (@ArjunPakhan)
-- **PR #31312** (2026-12-02): fix: Raise on SQL `CREATE TABLE` of an existing table, and support `CREATE OR REPLACE TABLE` (@kdn36)
-- **PR #31311** (2026-12-02): fix: End the `polars` CLI by SIGPIPE when the reader closes its output (@kdn36)
+- **PR #31380** (2026-12-04): fix: Store the resolved output dtype of anonymous functions on the IR node (@ritchie46)
+- **PR #31379** (closed): fix(rust): round ties half away from zero when casting to Decimal (@mia03ther)
+- **PR #31375** (2026-12-04): perf: Probe all in-memory semi/anti join partitions in one pass (@ritchie46)
+- **PR #31374** (2026-12-04): refactor: Share nested query scope tracking between SQL outer column visitors (@ritchie46)
+- **PR #31370** (2026-12-04): fix: Support SQL `UPDATE`, `DELETE` and `MERGE` on Iceberg tables with position delete files of several data files (@kdn36)
+- **PR #31369** (2026-12-04): perf: Push predicates past Binary to String cast projections (@ritchie46)
 
 ---
 
@@ -1918,32 +2528,38 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Parquet `is_in` with a null needle panics on pages without validity
+## X. Store the resolved output dtype of anonymous functions on the IR node
 
 **RULE**:
-When implementing operations in `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-expr/src/planner.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba4141d5`: Parquet `is_in` with a null needle panics on pages without validity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb50785e`: Store the resolved output dtype of anonymous functions on the IR node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-expr/src/planner.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Only called for pages without validity, where a null needle never matches.
-            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
+            output_field,
+            let function = function.into_inner().as_column_udf(output_field.dtype());
+                Arc::unwrap_or_clone(output_field),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            let output_field = expr_arena
+                .get(expression)
+                .to_field(&ToFieldContext::new(expr_arena, schema))?;
+
+            let function = function.into_inner().as_column_udf();
+                output_field,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba4141d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb50785e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

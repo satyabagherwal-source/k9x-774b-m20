@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T20:12:35.559Z",
-  "total_cycles_completed": 15286,
-  "total_learnings_persisted": 15286,
-  "total_rules_promoted": 13311,
+  "last_updated": "2026-12-04T20:25:03.211Z",
+  "total_cycles_completed": 15290,
+  "total_learnings_persisted": 15290,
+  "total_rules_promoted": 13314,
   "history": [
-    {
-      "timestamp": "2026-12-04T02:32:32.811Z",
-      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:32:40.393Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:32:47.296Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:43:06.118Z",
-      "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T02:52:58.780Z",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T20:12:35.559Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:24:50.208Z",
+      "repository": "tencent/Hy4",
+      "learningId": "learn-huggingface-tencent-hy4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:24:53.415Z",
+      "repository": "pola-rs/polars",
+      "learningId": "learn-github-pola-rs-polars",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:25:00.525Z",
+      "repository": "open-policy-agent/gatekeeper",
+      "learningId": "learn-github-open-policy-agent-gatekeeper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:25:03.211Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

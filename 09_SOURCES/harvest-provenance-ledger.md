@@ -16173,3 +16173,7 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `dfaf065d` | Multi-dimensional audit evidence | 2026-12-04T20:12:21.131Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f0e85943` | Multi-dimensional audit evidence | 2026-12-04T20:12:31.116Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `76385898` | Multi-dimensional audit evidence | 2026-12-04T20:12:35.552Z |
+| `learn-huggingface-tencent-hy4` | `https://huggingface.co/tencent/Hy4` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-04T20:24:50.200Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `bb50785e` | Multi-dimensional audit evidence | 2026-12-04T20:24:53.404Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `52235e00` | Multi-dimensional audit evidence | 2026-12-04T20:25:00.518Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `f8accbe3` | Multi-dimensional audit evidence | 2026-12-04T20:25:03.203Z |

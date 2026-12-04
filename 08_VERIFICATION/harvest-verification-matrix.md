@@ -16140,3 +16140,7 @@
 | `CYCLE-20261204-6Y2U` | `2026-12-04T20:12:21.126Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12284` | Yes (`c3a3b70b...`) |
 | `CYCLE-20261204-75S6` | `2026-12-04T20:12:31.110Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12285` | Yes (`a5361d10...`) |
 | `CYCLE-20261204-797F` | `2026-12-04T20:12:35.547Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12286` | Yes (`6f891c68...`) |
+| `CYCLE-20261204-N02B` | `2026-12-04T20:24:50.195Z` | `tencent/Hy4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md` | Yes (`15cbb0ca...`) |
+| `CYCLE-20261204-N2JA` | `2026-12-04T20:24:53.398Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12287` | Yes (`1beda843...`) |
+| `CYCLE-20261204-N80X` | `2026-12-04T20:25:00.513Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12288` | Yes (`a9b488e7...`) |
+| `CYCLE-20261204-NA3I` | `2026-12-04T20:25:03.198Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12289` | Yes (`60995d38...`) |

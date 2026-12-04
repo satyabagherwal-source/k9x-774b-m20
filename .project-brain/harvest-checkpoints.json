@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T20:12:35.562Z",
+  "last_updated": "2026-12-04T20:25:03.216Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
-      "verified_at": "2026-12-04T13:36:00.992Z",
+      "content_hash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
+      "verified_at": "2026-12-04T20:25:03.215Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:36:00.992Z"
+      "last_updated": "2026-12-04T20:25:03.215Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "2d51d4de57a6a2caa77e2625cc7044e08de95de3c721ba122a87454af7219db4",
-      "verified_at": "2026-12-03T01:16:19.714Z",
+      "content_hash": "a9b488e7cd7f8ea4faa173018425f77888addc0b5285f64f1e0745c408cf369a",
+      "verified_at": "2026-12-04T20:25:00.529Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:16:19.714Z"
+      "last_updated": "2026-12-04T20:25:00.529Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
-      "verified_at": "2026-12-03T12:43:51.682Z",
+      "content_hash": "1beda843a2243745f00e2c5025e8181b75d13fb625626993a8c3fe3e5634af59",
+      "verified_at": "2026-12-04T20:24:53.421Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:43:51.682Z"
+      "last_updated": "2026-12-04T20:24:53.421Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -19626,14 +19626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4",
-      "content_hash": "3d0884494fdb1c3a67d3e7ad99671e8aa2ebdc28643935951934da542aca6f9a",
-      "verified_at": "2026-11-27T22:14:02.806Z",
+      "content_hash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
+      "verified_at": "2026-12-04T20:24:50.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:14:02.806Z"
+      "last_updated": "2026-12-04T20:24:50.212Z"
     },
     "harness-hub/Qwen3.8-27B-opencode-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",

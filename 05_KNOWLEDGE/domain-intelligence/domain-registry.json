@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T20:12:43.410Z",
+  "last_updated": "2026-12-04T20:25:10.420Z",
   "total_records": 3348,
   "domains": {
     "A": {
@@ -9235,8 +9235,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "1bb4ee9cfff19559e0cec94241b77cfb980dd22ba874e45e71a795579dddecd9",
-      "created_at": "2026-12-04T13:36:01.596Z"
+      "content_hash": "a2a3633f3ebfbfd282058b52d753eaec103681607bd466d15aea26af9eecb010",
+      "created_at": "2026-12-04T20:25:03.961Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -18230,8 +18230,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "7e0f1ce8f858c1e0fe54a4dcc8bd8aab14e86044e0d2e218981c9c9eb2dc92e8",
-      "created_at": "2026-11-29T18:30:11.992Z"
+      "content_hash": "5cc93a6d0ae898614c3a2d56c05ea7929050a02610c4fc4013f1049e9169a9c9",
+      "created_at": "2026-12-04T20:24:54.340Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -18248,8 +18248,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "1b6d1090ee0a51bf738f40d164e9f35e5bd1624e1864a5a66ae4cddf234fb0d3",
-      "created_at": "2026-11-29T18:30:23.416Z"
+      "content_hash": "6b09cb671df95dca2c61da9aa4af93a74fd6bf790b4411620c25b5c39f14b61d",
+      "created_at": "2026-12-04T20:25:08.196Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -21921,8 +21921,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "aa50f35ae903e4ed48202dcad4a51c8e74f0adb393cbf144c9811cec374d203b",
-      "created_at": "2026-12-03T01:16:20.250Z"
+      "content_hash": "b6e63790d019b32ecb2095dc6030ce3636941eed8439bfcf79387b34b756a8f2",
+      "created_at": "2026-12-04T20:25:01.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -21999,8 +21999,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "ad9334c99acd14bbb3658cf44290c2ae22d86a6b6323573fa3556fdbe616e327",
-      "created_at": "2026-12-03T01:16:33.623Z"
+      "content_hash": "da4855b852be29a24494febaff183e5ade30f0560830c1f09b1d34e09175a6c5",
+      "created_at": "2026-12-04T20:25:10.420Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -36877,8 +36877,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-research-knowledge-intelligence-tencent-hy4-core-invariants.md",
       "repository": "tencent/Hy4",
-      "content_hash": "bbcd5f96b8c83227c0efb366f818107cfb12f8fd50898dd2d63c11604c1b432b",
-      "created_at": "2026-11-27T22:14:03.074Z"
+      "content_hash": "73fcdf6fbc7d5a8672362053aab328811480a81af85a3d8d0df6c7bbeccc1cc3",
+      "created_at": "2026-12-04T20:24:50.593Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants",
@@ -37006,8 +37006,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-learnings-research-knowledge-intelligence-hf-tencent-hy4-learning.md",
       "repository": "hf-tencent-hy4-learnings",
-      "content_hash": "347589741036688c95271c4687bce96e9dec25b20e008b050c0ce8ac4a055728",
-      "created_at": "2026-11-27T22:14:16.968Z"
+      "content_hash": "b2f82315351574dd34b3196fdbec267fdfe79f35e7144cb8713739b77d6a3025",
+      "created_at": "2026-12-04T20:25:09.241Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants",
