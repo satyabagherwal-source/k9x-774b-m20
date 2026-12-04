@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:45:22.965Z",
+  "last_updated": "2026-12-04T03:55:15.371Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -763,7 +763,7 @@
       "staged_for_review": 1
     },
     "peerdb-io-peerdb-learnings.md": {
-      "processed_at": "2026-12-03T08:06:40.049Z",
+      "processed_at": "2026-12-04T03:55:14.379Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -888,7 +888,7 @@
       "staged_for_review": 1
     },
     "transact-rs-sqlx-learnings.md": {
-      "processed_at": "2026-12-03T00:40:27.845Z",
+      "processed_at": "2026-12-04T03:55:12.885Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2108,7 +2108,7 @@
       "staged_for_review": 1
     },
     "hf-prunaai-p-h3-image-comfy-learnings.md": {
-      "processed_at": "2026-11-29T07:09:11.387Z",
+      "processed_at": "2026-12-04T03:55:13.853Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7527,
+  "total_dossiers_evaluated": 7530,
   "total_canonical_promoted": 707,
-  "total_staged_for_review": 5685
+  "total_staged_for_review": 5687
 }

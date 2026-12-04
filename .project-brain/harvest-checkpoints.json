@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T03:44:38.383Z",
+  "last_updated": "2026-12-04T03:55:09.278Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
-      "verified_at": "2026-12-04T01:38:21.527Z",
+      "content_hash": "fea7dd668846039264ffa17ac88ceddbb2e8af982f56bded3bb864f637d89a44",
+      "verified_at": "2026-12-04T03:55:09.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:38:21.527Z"
+      "last_updated": "2026-12-04T03:55:09.277Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "aab29a79225c005d092d13cf27941bcdab96cfff0922bebd28af9b2861aa8627",
-      "verified_at": "2026-12-03T08:06:26.908Z",
+      "content_hash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
+      "verified_at": "2026-12-04T03:55:06.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T08:06:26.908Z"
+      "last_updated": "2026-12-04T03:55:06.088Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
-      "verified_at": "2026-12-03T00:40:10.333Z",
+      "content_hash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
+      "verified_at": "2026-12-04T03:54:57.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:40:10.333Z"
+      "last_updated": "2026-12-04T03:54:57.640Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",
@@ -19836,14 +19836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "content_hash": "65e99506951838303407372bcdbdb4a8d0fde499ce7b26423fa2e5c4589c27cd",
-      "verified_at": "2026-11-29T07:08:55.439Z",
+      "content_hash": "ce92e619ea63d40c57f489cbb7033781306e5b79b059a777ab7482b816a5e50e",
+      "verified_at": "2026-12-04T03:54:56.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:08:55.439Z"
+      "last_updated": "2026-12-04T03:54:56.134Z"
     },
     "PrunaAI/P-Image-OSS": {
       "repository": "PrunaAI/P-Image-OSS",

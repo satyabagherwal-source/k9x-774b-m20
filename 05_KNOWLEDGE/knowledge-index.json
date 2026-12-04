@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:45:22.655Z",
+  "last_updated": "2026-12-04T03:55:15.194Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30162,
+  "total_items": 30169,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1c085398",
-      "content_hash": "8e44b503c7419d82184f070b844cfa1d24b4466c25b7f8dd7333d0e3caade4ff",
+      "source_version": "59332d73",
+      "content_hash": "532c86e5ac7b776b840f55a07b6ef69e64749832f13750a042fff9369a68d273",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:38:22.139Z"
+      "persisted_at": "2026-12-04T03:55:09.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1c085398",
-      "content_hash": "d762c9f679b0adb1640382431c072c78617a4bf5ece204ba965c70e835dfdfec",
+      "source_version": "59332d73",
+      "content_hash": "11a468d775b51a8d15186e47b7a09420f53f126e695619b15425183f3f6ce44c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:38:22.451Z"
+      "persisted_at": "2026-12-04T03:55:09.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -214351,7 +214351,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
       "source_version": "hf-prunaai-p-h3-image-comfy",
-      "content_hash": "65e99506951838303407372bcdbdb4a8d0fde499ce7b26423fa2e5c4589c27cd",
+      "content_hash": "ce92e619ea63d40c57f489cbb7033781306e5b79b059a777ab7482b816a5e50e",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md",
       "promoted_rules": [
@@ -214371,7 +214371,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:08:55.075Z",
+      "verified_at": "2026-12-04T03:54:55.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214522,9 +214522,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0f923cbd1b0255ce4cd95fcad58991cfa15cb2b613d241a9c6545f4d69ed719",
+      "content_hash": "589579b67d299e80ff7c66f5f9b0bfb1c19aabdcbbc8da6f7039ddff95bcdcd5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:09:11.745Z"
+      "persisted_at": "2026-12-04T03:55:14.142Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -216878,13 +216878,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "1c085398",
-      "content_hash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "59332d73",
+      "content_hash": "fea7dd668846039264ffa17ac88ceddbb2e8af982f56bded3bb864f637d89a44",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217070,6 +217070,11 @@
           "number": 12122,
           "title": "drain the memory pool only after a transaction enters it, and count p",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12166,
+          "title": "Recheck the deployment freeze inside the memory pool's fee check",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217077,7 +217082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:38:21.206Z",
+      "verified_at": "2026-12-04T03:55:08.995Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234433,8 +234438,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "7259ca8e",
-      "content_hash": "aab29a79225c005d092d13cf27941bcdab96cfff0922bebd28af9b2861aa8627",
+      "source_version": "a4119a35",
+      "content_hash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -234527,6 +234532,11 @@
           "number": 11948,
           "title": "BigQuery CDC in create, edit and status views",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12165,
+          "title": "upsert when destination table is owned by extension",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234534,7 +234544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T08:06:26.528Z",
+      "verified_at": "2026-12-04T03:55:05.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234588,10 +234598,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "7259ca8e",
-      "content_hash": "e9f1ed48d14d3562c4a832757e27b783c38ae5b74be3b187fbd87e0c749f7dca",
+      "source_version": "a4119a35",
+      "content_hash": "845149e19dec32d335600afb58a67ce80884c3d473dc29f7d3c3f597af846dae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:06:27.906Z"
+      "persisted_at": "2026-12-04T03:55:06.825Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -280177,8 +280187,8 @@
       "slug": "transact-rs-sqlx",
       "platform": "github",
       "source_url": "https://github.com/transact-rs/sqlx",
-      "source_version": "e7d74ad9",
-      "content_hash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
+      "source_version": "4328d858",
+      "content_hash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
       "dossier_path": "07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md",
       "promoted_rules": [
@@ -280206,6 +280216,11 @@
           "number": 11867,
           "title": "defer temporal column decode error formatting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12164,
+          "title": "disable unused default features of `tracing`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280213,7 +280228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:40:10.033Z",
+      "verified_at": "2026-12-04T03:54:57.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280267,10 +280282,10 @@
       "relative_path": "08_VERIFICATION/transact-rs-sqlx-verification-protocol-empirical-defect-shield-for-transact-rs-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for transact-rs/sqlx",
       "repository": "transact-rs/sqlx",
-      "source_version": "e7d74ad9",
-      "content_hash": "b774c138a43e0b411aa137ba6a8fd9a7b9d66b3a31fdf74ba3dee1b46f9a6c64",
+      "source_version": "4328d858",
+      "content_hash": "cda612da37d3f8f5230fe7f5d04378cfbc9f7ee83719bd021cdf5c3a7f74d627",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:40:11.044Z"
+      "persisted_at": "2026-12-04T03:54:58.322Z"
     },
     "rule-8903": {
       "learning_id": "rule-8903",
@@ -280356,9 +280371,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for transact-rs-sqlx-learnings",
       "repository": "transact-rs-sqlx-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdf07a6b595d83cd173d1dd7cec2c88f72c558cdd1d78d5c82e17589ae4171b8",
+      "content_hash": "bbc99bdd497bfa634680a377e642d06956ee871c9f13c02510b18312ee74c5c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:40:28.693Z"
+      "persisted_at": "2026-12-04T03:55:13.651Z"
     },
     "learn-github-appwrite-appwrite": {
       "learning_id": "learn-github-appwrite-appwrite",
@@ -293673,10 +293688,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "7259ca8e",
-      "content_hash": "66914e6c613ed88f182161ef4e3b5f786dee6660cd99bf7ffff3d8fbe8396e85",
+      "source_version": "a4119a35",
+      "content_hash": "03e0778bdbf204c83dda6ae331a9ea8964f566981178962d10f5054bafce2eab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T08:06:27.598Z"
+      "persisted_at": "2026-12-04T03:55:06.578Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -293698,9 +293713,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8075b9853f4e488b429261a40c49c8b1f5db1762c6d38a7514dee444ff78a6f0",
+      "content_hash": "dc09e6fbe3817a4f1e86691d319a7a68c8e97b89436c59aba1f1a36de7a23b59",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T08:06:40.912Z"
+      "persisted_at": "2026-12-04T03:55:14.978Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -293710,9 +293725,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7866118fea680feff9c13876f422a79162397b9102af51e405a067f2d7d1898e",
+      "content_hash": "cebb4b70abfef1516bd4cbcac502439769c080d7beb58163e03c51f62778e114",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:06:41.231Z"
+      "persisted_at": "2026-12-04T03:55:15.194Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -303026,10 +303041,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-product-intelligence-transact-rs-sqlx-core-invariants.md",
       "title": "Product Intelligence: transact-rs/sqlx Core Invariants",
       "repository": "transact-rs/sqlx",
-      "source_version": "e7d74ad9",
-      "content_hash": "50fe34faa032a5b7c5f81d449bf30d7cc0acbe6ae66266702bd9f7713a05be3d",
+      "source_version": "4328d858",
+      "content_hash": "6814ae05849b2641c53b468f40823c1387428b05fc5b8aee2ff461490bf424fe",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T00:40:10.824Z"
+      "persisted_at": "2026-12-04T03:54:58.114Z"
     },
     "rule-9285": {
       "learning_id": "rule-9285",
@@ -303103,9 +303118,9 @@
       "title": "Product Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "repository": "transact-rs-sqlx-learnings",
       "source_version": "HEAD",
-      "content_hash": "97246a2a0a51e26a396f42f08faec20d727a22696a1b3ef34e51ea54141aceef",
+      "content_hash": "f6a4351b2a27a318889815a3950196974c758c1cdf8ab169170d707ec24c5de7",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T00:40:28.460Z"
+      "persisted_at": "2026-12-04T03:55:13.447Z"
     },
     "candidate_directive-server-use-the-correct-flag-name-in-the-custom-headers-warning": {
       "item_id": "candidate_directive-server-use-the-correct-flag-name-in-the-custom-headers-warning",
@@ -357450,9 +357465,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
       "source_version": "hf-prunaai-p-h3-image-comfy",
-      "content_hash": "fcc5b60b68fd4d5f0e78f0f5ef670239b1f50032ee7518cb7488f4ec75a0d2cf",
+      "content_hash": "8a79d05974fd20aa8209e325507523c7c90313d2c62e504613c920542a2b937f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:08:55.791Z"
+      "persisted_at": "2026-12-04T03:54:56.412Z"
     },
     "rule-10562": {
       "learning_id": "rule-10562",
@@ -417766,6 +417781,96 @@
       "content_hash": "307c2ed5763937de57746a7b695e029a41f4802de0f0076fd657aa505b2b8197",
       "domain_letter": "K",
       "persisted_at": "2026-12-04T03:45:20.807Z"
+    },
+    "rule-12164": {
+      "learning_id": "rule-12164",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12164,
+      "title": "disable unused default features of `tracing`",
+      "source_url": "https://github.com/transact-rs/sqlx",
+      "source_version": "4328d858",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:54:57.355Z"
+    },
+    "candidate_directive-disable-unused-default-features-of-tracing": {
+      "item_id": "candidate_directive-disable-unused-default-features-of-tracing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ACHT-disable-unused-default-features-of-tracing.md",
+      "title": "disable unused default features of `tracing`",
+      "repository": "transact-rs-sqlx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95c8e58f70e53b259bad9cf0c832f59d146e9173982f757845358213ed8064a6",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-04T03:55:13.218Z"
+    },
+    "rule-12165": {
+      "learning_id": "rule-12165",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12165,
+      "title": "upsert when destination table is owned by extension",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "a4119a35",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:55:05.809Z"
+    },
+    "candidate_directive-upsert-when-destination-table-is-owned-by-extension": {
+      "item_id": "candidate_directive-upsert-when-destination-table-is-owned-by-extension",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A774-upsert-when-destination-table-is-owned-by-extension.md",
+      "title": "upsert when destination table is owned by extension",
+      "repository": "PeerDB-io/peerdb",
+      "source_version": "a4119a35",
+      "content_hash": "b7a1e3b051df83990853c23ec2465f58d5aae626b34efd7b3a551108c783db7b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T03:55:06.356Z"
+    },
+    "rule-12166": {
+      "learning_id": "rule-12166",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12166,
+      "title": "Recheck the deployment freeze inside the memory pool's fee check",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "59332d73",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:55:08.995Z"
+    },
+    "candidate_directive-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check": {
+      "item_id": "candidate_directive-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A9NL-recheck-the-deployment-freeze-inside-the-memory-pool-s-fee-check.md",
+      "title": "Recheck the deployment freeze inside the memory pool's fee check",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "59332d73",
+      "content_hash": "944c4f39b701b22ac64847b1234aa2e2178e903f809756e8fb87ece66e67202c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T03:55:09.541Z"
+    },
+    "candidate_directive-pg2pg-upsert-when-destination-table-is-owned-by-extension": {
+      "item_id": "candidate_directive-pg2pg-upsert-when-destination-table-is-owned-by-extension",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ADOP-pg2pg-upsert-when-destination-table-is-owned-by-extension.md",
+      "title": "PG2PG: upsert when destination table is owned by extension",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21d4814ba64dfe3088f0530204aa1e098c7280dce7aef09f63036e99a2afb7e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T03:55:14.764Z"
     }
   },
   "ai-builder-brain": {

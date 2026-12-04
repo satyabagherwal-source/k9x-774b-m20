@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "c7d53282",
+    "sourceVersion": "59332d73",
     "license": "Apache-2.0",
-    "contentHash": "05f5893533f49c251e7266572ecb68cd8ac8f2baca4b5457d90fb0e89f313124",
-    "lastHarvestedAt": "2026-12-03T23:08:13.465Z",
+    "contentHash": "fea7dd668846039264ffa17ac88ceddbb2e8af982f56bded3bb864f637d89a44",
+    "lastHarvestedAt": "2026-12-04T03:55:09.270Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "7259ca8e",
+    "sourceVersion": "a4119a35",
     "license": "AGPL-3.0",
-    "contentHash": "aab29a79225c005d092d13cf27941bcdab96cfff0922bebd28af9b2861aa8627",
-    "lastHarvestedAt": "2026-12-03T08:06:26.897Z",
+    "contentHash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
+    "lastHarvestedAt": "2026-12-04T03:55:06.080Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "e7d74ad9",
+    "sourceVersion": "4328d858",
     "license": "Apache-2.0",
-    "contentHash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
-    "lastHarvestedAt": "2026-12-03T00:40:10.325Z",
+    "contentHash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
+    "lastHarvestedAt": "2026-12-04T03:54:57.632Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "65e99506951838303407372bcdbdb4a8d0fde499ce7b26423fa2e5c4589c27cd",
-    "lastHarvestedAt": "2026-11-29T07:08:55.429Z",
+    "contentHash": "ce92e619ea63d40c57f489cbb7033781306e5b79b059a777ab7482b816a5e50e",
+    "lastHarvestedAt": "2026-12-04T03:54:56.125Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

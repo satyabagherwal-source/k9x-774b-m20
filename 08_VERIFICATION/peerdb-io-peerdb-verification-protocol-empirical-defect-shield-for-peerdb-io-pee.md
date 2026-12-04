@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "7259ca8e",
+  "source_version": "a4119a35",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-03T08:06:27.288Z",
+  "timestamp": "2026-12-04T03:55:06.355Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `7259ca8e`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T08:06:27.288Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `a4119a35`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T03:55:06.355Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `7259ca8e`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `a4119a35`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T08:06:21.939Z  
+> **Harvest Timestamp**: 2026-12-04T03:55:04.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3330 stars
+- **Stars / Engagement**: 3332 stars
 
 ---
 
@@ -1890,627 +1890,353 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7259ca8e` (2026-12-02)
-**Commit Message**: feat(ui): BigQuery CDC in create, edit and status views (#4875)
+### Incident Patch 1: `a4119a35` (2026-12-03)
+**Commit Message**: PG2PG: upsert when destination table is owned by extension (#5132)
 
-## Summary
-The backend already supports BigQuery as a CDC source (query CDC path,
-`EVENTS` and `QUERY` methods, ClickHouse destination only), but the UI
-still treated BigQuery sources as snapshot-only. This wires CDC through
-the UI.
+This avoids unique constraint conflicts with PostGIS's spatial_ref_sys
 
-- **Create form**
-  - BigQuery sources are no longer forced to initial-copy-only.
-- New replication method select (Events / Query) and generic query CDC
-knobs: pull sync parallelism (4), safety lag (60s), max query window
-(24h), and an optional sync cron schedule.
-- Per-table events function (APPENDS/CHANGES) or TIMESTAMP watermark
-column.
-- Destination dropdown limited to ClickHouse, plus pre-flight validation
-in `CDCCheck`.
-- Snapshot-only mirrors clear `bigqueryCdcConfig` so they stay off the
-query CDC path.
-  - `adjustedSettings` no longer mutates the shared settings objects.
-- **Edit page**: query CDC knobs, including the sync cron, are editable
-while the mirror is paused; added tables carry the BigQuery fields.
-- **Status**: BigQuery config rows in the overview, a new "Query CDC"
-tab with per-table replication state, and the sync history graph and CDC
-Syncs table are hidden for BigQ
-
-**File**: `flow/cmd/validate_mirror.go` (modified, +26/-0)
+**File**: `flow/connectors/postgres/qrep_destination.go` (modified, +32/-9)
 ```diff
-@@ -114,6 +114,10 @@ func (h *FlowRequestHandler) validateCDCMirrorImpl(
- 		return nil, apiErr
- 	}
+@@ -14,6 +14,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
+ 	"github.com/PeerDB-io/peerdb/flow/model"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ )
  
-+	if apiErr := h.checkBigQueryCDCDestination(ctx, connectionConfigs); apiErr != nil {
-+		return nil, apiErr
+@@ -72,6 +73,19 @@ func syncQRepRecords(
+ 	writeMode := config.WriteMode
+ 	syncedAtCol := config.SyncedAtColName
+ 
++	if writeMode == nil || writeMode.WriteType == protos.QRepWriteType_QREP_WRITE_MODE_APPEND {
++		extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *dstTable)
++		if err != nil {
++			return 0, nil, err
++		}
++		if len(extensionPkey) > 0 {
++			writeMode = &protos.QRepWriteMode{
++				WriteType:        protos.QRepWriteType_QREP_WRITE_MODE_UPSERT,
++				UpsertKeyColumns: extensionPkey,
++			}
++		}
 +	}
 +
- 	if apiErr := h.checkSourcePeerReuse(ctx, connectionConfigs); apiErr != nil {
- 		return nil, apiErr
+ 	syncLog := slog.Group("sync-qrep-log",
+ 		slog.String(string(shared.FlowNameKey), flowJobName),
+ 		slog.String(string(shared.PartitionIDKey), partition.PartitionId),
+@@ -169,8 +183,10 @@ func syncQRepRecords(
+ 		// construct the SET clause for the upsert operation
+ 		upsertMatchColsList := writeMode.UpsertKeyColumns
+ 		upsertMatchCols := make(map[string]struct{}, len(upsertMatchColsList))
++		quotedMatchCols := make([]string, 0, len(upsertMatchColsList))
+ 		for _, col := range upsertMatchColsList {
+ 			upsertMatchCols[col] = struct{}{}
++			quotedMatchCols = append(quotedMatchCols, common.QuoteIdentifier(col))
+ 		}
+ 
+ 		columnNames, err := sink.GetColumnNames()
+@@ -187,21 +203,28 @@ func syncQRepRecords(
+ 			}
+ 			selectStrArray = append(selectStrArray, quotedCol)
+ 		}
+-		setClauseArray = append(setClauseArray,
+-			common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
+-		setClause := strings.Join(setClauseArray, ",")
+-		selectSQL := strings.Join(selectStrArray, ",")
++		insertSQL := strings.Join(selectStrArray, ",")
++		selectSQL := insertSQL
++		if syncedAtCol != "" {
++			setClauseArray = append(setClauseArray,
++				common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
++			insertSQL += "," + common.QuoteIdentifier(syncedAtCol)
++			selectSQL += ",CURRENT_TIMESTAMP"
++		}
++		conflictAction := "NOTHING"
++		if len(setClauseArray) > 0 {
++			conflictAction = "UPDATE SET " + strings.Join(setClauseArray, ",")
++		}
+ 
+ 		// Step 2.3: Perform the upsert operation, ON CONFLICT UPDATE
+ 		upsertStmt := fmt.Sprintf(
+-			`INSERT INTO %s (%s, %s) SELECT %s, CURRENT_TIMESTAMP FROM %s ON CONFLICT (%s) DO UPDATE SET %s;`,
++			`INSERT INTO %s (%s) SELECT %s FROM %s ON CONFLICT (%s) DO %s;`,
+ 			dstTableIdentifier.Sanitize(),
+-			selectSQL,
+-			common.QuoteIdentifier(syncedAtCol),
++			insertSQL,
+ 			selectSQL,
+ 			stagingTableIdentifier.Sanitize(),
+-			strings.Join(writeMode.UpsertKeyColumns, ", "),
+-			setClause,
++			strings.Join(quotedMatchCols, ","),
++			conflictAction,
+ 		)
+ 		c.logger.Info("Performing upsert operation", slog.String("upsertStmt", upsertStmt), syncLog)
+ 		if _, err := tx.Exec(ctx, upsertStmt); err != nil {
+```
+
+**File**: `flow/connectors/postgres/validate.go` (modified, +12/-2)
+```diff
+@@ -338,10 +338,20 @@ func (c *PostgresConnector) ValidateMirrorDestination(
+ 		}
+ 
+ 		if cfg.DoInitialSnapshot {
+-			// Check if destination table already has rows
+-			if err := pkg_pg.CheckTableEmpty(ctx, c.conn, dstTableIdentifier); err != nil {
++			parsedDst, err := common.ParseTableIdentifier(dstTableIdentifier)
++			if err != nil {
++				return fmt.Errorf("invalid destination table identifier %s: %w", dstTableIdentifier, err)
++			}
++			// snapshot upserts into extension tables, which come prepopulated
++			extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *parsedDst)
++			if err != nil {
+ 				return err
+ 			}
++			if len(extensionPkey) == 0 {
++				if err := pkg_pg.CheckTableEmpty(ctx, c.conn, dstTableIdentifier); err != nil {
++					return err
++				}
++			}
+ 		}
+ 
+ 		// Check if all source columns exist in destination with matching types
+```
+
+**File**: `flow/e2e/postgres_postgres/pg_schema_dump_test.go` (modified, +106/-41)
+```diff
+@@ -29,6 +29,32 @@ func skipIfPgDumpOlderThanServer(s PeerFlowE2ETestSuitePG) {
  	}
-@@ -197,6 +201,28 @@ func (h *FlowRequestHandler) validateCDCMirrorImpl(
- 	return &protos.ValidateCDCMirrorResponse{}, nil
  }
  
-+// checkBigQueryCDCDestination rejects BigQuery CDC mirrors whose destination is not ClickHouse:
-+// BigQuery has no streaming PullRecords, so only the query CDC sync path (ClickHouse) can consume it.
-+// Snapshot-only mirrors never reach the CDC path and are unaffected (do_initial_snapshot=false with
-+// initial_snapshot_only=true is already rejected earlier in validateCDCMirrorImpl).
-+func (h *FlowRequestHandler) checkBigQueryCDCDestination(
-+	ctx context.Context, cfg *protos.FlowConnectionConfigsCore,
-+) APIError {
-+	if cfg.GetBigqueryCdcConfig() == nil || cfg.InitialSnapshotOnly {
-+		return nil
++// createDatabase drops database on cleanup over its own connection, as a timed out query closes the pgx conn
++func createDatabase(t *testing.T, dbName string) {
++	t.Helper()
++	cfg := internal.GetAncillaryPostgresConfigFromEnv()
++	connStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
++		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.Database)
++	conn, err := pgx.Connect(t.Context(), connStr)
++	require.NoError(t, err)
++	defer conn.Close(t.Context())
++	_, err = conn.Exec(t.Context(), "CREATE DATABASE "+dbName)
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++		defer cancel()
++		dropConn, err := pgx.Connect(ctx, connStr)
++		if err != nil {
++			t.Logf("failed to connect to drop database %s: %v", dbName, err)
++			return
++		}
++		defer dropConn.Close(ctx)
++		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+dbName+" WITH (FORCE)"); err != nil {
++			t.Logf("failed to drop database %s: %v", dbName, err)
++		}
++	})
++}
++
+ // setupDedicatedPgDumpSource creates a fresh database on the primary PG instance
+ // to serve as the source for schema-dump tests. pg_dump dumps a whole database,
+ // so sharing the source DB with other parallel tests caused the dump to include
+@@ -44,18 +70,13 @@ func setupDedicatedPgDumpSource(t *testing.T, suffix string) (*pgx.Conn, string,
+ 	srcDBName := "e2e_pgdump_src_" + suffix
+ 	srcSchema := "e2e_test_" + suffix
+ 
+-	bootstrapStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
+-		srcCfg.Host, srcCfg.Port, srcCfg.User, srcCfg.Password, srcCfg.Database)
+-	bootstrap, err := pgx.Connect(t.Context(), bootstrapStr)
+-	require.NoError(t, err)
+-	_, err = bootstrap.Exec(t.Context(), "CREATE DATABASE "+srcDBName)
+-	require.NoError(t, err)
+-	bootstrap.Close(t.Context())
++	createDatabase(t, srcDBName)
+ 
+ 	srcConnStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
+ 		srcCfg.Host, srcCfg.Port, srcCfg.User, srcCfg.Password, srcDBName)
+ 	srcConn, err := pgx.Connect(t.Context(), srcConnStr)
+ 	require.NoError(t, err)
++	t.Cleanup(func() { srcConn.Close(context.Background()) })
+ 	_, err = srcConn.Exec(t.Context(), "CREATE SCHEMA "+srcSchema)
+ 	require.NoError(t, err)
+ 
+@@ -68,21 +89,6 @@ func setupDedicatedPgDumpSource(t *testing.T, suffix string) (*pgx.Conn, string,
+ 		Config: &protos.Peer_PostgresConfig{PostgresConfig: srcPeerCfg},
+ 	})
+ 
+-	t.Cleanup(func() {
+-		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+-		defer cancel()
+-		srcConn.Close(ctx)
+-		dropConn, err := pgx.Connect(ctx, bootstrapStr)
+-		if err != nil {
+-			t.Logf("failed to connect for source DB cleanup: %v", err)
+-			return
+-		}
+-		defer dropConn.Close(ctx)
+-		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+srcDBName+" WITH (FORCE)"); err != nil {
+-			t.Logf("failed to drop source database %s: %v", srcDBName, err)
+-		}
+-	})
+-
+ 	return srcConn, srcPeerName, srcSchema
+ }
+ 
+@@ -92,25 +98,7 @@ func (s PeerFlowE2ETestSuitePG) Test_PG_Schema_Dump_And_CDC() {
+ 
+ 	dstDBName := "e2e_pgdump_" + s.suffix
+ 
+-	// create destination database on the same PG instance
+-	_, err := s.Conn().Exec(s.t.Context(), "CREATE DATABASE "+dstDBName)
+-	require.NoError(s.t, err)
+-	s.t.Cleanup(func() {
+-		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+-		defer cancel()
+-		cfg := internal.GetAncillaryPostgresConfigFromEnv()
+-		connStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=postgres",
+-			cfg.Host, cfg.Port, cfg.User, cfg.Password)
+-		dropConn, err := pgx.Connect(ctx, connStr)
+-		if err != nil {
+-			s.t.Logf("failed to connect for cleanup: %v", err)
+-			return
+-		}
+-		defer dropConn.Close(ctx)
+-		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+dstDBName+" WITH (FORCE)"); err != nil {
+-			s.t.Logf("failed to drop destination database %s: %v", dstDBName, err)
+-		}
+-	})
++	createDatabase(s.t, dstDBName)
+ 
+ 	// connect to destination database for verification later
+ 	dstCfg := internal.GetAncillaryPostgresConfigFromEnv()
+@@ -491,3 +479,80 @@ func (s PeerFlowE2ETestSuitePG) Test_PG_Schema_Dump_No_Owner_No_Privileges() {
+ 	env.Cancel(s.t.Context())
+ 	e2e.RequireEnvCanceled(s.t, env)
+ }
++
++// postgis fills spatial_ref_sys on CREATE EXTENSION, so destination starts with source's built-in rows
++func (s PeerFlowE2ETestSuitePG) Test_PG_Extension_Table_Snapshot() {
++	var hasPostgis bool
++	require.NoError(s.t, s.Conn().QueryRow(s.t.Context(),
++		"SELECT EXISTS(SELECT 1 FROM pg_available_extensions WHERE name = 'postgis')").Scan(&hasPostgis))
++	if !hasPostgis {
++		s.t.Skip("postgis not available")
 +	}
 +
-+	dstType, err := connectors.LoadPeerType(ctx, h.pool, cfg.DestinationName)
++	srcConn, srcPeerName, _ := setupDedicatedPgDumpSource(s.t, s.suffix)
++
++	dstDBName := "e2e_pgext_" + s.suffix
++	createDatabase(s.t, dstDBName)
++
++	dstPeerCfg := internal.GetAncillaryPostgresConfigFromEnv()
++	dstPeerCfg.Database = dstDBName
++	dstConn, err := pgx.Connect(s.t.Context()
+```
+
+**File**: `flow/pkg/postgres/dest_validation.go` (modified, +22/-0)
+```diff
+@@ -122,6 +122,28 @@ func CheckTableEmpty(ctx context.Context, conn *pgx.Conn, tableIdentifier string
+ 	return nil
+ }
+ 
++// ExtensionTablePrimaryKey returns primary key columns when table belongs to an extension, nil otherwise.
++// Extensions like postgis populate such tables (spatial_ref_sys) on CREATE EXTENSION
++func ExtensionTablePrimaryKey(ctx context.Context, conn *pgx.Conn, table common.QualifiedTable) ([]string, error) {
++	rows, err := conn.Query(ctx,
++		`SELECT a.attname FROM pg_index i
++		JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
++		WHERE i.indrelid = $1::text::regclass AND i.indisprimary AND EXISTS (
++			SELECT 1 FROM pg_depend d
++			WHERE d.classid = 'pg_class'::regclass AND d.objid = i.indrelid AND d.deptype = 'e'
++		)
++		ORDER BY array_position(i.indkey, a.attnum)`,
++		table.String())
 +	if err != nil {
-+		return NewInternalApiError(fmt.Errorf("failed to load destination peer %s: %w", cfg.DestinationName, err))
++		return nil, fmt.Errorf("failed to check if table %s belongs to an extension: %w", table, err)
 +	}
-+	if dstType != protos.DBType_CLICKHOUSE {
-+		return NewInvalidArgumentApiError(
-+			fmt.Errorf("BigQuery CDC requires a ClickHouse destination, but %s is %s", cfg.DestinationName, dstType))
++	cols, err := pgx.CollectRows(rows, pgx.RowTo[string])
++	if err != nil {
++		return nil, fmt.Errorf("failed to read primary key of extension table %s: %w", table, err)
 +	}
-+	return nil
++	return cols, nil
 +}
 +
- // checkQRepTableConfig validates the per-table settings of a standalone QRep mirror, which replicates a
- // single table, with the rules checkTableMappings applies to each of a CDC mirror's table mappings.
- func (h *FlowRequestHandler) checkQRepTableConfig(ctx context.Context, cfg *protos.QRepConfig) APIError {
+ // CheckColumnExists returns an error if dstColName is not present in dstColumns.
+ func CheckColumnExists(srcColName, dstColName string, dstColumns map[string]ColumnSchema, dstTableIdentifier string) error {
+ 	if _, exists := dstColumns[dstColName]; !exists {
 ```
 
-**File**: `ui/app/mirrors/[mirrorId]/ViewMirror.tsx` (modified, +11/-1)
-```diff
-@@ -1,4 +1,5 @@
- 'use client';
-+import { IsBigQueryPeer } from '@/app/mirrors/create/handlers';
- import { FormatStatus } from '@/app/utils/flowstatus';
- import MirrorActions from '@/components/MirrorActionsDropdown';
- import { FlowStatus } from '@/grpc_generated/flow';
-@@ -60,7 +61,16 @@ export default function ViewMirror({
-           />
-         </div>
-         <CDCMirror
--          syncStatusChild={<SyncStatus flowJobName={mirrorId} />}
-+          syncStatusChild={
-+            <SyncStatus
-+              flowJobName={mirrorId}
-+              // BigQuery sources have no per-batch CDC sync history to show
-+              hideSyncHistory={
-+                !!mirrorState.cdcStatus &&
-+                IsBigQueryPeer(dBTypeFromJSON(mirrorState.cdcStatus.sourceType))
-+              }
-+            />
-+          }
-           status={mirrorState}
-         />
-       </LayoutMain>
-```
+---
 
-**File**: `ui/app/mirrors/[mirrorId]/cdc.tsx` (modified, +9/-0)
-```diff
-@@ -8,6 +8,7 @@ import { ProgressCircle } from '@/lib/ProgressCircle';
- import { Tabs, TabsContent, TabsList, TabsTrigger } from '@radix-ui/react-tabs';
- import styled from 'styled-components';
- import CdcDetails from './cdcDetails';
-+import QueryCdcStateTable from './queryCdcState';
- import { SnapshotStatusTable } from './snapshot';
- import { TabListStyle, TabsRootStyle } from './styles/tab.styles';
- 
-@@ -30,6 +31,8 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
-     setSelectedTab(index);
-   };
- 
-+  const isQueryCdc = !!status.cdcStatus?.config?.bigqueryCdcConfig;
-+
-   let snapshot = null;
-   if (status.cdcStatus?.snapshotStatus) {
-     snapshot = (
-@@ -60,6 +63,7 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
-         </StyledTabTrigger>
-         <StyledTabTrigger value='1'>Sync Status</StyledTabTrigger>
-         <StyledTabTrigger value='2'>Initial Copy</StyledTabTrigger>
-+        {isQueryCdc && <StyledTabTrigger value='3'>Query CDC</StyledTabTrigger>}
-       </TabsList>
-       <TabsContent className='TabsContent' value='0'>
-         <CdcDetails
-@@ -74,6 +78,11 @@ export function CDCMirror({ status, syncStatusChild }: CDCMirrorStatusProps) {
-       <TabsContent className='TabsContent' value='2'>
-         {snapshot}
-       </TabsContent>
-+      {isQueryCdc && (
-+        <TabsContent className='TabsContent' value='3'>
-+          <QueryCdcStateTable flowJobName={status.flowJobName} />
-+        </TabsContent>
-+      )}
-     </Tabs>
-   );
- }
-```
+### Incident Patch 2: `2f548415` (2026-12-03)
+**Commit Message**: feat: upgrade `docker-compose.yml` stable image tags (#5184)
 
-**File**: `ui/app/mirrors/[mirrorId]/configValues.ts` (modified, +42/-1)
-```diff
-@@ -1,9 +1,50 @@
--import { FlowConnectionConfigs } from '@/grpc_generated/flow';
-+import {
-+  BigQueryReplicationMethod,
-+  bigQueryReplicationMethodFromJSON,
-+  FlowConnectionConfigs,
-+} from '@/grpc_generated/flow';
-+
-+function bigqueryCdcValues(mirrorConfig: FlowConnectionConfigs | undefined) {
-+  const bigqueryCdc = mirrorConfig?.bigqueryCdcConfig;
-+  if (!bigqueryCdc) {
-+    return [];
-+  }
-+  const queryCdc = bigqueryCdc.queryCdc;
-+  const orDefault = (value: number | undefined, unit: string) =>
-+    value ? `${value} ${unit}` : 'Default';
-+  return [
-+    {
-+      value:
-+        bigQueryReplicationMethodFromJSON(bigqueryCdc.replicationMethod) ===
-+        BigQueryReplicationMethod.BIGQUERY_REPLICATION_METHOD_QUERY
-+          ? 'Query'
-+          : 'Events',
-+      label: 'BigQuery Replication Method',
-+    },
-+    {
-+      value: orDefault(queryCdc?.pullSyncParallelism, 'table(s)'),
-+      label: 'Pull Sync Parallelism',
-+    },
-+    {
-+      value: orDefault(queryCdc?.safetyLagSeconds, 'seconds'),
-+      label: 'Safety Lag',
-+    },
-+    {
-+      value: orDefault(queryCdc?.maxQueryWindowSeconds, 'seconds'),
-+      label: 'Max Query Window',
-+    },
-+    {
-+      value: queryCdc?.syncCron || 'Sync interval',
-+      label: 'Sync Schedule',
-+    },
-+  ];
-+}
- 
- export default function MirrorValues(
-   mirrorConfig: FlowConnectionConfigs | undefined
- ) {
-   return [
-+    ...bigqueryCdcValues(mirrorConfig),
-     {
-       value: `${mirrorConfig?.maxBatchSize} rows`,
-       label: 'Pull Batch Size',
-```
+Co-authored-by: gheorghepucea <[REDACTED_EMAIL]>
 
-**File**: `ui/app/mirrors/[mirrorId]/edit/EditMirror.tsx` (modified, +105/-1)
+**File**: `docker-compose.yml` (modified, +6/-6)
 ```diff
-@@ -4,8 +4,10 @@ import { TableMapRow } from '@/app/dto/MirrorsDTO';
- import { notifyErr } from '@/app/utils/notify';
- import ThemedToastContainer from '@/components/ThemedToastContainer';
- import {
-+  bigQueryReplicationMethodFromJSON,
-   CDCFlowConfigUpdate,
-   FlowStatus,
-+  QueryCdcConfig,
-   TableMapping,
- } from '@/grpc_generated/flow';
- import {
-@@ -105,10 +107,47 @@ function configFromState(res: MirrorStatusResponse): CDCFlowConfigUpdate {
-       res.cdcStatus?.config?.snapshotNumTablesInParallel ||
-       defaultSnapshotNumTablesInParallel,
-     skipInitialSnapshotForTableAdditions: false,
--    queryCdc: undefined,
-+    // undefined leaves query CDC settings untouched (and is a no-op for mirrors without query CDC)
-+    queryCdc: res.cdcStatus?.config?.bigqueryCdcConfig
-+      ? {
-+          pullSyncParallelism:
-+            res.cdcStatus.config.bigqueryCdcConfig.queryCdc
-+              ?.pullSyncParallelism ?? 0,
-+          safetyLagSeconds:
-+            res.cdcStatus.config.bigqueryCdcConfig.queryCdc?.safetyLagSeconds ??
-+            0,
-+          maxQueryWindowSeconds:
-+            res.cdcStatus.config.bigqueryCdcConfig.queryCdc
-+              ?.maxQueryWindowSeconds ?? 0,
-+          syncCron:
-+            res.cdcStatus.config.bigqueryCdcConfig.queryCdc?.syncCron ?? '',
-+        }
-+      : undefined,
-   };
- }
+@@ -115,7 +115,7 @@ services:
+   # applies catalog schema migrations and exits
+   flow-migrate:
+     container_name: flow-migrate
+-    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.17
++    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.18
+     entrypoint: ["/home/peerdb/peer-flow", "migrate"]
+     environment:
+       <<: *catalog-config
+@@ -125,7 +125,7 @@ services:
  
-+const queryCdcFields: {
-+  label: string;
-+  key: Exclude<keyof QueryCdcConfig, 'syncCron'>;
-+  tips: string;
-+}[] = [
-+  {
-+    label: 'Pull Sync Parallelism',
-+    key: 'pullSyncParallelism',
-+    tips: 'Tables queried and staged at once. 0 uses the default.',
-+  },
-+  {
-+    label: 'Safety Lag (Seconds)',
-+    key: 'safetyLagSeconds',
-+    tips: 'How far behind the source clock each poll window ends. 0 uses the default.',
-+  },
-+  {
-+    label: 'Max Query Window (Seconds)',
-+    key: 'maxQueryWindowSeconds',
-+    tips: 'Longest time span of one poll query. 0 uses the default.',
-+  },
-+];
-+
- export default function EditMirror({
-   mirrorId,
-   mirrorStatePromise,
-@@ -323,6 +362,64 @@ export default function EditMirror({
-         }
-       />
+   flow-api:
+     container_name: flow_api
+-    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.17
++    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.18
+     restart: unless-stopped
+     ports:
+       - 8112:8112
+@@ -143,7 +143,7 @@ services:
  
-+      {config.queryCdc &&
-+        queryCdcFields.map(({ label, key, tips }) => (
-+          <RowWithTextField
-+            key={`query-cdc-${key}`}
-+            label={<Label>{label}</Label>}
-+            action={
-+              <div style={fieldStyle} title={tips}>
-+                <TextField
-+                  variant='simple'
-+                  type={'number'}
-+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-+                    setConfig({
-+                      ...config,
-+                      queryCdc: {
-+                        ...config.queryCdc!,
-+                        [key]: e.target.valueAsNumber,
-+                      },
-+                    })
-+                  }
-+                  value={
-+                    Number.isNaN(config.queryCdc![key])
-+                      ? ''
-+                      : config.queryCdc![key]
-+                  }
-+                />
-+              </div>
-+            }
-+          />
-+        ))}
-+
-+      {config.queryCdc && (
-+        <RowWithTextField
-+          key='query-cdc-syncCron'
-+          label={<Label>{'Sync Schedule (Cron)'}</Label>}
-+          action={
-+            <div
-+              style={fieldStyle}
-+              title='5-field cron expression, e.g. "0 * * * *", in UTC unless prefixed with CRON_TZ=<zone>. Overrides the sync interval when set; empty polls every sync interval.'
-+            >
-+              <TextField
-+                variant='simple'
-+                placeholder='0 * * * *'
-+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-+                  setConfig({
-+                    ...config,
-+                    queryCdc: {
-+                      ...config.queryCdc!,
-+                      syncCron: e.target.value.trim(),
-+                    },
-+                  })
-+                }
-+                value={config.queryCdc.syncCron}
-+              />
-+            </div>
-+          }
-+        />
-+      )}
-+
-       <RowWithTextField
-         key={6}
-         label={<Label>{'Settings override'} </Label>}
-@@ -374,6 +471,13 @@ export default function EditMirror({
-         sourcePeerName={mirrorState.cdcStatus?.config?.sourceName ?? ''}
-         sourceType={mirrorState.cdcStatus?.sourceType}
-         peerType={mirrorState.cdcStatus?.destinationType}
-+        bigqueryReplicationMethod={
-+          mirrorState.cdcStatus?.config?.bigqueryCdcConfig
-+            ? bigQueryReplicationMethodFromJSON(
-+                mirrorState.cdcStatus.config.bigqueryCdcConfig.replicationMethod
-+              )
-+            : undefined
-+        }
-         rows={rows}
-         setRows={setRows}
-         alreadySelectedTablesMapping={alreadySelectedTablesMapping}
-```
-
-**File**: `ui/app/mirrors/[mirrorId]/queryCdcState.tsx` (added, +144/-0)
-```diff
-@@ -0,0 +1,144 @@
-+'use client';
-+import TimeLabel from '@/components/TimeComponent';
-+import {
-+  GetQueryCDCReplicationStateResponse,
-+  QueryCDCReplicationState,
-+} from '@/grpc_generated/route';
-+import { Button } from '@/lib/Button';
-+import { Icon } from '@/lib/Icon';
-+import { Label } from '@/lib/Label';
-+import { SearchField } from '@/lib/SearchField';
-+import { Table, TableCell, TableRow } from '@/lib/Table';
-+import moment from 'moment';
-+import { useEffect, useMemo, useState } from 'react';
-+import { RowDataFormatter } from './rowsDisplay';
-+
-+function timeCell(time?: Date | string) {
-+  return time ? (
-+    <TimeLabel timeVal={moment(time).format('YYYY-MM-DD HH:mm:ss')} />
-+  ) : (
-+    'N/A'
-+  );
-+}
-+
-+export default function QueryCdcStateTable({
-+  flowJobName,
-+}: {
-+  flowJobName: string;
-+}) {
-+  const [tables, setTables] = useState<QueryCDCReplicationState[]>();
-+  const [error, setError] = useState<string>();
-+  const [searchQuery, setSearchQuery] = useState('');
-+
-+  const [refreshKey, setRefreshKey] = useState(0);
-+
-+  useEffect(() => {
-+    let cancelled = false;
-+    fetch(
-+      `/api/v1/mirrors/cdc/query_cdc_replication_state/${encodeURIComponent(flowJobName)}`,
-+      { cache: 'no-store' }
-+    )
-+      .then(async (res) => {
-+        if (!res.ok) {
-+          throw new Error(res.statusText);
-+        }
-+        const body: GetQueryCDCReplicationStateResponse = await res.json();
-+        if (!cancelled) {
-+          setTables(body.tables ?? []);
-+          setError(undefined);
-+        }
-+      })
-+      .catch((err: any) => {
-+        if (!cancelled) {
-+          setError(err.message ?? 'Failed to load replication state');
-+        }
-+      });
-+    return () => {
-+      cancelled = true;
-+    };
-+  }, [flowJobName, refreshKey]);
-+
-+  const shownTables = useMemo(() => {
-+    const query = searchQuery.toLowerCase();
-+    return (tables ?? [])
-+      .filter((t) => t.sourceTableIdentifier.toLowerCase().includes(query))
-+      .sort((a, b) =>
-+        a.sourceTableIdentifier.localeCompare(b.sourceTableIdentifier)
-+      );
-+  }, [tables, searchQuery]);
-+
-+  return (
-+    <Table
-+      title={<Label variant='headline'>Query CDC state</Label>}
-+      toolbar={{
-+        left: (
-+          <Button
-+            variant='normalBorderless'
-+            onClick={() => setRefreshKey((k) => k + 1)}
-+          >
-+            <Icon name='refresh' />
-+          </Button>
-+        ),
-+        right: (
-+          <SearchField
-+            placeholder='Search by table name'
-+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-+              setSearchQuery(e.target.value)
-+            }
-+          />
-+        ),
-+      }}
-+      header={
-+        <TableRow>
-+          {[
-+            'Source Table',
-+            'Cursor',
-+            'Last Attempt',
-+            'Last Synced',
-+            'Synced Batch',
-+            'Last Normalized',
-+            'Normalized Batch',
-+            'Inserts',
-+            'Updates',
-+            'Deletes',
-+          ].map((header) => (
-+            <TableCell key={header} as='th'>
-+              {header}
-+            </TableCell>
-+          ))}
-+        </TableRow>
-+      }
-+    >
-+      {error ? (
-+        <TableRow>
-+          <TableCell>
-+            <Label colorName='lowContrast'>{error}</Label>
-+          </TableCell>
-+        </TableRow>
-+      ) : (
-+        shownTables.map((t) => (
-+          <TableRow key={t.sourceTableIdentifier}>
-+            <TableCell>
-+              <Label>{t.sourceTableIdentifier}</Label>
-+            </TableCell>
-+            <TableCell>
-+              <Label>{t.cursorText || 'N/A'}</Label>
-+            </TableCell>
-+            <TableCell>{timeCell(t.lastAttemptAt)}</TableCell>
-+            <TableCell>{timeCell(t.lastSyncedAt)}</TableCell>
-+            <TableCell>
-+              <Label>{t.syncedBatchId}</Label>
-+            </TableCell>
-+            <TableCell>{timeCell(t.lastNormalizedAt)}</TableCell>
-+            <TableCell>
-+              <Label>{t.normalizedBatchId}</Label>
-+            </TableCell>
-+            <TableCell>{RowDataFormatter(t.insertsCount)}</TableCell>
-+            <TableCell>{RowDataFormatter(t.updatesCount)}</TableCell>
-+            <TableCell>{RowDataFormatter(t.deletesCount)}</TableCell>
-+          </TableRow>
-+        ))
-+      )}
-+    </Table>
-+  );
-+}
-```
-
-**File**: `ui/app/mirrors/[mirrorId]/syncStatus.tsx` (modified, +25/-17)
-```diff
-@@ -10,9 +10,13 @@ import TableStats from './tableStats';
+   flow-snapshot-worker:
+     container_name: flow-snapshot-worker
+-    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.17
++    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.18
+     restart: unless-stopped
+     environment:
+       <<: [*catalog-config, *flow-worker-env, *minio-config]
+@@ -155,7 +155,7 @@ services:
  
- type SyncStatusProps = {
-   flowJobName: string;
-+  hideSyncHistory?: boolean;
- };
+   flow-worker:
+     container_name: flow-worker
+-    image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.17
++    image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.18
+     restart: unless-stopped
+     environment:
+       <<: [*catalog-config, *flow-worker-env, *minio-config]
+@@ -170,7 +170,7 @@ services:
+   peerdb:
+     container_name: peerdb-server
+     stop_signal: SIGINT
+-    image: ghcr.io/peerdb-io/peerdb-server:stable-v0.37.17
++    image: ghcr.io/peerdb-io/peerdb-server:stable-v0.37.18
+     restart: unless-stopped
+     environment:
+       <<: *catalog-config
+@@ -187,7 +187,7 @@ services:
  
--export default function SyncStatus({ flowJobName }: SyncStatusProps) {
-+export default function SyncStatus({
-+  flowJobName,
-+  hideSyncHistory,
-+}: SyncStatusProps) {
-   const {
-     data: tableStats,
-     error,
-@@ -30,22 +34,26 @@ export default function SyncStatus({ flowJobName }: SyncStatusProps) {
-     tableStats?.tablesData && (
-       <div>
-         <RowsDisplay totalRowsData={tableStats.totalData} />
--        <div
--          style={{
--            marginBlock: '2.5rem',
--            display: 'grid',
--            gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))',
--            gap: '2rem',
--          }}
--        >
--          <div style={{ minWidth: 0 }}>
--            <CdcGraph mirrorName={flowJobName} />
--          </div>
--          <div style={{ minWidth: 0 }}>
--            <LagGraph mirrorName={flowJobName} />
--          </div>
--        </div>
--        <SyncStatusTable mirrorName={flowJobName} />
-+        {!hideSyncHistory && (
-+          <>
-+            <div
-+              style={{
-+                marginBlock: '2.5rem',
-+                display: 'grid',
-+                gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))',
-+                gap: '2rem',
-+              }}
-+            >
-+              <div style={{ minWidth: 0 }}>
-+                <CdcGraph mirrorName={flowJobName} />
-+              </div>
-+              <div style={{ minWidth: 0 }}>
-+                <LagGraph mirrorName={flowJobName} />
-+              </div>
-+            </div>
-+            <SyncStatusTable mirrorName={flowJobName} />
-+          </>
-+        )}
-         <TableStats tableSyncs={tableStats.tablesData} />
-       </div>
-     )
-```
-
-**File**: `ui/app/mirrors/create/CreateMirrors.tsx` (modified, +22/-10)
-```diff
-@@ -27,6 +27,8 @@ import {
-   handleCreateCDC,
-   handleCreateQRep,
-   handleValidateCDC,
-+  IsBigQueryPeer,
-+  IsClickHousePeer,
- } from './handlers';
- import { cdcSettings } from './helpers/cdc';
- import {
-@@ -87,6 +89,12 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
-   const [qrepQuery, setQrepQuery] = useState<string>(QRepQueryTemplate);
-   const [nameValidityMessage, setNameValidityMessage] = useState<string>('');
- 
-+  // BigQuery CDC has no streaming pull, so only the ClickHouse query CDC sync path can consume it
-+  const bigqueryCdcNeedsClickHouse =
-+    mirrorType === MirrorType.CDC &&
-+    IsBigQueryPeer(sourceType) &&
-+    !cdcConfig.initialSnapshotOnly;
-+
-   const setSourcePeer = useCallback((peer: SingleValue<PeerListItem>) => {
-     if (!peer) return;
-     setQrepConfig((curr) => ({
-@@ -99,13 +107,13 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
-     }));
-     setSourceType(peer.type);
- 
--    const typeDefaults = cdcSourceDefaults[peer.type];
--    if (typeDefaults) {
--      setCdcConfig((curr) => ({
--        ...curr,
--        ...typeDefaults,
--      }));
--    }
-+    // bigqueryCdcConfig presence is what marks a mirror as BigQuery CDC, so drop it
-+    // when moving to another source type
-+    setCdcConfig((curr) => ({
-+      ...curr,
-+      bigqueryCdcConfig: undefined,
-+      ...cdcSourceDefaults[peer.type],
-+    }));
-   }, []);
- 
-   const setDestinationPeer = useCallback((peer: SingleValue<PeerListItem>) => {
-@@ -214,9 +222,13 @@ export default function CreateMirrors({ peersPromise }: CreateMirrorsProps) {
-                         peerEnd === 'src' ? setSourcePeer : setDestinationPeer
-                       }
-                       options={
--                        (peerEnd === 'src'
--                          ? peers.sourceItems
--                          : peers.destinationItems) ?? []
-+                        peerEnd === 'src'
-+                          ? (peers.sourceItems ?? [])
-+                          : (peers.destinationItems ?? []).filter(
-+                              (peer) =>
-+                                !bigqueryCdcNeedsClickHouse ||
-+                                IsClickHousePeer(peer.type)
-+                            )
-                       }
-                       getOptionValue={getPeerValue}
-                       formatOptionLabel={getPeerLabel}
+   peerdb-ui:
+     container_name: peerdb-ui
+-    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.37.17
++    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.37.18
+     restart: unless-stopped
+     ports:
+       - 3000:3000
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5184** (2026-12-03): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
 - **PR #5181** (2026-12-02): Move the wal_level check to flow/pkg/postgres (@gheorghepucea)
 - **PR #5180** (2026-12-01): Scope CLAUDE.md test coverage rule to data-path changes (@dtunikov)
 - **PR #5179** (2026-12-02): Accept wal_level=replica on Postgres 19 sources (@gheorghepucea)
 - **PR #5178** (2026-12-01): Update gomod dependencies (@renovate[bot])
 - **PR #5177** (2026-12-01): Update postgres:18-alpine Docker digest to 0115267 (@renovate[bot])
-- **PR #5176** (2026-11-30): Add coding and review rules from recurring PR review feedback (@dtunikov)
 
 ---
 
@@ -2530,56 +2256,70 @@ Syncs table are hidden for BigQ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): BigQuery CDC in create, edit and status views
+## X. PG2PG: upsert when destination table is owned by extension
 
 **RULE**:
-When implementing operations in `flow/cmd/validate_mirror.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/qrep_destination.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7259ca8e`: ui): BigQuery CDC in create, edit and status views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4119a35`: PG2PG: upsert when destination table is owned by extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/validate_mirror.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/qrep_destination.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if apiErr := h.checkBigQueryCDCDestination(ctx, connectionConfigs); apiErr != nil {
-		return nil, apiErr
+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+	if writeMode == nil || writeMode.WriteType == protos.QRepWriteType_QREP_WRITE_MODE_APPEND {
+		extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *dstTable)
+		if err != nil {
+			return 0, nil, err
+		}
+		if len(extensionPkey) > 0 {
+			writeMode = &protos.QRepWriteMode{
+				WriteType:        protos.QRepWriteType_QREP_WRITE_MODE_UPSERT,
+				UpsertKeyColumns: extensionPkey,
+			}
+		}
 	}
 
-// checkBigQueryCDCDestination rejects BigQuery CDC mirrors whose destination is not ClickHouse:
-// BigQuery has no streaming PullRecords, so only the query CDC sync path (ClickHouse) can consume it.
-// Snapshot-only mirrors never reach the CDC path and are unaffected (do_initial_snapshot=false with
-// initial_snapshot_only=true is already rejected earlier in validateCDCMirrorImpl).
-func (h *FlowRequestHandler) checkBigQueryCDCDestination(
-	ctx context.Context, cfg *protos.FlowConnectionConfigsCore,
-) APIError {
-	if cfg.GetBigqueryCdcConfig() == nil || cfg.InitialSnapshotOnly {
-		return nil
-	}
-
-	dstType, err := connectors.LoadPeerType(ctx, h.pool, cfg.DestinationName)
-	if err != nil {
-		return NewInternalApiError(fmt.Errorf("failed to load destination peer %s: %w", cfg.DestinationName, err))
-	}
-	if dstType != protos.DBType_CLICKHOUSE {
-		return NewInvalidArgumentApiError(
-			fmt.Errorf("BigQuery CDC requires a ClickHouse destination, but %s is %s", cfg.DestinationName, dstType))
-	}
-	return nil
-}
-
+		quotedMatchCols := make([]string, 0, len(upsertMatchColsList))
+			quotedMatchCols = append(quotedMatchCols, common.QuoteIdentifier(col))
+		insertSQL := strings.Join(selectStrArray, ",")
+		selectSQL := insertSQL
+		if syncedAtCol != "" {
+			setClauseArray = append(setClauseArray,
+				common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
+			insertSQL += "," + common.QuoteIdentifier(syncedAtCol)
+			selectSQL += ",CURRENT_TIMESTAMP"
+		}
+		conflictAction := "NOTHING"
+		if len(setClauseArray) > 0 {
+			conflictAction = "UPDATE SET " + strings.Join(setClauseArray, ",")
+		}
+			`INSERT INTO %s (%s) SELECT %s FROM %s ON CONFLICT (%s) DO %s;`,
+			insertSQL,
+			strings.Join(quotedMatchCols, ","),
+			conflictAction,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		setClauseArray = append(setClauseArray,
+			common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
+		setClause := strings.Join(setClauseArray, ",")
+		selectSQL := strings.Join(selectStrArray, ",")
+			`INSERT INTO %s (%s, %s) SELECT %s, CURRENT_TIMESTAMP FROM %s ON CONFLICT (%s) DO UPDATE SET %s;`,
+			selectSQL,
+			common.QuoteIdentifier(syncedAtCol),
+			strings.Join(writeMode.UpsertKeyColumns, ", "),
+			setClause,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7259ca8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4119a35` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

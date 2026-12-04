@@ -15970,3 +15970,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `6ab46811` | Multi-dimensional audit evidence | 2026-12-04T03:44:32.920Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `0f1c7f13` | Multi-dimensional audit evidence | 2026-12-04T03:44:38.372Z |
 | `learn-dom-k-cf41b42b` | `project://dragonflyoss-dragonfly` | `6ab46811` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md` | 2026-12-04T03:45:19.239Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-04T03:54:56.125Z |
+| `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `4328d858` | Multi-dimensional audit evidence | 2026-12-04T03:54:57.632Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `a4119a35` | Multi-dimensional audit evidence | 2026-12-04T03:55:06.080Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `59332d73` | Multi-dimensional audit evidence | 2026-12-04T03:55:09.270Z |

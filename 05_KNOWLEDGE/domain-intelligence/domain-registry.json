@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:45:22.312Z",
+  "last_updated": "2026-12-04T03:55:14.978Z",
   "total_records": 3291,
   "domains": {
     "A": {
@@ -9395,10 +9395,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8e44b503c7419d82184f070b844cfa1d24b4466c25b7f8dd7333d0e3caade4ff",
-      "created_at": "2026-12-04T01:38:22.139Z"
+      "content_hash": "532c86e5ac7b776b840f55a07b6ef69e64749832f13750a042fff9369a68d273",
+      "created_at": "2026-12-04T03:55:09.767Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11296,8 +11296,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-learnings-research-knowledge-intelligence-hf-prunaai.md",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
-      "content_hash": "c0f923cbd1b0255ce4cd95fcad58991cfa15cb2b613d241a9c6545f4d69ed719",
-      "created_at": "2026-11-29T07:09:11.745Z"
+      "content_hash": "589579b67d299e80ff7c66f5f9b0bfb1c19aabdcbbc8da6f7039ddff95bcdcd5",
+      "created_at": "2026-12-04T03:55:14.142Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -30829,8 +30829,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "66914e6c613ed88f182161ef4e3b5f786dee6660cd99bf7ffff3d8fbe8396e85",
-      "created_at": "2026-12-03T08:06:27.598Z"
+      "content_hash": "03e0778bdbf204c83dda6ae331a9ea8964f566981178962d10f5054bafce2eab",
+      "created_at": "2026-12-04T03:55:06.578Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -30838,8 +30838,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "8075b9853f4e488b429261a40c49c8b1f5db1762c6d38a7514dee444ff78a6f0",
-      "created_at": "2026-12-03T08:06:40.912Z"
+      "content_hash": "dc09e6fbe3817a4f1e86691d319a7a68c8e97b89436c59aba1f1a36de7a23b59",
+      "created_at": "2026-12-04T03:55:14.978Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -33365,8 +33365,8 @@
       "title": "Product Intelligence: transact-rs/sqlx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-product-intelligence-transact-rs-sqlx-core-invariants.md",
       "repository": "transact-rs/sqlx",
-      "content_hash": "50fe34faa032a5b7c5f81d449bf30d7cc0acbe6ae66266702bd9f7713a05be3d",
-      "created_at": "2026-12-03T00:40:10.824Z"
+      "content_hash": "6814ae05849b2641c53b468f40823c1387428b05fc5b8aee2ff461490bf424fe",
+      "created_at": "2026-12-04T03:54:58.114Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants",
@@ -33374,8 +33374,8 @@
       "title": "Product Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-learnings-product-intelligence-transact-rs-sqlx-learnings-core-.md",
       "repository": "transact-rs-sqlx-learnings",
-      "content_hash": "97246a2a0a51e26a396f42f08faec20d727a22696a1b3ef34e51ea54141aceef",
-      "created_at": "2026-12-03T00:40:28.460Z"
+      "content_hash": "f6a4351b2a27a318889815a3950196974c758c1cdf8ab169170d707ec24c5de7",
+      "created_at": "2026-12-04T03:55:13.447Z"
     },
     "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants",
@@ -45951,8 +45951,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-research-knowledge-intelligence-prunaai-p-image-oss-.md",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "content_hash": "fcc5b60b68fd4d5f0e78f0f5ef670239b1f50032ee7518cb7488f4ec75a0d2cf",
-      "created_at": "2026-11-29T07:08:55.791Z"
+      "content_hash": "8a79d05974fd20aa8209e325507523c7c90313d2c62e504613c920542a2b937f",
+      "created_at": "2026-12-04T03:54:56.412Z"
     },
     "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants",

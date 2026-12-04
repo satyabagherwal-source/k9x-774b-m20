@@ -15937,3 +15937,7 @@
 | `CYCLE-20261204-WMFN` | `2026-12-04T03:44:32.915Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12162` | Yes (`352d227c...`) |
 | `CYCLE-20261204-WQN2` | `2026-12-04T03:44:38.366Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12163` | Yes (`ff29dec8...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T03:45:19.239Z` | `dragonflyoss-dragonfly` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-CF41B42B` [Domain K] | Yes (`6c1543f7...`) |
+| `CYCLE-20261204-9ZAW` | `2026-12-04T03:54:56.120Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`ce92e619...`) |
+| `CYCLE-20261204-A0GR` | `2026-12-04T03:54:57.627Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12164` | Yes (`2d70d45e...`) |
+| `CYCLE-20261204-A6ZF` | `2026-12-04T03:55:06.075Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12165` | Yes (`ff813d6e...`) |
+| `CYCLE-20261204-A9G1` | `2026-12-04T03:55:09.265Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12166` | Yes (`fea7dd66...`) |
