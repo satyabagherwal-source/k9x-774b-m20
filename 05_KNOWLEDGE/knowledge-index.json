@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T00:44:22.958Z",
-  "total_verified_learnings": 9207,
+  "last_updated": "2026-12-04T00:55:53.743Z",
+  "total_verified_learnings": 9208,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30088,
+  "total_items": 30099,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233456,8 +233456,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "205eefa9",
-      "content_hash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
+      "source_version": "5cfd075e",
+      "content_hash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233950,6 +233950,11 @@
           "number": 12098,
           "title": "Retry failed training pairs individually",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12143,
+          "title": "Draft NUC 191 Fixed Runtime Clock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233957,7 +233962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:22:37.126Z",
+      "verified_at": "2026-12-04T00:55:20.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233999,10 +234004,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e3090a21",
-      "content_hash": "26e345ad47ebe22ab99ebd261b9340bee97c2ce823fb343d7ced471655fb9696",
+      "source_version": "5cfd075e",
+      "content_hash": "2095cac87b0c23d4580084c243869395720911a9d4fe5608cf5845e0fd717687",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:36:52.349Z"
+      "persisted_at": "2026-12-04T00:55:21.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -234011,10 +234016,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e3090a21",
-      "content_hash": "b37c59d7bc57c3da960c9eac99c0e3e83870bad250fc751f2a29da336211a4b7",
+      "source_version": "5cfd075e",
+      "content_hash": "375ab1621602f3229c0572987cb498e3575325728496edd8c4f607dab497e894",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:36:52.579Z"
+      "persisted_at": "2026-12-04T00:55:21.931Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234935,8 +234940,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "a7e988c4",
-      "content_hash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
+      "source_version": "54e50a0e",
+      "content_hash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -235069,6 +235074,11 @@
           "number": 11914,
           "title": "avoid repeating missing .nuclei-ignore warning",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12141,
+          "title": "handle missing attribute in extract action",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235076,7 +235086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T04:54:14.535Z",
+      "verified_at": "2026-12-04T00:55:15.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235118,10 +235128,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "a7e988c4",
-      "content_hash": "6c80baf7046c745ec9323ff8b64158074f95fa105c28901f7ad38ffe18ba506b",
+      "source_version": "54e50a0e",
+      "content_hash": "c8efc5d561d8beb94b125e2555e473eed687dd91d1d7ef47c98a826657064084",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T04:54:15.361Z"
+      "persisted_at": "2026-12-04T00:55:16.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -235130,10 +235140,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "a7e988c4",
-      "content_hash": "a47f377653410e5a5a7ced5dd656dd454869e9dabaa523631a661d41f710b012",
+      "source_version": "54e50a0e",
+      "content_hash": "41b701007c954e5a0c8eb4be4e1be113496e8383722c06d799c64f51410abbe9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:54:15.590Z"
+      "persisted_at": "2026-12-04T00:55:16.590Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -249279,8 +249289,8 @@
       "slug": "vectifyai-pageindex",
       "platform": "github",
       "source_url": "https://github.com/VectifyAI/PageIndex",
-      "source_version": "01e1ef37",
-      "content_hash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
+      "source_version": "e08feb5b",
+      "content_hash": "5b1c59b7f6c745e4bd63ffa100f9dbef83abb1f4c4453e76915a2720d982e157",
       "dossier_path": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "promoted_rules": [
@@ -249348,6 +249358,11 @@
           "number": 11557,
           "title": "a file upload waits at most 600 s for its answer once sent, instead of w",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12142,
+          "title": "version 0.8.4, with the Page clients' unified parameter names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249355,7 +249370,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:42:57.898Z",
+      "verified_at": "2026-12-04T00:55:17.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249397,10 +249412,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "01e1ef37",
-      "content_hash": "94aafedfbc8799344a3a1d62cd137eccf52ca5b4d780deaadbb66f4d21fb3601",
+      "source_version": "e08feb5b",
+      "content_hash": "f7c830272a1340c1cdcd9ec3a2661f47a30a45e69c3eaf112491efe859e8e4e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:42:58.729Z"
+      "persisted_at": "2026-12-04T00:55:18.038Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex",
@@ -249409,10 +249424,10 @@
       "relative_path": "08_VERIFICATION/vectifyai-pageindex-verification-protocol-empirical-defect-shield-for-vectifyai-.md",
       "title": "Verification Protocol: Empirical Defect Shield for VectifyAI/PageIndex",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "01e1ef37",
-      "content_hash": "6a7a3d05855f1c81d1f602a302f80d0031f983138ba37e617bf62d50b1410bea",
+      "source_version": "e08feb5b",
+      "content_hash": "1e7ca7b1fded411b36a6123b2c3aff8161ba9edb563f2eef13b8b4ab4ade5cdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:42:58.965Z"
+      "persisted_at": "2026-12-04T00:55:18.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning",
@@ -252028,7 +252043,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
+      "content_hash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
       "dossier_path": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "promoted_rules": [],
@@ -252037,7 +252052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:10:47.746Z",
+      "verified_at": "2026-12-04T00:55:02.300Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252054,9 +252069,9 @@
       "title": "Research & Knowledge Intelligence: burner22/numbat Core Invariants",
       "repository": "burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "3388a7e608f2c9762c3caa7dace4107050d293e5e08bd4fa91453ff43932e882",
+      "content_hash": "6b2a5b394605039c9e2aa089c4adbb2615dccb6b108f72a1e5810f77746127d2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:10:48.282Z"
+      "persisted_at": "2026-12-04T00:55:02.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-burner22-numbat-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-burner22-numbat-learnings-core-invariants",
@@ -252066,9 +252081,9 @@
       "title": "Research & Knowledge Intelligence: hf-burner22-numbat-learnings Core Invariants",
       "repository": "hf-burner22-numbat-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fd7fd8c6fc88747f839c78ebc0e2fe5b66f5da53fdebe9b933cd04d11c5e222",
+      "content_hash": "ab108bd376fed4ce03837b7571c230ed9715c79c02053706323f3e42a8c5991b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:11:03.517Z"
+      "persisted_at": "2026-12-04T00:55:52.471Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-air": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
@@ -256849,8 +256864,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "8779dd6f",
-      "content_hash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
+      "source_version": "1be92d7e",
+      "content_hash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -256908,6 +256923,11 @@
           "number": 11916,
           "title": "[FIXED] Widen balance bound in TestLookupHostResultIsRandomized",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12140,
+          "title": "[FIXED] Unblock object store watcher when stopped with a full updates channel",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256915,7 +256935,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:15:21.061Z",
+      "verified_at": "2026-12-04T00:55:14.048Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256957,10 +256977,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "8779dd6f",
-      "content_hash": "a56335359277557ee455cea4c18fbc725fc34760dda621eb09b082ddbff5eda9",
+      "source_version": "1be92d7e",
+      "content_hash": "91ebf36d72bdb0cca11eebb6384104bd19a0de94f4fa9771919a240284bb9c66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:15:22.240Z"
+      "persisted_at": "2026-12-04T00:55:14.895Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -256969,10 +256989,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "8779dd6f",
-      "content_hash": "3a7456b9c4488ef4cd5f65bd44adbb79e2524f2e1d80dc9f821fbd4f3ccf25df",
+      "source_version": "1be92d7e",
+      "content_hash": "1af33825a43d9298d011cdcd854cd15f883be30af184b18378d9f088545431da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:22.570Z"
+      "persisted_at": "2026-12-04T00:55:15.127Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -257020,9 +257040,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "b81bba68d81ae04da75323707d26a8884e5846f971a1e9eb4a3dccb125dda565",
+      "content_hash": "067f72d1385e48a11035fc8478e888fe5fd2d1be43dff07f7bcc8ab176818fc0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:15:31.197Z"
+      "persisted_at": "2026-12-04T00:55:53.502Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -257032,9 +257052,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "b302e7feae74155f58cb1fa15d47970e8aa9eaaa9e94b8c655041153d59d915d",
+      "content_hash": "e9fceb5ff259b7af89c6cd7c02ee4515e54b947cfa9eacf0a60130f645e15006",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:15:31.503Z"
+      "persisted_at": "2026-12-04T00:55:53.743Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -416649,6 +416669,161 @@
       "content_hash": "1d772dc62cf9a0ebabde6ede0859fc6b21558cf1f1fba2a8d878c1a50deca7ed",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T00:44:16.879Z"
+    },
+    "learn-huggingface-google-medgemma-2-26b-a4b-it": {
+      "learning_id": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "google/medgemma-2-26B-A4B-it",
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "slug": "hf-google-medgemma-2-26b-a4b-it",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "source_version": "hf-google-medgemma-2-26b-a4b-it",
+      "content_hash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
+      "dossier_path": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T00:54:59.712Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-research-knowledge-intelligence-google-medgemma-.md",
+      "title": "Research & Knowledge Intelligence: google/medgemma-2-26B-A4B-it Core Invariants",
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "source_version": "hf-google-medgemma-2-26b-a4b-it",
+      "content_hash": "73053c7fcc675d2e4ee55db7304b139dff647a708334c9dd7b9339c5c5f6fa77",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T00:55:00.276Z"
+    },
+    "rule-12140": {
+      "learning_id": "rule-12140",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12140,
+      "title": "[FIXED] Unblock object store watcher when stopped with a full updates channel",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "1be92d7e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:55:14.048Z"
+    },
+    "candidate_directive-fixed-unblock-object-store-watcher-when-stopped-with-a-full-updates-channel": {
+      "item_id": "candidate_directive-fixed-unblock-object-store-watcher-when-stopped-with-a-full-updates-channel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQ1X-fixed-unblock-object-store-watcher-when-stopped-with-a-full-updates-channel.md",
+      "title": "[FIXED] Unblock object store watcher when stopped with a full updates channel",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58256a45714943a7294572a42b7fe82167cc374b8917cd8e98406644c54bd993",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T00:55:53.254Z"
+    },
+    "rule-12141": {
+      "learning_id": "rule-12141",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12141,
+      "title": "handle missing attribute in extract action",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "54e50a0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:55:15.530Z"
+    },
+    "candidate_directive-handle-missing-attribute-in-extract-action": {
+      "item_id": "candidate_directive-handle-missing-attribute-in-extract-action",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXDP-handle-missing-attribute-in-extract-action.md",
+      "title": "handle missing attribute in extract action",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "54e50a0e",
+      "content_hash": "05e1a9a52632a3d8a964b1295001adf8c45ed9843d7e45313c597c797cf1e7e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T00:55:16.094Z"
+    },
+    "rule-12142": {
+      "learning_id": "rule-12142",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12142,
+      "title": "version 0.8.4, with the Page clients' unified parameter names",
+      "source_url": "https://github.com/VectifyAI/PageIndex",
+      "source_version": "e08feb5b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:55:17.236Z"
+    },
+    "candidate_directive-version-0-8-4-with-the-page-clients-unified-parameter-names": {
+      "item_id": "candidate_directive-version-0-8-4-with-the-page-clients-unified-parameter-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UYOZ-version-0-8-4-with-the-page-clients-unified-parameter-names.md",
+      "title": "version 0.8.4, with the Page clients' unified parameter names",
+      "repository": "VectifyAI/PageIndex",
+      "source_version": "e08feb5b",
+      "content_hash": "bc8723338f747c78fdbfef015b701979defb1be3ab6bfc0cfe896e4470dc3216",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T00:55:17.796Z"
+    },
+    "rule-12143": {
+      "learning_id": "rule-12143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12143,
+      "title": "Draft NUC 191 Fixed Runtime Clock",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "5cfd075e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:55:20.943Z"
+    },
+    "candidate_directive-draft-nuc-191-fixed-runtime-clock": {
+      "item_id": "candidate_directive-draft-nuc-191-fixed-runtime-clock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V1JQ-draft-nuc-191-fixed-runtime-clock.md",
+      "title": "Draft NUC 191 Fixed Runtime Clock",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "5cfd075e",
+      "content_hash": "874ecb9ade1e31258b37209c20b9c520271087058cddf9827201d14c94634d4b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T00:55:21.497Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-learnings-research-knowledge-intelligence-hf-goo.md",
+      "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-26b-a4b-it-learnings Core Invariants",
+      "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8fdf1f4e4c3a25cb18daa6f43bc4f832f4274e921fa64437b08674cc70bbf53c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T00:55:51.911Z"
     }
   },
   "ai-builder-brain": {

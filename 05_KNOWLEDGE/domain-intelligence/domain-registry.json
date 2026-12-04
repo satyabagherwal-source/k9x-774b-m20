@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T00:44:22.750Z",
-  "total_records": 3273,
+  "last_updated": "2026-12-04T00:55:53.502Z",
+  "total_records": 3276,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1182,
+      "total": 1185,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1273,7 +1273,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core",
         "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-v1-1-core-invariants",
         "DOM-D-D2F9D25A",
-        "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria",
+        "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants",
+        "DOM-D-22D0BED0",
+        "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i"
       ]
     },
     "E": {
@@ -16352,8 +16355,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b26ca2dd7fc293d1c7512561970d0500313c2e10e1f989a585319f3d64663f82",
-      "created_at": "2026-12-03T21:22:37.711Z"
+      "content_hash": "2095cac87b0c23d4580084c243869395720911a9d4fe5608cf5845e0fd717687",
+      "created_at": "2026-12-04T00:55:21.719Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16622,8 +16625,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "6c80baf7046c745ec9323ff8b64158074f95fa105c28901f7ad38ffe18ba506b",
-      "created_at": "2026-12-03T04:54:15.361Z"
+      "content_hash": "c8efc5d561d8beb94b125e2555e473eed687dd91d1d7ef47c98a826657064084",
+      "created_at": "2026-12-04T00:55:16.351Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -20463,8 +20466,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "94aafedfbc8799344a3a1d62cd137eccf52ca5b4d780deaadbb66f4d21fb3601",
-      "created_at": "2026-12-01T11:42:58.729Z"
+      "content_hash": "f7c830272a1340c1cdcd9ec3a2661f47a30a45e69c3eaf112491efe859e8e4e0",
+      "created_at": "2026-12-04T00:55:18.038Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -21453,8 +21456,8 @@
       "title": "Research & Knowledge Intelligence: burner22/numbat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-research-knowledge-intelligence-burner22-numbat-core-invarian.md",
       "repository": "burner22/numbat",
-      "content_hash": "3388a7e608f2c9762c3caa7dace4107050d293e5e08bd4fa91453ff43932e882",
-      "created_at": "2026-11-29T04:10:48.282Z"
+      "content_hash": "6b2a5b394605039c9e2aa089c4adbb2615dccb6b108f72a1e5810f77746127d2",
+      "created_at": "2026-12-04T00:55:02.868Z"
     },
     "DOM-D-E891AC55": {
       "record_id": "DOM-D-E891AC55",
@@ -21504,8 +21507,8 @@
       "title": "Research & Knowledge Intelligence: hf-burner22-numbat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-learnings-research-knowledge-intelligence-hf-burner22-numbat-.md",
       "repository": "hf-burner22-numbat-learnings",
-      "content_hash": "2fd7fd8c6fc88747f839c78ebc0e2fe5b66f5da53fdebe9b933cd04d11c5e222",
-      "created_at": "2026-11-29T04:11:03.517Z"
+      "content_hash": "ab108bd376fed4ce03837b7571c230ed9715c79c02053706323f3e42a8c5991b",
+      "created_at": "2026-12-04T00:55:52.471Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -22921,8 +22924,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "a56335359277557ee455cea4c18fbc725fc34760dda621eb09b082ddbff5eda9",
-      "created_at": "2026-12-03T05:15:22.240Z"
+      "content_hash": "91ebf36d72bdb0cca11eebb6384104bd19a0de94f4fa9771919a240284bb9c66",
+      "created_at": "2026-12-04T00:55:14.895Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -22930,8 +22933,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "b81bba68d81ae04da75323707d26a8884e5846f971a1e9eb4a3dccb125dda565",
-      "created_at": "2026-12-03T05:15:31.197Z"
+      "content_hash": "067f72d1385e48a11035fc8478e888fe5fd2d1be43dff07f7bcc8ab176818fc0",
+      "created_at": "2026-12-04T00:55:53.502Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -56332,6 +56335,66 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T23:49:26.574Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: google/medgemma-2-26B-A4B-it Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-research-knowledge-intelligence-google-medgemma-.md",
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "content_hash": "73053c7fcc675d2e4ee55db7304b139dff647a708334c9dd7b9339c5c5f6fa77",
+      "created_at": "2026-12-04T00:55:00.276Z"
+    },
+    "DOM-D-22D0BED0": {
+      "record_id": "DOM-D-22D0BED0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/medgemma-2-26B-A4B-it",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it))  \n> **Source Version**: `hf-google-me`  \n> **License**: Open-",
+      "content_hash": "990ca4a364875d265e5fab8dde865e0c762292415ab75c1e321942e2feefb1ec",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-google-medgemma-2-26b-a4b-it/hf-google-medgemma-2-26b-a4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T00:55:24.812Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-26b-a4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-google-medgemma-2-26b-a4b-it"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T00:55:51.493Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-26b-a4b-it-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-learnings-research-knowledge-intelligence-hf-goo.md",
+      "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
+      "content_hash": "8fdf1f4e4c3a25cb18daa6f43bc4f832f4274e921fa64437b08674cc70bbf53c",
+      "created_at": "2026-12-04T00:55:51.911Z"
     }
   }
 }

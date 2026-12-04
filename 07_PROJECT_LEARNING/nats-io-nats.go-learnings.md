@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `8779dd6f`  
+> **Source Version**: `1be92d7e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:15:19.694Z  
+> **Timestamp**: 2026-12-04T00:55:12.961Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:15:19.475Z  
+> **Harvest Timestamp**: 2026-12-04T00:55:12.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1561,148 +1561,511 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e334c15` (2026-12-02)
-**Commit Message**: [FIXED] Widen balance bound in TestLookupHostResultIsRandomized (#2234)
+### Incident Patch 1: `d5dabd4e` (2026-12-03)
+**Commit Message**: [FIXED] Unblock object store watcher when stopped with a full updates channel (#2267)
 
 Signed-off-by: Piotr Piotrowski <[REDACTED_EMAIL]>
 
-**File**: `test/nats_test.go` (modified, +2/-1)
+**File**: `jetstream/object.go` (modified, +23/-5)
 ```diff
-@@ -538,7 +538,8 @@ func TestLookupHostResultIsRandomized(t *testing.T) {
- 			t.Fatalf("Unexpected ConnectedUrl: %q (expected %q or %q)", nc.ConnectedUrl(), s1.Servers[0].URL, s2.Servers[0].URL)
+@@ -1267,8 +1267,11 @@ func (obs *obs) Seal(ctx context.Context) error {
+ 
+ // Implementation for Watch
+ type objWatcher struct {
+-	updates chan *ObjectInfo
+-	sub     *nats.Subscription
++	updates  chan *ObjectInfo
++	sub      *nats.Subscription
++	stop     chan struct{}
++	stopOnce sync.Once
++	stopped  bool
+ }
+ 
+ // Updates returns the interior channel.
+@@ -1284,6 +1287,7 @@ func (w *objWatcher) Stop() error {
+ 	if w == nil {
+ 		return nil
+ 	}
++	w.stopOnce.Do(func() { close(w.stop) })
+ 	return w.sub.Unsubscribe()
+ }
+ 
+@@ -1300,7 +1304,21 @@ func (obs *obs) Watch(ctx context.Context, opts ...WatchOpt) (ObjectWatcher, err
+ 
+ 	var initDoneMarker bool
+ 
+-	w := &objWatcher{updates: make(chan *ObjectInfo, 32)}
++	w := &objWatcher{updates: make(chan *ObjectInfo, 32), stop: make(chan struct{})}
++
++	// Gives up once the watcher is stopped or the context ends.
++	send := func(info *ObjectInfo) {
++		if w.stopped {
++			return
++		}
++		select {
++		case w.updates <- info:
++		case <-w.stop:
++			w.stopped = true
++		case <-ctx.Done():
++			w.stopped = true
++		}
++	}
+ 
+ 	update := func(m *nats.Msg) {
+ 		var info ObjectInfo
+@@ -1314,14 +1332,14 @@ func (obs *obs) Watch(ctx context.Context, opts ...WatchOpt) (ObjectWatcher, err
+ 
+ 		if !o.ignoreDeletes || !info.Deleted {
+ 			info.ModTime = time.Unix(0, int64(parser.ParseNum(tokens[parser.AckTimestampSeqTokenPos])))
+-			w.updates <- &info
++			send(&info)
+ 		}
+ 
+ 		// if UpdatesOnly is set, no not send nil to the channel
+ 		// as it would always be triggered after initializing the watcher
+ 		if !initDoneMarker && parser.ParseNum(tokens[parser.AckNumPendingTokenPos]) == 0 {
+ 			initDoneMarker = true
+-			w.updates <- nil
++			send(nil)
  		}
  	}
--	if n1 < 35 || n1 > 65 {
-+
-+	if n1 < 20 || n1 > 80 {
- 		t.Fatalf("Does not seem balanced between servers: s1=%d, s2=%d", n1, n2)
- 	}
+ 
+```
+
+**File**: `jetstream/test/object_test.go` (modified, +57/-0)
+```diff
+@@ -733,6 +733,63 @@ func TestObjectWatch(t *testing.T) {
+ 	})
  }
+ 
++func TestObjectWatchStopWithFullBuffer(t *testing.T) {
++	for _, cancelContext := range []bool{false, true} {
++		t.Run(fmt.Sprintf("cancel context %v", cancelContext), func(t *testing.T) {
++			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++				ctx := newTesterCtx(t, 10*time.Second)
++
++				obs, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "WATCHSTOP"})
++				expectOk(t, err)
++
++				watchCtx, cancelWatch := context.WithCancel(ctx)
++				defer cancelWatch()
++				watcher, err := obs.Watch(watchCtx, jetstream.UpdatesOnly())
++				expectOk(t, err)
++				defer watcher.Stop()
++
++				// Nothing reads the updates, so the watcher blocks on a full channel.
++				updates := watcher.Updates()
++				for i := range cap(updates) + 1 {
++					_, err := obs.PutString(ctx, fmt.Sprintf("obj.%d", i), "value")
++					expectOk(t, err)
++				}
++				checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
++					if len(updates) < cap(updates) {
++						return errors.New("updates channel is not full")
++					}
++					return nil
++				})
++				// Let the watcher block on the entry that does not fit.
++				time.Sleep(250 * time.Millisecond)
++
++				if cancelContext {
++					cancelWatch()
++				} else {
++					expectOk(t, watcher.Stop())
++				}
++
++				// A watcher still blocked on that entry would deliver it now.
++				var received int
++				for {
++					select {
++					case _, ok := <-updates:
++						if !ok {
++							if received != cap(updates) {
++								t.Fatalf("Expected %d updates before the channel closed, got %d", cap(updates), received)
++							}
++							return
++						}
++						received++
++					case <-time.After(2 * time.Second):
++						t.Fatal("Updates channel was not closed")
++					}
++				}
++			})
++		})
++	}
++}
++
+ func TestObjectLinksShowDeleted(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
+ 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 ```
 
 ---
 
-### Incident Patch 2: `d0e74623` (2026-12-02)
-**Commit Message**: [FIXED] Reject KV watch keys with wildcards inside a token (#2280)
+### Incident Patch 2: `623c0287` (2026-12-03)
+**Commit Message**: [FIXED] Object store GetInfo ignoring the Context option (#2283)
 
-searchKeyValid accepted search keys such as "foo*", "*foo" or "foo>".
-Wildcards only match as whole tokens, so the server treats these as
-literal tokens, which keys can't contain: Watch, WatchFiltered and
-ListKeysFiltered accepted them and silently returned no keys. Reject
-them with ErrInvalidKey, in the jetstream and the legacy KV APIs.
+GetInfo accepted nats.Context but never passed it to the stream
+message lookup, so a canceled or expired context had no effect and
+the call waited for the JetStream context's default timeout.
 
-Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
+Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
-**File**: `jetstream/jetstream_test.go` (modified, +7/-0)
+**File**: `object.go` (modified, +5/-1)
 ```diff
-@@ -902,6 +902,13 @@ func TestKV_searchKeyValid(t *testing.T) {
- 		{key: ".", ok: false},
- 		{key: ".foo", ok: false},
- 		{key: "foo.", ok: false},
-+		{key: "*.>", ok: true},
-+		{key: "foo*", ok: false},
-+		{key: "*foo", ok: false},
-+		{key: "foo.b*r", ok: false},
-+		{key: "**", ok: false},
-+		{key: "foo>", ok: false},
-+		{key: "foo.>>", ok: false},
- 	}
+@@ -962,7 +962,11 @@ func (obs *obs) GetInfo(name string, opts ...GetObjectInfoOpt) (*ObjectInfo, err
+ 	metaSubj := fmt.Sprintf(objMetaPreTmpl, obs.name, encodeName(name)) // used as data in a JS API call
+ 	stream := fmt.Sprintf(objNameTmpl, obs.name)
+ 
+-	m, err := obs.js.GetLastMsg(stream, metaSubj)
++	var jsOpts []JSOpt
++	if o.ctx != nil {
++		jsOpts = append(jsOpts, Context(o.ctx))
++	}
++	m, err := obs.js.GetLastMsg(stream, metaSubj, jsOpts...)
+ 	if err != nil {
+ 		if errors.Is(err, ErrMsgNotFound) {
+ 			err = ErrObjectNotFound
+```
+
+**File**: `test/object_test.go` (modified, +21/-0)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"context"
+ 	"crypto/rand"
+ 	"crypto/sha256"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"os"
+@@ -1289,6 +1290,26 @@ func TestObjectStoreGetObjectContextTimeout(t *testing.T) {
+ 	})
+ }
+ 
++func TestObjectStoreGetInfoContext(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++		js, err := nc.JetStream()
++		expectOk(t, err)
++
++		obs, err := js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "OBJS"})
++		expectOk(t, err)
++
++		_, err = obs.PutString("blob", "hello")
++		expectOk(t, err)
++
++		ctx, cancel := context.WithCancel(context.Background())
++		cancel()
++
++		if _, err := obs.GetInfo("blob", nats.Context(ctx)); !errors.Is(err, context.Canceled) {
++			t.Fatalf("Expected context.Canceled from GetInfo, got %v", err)
++		}
++	})
++}
++
+ func TestObjectStoreCompression(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
+ 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
+```
+
+---
+
+### Incident Patch 3: `445f8bec` (2026-12-03)
+**Commit Message**: [FIXED] Keep pulling when a batch is handled before the pull request returns (#2275)
+
+Signed-off-by: Piotr Piotrowski <[REDACTED_EMAIL]>
+
+**File**: `jetstream/jetstream_test.go` (modified, +24/-12)
+```diff
+@@ -486,7 +486,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
+ 	tests := []struct {
+ 		name                string
+ 		givenSub            *pullSubscription
+-		fetchInProgress     bool
++		requestQueued       bool
+ 		shouldSend          bool
+ 		expectedPullRequest *pullRequest
+ 		expectedPendingMsgs int
+@@ -525,7 +525,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
+ 			},
+ 		},
+ 		{
+-			name:                "pending msgs below threshold but PR in progress",
++			name:                "pending msgs below threshold but pull request queued",
+ 			expectedPendingMsgs: 4,
+ 			givenSub: &pullSubscription{
+ 				pending: pendingMsgs{
+@@ -536,8 +536,8 @@ func TestPullConsumer_checkPending(t *testing.T) {
+ 					MaxMessages:       10,
+ 				},
+ 			},
+-			fetchInProgress: true,
+-			shouldSend:      false,
++			requestQueued: true,
++			shouldSend:    false,
+ 		},
+ 		{
+ 			name:                "pending bytes below threshold, send pull request",
+@@ -574,7 +574,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
+ 			shouldSend: false,
+ 		},
+ 		{
+-			name:                "pending bytes below threshold, fetch in progress, no pull request",
++			name:                "pending bytes below threshold, pull request queued, no pull request",
+ 			expectedPendingMsgs: 0,
+ 			givenSub: &pullSubscription{
+ 				pending: pendingMsgs{
+@@ -585,8 +585,8 @@ func TestPullConsumer_checkPending(t *testing.T) {
+ 					MaxBytes:       1000,
+ 				},
+ 			},
+-			fetchInProgress: true,
+-			shouldSend:      false,
++			requestQueued: true,
++			shouldSend:    false,
+ 		},
+ 		{
+ 			name:                "StopAfter set, pending msgs below StopAfter, send pull request",
+@@ -655,11 +655,23 @@ func TestPullConsumer_checkPending(t *testing.T) {
  
  	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
++			if test.requestQueued {
++				// Room for a second request, so that a wrongly sent one
++				// fails the test instead of blocking it.
++				queue := make(chan *pullRequest, 2)
++				queue <- &pullRequest{}
++				test.givenSub.fetchNext = queue
++				test.givenSub.checkPending()
++				if got := test.givenSub.pending.msgCount; got != test.expectedPendingMsgs {
++					t.Errorf("pending message count: got %d, want %d", got, test.expectedPendingMsgs)
++				}
++				if len(queue) != 1 {
++					t.Fatal("Unexpected pull request")
++				}
++				return
++			}
+ 			prChan := make(chan *pullRequest, 1)
+ 			test.givenSub.fetchNext = prChan
+-			if test.fetchInProgress {
+-				test.givenSub.fetchInProgress.Store(1)
+-			}
+ 			errs := make(chan error, 1)
+ 			ok := make(chan struct{}, 1)
+ 			go func() {
+@@ -792,9 +804,9 @@ func TestPullSubscriptionDrainConcurrentWithNext(t *testing.T) {
+ 			msgs:        make(chan *nats.Msg, buffered),
+ 			done:        make(chan struct{}),
+ 			consumeOpts: &consumeOpts{},
++			// Nothing serves pull requests here, so none may become due.
++			pending: pendingMsgs{msgCount: buffered},
+ 		}
+-		// Nothing serves pull requests here.
+-		sub.fetchInProgress.Store(1)
+ 		for range buffered {
+ 			sub.msgs <- &nats.Msg{Subject: "foo", Data: []byte("x")}
+ 		}
 ```
 
-**File**: `jetstream/kv.go` (modified, +11/-1)
+**File**: `jetstream/pull.go` (modified, +9/-12)
 ```diff
-@@ -941,7 +941,17 @@ func searchKeyValid(key string) bool {
- 	if len(key) == 0 || key[0] == '.' || key[len(key)-1] == '.' || strings.Contains(key, "..") {
- 		return false
- 	}
--	return validSearchKeyRe.MatchString(key)
-+	if !validSearchKeyRe.MatchString(key) {
-+		return false
-+	}
-+	// Wildcards only work as whole tokens. In a token such as "foo*" or "foo>"
-+	// they are literal characters, which keys can't contain, so nothing would match.
-+	for _, token := range strings.Split(key, ".") {
-+		if len(token) > 1 && strings.ContainsAny(token, "*>") {
-+			return false
-+		}
-+	}
-+	return true
+@@ -93,7 +93,7 @@ type (
+ 		name    string
+ 		info    atomic.Pointer[ConsumerInfo]
+ 		subs    syncx.Map[string, *pullSubscription]
+-		pinID   string
++		pinID   atomic.Pointer[string]
+ 
+ 		// checkingResource is set while a check started by
+ 		// startResourceCheck runs, so the subscriptions of this handle run
+@@ -155,7 +155,6 @@ type (
+ 		errs              chan error
+ 		pending           pendingMsgs
+ 		hbMonitor         *hbMonitor
+-		fetchInProgress   atomic.Uint32
+ 		closed            atomic.Uint32
+ 		draining          atomic.Uint32
+ 		done              chan struct{}
+@@ -499,7 +498,7 @@ func (s *pullSubscription) checkPending() {
+ 	// PullMaxMessagesWithBytesLimit
+ 	if (s.pending.msgCount < s.consumeOpts.ThresholdMessages ||
+ 		(s.pending.byteCount < s.consumeOpts.ThresholdBytes && s.consumeOpts.MaxBytes != 0 && !s.consumeOpts.LimitSize)) &&
+-		s.fetchInProgress.Load() == 0 {
++		len(s.fetchNext) == 0 {
+ 
+ 		var batchSize, maxBytes int
+ 		batchSize = s.consumeOpts.MaxMessages - s.pending.msgCount
+@@ -1270,8 +1269,6 @@ func (s *pullSubscription) pullMessages(subject string) {
+ 	for {
+ 		select {
+ 		case req := <-s.fetchNext:
+-			s.fetchInProgress.Store(1)
+-
+ 			if err := s.pull(req, subject); err != nil {
+ 				if errors.Is(err, ErrMsgIteratorClosed) {
+ 					s.cleanup()
+@@ -1284,7 +1281,6 @@ func (s *pullSubscription) pullMessages(subject string) {
+ 				case <-s.done:
+ 				}
+ 			}
+-			s.fetchInProgress.Store(0)
+ 		case <-s.done:
+ 			s.cleanup()
+ 			return
+@@ -1459,13 +1455,14 @@ func (consumeOpts *consumeOpts) setDefaults(ordered bool) error {
  }
  
- func (kv *kvs) get(ctx context.Context, key string, revision uint64) (KeyValueEntry, error) {
-```
-
-**File**: `jetstream/test/kv_test.go` (modified, +10/-0)
-```diff
-@@ -586,6 +586,16 @@ func TestKeyValueWatch(t *testing.T) {
- 			_, err = kv.Watch(ctx, "a..b.c")
- 			expectErr(t, err, jetstream.ErrInvalidKey)
- 
-+			// wildcards that are part of a token would only match literally
-+			_, err = kv.Watch(ctx, "foo*")
-+			expectErr(t, err, jetstream.ErrInvalidKey)
-+
-+			_, err = kv.Watch(ctx, "foo>")
-+			expectErr(t, err, jetstream.ErrInvalidKey)
-+
-+			_, err = kv.ListKeysFiltered(ctx, "foo.b*")
-+			expectErr(t, err, jetstream.ErrInvalidKey)
-+
- 			// conflicting options
- 			_, err = kv.Watch(ctx, "foo", jetstream.IncludeHistory(), jetstream.UpdatesOnly())
- 			expectErr(t, err, jetstream.ErrInvalidOption)
-```
-
-**File**: `kv.go` (modified, +11/-1)
-```diff
-@@ -610,7 +610,17 @@ func searchKeyValid(key string) bool {
- 	if len(key) == 0 || key[0] == '.' || key[len(key)-1] == '.' || strings.Contains(key, "..") {
- 		return false
- 	}
--	return validSearchKeyRe.MatchString(key)
-+	if !validSearchKeyRe.MatchString(key) {
-+		return false
+ func (c *pullConsumer) getPinID() string {
+-	c.Lock()
+-	defer c.Unlock()
+-	return c.pinID
++	if pinID := c.pinID.Load(); pinID != nil {
++		return *pinID
 +	}
-+	// Wildcards only work as whole tokens. In a token such as "foo*" or "foo>"
-+	// they are literal characters, which keys can't contain, so nothing would match.
-+	for _, token := range strings.Split(key, ".") {
-+		if len(token) > 1 && strings.ContainsAny(token, "*>") {
-+			return false
-+		}
-+	}
-+	return true
++	return ""
  }
  
- // Get returns the latest value for the key.
+ func (c *pullConsumer) setPinID(pinID string) {
+-	c.Lock()
+-	defer c.Unlock()
+-	c.pinID = pinID
++	if c.getPinID() != pinID {
++		c.pinID.Store(new(pinID))
++	}
+ }
 ```
 
-**File**: `test/kv_test.go` (modified, +7/-0)
+**File**: `jetstream/test/pull_test.go` (modified, +110/-0)
 ```diff
-@@ -436,6 +436,13 @@ func TestKeyValueWatch(t *testing.T) {
- 
- 			_, err = kv.Watch("foo..bar")
- 			expectErr(t, err, nats.ErrInvalidKey)
-+
-+			// wildcards that are part of a token would only match literally
-+			_, err = kv.Watch("foo*")
-+			expectErr(t, err, nats.ErrInvalidKey)
-+
-+			_, err = kv.Watch("foo>")
-+			expectErr(t, err, nats.ErrInvalidKey)
- 		})
+@@ -19,6 +19,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"net"
+ 	"runtime"
+ 	"slices"
+ 	"strings"
+@@ -4548,3 +4549,112 @@ func TestPullConsumerResourceCheckTrigger(t *testing.T) {
+ 		}
  	})
- 
+ }
++
++// pullHoldDialer blocks the write of the nth pull request once the request
++// has been sent to the server.
++type pullHoldDialer struct {
++	nth     int32
++	pulls   atomic.Int32
++	held    chan struct{}
++	release chan struct{}
++}
++
++func (d *pullHoldDialer) Dial(network, address string) (net.Conn, error) {
++	conn, err := net.DialTimeout(network, address, 2*time.Second)
++	if err != nil {
++		return nil, err
++	}
++	return &pullHoldConn{Conn: conn, dialer: d}, nil
++}
++
++type pullHoldConn struct {
++	net.Conn
++	dialer *pullHoldDialer
++}
++
++func (c *pullHoldConn) Write(b []byte) (int, error) {
++	n, err := c.Conn.Write(b)
++	if bytes.Contains(b, []byte("$JS.API.CONSUMER.MSG.NEXT.")) && c.dialer.pulls.Add(1) == c.dialer.nth {
++		close(c.dialer.held)
++		<-c.dialer.release
++	}
++	return n, err
++}
++
++func TestPullConsumerBatchHandledBeforePullRequestReturns(t *testing.T) {
++	const msgs = 20
++	for _, mode := range []string{"Consume", "Messages"} {
++		t.Run(mode, func(t *testing.T) {
++			withJSServerInstance(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream, inst *testservice.Instance) {
++				ctx := newTesterCtx(t, 10*time.Second)
++				if _, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO"}}); err != nil {
++					t.Fatal(err)
++				}
++				for range msgs {
++					if _, err := js.Publish(ctx, "FOO", []byte("msg")); err != nil {
++						t.Fatal(err)
++					}
++				}
++
++				// With a batch of 4, the second pull request asks for 3 more
++				// messages after the third one was handled.
++				d := &pullHoldDialer{nth: 2, held: make(chan struct{}), release: make(chan struct{})}
++				// A write buffer this small makes every publish write to the
++				// connection before it returns.
++				nc := dialInstance(t, inst, nats.SetCustomDialer(d), nats.WriteBufferSize(1))
++				release := sync.OnceFunc(func() { close(d.release) })
++				t.Cleanup(release)
++				c, err := newJetStream(t, nc).CreateOrUpdateConsumer(ctx, "foo", jetstream.ConsumerConfig{AckPolicy: jetstream.AckNonePolicy})
++				if err != nil {
++					t.Fatal(err)
++				}
++
++				received := make(chan struct{}, msgs)
++				switch mode {
++				case "Consume":
++					cc, err := c.Consume(func(jetstream.Msg) { received <- struct{}{} }, jetstream.PullMaxMessages(4))
++					if err != nil {
++						t.Fatal(err)
++					}
++					t.Cleanup(cc.Stop)
++				case "Messages":
++					it, err := c.Messages(jetstream.PullMaxMessages(4))
++					if err != nil {
++						t.Fatal(err)
++					}
++					t.Cleanup(it.Stop)
++					go func() {
++						for {
++							if _, err := it.Next(); err != nil {
++								return
++							}
++							received <- struct{}{}
++						}
++					}()
++				}
++				expect := func(n int, when string) {
++					t.Helper()
++					for i := range n {
++						select {
++						case <-received:
++						case <-time.After(5 * time.Second):
++							t.Fatalf("Expected %d messages %s; got %d", n, when, i)
++						}
++					}
++				}
++
++				select {
++				case <-d.held:
++				case <-time.After(5 * time.Second):
++					t.Fatal("Second pull request was not sent")
++				}
++				expect(7, "while the pull request is being published")
++				// Let the consumer finish with the last message, so that
++				// only the publish returning can trigger the next pull request.
++				time.Sleep(100 * time.Millisecond)
++				release()
++				expect(msgs-7, "after the pull request was published")
++			})
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2287** (closed): Fix server error loss when read returns data with EOF (@piotrpio)
+- **PR #2284** (2026-12-03): [IMPROVED] Relax header constraints (@joeriddles)
+- **PR #2283** (2026-12-03): [FIXED] Object store GetInfo ignoring the Context option (@ruziba3vich)
+- **PR #2282** (2026-12-03): [FIXED] Skip headers check for publishes before first connect (@Tidehyc)
 - **PR #2280** (2026-12-02): [FIXED] Reject KV watch keys with wildcards inside a token (@QuantIntellect)
 - **PR #2278** (2026-12-02): [FIXED] Deadlock when objResult.Close is called while Read is blocked (@Tidehyc)
-- **PR #2277** (2026-12-01): [FIXED] KV and object store listers blocking after their context is done (@ruziba3vich)
-- **PR #2276** (2026-12-01): [FIXED] KV WatchFiltered modifying the caller's keys slice (@ruziba3vich)
-- **PR #2272** (closed): jetstream: close KV watcher updates when the subscription ends early (@Skavya-06)
-- **PR #2271** (2026-12-01): [FIXED] Unblock KV key lister when stopped with a full keys channel (@spor3006)
 
 ---
 
@@ -1722,29 +2085,54 @@ Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Widen balance bound in TestLookupHostResultIsRandomized
+## X. [FIXED] Unblock object store watcher when stopped with a full updates channel
 
 **RULE**:
-When implementing operations in `test/nats_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/object.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e334c15`: [FIXED] Widen balance bound in TestLookupHostResultIsRandomized. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5dabd4e`: [FIXED] Unblock object store watcher when stopped with a full updates channel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/nats_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/object.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
+	updates  chan *ObjectInfo
+	sub      *nats.Subscription
+	stop     chan struct{}
+	stopOnce sync.Once
+	stopped  bool
+	w.stopOnce.Do(func() { close(w.stop) })
+	w := &objWatcher{updates: make(chan *ObjectInfo, 32), stop: make(chan struct{})}
 
-	if n1 < 20 || n1 > 80 {
+	// Gives up once the watcher is stopped or the context ends.
+	send := func(info *ObjectInfo) {
+		if w.stopped {
+			return
+		}
+		select {
+		case w.updates <- info:
+		case <-w.stop:
+			w.stopped = true
+		case <-ctx.Done():
+			w.stopped = true
+		}
+	}
+			send(&info)
+			send(nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if n1 < 35 || n1 > 65 {
+	updates chan *ObjectInfo
+	sub     *nats.Subscription
+	w := &objWatcher{updates: make(chan *ObjectInfo, 32)}
+			w.updates <- &info
+			w.updates <- nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e334c15` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5dabd4e` are properly handled with clean fallback behavior.

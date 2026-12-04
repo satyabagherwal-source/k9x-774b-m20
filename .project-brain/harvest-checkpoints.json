@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T00:44:16.621Z",
+  "last_updated": "2026-12-04T00:55:21.232Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
-      "verified_at": "2026-12-03T21:22:37.440Z",
+      "content_hash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
+      "verified_at": "2026-12-04T00:55:21.231Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:22:37.440Z"
+      "last_updated": "2026-12-04T00:55:21.231Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
-      "verified_at": "2026-12-03T05:15:21.464Z",
+      "content_hash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
+      "verified_at": "2026-12-04T00:55:14.347Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:15:21.464Z"
+      "last_updated": "2026-12-04T00:55:14.347Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
-      "verified_at": "2026-12-03T04:54:14.832Z",
+      "content_hash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
+      "verified_at": "2026-12-04T00:55:15.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:54:14.832Z"
+      "last_updated": "2026-12-04T00:55:15.819Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
-      "verified_at": "2026-12-01T11:42:58.211Z",
+      "content_hash": "5b1c59b7f6c745e4bd63ffa100f9dbef83abb1f4c4453e76915a2720d982e157",
+      "verified_at": "2026-12-04T00:55:17.530Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:42:58.211Z"
+      "last_updated": "2026-12-04T00:55:17.530Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -17616,14 +17616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-burner22-numbat",
-      "content_hash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
-      "verified_at": "2026-11-29T04:10:48.051Z",
+      "content_hash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
+      "verified_at": "2026-12-04T00:55:02.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:10:48.051Z"
+      "last_updated": "2026-12-04T00:55:02.610Z"
     },
     "FusionCow/Sulphur-3": {
       "repository": "FusionCow/Sulphur-3",
@@ -21269,6 +21269,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T23:19:39.941Z"
+    },
+    "google/medgemma-2-26B-A4B-it": {
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+      "content_hash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
+      "verified_at": "2026-12-04T00:55:00.019Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T00:55:00.019Z"
     }
   },
   "repos": {

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "205eefa9",
+    "sourceVersion": "5cfd075e",
     "license": "Apache-2.0",
-    "contentHash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
-    "lastHarvestedAt": "2026-12-03T21:22:37.432Z",
+    "contentHash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
+    "lastHarvestedAt": "2026-12-04T00:55:21.222Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "8779dd6f",
+    "sourceVersion": "1be92d7e",
     "license": "Apache-2.0",
-    "contentHash": "9d5848a8327446d4629b592af53ec3d30dd600ee8ee6b73d583b4b78f5b1b563",
-    "lastHarvestedAt": "2026-12-03T05:15:21.451Z",
+    "contentHash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
+    "lastHarvestedAt": "2026-12-04T00:55:14.339Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "a7e988c4",
+    "sourceVersion": "54e50a0e",
     "license": "MIT",
-    "contentHash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
-    "lastHarvestedAt": "2026-12-03T04:54:14.824Z",
+    "contentHash": "518075c0c69d6d48a7b8d16b6ff364c407ce895eceb6646dec0eb83f790bb8f1",
+    "lastHarvestedAt": "2026-12-04T00:55:15.811Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "01e1ef37",
+    "sourceVersion": "e08feb5b",
     "license": "MIT",
-    "contentHash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
-    "lastHarvestedAt": "2026-12-01T11:42:58.202Z",
+    "contentHash": "5b1c59b7f6c745e4bd63ffa100f9dbef83abb1f4c4453e76915a2720d982e157",
+    "lastHarvestedAt": "2026-12-04T00:55:17.521Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
-    "lastHarvestedAt": "2026-11-29T04:10:48.042Z",
+    "contentHash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
+    "lastHarvestedAt": "2026-12-04T00:55:02.601Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {
@@ -14068,5 +14068,15 @@
     "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
     "lastHarvestedAt": "2026-12-03T23:19:39.930Z",
     "learningId": "learn-github-datalevin-datalevin"
+  },
+  "hf-google-medgemma-2-26b-a4b-it": {
+    "repository": "google/medgemma-2-26B-A4B-it",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+    "sourceVersion": "hf-google-medgemma-2-26b-a4b-it",
+    "license": "Open-Source",
+    "contentHash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
+    "lastHarvestedAt": "2026-12-04T00:55:00.010Z",
+    "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it"
   }
 }

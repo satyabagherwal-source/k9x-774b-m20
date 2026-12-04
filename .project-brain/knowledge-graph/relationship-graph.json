@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T23:49:26.606Z",
+  "updated_at": "2026-12-04T00:55:51.531Z",
   "statistics": {
-    "total_nodes": 707,
+    "total_nodes": 708,
     "total_edges": 279,
     "domain_distribution": {
-      "D": 411,
+      "D": 412,
       "M": 1,
       "H": 147,
       "J": 23,
@@ -15779,6 +15779,28 @@
       ],
       "created_at": "2026-12-03T23:49:26.606Z",
       "updated_at": "2026-12-03T23:49:26.606Z"
+    },
+    "DOM-D-22D0BED0": {
+      "id": "DOM-D-22D0BED0",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): google/medgemma-2-26B-A4B-it",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  \n> **Source**: huggingface ([https://",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-medgemma-2-26b-a4b-it/hf-google-medgemma-2-26b-a4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T00:55:24.812Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-26b-a4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T00:55:51.531Z",
+      "updated_at": "2026-12-04T00:55:51.531Z"
     }
   },
   "edges": [

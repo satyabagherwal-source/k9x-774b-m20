@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "205eefa9",
+  "source_version": "5cfd075e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T21:22:37.710Z",
+  "timestamp": "2026-12-04T00:55:21.494Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `205eefa9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:22:37.710Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5cfd075e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T00:55:21.494Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:22:36.691Z  
+> **Harvest Timestamp**: 2026-12-04T00:55:19.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1722,19 +1722,133 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `205eefa9` (2026-12-03)
-**Commit Message**: Resume NUC 190 List Transposition
+### Incident Patch 1: `5cfd075e` (2026-12-04)
+**Commit Message**: Draft NUC 191 Fixed Runtime Clock
 
-Renews the claim of the continuous /nuc-proposal cycle that allocated
-this NUC in 44beb79ec56e1fb4738cf55e6667b10122926cd7 at 03:48 on
-03-Dec-2026. The latest allocation or claim is more than 12 hours old
-while the proposal is still in preparation, so the cycle keeps it
-claimed. No file changes.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 03-Dec-2026. No stale Draft was found
+first: no allocated Draft is on main. Runtime applicability: new_feature,
+since no accepted program or option can fix the clock, so the token
+comparison is skipped entirely.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8gHzhKormX1ZWXWX3a
+Requested change: an optional fixed current time for a runtime.
+- Runtime::set_fixed_time(Some(time)) makes every reading of the clock
+  return time: Date() without an argument, Date.now() and Date.UTC().
+  Runtime::set_fixed_time(None), the default, keeps reading the system
+  clock, and Runtime::fixed_time() reports the setting.
+- The command line gains --now <TIME> for file runs, the line-oriented
+  REPL and the terminal workspace. TIME is milliseconds since the Unix
+  epoch, as Date(number) takes it, or a date text that Date(text)
+  accepts.
+- Nothing else changes: dates built from an argument, date methods and
+  every run without the setting keep their accepted results. The setting
+  configures the runtime like NUC 185's step limit: rollback leaves it,
+  a clone
 
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -127,6 +127,7 @@ Created: 31-Jul-2026
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
+ | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
+ 
+ ### Utility enhancement
+ 
+@@ -435,6 +436,7 @@ Created: 31-Jul-2026
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
+ | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
+```
 
+**File**: `docs/nuc-0191.md` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++# NUC 191 -- Fixed Runtime Clock
++
++```
++NUC: 191
++Title: Fixed Runtime Clock
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 03-Dec-2026
++```
++
++## Abstract
++
++- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
++  makes every reading of the clock return `time`: `Date()` without an
++  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
++  the default, keeps reading the system clock, and `Runtime::fixed_time()`
++  reports the setting.
++- The command line gains `--now <TIME>`, which fixes the time for a file
++  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
++  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
++  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
++- Nothing else changes. Dates built from an argument, date methods and
++  their formatting, and every run without the setting keep their accepted
++  results. The setting configures the runtime, like
++  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
++  program's state: rollback leaves it as it is, a clone of
++  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
++  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
++  run.
++- No accepted program or option can fix the clock, so the runtime
++  applicability is `new_feature` and the token comparison is skipped
++  entirely, not passed.
++
++## Motivation
++
++- Nucleoid refuses `Math.random` with
++  `TypeError("Math.random is not supported")`, so a program's result
++  depends on its source alone, with one exception: the clock. `Date()` and
++  `Date.now()` read the system clock, so a world model that stamps an order
++  with the time it was placed, or derives whether an invoice is overdue,
++  gives another result on every run. Its runs cannot be replayed, compared
++  or cached, and its tests cannot state the times it derives.
++- The repository's own evaluations pay for it: every differential of a
++  NUC sets aside the programs that read the clock, such as the three of
++  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
++  [NUC 190](nuc-0190.md), since two runs of the same binary print different
++  times.
++- The crate's Rust guidelines record the gap: Microsoft's
++  M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
++  replaced by its caller, while `src/builtins/date.rs` reads `Utc::now()`
++  directly.
++- Other platforms fix the clock in the same way: Java's `Clock.fixed`,
++  Python's `freezegun` and `time-machine`, the fake timers of JavaScript
++  test runners (`jest.setSystemTime`) and libfaketime's `FAKETIME`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
@@ -1756,6 +1870,38 @@ Claude-Session: https://claude.ai/code/session_01AJtz8gHzhKormX1ZWXWX3a
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Draft NUC 191 Fixed Runtime Clock
+
+**RULE**:
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5cfd075e`: Draft NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
+| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5cfd075e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

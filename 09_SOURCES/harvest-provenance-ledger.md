@@ -15919,3 +15919,10 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `7ae0cd2a` | Multi-dimensional audit evidence | 2026-12-04T00:44:09.891Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3ba2d513` | Multi-dimensional audit evidence | 2026-12-04T00:44:14.195Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `daa4c18b` | Multi-dimensional audit evidence | 2026-12-04T00:44:16.613Z |
+| `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-04T00:55:00.010Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-04T00:55:02.601Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `1be92d7e` | Multi-dimensional audit evidence | 2026-12-04T00:55:14.339Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `54e50a0e` | Multi-dimensional audit evidence | 2026-12-04T00:55:15.811Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `e08feb5b` | Multi-dimensional audit evidence | 2026-12-04T00:55:17.521Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5cfd075e` | Multi-dimensional audit evidence | 2026-12-04T00:55:21.222Z |
+| `learn-dom-d-22d0bed0` | `project://hf-google-medgemma-2-26b-a4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | 2026-12-04T00:55:51.534Z |

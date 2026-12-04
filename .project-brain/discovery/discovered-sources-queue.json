@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T00:44:21.197Z",
+  "updated_at": "2026-12-04T00:55:51.592Z",
   "stats": {
-    "total_discovered": 14090,
-    "approved_pending_harvest": 13387,
+    "total_discovered": 14091,
+    "approved_pending_harvest": 13388,
     "harvested_count": 0,
     "rejected_count": 703,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13404,
+      "COMMUNITY_AND_EXPERT": 13405,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305089,6 +305089,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-638E4D02C75F": {
+      "id": "SRC-638E4D02C75F",
+      "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "title": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T00:55:51.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
+        "fileName": "hf-google-medgemma-2-26b-a4b-it-learnings.md"
       }
     }
   }

@@ -15886,3 +15886,10 @@
 | `CYCLE-20261204-GNBY` | `2026-12-04T00:44:09.886Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12137` | Yes (`0027044f...`) |
 | `CYCLE-20261204-GQNI` | `2026-12-04T00:44:14.190Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12138` | Yes (`1838a23a...`) |
 | `CYCLE-20261204-GSIO` | `2026-12-04T00:44:16.608Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12139` | Yes (`d6bff305...`) |
+| `CYCLE-20261204-UKYT` | `2026-12-04T00:55:00.005Z` | `google/medgemma-2-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | Yes (`88da6302...`) |
+| `CYCLE-20261204-UMYT` | `2026-12-04T00:55:02.597Z` | `burner22/numbat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md` | Yes (`7b6c627c...`) |
+| `CYCLE-20261204-UW0V` | `2026-12-04T00:55:14.335Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12140` | Yes (`37713aad...`) |
+| `CYCLE-20261204-UX5P` | `2026-12-04T00:55:15.805Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12141` | Yes (`518075c0...`) |
+| `CYCLE-20261204-UYH8` | `2026-12-04T00:55:17.516Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12142` | Yes (`5b1c59b7...`) |
+| `CYCLE-20261204-V1C1` | `2026-12-04T00:55:21.217Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12143` | Yes (`92b00519...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T00:55:51.534Z` | `hf-google-medgemma-2-26b-a4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-22D0BED0` [Domain D] | Yes (`990ca4a3...`) |

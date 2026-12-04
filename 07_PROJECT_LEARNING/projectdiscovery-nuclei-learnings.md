@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `a7e988c4`  
+> **Source Version**: `54e50a0e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:54:13.479Z  
+> **Timestamp**: 2026-12-04T00:55:14.400Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:54:13.353Z  
+> **Harvest Timestamp**: 2026-12-04T00:55:14.394Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33526 stars
+- **Stars / Engagement**: 33544 stars
 
 ---
 
@@ -1658,365 +1658,77 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7e988c4` (2026-12-03)
-**Commit Message**: fix(loader): avoid repeating missing .nuclei-ignore warning
+### Incident Patch 1: `54e50a0e` (2026-12-03)
+**Commit Message**: fix(headless): handle missing attribute in extract action
 
-**File**: `pkg/catalog/loader/loader.go` (modified, +4/-3)
+**File**: `pkg/protocols/headless/engine/page_actions.go` (modified, +5/-1)
 ```diff
-@@ -833,10 +833,11 @@ func (store *Store) LoadTemplatesWithTags(templatesList, tags []string) ([]*temp
- 	// tags, so it must be matched against the ignore-file tags specifically:
- 	// otherwise user-requested -exclude-tags drops would be mislabeled as
- 	// .nuclei-ignore exclusions.
-+	// The CLI runner and SDK engine already warn once when the active
-+	// .nuclei-ignore file is missing, so treat os.ErrNotExist quietly as no
-+	// ignore-file tags while still returning other read or parse errors.
- 	ignoreFile, err := config.ReadIgnoreFile()
--	if errors.Is(err, os.ErrNotExist) {
--		store.logger.Warning().Msgf("Could not read active .nuclei-ignore file: %s; continuing without ignore exclusions", err)
--	} else if err != nil {
-+	if err != nil && !errors.Is(err, os.ErrNotExist) {
- 		return nil, err
- 	}
- 	ignoreFileTags := ignoreFile.Tags
-```
-
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +64/-0)
-```diff
-@@ -94,6 +94,70 @@ func TestLoadTemplatesWithTagsRejectsCorruptIgnoreFileInValidationMode(t *testin
- 	require.ErrorContains(t, err, strconv.Quote(ignoreFilePath))
- }
- 
-+func TestLoadTemplatesWithTagsDoesNotWarnAboutMissingIgnoreFile(t *testing.T) {
-+	root := t.TempDir()
-+	templatePath := filepath.Join(root, "missing-ignore-file.yaml")
-+	require.NoError(t, os.WriteFile(templatePath, []byte(`id: missing-ignore-file-template
-+
-+info:
-+  name: Missing Ignore File Template
-+  author: pdteam
-+  severity: info
-+  tags: dos
-+
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+`), 0o600))
-+
-+	cfg := config.DefaultConfig
-+	oldRoot := cfg.TemplatesDirectory
-+	t.Cleanup(func() { cfg.SetTemplatesDir(oldRoot) })
-+	cfg.SetTemplatesDir(root)
-+
-+	var output bytes.Buffer
-+	logger := &gologger.Logger{}
-+	logger.SetFormatter(formatter.NewCLI(false))
-+	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
-+	logger.SetMaxLevel(levels.LevelDebug)
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.Logger = logger
-+	options.ExecutionId = "loader-missing-ignore-file"
-+	options.TemplateLoadingConcurrency = 1
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
-+	})
-+
-+	catalog := disk.NewCatalog("")
-+	executorOpts := testutils.NewMockExecuterOptions(options, nil)
-+	executorOpts.Catalog = catalog
-+	executorOpts.Parser = templates.NewParser()
-+	executorOpts.Logger = logger
-+
-+	workflowLoader, err := workflow.NewLoader(executorOpts)
-+	require.NoError(t, err)
-+	executorOpts.WorkflowLoader = workflowLoader
-+
-+	metadataIndex, err := metadataindex.NewIndex(t.TempDir())
-+	require.NoError(t, err)
-+
-+	loaderConfig := NewConfig(options, catalog, executorOpts)
-+	loaderConfig.MetadataIndex = metadataIndex
-+	store, err := New(loaderConfig)
-+	require.NoError(t, err)
-+
-+	output.Reset()
-+	loaded, err := store.LoadTemplatesWithTags([]string{templatePath}, nil)
-+	require.NoError(t, err)
-+	require.Len(t, loaded, 1)
-+	require.Equal(t, "missing-ignore-file-template", loaded[0].ID)
-+	require.NotContains(t, output.String(), config.NucleiIgnoreFileName)
-+	require.NotContains(t, output.String(), "continuing without ignore exclusions")
-+}
-+
- func TestNewUsesConfiguredMetadataIndex(t *testing.T) {
- 	indexDir := t.TempDir()
- 	metadataIndex, err := metadataindex.NewIndex(indexDir)
-```
-
----
-
-### Incident Patch 2: `74ee5aa5` (2026-12-03)
-**Commit Message**: fix(dns): join DNS section records with newlines
-
-**File**: `pkg/protocols/dns/operators.go` (modified, +21/-8)
-```diff
-@@ -135,20 +135,33 @@ func (request *Request) MakeResultEventItem(wrapped *output.InternalWrappedEvent
- 	return data
- }
- 
--func rrToString(resourceRecords []dns.RR) string { // TODO rewrite with generics when available
--	buffer := &bytes.Buffer{}
-+func rrToString(resourceRecords []dns.RR) string {
-+	var builder strings.Builder
- 	for _, resourceRecord := range resourceRecords {
--		buffer.WriteString(resourceRecord.String())
-+		if resourceRecord == nil {
-+			continue
-+		}
-+		record := resourceRecord.String()
-+		if record == "" {
-+			continue
-+		}
-+		if builder.Len() > 0 {
-+			builder.WriteByte('\n')
-+		}
-+		builder.WriteString(record)
- 	}
--	return buffer.String()
-+	return builder.String()
- }
- 
- func questionToString(resourceRecords []dns.Question) string {
--	buffer := &bytes.Buffer{}
--	for _, resourceRecord := range resourceRecords {
--		buffer.WriteString(resourceRecord.String())
-+	var builder strings.Builder
-+	for i, resourceRecord := range resourceRecords {
-+		if i > 0 {
-+			builder.WriteByte('\n')
-+		}
-+		builder.WriteString(resourceRecord.String())
- 	}
--	return buffer.String()
-+	return builder.String()
- }
- 
- func traceToString(traceData *retryabledns.TraceData, withSteps bool) string {
-```
-
-**File**: `pkg/protocols/dns/operators_test.go` (modified, +125/-0)
-```diff
-@@ -322,3 +322,128 @@ func TestDNSMakeResult(t *testing.T) {
- 	require.Equal(t, "1.1.1.1", resultEvent.ExtractedResults[0], "could not get correct extracted results")
- 	require.Equal(t, "one.one.one.one", resultEvent.Matched, "could not get matched value")
- }
-+
-+func TestDNSOperatorExtractMultipleAnswerRecords(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	options.ExecutionId = "dns-extract-multiple-answer-records"
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
-+	})
-+
-+	recursion := false
-+	templateID := "testing-dns-mx"
-+	request := &Request{
-+		RequestType: DNSRequestTypeHolder{DNSRequestType: MX},
-+		Class:       "INET",
-+		Retries:     1,
-+		ID:          templateID,
-+		Recursion:   &recursion,
-+		Name:        "{{FQDN}}",
-+	}
-+	executorOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   templateID,
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
-+	})
-+	t.Cleanup(executorOpts.RateLimiter.Stop)
-+	require.NoError(t, request.Compile(executorOpts))
-+
-+	req := new(dns.Msg)
-+	req.Question = []dns.Question{{Name: "example.com.", Qtype: dns.TypeMX, Qclass: dns.ClassINET}}
-+
-+	mx1 := &dns.MX{
-+		Hdr:        dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeMX, Class: dns.ClassINET, Ttl: 300},
-+		Preference: 10,
-+		Mx:         "mx1.example.com.",
-+	}
-+	mx2 := &dns.MX{
-+		Hdr:        dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeMX, Class: dns.ClassINET, Ttl: 300},
-+		Preference: 20,
-+		Mx:         "mx2.example.com.",
-+	}
-+	ns1 := &dns.NS{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeNS, Class: dns.ClassINET, Ttl: 300},
-+		Ns:  "ns1.example.com.",
-+	}
-+	ns2 := &dns.NS{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeNS, Class: dns.ClassINET, Ttl: 300},
-+		Ns:  "ns2.example.com.",
-+	}
-+	extra1 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "ns1.example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 300},
-+		A:   net.ParseIP("192.0.2.1"),
-+	}
-+	extra2 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "ns2.example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 300},
-+		A:   net.ParseIP("192.0.2.2"),
-+	}
-+	q1 := dns.Question{Name: "example.com.", Qtype: dns.TypeMX, Qclass: dns.ClassINET}
-+	q2 := dns.Question{Name: "sub.example.com.", Qtype: dns.TypeA, Qclass: dns.ClassINET}
-+
-+	resp := new(dns.Msg)
-+	resp.Rcode = dns.RcodeSuccess
-+	resp.Question = []dns.Question{q1, q2}
-+	resp.Answer = []dns.RR{mx1, mx2}
-+	resp.Ns = []dns.RR{ns1, ns2}
-+	resp.Extra = []dns.RR{extra1, extra2}
-+
-+	event := request.responseToDSLMap(req, resp, "example.com", "example.com", nil, time.Second)
-+	require.Equal(t, q1.String()+"\n"+q2.String(), event["question"])
-+	require.Equal(t, mx1.String()+"\n"+mx2.String(), event["answer"])
-+	require.Equal(t, ns1.String()+"\n"+ns2.String(), event["ns"])
-+	require.Equal(t, extra1.String()+"\n"+extra2.String(), event["extra"])
-+
-+	extractor := &extractors.Extractor{
-+		Part:       "answer",
-+		Type:       extractors.ExtractorTypeHolder{ExtractorType: extractors.RegexExtractor},
-+		RegexGroup: 1,
-+		Regex:      []string{"IN\tMX\t(.+)"},
-+	}
-+	require.NoError(t, extractor.CompileExtractors())
-+
-+	extracted := request.Extract(event, extractor)
-+	require.Equal(t, map[string]struct{}{
-+		"10 mx1.example.com.": {},
-+		"20 mx2.example.com.": {},
-+	}, extracted)
-+
-+	matcher := &matchers.Matcher{
-+		Part:  "answer",
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.RegexMatcher},
-+		Regex: []string{`(?m)^example\.com\.\t300\tIN\tMX\t20 mx2\.example\.com\.$`},
-+	}
-+	require.NoError(t, matcher.CompileMatchers())
-+	isMatch, _ := request.Match(event, matcher)
-+	require.True(t, isMatch)
-+}
-+
-+type emptyStringRR struct{ dns.RR }
-+
-+func (emptyStringRR) String() string { return "" }
-+
-+func TestRecordStringJoiningEdgeCases(t *testing.T) {
-+	a1 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 60},
-+		A:   net.ParseIP("192.0.2.1"),
-+	}
-+	a2 := &dns.A{
-+		Hdr: dns.RR_Header{Name: "example.com.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 60},
-+		A:   net.ParseIP("192.0.2.2"),
-+	}
-+	opt := &dns.OPT{Hdr: dns.RR_Header{Name: ".", Rrtype: dns.TypeOPT}}
-+	opt.SetUDPSize(4096)
-+	q1 := dns.Question{Name: "example.com.", Qtype: dns.TypeA, Qclass: dns.ClassINET}
-+
-+	require.Equal(t, "", rrToString(nil))
-+	require.Equal(t, "", rrToString([]dns.RR{}))
-+	require.Equal(t, a1.String(), rrToString([]dns.RR{a1}))
-+	require.Equal(t, a1.String()+"\n"+a2.String(), rrToString([]dns.RR{nil, a1, nil, a2, nil}))
-+	require.Equal(t, a1.String()+"\n"+a2.String(), rrToString([]dns.RR{emptyStringRR{}, a1, emptyStringRR{}, a2, emptyStringRR{}}))
-+	require.Equal(t, opt.String(), rrToString([]dns.RR{opt}))
-+	require.Equal(t, opt.String()+"\n"+a1.String(), rrToString([]dns.RR{opt, a1}))
-+	require.Equal(t, a1.String()+"\n"+opt.String(), rrToString([]dns.RR{a1, opt}))
-+
-+	require.Equal(t, "", questionToString(nil))
-+	require.Equal(t, "", questionToStri
-```
-
----
-
-### Incident Patch 3: `71e3ae62` (2026-12-03)
-**Commit Message**: fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker
-
-**File**: `pkg/fuzz/frequency/tracker.go` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ func normalizeTarget(value string) string {
- 				} else {
- 					finalPort = "80"
- 				}
--				hostname = net.JoinHostPort(parsed.Host, finalPort)
-+				hostname = net.JoinHostPort(parsed.Hostname(), finalPort)
- 			}
- 			finalValue = hostname
+@@ -880,7 +880,11 @@ func (p *Page) ExtractElement(act *Action, out ActionData) error {
  		}
+ 
+ 		if act.Name != "" {
+-			out[act.Name] = *attrValue
++			var value string
++			if attrValue != nil {
++				value = *attrValue
++			}
++			out[act.Name] = value
+ 		}
+ 	default:
+ 		text, err := element.Text()
 ```
 
-**File**: `pkg/fuzz/frequency/tracker_test.go` (added, +14/-0)
+**File**: `pkg/protocols/headless/engine/page_actions_test.go` (modified, +33/-0)
 ```diff
-@@ -0,0 +1,14 @@
-+package frequency
+@@ -741,6 +741,39 @@ func TestActionExtract(t *testing.T) {
+ 	})
+ }
+ 
++func TestActionExtractMissingAttribute(t *testing.T) {
++	response := `
++		<html>
++			<head>
++				<title>Nuclei Test Page</title>
++			</head>
++			<body>
++				<a id="test" href="/path" data-empty="">Link</a>
++			</body>
++		</html>`
 +
-+import (
-+	"testing"
++	actions := []*Action{
++		{ActionType: ActionTypeHolder{ActionType: ActionNavigate}, Data: map[string]string{"url": "{{BaseURL}}"}},
++		{ActionType: ActionTypeHolder{ActionType: ActionExtract}, Data: map[string]string{"by": "x", "xpath": "//a[@id='test']", "target": "attribute", "attribute": "title"}, Name: "title"},
++		{ActionType: ActionTypeHolder{ActionType: ActionExtract}, Data: map[string]string{"by": "x", "xpath": "//a[@id='test']", "target": "attribute", "attribute": "missing-unnamed"}},
++		{ActionType: ActionTypeHolder{ActionType: ActionExtract}, Data: map[string]string{"by": "x", "xpath": "//a[@id='test']", "target": "attribute", "attribute": "data-empty"}, Name: "empty"},
++		{ActionType: ActionTypeHolder{ActionType: ActionExtract}, Data: map[string]string{"by": "x", "xpath": "//a[@id='test']", "target": "attribute", "attribute": "href"}, Name: "href"},
++	}
 +
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestNormalizeTargetIPv6WithoutPort(t *testing.T) {
-+	require.Equal(t, "[::1]:80", normalizeTarget("http://[::1]"))
-+	require.Equal(t, "[2001:db8::1]:443", normalizeTarget("https://[2001:db8::1]/x"))
-+	require.Equal(t, "[::1]:8080", normalizeTarget("http://[::1]:8080"))
-+	require.Equal(t, "example.com:80", normalizeTarget("http://example.com"))
++	testHeadlessSimpleResponse(t, response, actions, 20*time.Second, func(page *Page, err error, out ActionData) {
++		require.NoError(t, err, "could not run page actions")
++		title, ok := out["title"]
++		require.True(t, ok, "missing attribute should populate output key")
++		require.Equal(t, "", title, "missing attribute should extract as empty string")
++		_, hasUnnamed := out[""]
++		require.False(t, hasUnnamed, "unnamed extract action should not populate empty key")
++		empty, ok := out["empty"]
++		require.True(t, ok, "empty attribute should populate output key")
++		require.Equal(t, "", empty, "empty attribute should extract as empty string")
++		require.Equal(t, "/path", out["href"], "subsequent extract action should still run")
++	})
 +}
-```
-
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache.go` (modified, +2/-2)
-```diff
-@@ -132,9 +132,9 @@ func (c *Cache) NormalizeCacheValue(value string) string {
- 		if port == "" {
- 			switch u.Scheme {
- 			case "https":
--				normalizedValue = net.JoinHostPort(u.Host, "443")
-+				normalizedValue = net.JoinHostPort(u.Hostname(), "443")
- 			case "http":
--				normalizedValue = net.JoinHostPort(u.Host, "80")
-+				normalizedValue = net.JoinHostPort(u.Hostname(), "80")
- 			}
- 		} else {
- 			normalizedValue = u.Host
-```
-
-**File**: `pkg/protocols/common/hosterrorscache/ipv6_key_test.go` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+package hosterrorscache
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestNormalizeCacheValueIPv6WithoutPort(t *testing.T) {
-+	c := New(30, 1000, nil)
-+	require.Equal(t, "[::1]:80", c.NormalizeCacheValue("http://[::1]"))
-+	require.Equal(t, "[2001:db8::1]:443", c.NormalizeCacheValue("https://[2001:db8::1]/path"))
-+	require.Equal(t, "[::1]:8080", c.NormalizeCacheValue("http://[::1]:8080"))
-+	require.Equal(t, "example.com:80", c.NormalizeCacheValue("http://example.com"))
-+}
+ func TestActionSetMethod(t *testing.T) {
+ 	response := `
+ 		<html>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8452** (2026-12-03): fix(headless): handle missing attribute in extract action (@jtoledo3970)
 - **PR #8451** (2026-12-03): fix(dns): join DNS section records with newlines (@jtoledo3970)
 - **PR #8450** (2026-12-03): fix(loader): avoid repeating missing .nuclei-ignore warning (@jtoledo3970)
 - **PR #8449** (2026-12-03): fix(dns): accept a bracketed IPv6 dot resolver without a port (@hakarrr)
 - **PR #8448** (2026-12-03): fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker (@hakarrr)
 - **PR #8409** (2026-12-02): fix(authx): query auth params override existing values (@hakarrr)
-- **PR #8408** (2026-12-02): fix(flow): keep every offlinehttp request reachable as http() in flow (@hakarrr)
 
 ---
 
@@ -2036,33 +1748,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. loader): avoid repeating missing .nuclei-ignore warning
+## X. headless): handle missing attribute in extract action
 
 **RULE**:
-When implementing operations in `pkg/catalog/loader/loader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/headless/engine/page_actions.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7e988c4`: loader): avoid repeating missing .nuclei-ignore warning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54e50a0e`: headless): handle missing attribute in extract action. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/loader/loader.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/headless/engine/page_actions.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// The CLI runner and SDK engine already warn once when the active
-	// .nuclei-ignore file is missing, so treat os.ErrNotExist quietly as no
-	// ignore-file tags while still returning other read or parse errors.
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
+			var value string
+			if attrValue != nil {
+				value = *attrValue
+			}
+			out[act.Name] = value
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if errors.Is(err, os.ErrNotExist) {
-		store.logger.Warning().Msgf("Could not read active .nuclei-ignore file: %s; continuing without ignore exclusions", err)
-	} else if err != nil {
+			out[act.Name] = *attrValue
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7e988c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54e50a0e` are properly handled with clean fallback behavior.

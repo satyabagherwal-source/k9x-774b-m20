@@ -23107,5 +23107,17 @@
     "qualityScore": 980,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-03T23:18:41.786Z"
+  },
+  {
+    "name": "google/medgemma-2-26B-A4B-it",
+    "fullName": "google/medgemma-2-26B-A4B-it",
+    "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: google/medgemma-2-26B-A4B-it (99 likes, 1 downloads)",
+    "likes": 99,
+    "downloads": 1,
+    "qualityScore": 991,
+    "discoveredAt": "2026-12-04T00:52:45.146Z"
   }
 ]
