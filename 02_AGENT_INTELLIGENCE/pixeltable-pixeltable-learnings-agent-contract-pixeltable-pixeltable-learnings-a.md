@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T16:25:49.369Z",
+  "timestamp": "2026-12-04T11:17:54.520Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T16:25:49.369Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T11:17:54.520Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `385726c1`  
+> **Source Version**: `04150041`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T16:25:40.771Z  
+> **Timestamp**: 2026-12-04T11:12:51.097Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:25:40.762Z  
+> **Harvest Timestamp**: 2026-12-04T11:12:50.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1669 stars
+- **Stars / Engagement**: 1671 stars
 
 ---
 
@@ -1179,13 +1179,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2091** (2026-12-02): **automatically label external prs**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > muse review
+- **Issue #2093** (2026-12-04): **Use only the matching MarkItDown converter for Office documents**
+  *Symptoms*: ## Problem  `get_office_handle()` called `MarkItDown.convert()` with all built-in converters. MarkItDown asks magika to guess the file type from its content. When magika's guess conflicts with the extension, MarkItDown tries converters for both guesses. So when magika classifies a `.docx`, `.pptx` or `.xlsx` file as text, `PlainTextConverter` "converts" it and the invalid document is accepted. Any chunks produced from it are raw file bytes.  This made `test_insert_invalid_docs` flaky. That test writes a broken zip as `bad.docx`, and `ZipFile.writestr()` stamps the entry with the current time. For some timestamps magika labels the zip `txt`, and no error is raised. That is what kicked #2090 out of the merge queue: the zip written at 18:57:58 UTC converted successfully, while :56 and 18:58:00 raised as expected. Over 300 random timestamps, 2 converted.  ## Fix  Register only the converters for the document's format: `DocxConverter`, `PptxConverter`, or `XlsxConverter` plus `XlsConverter`. MarkItDown still guesses the stream type, but no other converter is available to accept a wrong guess. The error handling is unchanged: a failed or unsupported conversion still raises `MarkItDownException`, and a missing optional dependency is still reported as "Cannot read".  ## Test  `test_insert_invalid_docs` now also inserts a plain-text file named `text.docx`, `text.pptx` and `text.xlsx`. Magika reliably labels these `txt`, so they reproduce the bug deterministically. The test fails witho
 
-- **Issue #2078** (2026-12-02): **Validate num_frames in frame_iterator()**
-  *Symptoms*: `frame_iterator(video, num_frames=0)` creates the view without complaint and then fails while it is populated with `InternalError: Table operation was aborted with float division by zero` (`self.video_duration / self.num_frames` in `frame_iterator.__init__`). `num_frames=-1` silently extracts every frame of the video:  ```python import pixeltable as pxt from pixeltable.functions.video import frame_iterator  t = pxt.create_table('t', {'video': pxt.Video}) t.insert([{'video': 'tests/data/videos/bangkok_half_res.mp4'}]) pxt.create_view('v0', t, iterator=frame_iterator(t.video, num_frames=0))   # InternalError: ... float division by zero v = pxt.create_view('v1', t, iterator=frame_iterator(t.video, num_frames=-1)) v.count()                                                                  # 462, every frame ```  `fps` already has a positive-number check in `frame_iterator.validate()`; this adds the equivalent for `num_frames` (`INVALID_ARGUMENT`, "`num_frames` must be a positive integer"), so both values are rejected when `frame_iterator(...)` is called. If `num_frames` is bound to a column, a row whose value is 0 or negative now fails the insert with the same error (on main: ZeroDivisionError for 0, every frame for negatives). The `num_frames` entry in the docstring now says it must be positive.  `validate()` also runs when the iterator of an existing view is instantiated. A view that was created with a negative `num_frames` (which extracted every frame) will now fail this check 
+- **Issue #2092** (2026-12-03): **Keep the element dtype of tensor columns in import_parquet()**
+  *Symptoms*: A table with an `Array[..., np.float64]` column (or int32, uint8, ...) can be written with `export_parquet()` but not read back with `import_parquet()`:  ```python import numpy as np, pixeltable as pxt  t = pxt.create_table('t', {'a': pxt.Array[(2,), np.float64]}) t.insert([{'a': np.array([1.0000000001, 2.0])}]) pxt.io.export_parquet(t, 'out') pxt.io.import_parquet('u', parquet_path='out') # TypeError: Expected numpy.ndarray of dtype float32, got numpy.ndarray of dtype float64 ```  Cause: `to_pxt_type()` in `pixeltable/utils/arrow.py` converts a `fixed_shape_tensor` by first mapping its value type to a scalar pixeltable type, and `ArrayType` then maps `Float` to float32 and `Int` to int64, so the inferred column dtype no longer matches the values read from the file. Export has written the array's own dtype since #940; import still went through the scalar type. This affects every integer and floating-point tensor other than int64 and float32, including Parquet files not written by Pixeltable: int8-int32, uint8-uint64 and float64 fail with the TypeError above, and float16 failed earlier with "Could not infer pixeltable type".  Fix: for integer and floating-point value types, use the tensor's numpy dtype. Other value types go through the old mapping, so their behaviour is unchanged. Float32 and int64 tensors are inferred as before. Bool tensors still can't be imported (pyarrow can't convert them to numpy: `bool is not valid data type for a tensor`); that is unchanged. The Parque
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1202,69 +1200,329 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d7144ae` (2026-12-01)
-**Commit Message**: fix: preserve the input in rpartition when the separator is absent (#2057)
+### Incident Patch 1: `f044741f` (2026-12-03)
+**Commit Message**: fix(gemini): count thinking tokens in the output token metric (#2065)
 
-When the separator is absent, `rpartition()` returns the input in the
-first element. Python's `str.rpartition()` returns two empty strings
-followed by the input, so `'abc'.rpartition('/')` corresponds to the
-Pixeltable list `['', '', 'abc']`.
+For Gemini models that think, `candidates_token_count` does not include
+the thinking tokens; they are reported separately in
+`thoughts_token_count` (`total_token_count` is the sum of prompt,
+candidates, tool-use prompt and thoughts). `generate_content` passed
+only the candidate count to `record_token_usage()`, so
+`pixeltable.udf.output_tokens` and the `pixeltable.udf.tokens` span
+event under-reported output for those calls.
 
-Return the input in the third element on the missing-separator path. The
-regression test compares the computed column against Python for strings
-with and without the separator. `pytest tests/functions/test_string.py
--k rpartition` fails on main and passes with the fix.
+The output count recorded for `generate_content` is now candidates plus
+thoughts. The returned `usage_metadata` is unchanged, and responses
+without `thoughts_token_count` are recorded as before.
+
+A regression test in `TestGeminiLocal` uses a mocked response (no API
+calls): `pytest tests/functions/test_gemini.py -k
+test_token_usage_counts_thoughts` fails on main for the case with
+thinking tokens and passes with the fix.
 
 This change was prepared with the assistance of an AI coding tool.
 
-**File**: `pixeltable/functions/string.py` (modified, +2/-1)
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `pixeltable/functions/gemini.py` (modified, +6/-5)
 ```diff
-@@ -631,12 +631,13 @@ def rpartition(self: str, sep: str = ' ') -> tuple[str, str, str]:
-     """
-     This method splits string at the last occurrence of `sep`, and returns a list containing the part before the
-     separator, the separator itself, and the part after the separator.
-+    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
-     """
-     # the runtime value is a list (json arrays are lists; path expressions index into them); the annotation
-     # carries the fixed three-element schema
-     idx = self.rfind(sep)
-     if idx == -1:
--        return [self, '', '']  # type: ignore[return-value]
-+        return ['', '', self]  # type: ignore[return-value]
-     return [self[:idx], sep, self[idx + builtins.len(sep) :]]  # type: ignore[return-value]
- 
+@@ -233,12 +233,13 @@ async def generate_content(
+                     img = PIL.Image.open(io.BytesIO(blob['data']))
+                     img.load()
+                     blob['data'] = img
++        usage = result.get('usage_metadata')
++        if usage is not None and usage.get('thoughts_token_count') is not None:
++            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
++            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
++            usage = {**usage, 'candidates_token_count': n_out}
+         telemetry_schemas.record_token_usage(
+-            f'{__name__}.generate_content',
+-            model,
+-            result.get('usage_metadata'),
+-            'prompt_token_count',
+-            'candidates_token_count',
++            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
+         )
+         return result
  
 ```
 
-**File**: `tests/functions/test_string.py` (modified, +3/-5)
+**File**: `tests/functions/test_gemini.py` (modified, +31/-0)
 ```diff
-@@ -230,14 +230,12 @@ def test_rpartition(self, uses_db: None) -> None:
-         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
-         validate_update_status(t.insert({'s': s} for s in self.TEST_STRS), expected_rows=len(self.TEST_STRS))
+@@ -13,10 +13,12 @@
  
--        # count() doesn't yet support non-SQL Where clauses
-         status = t.add_computed_column(parts=t.s.rpartition('IBM'))
-         assert status.num_excs == 0
--        res = t.where(t.s.contains('IBM')).select(t.s, t.parts).collect()
-+        res = t.select(t.s, t.parts).collect()
-+        assert len(res) == len(self.TEST_STRS)
-         for row in res:
--            assert len(row['parts']) == 3
--            assert len(row['parts'][0]) == row['s'].rfind('IBM')
--            assert row['parts'][1] == 'IBM'
-+            assert row['parts'] == list(row['s'].rpartition('IBM'))
+ import pixeltable as pxt
+ import pixeltable.type_system as ts
++from pixeltable import telemetry_schemas
+ from pixeltable.runtime import get_runtime, reset_runtime
  
-     def test_wrap(self, uses_db: None) -> None:
-         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
+ from ..utils import (
+     DatabaseRoot,
++    RecordingSubscriber,
+     ensure_s3_pytest_resources_access,
+     get_audio_files,
+     get_image_files,
+@@ -83,6 +85,35 @@ def test_response_without_content(self, outcome: str, init_env: None, monkeypatc
+         if outcome == 'blocked':
+             assert result['prompt_feedback']['block_reason'] == types.BlockedReason.SAFETY
+ 
++    @pytest.mark.parametrize('thoughts', [None, 11])
++    def test_token_usage_counts_thoughts(
++        self,
++        thoughts: int | None,
++        init_env: None,
++        monkeypatch: pytest.MonkeyPatch,
++        telemetry_recorder: RecordingSubscriber,
++    ) -> None:
++        """Gemini reports thinking tokens apart from candidate tokens; both are output tokens."""
++        skip_test_if_not_installed('google.genai')
++        from google.genai import types
++
++        from pixeltable.functions import gemini
++
++        usage = types.GenerateContentResponseUsageMetadata(
++            prompt_token_count=5, candidates_token_count=3, thoughts_token_count=thoughts
++        )
++        response = types.GenerateContentResponse(usage_metadata=usage)
++        client = SimpleNamespace(
++            aio=SimpleNamespace(models=SimpleNamespace(generate_content=AsyncMock(return_value=response)))
++        )
++        monkeypatch.setattr(gemini, '_genai_client', lambda: client)
++        result = gemini.generate_content.exec(['Say something.'], {'model': 'gemini-test'})
++        # the returned usage metadata stays as the API sent it
++        assert result['usage_metadata'] == usage.model_dump()
++        counts = {c: v for c, v, _ in telemetry_recorder.counter_adds}
++        assert counts[telemetry_schemas.udf_input_tokens] == 5
++        assert counts[telemetry_schemas.udf_output_tokens] == 3 + (thoughts or 0)
++
+     def test_speech_blocked(self, init_env: None, monkeypatch: pytest.MonkeyPatch) -> None:
+         skip_test_if_not_installed('google.genai')
+         from pixeltable.functions import gemini
+```
+
+---
+
+### Incident Patch 2: `542fc12e` (2026-12-03)
+**Commit Message**: fix: follow tools/list pagination in the MCP client (#2067)
+
+MCP servers may return `tools/list` in pages, with a `next_cursor` that
+points to the next one. The client in `pixeltable/func/mcp.py` called
+`session.list_tools()` once and read only that response, so with a
+paginating server:
+
+- `pxt.mcp_udfs()` silently returned only the tools on the first page
+- the check that `McpFunction.aexec()` runs on first evaluation would
+report a tool on a later page as "no longer available"
+
+Both places now use one helper, `_list_all_tools()`, which follows
+`next_cursor` until the server stops sending one.
+
+For the test, `tests/example_mcp_server.py` gets a `paged` variant that
+serves one tool per page. `MCPServer` has no pagination option, so the
+variant replaces its `tools/list` handler through the private
+`_lowlevel_server` attribute. `test_mcp_paginated_tool_list` checks that
+both tools are registered and that a computed column over the
+second-page tool evaluates. It fails without the change and passes with
+it. The other tests in `tests/test_mcp.py` still pass locally on the
+`local` backend with mcp 2.3.0 (`test_mcp_as_tools`, which needs an
+OpenAI key, was not run), and `ruff check`, `ru
+
+**File**: `pixeltable/func/mcp.py` (modified, +15/-3)
+```diff
+@@ -42,9 +42,21 @@ def mcp_udfs(url: str) -> list['pxt.func.Function']:
+ 
+ async def mcp_udfs_async(url: str) -> list['pxt.func.Function']:
+     async with mcp_session(url) as session:
+-        list_tools_result = await session.list_tools()
++        tools = await _list_all_tools(session)
+ 
+-    return [mcp_tool_to_udf(url, tool) for tool in list_tools_result.tools]
++    return [mcp_tool_to_udf(url, tool) for tool in tools]
++
++
++async def _list_all_tools(session: 'mcp.ClientSession') -> list['mcp.types.Tool']:
++    """All of the server's tools: `tools/list` is paginated, so follow `next_cursor` until the last page."""
++    import mcp
++
++    result = await session.list_tools()
++    tools = list(result.tools)
++    while result.next_cursor is not None:
++        result = await session.list_tools(params=mcp.types.PaginatedRequestParams(cursor=result.next_cursor))
++        tools.extend(result.tools)
++    return tools
+ 
+ 
+ def mcp_tool_to_udf(url: str, mcp_tool: 'mcp.types.Tool') -> 'pxt.func.Function':
+@@ -125,7 +137,7 @@ async def aexec(self, *args: Any, **kwargs: Any) -> str:
+         async with mcp_session(self.url) as session:
+             if not self._is_verified:
+                 current_tool = next(
+-                    (tool for tool in (await session.list_tools()).tools if tool.name == self.tool_name), None
++                    (tool for tool in await _list_all_tools(session) if tool.name == self.tool_name), None
+                 )
+                 if current_tool is None:
+                     error_msg = (
+```
+
+**File**: `tests/example_mcp_server.py` (modified, +15/-0)
+```diff
+@@ -1,11 +1,14 @@
+ import os
+ from typing import Any
+ 
++from mcp.server import ServerRequestContext
+ from mcp.server.mcpserver import MCPServer
++from mcp.types import ListToolsResult, PaginatedRequestParams
+ 
+ # Variant and port come from the environment so alternate servers can run:
+ # - 'changed' changes 'pixelmultiple's signature
+ # - 'gone' omits it entirely
++# - 'paged' lists one tool per tools/list page, with 'pixelmultiple' on the last one
+ # - the port lets several run at once.
+ _VARIANT = os.environ.get('PIXELTABLE_MCP_VARIANT', 'full')
+ _PORT = int(os.environ.get('PIXELTABLE_MCP_PORT', '8000'))
+@@ -39,5 +42,17 @@ def pixeldict(d: dict[str, Any] | None) -> dict[str, Any]:
+     return d
+ 
+ 
++if _VARIANT == 'paged':
++
++    async def list_tools_page(ctx: ServerRequestContext, params: PaginatedRequestParams | None) -> ListToolsResult:
++        tools = sorted(await mcp.list_tools(), key=lambda tool: tool.name)
++        page = 0 if params is None or params.cursor is None else int(params.cursor)
++        next_cursor = str(page + 1) if page + 1 < len(tools) else None
++        return ListToolsResult(tools=tools[page : page + 1], next_cursor=next_cursor)
++
++    # MCPServer has no pagination option, so replace its tools/list handler
++    mcp._lowlevel_server.add_request_handler('tools/list', PaginatedRequestParams, list_tools_page)
++
++
+ if __name__ == '__main__':
+     mcp.run(transport='streamable-http', stateless_http=True, port=_PORT)
+```
+
+**File**: `tests/test_mcp.py` (modified, +14/-0)
+```diff
+@@ -86,6 +86,20 @@ def test_mcp_tool_changed(self, db_root: DatabaseRoot, worker_id: str) -> None:
+             assert t.insert([{'a': 7, 'b': 8}], on_error='ignore').num_excs > 0
+             assert 'no longer available' in t.where(t.a == 7).select(m=t.pixelmultiple.errormsg).collect()[0]['m']
+ 
++    def test_mcp_paginated_tool_list(self, db_root: DatabaseRoot, worker_id: str) -> None:
++        # a server may split tools/list into pages: tools past the first page are registered and can be evaluated
++        skip_test_if_not_installed('mcp')
++
++        port = _worker_base_port(worker_id) + 2
++        with _mcp_server_variant('paged', port):
++            udfs = pxt.mcp_udfs(f'http://localhost:{port}/mcp')
++            assert [udf.name for udf in udfs] == ['pixeldict', 'pixelmultiple']
++
++            t = pxt.create_table(db_root.make_catalog_path('test_mcp'), {'a': pxt.Int | None, 'b': pxt.Int | None})
++            t.add_computed_column(pixelmultiple=udfs[1](a=t.a, b=t.b))
++            t.insert([{'a': 3, 'b': 4}])
++            assert t.collect()[0]['pixelmultiple'] == str((3 + 22) * 4)
++
+     def test_mcp_as_tools(self, db_root: DatabaseRoot, init_mcp_server: str) -> None:
+         skip_test_if_not_installed('mcp', 'openai')
+         skip_test_if_no_client('openai')
+```
+
+---
+
+### Incident Patch 3: `6feec930` (2026-12-03)
+**Commit Message**: fix: keep null tool arguments as None instead of converting them (#2064)
+
+When a model sends an explicit `null` for an optional tool argument, the
+tool does not receive `None`. `_extract_arg()` in
+`pixeltable/func/tools.py` passes the value to the type's converter
+whenever the key is present, so:
+
+- a `String` parameter receives the string `'None'`
+- a `Bool` parameter receives `False`
+- `Int`, `Float` and `UUID` parameters raise on `int(None)`,
+`float(None)` and `uuid.UUID(None)`
+
+An omitted argument already becomes `None`. This change treats an
+explicit `null` the same way.
+
+The new test `test_tool_null_args` covers all five types through
+`anthropic.invoke_tools()` with a hand-built response (no API call). It
+fails without the change and passes with it. `pytest
+tests/test_function.py -k tool`, `ruff check`, `ruff format --check` and
+`mypy pixeltable/func/tools.py` pass.
+
+This change was prepared with AI assistance (Claude Code).
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `pixeltable/func/tools.py` (modified, +3/-3)
+```diff
+@@ -192,6 +192,6 @@ def _extract_uuid_tool_arg(kwargs: dict[str, Any], param_name: str) -> uuid.UUID
+ 
+ 
+ def _extract_arg(eval_fn: Callable[[Any], T], kwargs: dict[str, Any], param_name: str) -> T | None:
+-    if param_name in kwargs:
+-        return eval_fn(kwargs[param_name])
+-    return None
++    val = kwargs.get(param_name)
++    # models can send an explicit null for an optional argument; converting it would yield e.g. the string 'None'
++    return None if val is None else eval_fn(val)
+```
+
+**File**: `tests/test_function.py` (modified, +23/-0)
+```diff
+@@ -8,6 +8,7 @@
+ import threading
+ import time
+ import typing
++import uuid
+ import warnings
+ from datetime import datetime, timezone
+ from pathlib import Path
+@@ -102,6 +103,17 @@ def count_items(items: pxt.Json) -> int:
+     return len(items)
+ 
+ 
++@pxt.udf
++def show_optional_args(
++    s: str | None = None,
++    i: int | None = None,
++    f: float | None = None,
++    b: bool | None = None,
++    u: uuid.UUID | None = None,
++) -> str:
++    return repr((s, i, f, b, u))
++
++
+ @pxt.udf
+ def failing_udf(x: int) -> int:
+     raise ValueError(f'bad value: {x}')
+@@ -2583,6 +2595,17 @@ def openai_resp(args: str) -> dict:
+         assert res['anthropic_calls'] == [{'count_items': [3]}, {'count_items': [4]}]
+         assert res['openai_calls'] == [{'count_items': [1]}, {'count_items': [1]}]
+ 
++    def test_tool_null_args(self, db_root: DatabaseRoot) -> None:
++        from pixeltable.functions import anthropic
++
++        tools = pxt.tools(show_optional_args)
++        t = pxt.create_table(db_root.make_catalog_path('tool_null'), {'resp': pxt.Json})
++        t.add_computed_column(calls=anthropic.invoke_tools(tools, t.resp))
++        args = {'s': None, 'i': None, 'f': None, 'b': None, 'u': None}
++        t.insert([{'resp': {'content': [{'type': 'tool_use', 'name': 'show_optional_args', 'input': args}]}}])
++        res = t.select(t.calls).collect()
++        assert res['calls'] == [{'show_optional_args': [repr((None, None, None, None, None))]}]
++
+     # the table a retrieval UDF reads is not in the lock set of the operation that evaluates it
+     @pytest.mark.filterwarnings('ignore:.*was not locked for read:pixeltable.exceptions.PixeltableWarning')
+     @pytest.mark.db_roots('local', reason='builds a retrieval tool from a table')
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2093** (2026-12-04): Use only the matching MarkItDown converter for Office documents (@sergey-mkhitaryan)
+- **PR #2092** (2026-12-03): Keep the element dtype of tensor columns in import_parquet() (@sohailshk)
 - **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
+- **PR #2090** (2026-12-02): remove the cascade parameter from update, recompute, alter computed column ops (@sergey-mkhitaryan)
+- **PR #2088** (2026-12-02): Multi-threaded coordinator improvements (@sergey-mkhitaryan)
 - **PR #2078** (2026-12-02): Validate num_frames in frame_iterator() (@sohailshk)
-- **PR #2073** (2026-12-01): Helpful error messages (@mkornacker)
-- **PR #2060** (2026-11-26): Stop a failed EXPLAIN from aborting the statement's transaction (@mkornacker)
-- **PR #2059** (2026-11-25): Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (@sergey-mkhitaryan)
-- **PR #2057** (2026-12-02): fix: preserve the input in rpartition when the separator is absent (@pcbeingused33)
 
 ---
 
@@ -1284,32 +1542,40 @@ This change was prepared with the assistance of an AI coding tool.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve the input in rpartition when the separator is absent
+## X. gemini): count thinking tokens in the output token metric
 
 **RULE**:
-When implementing operations in `pixeltable/functions/string.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/functions/gemini.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d7144ae`: preserve the input in rpartition when the separator is absent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f044741f`: gemini): count thinking tokens in the output token metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/string.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/gemini.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
-        return ['', '', self]  # type: ignore[return-value]
+        usage = result.get('usage_metadata')
+        if usage is not None and usage.get('thoughts_token_count') is not None:
+            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
+            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
+            usage = {**usage, 'candidates_token_count': n_out}
+            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        return [self, '', '']  # type: ignore[return-value]
+            f'{__name__}.generate_content',
+            model,
+            result.get('usage_metadata'),
+            'prompt_token_count',
+            'candidates_token_count',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d7144ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f044741f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

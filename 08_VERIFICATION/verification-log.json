@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-J95L",
-    "timestamp": "2026-12-03T00:30:31.449Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-JBKJ",
-    "timestamp": "2026-12-03T00:30:34.579Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-VNTB",
     "timestamp": "2026-12-03T00:40:10.319Z",
     "repository": "transact-rs/sqlx",
@@ -7492,6 +7462,36 @@
     "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-X68D",
+    "timestamp": "2026-12-04T11:12:52.429Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "8cc8eb0a510ac17ddbd22b66a22725fbdf8695706ade1f2f0dfd458d0e81645f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-29TX",
+    "timestamp": "2026-12-04T11:16:50.373Z",
+    "repository": "Edge0/Edge0-145B-NVFP4",
+    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+    "contentHash": "397e4587f6c741232e28b3a256a8e52774079cdf39aa5d69ca105b2a82bf38c7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

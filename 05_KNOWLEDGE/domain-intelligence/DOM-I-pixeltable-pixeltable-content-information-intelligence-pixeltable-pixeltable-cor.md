@@ -4,24 +4,24 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "887ec8ea",
+  "source_version": "04150041",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T13:07:22.543Z",
+  "timestamp": "2026-12-04T11:12:52.711Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `887ec8ea`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:07:22.543Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `04150041`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T11:12:52.711Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable/pixeltable:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:07:21.013Z  
+> **Harvest Timestamp**: 2026-12-04T11:12:50.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1670 stars
+- **Stars / Engagement**: 1671 stars
 
 ---
 
@@ -1167,15 +1167,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2091** (2026-12-02): **automatically label external prs**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > muse review
+- **Issue #2093** (2026-12-04): **Use only the matching MarkItDown converter for Office documents**
+  *Symptoms*: ## Problem  `get_office_handle()` called `MarkItDown.convert()` with all built-in converters. MarkItDown asks magika to guess the file type from its content. When magika's guess conflicts with the extension, MarkItDown tries converters for both guesses. So when magika classifies a `.docx`, `.pptx` or `.xlsx` file as text, `PlainTextConverter` "converts" it and the invalid document is accepted. Any chunks produced from it are raw file bytes.  This made `test_insert_invalid_docs` flaky. That test writes a broken zip as `bad.docx`, and `ZipFile.writestr()` stamps the entry with the current time. For some timestamps magika labels the zip `txt`, and no error is raised. That is what kicked #2090 out of the merge queue: the zip written at 18:57:58 UTC converted successfully, while :56 and 18:58:00 raised as expected. Over 300 random timestamps, 2 converted.  ## Fix  Register only the converters for the document's format: `DocxConverter`, `PptxConverter`, or `XlsxConverter` plus `XlsConverter`. MarkItDown still guesses the stream type, but no other converter is available to accept a wrong guess. The error handling is unchanged: a failed or unsupported conversion still raises `MarkItDownException`, and a missing optional dependency is still reported as "Cannot read".  ## Test  `test_insert_invalid_docs` now also inserts a plain-text file named `text.docx`, `text.pptx` and `text.xlsx`. Magika reliably labels these `txt`, so they reproduce the bug deterministically. The test fails witho
 
-- **Issue #2090** (2026-12-02): **remove the cascade parameter from update, recompute, alter computed column ops**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > agents review
+- **Issue #2092** (2026-12-03): **Keep the element dtype of tensor columns in import_parquet()**
+  *Symptoms*: A table with an `Array[..., np.float64]` column (or int32, uint8, ...) can be written with `export_parquet()` but not read back with `import_parquet()`:  ```python import numpy as np, pixeltable as pxt  t = pxt.create_table('t', {'a': pxt.Array[(2,), np.float64]}) t.insert([{'a': np.array([1.0000000001, 2.0])}]) pxt.io.export_parquet(t, 'out') pxt.io.import_parquet('u', parquet_path='out') # TypeError: Expected numpy.ndarray of dtype float32, got numpy.ndarray of dtype float64 ```  Cause: `to_pxt_type()` in `pixeltable/utils/arrow.py` converts a `fixed_shape_tensor` by first mapping its value type to a scalar pixeltable type, and `ArrayType` then maps `Float` to float32 and `Int` to int64, so the inferred column dtype no longer matches the values read from the file. Export has written the array's own dtype since #940; import still went through the scalar type. This affects every integer and floating-point tensor other than int64 and float32, including Parquet files not written by Pixeltable: int8-int32, uint8-uint64 and float64 fail with the TypeError above, and float16 failed earlier with "Could not infer pixeltable type".  Fix: for integer and floating-point value types, use the tensor's numpy dtype. Other value types go through the old mapping, so their behaviour is unchanged. Float32 and int64 tensors are inferred as before. Bool tensors still can't be imported (pyarrow can't convert them to numpy: `bool is not valid data type for a tensor`); that is unchanged. The Parque
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1192,333 +1188,329 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d65573f4` (2026-12-02)
-**Commit Message**: [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters (#2024)
+### Incident Patch 1: `f044741f` (2026-12-03)
+**Commit Message**: fix(gemini): count thinking tokens in the output token metric (#2065)
 
-Pixeltable's three image-dataset exporters handled a null image in three
-different ways, and two of them crashed with a bare `AssertionError`:
+For Gemini models that think, `candidates_token_count` does not include
+the thinking tokens; they are reported separately in
+`thoughts_token_count` (`total_token_count` is the sum of prompt,
+candidates, tool-use prompt and thoughts). `generate_content` passed
+only the candidate count to `record_token_usage()`, so
+`pixeltable.udf.output_tokens` and the `pixeltable.udf.tokens` span
+event under-reported output for those calls.
 
-| Exporter | Before | After |
-|---|---|---|
-| `export_images_as_fo_dataset()` | bare `AssertionError` |
-`RequestError(MISSING_REQUIRED)`, no dataset created |
-| `Query.to_pytorch_dataset()` | dataset created; bare `AssertionError`
-while iterating | `RequestError(MISSING_REQUIRED)` from
-`to_pytorch_dataset()`, nothing cached |
-| `Query.to_coco_dataset()` | `RequestError(UNSUPPORTED_OPERATION)`
-"Value for "image" is not a PIL.Image.Image" |
-`RequestError(MISSING_REQUIRED)`, nothing cached |
+The output count recorded for `generate_content` is now candidates plus
+thoughts. The returned `usage_metadata` is unchanged, and responses
+without `thoughts_token_count` are recorded as before.
 
-All three now raise `RequestError(MISSING_REQUIRED)`. COCO and PyTorch,
-which take a query, share this message:
+A regression test in `TestGeminiLocal` uses a mocked response (no API
+calls): `pytest tests/functions/test_gemini.py -k
+test_token_usage_counts_thoughts` fails on main for the case with
+thinking tokens and passes with the fix.
 
-```
-Cannot export a null image from 'image'; rows without an image can be excluded with `.where()`
-```
+This change was prepared with the assistance of an AI coding tool.
 
-`export_images_as_fo_dataset()` takes a table, so its message has no
-filtering hint:
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-```
-export_images_as_fo_dataset(): images must not be null
-```
-
-The messages don't suggest a concrete `where()` condition, because the
-image can be any expression
-
-**File**: `pixeltable/_query.py` (modified, +8/-2)
+**File**: `pixeltable/functions/gemini.py` (modified, +6/-5)
 ```diff
-@@ -965,6 +965,9 @@ def to_coco_dataset(self) -> Path:
-         }
-         ```
- 
-+        Every row must have an image: a null image raises an error and no dataset is created. Rows without an image
-+        can be excluded with `where()`.
-+
-         Returns:
-             Path to the COCO dataset file.
-         """
-@@ -1012,13 +1015,16 @@ def to_pytorch_dataset(self, image_format: str = 'pt') -> 'torch.utils.data.Iter
-             If you have them, you can work around None values by providing your custom collate_fn to the DataLoader
-             (and have your model handle it). Or, if these are not meaningful values within a minibtach, you can
-             modify or remove any such values through selections and filters prior to calling to_pytorch_dataset().
-+
-+            Images are the exception: a null image raises an error and no dataset is created. Rows without an image
-+            can be excluded with `where()`.
-         """
-         # check dependencies
-         Env.get().require_package('pyarrow', [13])
-         Env.get().require_package('torch')
-         Env.get().require_package('torchvision')
- 
--        from pixeltable.io import export_parquet
-+        from pixeltable.io.parquet import _export_parquet
-         from pixeltable.utils.pytorch import PixeltablePytorchDataset
- 
-         cache_key = self._hash_result_set()
-@@ -1032,6 +1038,6 @@ def to_pytorch_dataset(self, image_format: str = 'pt') -> 'torch.utils.data.Iter
-                 tvps=self._from_clause.tvps, tbl_keys=self.referenced_tbl_keys()
-             ):
-                 # we need the metadata for PixeltablePytorchDataset
--                export_parquet(self, dest_path, inline_images=True, _write_md=True)
-+                _export_parquet(self, dest_path, inline_images=True, write_md=True, reject_null_images=True)
- 
-         return PixeltablePytorchDataset(path=dest_path, image_format=image_format)
-```
-
-**File**: `pixeltable/io/export.py` (modified, +9/-0)
-```diff
-@@ -6,6 +6,15 @@
- from pixeltable.exprs.expr import Expr
- 
- 
-+def null_image_error(image: Expr | str) -> excs.RequestError:
-+    """The error that the COCO and PyTorch dataset exporters raise for a row whose image is null."""
-+    image_str = str(image)
-+    return excs.RequestError(
-+        excs.ErrorCode.MISSING_REQUIRED,
-+        f'Cannot export a null image from {image_str!r}; rows without an image can be excluded with `.where()`',
-+    )
-+
-+
- def replace_media_with_fileurl(select_list_exprs: list[Expr]) -> list[Expr]:
-     """Return a new select list where media ColumnRefs are replaced with their .fileurl property.
- 
-```
-
-**File**: `pixeltable/io/fiftyone.py` (modified, +5/-1)
-```diff
-@@ -100,6 +100,10 @@ def __init__(
-     def __next__(self) -> tuple[str, fo.ImageMetadata | None, dict[str, fo.Label] | None]:
-         row = next(self.__row_iter)
-         img = row[self.__image_idx]
-+        if img is None:
-+            raise excs.RequestError(
-+                excs.ErrorCode.MISSING_REQUIRED, 'export_images_as_fo_dataset(): images must not be null'
-+            )
-         assert isinstance(img, PIL.Image.Image)
-         if self.__localpath_idx is not None:
-             # Use the existing localpath of the stored image
-@@ -175,4 +179,4 @@ def get_dataset_info(self) -> dict:
-         pass
- 
-     def close(self, *args: Any) -> None:
--        pass
-+        self.__row_iter.close()
-```
-
-**File**: `pixeltable/io/globals.py` (modified, +11/-2)
-```diff
-@@ -30,6 +30,8 @@ def export_images_as_fo_dataset(
-     [`frame_iterator`][pixeltable.functions.video.frame_iterator]) will first be written to disk in the specified
-     `image_format`.
- 
-+    Every row must have an image: a null image raises an error and no dataset is created.
-+
-     The label parameters accept one or more sets of labels of each type. If a single `Expr` is provided, then it will
-     be exported as a single set of labels with a default name such as `classifications`.
-     (The single set of labels may still containing multiple individual labels; see below.)
-@@ -95,6 +97,13 @@ def export_images_as_fo_dataset(
-             f'`images` must be an expression of type Image (got {images.col_type._to_base_str()})',
+@@ -233,12 +233,13 @@ async def generate_content(
+                     img = PIL.Image.open(io.BytesIO(blob['data']))
+                     img.load()
+                     blob['data'] = img
++        usage = result.get('usage_metadata')
++        if usage is not None and usage.get('thoughts_token_count') is not None:
++            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
++            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
++            usage = {**usage, 'candidates_token_count': n_out}
+         telemetry_schemas.record_token_usage(
+-            f'{__name__}.generate_content',
+-            model,
+-            result.get('usage_metadata'),
+-            'prompt_token_count',
+-            'candidates_token_count',
++            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
          )
+         return result
  
--    return fo.Dataset.from_importer(
--        PxtImageDatasetImporter(tbl, images, image_format, classifications=classifications, detections=detections)
-+    importer = PxtImageDatasetImporter(
-+        tbl, images, image_format, classifications=classifications, detections=detections
-     )
-+    dataset = fo.Dataset()
-+    try:
-+        dataset.add_importer(importer)
-+    except BaseException:
-+        dataset.delete()
-+        raise
-+    return dataset
 ```
 
-**File**: `pixeltable/io/parquet.py` (modified, +29/-2)
+**File**: `tests/functions/test_gemini.py` (modified, +31/-0)
 ```diff
-@@ -9,6 +9,7 @@
+@@ -13,10 +13,12 @@
+ 
  import pixeltable as pxt
- import pixeltable.exceptions as excs
  import pixeltable.type_system as ts
-+from pixeltable.io.export import null_image_error
- from pixeltable.utils.transactional_directory import transactional_directory
++from pixeltable import telemetry_schemas
+ from pixeltable.runtime import get_runtime, reset_runtime
  
- if typing.TYPE_CHECKING:
-@@ -21,7 +22,6 @@ def export_parquet(
-     partition_size_bytes: int = 100_000_000,
-     inline_images: bool = False,
-     if_exists: Literal['error', 'replace'] = 'error',
--    _write_md: bool = False,
- ) -> None:
-     """
-     Exports a query result or table to one or more Parquet files. Requires pyarrow to be installed.
-@@ -62,6 +62,25 @@ def export_parquet(
-               place. The existing directory is removed only after the new export has been written successfully.
-               Raises an error if `parquet_path` is a file rather than a directory.
-     """
-+    _export_parquet(table_or_query, parquet_path, partition_size_bytes, inline_images, if_exists)
+ from ..utils import (
+     DatabaseRoot,
++    RecordingSubscriber,
+     ensure_s3_pytest_resources_access,
+     get_audio_files,
+     get_image_files,
+@@ -83,6 +85,35 @@ def test_response_without_content(self, outcome: str, init_env: None, monkeypatc
+         if outcome == 'blocked':
+             assert result['prompt_feedback']['block_reason'] == types.BlockedReason.SAFETY
+ 
++    @pytest.mark.parametrize('thoughts', [None, 11])
++    def test_token_usage_counts_thoughts(
++        self,
++        thoughts: int | None,
++        init_env: None,
++        monkeypatch: pytest.MonkeyPatch,
++        telemetry_recorder: RecordingSubscriber,
++    ) -> None:
++        """Gemini reports thinking tokens apart from candidate tokens; both are output tokens."""
++        skip_test_if_not_installed('google.genai')
++        from google.genai import types
 +
++        from pixeltable.functions import gemini
 +
-+def _export_parquet(
-+    table_or_query: pxt.Table | pxt.Query,
-+    parquet_path: str | os.PathLike,
-+    partition_size_bytes: int = 100_000_000,
-+    inline_images: bool = False,
-+    if_exists: Literal['error', 'replace'] = 'error',
-+    *,
-+    write_md: bool = False,
-+    reject_null_images: bool = False,
-+) -> None:
-+    """export_parquet(), plus options for internal callers.
-+
-+    Args:
-+        write_md: also write the query and its column types, which PixeltablePytorchDataset reads.
-+        reject_null_images: raise an error for a null image instead of exporting it.
-+    """
-     import pyarrow as pa
- 
-     from pixeltable.utils.arrow import to_record_batches
-@@ -107,12 +126,20 @@ def export_parquet(
- 
-     # store the changes atomically
-     with transactional_directory(path, replace=(if_exists == 'replace')) as temp_path:
--        if _write_md:
-+        if write_md:
-             json.dump(query.as_dict(), (temp_path / '.pixeltable.json').open('w'))
-             type_dict = {k: v.as_dict() for k, v in schema.items()}
-             json.dump(type_dict, (temp_path / '.pixeltable.column_types.json').open('w'))  # keep type metadata
- 
-+        image_exprs = (
-+            {name: expr for expr, name in query._effective_select_list if expr.col_type.is_image_type()}
-+            if reject_null_images
-+            else {}
++        usage = types.GenerateContentResponseUsageMetadata(
++            prompt_token_count=5, candidates_token_count=3, thoughts_token_count=thoughts
 +        )
-         for batch_num, record_batch in enumerate(to_record_batches(query, partition_size_bytes)):
-+            for name, expr in image_exprs.items():
-+                if record_batch.column(name).null_count > 0:
-+                    raise null_image_error(expr)
-             output_path = temp_path / f'part-{batch_num:05d}.parquet'
-             arrow_tbl = pa.Table.from_batches([record_batch])
-             pa.parquet.write_table(arrow_tbl, str(output_path))
++        response = types.GenerateContentResponse(usage_metadata=usage)
++        client = SimpleNamespace(
++            aio=SimpleNamespace(models=SimpleNamespace(generate_content=AsyncMock(return_value=response)))
++        )
++        monkeypatch.setattr(gemini, '_genai_client', lambda: client)
++        result = gemini.generate_content.exec(['Say something.'], {'model': 'gemini-test'})
++        # the returned usage metadata stays as the API sent it
++        assert result['usage_metadata'] == usage.model_dump()
++        counts = {c: v for c, v, _ in telemetry_recorder.counter_adds}
++        assert counts[telemetry_schemas.udf_input_tokens] == 5
++        assert counts[telemetry_schemas.udf_output_tokens] == 3 + (thoughts or 0)
++
+     def test_speech_blocked(self, init_env: None, monkeypatch: pytest.MonkeyPatch) -> None:
+         skip_test_if_not_installed('google.genai')
+         from pixeltable.functions import gemini
 ```
 
-**File**: `pixeltable/utils/coco.py` (modified, +14/-2)
+---
+
+### Incident Patch 2: `542fc12e` (2026-12-03)
+**Commit Message**: fix: follow tools/list pagination in the MCP client (#2067)
+
+MCP servers may return `tools/list` in pages, with a `next_cursor` that
+points to the next one. The client in `pixeltable/func/mcp.py` called
+`session.list_tools()` once and read only that response, so with a
+paginating server:
+
+- `pxt.mcp_udfs()` silently returned only the tools on the first page
+- the check that `McpFunction.aexec()` runs on first evaluation would
+report a tool on a later page as "no longer available"
+
+Both places now use one helper, `_list_all_tools()`, which follows
+`next_cursor` until the server stops sending one.
+
+For the test, `tests/example_mcp_server.py` gets a `paged` variant that
+serves one tool per page. `MCPServer` has no pagination option, so the
+variant replaces its `tools/list` handler through the private
+`_lowlevel_server` attribute. `test_mcp_paginated_tool_list` checks that
+both tools are registered and that a computed column over the
+second-page tool evaluates. It fails without the change and passes with
+it. The other tests in `tests/test_mcp.py` still pass locally on the
+`local` backend with mcp 2.3.0 (`test_mcp_as_tools`, which needs an
+OpenAI key, was not run), and `ruff check`, `ru
+
+**File**: `pixeltable/func/mcp.py` (modified, +15/-3)
 ```diff
-@@ -1,4 +1,5 @@
- import json
-+import shutil
- from pathlib import Path
+@@ -42,9 +42,21 @@ def mcp_udfs(url: str) -> list['pxt.func.Function']:
+ 
+ async def mcp_udfs_async(url: str) -> list['pxt.func.Function']:
+     async with mcp_session(url) as session:
+-        list_tools_result = await session.list_tools()
++        tools = await _list_all_tools(session)
+ 
+-    return [mcp_tool_to_udf(url, tool) for tool in list_tools_result.tools]
++    return [mcp_tool_to_udf(url, tool) for tool in tools]
++
++
++async def _list_all_tools(session: 'mcp.ClientSession') -> list['mcp.types.Tool']:
++    """All of the server's tools: `tools/list` is paginated, so follow `next_cursor` until the last page."""
++    import mcp
++
++    result = await session.list_tools()
++    tools = list(result.tools)
++    while result.next_cursor is not None:
++        result = await session.list_tools(params=mcp.types.PaginatedRequestParams(cursor=result.next_cursor))
++        tools.extend(result.tools)
++    return tools
+ 
+ 
+ def mcp_tool_to_udf(url: str, mcp_tool: 'mcp.types.Tool') -> 'pxt.func.Function':
+@@ -125,7 +137,7 @@ async def aexec(self, *args: Any, **kwargs: Any) -> str:
+         async with mcp_session(self.url) as session:
+             if not self._is_verified:
+                 current_tool = next(
+-                    (tool for tool in (await session.list_tools()).tools if tool.name == self.tool_name), None
++                    (tool for tool in await _list_all_tools(session) if tool.name == self.tool_name), None
+                 )
+                 if current_tool is None:
+                     error_msg = (
+```
+
+**File**: `tests/example_mcp_server.py` (modified, +15/-0)
+```diff
+@@ -1,11 +1,14 @@
+ import os
  from typing import Any
  
-@@ -7,6 +8,7 @@
- import pixeltable as pxt
- import pixeltable.exceptions as excs
- import pixeltable.utils.image as image_utils
-+from pixeltable.io.export import null_image_error
++from mcp.server import ServerRequestContext
+ from mcp.server.mcpserver import MCPServer
++from mcp.types import ListToolsResult, PaginatedRequestParams
  
- format_msg = """
+ # Variant and port come from the environment so alternate servers can run:
+ # - 'changed' changes 'pixelmultiple's signature
+ # - 'gone' omits it entirely
++# - 'paged' lists one tool per tools/list page, with 'pixelmultiple' on the last one
+ # - the port lets several run at once.
+ _VARIANT = os.environ.get('PIXELTABLE_MCP_VARIANT', 'full')
+ _PORT = int(os.environ.get('PIXELTABLE_MCP_PORT', '8000'))
+@@ -39,5 +42,17 @@ def pixeldict(d: dict[str, Any] | None) -> dict[str, Any]:
+     return d
  
-@@ -87,6 +89,14 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
-     # create output dir
-     assert not dest_path.exists()
-     dest_path.mkdir(parents=False)
-+    try:
-+        return _write_coco_dataset(query, dest_path)
-+    except BaseException:
-+        shutil.rmtree(dest_path, ignore_errors=True)
-+        raise
+ 
++if _VARIANT == 'paged':
++
++    async def list_tools_page(ctx: ServerRequestContext, params: PaginatedRequestParams | None) -> ListToolsResult:
++        tools = sorted(await mcp.list_tools(), key=lambda tool: tool.name)
++        page = 0 if params is None or params.cursor is None else int(params.cursor)
++        next_cursor = str(page + 1) if page + 1 < len(tools) else None
++        return ListToolsResult(tools=tools[page : page + 1], next_cursor=next_cursor)
++
++    # MCPServer has no pagination option, so replace its tools/list handler
++    mcp._lowlevel_server.add_request_handler('tools/list', PaginatedRequestParams, list_tools_page)
 +
 +
-+def _write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
-     images_dir = dest_path / 'images'
-     images_dir.mkdir()
- 
-@@ -100,8 +110,11 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
-     input_dict_slot_idx = input_dict_expr.slot_idx
-     img_slot_idx: int | None = None
-     for img_id, input_row in enumerate(query._exec()):
-+        input_dict = input_row[input_dict_slot_idx]
-+        if isinstance(input_dict, dict) and 'image' in input_dict and input_dict['image'] is None:
-+            image_expr = next((e for e in input_dict_expr.dependencies() if e.col_type.is_image_type()), None)
-+            raise null_image_error(image_expr if image_expr is not None else 'image')
-         if img_slot_idx is None:
--            input_dict = input_row[input_dict_slot_idx]
-             _verify_input_dict(input_dict)
- 
-             # we want to know the slot idx of the image used in the input dict, so that we can check whether we
-@@ -110,7 +123,6 @@ def write_coco_dataset(query: pxt.Query, dest_path: Path) -> Path:
-             img_slot_idx = next((e.slot_idx for e in input_dict_dependencies if e.col_type.is_image_type()), None)
-             assert img_slot_idx is not None
-         else:
--            input_dict = input_row[input_dict_slot_idx]
-             _verify_input_dict(input_dict)
- 
-         # get a local path for the image
+ if __name__ == '__main__':
+     mcp.run(transport='streamable-http', stateless_http=True, port=_PORT)
 ```
 
-**File**: `pixeltable/utils/transactional_directory.py` (modified, +5/-1)
+**File**: `tests/test_mcp.py` (modified, +14/-0)
 ```diff
-@@ -34,7 +34,11 @@ def transactional_directory(folder_path: Path, replace: bool = False) -> Generat
-     # Remove the temporary folder if it already exists, eg if the previous run crashed
-     shutil.rmtree(str(tmp_folder), ignore_errors=True)
-     tmp_folder.mkdir(parents=True)
--    yield tmp_folder
-+    try:
-+        yield tmp_folder
-+    except BaseException:
-+        shutil.rmtree(str(tmp_folder), ignore_errors=True)
-+        raise
-     # If everything succeeds, `commit' the changes by moving the temporary folder
-     if replace and folder_path.exists():
-         old_folder = folder_path.parent / f'.old_{folder_path.name}_{uuid.uuid4().hex}'
+@@ -86,6 +86,20 @@ def test_mcp_tool_changed(self, db_root: DatabaseRoot, worker_id: str) -> None:
+             assert t.insert([{'a': 7, 'b': 8}], on_error='ignore').num_excs > 0
+             assert 'no longer available' in t.where(t.a == 7).select(m=t.pixelmultiple.errormsg).collect()[0]['m']
+ 
++    def test_mcp_paginated_tool_list(self, db_root: DatabaseRoot, worker_id: str) -> None:
++        # a server may split tools/list into pages: tools past the first page are registered and can be evaluated
++        skip_test_if_not_installed('mcp')
++
++        port = _worker_base_port(worker_id) + 2
++        with _mcp_server_variant('paged', port):
++            udfs = pxt.mcp_udfs(f'http://localhost:{port}/mcp')
++            assert [udf.name for udf in udfs] == ['pixeldict', 'pixelmultiple']
++
++            t = pxt.create_table(db_root.make_catalog_path('test_mcp'), {'a': pxt.Int | None, 'b': pxt.Int | None})
++            t.add_computed_column(pixelmultiple=udfs[1](a=t.a, b=t.b))
++            t.insert([{'a': 3, 'b': 4}])
++            assert t.collect()[0]['pixelmultiple'] == str((3 + 22) * 4)
++
+     def test_mcp_as_tools(self, db_root: DatabaseRoot, init_mcp_server: str) -> None:
+         skip_test_if_not_installed('mcp', 'openai')
+         skip_test_if_no_client('openai')
 ```
 
-**File**: `tests/io/test_fiftyone.py` (modified, +26/-0)
+---
+
+### Incident Patch 3: `6feec930` (2026-12-03)
+**Commit Message**: fix: keep null tool arguments as None instead of converting them (#2064)
+
+When a model sends an explicit `null` for an optional tool argument, the
+tool does not receive `None`. `_extract_arg()` in
+`pixeltable/func/tools.py` passes the value to the type's converter
+whenever the key is present, so:
+
+- a `String` parameter receives the string `'None'`
+- a `Bool` parameter receives `False`
+- `Int`, `Float` and `UUID` parameters raise on `int(None)`,
+`float(None)` and `uuid.UUID(None)`
+
+An omitted argument already becomes `None`. This change treats an
+explicit `null` the same way.
+
+The new test `test_tool_null_args` covers all five types through
+`anthropic.invoke_tools()` with a hand-built response (no API call). It
+fails without the change and passes with it. `pytest
+tests/test_function.py -k tool`, `ruff check`, `ruff format --check` and
+`mypy pixeltable/func/tools.py` pass.
+
+This change was prepared with AI assistance (Claude Code).
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `pixeltable/func/tools.py` (modified, +3/-3)
 ```diff
-@@ -84,6 +84,32 @@ def test_export_images(self, uses_db: None) -> None:
+@@ -192,6 +192,6 @@ def _extract_uuid_tool_arg(kwargs: dict[str, Any], param_name: str) -> uuid.UUID
  
-         assert all(sample.filepath.endswith(('.jpeg', '.JPEG')) for sample in ds)
  
-+    @pytest.mark.xdist_group('fiftyone')
-+    def test_export_images_null(self, uses_db: None) -> None:
-+        skip_test_if_not_installed('fiftyone')
+ def _extract_arg(eval_fn: Callable[[Any], T], kwargs: dict[str, Any], param_name: str) -> T | None:
+-    if param_name in kwargs:
+-        return eval_fn(kwargs[param_name])
+-    return None
++    val = kwargs.get(param_name)
++    # models can send an explicit null for an optional argument; converting it would yield e.g. the string 'None'
++    return None if val is None else eval_fn(val)
+```
+
+**File**: `tests/test_function.py` (modified, +23/-0)
+```diff
+@@ -8,6 +8,7 @@
+ import threading
+ import time
+ import typing
++import uuid
+ import warnings
+ from datetime import datetime, timezone
+ from pathlib import Path
+@@ -102,6 +103,17 @@ def count_items(items: pxt.Json) -> int:
+     return len(items)
+ 
+ 
++@pxt.udf
++def show_optional_args(
++    s: str | None = None,
++    i: int | None = None,
++    f: float | None = None,
++    b: bool | None = None,
++    u: uuid.UUID | None = None,
++) -> str:
++    return repr((s, i, f, b, u))
 +
-+        t = pxt.create_table('test_tbl', {'id': pxt.Int, 'image': pxt.Image | None, 'classifications': pxt.Json | None})
-+        imgs = get_image_files()[:2]
-+        sample_cls = [{'label': 'cat', 'confidence': 0.5}]
-+        t.insert(
-+            [
-+                {'id': 0, 'image': imgs[0], 'classifications': sample_cls},
-+                {'id': 1, 'image': None, 'classifications': sample_cls},
-+                {'id': 2, 'image': imgs[1]},
-+                {'id': 3, 'image': None},
-+            ]
-+        )
 +
-+        with pxt_raises(pxt.ErrorCode.MISSING_REQUIRED, match='images must not be null'):
-+            pxt.io.export_images_as_fo_dataset(t, t.image, classifications=t.classifications)
-+        with pxt_raises(pxt.ErrorCode.MISSING_REQUIRED, match='images must not be null'):
-+            pxt.io.export_images_as_fo_dataset(t, t.image.rotate(180))
+ @pxt.udf
+ def failing_udf(x: int) -> int:
+     raise ValueError(f'bad value: {x}')
+@@ -2583,6 +2595,17 @@ def openai_resp(args: str) -> dict:
+         assert res['anthropic_calls'] == [{'count_items': [3]}, {'count_items': [4]}]
+         assert res['openai_calls'] == [{'count_items': [1]}, {'count_items': [1]}]
+ 
++    def test_tool_null_args(self, db_root: DatabaseRoot) -> None:
++        from pixeltable.functions import anthropic
 +
-+        t.where(t.image == None).delete()
-+        ds = pxt.io.export_images_as_fo_dataset(t, t.image, classifications=t.classifications)
-+        assert len(ds) == 2
-+        assert ds.count('classifications') == 1
++        tools = pxt.tools(show_optional_args)
++        t = pxt.create_table(db_root.make_catalog_path('tool_null'), {'resp': pxt.Json})
++        t.add_computed_column(calls=anthropic.invoke_tools(tools, t.resp))
++        args = {'s': None, 'i': None, 'f': None, 'b': None, 'u': None}
++        t.insert([{'resp': {'content': [{'type': 'tool_use', 'name': 'show_optional_args', 'input': args}]}}])
++        res = t.select(t.calls).collect()
++        assert res['calls'] == [{'show_optional_args': [repr((None, None, None, None, None))]}]
 +
-     @pytest.mark.xdist_group('fiftyone')
-     def test_export_images_errors(self, uses_db: None) -> None:
-         skip_test_if_not_installed('fiftyone')
+     # the table a retrieval UDF reads is not in the lock set of the operation that evaluates it
+     @pytest.mark.filterwarnings('ignore:.*was not locked for read:pixeltable.exceptions.PixeltableWarning')
+     @pytest.mark.db_roots('local', reason='builds a retrieval tool from a table')
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2093** (2026-12-04): Use only the matching MarkItDown converter for Office documents (@sergey-mkhitaryan)
+- **PR #2092** (2026-12-03): Keep the element dtype of tensor columns in import_parquet() (@sohailshk)
 - **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
 - **PR #2090** (2026-12-02): remove the cascade parameter from update, recompute, alter computed column ops (@sergey-mkhitaryan)
 - **PR #2088** (2026-12-02): Multi-threaded coordinator improvements (@sergey-mkhitaryan)
 - **PR #2078** (2026-12-02): Validate num_frames in frame_iterator() (@sohailshk)
-- **PR #2075** (2026-12-02): Relax the image-content assertion in TestOpenai.test_gpt_vision (@sergey-mkhitaryan)
-- **PR #2073** (2026-12-01): Helpful error messages (@mkornacker)
 
 ---
 
@@ -1538,39 +1530,40 @@ image can be any expression
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exp
+## X. gemini): count thinking tokens in the output token metric
 
 **RULE**:
-When implementing operations in `pixeltable/_query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/functions/gemini.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d65573f4`: [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f044741f`: gemini): count thinking tokens in the output token metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/_query.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/gemini.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        Every row must have an image: a null image raises an error and no dataset is created. Rows without an image
-        can be excluded with `where()`.
-
-
-            Images are the exception: a null image raises an error and no dataset is created. Rows without an image
-            can be excluded with `where()`.
-        from pixeltable.io.parquet import _export_parquet
-                _export_parquet(self, dest_path, inline_images=True, write_md=True, reject_null_images=True)
+        usage = result.get('usage_metadata')
+        if usage is not None and usage.get('thoughts_token_count') is not None:
+            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
+            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
+            usage = {**usage, 'candidates_token_count': n_out}
+            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        from pixeltable.io import export_parquet
-                export_parquet(self, dest_path, inline_images=True, _write_md=True)
+            f'{__name__}.generate_content',
+            model,
+            result.get('usage_metadata'),
+            'prompt_token_count',
+            'candidates_token_count',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d65573f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f044741f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

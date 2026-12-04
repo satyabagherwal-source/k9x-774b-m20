@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T09:40:26.825Z",
+  "updated_at": "2026-12-04T11:17:52.847Z",
   "statistics": {
-    "total_nodes": 715,
+    "total_nodes": 717,
     "total_edges": 283,
     "domain_distribution": {
       "D": 416,
       "M": 1,
-      "H": 148,
+      "H": 149,
       "J": 23,
-      "K": 50,
+      "K": 51,
       "L": 12,
       "G": 1,
       "F": 39,
@@ -15959,6 +15959,50 @@
       ],
       "created_at": "2026-12-04T09:40:26.825Z",
       "updated_at": "2026-12-04T09:40:26.825Z"
+    },
+    "DOM-K-46EE1F77": {
+      "id": "DOM-K-46EE1F77",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "NVFP4 Block Scale Exponent Underflow in Deep Expert Projection",
+      "summary": "Missing minimum clamping barrier on the divisor and scale before casting to sub-byte exponent representations. -> Sub-byte quantization scaling logic must establish a non-zero strictly positive lower bound clamped to hardware-representable machine epsilo",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-edge0-edge0-145b-nvfp4/hf-edge0-edge0-145b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:16:54.198Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-edge0-145b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-04T11:17:22.269Z",
+      "updated_at": "2026-12-04T11:17:22.269Z"
+    },
+    "DOM-H-02A895F9": {
+      "id": "DOM-H-02A895F9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Router Dispatch Asynchronous Race in Multi-GPU NVLink Top-k Gating",
+      "summary": "Missing stream synchronization barrier between the communication CUDA stream and the matrix compute CUDA stream. -> Asynchronous inter-accelerator communication buffers must never be accessed by consumer compute kernels without explicit CUDA stream synchro",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-edge0-edge0-145b-nvfp4/hf-edge0-edge0-145b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:16:54.198Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-edge0-145b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-04T11:17:52.847Z",
+      "updated_at": "2026-12-04T11:17:52.847Z"
     }
   },
   "edges": [

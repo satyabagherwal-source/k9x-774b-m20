@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "887ec8ea",
+    "sourceVersion": "04150041",
     "license": "Apache-2.0",
-    "contentHash": "4511482b0be889d424a6c0ca6b48926203b9fdb9872aebec4aa933cbc9ed2a7e",
-    "lastHarvestedAt": "2026-12-03T13:07:22.283Z",
+    "contentHash": "8cc8eb0a510ac17ddbd22b66a22725fbdf8695706ade1f2f0dfd458d0e81645f",
+    "lastHarvestedAt": "2026-12-04T11:12:52.435Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "da19b2f85e908a6e1541304f9c1151f69bafaeb75fb62a28a44159b1305aa74b",
-    "lastHarvestedAt": "2026-11-29T17:23:30.478Z",
+    "contentHash": "397e4587f6c741232e28b3a256a8e52774079cdf39aa5d69ca105b2a82bf38c7",
+    "lastHarvestedAt": "2026-12-04T11:16:50.378Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {

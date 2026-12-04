@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T10:40:12.569Z",
+  "last_updated": "2026-12-04T11:17:56.487Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-Z0LB",
+      "id": "CD-3OU0",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z0LB-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3OU0-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -105407,6 +105407,59 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4D8D04-draft-nuc-193-list-copy-method-aliases.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-X6G6",
+      "directive_title": "count thinking tokens in the output token metric",
+      "source_repo": "pixeltable/pixeltable",
+      "source_commit": "04150041",
+      "staged_file": "11_INBOX/candidate-directives/CD-X6G6-count-thinking-tokens-in-the-output-token-metric.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-3MAU",
+      "directive_title": "Two-Level Hierarchical Scaling Invariant for Sub-Byte Floating Point Quantization",
+      "source_repo": "hf-edge0-edge0-145b-nvfp4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3MAU-two-level-hierarchical-scaling-invariant-for-sub-byte-floating-point-quantizatio.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3MAV",
+      "directive_title": "High-Precision Preservation Invariant for Latent Router Gates",
+      "source_repo": "hf-edge0-edge0-145b-nvfp4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3MAV-high-precision-preservation-invariant-for-latent-router-gates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3NFV",
+      "directive_title": "gemini): count thinking tokens in the output token metric",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3NFV-gemini-count-thinking-tokens-in-the-output-token-metric.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-879428",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-879428-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-04"
     }
   ]

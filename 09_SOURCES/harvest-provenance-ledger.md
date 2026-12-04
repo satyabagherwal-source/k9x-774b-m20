@@ -16052,3 +16052,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-04T10:39:44.435Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `19a665fe` | Multi-dimensional audit evidence | 2026-12-04T10:39:56.349Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bf9b0e2a` | Multi-dimensional audit evidence | 2026-12-04T10:40:03.798Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `04150041` | Multi-dimensional audit evidence | 2026-12-04T11:12:52.435Z |
+| `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-04T11:16:50.378Z |
+| `learn-dom-k-46ee1f77` | `project://hf-edge0-edge0-145b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | 2026-12-04T11:17:22.273Z |
+| `learn-dom-h-02a895f9` | `project://hf-edge0-edge0-145b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | 2026-12-04T11:17:52.851Z |

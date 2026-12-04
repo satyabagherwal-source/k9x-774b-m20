@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T10:40:12.964Z",
-  "total_records": 3305,
+  "last_updated": "2026-12-04T11:17:56.746Z",
+  "total_records": 3309,
   "domains": {
     "A": {
       "total": 32,
@@ -1994,7 +1994,7 @@
       ]
     },
     "H": {
-      "total": 806,
+      "total": 809,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2801,7 +2801,10 @@
         "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ink-q-agy-fast-learnings-core-invariants",
-        "DOM-H-039105B2"
+        "DOM-H-039105B2",
+        "domain_intelligence-technical-construction-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
+        "DOM-H-02A895F9",
+        "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv"
       ]
     },
     "I": {
@@ -3077,7 +3080,7 @@
       ]
     },
     "K": {
-      "total": 242,
+      "total": 243,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3320,7 +3323,8 @@
         "DOM-K-CF41B42B",
         "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian",
         "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-",
-        "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg"
+        "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg",
+        "DOM-K-46EE1F77"
       ]
     },
     "L": {
@@ -9075,8 +9079,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "68ed33d4122145460a8029186f9a2b63ac1308b78e1a82a099d51cb8434f98ff",
-      "created_at": "2026-12-04T08:54:20.681Z"
+      "content_hash": "9fa8cf3cbe393c6f799e0325379ba2a157bcb701469e7c2bfa710365f5f89790",
+      "created_at": "2026-12-04T11:17:56.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -23214,8 +23218,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "0b88271293d21046c699e864617e9371b391b1576d73182be677b558f3e65a6a",
-      "created_at": "2026-12-03T13:07:22.753Z"
+      "content_hash": "2847a6a8ac952e3fe09ae2ebbfb5bc65a4c303d0585a91be3257a89f7277c1c1",
+      "created_at": "2026-12-04T11:12:52.943Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23223,8 +23227,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "c0d76e2de02334df2d5de84390ee4eb33a3ac34ebffb4d2f5be1effec748fa08",
-      "created_at": "2026-12-02T16:25:49.869Z"
+      "content_hash": "78535d670221683766754dfc5a933214c1c84ad25002f617c43a69e8ead2fc10",
+      "created_at": "2026-12-04T11:17:54.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -56908,6 +56912,92 @@
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
       "content_hash": "7ed749e9c1a172b228303bc4f3518fb90add09741a91347a926ea70b283e3718",
       "created_at": "2026-12-04T09:40:27.918Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-edge0-edge0-145b-nvfp4-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-edge0-145b-nvfp4-technical-construction-intelligence-edge0-edge0-145b-n.md",
+      "repository": "Edge0/Edge0-145B-NVFP4",
+      "content_hash": "bd4e60b2cd1f48ecbaaaae8589c346fc0247f80a5c5326ea2ba9c14039b9f92c",
+      "created_at": "2026-12-04T11:16:50.869Z"
+    },
+    "DOM-K-46EE1F77": {
+      "record_id": "DOM-K-46EE1F77",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "NVFP4 Block Scale Exponent Underflow in Deep Expert Projection",
+      "content": "Sub-byte quantization scaling logic must establish a non-zero strictly positive lower bound clamped to hardware-representable machine epsilon.",
+      "content_hash": "57de9b4c829093b34121c93cc0e90a725c81d5b4351d3b9d3319b7dab0ad4401",
+      "summary": "Missing minimum clamping barrier on the divisor and scale before casting to sub-byte exponent representations. -> Sub-byte quantization scaling logic must establish a non-zero strictly positive lower bound clamped to hardware-representable machine epsilo",
+      "provenance": {
+        "source_uri": "project://hf-edge0-edge0-145b-nvfp4/hf-edge0-edge0-145b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:16:54.198Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-edge0-145b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Production fix addressing underflow clamp boundaries in GEMM pre-processing."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:17:22.235Z"
+    },
+    "DOM-H-02A895F9": {
+      "record_id": "DOM-H-02A895F9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Router Dispatch Asynchronous Race in Multi-GPU NVLink Top-k Gating",
+      "content": "Asynchronous inter-accelerator communication buffers must never be accessed by consumer compute kernels without explicit CUDA stream synchronization events.",
+      "content_hash": "1308e9d1ed919d78921d089490e2c9b25883caf551d01f658ede6b5df259f431",
+      "summary": "Missing stream synchronization barrier between the communication CUDA stream and the matrix compute CUDA stream. -> Asynchronous inter-accelerator communication buffers must never be accessed by consumer compute kernels without explicit CUDA stream synchro",
+      "provenance": {
+        "source_uri": "project://hf-edge0-edge0-145b-nvfp4/hf-edge0-edge0-145b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:16:54.198Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-edge0-145b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Deadlock and buffer corruption patches in distributed MoE execution handlers."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:17:52.809Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-edge0-145b-nvfp4-learnings-technical-construction-intelligence-hf-edge0.md",
+      "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
+      "content_hash": "3f58f8fc8c65af9300e75b2aef0417f2b0faa6b7f475efa3a491da8eca1eb380",
+      "created_at": "2026-12-04T11:17:53.724Z"
     }
   }
 }

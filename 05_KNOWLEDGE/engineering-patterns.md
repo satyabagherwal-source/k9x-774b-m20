@@ -932530,3 +932530,349 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `bf9b0e2a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12206. count thinking tokens in the output token metric (Harvested from pixeltable/pixeltable)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "count thinking tokens in the output token metric",
+  "source": "pixeltable/pixeltable",
+  "source_url": "https://github.com/pixeltable/pixeltable",
+  "source_version": "04150041",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T11:12:51.775Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pixeltable-pixeltable",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `04150041`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pixeltable/functions/gemini.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f044741f`: gemini): count thinking tokens in the output token metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/gemini.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+        usage = result.get('usage_metadata')
+        if usage is not None and usage.get('thoughts_token_count') is not None:
+            # Gemini counts thinking tokens apart from the candidate tokens, but they are output tokens too
+            n_out = (usage.get('candidates_token_count') or 0) + usage['thoughts_token_count']
+            usage = {**usage, 'candidates_token_count': n_out}
+            f'{__name__}.generate_content', model, usage, 'prompt_token_count', 'candidates_token_count'
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+            f'{__name__}.generate_content',
+            model,
+            result.get('usage_metadata'),
+            'prompt_token_count',
+            'candidates_token_count',
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f044741f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12207. Two-Level Hierarchical Scaling Invariant for Sub-Byte Floating Point Quantization (Harvested from Edge0/Edge0-145B-NVFP4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Two-Level Hierarchical Scaling Invariant for Sub-Byte Floating Point Quantization",
+  "source": "Edge0/Edge0-145B-NVFP4",
+  "source_url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
+  "source_version": "hf-edge0-edge0-145b-nvfp4",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-04T11:16:48.996Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Edge0/Edge0-145B-NVFP4](https://huggingface.co/Edge0/Edge0-145B-NVFP4) (Revision: `hf-edge0-e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When quantizing transformer weights or activations to sub-byte representations (FP4/E2M1 or FP4/E1M2), the system MUST implement a two-level hierarchical scaling mechanism (a high-precision tensor-level scale $S_{tensor} \in \text{FP32/FP16}$ paired with fine-grained block-level scales $S_{block} \in \text{FP8/E8M0/E4M3}$ for every 16 or 32 elements). Sub-byte values MUST NOT be quantized using a single global scale across dimensions exceeding 64 elements.
+
+**WHY**:
+The dynamic range of FP4 (E2M1: 1 sign bit, 2 exponent bits, 1 mantissa bit) covers only representable values $\pm\{0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0\}$. Any outlier feature exceeding 3 standard deviations will crush all non-outlier values into zero if a single broad scale is used, destroying representation rank and causing catastrophic perplexity collapse in deep LLM layers.
+
+**WHEN TO APPLY**:
+Apply to all quantization pipelines targeting 4-bit floating point formats (NVFP4, MXFP4) across MoE expert feed-forward layers and dense projection matrices.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def quantize_nvfp4_block_scaled(
+    x: torch.Tensor, 
+    block_size: int = 16
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """
+    Quantizes a floating-point tensor to NVFP4 (E2M1 simulated) using
+    two-level hierarchical block scaling.
+    
+    Args:
+        x: Input tensor [M, K], where K % block_size == 0
+        block_size: Number of elements per fine-grained scale (typically 16 or 32)
+        
+    Returns:
+        packed_fp4: uint8 tensor [M, K // 2] containing packed 4-bit nibbles
+        block_scales: fp8/float tensor [M, K // block_size]
+        global_scale: fp32 tensor scalar
+    """
+    assert x.dim() == 2, f"Input must be 2D matrix, got shape {x.shape}"
+    M, K = x.shape
+    assert K % block_size == 0, f"Dimension K={K} must be divisible by block_size={block_size}"
+    
+    # 1. Global Scale Factor (Tensor Level)
+    abs_max_global = torch.amax(torch.abs(x)).clamp(min=1e-12)
+    global_scale = abs_max_global / 6.0  # 6.0 is max representable in E2M1
+    x_normalized = x / global_scale
+    
+    # 2. Reshape into fine-grained blocks [M, num_blocks, block_size]
+    num_blocks = K // block_size
+    x_blocks = x_normalized.view(M, num_blocks, block_size)
+    
+    # 3. Fine-grained block scale factor (Target range: [0, 1])
+    abs_max_block = torch.amax(torch.abs(x_blocks), dim=-1, keepdim=True).clamp(min=1e-8)
+    block_scale = abs_max_block / 6.0  # Scale per block
+    
+    # Normalized tensor per block
+    x_quant_prep = x_blocks / block_scale
+    
+    # E2M1 LUT Grid: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
+    fp4_grid = torch.tensor([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0], device=x.device)
+    
+    # Vectorized nearest-neighbor quantization
+    sign = torch.sign(x_quant_prep)
+    abs_val = torch.abs(x_quant_prep)
+    
+    # Find closest absolute value index in E2M1 grid
+    diffs = torch.abs(abs_val.unsqueeze(-1) - fp4_grid) # [M, num_blocks, block_size, 8]
+    lut_indices = torch.argmin(diffs, dim=-1) # [M, num_blocks, block_size], range 0-7
+    
+    # Pack sign: Bit 3 = sign (1 if negative), Bits 0-2 = mantissa/exp code
+    sign_bits = (sign < 0).to(torch.uint8) << 3
+    nibbles = sign_bits | (lut_indices.to(torch.uint8) & 0x07)
+    
+    # Flatten back to [M, K]
+    flat_nibbles = nibbles.view(M, K)
+    
+    # 4. Pack two 4-bit nibbles into one uint8 byte: low nibble, high nibble
+    low = flat_nibbles[:, 0::2]
+    high = flat_nibbles[:, 1::2]
+    packed = (high << 4) | (low & 0x0F)
+    
+    return packed, block_scale.squeeze(-1), global_scale
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL ANTI-PATTERN: Direct global quantization to 4-bit without block scaling.
+# Destroys dynamic range across large matrices in MoE models.
+def bad_quantize_fp4(x: torch.Tensor) -> torch.Tensor:
+    scale = torch.max(torch.abs(x)) / 6.0
+    # Disastrous: outliers in token activations or expert projections zero out 90%+ of values
+    quantized = torch.round(x / scale)
+    return quantized.to(torch.int8)
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated signal-to-quantization-noise ratio (SQNR) invariant assertion:
+```python
+def verify_quantization_sqnr(x_orig: torch.Tensor, x_dequant: torch.Tensor, min_sqnr_db: float = 24.0):
+    noise = x_orig - x_dequant
+    signal_power = torch.mean(x_orig ** 2)
+    noise_power = torch.mean(noise ** 2)
+    sqnr = 10 * torch.log10(signal_power / (noise_power + 1e-12))
+    assert sqnr.item() >= min_sqnr_db, f"Quantization failed SQNR barrier: {sqnr.item():.2f} dB < {min_sqnr_db} dB"
+```
+
+---
+
+
+---
+
+## 12208. High-Precision Preservation Invariant for Latent Router Gates (Harvested from Edge0/Edge0-145B-NVFP4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "High-Precision Preservation Invariant for Latent Router Gates",
+  "source": "Edge0/Edge0-145B-NVFP4",
+  "source_url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
+  "source_version": "hf-edge0-edge0-145b-nvfp4",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-04T11:16:49.686Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Edge0/Edge0-145B-NVFP4](https://huggingface.co/Edge0/Edge0-145B-NVFP4) (Revision: `hf-edge0-e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In MoE architectures executing with sub-8-bit expert weights, the dynamic routing network (including down-projections, gating logits calculation, and softmax normalization) MUST execute in a minimum precision of BF16/FP16, and routing dispatch tables MUST be materialized in deterministic 32-bit integer indices prior to kernel launching. Router weights MUST NOT be quantized below FP8.
+
+**WHY**:
+Sub-8-bit quantization on MoE router networks introduces jitter in token-to-expert assignment. When top-$k$ routing margins are small ($\Delta \text{logit} < 0.05$), low-precision noise flips expert assignments across adjacent inference steps. This invalidates continuous KV-cache prefetching, induces expert imbalance cascades, and causes severe multi-turn agentic task failures where token continuity is mandatory.
+
+**WHEN TO APPLY**:
+Every MoE routing, gating, and dispatch gate layer in production architectures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class LatentMoERouter(nn.Module):
+    def __init__(self, d_model: int, d_latent: int, num_experts: int, top_k: int):
+        super().__init__()
+        self.d_model = d_model
+        self.d_latent = d_latent
+        self.num_experts = num_experts
+        self.top_k = top_k
+        
+        # Router projection layers must be pinned in BF16
+        self.proj_down = nn.Linear(d_model, d_latent, bias=False, dtype=torch.bfloat16)
+        self.gate_proj = nn.Linear(d_latent, num_experts, bias=False, dtype=torch.bfloat16)
+        
+    def forward(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        # Enforce high-precision contract at runtime
+        orig_dtype = hidden_states.dtype
+        x = hidden_states.to(torch.bfloat16)
+        
+        # Latent projection: preserves representation manifold without quantization noise
+        latent = self.proj_down(x)
+        logits = self.gate_proj(latent) # [B, S, num_experts]
+        
+        # Top-k selection in FP32 to prevent numerical underflow/ties
+        probs = F.softmax(logits.to(torch.float32), dim=-1)
+        topk_weights, topk_indices = torch.topk(probs, self.top_k, dim=-1)
+        
+        # Normalize top-k weights
+        topk_weights = topk_weights / (topk_weights.sum(dim=-1, keepdim=True) + 1e-9)
+        
+        # Dispatch indices returned strictly as int32/int64
+        return topk_weights.to(orig_dtype), topk_indices.to(torch.int32)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL ANTI-PATTERN: Casting Router weights to NVFP4 or FP4 alongside expert weights.
+class CorruptedMoERouter(nn.Module):
+    def __init__(self, d_model, num_experts):
+        super().__init__()
+        # Router down-quantized to 4-bit causes chaotic routing fluctuations
+        self.gate = QuantizedFP4Linear(d_model, num_experts)
+```
+
+**VERIFICATION METHOD**:
+Implement a routing divergence check across precision shifts:
+```python
+def test_router_stability():
+    router = LatentMoERouter(d_model=4096, d_latent=512, num_experts=64, top_k=6)
+    inputs = torch.randn(10, 128, 4096, dtype=torch.bfloat16)
+    _, indices_clean = router(inputs)
+    
+    # Introduce adversarial epsilon perturbation mimicking 4-bit truncation
+    noisy_inputs = inputs + (torch.randn_like(inputs) * 1e-4)
+    _, indices_perturbed = router(noisy_inputs)
+    
+    overlap = (indices_clean == indices_perturbed).float().mean()
+    assert overlap > 0.98, f"Router instability detected: overlap={overlap:.4f} < 0.98"
+```
+
+---

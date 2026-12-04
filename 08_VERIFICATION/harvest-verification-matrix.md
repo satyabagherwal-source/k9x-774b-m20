@@ -16019,3 +16019,7 @@
 | `CYCLE-20261204-QKA5` | `2026-12-04T10:39:44.429Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`31272d7e...`) |
 | `CYCLE-20261204-QTH3` | `2026-12-04T10:39:56.343Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12204` | Yes (`5489a424...`) |
 | `CYCLE-20261204-QZ80` | `2026-12-04T10:40:03.792Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12205` | Yes (`259c71b4...`) |
+| `CYCLE-20261204-X68D` | `2026-12-04T11:12:52.429Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12206` | Yes (`8cc8eb0a...`) |
+| `CYCLE-20261204-29TX` | `2026-12-04T11:16:50.373Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12207, Rule 12208` | Yes (`397e4587...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:17:22.273Z` | `hf-edge0-edge0-145b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-46EE1F77` [Domain K] | Yes (`57de9b4c...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:17:52.851Z` | `hf-edge0-edge0-145b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-02A895F9` [Domain H] | Yes (`1308e9d1...`) |

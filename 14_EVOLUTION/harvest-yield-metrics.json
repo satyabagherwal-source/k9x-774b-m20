@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T10:40:03.807Z",
-  "total_cycles_completed": 15182,
-  "total_learnings_persisted": 15182,
-  "total_rules_promoted": 13228,
+  "last_updated": "2026-12-04T11:16:50.384Z",
+  "total_cycles_completed": 15184,
+  "total_learnings_persisted": 15184,
+  "total_rules_promoted": 13231,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:26:01.795Z",
-      "repository": "pubkey/rxdb",
-      "learningId": "learn-github-pubkey-rxdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:26:03.273Z",
-      "repository": "nginx/kubernetes-ingress",
-      "learningId": "learn-github-nginx-kubernetes-ingress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:26:05.612Z",
       "repository": "tailscale/tailscale",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T11:12:52.440Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T11:16:50.384Z",
+      "repository": "Edge0/Edge0-145B-NVFP4",
+      "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]
