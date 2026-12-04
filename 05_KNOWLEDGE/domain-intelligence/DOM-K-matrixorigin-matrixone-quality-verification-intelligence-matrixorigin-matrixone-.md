@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "6f47e854",
+  "source_version": "74fc1a7d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T11:24:16.777Z",
+  "timestamp": "2026-12-04T07:50:12.051Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `6f47e854`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T11:24:16.777Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `74fc1a7d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T07:50:12.051Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:24:14.564Z  
+> **Harvest Timestamp**: 2026-12-04T07:50:10.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2367,11 +2367,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33764** (2026-12-03): **Improve exact VARCHAR membership lookups for filtered IVF Top-K**
-  *Symptoms*: ## What type of PR is this?  - [x] Improvement  ## Which issue(s) this PR fixes:  Refs #33720 (partial performance improvement; keep the issue open). Preserves the eligibility and ranking behavior from #33597 and #33610.  ## What this PR does / why we need it:  Ordinary filtered IVF Top-K can build an exact set of many VARCHAR primary keys before ranking. A sort, run merge, or binary search used to fetch and decode the complete key even when its first bytes already decide the comparison. This speeds up the existing set; it does **not** replace PRE with POST or change the set of qualifying rows.  For bytewise VARCHAR only, use the upper 32 bits of each existing 64-bit row address for a big-endian, zero-padded four-byte prefix when all chunk addresses fit in the lower 32 bits. Unequal prefixes determine byte order; equal prefixes still compare the full bytes, also distinguishing a short key from its zero extension. Sparse or oversized chunk directories retain the original representation. CHAR padding, native Unicode collation, and float row identity retain their original comparator. No additional per-key storage, new cache, on-disk format, or planner change.  ### Verification  - Same tests on baseline and candidate, full `pkg/common/docfilter`, candidate `-race` and `go vet`. Tests exercise mixed short chunks, duplicate keys, NUL and empty strings, non-ASCII raw bytes, long identical prefixes, CHAR padding, Unicode-equivalent probes, and existing signed-zero/NaN identity tests.
+- **Issue #33825** (2026-12-04): **ci: remove function registry preflight check**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33820.  ## What this PR does / why we need it:  The cross-branch function registry check in CI preflight blocks unrelated PRs when the active branches already contain conflicting function IDs. Remove this check from the trusted preflight workflow and remove its unused scope-planning output. PR validation, CI scope selection, and the existing required test jobs remain in place.  The registry checker remains available for manual diagnosis. Disabling its CI gate does not resolve the existing ID collision or check for new release and peer identity conflicts; #33820 remains open for that issue.  Because `pull_request_target` runs the workflow from the default branch, this PR itself runs the old check. [Its preflight failed on the existing ID 642 collision](https://github.com/matrixorigin/matrixone/actions/runs/47268019843/job/144823393701). The new behavior takes effect only after the workflow change is merged; the required CI gate therefore needs coordinated handling for this bootstrap, or the existing collision must be resolved first.  Validation:  - `node --test .github/ci/*.test.cjs` (91 passed) - `python3 -m unittest discover -s optools/images -p test_ci_builder_seed_contract.py -v` (5 passed) - Workflow YAML parsed; `gofmt -d` and `git diff --check` were clean. 
 
-- **Issue #33763** (2026-12-03): **[CI policy probe] temporary verification — do not merge**
-  *Symptoms*: ## Which issue(s) this PR fixes:  No issue; temporary CI policy verification.  ## What this PR does / why we need it:  Exercise Mergify-triggered workflow startup. This draft is intentionally invalid and must not be merged. 
+- **Issue #33824** (2026-12-04): **test: reduce S3 file service tree fixture I/O**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33429  ## What this PR does / why we need it:  The shared FileService tree test creates 32 objects despite testing directory hierarchy, sorting, empty and non-empty entries and deletion rather than object count. Reduce the fixture to two files in each directory. All existing hierarchy, ordering and deletion assertions are retained, while eliminating 24 writes and their fixture cleanup from the CS S3 smoke path.  This reduces load; it does not change the separate object-storage basic subtest's timeout or prove that an external S3 outage cannot time out.  Validation: - `TestS3FSFromSpecs/test/tree` on the disk-backed S3FS fixture, normal and race: pass. - Incremental golangci-lint for pkg/fileservice: pass; gofmt and diff checks pass. - Real RUH S3 before/after execution and CI remain to be verified. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2388,8 +2388,1115 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `36b63db6` (2026-12-03)
-**Commit Message**: ci: bound SCA package builds and reduce PR cache pressure (#33690)
+### Incident Patch 1: `60baa261` (2026-12-03)
+**Commit Message**: fix(sql): preserve released 4.2 function identities on main (#33711)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [x] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Fixes #33700
+
+## What this PR does / why we need it:
+
+The catalog persists a function's numeric ID, overload position and
+bound operands. Recent main reused released slots. Restoring the right
+name alone can still dispatch a three-argument conversion with two
+arguments, or accept the same input and store a different ENUM value.
+
+- Restore the released 562–568 identities and ENUM overloads 305/1,
+306/1 and 307/1. Respect 4.2-dev allocations 637–641 and move the
+conflicting main registrations to 642–651, covering the UUID functions,
+percentile aggregates and internal predicates.
+- Resolve historical calls in the existing copy-on-write catalog path
+shared by defaults, generated columns, ON UPDATE and CHECK. For each
+untagged 4.2 ENUM conversion (display, text assignment and numeric
+assignment), make the implicit domain encoding explicit and dispatch the
+released overload. This preserves base-zero text ordinals and the
+release's IGNORE-
+
+**File**: `.github/ci/change-scope.cjs` (modified, +14/-5)
+```diff
+@@ -34,33 +34,41 @@ function category(path) {
+ }
+ 
+ const fileListLimit = 3000;
++const fullPlan = () => ({ scope: 'full', sdk_required: true, registry_required: true });
++function registryInput(path) {
++  return (/^pkg\/sql\/plan\/function\/[^/]+\.go$/.test(path) && !path.endsWith('_test.go')) ||
++    path.startsWith('optools/check-function-registry/') ||
++    ['.github/ci/change-scope.cjs', '.github/workflows/entrypoint.yaml'].includes(path);
++}
+ 
+ function classify(files, expectedCount, forceFull = false) {
+   if (forceFull || !Array.isArray(files) || files.length === 0 ||
+-      files.length !== expectedCount || files.length >= fileListLimit) return { scope: 'full', sdk_required: true };
++      files.length !== expectedCount || files.length >= fileListLimit) return fullPlan();
+   const kinds = new Set();
+   const names = new Set();
+   let sdkRequired = false;
++  let registryRequired = false;
+   for (const file of files) {
+     if (!file || !['added', 'modified', 'removed', 'renamed'].includes(file.status) ||
+-        !validPath(file.filename) || names.has(file.filename)) return { scope: 'full', sdk_required: true };
++        !validPath(file.filename) || names.has(file.filename)) return fullPlan();
+     names.add(file.filename);
+     const paths = [file.filename];
+     // Both kernel scope and SDK impact follow both sides of a rename.
+     if (file.status === 'renamed') {
+-      if (!validPath(file.previous_filename)) return { scope: 'full', sdk_required: true };
++      if (!validPath(file.previous_filename)) return fullPlan();
+       paths.push(file.previous_filename);
+     }
+     for (const path of paths) {
+       const kind = category(path);
+       kinds.add(kind);
+       sdkRequired ||= kind === 'sdk' || sdkControlPaths.includes(path);
++      registryRequired ||= registryInput(path);
+     }
+   }
+   kinds.delete('docs');
+   const scope = kinds.size === 0 ? 'docs' :
+     kinds.size === 1 ? [...kinds][0] : 'full';
+-  return { scope, sdk_required: sdkRequired };
++  return { scope, sdk_required: sdkRequired, registry_required: registryRequired };
+ }
+ 
+ function rateLimit(error) {
+@@ -108,7 +116,7 @@ async function resolveScope({ github, context, forceFull, sleep = require('node:
+   }
+   const before = await readRevision();
+   if (!sameRevision(before)) throw new Error('PR revision changed; use the newer CI run');
+-  let plan = { scope: 'full', sdk_required: true };
++  let plan = fullPlan();
+   if (!forceFull && before.changed_files > 0 && before.changed_files < fileListLimit) {
+     try {
+       const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
+@@ -127,6 +135,7 @@ async function resolveScope({ github, context, forceFull, sleep = require('node:
+   return baseRef === 'main' ? plan : {
+     scope: plan.scope === 'sdk' ? 'full' : plan.scope,
+     sdk_required: false,
++    registry_required: baseRef === '4.2-dev' && plan.registry_required,
+   };
+ }
+ 
+```
+
+**File**: `.github/ci/change-scope.test.cjs` (modified, +56/-36)
+```diff
+@@ -63,17 +63,17 @@ test('only narrow kernel test, documentation and SDK paths receive exemptions',
+ 
+ test('renames consider the old path, including production-to-doc and production-to-test', () => {
+   for (const filename of ['docs/a.md', 'pkg/README.md', 'BUILD.rst', 'pkg/a_test.go']) {
+-    assert.deepEqual(classify([{ filename, previous_filename: 'pkg/a.go', status: 'renamed' }], 1), { scope: 'full', sdk_required: false });
++    assert.deepEqual(classify([{ filename, previous_filename: 'pkg/a.go', status: 'renamed' }], 1), { scope: 'full', sdk_required: false, registry_required: false });
+   }
+-  assert.deepEqual(classify([{ filename: 'pkg/b_test.go', previous_filename: 'pkg/a_test.go', status: 'renamed' }], 1), { scope: 'ut', sdk_required: false });
+-  assert.deepEqual(classify([{ filename: 'pkg/a_test.go', status: 'removed' }], 1), { scope: 'ut', sdk_required: false });
+-  assert.deepEqual(classify([{ filename: 'pkg/README.md', previous_filename: 'BUILD.rst', status: 'renamed' }], 1), { scope: 'docs', sdk_required: false });
++  assert.deepEqual(classify([{ filename: 'pkg/b_test.go', previous_filename: 'pkg/a_test.go', status: 'renamed' }], 1), { scope: 'ut', sdk_required: false, registry_required: false });
++  assert.deepEqual(classify([{ filename: 'pkg/a_test.go', status: 'removed' }], 1), { scope: 'ut', sdk_required: false, registry_required: false });
++  assert.deepEqual(classify([{ filename: 'pkg/README.md', previous_filename: 'BUILD.rst', status: 'renamed' }], 1), { scope: 'docs', sdk_required: false, registry_required: false });
+   for (const [filename, previous_filename] of [
+     ['pkg/README.md', 'pkg/testdata/input.md'],
+     ['pkg/fixtures/input.rst', 'BUILD.rst'],
+-  ]) assert.deepEqual(classify([{ filename, previous_filename, status: 'renamed' }], 1), { scope: 'full', sdk_required: false });
++  ]) assert.deepEqual(classify([{ filename, previous_filename, status: 'renamed' }], 1), { scope: 'full', sdk_required: false, registry_required: false });
+   for (const status of ['added', 'removed']) {
+-    assert.deepEqual(classify([{ filename: 'pkg/README.md', status }], 1), { scope: 'docs', sdk_required: false });
++    assert.deepEqual(classify([{ filename: 'pkg/README.md', status }], 1), { scope: 'docs', sdk_required: false, registry_required: false });
+   }
+ });
+ 
+@@ -84,8 +84,8 @@ test('empty, capped, incomplete, duplicate and malformed lists fail closed', ()
+     [[{ ...file, status: 'renamed' }], 1], [[{ ...file, status: 'unknown' }], 1],
+     [[null], 1], [[modified(null)], 1],
+     [Array.from({ length: 3000 }, (_, i) => modified(`pkg/a${i}_test.go`)), 3000],
+-  ]) assert.deepEqual(classify(files, count), { scope: 'full', sdk_required: true });
+-  assert.deepEqual(classify([file], 1, true), { scope: 'full', sdk_required: true });
++  ]) assert.deepEqual(classify(files, count), { scope: 'full', sdk_required: true, registry_required: true });
++  assert.deepEqual(classify([file], 1, true), { scope: 'full', sdk_required: true, registry_required: true });
+ });
+ 
+ function client({ files = [modified('pkg/a_test.go')], revisions, error = false, baseRef = 'main' } = {}) {
+@@ -107,8 +107,8 @@ function client({ files = [modified('pkg/a_test.go')], revisions, error = false,
+ }
+ 
+ test('API failure falls back to full and both sides of pagination check the revision', async () => {
+-  assert.deepEqual(await resolveScope(client()), { scope: 'ut', sdk_required: false });
+-  assert.deepEqual(await resolveScope(client({ error: true })), { scope: 'full', sdk_required: true });
++  assert.deepEqual(await resolveScope(client()), { scope: 'ut', sdk_required: false, registry_required: false });
++  assert.deepEqual(await resolveScope(client({ error: true })), { scope: 'full', sdk_required: true, registry_required: true });
+   const { pr } = client();
+   const movedHead = { ...pr, head: { sha: 'new' } };
+   const movedBase = { ...pr, base: { ...pr.base, sha: 'new' } };
+@@ -140,7 +140,7 @@ test('scope planning recovers a confirmed throttle and still checks the live rev
+     };
+     const result = resolveScope({ ...fixture, sleep: async ms => waits.push(ms) });
+     if (stale) await assert.rejects(result, /revision changed while classifying/);
+-    else assert.deepEqual(await result, { scope: 'ut', sdk_required: false });
++    else assert.deepEqual(await result, { scope: 'ut', sdk_required: false, registry_required: false });
+     assert.deepEqual(waits, [60_000]);
+     assert.equal(reads, 3);
+   }
+@@ -175,7 +175,7 @@ test('a new explicit rate-limit hint can shorten the retry delay', async () => {
+     return get(...args);
+   };
+   assert.deepEqual(await resolveScope({ ...fixture, sleep: async ms => waits.push(ms) }),
+-    { scope: 'ut', sdk_required: false });
++    { scope: 'ut', sdk_required: false, registry_required: false });
+   assert.deepEqual(waits, [60_000, 5_000]);
+ });
+ 
+@@ -195,7 +195,7 @@ test('limited file pagination keeps full CI and still verifies the live revision
+       throw Object.assign(new Error
+```
+
+**File**: `.github/workflows/entrypoint.yaml` (modified, +17/-1)
+```diff
+@@ -56,7 +56,9 @@ jobs:
+           repository: ${{ github.repository }}
+           ref: ${{ github.workflow_sha }}
+           persist-credentials: false
+-          sparse-checkout: .github/ci
++          sparse-checkout: |
++            .github/ci
++            optools/check-function-registry
+       - uses: actions/github-script@v7
+         id: scope
+         if: ${{ steps.check_pr_valid.outputs.pull_valid == 'true' && github.base_ref != '3.0-dev' }}
+@@ -68,6 +70,7 @@ jobs:
+             const plan = await resolveScope({ github, context, forceFull: process.env.FORCE_FULL === 'true' });
+             core.setOutput('scope', plan.scope);
+             core.setOutput('sdk_required', String(plan.sdk_required));
++            core.setOutput('registry_required', String(plan.registry_required));
+             await core.summary.addHeading('CI change scope').addRaw(`Selected: ${plan.scope}; SDK required: ${plan.sdk_required}`).write();
+       - id: plan
+         name: Assign both BVT groups
+@@ -89,6 +92,19 @@ jobs:
+             echo "- Generation: ${generation}"
+           } >> "$GITHUB_STEP_SUMMARY"
+ 
++      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
++        if: steps.scope.outputs.registry_required == 'true'
++        with:
++          go-version-file: go.mod
++          cache: false
++      - name: Check released and peer function identities
++        if: steps.scope.outputs.registry_required == 'true'
++        env:
++          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
++          BASE_SHA: ${{ github.event.pull_request.base.sha }}
++          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
++        run: bash optools/check-function-registry/ci.sh "$BASE_BRANCH" "$BASE_SHA" "$HEAD_SHA"
++
+   docs-check:
+     name: Documentation whitespace check
+     needs: preflight
+```
+
+**File**: `optools/check-function-registry/ci.sh` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++#!/usr/bin/env bash
++# Run in the trusted workflow checkout. The compared revisions are read as data.
++set -euo pipefail
++
++base_branch=${1:?expected target branch}
++base=${2:?expected target commit}
++head=${3:?expected candidate commit}
++# Immutable snapshots from the original cross-branch inventory. A new change
++# on either side must not be grandfathered as a pre-existing difference.
++release_base=6c05e42f9f660a207077b050b8ec285ccf3f8103 # v4.2.9
++case "$base_branch" in
++  main) peer=4.2-dev; peer_base=91c07b2f4d2a744fb42d96d42e8d3df4e0c6404c ;;
++  4.2-dev) peer=main; peer_base=a5221e4b2a5c73c4591a72693f84282344b448ff ;;
++  *) echo "Unsupported registry branch: $base_branch" >&2; exit 1 ;;
++esac
++release=$(git ls-remote --refs --tags origin 'refs/tags/v4.2.*' |
++  awk '$2 ~ /^refs\/tags\/v4\.2\.[0-9]+$/ {print $2}' | sort -V | tail -1)
++[[ -n "$release" ]] || { echo "No stable 4.2 release found" >&2; exit 1; }
++fetch_options=()
++if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
++  fetch_options+=(--depth=1 --filter=blob:none)
++fi
++missing=()
++for ref in "$base" "$head" "$release_base" "$peer_base"; do
++  GIT_NO_LAZY_FETCH=1 git rev-parse --verify --quiet --end-of-options "$ref^{commit}" >/dev/null || missing+=("$ref")
++done
++git fetch -q --no-tags "${fetch_options[@]}" origin "${missing[@]}" \
++  "+$release:refs/registry/release" "+refs/heads/$peer:refs/registry/peer"
++release_sha=$(git rev-parse 'refs/registry/release^{commit}')
++peer_sha=$(git rev-parse 'refs/registry/peer^{commit}')
++echo "Release $release ($release_sha), peer $peer ($peer_sha), candidate $head"
++GO111MODULE=off go run ./optools/check-function-registry/main.go \
++  -base "$base" -release-base "$release_base" -peer-base "$peer_base" "$release_sha" "$head" "$peer_sha"
+```
+
+**File**: `optools/check-function-registry/main.go` (added, +454/-0)
+```diff
+@@ -0,0 +1,454 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++// check-function-registry compares the wire identities used by stored SQL plans.
++package main
++
++import (
++	"archive/tar"
++	"bytes"
++	"crypto/sha256"
++	"flag"
++	"fmt"
++	"go/ast"
++	"go/constant"
++	"go/format"
++	"go/parser"
++	"go/token"
++	"go/types"
++	"io"
++	"maps"
++	"os"
++	"os/exec"
++	"path"
++	"slices"
++	"strconv"
++	"strings"
++)
++
++const registryPath = "pkg/sql/plan/function/"
++
++type registry struct {
++	byName map[string]int
++	byID   map[int]string
++	calls  map[string][]signature
++}
++
++func numericID(expr ast.Expr) (int, bool) {
++	literal, ok := expr.(*ast.BasicLit)
++	if !ok || literal.Kind != token.INT {
++		return 0, false
++	}
++	n, err := strconv.ParseUint(literal.Value, 0, 31)
++	return int(n), err == nil
++}
++
++func readIDs(source *ast.File) (registry, error) {
++	for _, decl := range source.Decls {
++		group, ok := decl.(*ast.GenDecl)
++		if !ok || group.Tok != token.CONST || !slices.ContainsFunc(group.Specs, func(spec ast.Spec) bool {
++			return spec.(*ast.ValueSpec).Names[0].Name == "FUNCTION_END_NUMBER"
++		}) {
++			continue
++		}
++		ids := registry{byName: make(map[string]int), byID: make(map[int]string)}
++		for _, spec := range group.Specs {
++			value := spec.(*ast.ValueSpec)
++			name := value.Names[0].Name
++			if name == "FUNCTION_END_NUMBER" {
++				continue
++			}
++			if len(value.Names) != 1 || len(value.Values) != 1 {
++				return registry{}, fmt.Errorf("%s needs a single explicit ID", name)
++			}
++			id, ok := numericID(value.Values[0])
++			if !ok {
++				return registry{}, fmt.Errorf("%s needs an explicit non-negative numeric ID", name)
++			}
++			if previous, exists := ids.byID[id]; exists {
++				return registry{}, fmt.Errorf("ID %d is used by both %s and %s", id, previous, name)
++			}
++			ids.byName[name], ids.byID[id] = id, name
++		}
++		return ids, nil
++	}
++	return registry{}, fmt.Errorf("function ID constants not found")
++}
++
++func field(lit *ast.CompositeLit, name string) ast.Expr {
++	for _, element := range lit.Elts {
++		pair, ok := element.(*ast.KeyValueExpr)
++		if !ok {
++			continue
++		}
++		if key, ok := pair.Key.(*ast.Ident); ok && key.Name == name {
++			return pair.Value
++		}
++	}
++	return nil
++}
++
++// treeSource holds the declarations needed to describe a registry without
++// executing another branch's Go code or building its native dependencies.
++type treeSource struct {
++	constants *types.Package
++	decls     map[string]ast.Node
++	lists     map[string]*ast.CompositeLit
++	ids       *ast.File
++}
++
++// Load a single Git subtree. Reading the package together also finds overload
++// factories and return-type helpers kept outside the four registration files.
++func loadRegistry(ref string) (registry, error) {
++	tree, err := exec.Command("git", "rev-parse", "--verify", "--end-of-options", ref+":"+strings.TrimSuffix(registryPath, "/")).Output()
++	if err != nil {
++		return registry{}, fmt.Errorf("resolve %s: %w", ref, err)
++	}
++	data, err := exec.Command("git", "archive", strings.TrimSpace(string(tree)), ":(glob)*.go", ":(exclude,glob)*_test.go").Output()
++	if err != nil {
++		return registry{}, fmt.Errorf("read function registry at %s: %w", ref, err)
++	}
++	src := treeSource{decls: make(map[string]ast.Node), lists: make(map[string]*ast.CompositeLit)}
++	fset := token.NewFileSet()
++	var constFiles []*ast.File
++	files := tar.NewReader(bytes.NewReader(data))
++	for {
++		entry, err := files.Next()
++		if err == io.EOF {
++			break
++		}
++		if err != nil {
++			return registry{}, err
++		}
++		if path.Dir(entry.Name) != "." || !strings.HasSuffix(entry.Name, ".go") || strings.HasSuffix(entry.Name, "_test.go") {
++			continue
++		}
++		f, err := parser.ParseFile(fset, entry.Name, files, parser.SkipObjectResolution)
++		if err != nil {
++			return registry{}, err
++		}
++		for n := range ast.Preorder(f) {
++			if lit, ok := n.(*ast.CompositeLit); ok {
++				lit.Elts = slices.DeleteFunc(lit.Elts, func(e ast.Expr) bool {
++					pair, ok := e.(*ast.KeyValueExpr)
++					if !ok {
++						return false
++					}
++					key, ok := pair.Key.(*ast.Ident)
++					return ok && (key.Name == "newOp" || key.Name == "checkFn")
++				})
++			}
++		}
++		if path.Base(entry.Name) == "function_id.go" {
++			src.ids = f
++		}
++		constFile := &ast.File{Name: f.Name, FileStart: f.FileStart, FileEnd: f.FileEnd}
++		for _, decl := range f.Decls {
++			switch d := decl.(type) {
++			case *ast.FuncDecl:
++				if d.Recv == nil {
++					src.decls[d.Name.Name] = d.B
+```
+
+**File**: `optools/check-function-registry/main_test.go` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"fmt"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++// Use Git trees just as the CLI uses release tags. The fixture has a persisted
++// ENUM conversion below 562, a newer allocation, and an unrelated older ID.
++func TestReleaseAndPeerRegistries(t *testing.T) {
++	t.Chdir(t.TempDir())
++	git := func(args ...string) string {
++		t.Helper()
++		out, err := exec.Command("git", args...).CombinedOutput()
++		require.NoError(t, err, string(out))
++		return strings.TrimSpace(string(out))
++	}
++	git("init", "-q")
++	require.NoError(t, os.MkdirAll(registryPath, 0755))
++	require.NoError(t, os.WriteFile(filepath.Join(registryPath, "function.go"), []byte(
++		"package function\nconst (_ = iota; second)\nfunc initAllSupportedFunctions(){for _, f := range builtins { registry[f.functionId] = f }}\n"), 0644))
++	const ids = "OLD = 17\nCAST_VALUE_TO_INDEX = 306\nLOAD_TEXT = 562\n"
++	const zero = `{overloadId:0, args:[]T{varchar}, retType:func(in []T) T { return varchar }},`
++	const one = `{overloadId:1, args:[]T{varchar, tag}, retType:func(in []T) T { return varchar }},`
++	const two = `{overloadId:2, args:[]T{varchar, tag, coll}, retType:func(in []T) T { return varchar }},`
++	snapshot := func(declarations, casts string, old ...string) string {
++		t.Helper()
++		write := func(file, contents string) {
++			t.Helper()
++			require.NoError(t, os.WriteFile(filepath.Join(registryPath, file), []byte("package function\n"+contents), 0644))
++		}
++		write("function_id.go", "const (\n"+declarations+"FUNCTION_END_NUMBER = 600\n)\n")
++		defs := "var builtins = []FuncNew{{functionId:LOAD_TEXT,Overloads:[]overload{" + zero + "}},"
++		if len(old) > 0 {
++			defs += "{functionId:OLD,Overloads:" + old[0] + "},"
++		}
++		if casts != "" {
++			defs += "{functionId:CAST_VALUE_TO_INDEX,Overloads:[]overload{" + casts + "}},"
++		}
++		write("list_builtIn.go", defs+"}\n")
++		git("add", "--", registryPath)
++		return git("write-tree")
++	}
++	release := snapshot(ids, zero+one)
++	for _, tc := range []struct {
++		name, ids, casts, releaseError, peerError string
++	}{
++		{"append overload", ids, zero + one + two, "", ""},
++		{"equivalent numeric declarations", strings.Replace(ids, "306", "0x132", 1), strings.Replace(zero, "overloadId:0,", "", 1) + one, "", ""},
++		{"named ordinal has the same value", ids, zero + strings.Replace(one, "overloadId:1", "overloadId:int(second)", 1), "", ""},
++		{"named ordinal has the wrong value", ids, zero + strings.Replace(one, "overloadId:1", "overloadId:second + 1", 1), "position 1 has ID 2", "position 1 has ID 2"},
++		{"rename unused parameter", ids, strings.ReplaceAll(zero+one, "in []T", "[]T"), "", ""},
++		{"remove released ordinal", ids, zero, "overload 1 changed", "overload 1 changed"},
++		{"different argument type", ids, zero + strings.Replace(one, "varchar, tag", "number, tag", 1), "overload 1 changed", "overload 1 changed"},
++		{"different result type", ids, zero + strings.Replace(one, "return varchar", "return number", 1), "overload 1 changed", "overload 1 changed"},
++		{"reorder overloads", ids, one + zero, "position 0", "position 0"},
++		{"remove released function", strings.ReplaceAll(ids, "CAST_VALUE_TO_INDEX = 306\n", ""), "", "released function CAST_VALUE_TO_INDEX", "function CAST_VALUE_TO_INDEX"},
++		{"reuse old numeric ID", strings.ReplaceAll(ids, "OLD =", "OTHER ="), zero + one, "ID 17 belongs to", "ID 17 belongs to"},
++		{"move existing ID", strings.ReplaceAll(ids, "OLD = 17", "OLD = 18"), zero + one, "OLD uses IDs", "OLD uses IDs"},
++		{"duplicate ID", ids + "COLLISION = 562\n", zero + one, "ID 562 is used by both", "ID 562 is used by both"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			head := snapshot(tc.ids, tc.casts)
++			for _, peer := range []bool{false, true} {
++				want := tc.releaseError
++				if peer {
++					want = tc.peerError
++				}
++				source, err := loadRegistry(release)
++				require.NoError(t, err)
++				candidate, err := loadRegistry(head)
++				if err == nil {
++					err = compare(source, candidate, source, source, peer)
++				}
++				if want == "" {
++					require.NoError(t, err)
++				} else {
++					require.ErrorContains(t, err, want)
++				}
++			}
++		})
++	}
++	// A previous difference is identified by its exact source and target slots.
++	// Aligning them is safe. Changing either side again needs review.
++	overloa
+```
+
+**File**: `pkg/cnservice/server.go` (modified, +2/-1)
+```diff
+@@ -65,6 +65,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/sql/compile"
+ 	sqliceberg "github.com/matrixorigin/matrixone/pkg/sql/iceberg"
+ 	sqlmongodb "github.com/matrixorigin/matrixone/pkg/sql/mongodb"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/txn/client"
+ 	"github.com/matrixorigin/matrixone/pkg/txn/clock"
+ 	"github.com/matrixorigin/matrixone/pkg/txn/rpc"
+@@ -1236,9 +1237,9 @@ func (s *service) initShardService() {
+ 
+ func (s *service) initPartitionService() {
+ 	store := partitionservice.NewStorage(
+-		s.cfg.UUID,
+ 		s.sqlExecutor,
+ 		s.storeEngine,
++		plan.DecodePartitionExpressions,
+ 	)
+ 	s.partitionService = partitionservice.NewService(
+ 		s.getPartitionServiceConfig(),
+```
+
+**File**: `pkg/container/types/enum_domain.go` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++// Copyright 2021 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package types
++
++import (
++	"math"
++	"strings"
++
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++)
++
++const (
++	EnumEncodingLegacy uint32 = iota
++	EnumEncodingFramed
++)
++
++type EnumMembers []string
++
++// DecodeEnumMembers reads the explicitly tagged domain used by released 4.2
++// expressions. Framed members can contain commas and empty strings.
++func DecodeEnumMembers(payload string, encoding uint32) (EnumMembers, error) {
++	switch encoding {
++	case EnumEncodingLegacy:
++		if uint64(len(payload)) > math.MaxUint32 || strings.Count(payload, ",") >= MaxEnumLen {
++			return nil, moerr.NewInvalidInputNoCtx("ENUM member definition exceeds capacity")
++		}
++		return strings.Split(payload, ","), nil
++	case EnumEncodingFramed:
++	default:
++		return nil, moerr.NewInvalidInputNoCtxf("unsupported ENUM member encoding %d", encoding)
++	}
++
++	count, rest, err := readEnumDomainSize(payload, '#', MaxEnumLen)
++	if err != nil || count == 0 {
++		return nil, moerr.NewInvalidInputNoCtx("invalid ENUM member count framing")
++	}
++	// Even an empty member requires "0:". Bound allocation by actual input.
++	if count > uint64(len(rest)/2) {
++		return nil, moerr.NewInvalidInputNoCtx("truncated ENUM member definition")
++	}
++	members := make(EnumMembers, 0, int(count))
++	for range int(count) {
++		length, tail, err := readEnumDomainSize(rest, ':', math.MaxUint32)
++		if err != nil {
++			return nil, err
++		}
++		if length > uint64(len(tail)) {
++			return nil, moerr.NewInvalidInputNoCtx("truncated ENUM member value")
++		}
++		members = append(members, tail[:int(length)])
++		rest = tail[int(length):]
++	}
++	if rest != "" {
++		return nil, moerr.NewInvalidInputNoCtx("trailing bytes in ENUM member definition")
++	}
++	return members, nil
++}
++
++func readEnumDomainSize(input string, delimiter byte, limit uint64) (uint64, string, error) {
++	var value uint64
++	for i := 0; i < len(input); i++ {
++		c := input[i]
++		if c == delimiter {
++			if i == 0 || (i > 1 && input[0] == '0') {
++				break
++			}
++			return value, input[i+1:], nil
++		}
++		if c < '0' || c > '9' {
++			break
++		}
++		digit := uint64(c - '0')
++		if value > (limit-digit)/10 {
++			break
++		}
++		value = value*10 + digit
++	}
++	return 0, "", moerr.NewInvalidInputNoCtx("invalid ENUM member length framing")
++}
+```
+
+---
+
+### Incident Patch 2: `21ef6a85` (2026-12-04)
+**Commit Message**: perf(group): stop group-by workers queueing on the CN memory budget (#33793)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [ ] BUG
+- [x] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #33792
+
+## What this PR does / why we need it:
+
+Group-by workers queue on the CN memory budget's locks. For every
+256-row chunk that adds groups, the group operator asks the budget for
+its advisory retained limit (`RetainedLimit`) and raises its
+spill-recovery floor (`EnsureCapacity`). Both calls take CN-wide
+mutexes. At SF100, TPC-H Q18 makes 2.4M of these calls per run, and the
+goroutine dumps show most of the group workers parked on `headroomMu`.
+
+Changes:
+
+- **`RetainedLimit`** reads a fresh memory sample under `b.mu` and takes
+`headroomMu` only when the sample has expired. This is the rule
+`memoryHeadroomRefreshNeededLocked` documents and the one admission
+(`acquireMemoryWithClass`) already follows.
+- **The group chunk check** (`needAdaptiveSpillForChunk`) reuses the
+last advisory limit while retained memory is below 7/8 of it. The
+per-batch check still refreshes the limit, and near the limit every
+chunk still ask
+
+**File**: `pkg/sql/colexec/group/allocation_account_test.go` (modified, +113/-0)
+```diff
+@@ -628,6 +628,119 @@ func TestGroupAdaptiveSpillProjectsRecoveryGrowth(t *testing.T) {
+ 	ctr.hr.TxnItr = nil
+ }
+ 
++// Every chunk that adds groups checks the advisory limit. Well below the last
++// limit it must not ask the shared CN budget again; near the limit it must, and
++// the per-batch check always refreshes the limit.
++func TestGroupAdaptiveSpillChunkChecksReuseTheLastLimit(t *testing.T) {
++	budget := process.MustNewExecutionResourceBudget(64<<20, 64<<20)
++	generation, err := budget.OpenGeneration(1)
++	require.NoError(t, err)
++	defer generation.Close()
++	participant, err := generation.RegisterMemoryGrowthParticipant()
++	require.NoError(t, err)
++	mp := mpool.MustNewZero()
++	defer mpool.DeleteMPool(mp)
++	hash, err := hashmap.NewIntHashMap(false, mp)
++	require.NoError(t, err)
++	defer func() {
++		hash.Free()
++		require.Zero(t, mp.CurrNB())
++	}()
++	hash.AddGroups(1)
++	ctr := container{
++		mp:                      mp,
++		budget:                  generation,
++		mtyp:                    H8,
++		autoSpill:               true,
++		memoryGrowthParticipant: participant,
++	}
++	ctr.hr.Hash = hash
++	ctr.hr.TxnItr = hash.NewTransactionalIterator()
++	defer func() {
++		ctr.releaseMemoryGrowthParticipant()
++		require.Zero(t, ctr.adaptiveLimit)
++		ctr.hr.Hash = nil
++		ctr.hr.TxnItr = nil
++	}()
++	analyzer := process.NewAnalyzer(0, false, false, "group")
++	checks := func() int64 {
++		return analyzer.GetOpStats().ExtraStats["GroupAdaptiveSpillChecks"]
++	}
++
++	spill, err := ctr.needAdaptiveSpillForChunk(analyzer, 0)
++	require.NoError(t, err)
++	require.False(t, spill)
++	require.Equal(t, int64(1), checks(), "no limit is known yet")
++	limit := ctr.adaptiveLimit
++	require.NotZero(t, limit)
++	used := uint64(ctr.memUsed())
++	require.Less(t, used, limit-limit/8)
++
++	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, 1<<10)
++	require.NoError(t, err)
++	require.False(t, spill)
++	require.Equal(t, int64(1), checks(), "well below the limit the chunk keeps it")
++
++	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, limit-limit/16-used)
++	require.NoError(t, err)
++	require.False(t, spill)
++	require.Equal(t, int64(2), checks(), "near the limit the chunk asks again")
++
++	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, limit-used)
++	require.NoError(t, err)
++	require.True(t, spill)
++	require.Equal(t, int64(3), checks())
++	require.Zero(t, ctr.adaptiveLimit, "a spill forgets the limit")
++
++	spill, err = ctr.needAdaptiveSpill(analyzer)
++	require.NoError(t, err)
++	require.False(t, spill)
++	require.Equal(t, int64(4), checks(), "the per-batch check always asks")
++}
++
++// The recovery floor is charged to the shared hard budget, so it reserves
++// exactly what spill needs. A byte reserved above it while the budget has room
++// would stay charged, and reject a later allocation that fits beside the exact
++// floor, from the same query or from a concurrent one.
++func TestGroupRecoveryFloorLeavesTheRestOfTheBudgetAdmissible(t *testing.T) {
++	exact := uint64(aggBatchSize) * (groupSpillHashBytes + groupSpillRowIDBytes)
++	const capacity = uint64(1 << 20)
++	for _, concurrent := range []bool{false, true} {
++		name := "same query"
++		if concurrent {
++			name = "concurrent query"
++		}
++		t.Run(name, func(t *testing.T) {
++			budget := process.MustNewExecutionResourceBudget(capacity, capacity)
++			owner, err := budget.OpenGeneration(1)
++			require.NoError(t, err)
++			defer owner.Close()
++			other := owner
++			if concurrent {
++				other, err = budget.OpenGeneration(2)
++				require.NoError(t, err)
++				defer other.Close()
++			}
++			recovery, err := process.NewExecutionRecoveryCapacity(owner)
++			require.NoError(t, err)
++			defer func() { require.NoError(t, recovery.Close()) }()
++			ctr := container{recoveryCapacity: recovery}
++
++			// The budget has ample room when the floor is reserved.
++			require.NoError(t, ctr.ensureRecoveryCapacity(aggBatchSize, nil))
++
++			require.NoError(t, other.AcquireAllocationCapacity(capacity-exact),
++				"necessary work that fits beside the exact floor is admitted")
++			other.ReleaseAllocationCapacity(capacity - exact)
++			require.Error(t, other.AcquireAllocationCapacity(capacity-exact+1),
++				"the floor itself stays reserved")
++			require.Equal(t, exact, ctr.recoveryCapacityFloor)
++			reserved, _ := recovery.Snapshot()
++			require.Equal(t, exact, reserved)
++		})
++	}
++}
++
+ func mustGroupRecoveryAdd(t *testing.T, left, right uint64) uint64 {
+ 	t.Helper()
+ 	value, err := groupRecoveryAdd(left, right)
+```
+
+**File**: `pkg/sql/colexec/group/exec2.go` (modified, +1/-1)
+```diff
+@@ -679,7 +679,7 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
+ 						growth, err = group.ctr.recoveryCapacityGrowth(preview.newGroups)
+ 						if err == nil {
+ 							var spill bool
+-							spill, err = group.ctr.needAdaptiveSpillForGrowth(
++							spill, err = group.ctr.needAdaptiveSpillForChunk(
+ 								group.OpAnalyzer, growth)
+ 							if err == nil && spill {
+ 								if retried, retryErr := group.retryBuildBatchAfterCapacity(
+```
+
+**File**: `pkg/sql/colexec/group/helper.go` (modified, +28/-2)
+```diff
+@@ -1534,6 +1534,26 @@ func (ctr *container) needAdaptiveSpill(
+ 	return ctr.needAdaptiveSpillForGrowth(opAnalyzer, 0)
+ }
+ 
++// needAdaptiveSpillForChunk is the check made for every input chunk which adds
++// groups. A chunk well below the last advisory limit keeps it: the limit is
++// advisory, the allocation ledger stays the hard boundary, and the per-batch
++// check refreshes the limit. Asking the CN budget for every chunk made all
++// group workers of a statement queue on its locks.
++func (ctr *container) needAdaptiveSpillForChunk(
++	opAnalyzer process.Analyzer,
++	projectedGrowth uint64,
++) (bool, error) {
++	if limit := ctr.adaptiveLimit; limit != 0 {
++		if used := ctr.memUsed(); used >= 0 {
++			margin := limit - limit/8
++			if uint64(used) < margin && projectedGrowth < margin-uint64(used) {
++				return false, nil
++			}
++		}
++	}
++	return ctr.needAdaptiveSpillForGrowth(opAnalyzer, projectedGrowth)
++}
++
+ func (ctr *container) needAdaptiveSpillForGrowth(
+ 	opAnalyzer process.Analyzer,
+ 	projectedGrowth uint64,
+@@ -1549,8 +1569,10 @@ func (ctr *container) needAdaptiveSpillForGrowth(
+ 	}
+ 	limit, err := ctr.memoryGrowthParticipant.RetainedLimit(uint64(used))
+ 	if err != nil {
++		ctr.adaptiveLimit = 0
+ 		return false, err
+ 	}
++	ctr.adaptiveLimit = limit
+ 	if opAnalyzer != nil {
+ 		stats := opAnalyzer.GetOpStats()
+ 		stats.AddExtraStat("GroupAdaptiveSpillChecks", 1)
+@@ -1565,8 +1587,12 @@ func (ctr *container) needAdaptiveSpillForGrowth(
+ 		projected += projectedGrowth
+ 	}
+ 	spill := projected >= limit
+-	if spill && opAnalyzer != nil {
+-		opAnalyzer.GetOpStats().AddExtraStat("GroupAdaptiveSpillTriggers", 1)
++	if spill {
++		// Spilling changes the retained bytes; ask again afterwards.
++		ctr.adaptiveLimit = 0
++		if opAnalyzer != nil {
++			opAnalyzer.GetOpStats().AddExtraStat("GroupAdaptiveSpillTriggers", 1)
++		}
+ 	}
+ 	return spill, nil
+ }
+```
+
+**File**: `pkg/sql/colexec/group/mergeGroup.go` (modified, +1/-1)
+```diff
+@@ -336,7 +336,7 @@ func (mergeGroup *MergeGroup) buildOneBatch(proc *process.Process, bat *batch.Ba
+ 						growth, err = mergeGroup.ctr.recoveryCapacityGrowth(preview.newGroups)
+ 						if err == nil {
+ 							var spill bool
+-							spill, err = mergeGroup.ctr.needAdaptiveSpillForGrowth(
++							spill, err = mergeGroup.ctr.needAdaptiveSpillForChunk(
+ 								mergeGroup.OpAnalyzer, growth)
+ 							if err == nil && spill {
+ 								mergeGroup.ctr.freeSpillAggList()
+```
+
+**File**: `pkg/sql/colexec/group/recovery_capacity.go` (modified, +3/-0)
+```diff
+@@ -64,6 +64,9 @@ func (ctr *container) ensureRecoveryCapacity(
+ 	if err != nil {
+ 		return err
+ 	}
++	// The floor is charged to the shared hard budget, which nothing reclaims
++	// before rejecting another allocation, so it reserves exactly what spill
++	// needs and no slack.
+ 	if err = ctr.recoveryCapacity.EnsureCapacity(target); err != nil {
+ 		if analyzer != nil {
+ 			analyzer.GetOpStats().AddExtraStat(
+```
+
+**File**: `pkg/sql/colexec/group/types2.go` (modified, +8/-3)
+```diff
+@@ -335,9 +335,12 @@ type container struct {
+ 	spillMem                int64
+ 	autoSpill               bool
+ 	memoryGrowthParticipant *process.ExecutionMemoryGrowthParticipant
+-	spillAggList            []aggexec.GroupAggFuncExec
+-	spillBkts               []*spillBucket
+-	currentSpillBkt         []*spillBucket
++	// adaptiveLimit is the participant's last advisory retained limit, zero
++	// when unknown. Chunk checks well below it do not ask the shared budget.
++	adaptiveLimit   uint64
++	spillAggList    []aggexec.GroupAggFuncExec
++	spillBkts       []*spillBucket
++	currentSpillBkt []*spillBucket
+ 
+ 	// reusable buffers for spill to avoid per-call allocations
+ 	spillFlagFlat   []uint8           // scratch 0/1 flags for one batch's rows during spill
+@@ -724,6 +727,7 @@ func (ctr *container) ensureMemoryGrowthParticipant() error {
+ 		return err
+ 	}
+ 	ctr.memoryGrowthParticipant = participant
++	ctr.adaptiveLimit = 0
+ 	return nil
+ }
+ 
+@@ -733,6 +737,7 @@ func (ctr *container) releaseMemoryGrowthParticipant() {
+ 	}
+ 	ctr.memoryGrowthParticipant.Release()
+ 	ctr.memoryGrowthParticipant = nil
++	ctr.adaptiveLimit = 0
+ }
+ 
+ func (ctr *container) freeAggList() {
+```
+
+**File**: `pkg/vm/process/execution_memory_growth.go` (modified, +9/-3)
+```diff
+@@ -184,8 +184,15 @@ func (p *ExecutionMemoryGrowthParticipant) RetainedLimit(
+ 	if b == nil {
+ 		return 0, ErrExecutionResourceInvalid
+ 	}
+-	_, physicalMeasured := b.sampleMemoryHeadroom()
++	// Operators call this for every input chunk that adds state, so a fresh
++	// sample must cost no lock beyond b.mu, exactly as admission reads it.
++	// Taking headroomMu on every call serializes all growing operators of the CN.
+ 	b.mu.Lock()
++	if !b.closed && !g.closed && b.memoryHeadroomRefreshNeededLocked() {
++		b.mu.Unlock()
++		_, _ = b.sampleMemoryHeadroom()
++		b.mu.Lock()
++	}
+ 	defer b.mu.Unlock()
+ 	// Release publishes the terminal state before waiting for b.mu. Recheck it
+ 	// inside the same critical section as the participant counters so a
+@@ -235,8 +242,7 @@ func (p *ExecutionMemoryGrowthParticipant) RetainedLimit(
+ 	}
+ 	cnLimit := cnPool / b.memoryGrowthParticipants
+ 	limit := min(queryLimit, cnLimit)
+-	if physicalMeasured {
+-		growthHeadroom, _, _ := b.physicalGrowthHeadroomLocked()
++	if growthHeadroom, measured, _ := b.physicalGrowthHeadroomLocked(); measured {
+ 		physicalShare := growthHeadroom / b.memoryGrowthParticipants
+ 		physicalLimit := current
+ 		if physicalShare > ^uint64(0)-physicalLimit {
+```
+
+**File**: `pkg/vm/process/execution_memory_growth_bench_test.go` (added, +125/-0)
+```diff
+@@ -0,0 +1,125 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package process
++
++import (
++	"fmt"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++)
++
++// growthBenchWork stands in for the hash and aggregate work of one 256-row
++// chunk; at SF100 Q18 spends about 23us of CPU per chunk.
++func growthBenchWork(iterations int) uint64 {
++	x := uint64(1)
++	for i := 0; i < iterations; i++ {
++		x = x*6364136223846793005 + 1442695040888963407
++	}
++	return x
++}
++
++var growthBenchSink atomic.Uint64
++
++// BenchmarkGroupGrowthBudgetPerChunk replays what every group-by worker does
++// for each chunk that creates groups: ask its growth participant for the
++// advisory retained limit, then raise its spill-recovery floor. All workers
++// share one CN budget, as the group instances of one statement do.
++func BenchmarkGroupGrowthBudgetPerChunk(b *testing.B) {
++	const workIterations = 20_000
++	for _, mode := range []string{"budget", "cached-limit", "work-only"} {
++		for _, workers := range []int{1, 6, 18, 32} {
++			benchmarkGroupGrowthBudgetPerChunk(b, mode, workers, workIterations)
++		}
++	}
++}
++
++func benchmarkGroupGrowthBudgetPerChunk(b *testing.B, mode string, workers, workIterations int) {
++	{
++		b.Run(fmt.Sprintf("%s/workers=%d", mode, workers), func(b *testing.B) {
++			budget := MustNewExecutionResourceBudget(1<<50, 1<<50)
++			budget.memoryHeadroomProvider = func() (uint64, bool) { return 1 << 45, true }
++			budget.memoryHeadroomTTL = executionResourceBudgetCapRefreshTTL
++			budget.memoryHeadroomNow = time.Now
++			budget.memoryHeadroomSafety = 1 << 30
++			generation, err := budget.OpenGeneration(1)
++			if err != nil {
++				b.Fatal(err)
++			}
++			type worker struct {
++				participant *ExecutionMemoryGrowthParticipant
++				recovery    *ExecutionRecoveryCapacity
++			}
++			ws := make([]worker, workers)
++			for i := range ws {
++				if ws[i].participant, err = generation.RegisterMemoryGrowthParticipant(); err != nil {
++					b.Fatal(err)
++				}
++				if ws[i].recovery, err = NewExecutionRecoveryCapacity(generation); err != nil {
++					b.Fatal(err)
++				}
++			}
++			chunks := b.N/workers + 1
++			b.ResetTimer()
++			start := time.Now()
++			var wg sync.WaitGroup
++			for i := range ws {
++				wg.Add(1)
++				go func(w worker) {
++					defer wg.Done()
++					var sink uint64
++					used, floor := uint64(0), uint64(0)
++					for c := 0; c < chunks; c++ {
++						if mode == "work-only" {
++							sink += growthBenchWork(workIterations)
++							continue
++						}
++						used += 4 << 10
++						floor += 256 * 8
++						// cached-limit asks once per 8K-row batch, as a chunk well
++						// below the last advisory limit does.
++						if mode == "budget" || c%32 == 0 {
++							limit, err := w.participant.RetainedLimit(used)
++							if err != nil || limit == 0 {
++								panic(err)
++							}
++						}
++						// The recovery floor is exact, so every chunk which adds
++						// groups raises it.
++						if err := w.recovery.EnsureCapacity(floor); err != nil {
++							panic(err)
++						}
++						sink += growthBenchWork(workIterations)
++					}
++					growthBenchSink.Add(sink)
++				}(ws[i])
++			}
++			wg.Wait()
++			elapsed := time.Since(start)
++			b.StopTimer()
++			b.ReportMetric(float64(chunks*workers)/elapsed.Seconds(), "chunks/s")
++			for i := range ws {
++				ws[i].participant.Release()
++				if _, err := ws[i].recovery.TrimUnusedCapacity(); err != nil {
++					b.Fatal(err)
++				}
++				if err := ws[i].recovery.Close(); err != nil {
++					b.Fatal(err)
++				}
++			}
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `57317759` (2026-12-03)
+**Commit Message**: test: reduce race UT CPU, allocations and log volume (#33778)
 
 ## What type of PR is this?
 
@@ -2403,1275 +3510,540 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Related to #31428
+Refs #29249
 
 ## What this PR does / why we need it:
 
-The ARM64 SCA runner for the previous revision of this PR was OOMKilled
-during Static Code Analysis. The job already sets a 5 GiB Go memory
-target and runs one golangci-lint worker. Go package loading and
-compilation start child processes with a separate package concurrency
-setting. [Failed 4-core, 8 GiB SCA
-run](https://github.com/matrixorigin/matrixone/actions/runs/46927926831/job/143628266719)
+Reduce repeated work in race-UT tests without changing the runner
+layout, test inputs, or product behavior. Defer expensive assertion
+setup to failures, reuse vector fixture buffers and row checks, avoid
+repeated exact-rational bounds, and parse every source while only
+inspecting type-switch candidates. Shorten synthetic GC object names to
+keep complete failure logs with fewer bytes.
 
-Bounded GitHub Actions SCA uses `GOFLAGS=-p=2` for package discovery and
-both analyzers. The golangci-lint analysis worker count is configured
-separately and is currently one. Molint and its Go children use a
-per-process `GOMEMLIMIT=2GiB`. The standalone analysis-cache producer
-uses one Go package build on the 8 GiB runner.
+Local macOS/arm64, Go 1.27.1, `-race`, `GOMAXPROCS=2` comparisons:
 
-Move the COS LOAD regression coverage to its owning packages. The
-fileservice test exercises the real S3FS and COS streaming response, and
-the SQL scan test chec
+- Four vector tests, two executions each: CPU-profile samples 17.31s to
+4.96s; sampled total allocations 551 MiB to 161 MiB.
+- Two exact-rational tests, two executions each: CPU-profile samples
+8.13s to 6.89s; sampled total allocations 2358 MiB to 1708 MiB.
+- The type-switch scan took 10.07s versus 8.71s and produced identical
+findings; every Go source is still parsed. One GC test's JSON output
+fell from 1.63 MB to 0.83 MB per execution whi
 
-**File**: `.github/ci/static-analysis.test.cjs` (modified, +16/-5)
+**File**: `pkg/common/minmax/minmax_test.go` (modified, +5/-4)
 ```diff
-@@ -176,8 +176,10 @@ test('real Make consumer shares selection, keeps full override, and propagates a
-   const realGo = execFileSync('which', ['go'], { encoding: 'utf8' }).trim();
-   const tools = {
-     go: '#!/bin/sh\nexec "$REAL_GO" "$@"\n',
--    'golangci-lint': '#!/bin/sh\nprintf "lint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_LINT:-0}"\n',
--    molint: '#!/bin/sh\nprintf "molint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_MOLINT:-0}"\n',
-+    'golangci-lint': '#!/bin/sh\nprintf "lint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
-+      '[ -z "$EXPECT_LINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_LINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_LINT:-0}"\n',
-+    molint: '#!/bin/sh\nprintf "molint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
-+      '[ -z "$EXPECT_MOLINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_MOLINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_MOLINT:-0}"\n',
-   };
-   for (const [name, contents] of Object.entries(tools)) fs.writeFileSync(path.join(bin, name), contents, { mode: 0o755 });
-   const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, REAL_GO: realGo, COMMAND_LOG: log,
-@@ -189,13 +191,21 @@ test('real Make consumer shares selection, keeps full override, and propagates a
-       { cwd: repo, env: { ...env, ...extra }, encoding: 'utf8', timeout: 60000 });
-     return { result, commands: fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean) };
-   }
--  const first = run();
-+  const goenv = path.join(dir, 'go.env');
-+  const savedFlags = '-trimpath -gcflags=all=-l';
-+  fs.writeFileSync(goenv, `GOFLAGS=${savedFlags}\n`);
-+  const first = run({ GOENV: goenv, GOMEMLIMIT: '5GiB', EXPECT_MOLINT_GOMEMLIMIT: '2GiB', EXPECT_LINT_GOMEMLIMIT: '5GiB' });
-   assert.equal(first.result.status, 0, first.result.stderr + first.result.stdout);
-   assert.equal(first.commands.length, 2);
--  assert.ok(first.commands[0].startsWith('molint check -mod=readonly '));
-+  const ciFlags = `-gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false ${savedFlags}`;
-+  assert.ok(first.commands[0].startsWith(`molint ${ciFlags} -p=2 check -mod=readonly `));
-+  assert.ok(first.commands[1].startsWith(`lint ${ciFlags} -p=2 run `));
-   assert.match(first.result.stderr, /SCA selection: 3\/8 packages/);
-   for (const command of first.commands) assert.ok(command.endsWith('./pkg/a ./pkg/b ./pkg/c'), command);
-   assert.ok(first.commands[1].includes('--concurrency 1'));
-+  const warmer = run({ GOENV: goenv }, ['static-check-golangci']);
-+  assert.equal(warmer.result.status, 0, warmer.result.stderr + warmer.result.stdout);
-+  assert.deepEqual(warmer.commands, [`lint ${ciFlags} -p=1 run -v --concurrency 1 -c .golangci.yml ./...`]);
-   const ignored = path.join(repo, 'pkg/h/ignored.go');
-   fs.writeFileSync(ignored, 'package h\nvar GeneratedInput = 1\n');
-   const generated = run();
-@@ -230,9 +240,10 @@ test('real Make consumer shares selection, keeps full override, and propagates a
-   const missingNodeLintFailure = run({ PATH: noNode, FAIL_LINT: '9' });
-   assert.notEqual(missingNodeLintFailure.result.status, 0);
-   assert.equal(missingNodeLintFailure.commands.length, 2);
--  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false' });
-+  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false', GOENV: goenv });
-   assert.equal(local.result.status, 0, local.result.stderr);
-   assert.match(local.result.stderr, /full graph \(local invocation\)/);
-+  assert.ok(local.commands[0].startsWith(`molint ${savedFlags} -p=1 check `));
-   assert.ok(local.commands.every(command => command.endsWith('./...')));
-   const localEnv = { GITHUB_ACTIONS: 'false' };
-   const changed = run(localEnv, ['static-check-changed', `STATIC_CHECK_BASE=${base}`]);
+@@ -42,8 +42,9 @@ func testInteger[T IntegerT](t *testing.T, lowest, highest T) {
+ 	t.Run(fmt.Sprintf("%T", lowest), func(t *testing.T) {
+ 		r := rand.New(rand.NewSource(1))
+ 		check := func(col []T, wantLo, wantHi T) {
+-			t.Helper()
+ 			if lo, hi := Integer(col); lo != wantLo || hi != wantHi {
++				// The helper runs for every lane; register it only when reporting a failure.
++				t.Helper()
+ 				t.Fatalf("n=%d: got %v, %v, want %v, %v in %v", len(col), lo, hi, wantLo, wantHi, col)
+ 			}
+ 		}
+@@ -99,7 +100,6 @@ func testFloat[T FloatT](t *testing.T) {
+ 	t.Run(fmt.Sprintf("%T", inf), func(t *testing.T) {
+ 		r := rand.New(rand.NewSource(1))
+ 		check := func(col []T) {
+-			t.Helper()
+ 			refLo, refHi := inf, -inf
+ 			for _, v := range col {
+ 				if v < refLo {
+@@ -119,6 +119,7 @@ func testFloat[T FloatT](t *testing.T) {
+ 				}
+ 				// == equates +0 and -0; a NaN bound fails.
+ 				if lo, hi := Float(col, from, -from); lo != wantLo || hi != wantHi {
++					t.Helper()
+ 					t.Fatalf("n=%d, bounds=%v,%v: got %v, %v, want %v, %v in %v", len(col), from, -from, lo, hi, wantLo, wantHi, col)
+ 				}
+ 			}
+@@ -211,7 +212,6 @@ func testIntegerValid[T IntegerT](t *testing.T, lowest, highest T) {
+ 	t.Run(fmt.Sprintf("%T", lowest), func(t *testing.T) {
+ 		r := rand.New(rand.NewSource(1))
+ 		check := func(col []T, valid []uint64) {
+-			t.Helper()
+ 			var wantLo, wantHi T
+ 			wantOK := false
+ 			for row, v := range col {
+@@ -225,6 +225,7 @@ func testIntegerValid[T IntegerT](t *testing.T, lowest, highest T) {
+ 			}
+ 			lo, hi, ok := IntegerValid(col, valid)
+ 			if ok != wantOK || lo != wantLo || hi != wantHi {
++				t.Helper()
+ 				t.Fatalf("n=%d: got %v, %v, %v, want %v, %v, %v, valid %x in %v",
+ 					len(col), lo, hi, ok, wantLo, wantHi, wantOK, valid, col)
+ 			}
+@@ -270,7 +271,6 @@ func testFloatValid[T FloatT](t *testing.T) {
+ 	t.Run(fmt.Sprintf("%T", inf), func(t *testing.T) {
+ 		r := rand.New(rand.NewSource(1))
+ 		check := func(col []T, valid []uint64) {
+-			t.Helper()
+ 			refLo, refHi := inf, -inf
+ 			for row, v := range col {
+ 				if valid[row/64]>>(row%64)&1 == 0 {
+@@ -292,6 +292,7 @@ func testFloatValid[T FloatT](t *testing.T) {
+ 					wantHi = refHi
+ 				}
+ 				if lo, hi := FloatValid(col, valid, from, -from); lo != wantLo || hi != wantHi {
++					t.Helper()
+ 					t.Fatalf("n=%d: got %v, %v, want %v, %v, valid %x in %v", len(col), lo, hi, wantLo, wantHi, valid, col)
+ 				}
+ 			}
 ```
 
-**File**: `.github/workflows/iceberg-connector.yml` (modified, +2/-3)
+**File**: `pkg/container/types/typeswitch_test.go` (modified, +79/-26)
 ```diff
-@@ -40,9 +40,8 @@ jobs:
-       - uses: actions/setup-go@v5
-         with:
-           go-version-file: go.mod
--          cache-dependency-path: |
--            go.sum
--            pkg/iceberg/adapter/iceberggo/go.sum
-+          # PR-scoped module copies compete with the trusted SCA cache.
-+          cache: false
+@@ -16,6 +16,7 @@ package types
  
-       - name: Verify nested adapter module is in sync
-         working-directory: pkg/iceberg/adapter/iceberggo
-```
-
-**File**: `Makefile` (modified, +19/-4)
-```diff
-@@ -1593,9 +1593,22 @@ generate-frontend-mocks: cgo
- .PHONY: static-check static-check-analysis static-check-golangci
- GOLANGCI_LINT_CONCURRENCY ?=
- GOLANGCI_LINT_CONCURRENCY_FLAG := $(if $(strip $(GOLANGCI_LINT_CONCURRENCY)),--concurrency $(strip $(GOLANGCI_LINT_CONCURRENCY)))
-+STATIC_CHECK_ENV = $(CGO_OPTS)
-+STATIC_CHECK_GO_CONCURRENCY := $(strip $(GOLANGCI_LINT_CONCURRENCY))
-+ifneq ($(filter-out 0,$(strip $(GOLANGCI_LINT_CONCURRENCY))),)
-+ifeq ($(GITHUB_ACTIONS),true)
-+# Bound package builds independently of golangci-lint analysis workers.
-+STATIC_CHECK_GO_CONCURRENCY := 2
-+# molint and its compiler children inherit this per-process soft target.
-+STATIC_CHECK_MOLINT_ENV := GOMEMLIMIT=2GiB
-+# The analyzers read Go export data. CI can omit DWARF from MatrixOne archives.
-+STATIC_CHECK_CI_GCFLAGS := -gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false
-+endif
-+STATIC_CHECK_ENV += GOFLAGS="$(strip $(STATIC_CHECK_CI_GCFLAGS) $$(go env GOFLAGS) -p=$(STATIC_CHECK_GO_CONCURRENCY))"
-+endif
- STATIC_CHECK_PACKAGES ?= ./...
--STATIC_CHECK_MOLINT = $(CGO_OPTS) molint check $(GO_MODULE_MODE) $(STATIC_CHECK_PACKAGES)
--STATIC_CHECK_GOLANGCI = $(CGO_OPTS) golangci-lint run -v $(GOLANGCI_LINT_CONCURRENCY_FLAG) -c .golangci.yml $(STATIC_CHECK_PACKAGES)
-+STATIC_CHECK_MOLINT = $(STATIC_CHECK_MOLINT_ENV) $(STATIC_CHECK_ENV) molint check $(GO_MODULE_MODE) $(STATIC_CHECK_PACKAGES)
-+STATIC_CHECK_GOLANGCI = $(STATIC_CHECK_ENV) golangci-lint run -v $(GOLANGCI_LINT_CONCURRENCY_FLAG) -c .golangci.yml $(STATIC_CHECK_PACKAGES)
- static-check: override STATIC_CHECK_PACKAGES = ./...
- static-check: config err-check
- 	$(STATIC_CHECK_MOLINT)
-@@ -1609,7 +1622,7 @@ static-check: config err-check
- static-check-analysis: err-check
- 	@set -e; packages='./...'; \
- 	if [ "$${GITHUB_ACTIONS:-}" = true ] && command -v node >/dev/null 2>&1; then \
--		packages=$$($(CGO_OPTS) node .github/ci/static-analysis.cjs); \
-+		packages=$$($(STATIC_CHECK_ENV) node .github/ci/static-analysis.cjs); \
- 	else \
- 		if [ "$${GITHUB_ACTIONS:-}" = true ]; then \
- 			echo "SCA selection: full graph (Node unavailable on PATH in CI)" >&2; \
-@@ -1631,13 +1644,15 @@ static-check-selected:
- STATIC_CHECK_BASE ?= $(shell git rev-parse --verify -q upstream/main >/dev/null && echo upstream/main || echo origin/main)
- .PHONY: static-check-changed
- static-check-changed: err-check
--	@set -e; packages=$$(SCA_LOCAL_BASE='$(STATIC_CHECK_BASE)' $(CGO_OPTS) node .github/ci/static-analysis.cjs); \
-+	@set -e; packages=$$(SCA_LOCAL_BASE='$(STATIC_CHECK_BASE)' $(STATIC_CHECK_ENV) node .github/ci/static-analysis.cjs); \
- 	$(MAKE) --no-print-directory static-check-selected STATIC_CHECK_PACKAGES="$$packages"
- 
- # Trusted cache producers only need to populate golangci-lint's analysis
- # cache. This is not a reduced validation gate; PR and local SCA continue to
- # use static-check-analysis or static-check above.
- static-check-golangci: override STATIC_CHECK_PACKAGES = ./...
-+# The standalone cache producer builds the whole graph from an empty Go cache.
-+static-check-golangci: STATIC_CHECK_GO_CONCURRENCY = $(strip $(GOLANGCI_LINT_CONCURRENCY))
- static-check-golangci:
- 	$(STATIC_CHECK_GOLANGCI)
- 
-```
-
-**File**: `pkg/fileservice/qcloud_load_close_test.go` (removed, +0/-159)
-```diff
-@@ -1,159 +0,0 @@
--// Copyright 2026 Matrix Origin
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--package fileservice_test
--
--import (
--	"context"
--	"encoding/csv"
--	"fmt"
--	"io"
--	"net/http"
--	"strconv"
--	"strings"
--	"sync/atomic"
--	"testing"
--
--	"github.com/matrixorigin/matrixone/pkg/fileservice"
--	"github.com/matrixorigin/matrixone/pkg/sql/colexec/external"
--	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
--	"github.com/stretchr/testify/require"
--)
--
--type cosProbeTransport func(*http.Request) (*http.Response, error)
--
--func (f cosProbeTransport) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
--
--type cosProbeBody struct {
--	io.Reader
--	reads, bytes int
--	size         int
--	closed       atomic.Bool // S3FS also retains a finalizer as a cleanup fallback.
--}
--
--func (b *cosProbeBody) Read(p []byte) (int, error) {
--	b.reads++
--	n, err := b.Reader.Read(p)
--	b.bytes += n
--	return n, err
--}
--
--func (b *cosProbeBody) Close() error { b.closed.Store(true); return nil }
--
--type cosProbeFS struct {
--	*fileservice.S3FS
--	t      *testing.T
--	bodies *[]*cosProbeBody
--}
--
--func (fs *cosProbeFS) Read(ctx context.Context, vec *fileservice.IOVector) error {
--	for _, body := range *fs.bodies {
--		require.True(fs.t, body.closed.Load(), "previous probe must close before the next opens")
--	}
--	if err := fs.S3FS.Read(ctx, vec); err != nil {
--		return err
--	}
--	require.Len(fs.t, vec.Entries, 1)
--	ptr := vec.Entries[0].ReadCloserForRead
--	*ptr = &cosProbeCloser{ReadCloser: *ptr, body: (*fs.bodies)[len(*fs.bodies)-1], t: fs.t}
--	return nil
--}
--
--type cosProbeCloser struct {
--	io.ReadCloser
--	body *cosProbeBody
--	t    *testing.T
--}
--
--func (r *cosProbeCloser) Close() error {
--	reads, consumed := r.body.reads, r.body.bytes
--	// The fixture must actually leave a tail; otherwise a draining Close passes.
--	require.Less(r.t, consumed, r.body.size)
--	err := r.ReadCloser.Close()
--	require.Equal(r.t, reads, r.body.reads, "probe Close must not read the COS response")
--	require.Equal(r.t, consumed, r.body.bytes, "probe Close must not download the tail")
--	require.True(r.t, r.body.closed.Load())
--	return err
--}
--
--func TestReadFileOffsetCOSCloseDoesNotReadTail(t *testing.T) {
--	for _, strict := range []bool{false, true} {
--		for _, term := range []string{"\n", "||"} {
--			t.Run(fmt.Sprintf("strict=%v/term=%q", strict, term), func(t *testing.T) {
--				// Leave more than the parser's 320 KiB read-ahead after every guess.
--				// Unique IDs make independent partition parsing detect lost/repeated rows.
--				const rows = 12288
--				payload := strings.Repeat("x", 120)
--				var content strings.Builder
--				for i := 0; i < rows; i++ {
--					fmt.Fprintf(&content, "%06d,%s%s", i, payload, term)
--				}
--				data := content.String()
--				var bodies []*cosProbeBody
--				fs := fileservice.NewQCloudFileServiceWithTransportForTest(cosProbeTransport(func(req *http.Request) (*http.Response, error) {
--					rang := strings.TrimPrefix(req.Header.Get("Range"), "bytes=")
--					start, end, ok := strings.Cut(rang, "-")
--					require.True(t, ok)
--					require.Empty(t, end, "probe retains its unbounded range semantics")
--					offset, err := strconv.Atoi(start)
--					require.NoError(t, err)
--					body := &cosProbeBody{Reader: strings.NewReader(data[offset:]), size: len(data) - offset}
--					bodies = append(bodies, body)
--					t.Cleanup(func() { _ = body.Close() })
--					return &http.Response{StatusCode: http.StatusPartialContent,
--						Header:        http.Header{"Content-Length": {strconv.Itoa(body.size)}},
--						ContentLength: int64(body.size), Body: body, Request: req}, nil
--				}))
--				ctx := fileservice.WithSQLFileAccess(t.Context(), "sys", "moadmin")
--				t.Cleanup(func() { fs.Close(ctx) })
--				param := &tree.ExternParam{
--					ExParamConst: tree.ExParamConst{Filepath: "etl:/probe.csv", Format: tree.CSV, ScanType: tree.INFILE,
--						CompressType: tree.NOCOMPRESS, Tail: &tree.TailParameter{Lines: tree.NewLines("", term)}},
--					ExParam: tree.ExParam{Ctx: ctx, FileService: &cosProbeFS{S3FS: fs, t: t, bodies: &bodies}, Strict: strict},
--				}
--				offsets, err := external.ReadFileOffset(param, 4, int64(len(data)), nil)
--				require.NoError(t, err)
--				rowSize := int64(6 + 1 + len(payload) + len(term))
--				var want []int64
--				start := int64(0)
--				for i := 0; i < 3; i++ {
--					next := start + int64(len(data))/4
--					if strict {
--						next += rowSize // strict probing reads the row starting at guess.
--					}
-```
-
-**File**: `pkg/fileservice/qcloud_sdk_close_test.go` (modified, +51/-12)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"net/url"
- 	"strconv"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 	"testing/iotest"
- 	"time"
-@@ -32,22 +33,14 @@ import (
- 	cos "github.com/tencentyun/cos-go-sdk-v5"
- )
- 
--// NewQCloudSDKWithTransportForTest is test-only so an external test package can
--// exercise a real LOAD consumer without a fileservice -> external import cycle.
--func NewQCloudSDKWithTransportForTest(transport http.RoundTripper) *QCloudSDK {
-+func newQCloudSDKWithTransport(transport http.RoundTripper) *QCloudSDK {
- 	client := cos.NewClient(&cos.BaseURL{BucketURL: &url.URL{Scheme: "https", Host: "cos.invalid"}},
- 		&http.Client{Transport: transport})
- 	client.Conf.EnableCRC = false
- 	client.Conf.RetryOpt.Count = 0
- 	return &QCloudSDK{name: "cos-close-test", client: client}
+ import (
+ 	"bufio"
++	"bytes"
+ 	"flag"
+ 	"fmt"
+ 	"go/ast"
+@@ -63,6 +64,15 @@ var typeSwitchFamilies = []struct {
+ 	{"temporal", oidHas(T.IsDateRelate), nil},
  }
  
--// NewQCloudFileServiceWithTransportForTest supplies the real cache-free S3FS
--// stream wrappers as well as the COS adapter to the external consumer test.
--func NewQCloudFileServiceWithTransportForTest(transport http.RoundTripper) *S3FS {
--	return &S3FS{name: "etl", storage: NewQCloudSDKWithTransportForTest(transport), ioMerger: NewIOMerger()}
--}
--
- type qcloudCloseBody struct {
- 	io.Reader
- 	reads, bytes, closes int
-@@ -122,7 +115,7 @@ func TestQCloudSDKCloseDoesNotReadResponse(t *testing.T) {
- 			}
- 			body := newQCloudCloseBody(t, strings.NewReader(payload))
- 			body.closeErr = tc.closeErr
--			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-+			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
- 				require.Equal(t, wantRange, req.Header.Get("Range"))
- 				if tc.identity == "etag" {
- 					require.Equal(t, `"etag"`, req.Header.Get("If-Match"))
-@@ -190,7 +183,7 @@ func TestQCloudSDKReadErrorClose(t *testing.T) {
- 				source = qcloudCloseContextReader{ctx: ctx, Reader: strings.NewReader("unread tail")}
- 			}
- 			body := newQCloudCloseBody(t, source)
--			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-+			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
- 				return qcloudCloseResponse(req, body, 16), nil
- 			}))
- 			reader, err := sdk.Read(ctx, "object", nil, nil)
-@@ -244,7 +237,7 @@ func TestQCloudSDKRetryCloseDoesNotReadResponse(t *testing.T) {
- 			first := newQCloudCloseBody(t, io.MultiReader(strings.NewReader("bc"), &qcloudCloseRetryError{}, strings.NewReader("defgh")))
- 			second := newQCloudCloseBody(t, strings.NewReader("defgh"))
- 			var ranges []string
--			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-+			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
- 				ranges = append(ranges, req.Header.Get("Range"))
- 				if len(ranges) == 1 {
- 					return qcloudCloseResponse(req, first, 7), nil
-@@ -292,6 +285,52 @@ func TestQCloudSDKRetryCloseDoesNotReadResponse(t *testing.T) {
- 	}
- }
- 
-+func TestS3FSReadCOSStreamCloseDoesNotDrain(t *testing.T) {
-+	const content = "row,value\nremaining data\n"
-+	const offset = 3
-+	body := &qcloudCloseBody{Reader: strings.NewReader(content[offset:])}
-+	var closed atomic.Bool // S3FS may also close the response in a finalizer.
-+	gets := 0
-+	sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-+		gets++
-+		require.Equal(t, "bytes=3-", req.Header.Get("Range"))
-+		responseBody := &readCloser{
-+			r: body,
-+			closeFunc: func() error {
-+				closed.Store(true)
-+				return nil
-+			},
-+		}
-+		return qcloudCloseResponse(req, responseBody, len(content)-offset), nil
-+	}))
-+	ctx := t.Context()
-+	fs := &S3FS{name: "etl", storage: sdk, ioMerger: NewIOMerger()}
-+	t.Cleanup(func() { fs.Close(ctx) })
-+	var stream io.ReadCloser
-+	defer func() {
-+		if stream != nil && !closed.Load() {
-+			_ = stream.Close()
-+		}
-+	}()
-+	require.NoError(t, fs.Read(ctx, &IOVector{
-+		FilePath: "etl:/probe.csv", Policy: SkipAllCache,
-+		Entries: []IOEntry{{Offset: offset, Size: -1, ReadCloserForRead: &stream}},
-+	}))
-+	require.NotNil(t, stream)
-+	got := make([]byte, 2)
-+	_, err := io.ReadFull(stream, got)
-+	require.NoError(t, err)
-+	require.Equal(t, content[offset:offset+len(got)], string(got))
-+	require.Equal(t, len(got), body.bytes, "the probe must leave an unread tail")
-+	require.False(t, closed.Load())
-+	reads := body.reads
-+	require.NoError(t, stream.Close())
-+	require.True(t, closed.Load())
-+	require.Equal(t, 1, gets)
-+	require.Equal(t, reads, body.reads, "close must not read the COS response")
-+	require.Equal(t, len(got), body.bytes)
++var typeSwitchPredicateFamilies = map[string]string{
++	"IsFloat":             "float",
++	"IsLowPrecisionFloat": "float",
++	"IsArray":             "vector",
++	"IsArrayRelate":       "vector",
++	"IsDecimal":           "decimal",
++	"IsDateRelate":        "temporal",
 +}
 +
- func TestQCloudSDKCloseReleasesUnfinishedHTTPResponse(t *testing.T) {
- 	const prefix = "prefix"
- 	prefixSent, requestEnded, releaseTail := make(chan struct{}), make(chan struct{}), make(chan struct{})
+ // oidByName maps the name of each T constant with an OidString to its value.
+ var oidByName = func() map[string]T {
+ 	m := map[string]T{}
+@@ -159,20 +169,47 @@ func typeSwitchFamilyMembers(t *testing.T) map[string][]string {
+ func scanTypeSwitches(t *testing.T, root string, families map[string][]string) (map[string][]string, []string) {
+ 	found := map[string][]string{}
+ 	var bare []string
+-	fset := token.NewFileSet()
++	var candidates [][]byte
++	for _, members := range families {
++		for _, name := range members {
++			candidates = append(candidates, []byte(name))
++		}
++	}
++	for name := range typeSwitchPredicateFamilies {
++		candidates = append(candidates, []byte(name))
++	}
+ 	err := filepath.Walk(filepath.Join(root, "pkg"), func(path string, info os.FileInfo, err error) error {
+ 		if err != nil {
+ 			return err
+ 		}
+ 		if info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+ 			return nil
+ 		}
+-		// The scan reads syntax and comments only; it never uses the parser's
+-		// deprecated identifier resolution. Still parse every Go source file.
+-		f, err := parser.ParseFile(fset, path, nil, parser.ParseComments|parser.SkipObjectResolution)
++		source, err := os.ReadFile(path)
+ 		if err != nil {
+ 			return err
+ 		}
++		potentialMatch := false
++		for _, name := range candidates {
++			if bytes.Contains(source, name) {
++				potentialMatch = true
++				break
++			}
++		}
++		// Parse every file for syntax errors. Only candidates need their
++		// comments retained and the AST inspected for type-family uses.
++		mode := parser.SkipObjectResolution
++		if potentialMatch {
++			mode |= parser.ParseComments
++		}
++		fset := token.NewFileSet()
++		f, err := parser.ParseFile(fset, path, source, mode)
++		if err != nil {
++			return err
++		}
++		if !potentialMatch {
++			return nil
++		}
+ 		rel, _ := filepath.Rel(root, path)
+ 		rel = filepath.ToSlash(rel)
+ 		comments := map[int]string{}
+@@ -317,29 +354,15 @@ func typeComparisonChain(e *ast.BinaryExpr, families map[string][]string, seen m
+ 			if !ok {
+ 				return
+ 			}
+-			switch sel.Sel.Name {
+-			case "IsFloat":
+-				for _, m := range families["float"] {
+-					names[m] = true
+-				}
+-			case "IsLowPrecisionFloat":
+-				for _, m := range families["float"] {
+-					if m != "T_float32" && m != "T_float64" {
+-						names[m] = true
+-					}
+-				}
+-			case "IsArray", "IsArrayRelate":
+-				for _, m := range families["vector"] {
+-					names[m] = true
+-				}
+-			case "IsDecimal":
+-				for _, m := range families["decimal"] {
+-					names[m] = true
+-				}
+-			case "IsDateRelate":
+-				for _, m := range families["temporal"] {
+-					names[m] = true
++			family, ok := typeSwitchPredicateFamilies[sel.Sel.Name]
++			if !ok {
++				return
++			}
++			for _, m := range families[family] {
++				if sel.Sel.Name == "IsLowPrecisionFloat" && (m == "T_float32" || m == "T_float64") {
++					continue
+ 				}
++				names[m] = true
+ 			}
+ 		}
+ 	}
+@@ -430,6 +453,36 @@ func TestTypeSwitchBaselineProblems(t *testing.T) {
+ 	require.Equal(t, []string{"T_a", "T_b"}, siteMisses("p.go:3 f: temporal chain misses T_a, T_b"))
+ }
+ 
++func TestScanTypeSwitches(t *testing.T) {
++	root := t.TempDir()
++	path := filepath.Join(root, "pkg")
++	require.NoError(t, os.Mkdir(path, 0o755))
++	source := `package example
++func ordinary() {}
++func untagged(v T) {
++	switch v { case T_decimal64: }
++}
++func tagged(v T) {
++	// typeswitch:partial intentional example
++	switch v { case T_decimal64: }
++}
++func bare(v T) {
++	// typeswitch:partial
++	switch v { case T_decimal64: }
++}
++func predicate(v T) {
++	if v.IsLowPrecisionFloat() || v == T_float32 {}
++}
++`
++	require.NoError(t, os.WriteFile(filepath.Join(path, "fixture.go"), []byte(source), 0o600))
++	require.NoError(t, os.WriteFile(filepath.Join(path, "ordinary.go"), []byte("package example\nfunc ordinaryOnly() {}\n"), 0o600))
++	found, bare := scanTypeSwitches(t, root, typeSwitchFamilyMembers(t))
++	require.Len(t, found, 2)
++	require.Len(t, found["pkg/fixture.go\tuntagged\tdecimal"], 1)
++	require.Len(t, found["pkg/fixture.go\tpredicate\tfloat chain"], 1)
++	require.Equal(t, []string{"pkg/fixture.go:12"}, bare)
++}
++
+ // baselineEntry is one line of typeswitch_baseline.txt: how many untagged
+ // partial switches a file, function and family may hold, and the members they
+ // may miss.
 ```
 
-**File**: `pkg/iceberg/adapter/iceberggo/go.sum` (modified, +0/-88)
+**File**: `pkg/container/vector/marshal_to_bytes_test.go` (modified, +15/-7)
 ```diff
-@@ -62,8 +62,6 @@ github.com/Joker/hpp v1.0.0/go.mod h1:8x5n+M1Hp5hC0g8okX3sR3vFQwynaX/UgSOM9MeBKz
- github.com/Joker/jade v1.0.1-0.20190614124447-d475f43051e7/go.mod h1:6E6s8o2AE4KhCrqr6GRJjdC/gNfTdxkIXvuGZZda2VM=
- github.com/KimMachineGun/automemlimit v0.6.0 h1:p/BXkH+K40Hax+PuWWPQ478hPjsp9h1CPDhLlA3Z37E=
- github.com/KimMachineGun/automemlimit v0.6.0/go.mod h1:T7xYht7B8r6AG/AqFcUdc7fzd2bIdBKmepfP2S1svPY=
--github.com/Masterminds/semver/v3 v3.4.0 h1:Zog+i5UMtVoCU8oKka5P7i9q9HgrJeGzI9SA1Xbatp0=
--github.com/Masterminds/semver/v3 v3.4.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
- github.com/QcloudApi/qcloud_sign_golang v0.0.0-20141224014652-e4130a326409/go.mod h1:1pk82RBxDY/JZnPQrtqHlUFfCctgdorsd9M06fMynOM=
- github.com/RoaringBitmap/roaring/v2 v2.16.0 h1:Kys1UNf49d5W8Tq3bpuAhIr/Z8/yPB+59CO8A6c/BbE=
- github.com/RoaringBitmap/roaring/v2 v2.16.0/go.mod h1:eq4wdNXxtJIS/oikeCzdX1rBzek7ANzbth041hrU8Q4=
-@@ -89,8 +87,6 @@ github.com/aliyun/credentials-go v1.3.10 h1:45Xxrae/evfzQL9V10zL3xX31eqgLWEaIdCo
- github.com/aliyun/credentials-go v1.3.10/go.mod h1:Jm6d+xIgwJVLVWT561vy67ZRP4lPTQxMbEYRuT2Ti1U=
- github.com/andybalholm/brotli v1.2.2 h1:HzTuoo2ErYQqf5qvcJInB8uvqSVxRttzkFexPWtnceM=
- github.com/andybalholm/brotli v1.2.2/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
--github.com/apache/arrow-go/v18 v18.7.0 h1:Vw/i+cJyebUofT7JlqFpe65LrmwxULn166jjwStM4HY=
--github.com/apache/arrow-go/v18 v18.7.0/go.mod h1:PM6IigLJkdMwIpeHXnymo+xZ52f42a9EYiLtRel4p/A=
- github.com/apache/iceberg-go v0.5.0 h1:wQj4CK5YiXZcB+tj19gWG+Jf1I6MiORQ/StSL/E5gGQ=
- github.com/apache/iceberg-go v0.5.0/go.mod h1:F/rdP1yZmnO4mQ0Qew2HTGdc+ZV57cRfxbbq/uJm1eM=
- github.com/armon/consul-api v0.0.0-20180202201655-eb2c6b5be1b6/go.mod h1:grANhF5doyWs3UAsr3K4I6qtAmlQcZDesFNEHPZAzj8=
-@@ -148,10 +144,6 @@ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/bits-and-blooms/bitset v1.24.2 h1:M7/NzVbsytmtfHbumG+K2bremQPMJuqv1JD3vOaFxp0=
- github.com/bits-and-blooms/bitset v1.24.2/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
--github.com/blevesearch/mmap-go v1.2.0 h1:l33nNKPFcBjJUMwem6sAYJPUzhUCABoK9FxZDGiFNBI=
--github.com/blevesearch/mmap-go v1.2.0/go.mod h1:Vd6+20GBhEdwJnU1Xohgt88XCD/CTWcqbCNxkZpyBo0=
--github.com/blevesearch/vellum v1.2.0 h1:xkDiOEsHc2t3Cp0NsNZZ36pvc130sCzcGKOPMzXe+e0=
--github.com/blevesearch/vellum v1.2.0/go.mod h1:uEcfBJz7mAOf0Kvq6qoEKQQkLODBF46SINYNkZNae4k=
- github.com/bytedance/gopkg v0.1.3 h1:TPBSwH8RsouGCBcMBktLt1AymVo2TVsBVCY4b6TnZ/M=
- github.com/bytedance/gopkg v0.1.3/go.mod h1:576VvJ+eJgyCzdjS+c4+77QF3p7ubbtiKARP3TxducM=
- github.com/bytedance/sonic v1.15.5 h1:gKWTBfYCIQpQHZ7LpwGf9Gj3N88ZN0G/GaB3EQhiGXE=
-@@ -169,8 +161,6 @@ github.com/circonus-labs/circonusllhist v0.1.3/go.mod h1:kMXHVDlOchFAehlya5ePtbp
- github.com/clbanning/mxj v1.8.4 h1:HuhwZtbyvyOw+3Z1AowPkU87JkJUSv751ELWaiTpj8I=
- github.com/clbanning/mxj v1.8.4/go.mod h1:BVjHeAH+rl9rs6f+QIpeRl0tfu10SXn1pUSa5PVGJng=
- github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
--github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
--github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
- github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
- github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
- github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
-@@ -206,8 +196,6 @@ github.com/coreos/go-etcd v2.0.0+incompatible/go.mod h1:Jez6KQU2B/sWsbdaef3ED8Nz
- github.com/coreos/go-semver v0.2.0/go.mod h1:nnelYz7RCh+5ahJtPPxZlU+153eP4D4r3EedlOD2RNk=
- github.com/coreos/go-systemd/v22 v22.7.0 h1:LAEzFkke61DFROc7zNLX/WA2i5J8gYqe0rSj9KI28KA=
- github.com/coreos/go-systemd/v22 v22.7.0/go.mod h1:xNUYtjHu2EDXbsxz1i41wouACIwT7Ybq9o0BQhMwD0w=
--github.com/cpegeric/pdftotext-go v0.0.0-20241112123704-49cb86a3790e h1:tQSCiEjYPRU+AuuVR+zd+xYVOsEqX1clPhmIAM6FCHU=
--github.com/cpegeric/pdftotext-go v0.0.0-20241112123704-49cb86a3790e/go.mod h1:zt7uTOYu0EEeKatGaTi9JiP0I9ePHpDvjAwpfPXh/N0=
- github.com/cpegeric/usearch/golang v0.0.0-20261026183644-b1f5768c8466 h1:5iYxnHNPn2mzsUZIJ6jAGJtvurVbvPQ26gNDxc4gYbE=
- github.com/cpegeric/usearch/golang v0.0.0-20261026183644-b1f5768c8466/go.mod h1:Yiy8rpzXHNHsn6DdcHk5cJyNRUBcQIsUjcugeiFuM6I=
- github.com/cpuguy83/go-md2man v1.0.10/go.mod h1:SmD6nW6nTyfqj6ABTjUi3V3JVMnlJmwcJI5acqYI6dE=
-@@ -216,29 +204,17 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
- github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
- github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
- github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
--github.com/
-```
-
-**File**: `pkg/sql/colexec/external/line_terminator_boundary_test.go` (modified, +81/-0)
-```diff
-@@ -17,6 +17,7 @@ package external
+@@ -17,6 +17,7 @@ package vector
  import (
  	"bytes"
- 	"context"
-+	"encoding/csv"
- 	"errors"
  	"fmt"
- 	"io"
-@@ -185,6 +186,86 @@ func TestReadFileOffsetNonStrictLineTerminators(t *testing.T) {
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
+@@ -25,15 +26,22 @@ import (
+ )
+ 
+ // requireSameRows checks that got holds want's logical rows.
+-func requireSameRows(t *testing.T, want, got *Vector) {
++func requireSameRows(t *testing.T, want, got *Vector, labels ...string) {
+ 	t.Helper()
+-	require.Equal(t, want.Length(), got.Length())
+-	require.Equal(t, *want.GetType(), *got.GetType())
+-	require.Equal(t, want.IsConst(), got.IsConst())
++	label := strings.Join(labels, " ")
++	require.Equal(t, want.Length(), got.Length(), label)
++	require.Equal(t, *want.GetType(), *got.GetType(), label)
++	require.Equal(t, want.IsConst(), got.IsConst(), label)
+ 	for i := 0; i < want.Length(); i++ {
+-		require.Equal(t, want.IsNull(uint64(i)), got.IsNull(uint64(i)), "row %d", i)
+-		if !want.IsNull(uint64(i)) {
+-			require.Equal(t, want.GetRawBytesAt(i), got.GetRawBytesAt(i), "row %d", i)
++		wantNull, gotNull := want.IsNull(uint64(i)), got.IsNull(uint64(i))
++		if wantNull != gotNull {
++			t.Fatalf("%s row %d: got null=%v, want null=%v", label, i, gotNull, wantNull)
++		}
++		if !wantNull {
++			wantBytes, gotBytes := want.GetRawBytesAt(i), got.GetRawBytesAt(i)
++			if (wantBytes == nil) != (gotBytes == nil) || !bytes.Equal(wantBytes, gotBytes) {
++				t.Fatalf("%s row %d: got %#v, want %#v", label, i, gotBytes, wantBytes)
++			}
+ 		}
  	}
  }
+```
+
+**File**: `pkg/container/vector/scatter_mask_test.go` (modified, +11/-3)
+```diff
+@@ -53,13 +53,21 @@ func TestScatterByMaskInvertsUnionByMask(t *testing.T) {
+ 					require.NoError(t, compact.UnionByMask(src, mask, mp), name)
  
-+func TestReadFileOffsetClosesPartialCSVProbes(t *testing.T) {
-+	for _, strict := range []bool{false, true} {
-+		for _, term := range []string{"\n", "||"} {
-+			t.Run(fmt.Sprintf("strict=%v/term=%q", strict, term), func(t *testing.T) {
-+				// Leave an unread tail beyond the parser's read-ahead in each probe.
-+				const rows, readers = 12288, 4
-+				payload := strings.Repeat("x", 120)
-+				var content strings.Builder
-+				for i := range rows {
-+					fmt.Fprintf(&content, "%06d,%s%s", i, payload, term)
-+				}
-+				data := content.String()
-+				starts := make([]int64, 0, readers-1)
-+				closed := 0
-+				fs := boundaryTestFS{read: func(_ context.Context, v *fileservice.IOVector) error {
-+					require.Equal(t, len(starts), closed, "close the previous probe before opening another")
-+					require.Len(t, v.Entries, 1)
-+					entry := v.Entries[0]
-+					require.Equal(t, int64(-1), entry.Size)
-+					require.True(t, v.Policy&fileservice.SkipAllCache == fileservice.SkipAllCache, "probe skips all caches")
-+					require.NotNil(t, entry.ReadCloserForRead)
-+					require.GreaterOrEqual(t, entry.Offset, int64(0))
-+					require.Less(t, entry.Offset, int64(len(data)))
-+					starts = append(starts, entry.Offset)
-+					input := strings.NewReader(data[entry.Offset:])
-+					*entry.ReadCloserForRead = boundaryTestReader{
-+						Reader: input,
-+						close: func() {
-+							require.Positive(t, input.Len(), "a split probe must leave some data unread")
-+							closed++
-+						},
+ 					want := NewVec(typ, mp)
++					var zero []byte
++					if !typ.IsVarlen() {
++						zero = make([]byte, typ.TypeSize())
 +					}
-+					return nil
-+				}}
-+				ctx := fileservice.WithSQLFileAccess(t.Context(), "sys", "moadmin")
-+				param := &tree.ExternParam{
-+					ExParamConst: tree.ExParamConst{Filepath: "etl:/probe.csv", Format: tree.CSV, ScanType: tree.INFILE,
-+						CompressType: tree.NOCOMPRESS, Tail: &tree.TailParameter{Lines: tree.NewLines("", term)}},
-+					ExParam: tree.ExParam{Ctx: ctx, FileService: fs, Strict: strict},
-+				}
-+				offsets, err := ReadFileOffset(param, readers, int64(len(data)), nil)
-+				require.NoError(t, err)
-+				rowSize := int64(6 + 1 + len(payload) + len(term))
-+				wantOffsets := make([]int64, 0, 2*readers)
-+				wantStarts := make([]int64, 0, readers-1)
-+				start := int64(0)
-+				for range readers - 1 {
-+					next := start + int64(len(data))/readers
-+					probe := start
-+					if strict {
-+						probe = next
-+						next += rowSize
-+					}
-+					wantStarts = append(wantStarts, probe)
-+					wantOffsets = append(wantOffsets, start, next)
-+					start = next
-+				}
-+				require.Equal(t, wantStarts, starts)
-+				require.Equal(t, readers-1, closed)
-+				require.Equal(t, append(wantOffsets, start, -1), offsets)
-+				id := 0
-+				for i := 0; i < len(offsets); i += 2 {
-+					end := offsets[i+1]
-+					if end < 0 {
-+						end = int64(len(data))
-+					}
-+					partition := strings.ReplaceAll(data[offsets[i]:end], term, "\n")
-+					parsed, err := csv.NewReader(strings.NewReader(partition)).ReadAll()
-+					require.NoError(t, err)
-+					for _, row := range parsed {
-+						require.Equal(t, []string{fmt.Sprintf("%06d", id), payload}, row)
-+						id++
-+					}
-+				}
-+				require.Equal(t, rows, id)
-+			})
-+		}
+ 					for r := 0; r < n; r++ {
++						var err error
+ 						if mask.Contains(uint64(r)) {
+-							require.NoError(t, want.UnionOne(src, int64(r), mp))
++							err = want.UnionOne(src, int64(r), mp)
+ 						} else if typ.IsVarlen() {
+-							require.NoError(t, AppendBytes(want, nil, true, mp))
++							err = AppendBytes(want, nil, true, mp)
+ 						} else {
+-							require.NoError(t, appendRawFixed(want, make([]byte, typ.TypeSize()), true, mp))
++							err = appendRawFixed(want, zero, true, mp)
++						}
++						if err != nil {
++							t.Fatalf("%s: build expected row %d: %v", name, r, err)
+ 						}
+ 					}
+ 					got := NewVec(typ, mp)
+```
+
+**File**: `pkg/container/vector/search_bitmap_test.go` (modified, +13/-10)
+```diff
+@@ -189,13 +189,22 @@ func TestSearchFuncsUnionIntoOneBitmap(t *testing.T) {
+ func TestUnionByMaskShortMask(t *testing.T) {
+ 	mp := mpool.MustNewZero()
+ 	r := rand.New(rand.NewSource(5))
++	const maxRows = 1000
++	var values [maxRows][]byte
++	for i := range values {
++		values[i] = []byte(fmt.Sprintf("out-of-line-value-%06d", i))
 +	}
-+}
-+
- // A match may overlap the delimiter that ends the preceding record. Checking
- // only that a range ends in the delimiter cannot detect this corruption.
- func TestReadFileOffsetNonStrictOverlappingBoundary(t *testing.T) {
+ 	for iter := 0; iter < 1000; iter++ {
+-		rows := 1 + r.Intn(1000)
++		rows := 1 + r.Intn(maxRows)
+ 		ints := NewVec(types.T_int64.ToType(), mp)
+ 		strs := NewVec(types.T_varchar.ToType(), mp)
+ 		for i := 0; i < rows; i++ {
+-			require.NoError(t, AppendFixed(ints, int64(i*3), i%97 == 0, mp))
+-			require.NoError(t, AppendBytes(strs, []byte(fmt.Sprintf("out-of-line-value-%06d", i)), i%89 == 0, mp))
++			if err := AppendFixed(ints, int64(i*3), i%97 == 0, mp); err != nil {
++				t.Fatalf("iter %d, row %d: append int: %v", iter, i, err)
++			}
++			if err := AppendBytes(strs, values[i], i%89 == 0, mp); err != nil {
++				t.Fatalf("iter %d, row %d: append string: %v", iter, i, err)
++			}
+ 		}
+ 		length := 1 + r.Intn(rows+100)
+ 		var sels []int64
+@@ -211,13 +220,7 @@ func TestUnionByMaskShortMask(t *testing.T) {
+ 			got := NewVec(*w.GetType(), mp)
+ 			require.NoError(t, want.Union(w, sels, mp))
+ 			require.NoError(t, got.UnionByMask(w, &mask, mp))
+-			require.Equal(t, want.Length(), got.Length(), "iter %d rows %d mask %d", iter, rows, length)
+-			for i := 0; i < want.Length(); i++ {
+-				require.Equal(t, want.IsNull(uint64(i)), got.IsNull(uint64(i)), "iter %d row %d", iter, i)
+-				if !want.IsNull(uint64(i)) {
+-					require.Equal(t, want.GetRawBytesAt(i), got.GetRawBytesAt(i), "iter %d row %d", iter, i)
+-				}
+-			}
++			requireSameRows(t, want, got, fmt.Sprintf("iter %d rows %d mask %d", iter, rows, length))
+ 			want.Free(mp)
+ 			got.Free(mp)
+ 		}
 ```
 
----
-
-### Incident Patch 2: `6f47e854` (2026-12-03)
-**Commit Message**: fix: stabilize floating BIT_COUNT conversion across plans and upgrades (#32920)
-
-## What type of PR is this?
-
-- [x] BUG
-
-## Which issue(s) this PR fixes:
-
-Fixes #32506
-Fixes #32924
-
-Related: #33036
-
-## What this PR does / why we need it:
-
-`BIT_COUNT` now distinguishes a FLOAT/DOUBLE field from an explicit
-floating CAST and ordinary floating arithmetic. For example, a stored `d
-= 3.9` produces 1 while `CAST(d AS DOUBLE)` produces 2. The conversion
-is retained through filters, CTAS, grouping, prepared statements and
-supported scalar subqueries. Direct `IF`/`CASE` uses the selected arm's
-conversion without evaluating masked arms. DOUBLE field overflow
-diagnostics are emitted for the selected rows.
-
-Safe grouped string predicates retain the selected arm using the
-existing representative row, and repeated predicates share a nullable
-boolean input. Exact group expressions remain legal under
-`ONLY_FULL_GROUP_BY` even when their source columns cannot be replayed.
-Unsafe or volatile selectors, and strict selectors whose inputs are not
-group-determined, use the grouped value's conversion and can differ from
-the ungrouped expression. A same-domain floating unary plus in a
-transparent nested s
-
-**File**: `docs/guides/upgrade-4.2-to-main.md` (modified, +102/-0)
+**File**: `pkg/container/vector/sql_compare_test.go` (modified, +24/-14)
 ```diff
-@@ -59,6 +59,108 @@ any commits with an unknown outcome have resolved; a network error can leave a
- remote commit pending after its local operation exits. Do not treat an empty
- metadata or job table as proof that remote writes have finished.
- 
-+## Floating-point `BIT_COUNT` after upgrade
-+
-+Existing generated columns keep their v4.2.8 `BIT_COUNT` bindings on later
-+reads and writes. New expressions use the conversion of their operand: a
-+FLOAT or DOUBLE field and a real literal round to even, while an explicit
-+floating cast truncates. Other floating arithmetic uses signed integer
-+conversion and reports an out-of-range error. Floating casts retain the
-+existing MatrixOne saturation behavior outside their integer range; MySQL can
-+report an error for those values. A direct `IF` or `CASE` uses the selected
-+arm's conversion.
-+When a grouped selector cannot be safely replayed, such as a volatile or
-+warning-producing condition, `BIT_COUNT` instead uses the grouped value's
-+conversion. The same applies in `ONLY_FULL_GROUP_BY` when the selector's
-+source columns are not group-determined.
-+
-+New generated columns may persist floating `BIT_COUNT` overloads that v4.2.8
-+cannot execute. Returning to v4.2.8 requires restoring the complete pre-upgrade
-+backup; restoring it discards all changes made after that backup.
-+
-+A floating `IF` or `CASE` exposed as a derived-table column is read as a
-+field, even if the optimizer removes that projection. For example, with two
-+rows `(id, d) = (1, 3.9), (2, 3.9)`, the direct expression
-+`BIT_COUNT(IF(id=1,d,CAST(d AS DOUBLE)))` returns `1, 2`; selecting the same
-+`IF` as `x` in a derived table and evaluating `BIT_COUNT(x)` returns `1, 1`.
-+MySQL can use different conversion semantics when it implicitly merges or
-+materializes a derived table. Explicit materialization boundaries such as
-+`LIMIT` also expose a field. The no-op `OFFSET 0` is normalized away and does
-+not create a materialization boundary.
-+
-+## Restore a verified v4.2 physical table dump
-+
-+A physical v1 table dump records schema and object checksums. It omits the
-+source build and executable expression bindings. Use your source records to
-+establish that the archive and affected expressions were authored by a GA
-+release from `v4.2.0` through `v4.2.9` or by one of the verified hotfixes
-+listed below. Obtain the SHA-256 of the original `manifest.json` from your
-+verified backup records. The checksum identifies the archived bytes. The
-+source records establish their provenance.
-+
-+| GA family | Verified exact hotfix labels |
-+| --- | --- |
-+| `v4.2.1` | `v4.2.1-hotfix-20260902`, `v4.2.1-hotfix-20260909`, `v4.2.1-hotfix-20260916`, `v4.2.1-hotfix-20261025`, `v4.2.1-hotfix-20261026`, `v4.2.1-hotfix-20261029`, `v4.2.1-hotfix-20261030`, `v4.2.1-hotfix-20261103`, `v4.2.1-hotfix-20261115`, `v4.2.1-hotfix-20261117` |
-+| `v4.2.6` | `v4.2.6-hotfix-20261021`, `v4.2.6-hotfix-20261025` |
-+| `v4.2.8` | `v4.2.8-hotfix-20261114`, `v4.2.8-hotfix-20261119`, `v4.2.8-hotfix-20261124` |
-+
-+Use the recorded hotfix label for these archives. The source-only
-+`v4.2.1-hotfix-20261104` tag lacks a verified release artifact. The
-+`v4.2.8-hotfix-20261126` and `v4.2.8-hotfix-20261127` releases added an explicit
-+column charset marker to their v1 fingerprints. For archives outside the
-+verified families, recover the original source and re-export a bound dump.
-+
-+Run as a restore administrator with the exact source release label. The
-+target must be empty if it exists. With a verified manifest, LOAD can also
-+recreate the target from the source definition.
-+
-+```sql
-+LOAD TABLE restored FROM '/archive/table'
-+  WITH RELEASE 'v4.2.8' CHECKSUM '<manifest-sha256>';
-+```
-+
-+This option verifies the released schema fingerprint and each object
-+checksum. It can recover `BIT_COUNT` on a FLOAT or DOUBLE column, including
-+unary plus and minus on floating operands, or on explicit FLOAT and DOUBLE
-+casts of supported numeric operands. In generated columns and CHECK
-+comparison operands, addition, subtraction and multiplication of verified
-+counts and nonnegative integer literals are supported when every intermediate
-+result is nonnegative and exactly representable in DOUBLE. CHECK predicates
-+can combine verified comparisons, BETWEEN predicates and boolean constants
-+using AND, OR, XOR and NOT. An anonymous CHECK uses its released name only
-+for matching the archive fingerprint. A supported folded numeric DEFAULT
-+retains the value produced by the released binding.
-+
-+A matching target can contain numeric columns and supported native types,
-+including BOOLEAN, DATE, TIME, DATETIME, TIMESTAMP, YEAR, UUID, BINARY,
-+VARBINARY, JSON, VECF32 and VECF64. Schemas with these additional native
-+types must be collation-independent. JSON and vector columns can carry data
-+and have a NULL default. Persisted expressions that depend on their
-+conversion or comparison are outside the verified scope. A verified v1
-+archive can also contain a legacy bytewise VARCHAR payl
+@@ -63,8 +63,13 @@ func TestSQLCompareEveryType(t *testing.T) {
+ 		typ := r.oid.ToType()
+ 		typ.Charset = types.CharsetBinary // other collations: TestSQLCompareCollation
+ 		v := orderVector(t, rng, typ, 40, true, mp)
+-		isNaN := func(i int) bool {
+-			return r.oid.IsFloat() && math.IsNaN(mustFloat(t, r.oid, v.GetRawBytesAt(i)))
++		nanRows := make([]bool, v.Length())
++		if r.oid.IsFloat() {
++			for i := range nanRows {
++				if !v.IsNull(uint64(i)) {
++					nanRows[i] = math.IsNaN(mustFloat(t, r.oid, v.GetRawBytesAt(i)))
++				}
++			}
+ 		}
+ 		raw := types.RawComparator(r.oid)
+ 		for _, desc := range []bool{false, true} {
+@@ -82,7 +87,12 @@ func TestSQLCompareEveryType(t *testing.T) {
+ 						require.NoError(t, setConstRow(constant, v, i, 1000, mp))
+ 					}
+ 					for j := 0; j < v.Length(); j++ {
+-						msg := fmt.Sprintf("%s desc=%v nullsLast=%v %d %d", r.oid.OidString(), desc, nullsLast, i, j)
++						check := func(kind string, want, got int) {
++							if want != got {
++								t.Helper()
++								t.Fatalf("%s desc=%v nullsLast=%v %d %d %s: got %d, want %d", r.oid.OidString(), desc, nullsLast, i, j, kind, got, want)
++							}
++						}
+ 						got := sign(order.cmp(v, int64(i), v, int64(j)))
+ 						iNull, jNull := v.IsNull(uint64(i)), v.IsNull(uint64(j))
+ 						switch {
+@@ -94,28 +104,28 @@ func TestSQLCompareEveryType(t *testing.T) {
+ 									want = 1
+ 								}
+ 							}
+-							require.Equal(t, want, got, msg)
+-						case isNaN(i) || isNaN(j):
++							check("null order", want, got)
++						case nanRows[i] || nanRows[j]:
+ 							want := 0
+-							if isNaN(i) != isNaN(j) {
++							if nanRows[i] != nanRows[j] {
+ 								want = -1
+-								if isNaN(i) {
++								if nanRows[i] {
+ 									want = 1
+ 								}
+ 							}
+-							require.Equal(t, want, got, msg) // last in both directions
++							check("NaN order", want, got) // last in both directions
+ 						default:
+ 							want := sign(raw(v.GetRawBytesAt(i), v.GetRawBytesAt(j), 0, 0))
+ 							if desc {
+ 								want = -want
+ 							}
+-							require.Equal(t, want, got, msg)
++							check("raw order", want, got)
+ 						}
+-						require.Equal(t, -got, sign(order.cmp(v, int64(j), v, int64(i))), msg)
+-						require.Equal(t, got, sign(order.cmp(ci, int64(i), v, int64(j))), msg)
+-						require.Equal(t, got, sign(order.cmp(constant, 999, v, int64(j))), msg)
+-						require.Equal(t, -got, sign(order.cmp(v, int64(j), constant, 7)), msg)
+-						require.Equal(t, got, sign(identity.cmp(v, int64(i), v, int64(j))), msg)
++						check("reverse", -got, sign(order.cmp(v, int64(j), v, int64(i))))
++						check("copy", got, sign(order.cmp(ci, int64(i), v, int64(j))))
++						check("constant", got, sign(order.cmp(constant, 999, v, int64(j))))
++						check("reverse constant", -got, sign(order.cmp(v, int64(j), constant, 7)))
++						check("identity", got, sign(identity.cmp(v, int64(i), v, int64(j))))
+ 					}
+ 					ci.Free(mp)
+ 					constant.Free(mp)
 ```
 
-**File**: `pkg/frontend/table_dump.go` (modified, +293/-78)
+**File**: `pkg/container/vector/union_mask_test.go` (modified, +16/-5)
 ```diff
-@@ -321,22 +321,30 @@ func tableSchemaHashWithResolver(
- 	def *plan.TableDef,
- 	resolve sqlplan.LegacyTinyTextTableResolver,
- ) (string, error) {
--	return tableSchemaHashWithOptions(ctx, def, resolve, false)
-+	return tableSchemaHashWithOptions(ctx, def, resolve, tableDumpSchemaCurrent)
+@@ -17,6 +17,7 @@ package vector
+ import (
+ 	"fmt"
+ 	"math/rand"
++	"strconv"
+ 	"strings"
+ 	"testing"
+ 
+@@ -28,27 +29,37 @@ import (
+ 
+ // unionMaskSource builds a flat vector of n rows of typ with some NULLs.
+ func unionMaskSource(t *testing.T, rng *rand.Rand, typ types.Type, n int, nullRate float64, mp *mpool.MPool) *Vector {
++	t.Helper()
+ 	v := NewVec(typ, mp)
++	var raw []byte
++	if !typ.IsVarlen() {
++		raw = make([]byte, typ.TypeSize())
++	}
++	var value []byte
+ 	for i := 0; i < n; i++ {
+ 		isNull := rng.Float64() < nullRate
+ 		var err error
+ 		if typ.IsVarlen() {
+ 			// Mix inline (short) and out-of-line (long) values.
+ 			// T_text sources hold only inline values (no area).
+-			s := fmt.Sprintf("v%d", i)
++			value = strconv.AppendInt(append(value[:0], 'v'), int64(i), 10)
+ 			if i%3 == 0 && typ.Oid != types.T_text {
+-				s = strings.Repeat(s, 10)
++				size := len(value)
++				for repeat := 1; repeat < 10; repeat++ {
++					value = append(value, value[:size]...)
++				}
+ 			}
+-			err = AppendBytes(v, []byte(s), isNull, mp)
++			err = AppendBytes(v, value, isNull, mp)
+ 		} else {
+-			raw := make([]byte, typ.TypeSize())
+ 			rng.Read(raw)
+ 			if typ.Oid == types.T_bool {
+ 				raw[0] &= 1
+ 			}
+ 			err = appendRawFixed(v, raw, isNull, mp)
+ 		}
+-		require.NoError(t, err)
++		if err != nil {
++			t.Fatalf("append row %d to %s: %v", i, typ, err)
++		}
+ 	}
+ 	return v
+ }
+```
+
+**File**: `pkg/sql/colexec/window/indicators_test.go` (modified, +13/-4)
+```diff
+@@ -821,10 +821,16 @@ func (c uCoefficient) oracle(u, y float64) (*big.Rat, float64) {
+ 	return errR, got
  }
  
- func tableLogicalSchemaHashWithResolver(
- 	ctx context.Context,
- 	def *plan.TableDef,
- 	resolve sqlplan.LegacyTinyTextTableResolver,
- ) (string, error) {
--	return tableSchemaHashWithOptions(ctx, def, resolve, true)
-+	return tableSchemaHashWithOptions(ctx, def, resolve, tableDumpSchemaLogicalIndex)
- }
- 
-+type tableDumpSchemaFormat uint8
-+
-+const (
-+	tableDumpSchemaCurrent tableDumpSchemaFormat = iota
-+	tableDumpSchemaLogicalIndex
-+	tableDumpSchemaReleasedV1
++// These constants are read-only operands; every computed bound owns its result.
++var (
++	uCorrectedScale = ratOfPow2(-51)
++	uMinSubnormal   = ratOfPow2(-1074)
 +)
 +
- func tableSchemaHashWithOptions(
- 	ctx context.Context,
- 	def *plan.TableDef,
- 	resolve sqlplan.LegacyTinyTextTableResolver,
--	logicalIndexSchema bool,
-+	format tableDumpSchemaFormat,
- ) (string, error) {
- 	if def == nil {
- 		return "", moerr.NewInternalErrorNoCtx("table definition is unavailable")
-@@ -354,7 +362,7 @@ func tableSchemaHashWithOptions(
- 	// different catalog-only defaults and CREATE SQL provenance. Normalize those
- 	// identities for the new index hash without changing the engine-owned catalog
- 	// definition. Keep the legacy hash above for old manifest compatibility.
--	if logicalIndexSchema {
-+	if format == tableDumpSchemaLogicalIndex {
- 		normalizeTableDumpIndexSchema(def)
- 		// Programmatically created index relations can have no Createsql, while
- 		// the same relations recreated from SHOW CREATE retain one. Use the
-@@ -364,21 +372,24 @@ func tableSchemaHashWithOptions(
- 	} else if tableDumpHasLegacyTextMetadata(def) {
- 		normalizeTableDumpLegacyTextMetadata(def)
- 	}
--	return tableSchemaFingerprint(def)
-+	return tableSchemaFingerprint(def, format)
+ func uCorrectedBound(maxU float64) *big.Rat {
+ 	return new(big.Rat).Add(
+-		new(big.Rat).Mul(ratOfPow2(-51), ratF(maxU)),
+-		ratOfPow2(-1074))
++		new(big.Rat).Mul(uCorrectedScale, ratF(maxU)),
++		uMinSubnormal)
  }
  
--func tableSchemaFingerprint(def *plan.TableDef) (string, error) {
-+func tableSchemaFingerprint(def *plan.TableDef, format tableDumpSchemaFormat) (string, error) {
- 	// For ordinary tables, reconstruct the DDL from the expanded TableDef. This
- 	// makes CREATE TABLE ... LIKE ... compare equal to an equivalent explicit
- 	// CREATE TABLE statement stored by another cluster.
- 	if canReconstructTableSchema(def) {
--		canonical, err := tableDumpCanonicalCreate(def)
-+		canonical, err := tableDumpCanonicalCreate(def, format)
- 		if err != nil {
- 			return "", moerr.NewInternalErrorNoCtxf("cannot reconstruct table schema: %v", err)
- 		}
- 		sum := sha256.Sum256([]byte(canonical))
- 		return hex.EncodeToString(sum[:]), nil
- 	}
-+	if format == tableDumpSchemaReleasedV1 {
-+		return "", moerr.NewInvalidInputNoCtx("cannot verify released v1 table dump schema")
+ func uOldBound(maxU float64) *big.Rat {
+@@ -838,14 +844,17 @@ func uOldBound(maxU float64) *big.Rat {
+ // contract everywhere, with the old r6 2^-52 constant as the must-fail
+ // harness and the pinned worst vector at its exact error.
+ func TestIndicatorProcedureUBinadeScan(t *testing.T) {
++	var bounds [17]*big.Rat
++	for i := range bounds {
++		bounds[i] = uCorrectedBound(1 + float64(i)*2/32)
 +	}
- 	// CREATE SQL is catalog-normalized and deliberately excludes physical table,
- 	// database, column and constraint IDs, which differ between clusters.
- 	if createSQL := strings.TrimSpace(def.Createsql); createSQL != "" {
-@@ -420,12 +431,15 @@ func tableSchemaFingerprint(def *plan.TableDef) (string, error) {
- 	return hex.EncodeToString(sum[:]), nil
- }
- 
--func tableDumpCanonicalCreate(def *plan.TableDef) (string, error) {
-+func tableDumpCanonicalCreate(def *plan.TableDef, format tableDumpSchemaFormat) (string, error) {
- 	clone := *def
- 	clone.Name = "__table_dump_target__"
- 	clone.DbName = ""
- 	clone.Createsql = ""
- 	// Keep the historical comment and default bytes in persisted fingerprints.
-+	if format == tableDumpSchemaReleasedV1 {
-+		return sqlplan.ConstructCreateTableSQLForReleasedV1DumpHash(&clone)
-+	}
- 	return sqlplan.ConstructCreateTableSQLForSchemaHash(&clone)
- }
- 
-@@ -881,7 +895,7 @@ func writeTableDumpJSON(ctx context.Context, fs fileservice.FileService, name st
- 	})
- }
- 
--func readTableDumpManifest(ctx context.Context, fs fileservice.FileService) (*tableDumpManifest, error) {
-+func readTableDumpManifest(ctx context.Context, fs fileservice.FileService, checksum string) (*tableDumpManifest, error) {
- 	entry, err := fs.StatFile(ctx, tableDumpManifestName)
- 	if err != nil {
- 		return nil, err
-@@ -895,7 +909,14 @@ func readTableDumpManifest(ctx context.Context, fs fileservice.FileService) (*ta
- 	if err = fs.Read(ctx, vec); err != nil {
- 		return nil, err
- 	}
--	manifest, err := decodeTableDumpManifest(vec.Entries[0].Data)
-+	data := vec.Entries[0].Data
-+	if checksum != "" {
-+		sum := sha256.Sum256(data)
-+		if !strings.EqualFold(hex.EncodeToString(sum[:]), checksum) {
-+			return nil, moerr.NewInvalidInputNoCtx("table dump manifest checksum does not match")
-+		}
-+	}
-+	manifest, err := decodeTableDumpManifest(data)
- 	if err != nil {
- 		return nil, moerr.NewInvalidInputNoCtxf("invalid table dump manifest: %v", err)
- 	}
-@@ -1424,35 +1445,34 @@ func verifyTableDumpObject(ctx context.Context, fs fileservice.FileService, name
- 		}
- 		return nil
- 	}
--	var reader io.ReadCloser
--	if err := fs.Read(ctx, &fileservice.IOVector{
--		FilePath: name, Entries: []fileservice.IOEntry{{Offset: 0, Size: -1, ReadCloserForRead: &reader}}, Policy: fileservice.SkipAllCache,
--
-```
-
-**File**: `pkg/frontend/table_dump_test.go` (modified, +29/-19)
-```diff
-@@ -986,7 +986,7 @@ func TestHandleDumpTable(t *testing.T) {
- 	require.NoError(t, handleDumpTable(context.Background(), ses, stmt))
- 	dumpFS, err := fileservice.NewLocalETLFS("dump", dumpRoot)
- 	require.NoError(t, err)
--	manifest, err := readTableDumpManifest(context.Background(), dumpFS)
-+	manifest, err := readTableDumpManifest(context.Background(), dumpFS, "")
- 	require.NoError(t, err)
- 	require.NotContains(t, strings.ToUpper(manifest.CreateSQL), "CHECK")
- 	liveHash, err := tableSchemaHash(def)
-@@ -1074,7 +1074,7 @@ func TestDumpLoadLegacyTinyTextUpgrade(t *testing.T) {
- 
- 	dumpFS, err := fileservice.NewLocalETLFS("dump", dumpRoot)
- 	require.NoError(t, err)
--	manifest, err := readTableDumpManifest(ctx, dumpFS)
-+	manifest, err := readTableDumpManifest(ctx, dumpFS, "")
- 	require.NoError(t, err)
- 	require.Contains(t, manifest.CreateSQL, "COLLATE=utf8mb4_bin")
- 
-@@ -1268,22 +1268,22 @@ func TestTableDumpManifestAndCopy(t *testing.T) {
- 		}},
- 	}}}
- 	require.NoError(t, writeTableDumpJSON(ctx, fixture, tableDumpManifestName, manifest))
--	read, err := readTableDumpManifest(ctx, fixture)
-+	read, err := readTableDumpManifest(ctx, fixture, "")
- 	require.NoError(t, err)
- 	require.Equal(t, manifest.Relations, read.Relations)
--	created, err := installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0])
-+	created, err := installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0], false)
- 	require.NoError(t, err)
- 	require.True(t, created)
- 	require.NoError(t, verifyTableDumpObject(ctx, dst, "obj", size, hash))
--	created, err = installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0])
-+	created, err = installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0], false)
- 	require.NoError(t, err)
- 	require.False(t, created)
- 
- 	streamDst, err := fileservice.NewLocalETLFS("stream-dst", t.TempDir())
- 	require.NoError(t, err)
- 	wrongChecksum := read.Relations[0].Objects[0]
- 	wrongChecksum.SHA256 = strings.Repeat("0", sha256.Size*2)
--	created, err = installTableDumpObject(ctx, fixture, streamDst, wrongChecksum)
-+	created, err = installTableDumpObject(ctx, fixture, streamDst, wrongChecksum, false)
- 	require.Error(t, err)
- 	require.True(t, created)
- 
-@@ -1294,38 +1294,48 @@ func TestTableDumpManifestAndCopy(t *testing.T) {
- 		data:        content,
- 		rejectRead:  true,
- 	}
--	created, err = installTableDumpObject(ctx, fixture, serverSideCopier, read.Relations[0].Objects[0])
-+	created, err = installTableDumpObject(ctx, fixture, serverSideCopier, read.Relations[0].Objects[0], false)
- 	require.NoError(t, err)
- 	require.True(t, created)
- 	require.NoError(t, verifyTableDumpObject(ctx, serverSideDst, "obj", size, hash))
- 
- 	badDst, err := fileservice.NewLocalETLFS("bad-dst", t.TempDir())
- 	require.NoError(t, err)
- 	badCopier := &testTableDumpObjectCopier{FileService: badDst, data: []byte("corrupt object byte")}
--	created, err = installTableDumpObject(ctx, fixture, badCopier, read.Relations[0].Objects[0])
-+	created, err = installTableDumpObject(ctx, fixture, badCopier, read.Relations[0].Objects[0], false)
- 	require.NoError(t, err)
- 	require.True(t, created)
- 	_, err = badDst.StatFile(ctx, "obj")
- 	require.NoError(t, err)
-+
-+	verifiedDst, err := fileservice.NewLocalETLFS("verified-dst", t.TempDir())
-+	require.NoError(t, err)
-+	sameSizeCorruption := &testTableDumpObjectCopier{
-+		FileService: verifiedDst,
-+		data:        []byte(strings.Repeat("x", len(content))),
-+	}
-+	created, err = installTableDumpObject(ctx, fixture, sameSizeCorruption, read.Relations[0].Objects[0], true)
-+	require.ErrorContains(t, err, "does not match manifest checksum")
-+	require.True(t, created)
- }
- 
- func TestReadTableDumpManifestRejectsInvalidInput(t *testing.T) {
- 	ctx := context.Background()
- 	fs, err := fileservice.NewLocalETLFS("fixture", t.TempDir())
- 	require.NoError(t, err)
--	_, err = readTableDumpManifest(ctx, fs)
-+	_, err = readTableDumpManifest(ctx, fs, "")
- 	require.Error(t, err)
- 
- 	require.NoError(t, fs.Write(ctx, fileservice.IOVector{
- 		FilePath: tableDumpManifestName,
- 		Entries:  []fileservice.IOEntry{{Offset: 0, Size: 1, Data: []byte("{")}},
- 	}))
--	_, err = readTableDumpManifest(ctx, fs)
-+	_, err = readTableDumpManifest(ctx, fs, "")
- 	require.Error(t, err)
- 	require.NoError(t, fs.Delete(ctx, tableDumpManifestName))
- 
- 	require.NoError(t, writeTableDumpJSON(ctx, fs, tableDumpManifestName, &tableDumpManifest{Version: tableDumpFormatVersion + 1}))
--	_, err = readTableDumpManifest(ctx, fs)
-+	_, err = readTableDumpManifest(ctx, fs, "")
- 	require.Error(t, err)
- 	require.Error(t, writeTableDumpJSON(ctx, fs, "bad.json", make(chan int)))
- }
-@@ -1650,7 +1660,7 @@ func TestInstallTableDumpObjectsUsesBoundedConcurrency(t *testing.T) {
- 	go func() {
- 		resultCh <- installTableDumpObjects(ctx, fixture, copier, objects, func(string) {
- 			tracked.Add(1)
--		})
-+		}, false)
- 	}()
- 	require.Eventually(t, func() bool {
- 		return copier.maximum.Load() == fileservice.DefaultObjectCopyConcurrency
-@@ -1693,7 +1703,7 @@ 
-```
-
-**File**: `pkg/pb/api/api.pb.go` (modified, +175/-176)
-```diff
-@@ -2339,185 +2339,184 @@ func init() {
- func init() { proto.RegisterFile("api.proto", fileDescriptor_00212fb1f9d3bf1c) }
- 
- var fileDescriptor_00212fb1f9d3bf1c = []byte{
--	// 2845 bytes of a gzipped FileDescriptorProto
-+	// 2832 bytes of a gzipped FileDescriptorProto
- 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x58, 0xdd, 0x6f, 0x1c, 0xc7,
--	0x91, 0xe7, 0x72, 0xbf, 0x6b, 0xbf, 0x86, 0x4d, 0x52, 0x5a, 0xeb, 0x6c, 0x89, 0xde, 0x93, 0x65,
--	0x5a, 0x3e, 0x51, 0x30, 0xed, 0xbb, 0xb3, 0x0d, 0xe1, 0x0c, 0x71, 0x29, 0x89, 0x6b, 0x4b, 0x5a,
--	0xde, 0x90, 0xb2, 0x01, 0xe3, 0x80, 0x41, 0xef, 0x4c, 0x73, 0x39, 0xda, 0x99, 0xee, 0x51, 0x4f,
--	0xaf, 0x48, 0xfa, 0xf5, 0xfe, 0x82, 0xe4, 0x21, 0x40, 0xde, 0xec, 0xf7, 0x3c, 0xfa, 0x3f, 0x08,
-+	0x91, 0xe7, 0x72, 0xbf, 0x6b, 0xbf, 0x86, 0x4d, 0x52, 0x5a, 0xeb, 0x6c, 0x89, 0xde, 0xd3, 0xc9,
-+	0xb4, 0x7c, 0xa2, 0x60, 0xda, 0x77, 0xe7, 0x33, 0x8c, 0x33, 0xc4, 0xa5, 0x24, 0xae, 0x2d, 0x69,
-+	0x79, 0x43, 0xca, 0x06, 0x8c, 0x00, 0x83, 0xde, 0x99, 0xe6, 0x72, 0xb4, 0x33, 0xdd, 0xa3, 0x9e,
-+	0x5e, 0x91, 0xf4, 0x6b, 0xfe, 0x82, 0xe4, 0x21, 0x40, 0xde, 0xec, 0xf7, 0x3c, 0xfa, 0x3f, 0x08,
- 	0x10, 0xf8, 0xd1, 0x41, 0x9c, 0x2f, 0x27, 0x71, 0x1c, 0xe5, 0x25, 0x09, 0x90, 0xff, 0x21, 0xe8,
--	0xea, 0x9e, 0xdd, 0x21, 0x25, 0x3b, 0x71, 0x90, 0x07, 0x12, 0xd3, 0xbf, 0xfa, 0xe8, 0xaa, 0xea,
--	0xda, 0xaa, 0xea, 0x86, 0x3a, 0x4d, 0xc2, 0x8d, 0x44, 0x0a, 0x25, 0x48, 0x91, 0x26, 0xe1, 0x85,
--	0x6b, 0xe3, 0x50, 0x1d, 0x4e, 0x47, 0x1b, 0xbe, 0x88, 0xaf, 0x8f, 0xc5, 0x58, 0x5c, 0x47, 0xda,
--	0x68, 0x7a, 0x80, 0x2b, 0x5c, 0xe0, 0x97, 0x91, 0xb9, 0xd0, 0x51, 0x61, 0xcc, 0x52, 0x45, 0xe3,
--	0xc4, 0x02, 0x90, 0x44, 0x94, 0x9b, 0xef, 0xde, 0x7f, 0x43, 0x6b, 0xff, 0xfe, 0x6e, 0xc8, 0xc7,
--	0x2e, 0x7b, 0x34, 0x65, 0xa9, 0x22, 0xcf, 0x43, 0x3d, 0xa1, 0x92, 0xc6, 0x4c, 0x31, 0xd9, 0x2d,
--	0xac, 0x15, 0xd6, 0xeb, 0xee, 0x1c, 0x78, 0xbb, 0xf6, 0xf1, 0x27, 0x97, 0x0a, 0x5f, 0x7f, 0x72,
--	0x69, 0xa1, 0xf7, 0x69, 0x01, 0xda, 0x99, 0x64, 0x9a, 0x08, 0x9e, 0x32, 0xd2, 0x85, 0x6a, 0xaa,
--	0x84, 0x64, 0x83, 0x6d, 0x2b, 0x98, 0x2d, 0xc9, 0x15, 0x68, 0xa7, 0x4c, 0x3e, 0x0e, 0x7d, 0x76,
--	0x33, 0x08, 0x24, 0x4b, 0xd3, 0xee, 0x22, 0x32, 0x9c, 0x41, 0x51, 0xc3, 0x21, 0x95, 0xc1, 0x60,
--	0xbb, 0x5b, 0x5c, 0x2b, 0xac, 0x97, 0xdc, 0x6c, 0xa9, 0xcd, 0x92, 0x2c, 0x89, 0x42, 0x9f, 0x0e,
--	0xb6, 0xbb, 0x25, 0xa4, 0xcd, 0x01, 0x72, 0x11, 0x20, 0x12, 0xe3, 0x3d, 0x2b, 0x5a, 0x46, 0x72,
--	0x0e, 0xc9, 0x99, 0xfd, 0x36, 0x38, 0xfb, 0xf7, 0xf7, 0x94, 0xcc, 0xdb, 0x8d, 0xba, 0xd5, 0x54,
--	0xf2, 0x3d, 0x35, 0x73, 0x79, 0x06, 0xe4, 0x64, 0x7f, 0x52, 0x80, 0xea, 0x3e, 0x1d, 0x45, 0xda,
--	0xa3, 0x65, 0x28, 0x07, 0x23, 0x2f, 0x0c, 0x90, 0xbf, 0xe4, 0x96, 0x82, 0xd1, 0x20, 0xd0, 0xa0,
--	0x42, 0x70, 0xd1, 0x80, 0x4a, 0x83, 0x2f, 0x42, 0x33, 0xa1, 0x52, 0x85, 0x2a, 0x14, 0x5c, 0xd3,
--	0x8c, 0x63, 0x8d, 0x19, 0x36, 0x08, 0xc8, 0x2a, 0x54, 0xa8, 0xef, 0x6b, 0xa2, 0xf6, 0xac, 0xe5,
--	0x96, 0xa9, 0xef, 0x0f, 0x02, 0x72, 0x1e, 0xaa, 0xc1, 0xc8, 0xe3, 0x34, 0x66, 0xe8, 0x52, 0xdd,
--	0xad, 0x04, 0xa3, 0xfb, 0x34, 0x66, 0x9a, 0xa0, 0x2c, 0xa1, 0x62, 0x08, 0xca, 0x10, 0x5e, 0x82,
--	0x76, 0x22, 0xc3, 0x98, 0xca, 0x13, 0x2f, 0x65, 0x8f, 0xf8, 0x34, 0xee, 0x56, 0x51, 0x61, 0xcb,
--	0xa2, 0x7b, 0x08, 0xf6, 0xbe, 0x5f, 0x80, 0xf6, 0xde, 0x09, 0xf7, 0xef, 0x8a, 0xf1, 0x3e, 0x0d,
--	0x23, 0x97, 0x3d, 0x22, 0xd7, 0xa0, 0xea, 0x73, 0xef, 0x90, 0x3e, 0x66, 0xe8, 0x51, 0x63, 0x73,
--	0x65, 0x63, 0x9e, 0x36, 0xfb, 0xd9, 0x97, 0x5b, 0xf1, 0xf9, 0x0e, 0x7d, 0xcc, 0x2c, 0xfb, 0x11,
--	0xe5, 0x0a, 0x7d, 0xfd, 0x16, 0xf6, 0x0f, 0x28, 0x57, 0xa4, 0x07, 0x65, 0xa5, 0x03, 0x87, 0xce,
--	0x37, 0x36, 0x9b, 0x1b, 0x3a, 0xa3, 0x6d, 0x28, 0x5d, 0x43, 0xea, 0xfd, 0x1f, 0x74, 0x4e, 0xd9,
--	0x94, 0x26, 0x3a, 0x74, 0xfe, 0x24, 0xf1, 0x22, 0xe1, 0x53, 0x1d, 0x29, 0x7b, 0x36, 0x0d, 0x7f,
--	0x92, 0xdc, 0xb5, 0x10, 0xb9, 0x02, 0x35, 0x5f, 0xc4, 0x31, 0xe5, 0x81, 0xce, 0xa9, 0xe2, 0x7a,
--	0x63, 0x13, 0x50, 0xf9, 0x2d, 0xae, 0xe4, 0x89, 0x3b, 0xa3, 0xf5, 0x52, 0x58, 0xda, 0x95, 0x4c,
--	0x2f, 0x43, 0xf5, 0x81, 0x0c, 0x15, 0xeb, 0xc7, 0x01, 0x79, 0x05, 0x80, 0x69, 0x3e, 0x2f, 0x0a,
--	0x53, 0xd5, 0x2d, 0x3c, 0x25, 0x5e, 0x47, 0xea, 0xdd, 0x30, 0x55, 0xe4, 0x75, 0x38, 0x97, 0x9e,
--	0x70, 0xdf, 0xd3, 0xbf, 0x1a, 0xe6, 0xe3, 0x59, 0x3e, 0x14, 0xb3, 0xb3, 0xae, 0xbb, 0xcb, 0x9a,
--	0xba, 0x3b, 0x23, 0xbe, 0x2b, 0x46, 0x83, 0xa0, 0xf7, 0xbd, 0x12, 0x94, 0x51, 0x13, 0x79, 0x3d,
--	0xdb, 0x49, 0x9d, 0x24, 0x26, 0xc2, 0xed, 0xcd, 0x95, 0xf9, 0x4e, 0xe6, 0xff, 0xfe, 0x49, 0xc2,
--	0xec, 0x9e, 0xfa, 0x93, 0x3c, 0x07, 0x35, 0x0c, 0xcd, 0x3c, 0xa3, 0xaa, 0xb8, 0x1e, 0x04, 0xe4,
--	0x12, 0x34, 0x02, 0xaa, 0xe8, 0x88, 0xa6, 0x6c, 0x9e, 0x53, 0x90, 0x41, 0x83, 0x80, 0xbc, 0x00,
--	0x60, 0x64, 0x31, 0x4b, 0x4a, 0x26, 0xa9, 0x11, 0xc1, 0x44, 0xf9, 0x77, 0x68, 0xcd, 0xe4, 0x73,
--	0x09, 0xd6, 0xcc, 0x40, 0x64, 0xfa, 0x37, 0xa8, 0x1f, 0x84, 0x99, 0x0a, 0x93, 0x68, 0x35, 0x0d,
--	0x58, 0x0d, 0xed, 0x64, 0xe2, 0xf9, 0x87, 0xcc, 0x9f, 0x78, 0xa3, 0x13, 0x4f, 0xf1, 0x6e, 0x6d,
--	0xad, 0xb0, 0x5e, 0x76, 0
-```
-
-**File**: `pkg/sql/parsers/dialect/mysql/mysql_sql.y` (modified, +4/-0)
-```diff
-@@ -2177,6 +2177,10 @@ load_table_stmt:
-     {
-         $$ = &tree.LoadTable{Table: $3, Path: $5}
-     }
-+|   LOAD TABLE table_name FROM STRING WITH RELEASE STRING CHECKSUM STRING
-+    {
-+        $$ = &tree.LoadTable{Table: $3, Path: $5, Source: &tree.TableDumpSource{Release: $8, Checksum: $10}}
-+    }
- 
- load_extension_stmt:
-     LOAD extension_name
-```
-
-**File**: `pkg/sql/parsers/dialect/mysql/mysql_sql_test.go` (modified, +10/-0)
-```diff
-@@ -2102,6 +2102,16 @@ func TestTableDumpAndLoadParse(t *testing.T) {
- 				load.Free()
- 			},
- 		},
-+		{
-+			sql: "load table t1 from '/tmp/owner''s' with release 'v4.2.8' checksum 'abc'",
-+			check: func(t *testing.T, stmt tree.Statement) {
-+				load, ok := stmt.(*tree.LoadTable)
-+				require.True(t, ok)
-+				require.Equal(t, "/tmp/owner's", load.Path)
-+				require.Equal(t, &tree.TableDumpSource{Release: "v4.2.8", Checksum: "abc"}, load.Source)
-+				require.Equal(t, "load table t1 from '/tmp/owner''s' with release 'v4.2.8' checksum 'abc'", tree.String(load, dialect.MYSQL))
-+			},
-+		},
- 	}
- 	for _, test := range tests {
- 		t.Run(test.sql, func(t *testing.T) {
-```
-
-**File**: `pkg/sql/parsers/tree/format.go` (modified, +13/-0)
-```diff
-@@ -281,6 +281,19 @@ func (ctx *FmtCtx) PrintExpr(currentExpr Expr, expr Expr, left bool) {
- 	}
- }
- 
-+func formatSQLTextLiteral(ctx *FmtCtx, value string) {
-+	// Some grammar positions require text literals, not expressions. In particular,
-+	// mode-independent NumVal formatting may emit CAST, which is not legal in
-+	// this grammar. Always quote these literals and honor the reparse SQL mode.
-+	literalCtx := *ctx
-+	literalCtx.quoteString = false
-+	literalCtx.singleQuoteString = true
-+	if !ctx.NoBackslashEscape() {
-+		value = strings.ReplaceAll(value, "\\", "\\\\")
-+	}
-+	literalCtx.WriteValue(P_char, value)
-+}
-+
- func (ctx *FmtCtx) WriteValue(t P_TYPE, v string) (int, error) {
- 	start := ctx.Len()
- 	var n int
-```
-
-**File**: `pkg/sql/parsers/tree/table_dump.go` (modified, +17/-5)
-```diff
-@@ -45,16 +45,28 @@ func (node *DumpTable) String() string           { return node.GetStatementType(
- // table from the dump definition in the same transaction.
- type LoadTable struct {
- 	statementImpl
--	Table *TableName
--	Path  string
-+	Table  *TableName
-+	Path   string
-+	Source *TableDumpSource
-+}
-+
-+// TableDumpSource describes an independently identified legacy archive.
-+type TableDumpSource struct {
-+	Release  string
-+	Checksum string
- }
- 
- func (node *LoadTable) Format(ctx *FmtCtx) {
- 	ctx.WriteString("load table ")
- 	node.Table.Format(ctx)
--	ctx.WriteString(" from '")
--	ctx.WriteString(node.Path)
--	ctx.WriteByte('\'')
-+	ctx.WriteString(" from ")
-+	formatSQLTextLiteral(ctx, node.Path)
-+	if node.Source != nil {
-+		ctx.WriteString(" with release ")
-+		formatSQLTextLiteral(ctx, node.Source.Release)
-+		ctx.WriteString(" checksum ")
-+		formatSQLTextLiteral(ctx, node.Source.Checksum)
-+	}
- }
- 
- func (node *LoadTable) StmtKind() StmtKind       { return frontendStatusTyp }
-```
-
----
-
-### Incident Patch 3: `461c848d` (2026-12-03)
-**Commit Message**: fix: harden HA deployment self-checks (#33671)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Related to #30524
-
-## What this PR does / why we need it:
-
-The HA deployment check could report success when Pacemaker or DRBD
-state was incomplete, unrecognized, misplaced, unmanaged, or still
-unable to provide HA. Some malformed or oscillating states could also
-bypass failure detection, and a single hung status query could prevent
-the check from producing a summary.
-
-This PR makes the check fail closed when it cannot verify HA readiness.
-
-### Changes
-
-- Require complete, recognizable PCS output, including the daemon-status
-section, before accepting resource or failure status.
-- Validate that `DRBD_VOLUME` is a block device and require established
-replication with both sides `UpToDate` before reporting consistency.
-- Verify per-node fencing coverage from Pacemaker candidates, including
-dynamically discovered SBD devices.
-- Validate resource placement from one PCS snapshot. Require both
-configured nodes online, one DRBD Promoted node, a managed standby, 
-
-**File**: `docs/mo-ha-deploy/README.md` (modified, +7/-3)
-```diff
-@@ -46,11 +46,15 @@ sudo ./mo-ha-deploy.sh --config node1.env --bootstrap --format-drbd --yes
- sudo ./mo-ha-deploy.sh --config node1.env --stages check --yes
- ```
- 
--双端一致只在 `drbdadm status` 同时出现 `replication:Established`、本端 `disk:UpToDate` 和对端 `peer-disk:UpToDate` 时记为 PASS。对端 `connection:Connecting`、状态缺失或查询失败记为 FAIL：本机可能仍在单端服务，但没有双副本保护，不能把这次检查当成部署通过。
-+check 要求 `DRBD_VOLUME` 为块设备，且 `drbdadm status` 确认 `replication:Established`、本端 `disk:UpToDate` 和对端 `peer-disk:UpToDate`。设备或状态缺失、查询失败、对端未连接均记为 FAIL。
- 
--正在同步时，check 会一直读取 `done:` 和 `out-of-sync:`，结果里持续显示 `[SYNC] DRBD 同步进度`。只有同步结束，并且状态变成 `replication:Established`、双方 `UpToDate` 之后，同一次检查才显示双端一致和「部署检查通过」。默认每 5 秒采样一次，可用 `DRBD_SYNC_INTERVAL` 调整。对端断开或状态查询失败会停止等待并记为 FAIL。
-+同步期间默认每 5 秒采样一次并显示 `[SYNC] DRBD 同步进度`，连续 300 秒无进展记为 FAIL。待同步量低于此前最低值时重置计时。待同步量缺失时，以完成百分比超过此前最高值为准。可通过 `DRBD_SYNC_INTERVAL` 和 `DRBD_SYNC_STALL_TIMEOUT` 调整。
- 
--`Failed Actions`、`Failed Resource Actions` 和 `Failed Fencing Actions` 都是历史失败记录。资源或 fencing 设备当前已经 Started 时，检查仍会 FAIL；读不到 `pcs status` 时不会报告“无失败”。
-+历史失败和资源就绪检查都要求 `pcs status` 包含资源列表（可以明确为空）以及随后的 `Daemon Status:`。出现 `Failed Actions`、`Failed Resource Actions` 或 `Failed Fencing Actions` 时，即使相关设备当前已 Started，检查仍记为 FAIL。
-+
-+每个节点须至少有一台 Started 的 fencing 候选设备，支持 Pacemaker 动态发现的 SBD。资源就绪以同一份 PCS 状态为准。两个节点须同时 Online，`p_drbd-clone` 须有唯一 Promoted 节点及受管备端（Unpromoted，旧版为 Slave），`p_fs` 和启用的 `p_mo`、`p_vip` 须在 Promoted 节点 Started。维护模式或资源脱离管理时立即记为 FAIL。
-+
-+单次查询使用 coreutils 的 `timeout`，默认 10 秒，可通过 `CHECK_QUERY_TIMEOUT` 调整。资源就绪轮询至少有 180 秒，窗口内会重试单次 PCS 查询超时。启用 MatrixOne 时可通过 `CHECK_MO_WAIT` 延长窗口。
- 
- `pkg` 阶段在两台节点安装随包提供的 MatrixOne 资源代理和 Python 3。已有集群如果已具备 Python 3 和支持 `config --format json` 的 Docker Compose 插件，可以在两台节点的部署目录单独安装代理。
- 
-```
-
-**File**: `docs/mo-ha-deploy/deploy.env.example` (modified, +4/-1)
-```diff
-@@ -69,7 +69,10 @@ HACLUSTER_PW="change-me"        # 必填（无默认值），两台一致；仅
- PULL_IMAGE="1"                  # 1=预拉 MO 镜像，失败即退出；0=显式跳过预拉(需自行保证镜像可用)
- # MO_START_TIMEOUT="600"        # p_mo start 操作超时(秒)
- # CHECK_SETTLE_SEC="180"        # check 前等待资源稳态(秒)
--# CHECK_MO_WAIT="300"           # check 等待 p_mo Started(秒)
-+# CHECK_MO_WAIT="300"           # 启用 MO 时 check 等待资源同侧就绪的窗口(最少 180 秒)
-+# CHECK_QUERY_TIMEOUT="10"     # check 单次状态查询超时(秒)；资源就绪轮询会在窗口内重试
-+# DRBD_SYNC_INTERVAL="5"       # check 读取 DRBD 同步进度的间隔(秒)
-+# DRBD_SYNC_STALL_TIMEOUT="300" # check 允许 DRBD 同步无新进展的最长时间(秒)
- # STAGES="pre,pkg,docker,moconf,drbd,cluster,fence,resources,check"
- # FORMAT_DRBD="1"               # 仅首次部署在 bootstrap 节点使用
- # DRBD9_QUORUM="1"
-```
-
-**File**: `docs/mo-ha-deploy/mo-ha-deploy.sh` (modified, +281/-119)
-```diff
-@@ -68,8 +68,10 @@ PULL_IMAGE="${PULL_IMAGE:-1}"
- MO_START_TIMEOUT="${MO_START_TIMEOUT:-600}"
- # check 阶段：等待资源稳态、以及等待 MO 可用的上限（秒）
- CHECK_SETTLE_SEC="${CHECK_SETTLE_SEC:-180}"; CHECK_MO_WAIT="${CHECK_MO_WAIT:-300}"
--# DRBD 仍在同步时，按这个间隔重复读取进度，直到同步结束才继续判定检查结果。
-+CHECK_QUERY_TIMEOUT="${CHECK_QUERY_TIMEOUT:-10}"
-+# DRBD 同步期间按间隔读取进度，超过停滞时限则检查失败。
- DRBD_SYNC_INTERVAL="${DRBD_SYNC_INTERVAL:-5}"
-+DRBD_SYNC_STALL_TIMEOUT="${DRBD_SYNC_STALL_TIMEOUT:-300}"
- DRBD9_QUORUM="${DRBD9_QUORUM:-0}"; FORMAT_DRBD="${FORMAT_DRBD:-0}"
- BOOTSTRAP="${BOOTSTRAP:-0}"; DRY_RUN="${DRY_RUN:-0}"; ASSUME_YES="${ASSUME_YES:-0}"
- HACLUSTER_PW="${HACLUSTER_PW:-}"; OPEN_PORTS="${OPEN_PORTS:-1}"
-@@ -1210,172 +1212,339 @@ stage_teardown(){
- }
- 
- # ----------------------------- 阶段 check ----------------------------------
--get_crm_prop(){ crm_attribute --type crm_config --query --name "$1" 2>/dev/null | sed -n 's/.*value=\(.*\)/\1/p' | tail -1; }
--
--# 历史失败记录和“资源当前已停止”是两件事。pcs 2.1 的标题可能是
--# “Failed Resource Actions”或“Failed Fencing Actions”，旧版是 “Failed Actions”。
--# 只匹配最后一种时，前两种都会被写成没有失败。读不到状态同样不能记成通过。
--check_failed_resource_actions(){
--  local xml="" xrc=0 text="" trc=0 n=0
--  xml="$(pcs status xml 2>/dev/null)" || xrc=$?
--  if [ "$xrc" = 0 ] && printf '%s\n' "$xml" | grep -q '<'; then
--    n="$(printf '%s\n' "$xml" | grep -cE '<failure[[:space:]/>]' || true)"
--    if [ "${n:-0}" -gt 0 ]; then
--      bad "存在 ${n} 条 Failed Resource Actions（历史失败记录；不表示资源当前已停止，需 pcs resource cleanup 后复查）"
--      return
--    fi
--  fi
--  text="$(pcs status 2>&1)" || trc=$?
--  if [ "$trc" != 0 ]; then
--    bad "不能确认 Failed Actions：pcs status 退出码 ${trc}，读不到状态不能当成没有失败"
--    return
--  fi
--  if printf '%s\n' "$text" | grep -qiE '^[[:space:]]*Failed Fencing Actions:[[:space:]]*$'; then
--    bad "存在 Failed Fencing Actions（历史隔离失败记录；不表示 fencing 设备当前已停止）"
-+check_query(){ LC_ALL=C timeout -k 1 "$CHECK_QUERY_TIMEOUT" "$@"; }
-+check_crm_prop(){
-+  local name="$1" expected="$2" mismatch="$3" value
-+  if ! value="$(check_query crm_attribute --type crm_config --query --name "$name" \
-+    --default "$expected" --quiet 2>/dev/null)" || [ -z "$value" ]; then
-+    bad "$name 查询失败或超时"
-     return
-   fi
--  if printf '%s\n' "$text" | grep -qiE '^[[:space:]]*Failed (Resource )?Actions:[[:space:]]*$'; then
--    bad "存在 Failed Resource Actions（历史失败记录；不表示资源当前已停止，需 pcs resource cleanup 后复查）"
--    return
--  fi
--  # 结构化结果和文本标题都没有失败记录，才报告没有失败。
--  ok "无 Failed Actions"
-+  if [ "$value" = "$expected" ]; then ok "$name=$value"; else "$mismatch" "$name=$value"; fi
- }
- 
--# 只有连接已建立且双方都能核对为 UpToDate，才是双副本一致。
--# “没看到正在同步”包含对端 Connecting、状态缺失和查询失败，那些都不是一致。
--drbd_is_syncing(){
--  printf '%s\n' "$1" | grep -qE 'replication:Sync(Source|Target)|replication:(StartingSync|PausedSync|WFBitMap)|peer-disk:Inconsistent|out-of-sync:[[:space:]]*[1-9]|oos:[[:space:]]*[1-9]'
--}
--drbd_sync_progress(){
--  local stat="$1" pct="" oos="" msg=""
--  pct="$(printf '%s\n' "$stat" | sed -n 's/.*done:\([0-9][0-9.]*\).*/\1/p' | head -1)"
--  oos="$(printf '%s\n' "$stat" | sed -n -E 's/.*(out-of-sync:[[:space:]]*[0-9]+|oos:[[:space:]]*[0-9]+).*/\1/p' | head -1)"
--  if [ -n "$pct" ]; then msg="DRBD 同步进度 ${pct}%"; else msg="DRBD 同步进度未知"; fi
--  if [ -n "$oos" ]; then msg="${msg}（待同步 ${oos}）"; fi
--  printf '%s' "$msg"
-+drbd_check_sample(){
-+  awk -v best_pct="$2" -v best_pending="$3" '
-+    /connection:(Connecting|StandAlone|Disconnecting|Unconnected|Timeout|BrokenPipe|NetworkFailure|ProtocolError|TearDown|WFConnection|WFReportParams)/ { down = 1 }
-+    /replication:(SyncSource|SyncTarget|StartingSync|PausedSync|WFBitMap|WFSyncUUID)|peer-disk:Inconsistent|(out-of-sync|oos):[[:space:]]*[1-9]/ { syncing = 1 }
-+    /(^|[[:space:]])disk:UpToDate/ { local_ok = 1 }
-+    /peer-disk:UpToDate/ { peer_ok = 1 }
-+    /replication:Established/ { established = 1 }
-+    pct == "" && match($0, /(^|[[:space:]])done:[[:space:]]*[0-9]+([.][0-9]+)?/) {
-+      pct = substr($0, RSTART, RLENGTH)
-+      sub(/^[^:]*:[[:space:]]*/, "", pct)
-+    }
-+    pending == "" && match($0, /(^|[[:space:]])(out-of-sync|oos):[[:space:]]*[0-9]+/) {
-+      pending = substr($0, RSTART, RLENGTH)
-+      sub(/^[^:]*:[[:space:]]*/, "", pending)
-+    }
-+    END {
-+      if (down) { print "incomplete"; exit }
-+      if (!syncing) {
-+        print (local_ok && peer_ok && established ? "consistent" : "incomplete")
-+        exit
-+      }
-+      # 只提高最佳进度，回退或恢复到旧值均不重置计时。待同步量优先。
-+      progress = 0
-+      if (pending != "" && (best_pending == "-" || pending + 0 < best_pending + 0)) {
-+        best_pending = pending
-+        progress = 1
-+      }
-+      if (pct != "" && (best_pct == "-" || pct + 0 > best_pct + 0)) {
-+        best_pct = pct
-+        if (pending == "") progress = 1
-+      }
-+      message = (pct == "" ? "DRBD 同步进度未知" : "DRBD 同步进度 " pct "%")
-+      if (pending != "") message = message "（待同步 " pending "）"
-+      print "sync", progress, best_pct, best_pending, message
-+    }
-+  ' <<< "$1"
- }
- check_drbd_consistency(){
--  local step="$DRBD_SYNC_INTERVAL" shown=0
--  case "$step" in ''|*
+ 	for _, c := range uReachableCoefficients() {
+ 		for iu := 0; iu < 17; iu++ {
+ 			for iy := 0; iy < 17; iy++ {
+ 				u := 1 + float64(iu)*2/32
+ 				y := 1 + float64(iy)*2/32
+ 				errR, got := c.oracle(u, y)
+-				maxU := math.Max(u, y)
+-				if errR.Cmp(uCorrectedBound(maxU)) > 0 {
++				if errR.Cmp(bounds[max(iu, iy)]) > 0 {
+ 					t.Fatalf("corrected bound violated: a=%v u=%v y=%v err=%v got=%v",
+ 						c.aHat, u, y, errR, got)
+ 				}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33764** (closed): Improve exact VARCHAR membership lookups for filtered IVF Top-K (@LeftHandCold)
-- **PR #33763** (closed): [CI policy probe] temporary verification — do not merge (@XuPeng-SH)
-- **PR #33760** (2026-12-03): [4.2-dev] Return the SQL VECF32 L2 distance after IVFFlat ranking (@LeftHandCold)
-- **PR #33758** (closed): feat(collation): add a constant-space rune LIKE matcher (@VioletQwQ-0)
-- **PR #33751** (2026-12-03): ci: roll out Coverage worker failure diagnostics (@XuPeng-SH)
-- **PR #33750** (2026-12-03): Skip exhausted row-mask scans in ordinary CASE branches (@aptend)
+- **PR #33825** (2026-12-04): ci: remove function registry preflight check (@XuPeng-SH)
+- **PR #33824** (2026-12-04): test: reduce S3 file service tree fixture I/O (@XuPeng-SH)
+- **PR #33822** (2026-12-04): test(embed): fence fulltext2 CDC checks by write progress (@XuPeng-SH)
+- **PR #33821** (2026-12-04): Fix cluster access management for tenant Iceberg catalogs (@iamlinjunhong)
+- **PR #33793** (2026-12-04): perf(group): stop group-by workers queueing on the CN memory budget (@zuyu)
+- **PR #33789** (2026-12-04): [4.2-dev] fix(fileservice): handle invalid disk reads beyond EOF (@XuPeng-SH)
 
 ---
 
@@ -3691,48 +4063,48 @@ configured nodes online, one DRBD Promoted node, a managed standby,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: bound SCA package builds and reduce PR cache pressure
+## X. sql): preserve released 4.2 function identities on main
 
 **RULE**:
-When implementing operations in `.github/ci/static-analysis.test.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ci/change-scope.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `36b63db6`: ci: bound SCA package builds and reduce PR cache pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60baa261`: sql): preserve released 4.2 function identities on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/static-analysis.test.cjs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/change-scope.cjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    'golangci-lint': '#!/bin/sh\nprintf "lint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
-      '[ -z "$EXPECT_LINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_LINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_LINT:-0}"\n',
-    molint: '#!/bin/sh\nprintf "molint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
-      '[ -z "$EXPECT_MOLINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_MOLINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_MOLINT:-0}"\n',
-  const goenv = path.join(dir, 'go.env');
-  const savedFlags = '-trimpath -gcflags=all=-l';
-  fs.writeFileSync(goenv, `GOFLAGS=${savedFlags}\n`);
-  const first = run({ GOENV: goenv, GOMEMLIMIT: '5GiB', EXPECT_MOLINT_GOMEMLIMIT: '2GiB', EXPECT_LINT_GOMEMLIMIT: '5GiB' });
-  const ciFlags = `-gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false ${savedFlags}`;
-  assert.ok(first.commands[0].startsWith(`molint ${ciFlags} -p=2 check -mod=readonly `));
-  assert.ok(first.commands[1].startsWith(`lint ${ciFlags} -p=2 run `));
-  const warmer = run({ GOENV: goenv }, ['static-check-golangci']);
-  assert.equal(warmer.result.status, 0, warmer.result.stderr + warmer.result.stdout);
-  assert.deepEqual(warmer.commands, [`lint ${ciFlags} -p=1 run -v --concur
+const fullPlan = () => ({ scope: 'full', sdk_required: true, registry_required: true });
+function registryInput(path) {
+  return (/^pkg\/sql\/plan\/function\/[^/]+\.go$/.test(path) && !path.endsWith('_test.go')) ||
+    path.startsWith('optools/check-function-registry/') ||
+    ['.github/ci/change-scope.cjs', '.github/workflows/entrypoint.yaml'].includes(path);
+}
+      files.length !== expectedCount || files.length >= fileListLimit) return fullPlan();
+  let registryRequired = false;
+        !validPath(file.filename) || names.has(file.filename)) return fullPlan();
+      if (!validPath(file.previous_filename)) return fullPlan();
+      registryRequired ||= registryInput(path);
+  return { scope, sdk_required: sdkRequired, registry_required: registryRequired };
+  let plan = fullPlan();
+    registry_required: baseRef === '4.2-dev' && plan.registry_required,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    'golangci-lint': '#!/bin/sh\nprintf "lint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_LINT:-0}"\n',
-    molint: '#!/bin/sh\nprintf "molint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_MOLINT:-0}"\n',
-  const first = run();
-  assert.ok(first.commands[0].startsWith('molint check -mod=readonly '));
-  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false' });
+      files.length !== expectedCount || files.length >= fileListLimit) return { scope: 'full', sdk_required: true };
+        !validPath(file.filename) || names.has(file.filename)) return { scope: 'full', sdk_required: true };
+      if (!validPath(file.previous_filename)) return { scope: 'full', sdk_required: true };
+  return { scope, sdk_required: sdkRequired };
+  let plan = { scope: 'full', sdk_required: true };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `36b63db6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60baa261` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

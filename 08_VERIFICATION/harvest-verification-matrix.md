@@ -16000,3 +16000,5 @@
 | `CYCLE-20261204-BAKY` | `2026-12-04T07:39:54.322Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`00762550...`) |
 | `CYCLE-20261204-BBX9` | `2026-12-04T07:39:56.061Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | Yes (`aed0d609...`) |
 | `CYCLE-20261204-BJC5` | `2026-12-04T07:40:05.669Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12194` | Yes (`eda73e4b...`) |
+| `CYCLE-20261204-O77J` | `2026-12-04T07:49:56.479Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`07f95a74...`) |
+| `CYCLE-20261204-OIYF` | `2026-12-04T07:50:11.703Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12195` | Yes (`c09085a3...`) |

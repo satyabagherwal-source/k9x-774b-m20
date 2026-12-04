@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T07:40:12.246Z",
+  "updated_at": "2026-12-04T07:50:16.566Z",
   "stats": {
-    "total_discovered": 14166,
-    "approved_pending_harvest": 13462,
+    "total_discovered": 14167,
+    "approved_pending_harvest": 13463,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13466,
+      "COMMUNITY_AND_EXPERT": 13467,
       "OFFICIAL_DOCUMENTATION": 406,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -306754,6 +306754,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
         "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-381DB1E3FFC4": {
+      "id": "SRC-381DB1E3FFC4",
+      "url": "https://github.com/matrixorigin/matrixone/actions/runs/47268019843/job/144823393701",
+      "title": "https://github.com/matrixorigin/matrixone/actions/runs/47268019843/job/144823393701",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T07:50:16.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
       }
     }
   }

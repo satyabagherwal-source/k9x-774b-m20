@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:40:05.683Z",
-  "total_cycles_completed": 15164,
-  "total_learnings_persisted": 15164,
-  "total_rules_promoted": 13216,
+  "last_updated": "2026-12-04T07:50:11.714Z",
+  "total_cycles_completed": 15166,
+  "total_learnings_persisted": 15166,
+  "total_rules_promoted": 13217,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:26:33.434Z",
-      "repository": "karakeep-app/karakeep",
-      "learningId": "learn-github-karakeep-app-karakeep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:26:39.041Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:41:47.980Z",
       "repository": "metalbear-co/mirrord",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T07:40:05.683Z",
       "repository": "pulumi/pulumi",
       "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:49:56.490Z",
+      "repository": "Cactus-Compute/mirage",
+      "learningId": "learn-huggingface-cactus-compute-mirage",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:50:11.714Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

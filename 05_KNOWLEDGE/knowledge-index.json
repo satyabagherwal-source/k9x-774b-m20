@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T07:40:15.217Z",
+  "last_updated": "2026-12-04T07:50:18.971Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30255,
+  "total_items": 30258,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225689,8 +225689,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "6f47e854",
-      "content_hash": "ff53c36fb66b1a4d8eb09aa475d13ffd3e6b3980d605308c10ff744822e9803d",
+      "source_version": "74fc1a7d",
+      "content_hash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -225778,6 +225778,11 @@
           "number": 11979,
           "title": "bound SCA package builds and reduce PR cache pressure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12195,
+          "title": "preserve released 4.2 function identities on main",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225785,7 +225790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:24:15.976Z",
+      "verified_at": "2026-12-04T07:50:11.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225839,10 +225844,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "6f47e854",
-      "content_hash": "d416e5c4558ace94d30ac5d8d907e5003c31966b79561b23ff9b65598c8e398f",
+      "source_version": "74fc1a7d",
+      "content_hash": "4d054ec2ab5cad176255c127a42cafebb0069c7276614249eb9dbeca80e7d9c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:17.473Z"
+      "persisted_at": "2026-12-04T07:50:12.668Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -232446,9 +232451,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "554ab7f76f2486cbb958d5c9318f92e68e2291a5458ad91f5ce99603a929760e",
+      "content_hash": "48a27a59611d12dbcba4d2a6a5dd878a1c1f9e6d0a255d00d05a77c74299a6a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:03:43.231Z"
+      "persisted_at": "2026-12-04T07:50:18.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232458,9 +232463,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c71294abceb82e13dc58b00eaee30741f3a0b206fbaa53a14d3c0d3811366821",
+      "content_hash": "07d54bfe96b2ce4890eb27283f3b2d4f2ff147cac07230783e8bc267c820562b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:03:43.505Z"
+      "persisted_at": "2026-12-04T07:50:18.971Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -256918,10 +256923,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "6f47e854",
-      "content_hash": "831da332c14a12e9a3c539fc0a555b7026e05c8041fe17ca43fbe1852d80785d",
+      "source_version": "74fc1a7d",
+      "content_hash": "bc863d06901f838a4889939aedd09b5e7214a0e43259fabc3cb9ec35a6850a14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:17.161Z"
+      "persisted_at": "2026-12-04T07:50:12.406Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -256967,9 +256972,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b719d0d7ed21fc3f357f8888df9c837af845eb479116eeababfab6b9e17ff0f",
+      "content_hash": "e711b8245039338cd779479977854dd69c6a1b908696da53840d2d19d22a4fb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:24.746Z"
+      "persisted_at": "2026-12-04T07:50:17.227Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -256991,9 +256996,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bd664f3da11669f0a5315fdee508b7205752a6c90df031f27662b7d2dafae96",
+      "content_hash": "63ba0515e86b00e4b21627ffe0f4b7669cdb99434cbdf7ea07cf9717d27b26ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:24:25.065Z"
+      "persisted_at": "2026-12-04T07:50:17.520Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -259468,7 +259473,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
+      "content_hash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "promoted_rules": [],
@@ -259477,7 +259482,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T14:51:54.870Z",
+      "verified_at": "2026-12-04T07:49:56.045Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259494,9 +259499,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "repository": "Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "3f45174fbe43e173e9c011603150adec02227df0ceaea61498c26a27c6bd9802",
+      "content_hash": "6541aa5715164c2c3c3918436dbac9c8ce960a1c356e4b1a18fc4af799a0a159",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T14:51:55.377Z"
+      "persisted_at": "2026-12-04T07:49:56.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -259506,9 +259511,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "repository": "hf-cactus-compute-mirage-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec51e53698a0e7739c5445a20926c0b4314b1ca6b3fb61915b8032112af26bf3",
+      "content_hash": "d1ee3c89321cc2f0fba19d666c328c6a62ecbb117bc96bd82eaa3b1ef5490484",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T14:52:16.694Z"
+      "persisted_at": "2026-12-04T07:50:16.052Z"
     },
     "learn-github-dicklesworthstone-destructive_command_guard": {
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
@@ -356480,13 +356485,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J1P5-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OO4Y-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "23e870d3500dac0f07e16351f705e23a6321fef7d8dd1b99a67865aa763f0fdf",
+      "content_hash": "6212e90ce5a5fafe840375a9cd3fa647f78b65637aa5e2cf1ffda05fa36368b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:17:56.442Z"
+      "persisted_at": "2026-12-04T07:50:18.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -419130,6 +419135,44 @@
       "content_hash": "8c4bd8edd3de960e149104b6815e1f7542aa33dc73303df421584e7f5ac231dc",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T07:40:14.273Z"
+    },
+    "rule-12195": {
+      "learning_id": "rule-12195",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12195,
+      "title": "preserve released 4.2 function identities on main",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "74fc1a7d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T07:50:11.333Z"
+    },
+    "candidate_directive-preserve-released-4-2-function-identities-on-main": {
+      "item_id": "candidate_directive-preserve-released-4-2-function-identities-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OJ83-preserve-released-4-2-function-identities-on-main.md",
+      "title": "preserve released 4.2 function identities on main",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "74fc1a7d",
+      "content_hash": "1460eed5c37af9b028203c731c15bb57fea24268eb8d12f754ff751e00d5418c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T07:50:12.059Z"
+    },
+    "candidate_directive-sql-preserve-released-4-2-function-identities-on-main": {
+      "item_id": "candidate_directive-sql-preserve-released-4-2-function-identities-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ON0B-sql-preserve-released-4-2-function-identities-on-main.md",
+      "title": "sql): preserve released 4.2 function identities on main",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64b52d68763d9a31fbf6bca89b7ab8d0d9ee012cffc5f006236ed2df77388f24",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T07:50:16.961Z"
     }
   },
   "ai-builder-brain": {

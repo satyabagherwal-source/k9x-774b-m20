@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T07:40:14.621Z",
+  "last_updated": "2026-12-04T07:50:18.688Z",
   "total_records": 3302,
   "domains": {
     "A": {
@@ -16093,8 +16093,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "554ab7f76f2486cbb958d5c9318f92e68e2291a5458ad91f5ce99603a929760e",
-      "created_at": "2026-12-04T03:03:43.231Z"
+      "content_hash": "48a27a59611d12dbcba4d2a6a5dd878a1c1f9e6d0a255d00d05a77c74299a6a0",
+      "created_at": "2026-12-04T07:50:18.688Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -22872,8 +22872,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "831da332c14a12e9a3c539fc0a555b7026e05c8041fe17ca43fbe1852d80785d",
-      "created_at": "2026-12-03T11:24:17.161Z"
+      "content_hash": "bc863d06901f838a4889939aedd09b5e7214a0e43259fabc3cb9ec35a6850a14",
+      "created_at": "2026-12-04T07:50:12.406Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -22881,8 +22881,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "0b719d0d7ed21fc3f357f8888df9c837af845eb479116eeababfab6b9e17ff0f",
-      "created_at": "2026-12-03T11:24:24.746Z"
+      "content_hash": "e711b8245039338cd779479977854dd69c6a1b908696da53840d2d19d22a4fb4",
+      "created_at": "2026-12-04T07:50:17.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -23715,8 +23715,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-research-knowledge-intelligence-cactus-compute-mirage-c.md",
       "repository": "Cactus-Compute/mirage",
-      "content_hash": "3f45174fbe43e173e9c011603150adec02227df0ceaea61498c26a27c6bd9802",
-      "created_at": "2026-11-29T14:51:55.377Z"
+      "content_hash": "6541aa5715164c2c3c3918436dbac9c8ce960a1c356e4b1a18fc4af799a0a159",
+      "created_at": "2026-12-04T07:49:56.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -23724,8 +23724,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-learnings-research-knowledge-intelligence-hf-cactus-com.md",
       "repository": "hf-cactus-compute-mirage-learnings",
-      "content_hash": "ec51e53698a0e7739c5445a20926c0b4314b1ca6b3fb61915b8032112af26bf3",
-      "created_at": "2026-11-29T14:52:16.694Z"
+      "content_hash": "d1ee3c89321cc2f0fba19d666c328c6a62ecbb117bc96bd82eaa3b1ef5490484",
+      "created_at": "2026-12-04T07:50:16.052Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar",

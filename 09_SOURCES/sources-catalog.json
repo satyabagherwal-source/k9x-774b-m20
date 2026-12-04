@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "6f47e854",
+    "sourceVersion": "74fc1a7d",
     "license": "Apache-2.0",
-    "contentHash": "ff53c36fb66b1a4d8eb09aa475d13ffd3e6b3980d605308c10ff744822e9803d",
-    "lastHarvestedAt": "2026-12-03T11:24:16.361Z",
+    "contentHash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
+    "lastHarvestedAt": "2026-12-04T07:50:11.708Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -12335,8 +12335,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/mirage",
     "sourceVersion": "hf-cactus-compute-mirage",
     "license": "Open-Source",
-    "contentHash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
-    "lastHarvestedAt": "2026-11-29T14:51:55.133Z",
+    "contentHash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
+    "lastHarvestedAt": "2026-12-04T07:49:56.484Z",
     "learningId": "learn-huggingface-cactus-compute-mirage"
   },
   "hf-conwayresearch-underdog-woof": {

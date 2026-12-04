@@ -16033,3 +16033,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-04T07:39:54.332Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `7c042d71` | Multi-dimensional audit evidence | 2026-12-04T07:39:56.066Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e430bee8` | Multi-dimensional audit evidence | 2026-12-04T07:40:05.675Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-04T07:49:56.484Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `74fc1a7d` | Multi-dimensional audit evidence | 2026-12-04T07:50:11.708Z |
