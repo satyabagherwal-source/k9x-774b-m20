@@ -23314,5 +23314,20 @@
     "qualityScore": 1514,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-05T08:08:42.402Z"
+  },
+  {
+    "name": "dsh-infinite-gen-5",
+    "fullName": "Minglink/dsh-infinite-gen-5",
+    "url": "https://github.com/Minglink/dsh-infinite-gen-5",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Claude、Codex、反重力、Deepseek 最强逆向工具插件（无限五代）     求 Star 收藏 ⭐欢迎大家提交项目的改进",
+    "stars": 4827,
+    "forks": 696,
+    "openIssues": 33,
+    "language": "JavaScript",
+    "qualityScore": 2938,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-05T10:56:58.797Z"
   }
 ]

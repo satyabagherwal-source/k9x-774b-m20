@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:49:19.384Z",
+  "last_updated": "2026-12-05T11:02:32.428Z",
   "directives": [
     {
       "id": "CD-001",
@@ -109745,6 +109745,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2F7318-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-ZQI4",
+      "directive_title": "crash when logging failed RSSI read on Apple",
+      "source_repo": "juullabs-kable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZQI4-crash-when-logging-failed-rssi-read-on-apple.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZNGV",
+      "directive_title": "TOCTOU-Free File Invariant Pinning via Dual Inode/Timestamp Verification",
+      "source_repo": "minglink-dsh-infinite-gen-5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNGV-toctou-free-file-invariant-pinning-via-dual-inode-timestamp-verification.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZNH8",
+      "directive_title": "Standard Protocol Stream Preservation via Dedicated File Descriptor Duplication",
+      "source_repo": "minglink-dsh-infinite-gen-5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNH8-standard-protocol-stream-preservation-via-dedicated-file-descriptor-duplication.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZNH9",
+      "directive_title": "Non-Leaking C ABI Native Engine Boundaries with Explicit Pre-Sized Buffers",
+      "source_repo": "minglink-dsh-infinite-gen-5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNH9-non-leaking-c-abi-native-engine-boundaries-with-explicit-pre-sized-buffers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-94CFE3",
+      "directive_title": "crash when logging failed RSSI read on Apple",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "juullabs-kable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94CFE3-crash-when-logging-failed-rssi-read-on-a.md",
       "staged_date": "2026-12-05"
     }
   ]

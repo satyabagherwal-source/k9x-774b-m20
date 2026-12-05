@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T10:48:41.929Z",
+  "last_updated": "2026-12-05T11:01:45.233Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -575,14 +575,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "content_hash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
-      "verified_at": "2026-12-01T15:36:26.137Z",
+      "content_hash": "961dcb33e9e63e8f0496ffe7f031bc2a04df3ac5b6719b9cd6e3dcd0d6ef3b14",
+      "verified_at": "2026-12-05T11:00:37.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:36:26.137Z"
+      "last_updated": "2026-12-05T11:00:37.884Z"
     },
     "akhilaaa3/Jev-Omni": {
       "repository": "akhilaaa3/Jev-Omni",
@@ -13206,14 +13206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
-      "verified_at": "2026-12-02T22:05:42.285Z",
+      "content_hash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
+      "verified_at": "2026-12-05T11:00:45.436Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:05:42.285Z"
+      "last_updated": "2026-12-05T11:00:45.436Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
@@ -21524,6 +21524,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T08:13:18.333Z"
+    },
+    "Minglink/dsh-infinite-gen-5": {
+      "repository": "Minglink/dsh-infinite-gen-5",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-minglink-dsh-infinite-gen-5",
+      "content_hash": "e7af86654d9e69de81dcd6945ad40290e66f3551b801431f1b02a23d70644a3c",
+      "verified_at": "2026-12-05T11:01:45.232Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T11:01:45.232Z"
     }
   },
   "repos": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-2V9O",
-    "timestamp": "2026-12-03T20:49:30.060Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-2WYB",
-    "timestamp": "2026-12-03T20:49:32.243Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-IIXS",
-    "timestamp": "2026-12-03T21:01:40.576Z",
-    "repository": "baidu/Unlimited-OCR-2",
-    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-IKHL",
     "timestamp": "2026-12-03T21:01:42.585Z",
     "repository": "Kuddev/pebrel",
@@ -7490,6 +7445,51 @@
     "repository": "TaichuAI/ZDTaichu5.0-9B",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
     "contentHash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-XA3W",
+    "timestamp": "2026-12-05T11:00:37.868Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "961dcb33e9e63e8f0496ffe7f031bc2a04df3ac5b6719b9cd6e3dcd0d6ef3b14",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-XFXO",
+    "timestamp": "2026-12-05T11:00:45.420Z",
+    "repository": "JuulLabs/kable",
+    "learningId": "learn-github-juullabs-kable",
+    "contentHash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YQ2O",
+    "timestamp": "2026-12-05T11:01:45.216Z",
+    "repository": "Minglink/dsh-infinite-gen-5",
+    "learningId": "learn-github-minglink-dsh-infinite-gen-5",
+    "contentHash": "e7af86654d9e69de81dcd6945ad40290e66f3551b801431f1b02a23d70644a3c",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

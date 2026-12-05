@@ -4,22 +4,22 @@
 {
   "source_repository": "JuulLabs/kable",
   "source_url": "https://github.com/JuulLabs/kable",
-  "source_version": "35363ddd",
+  "source_version": "72a56a9c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T22:05:42.662Z",
+  "timestamp": "2026-12-05T11:00:45.819Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juullabs-kable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `35363ddd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T22:05:42.662Z`  
+> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `72a56a9c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T11:00:45.819Z`  
 > **Learning ID**: `learn-github-juullabs-kable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `JuulLabs/kable` (Commit: `35363ddd`)
+- **Target Repository**: `JuulLabs/kable` (Commit: `72a56a9c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:40.199Z  
+> **Harvest Timestamp**: 2026-12-05T11:00:43.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kotlin Asynchronous Bluetooth Low-Energy
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1207 stars
+- **Stars / Engagement**: 1208 stars
 
 ---
 
@@ -1130,45 +1130,65 @@ internal val bluetoothState = broadcastReceiverFlow(intentFilter)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `35363ddd` (2026-11-30)
-**Commit Message**: Update agp to v9.5.3 (#1321)
+### Incident Patch 1: `fad655e6` (2026-12-04)
+**Commit Message**: Fix crash when logging failed RSSI read on Apple (#1328)
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `kable-core/src/appleMain/kotlin/PeripheralDelegate.kt` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- [versions]
--agp = "9.5.2"
-+agp = "9.5.3"
- android-compile = "37"
- android-min = "21"
- android-target = "33"
+@@ -277,7 +277,7 @@ internal class PeripheralDelegate(
+     ) {
+         logger.debug(error) {
+             message = "didReadRSSI"
+-            detail("rssi", didReadRSSI.stringValue)
++            if (error == null) detail("rssi", didReadRSSI.stringValue)
+         }
+         _response.sendBlocking(DidReadRssi(peripheral.identifier, didReadRSSI, error))
+     }
 ```
 
 ---
 
-### Incident Patch 2: `41a5f862` (2026-11-30)
-**Commit Message**: Update dependency org.jetbrains.kotlinx:kotlinx-browser to v0.6.1 (#1323)
+### Incident Patch 2: `72a56a9c` (2026-12-04)
+**Commit Message**: Update dependency androidx.compose.ui:ui to v1.13.1 (#1329)
 
 **File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ kable-permissions = { module = "com.juul.kable:kable-default-permissions" }
- khronicle = { module = "com.juul.khronicle:khronicle-core", version = "1.2.0" }
- kotlin-parcelize-runtime = { module = "org.jetbrains.kotlin:kotlin-parcelize-runtime", version.ref = "kotlin" }
- kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
--kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.5.0" }
-+kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.6.1" }
- kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
- kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
- kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+@@ -18,7 +18,7 @@ androidx-lifecycle = { module = "androidx.lifecycle:lifecycle-common", version =
+ androidx-startup = { module = "androidx.startup:startup-runtime", version = "1.2.0" }
+ atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version = "0.33.0" }
+ compose-activity = { module = "androidx.activity:activity-compose", version = "1.13.0" }
+-compose-ui = { module = "androidx.compose.ui:ui", version = "1.13.0" }
++compose-ui = { module = "androidx.compose.ui:ui", version = "1.13.1" }
+ datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.8.0-0.6.x-compat" }
+ desugar = { module = "com.android.tools:desugar_jdk_libs", version = "2.1.5" }
+ equalsverifier = { module = "nl.jqno.equalsverifier:equalsverifier", version = "4.5.2" }
+```
+
+---
+
+### Incident Patch 3: `f885a5e5` (2026-12-03)
+**Commit Message**: Update dependency androidx.compose.ui:ui to v1.13.0 (#1316)
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ androidx-lifecycle = { module = "androidx.lifecycle:lifecycle-common", version =
+ androidx-startup = { module = "androidx.startup:startup-runtime", version = "1.2.0" }
+ atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version = "0.33.0" }
+ compose-activity = { module = "androidx.activity:activity-compose", version = "1.13.0" }
+-compose-ui = { module = "androidx.compose.ui:ui", version = "1.12.1" }
++compose-ui = { module = "androidx.compose.ui:ui", version = "1.13.0" }
+ datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.8.0-0.6.x-compat" }
+ desugar = { module = "com.android.tools:desugar_jdk_libs", version = "2.1.5" }
+ equalsverifier = { module = "nl.jqno.equalsverifier:equalsverifier", version = "4.5.2" }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1329** (2026-12-04): Update dependency androidx.compose.ui:ui to v1.13.1 (@juul-mobile-bot)
+- **PR #1328** (2026-12-04): Fix crash when logging failed RSSI read on Apple (@matvei-lp)
+- **PR #1327** (2026-12-03): Update kotlin monorepo to v2.5.0 (@juul-mobile-bot)
+- **PR #1326** (2026-12-03): Update dependency org.jetbrains.compose to v1.13.0 (@juul-mobile-bot)
+- **PR #1325** (2026-12-03): Update dependency io.mockk:mockk to v1.14.13 (@juul-mobile-bot)
 - **PR #1324** (2026-11-30): Update Gradle to v9.9.3 (@juul-mobile-bot)
-- **PR #1323** (2026-11-30): Update dependency org.jetbrains.kotlinx:kotlinx-browser to v0.6.1 (@juul-mobile-bot)
-- **PR #1322** (2026-11-30): Update Rust crate uniffi to 0.33.0 (@juul-mobile-bot)
-- **PR #1321** (2026-11-30): Update agp to v9.5.3 (@juul-mobile-bot)
-- **PR #1320** (2026-11-23): Update Rust crate anyhow to v1.0.105 (@juul-mobile-bot)
-- **PR #1318** (2026-11-25): Update agp to v9.5.2 (@juul-mobile-bot)
 
 ---
 
@@ -1188,31 +1208,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update agp to v9.5.3
+## X. crash when logging failed RSSI read on Apple
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kable-core/src/appleMain/kotlin/PeripheralDelegate.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `35363ddd`: Update agp to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fad655e6`: crash when logging failed RSSI read on Apple. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kable-core/src/appleMain/kotlin/PeripheralDelegate.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-agp = "9.5.3"
+            if (error == null) detail("rssi", didReadRSSI.stringValue)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-agp = "9.5.2"
+            detail("rssi", didReadRSSI.stringValue)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `35363ddd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fad655e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

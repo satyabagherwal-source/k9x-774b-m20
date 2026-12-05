@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T10:49:19.699Z",
-  "total_records": 3423,
+  "last_updated": "2026-12-05T11:02:32.796Z",
+  "total_records": 3426,
   "domains": {
     "A": {
       "total": 34,
@@ -2050,7 +2050,7 @@
       ]
     },
     "H": {
-      "total": 844,
+      "total": 847,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2895,7 +2895,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-",
         "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in",
-        "DOM-H-B48615D9"
+        "DOM-H-B48615D9",
+        "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-core-invariants",
+        "DOM-H-1833D465",
+        "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-learnings-core-i"
       ]
     },
     "I": {
@@ -9982,8 +9985,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "b258523850ee61f3a8a246933dd03ee0cfd9254899b42fd0f31f9062858bdace",
-      "created_at": "2026-12-01T15:36:26.499Z"
+      "content_hash": "0b4a006d9a105318f2ddb2eecd1bdc10980553b7e9d151f78ef45619dae36970",
+      "created_at": "2026-12-05T11:00:38.255Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -10051,8 +10054,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "1de59ec30bc7fa8b10dab2383e43055b1b96d248909235b85dfd9ae09020bc0c",
-      "created_at": "2026-12-01T15:36:44.887Z"
+      "content_hash": "a9b6a6db007e03515a0b39c6090f752fa0965893b1df440e7b944e4d692a6de9",
+      "created_at": "2026-12-05T11:02:30.685Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -24822,8 +24825,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "bb03d9f51aa1b367dbbf1d7fb9144f065b4eb7f663345b457be2d34f6c595cba",
-      "created_at": "2026-12-02T22:05:42.985Z"
+      "content_hash": "99671dc0ee95e9a411b21befdaf7229d03ca68df2dbe261696575e4a14c09d9a",
+      "created_at": "2026-12-05T11:00:46.152Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -24882,8 +24885,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "6959f0158c343dd34cb56d70df3ad170e7e67d20fc325194f2fce0bd78cb526c",
-      "created_at": "2026-12-02T22:05:55.712Z"
+      "content_hash": "f9c8375fce0a3e83c05bb56d4a8a39ffe333d040db34f4ac917c6f5c28ff84bf",
+      "created_at": "2026-12-05T11:02:32.796Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
@@ -59244,6 +59247,58 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T10:49:17.145Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Minglink/dsh-infinite-gen-5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-minglink-dsh-infinite-gen-5-technical-construction-intelligence-minglink-dsh-inf.md",
+      "repository": "Minglink/dsh-infinite-gen-5",
+      "content_hash": "4a71b321eea1e177329f64dffabfaaab35b8a874e2caa0a3e12e047f84c85821",
+      "created_at": "2026-12-05T11:01:46.579Z"
+    },
+    "DOM-H-1833D465": {
+      "record_id": "DOM-H-1833D465",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host Pointer Disclosure and Non-Deterministic Hash Invalidation in Sleigh P-Code Lifter",
+      "content": "Never serialize low-level C++ union or pointer-overloaded fields directly without checking the operation's discriminators. Abstract internal engine pointer handles into stable, non-leaking symbolic names.",
+      "content_hash": "a2cd28d99ae96fdaa8d45552db601b76942e899f87cb8eff01c93ae7b8865b6b",
+      "summary": "Failure to account for native Sleigh's overloaded semantics: when `opcode == CPUI_LOAD || opcode == CPUI_STORE`, `inputs[0].offset` does not -> Never serialize low-level C++ union or pointer-overloaded fields directly without checking the operation's discriminators. Abstract internal",
+      "provenance": {
+        "source_uri": "project://minglink-dsh-infinite-gen-5/minglink-dsh-infinite-gen-5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T11:01:50.001Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (minglink-dsh-infinite-gen-5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `d76f9fee`, lines 65–77 in `adapters/ghidra/native-core/ig5_sleigh.cpp`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T11:02:27.844Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: minglink-dsh-infinite-gen-5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-minglink-dsh-infinite-gen-5-learnings-technical-construction-intelligence-mingli.md",
+      "repository": "minglink-dsh-infinite-gen-5-learnings",
+      "content_hash": "6efb08110082cdfca1b4208390c470286707005856ec796a83aff87a2beb0730",
+      "created_at": "2026-12-05T11:02:29.558Z"
     }
   }
 }

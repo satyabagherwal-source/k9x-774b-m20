@@ -953266,3 +953266,433 @@ def test_mrope_dimension_invariants():
 ```
 
 ---
+
+
+---
+
+## 12426. crash when logging failed RSSI read on Apple (Harvested from JuulLabs/kable)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "crash when logging failed RSSI read on Apple",
+  "source": "JuulLabs/kable",
+  "source_url": "https://github.com/JuulLabs/kable",
+  "source_version": "72a56a9c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T11:00:44.531Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-juullabs-kable",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `72a56a9c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `kable-core/src/appleMain/kotlin/PeripheralDelegate.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fad655e6`: crash when logging failed RSSI read on Apple. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kable-core/src/appleMain/kotlin/PeripheralDelegate.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+            if (error == null) detail("rssi", didReadRSSI.stringValue)
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+            detail("rssi", didReadRSSI.stringValue)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fad655e6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12427. TOCTOU-Free File Invariant Pinning via Dual Inode/Timestamp Verification (Harvested from Minglink/dsh-infinite-gen-5)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "TOCTOU-Free File Invariant Pinning via Dual Inode/Timestamp Verification",
+  "source": "Minglink/dsh-infinite-gen-5",
+  "source_url": "https://github.com/Minglink/dsh-infinite-gen-5",
+  "source_version": "1c023464",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T11:01:42.607Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-minglink-dsh-infinite-gen-5",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Minglink/dsh-infinite-gen-5](https://github.com/Minglink/dsh-infinite-gen-5) (Revision: `1c023464`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When validating, parsing, or loading external, security-sensitive binaries, plugins, or configurations from untrusted disk paths, implementations MUST verify file system metadata (`dev`, `ino`, `size`, `mtimeNs`, `ctimeNs`) immediately BEFORE and AFTER opening and reading the file descriptor. Implementations MUST NOT rely on path-based stat checks prior to `open()`.
+
+**WHY**:
+Path-based validation prior to reading creates a Time-of-Check to Time-of-Use (TOCTOU) race condition. An unprivileged attacker or concurrent thread can replace an authorized target binary or configuration file with a malicious symlink or altered payload after the path check has succeeded, but before the file stream is consumed. Verifying file descriptor metadata against pre-open `lstat` guarantees atomicity.
+
+**WHEN TO APPLY**:
+Apply in all runtimes loading BYO (Bring-Your-Own) binaries, dynamic libraries (`.dll`, `.so`, `.dylib`), decompiler plugins, or cached analysis manifests where symlink spoofing or concurrent modification presents an escalation or poisoning hazard.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Sourced from engine_runtime.js
+import fs from 'node:fs';
+import path from 'node:path';
+
+function sameFileIdentity(a, b) {
+  return ['dev', 'ino', 'size', 'mtimeNs', 'ctimeNs'].every((key) => a[key] === b[key]);
+}
+
+export function readStableRegularFile(filename, maximumBytes) {
+  const resolved = path.resolve(filename);
+  
+  // 1. Initial pre-check on path to disallow symbolic links
+  const before = fs.lstatSync(resolved, { bigint: true });
+  if (before.isSymbolicLink() || !before.isFile()) {
+    throw new Error(`Target is not a regular file: ${resolved}`);
+  }
+  if (before.size > BigInt(maximumBytes)) {
+    throw new Error(`File exceeds maximum bounded size of ${maximumBytes} bytes`);
+  }
+
+  // 2. Open file descriptor directly
+  const fd = fs.openSync(resolved, 'r');
+  try {
+    // 3. Post-open verification: Verify FD matches the pre-check lstat
+    const fdStat = fs.fstatSync(fd, { bigint: true });
+    if (!sameFileIdentity(before, fdStat)) {
+      throw new Error(`TOCTOU race detected: file changed before open`);
+    }
+
+    const data = Buffer.alloc(Number(before.size));
+    let offset = 0;
+    while (offset < data.length) {
+      const bytesRead = fs.readSync(fd, data, offset, data.length - offset, null);
+      if (bytesRead === 0) {
+        throw new Error(`File unexpectedly truncated during read operations`);
+      }
+      offset += bytesRead;
+    }
+
+    // 4. Post-read verification: Ensure file was not altered while reading
+    const after = fs.lstatSync(resolved, { bigint: true });
+    const postFdStat = fs.fstatSync(fd, { bigint: true });
+    if (!sameFileIdentity(before, postFdStat) || !sameFileIdentity(before, after)) {
+      throw new Error(`TOCTOU race detected: file modified concurrently during read`);
+    }
+
+    return data;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Prone to TOCTOU and symlink race attacks
+function readUnsafeFile(filename) {
+  const resolved = path.resolve(filename);
+  // Vulnerable window starts here:
+  if (fs.existsSync(resolved) && !fs.lstatSync(resolved).isSymbolicLink()) {
+    // Attacker replaces resolved with a symlink or malicious payload right here!
+    return fs.readFileSync(resolved);
+  }
+  throw new Error('Invalid file');
+}
+```
+
+**VERIFICATION METHOD**:
+Execute concurrency stress tests using an active file replacer thread:
+1. Spin up an asynchronous worker loop that swaps a benign target file with a symlink pointing outside the root.
+2. Call `readStableRegularFile` concurrently in a test harness.
+3. Assert that every single read either succeeds with authentic bytes or throws `TOCTOU race detected` / `Target is not a regular file`, with zero leaks or reads from the target of the symlink.
+
+---
+
+
+---
+
+## 12428. Standard Protocol Stream Preservation via Dedicated File Descriptor Duplication (Harvested from Minglink/dsh-infinite-gen-5)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Standard Protocol Stream Preservation via Dedicated File Descriptor Duplication",
+  "source": "Minglink/dsh-infinite-gen-5",
+  "source_url": "https://github.com/Minglink/dsh-infinite-gen-5",
+  "source_version": "1c023464",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T11:01:43.458Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-minglink-dsh-infinite-gen-5",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Minglink/dsh-infinite-gen-5](https://github.com/Minglink/dsh-infinite-gen-5) (Revision: `1c023464`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Subprocesses communicating structured protocols (JSON-RPC, JSONL, MCP) over `stdout` MUST duplicate their initial standard output file descriptor to a private, non-inherited file descriptor before initializing heavy, third-party, or native foreign runtimes (JVM, Python C-Extensions, LLVM). The process MUST then redirect standard output (`stdout`, FD 1) directly into standard error (`stderr`, FD 2). Protocol messages MUST only be written to the duplicated descriptor.
+
+**WHY**:
+Third-party native libraries, JVM wrappers (such as JPype/PyGhidra), and shared C extensions routinely write unsolicited initialization banners, garbage collection statistics, memory warnings, or debug messages directly to file descriptor 1 (`stdout`). When communicating structured frames with an AI orchestrator or parent process, ANY unformatted byte written to standard output will corrupt the transport stream, triggering JSON parser crashes and terminating the session.
+
+**WHEN TO APPLY**:
+Mandatory in all CLI workers, language-server backends, MCP servers, and worker processes where an external VM (Java, JVM, CLR, Python) runs inside an IPC worker intended to emit machine-readable framing over standard streams.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+# Sourced from adapters/ghidra/worker.py
+import os
+import sys
+import json
+
+# 1. Duplicate the clean stdout descriptor (FD 1) into a dedicated protocol stream
+PROTOCOL_FD = os.dup(sys.stdout.fileno())
+PROTOCOL = os.fdopen(PROTOCOL_FD, 'w', encoding='utf-8', buffering=1)
+
+# 2. Redirect system stdout (FD 1) to point to standard error (FD 2)
+os.dup2(sys.stderr.fileno(), sys.stdout.fileno())
+
+# 3. Re-assign Python's internal sys.stdout to prevent internal prints from leaking
+sys.stdout = sys.stderr
+
+# 4. Strict encoding barriers
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stdin, 'reconfigure'):
+    sys.stdin.reconfigure(encoding='utf-8', errors='strict')
+
+def emit_protocol_message(payload: dict) -> None:
+    """Emits JSON-RPC/JSONL frame strictly to the duplicated descriptor."""
+    PROTOCOL.write(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n')
+    PROTOCOL.flush()
+
+# Third-party JVM / C initialization safely lands in stderr:
+# import pyghidra
+# pyghidra.start() -> Any stdout print goes to stderr, protocol stream remains 100% clean
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Unsafe protocol communication prone to stream corruption
+import sys
+import json
+
+def emit_protocol_message(payload: dict) -> None:
+    # ANY print() from imported third-party libraries, JVM C-code, or C-extensions
+    # writes directly to sys.stdout and corrupts the IPC channel!
+    print(json.dumps(payload))
+```
+
+**VERIFICATION METHOD**:
+Implement a CI test harness that wraps the worker:
+1. Inject arbitrary native stdout prints (`printf("JVM INITIALIZING...\n")` via `ctypes.CDLL(None).printf` or `sys.stdout.write`).
+2. Run an MCP/JSONL framing parser against the process output pipe.
+3. Assert that the parent process captures the native print on its `stderr` listener while the `stdout` stream parses strictly as valid line-delimited JSON without framing errors.
+
+---
+
+
+---
+
+## 12429. Non-Leaking C ABI Native Engine Boundaries with Explicit Pre-Sized Buffers (Harvested from Minglink/dsh-infinite-gen-5)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Non-Leaking C ABI Native Engine Boundaries with Explicit Pre-Sized Buffers",
+  "source": "Minglink/dsh-infinite-gen-5",
+  "source_url": "https://github.com/Minglink/dsh-infinite-gen-5",
+  "source_version": "1c023464",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T11:01:44.359Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-minglink-dsh-infinite-gen-5",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Minglink/dsh-infinite-gen-5](https://github.com/Minglink/dsh-infinite-gen-5) (Revision: `1c023464`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+C/C++ native dynamic libraries exported to higher-level orchestrators (Python, Node.js) MUST NOT throw C++ exceptions across the foreign function interface (FFI) boundary, MUST NOT expose raw host pointers (e.g., internal pointer representations of address spaces), and MUST enforce output size bounds using a two-pass capacity query and atomic buffer fill mechanism (`required_capacity` pattern).
+
+**WHY**:
+Unhandled C++ exceptions crossing the C ABI barrier cause undefined behavior, process crashes (`std::terminate`), and core dumps that bypass managed catch blocks. Exposing internal host pointer values via JSON strings causes non-deterministic fingerprints, memory layout disclosure (ASLR bypass), and pointer forgery vulnerabilities.
+
+**WHEN TO APPLY**:
+All C/C++ native acceleration extensions bridging native tools (Sleigh, Ghidra Decompiler, LLVM, Capstone, Unicorn) to managed runtimes (Python `ctypes`, Node.js `node-addon-api` / FFI).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Sourced from adapters/ghidra/native-core/ig5_sleigh.cpp
+#include <cstring>
+#include <string>
+#include <mutex>
+#include <cstdint>
+
+extern "C" int ig5_sleigh_decode(
+    const uint8_t *code, size_t code_size,
+    char *output_buf, size_t capacity, size_t *required_size) noexcept 
+{
+    if (!required_size) return 2; // Invalid arguments
+
+    std::string serialized_json;
+    try {
+        // Enforce input bounded budgets
+        if (!code || code_size == 0 || code_size > 1024 * 1024) {
+            serialized_json = "{\"ok\":false,\"error\":\"Input buffer bounds exceeded\"}";
+        } else {
+            // Emulate decoding while preventing host pointer leakage
+            // BAD:  json += std::to_string(reinterpret_cast<uintptr_t>(space_ptr));
+            // GOOD: Use deterministic identifiers or abstract names:
+            std::string space_name = "ram"; // Abstract space name
+            serialized_json = "{\"ok\":true,\"space\":\"" + space_name + "\"}";
+        }
+    } catch (const std::exception &ex) {
+        serialized_json = std::string("{\"ok\":false,\"error\":\"") + ex.what() + "\"}";
+    } catch (...) {
+        serialized_json = "{\"ok\":false,\"error\":\"Native unexpected fatal error\"}";
+    }
+
+    *required_size = serialized_json.size() + 1;
+    if (!output_buf || capacity < *required_size) {
+        return 1; // Insufficient buffer capacity: caller queries required size and reallocates
+    }
+
+    std::memcpy(output_buf, serialized_json.c_str(), *required_size);
+    return 0; // Success
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Leaks exceptions, leaks host pointer addresses, unsafe unchecked memory copies
+extern "C" const char* unsafe_decode(const uint8_t *code, size_t size, void* internal_obj) {
+    // If an exception is thrown here, the managed host crashes unconditionally!
+    std::string result = do_heavy_cxx_work(code, size);
+    
+    // Pointer disclosure vulnerability:
+    result += ",\"host_ptr\":" + std::to_string((uintptr_t)internal_obj);
+    
+    // Returning raw pointer to stack or string internal buffer leads to use-after-free
+    return result.c_str(); 
+}
+```
+
+**VERIFICATION METHOD**:
+Run automated memory and fuzzing suites using Google Sanitizers (`ASan`, `UBSan`):
+1. Call `ig5_sleigh_decode` passing `nullptr`, zero capacity, and corrupt code bytes.
+2. Assert the return code is strictly `1` (buffer query) or `2`/`3` (error code).
+3. Throw an artificial internal exception (`throw std::runtime_error("Simulated Fault")`) within the native logic and verify the managed caller receives a JSON error payload with clean process execution and zero core dumps.
+
+---

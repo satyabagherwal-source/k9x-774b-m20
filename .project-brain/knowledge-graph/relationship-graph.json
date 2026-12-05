@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T10:49:17.187Z",
+  "updated_at": "2026-12-05T11:02:27.901Z",
   "statistics": {
-    "total_nodes": 755,
+    "total_nodes": 756,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
-      "H": 157,
+      "H": 158,
       "J": 23,
       "K": 58,
       "L": 12,
@@ -16848,6 +16848,28 @@
       ],
       "created_at": "2026-12-05T10:49:17.187Z",
       "updated_at": "2026-12-05T10:49:17.187Z"
+    },
+    "DOM-H-1833D465": {
+      "id": "DOM-H-1833D465",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Host Pointer Disclosure and Non-Deterministic Hash Invalidation in Sleigh P-Code Lifter",
+      "summary": "Failure to account for native Sleigh's overloaded semantics: when `opcode == CPUI_LOAD || opcode == CPUI_STORE`, `inputs[0].offset` does not -> Never serialize low-level C++ union or pointer-overloaded fields directly without checking the operation's discriminators. Abstract internal",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://minglink-dsh-infinite-gen-5/minglink-dsh-infinite-gen-5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T11:01:50.001Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (minglink-dsh-infinite-gen-5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-05T11:02:27.901Z",
+      "updated_at": "2026-12-05T11:02:27.901Z"
     }
   },
   "edges": [

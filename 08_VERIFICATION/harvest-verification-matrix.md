@@ -16368,3 +16368,7 @@
 | `CYCLE-20261205-HU4Q` | `2026-12-05T10:48:37.322Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12421, Rule 12422` | Yes (`7d40eb4f...`) |
 | `CYCLE-20261205-HXOB` | `2026-12-05T10:48:41.915Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12423, Rule 12424, Rule 12425` | Yes (`3f30c7e1...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:49:17.195Z` | `rustcrypto-hashes` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B48615D9` [Domain H] | Yes (`aa02fd3c...`) |
+| `CYCLE-20261205-XA3W` | `2026-12-05T11:00:37.868Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`961dcb33...`) |
+| `CYCLE-20261205-XFXO` | `2026-12-05T11:00:45.420Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12426` | Yes (`a38b62de...`) |
+| `CYCLE-20261205-YQ2O` | `2026-12-05T11:01:45.216Z` | `Minglink/dsh-infinite-gen-5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12427, Rule 12428, Rule 12429` | Yes (`e7af8665...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T11:02:27.906Z` | `minglink-dsh-infinite-gen-5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1833D465` [Domain H] | Yes (`a2cd28d9...`) |

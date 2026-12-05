@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
-    "lastHarvestedAt": "2026-12-01T15:36:26.127Z",
+    "contentHash": "961dcb33e9e63e8f0496ffe7f031bc2a04df3ac5b6719b9cd6e3dcd0d6ef3b14",
+    "lastHarvestedAt": "2026-12-05T11:00:37.873Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "35363ddd",
+    "sourceVersion": "72a56a9c",
     "license": "Apache-2.0",
-    "contentHash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
-    "lastHarvestedAt": "2026-12-02T22:05:42.269Z",
+    "contentHash": "a38b62de7121171a7feed3a15563dd605796de4374c3985212661a3435dd1766",
+    "lastHarvestedAt": "2026-12-05T11:00:45.425Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {
@@ -14228,5 +14228,15 @@
     "contentHash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
     "lastHarvestedAt": "2026-12-05T08:13:18.323Z",
     "learningId": "learn-github-uzairansaruzi-hermex"
+  },
+  "minglink-dsh-infinite-gen-5": {
+    "repository": "Minglink/dsh-infinite-gen-5",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Minglink/dsh-infinite-gen-5",
+    "sourceVersion": "1c023464",
+    "license": "NOASSERTION",
+    "contentHash": "e7af86654d9e69de81dcd6945ad40290e66f3551b801431f1b02a23d70644a3c",
+    "lastHarvestedAt": "2026-12-05T11:01:45.221Z",
+    "learningId": "learn-github-minglink-dsh-infinite-gen-5"
   }
 }

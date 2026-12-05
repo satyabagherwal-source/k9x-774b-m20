@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:48:41.926Z",
-  "total_cycles_completed": 15491,
-  "total_learnings_persisted": 15491,
-  "total_rules_promoted": 13458,
+  "last_updated": "2026-12-05T11:01:45.228Z",
+  "total_cycles_completed": 15494,
+  "total_learnings_persisted": 15494,
+  "total_rules_promoted": 13462,
   "history": [
-    {
-      "timestamp": "2026-12-04T20:38:57.792Z",
-      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:39:09.335Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:39:12.386Z",
-      "repository": "olric-data/olric",
-      "learningId": "learn-github-olric-data-olric",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T20:57:05.306Z",
       "repository": "microsoft/Aion-1.0-Instruct-2.3B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T10:48:41.926Z",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:00:37.880Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:00:45.432Z",
+      "repository": "JuulLabs/kable",
+      "learningId": "learn-github-juullabs-kable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:01:45.228Z",
+      "repository": "Minglink/dsh-infinite-gen-5",
+      "learningId": "learn-github-minglink-dsh-infinite-gen-5",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

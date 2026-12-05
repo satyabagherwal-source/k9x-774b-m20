@@ -16401,3 +16401,7 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `5f186a8d` | Multi-dimensional audit evidence | 2026-12-05T10:48:37.326Z |
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-05T10:48:41.920Z |
 | `learn-dom-h-b48615d9` | `project://rustcrypto-hashes` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | 2026-12-05T10:49:17.195Z |
+| `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-05T11:00:37.873Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `72a56a9c` | Multi-dimensional audit evidence | 2026-12-05T11:00:45.425Z |
+| `learn-github-minglink-dsh-infinite-gen-5` | `https://github.com/Minglink/dsh-infinite-gen-5` | `1c023464` | Multi-dimensional audit evidence | 2026-12-05T11:01:45.221Z |
+| `learn-dom-h-1833d465` | `project://minglink-dsh-infinite-gen-5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/minglink-dsh-infinite-gen-5-learnings.md` | 2026-12-05T11:02:27.906Z |

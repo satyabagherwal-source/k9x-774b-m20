@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:49:20.176Z",
+  "last_updated": "2026-12-05T11:02:33.451Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T10:49:18.661Z",
@@ -1293,7 +1293,7 @@
       "staged_for_review": 1
     },
     "juullabs-kable-learnings.md": {
-      "processed_at": "2026-12-02T22:05:54.223Z",
+      "processed_at": "2026-12-05T11:02:31.076Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1983,7 +1983,7 @@
       "staged_for_review": 1
     },
     "hf-comfy-org-qwen-image-2.1-learnings.md": {
-      "processed_at": "2026-12-01T15:36:44.486Z",
+      "processed_at": "2026-12-05T11:02:30.239Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4431,9 +4431,14 @@
       "processed_at": "2026-12-05T08:13:55.202Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "minglink-dsh-infinite-gen-5-learnings.md": {
+      "processed_at": "2026-12-05T11:02:27.907Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7953,
-  "total_canonical_promoted": 751,
-  "total_staged_for_review": 5953
+  "total_dossiers_evaluated": 7956,
+  "total_canonical_promoted": 752,
+  "total_staged_for_review": 5954
 }
