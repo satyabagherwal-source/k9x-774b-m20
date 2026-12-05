@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "17bceb9e",
+    "sourceVersion": "d46f9656",
     "license": "Apache-2.0",
-    "contentHash": "2530c17d1f1ae73d7e9d9c1ff3170ede1e48ee8fa81b6c54389d1de730a2a45f",
-    "lastHarvestedAt": "2026-12-04T03:23:32.364Z",
+    "contentHash": "4e200683d0b1392732cd6006ca846a8e8201a0d76d126beebcf64972adf5a164",
+    "lastHarvestedAt": "2026-12-05T03:15:15.520Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "de345a19",
+    "sourceVersion": "9878f9ba",
     "license": "NOASSERTION",
-    "contentHash": "4caec4c8e320bcdec6e0b191750fe6a39c24358292ef59241805d4499aaa0aa7",
-    "lastHarvestedAt": "2026-12-04T01:54:26.833Z",
+    "contentHash": "c9bba57ac232032bf5536bab7f0d7fbf3b2714967c6e07d4f9d5542ffcbe7594",
+    "lastHarvestedAt": "2026-12-05T03:15:20.875Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -13655,8 +13655,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
     "sourceVersion": "hf-ai-sage-gigachat4-37b-a4b",
     "license": "Open-Source",
-    "contentHash": "d17e7fb4ffb349d7e59b8f9de15d7786c5d669c1f8d64ea433aba736809873d7",
-    "lastHarvestedAt": "2026-11-28T04:47:58.633Z",
+    "contentHash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
+    "lastHarvestedAt": "2026-12-05T03:15:06.565Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b"
   },
   "gitroomhq-postiz-app": {

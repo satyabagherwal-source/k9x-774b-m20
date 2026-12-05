@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:54:33.486Z",
+  "timestamp": "2026-12-05T03:15:26.598Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:54:33.486Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:15:26.598Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `de345a19`  
+> **Source Version**: `9878f9ba`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:54:25.136Z  
+> **Timestamp**: 2026-12-05T03:15:19.434Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:54:25.129Z  
+> **Harvest Timestamp**: 2026-12-05T03:15:19.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16982 stars
+- **Stars / Engagement**: 16983 stars
 
 ---
 
@@ -1762,301 +1762,143 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8edbf087` (2026-12-02)
-**Commit Message**: Read a shard whose idle unload panicked after the shut mark as shut
+### Incident Patch 1: `0d884637` (2026-12-04)
+**Commit Message**: fix: drop every queue and index of a shard even when one fails
 
-**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +10/-0)
+An early return left the remaining queues registered, so a shard created again under the same name could not load.
+
+**File**: `adapters/repos/db/shard_drop.go` (modified, +15/-19)
 ```diff
-@@ -228,6 +228,15 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
- 		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
- 		compression = compressionBeforeTeardown(shard)
- 	}
-+	settled := false
-+	defer func() {
-+		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
-+		if !settled && shard.shut.Load() {
-+			l.idleUnloaded.Store(false)
-+			l.coldCount.Store(-1)
-+			l.markUnloaded()
-+		}
-+	}()
- 	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
- 		// Saved, and idleUnloaded published, before Tearing, from which readers take
- 		// the shard as unloaded and status reads go to coldStatus.
-@@ -243,6 +252,7 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
- 			l.unloadMarkedHook()
+@@ -111,34 +111,30 @@ func (s *Shard) drop(keepFiles bool) (err error) {
+ 	// queues need to be closed first to make sure they are not writing anymore
+ 	// to their associated vector index, as they might still be using the store
+ 	// and other resources we are about to drop.
+-	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
+-		if err = queue.Drop(ctx); err != nil {
+-			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
++	var dropErrs []error
++	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
++		if err := queue.Drop(ctx); err != nil {
++			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
  		}
+ 		return nil
  	})
-+	settled = true
- 	switch {
- 	case unloaded:
- 		if count := l.coldCount.Load(); count >= 0 {
+-	if err != nil {
+-		return err
+-	}
+-
+-	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
+-		if err = queue.Drop(ctx); err != nil {
+-			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
++	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
++		if err := queue.Drop(ctx); err != nil {
++			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
+ 		}
+ 		return nil
+ 	})
+-	if err != nil {
+-		return err
+-	}
+-
+-	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
+-		if err = index.Drop(ctx, keepFiles); err != nil {
+-			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
++	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
++		if err := index.Drop(ctx, keepFiles); err != nil {
++			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
+ 		}
+ 		return nil
+ 	})
+-	if err != nil {
+-		return err
++	// Every queue and index is dropped before a failure is returned. A queue left
++	// open stays registered on the scheduler, so a shard created again under
++	// this name could not register its own.
++	if len(dropErrs) > 0 {
++		return stderrors.Join(dropErrs...)
+ 	}
+ 
+ 	// unregister all callbacks at once, in parallel
 ```
 
 ---
 
-### Incident Patch 2: `e7e50300` (2026-12-02)
-**Commit Message**: Pin requests spinning on a shard whose idle unload panicked after the shut mark
+### Incident Patch 2: `40ae6086` (2026-12-04)
+**Commit Message**: test: build the queue ID tests with the v1.40 shard helpers
 
-**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +25/-0)
+**File**: `adapters/repos/db/shard_drop_registry_test.go` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@ import (
+@@ -96,7 +96,7 @@ func TestShardDrop_StoreShutdownReachedOnPreShutdownFailure(t *testing.T) {
+ func TestShardDrop_UnregistersEveryQueueWhenOneDropFails(t *testing.T) {
+ 	ctx := testCtx()
+ 	shardLike, idx := testShardWithSettings(t, ctx, &models.Class{Class: "DropQueues"},
+-		hfresh.NewDefaultUserConfig(), false, true, true)
++		hfresh.NewDefaultUserConfig(), false, true)
+ 	shard := underlyingShard(t, shardLike)
+ 	require.Equal(t, 5, idx.scheduler.QueueCount(), "the vector index queue and the four HFresh task queues")
+ 
+```
+
+**File**: `adapters/repos/db/vector_index_queue_unit_test.go` (modified, +5/-3)
+```diff
+@@ -143,10 +143,11 @@ func walSize(t *testing.T, dir string) int64 {
+ func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
+ 	ctx := testCtx()
+ 	class := &models.Class{Class: "QueueIDTaken"}
+-	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true, true)
++	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true)
+ 	shard := underlyingShard(t, shd)
+-	index, ok := shard.GetVectorIndex("")
++	index, release, ok := shard.AcquireVectorIndex("")
+ 	require.True(t, ok)
++	release()
+ 
+ 	objs := createRandomObjects(getRandomSeed(), class.Class, 1, 8)
+ 	require.NoError(t, shard.PutObject(ctx, objs[0]))
+@@ -155,7 +156,8 @@ func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
+ 	require.NotEmpty(t, chunks)
+ 	openBefore := openDescriptorCount(t, chunks[len(chunks)-1])
+ 
+-	_, err = NewVectorIndexQueue(shard, "", index)
++	id := shard.vectorIndexID("")
++	_, err = newVectorIndexQueueWithID(shard, id, shard.vectorIndexLogger("", id), "", index, 0)
+ 	require.Error(t, err)
+ 	require.Equal(t, openBefore, openDescriptorCount(t, chunks[len(chunks)-1]), "the refused queue left its chunk open")
+ }
+```
+
+---
+
+### Incident Patch 3: `c96406a0` (2026-12-04)
+**Commit Message**: fix: close a vector index queue the scheduler refused
+
+**File**: `adapters/repos/db/vector_index_queue.go` (modified, +2/-0)
+```diff
+@@ -14,6 +14,7 @@ package db
+ import (
  	"context"
+ 	"encoding/binary"
++	stderrors "errors"
  	"fmt"
  	"math"
-+	"sync/atomic"
- 	"testing"
- 	"time"
+ 	"os"
+@@ -128,6 +129,7 @@ func newVectorIndexQueueWithID(
  
-@@ -354,3 +355,27 @@ func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing
+ 		err = shard.scheduler.RegisterQueue(&viq)
+ 		if err != nil {
++			err = stderrors.Join(err, q.Close(context.Background()))
+ 			return nil, errors.Wrap(err, "failed to register vector index queue")
  		}
  	}
- }
-+
-+func TestLazyLoadShard_PanicAfterTheShutMarkAnswersLikeAShutShard(t *testing.T) {
-+	f := newUnloadFixture(t)
-+	f.put(t)
-+	var flights atomic.Int64
-+	f.lazy.reloadFlightHook = func() { flights.Add(1) }
-+	f.lazy.unloadMarkedHook = func() { panic("injected teardown panic") }
-+	func() {
-+		defer func() { require.NotNil(t, recover()) }()
-+		f.lazy.TryUnload(testCtx(), UnloadRequest{})
-+	}()
-+	f.lazy.unloadMarkedHook = nil
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
-+	defer cancel()
-+	_, release, err := f.index.GetShard(ctx, f.name)
-+	release()
-+	require.ErrorIs(t, err, errAlreadyShutdown)
-+	_, release, err = f.index.getOrInitShard(ctx, f.name)
-+	release()
-+	require.NotErrorIs(t, err, context.DeadlineExceeded)
-+	require.Zero(t, flights.Load())
-+	require.Zero(t, f.unloader.registry.Loaded())
-+}
-```
-
----
-
-### Incident Patch 3: `3df9a35b` (2026-12-02)
-**Commit Message**: Keep the shard serving when saving its figures at an idle unload panics
-
-**File**: `adapters/repos/db/shard_lazyloader.go` (modified, +2/-2)
-```diff
-@@ -93,7 +93,7 @@ type LazyLoadShard struct {
- 	loadWaiters atomic.Int32
- 	// unloadMarkedHook, set only by tests, runs inside TryUnload once shardCreateLocks is released.
- 	unloadMarkedHook func()
--	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shut shard.
-+	// unloadCountHook, set only by tests, runs inside TryUnload just before it counts the shard it is about to mark shut.
- 	unloadCountHook func()
- 	// idleUnloaded is set from a TryUnload's teardown until a load publishes the shard again; see coldStatus.
- 	idleUnloaded atomic.Bool
-@@ -1409,7 +1409,7 @@ func (l *LazyLoadShard) loadState() (loaded, tearing bool) {
- 		case unloadPhaseTearing:
- 			return false, true
- 		case unloadPhaseDeciding:
--			// TryUnload holds the mutex only for try-locks, atomics and counting the shut shard here.
-+			// TryUnload holds the mutex only for try-locks, atomics and counting the shard here.
- 			runtime.Gosched()
- 			continue
- 		default:
-```
-
-**File**: `adapters/repos/db/shard_lazyloader_unload.go` (modified, +21/-12)
-```diff
-@@ -214,18 +214,27 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
- 		// Checked where no pin can start: only a load re-derives the hold, and queued records would wait for the next load.
- 		return len(shard.migrationMirrors.heldUnarmed()) == 0 && !shard.indexQueuesHoldWork()
- 	}
--	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, func() {
--		// Shut, so no pin can change what is saved. Saved, and idleUnloaded published, before
--		// Tearing, from which readers take the shard as unloaded and status reads go to coldStatus.
--		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
-+	// No pin is left or can start, so the figures are exact; read before shut, so a panic leaves the shard serving.
-+	var count int64
-+	var dims *map[string]usagetypes.Dimensionality
-+	var compression *map[string]bool
-+	capture := func() {
- 		if l.unloadCountHook != nil {
- 			l.unloadCountHook()
- 		}
- 		// Not cancellable, like the teardown: a stopped policy must not leave the figures unknown.
- 		captureCtx := context.WithoutCancel(ctx)
--		l.coldCount.Store(l.countBeforeTeardown(captureCtx, shard))
--		l.savedDims.Store(l.dimensionsBeforeTeardown(captureCtx, shard))
--		l.savedCompression.Store(compressionBeforeTeardown(shard))
-+		count = l.countBeforeTeardown(captureCtx, shard)
-+		dims = l.dimensionsBeforeTeardown(captureCtx, shard)
-+		compression = compressionBeforeTeardown(shard)
-+	}
-+	unloaded, err := shard.tryShutdownIdle(ctx, stillIdle, capture, func() {
-+		// Saved, and idleUnloaded published, before Tearing, from which readers take
-+		// the shard as unloaded and status reads go to coldStatus.
-+		l.savedManualReadOnly.Store(shard.manualReadOnly.Load())
-+		l.coldCount.Store(count)
-+		l.savedDims.Store(dims)
-+		l.savedCompression.Store(compression)
- 		l.idleUnloaded.Store(true)
- 		l.unloadPhase.Store(unloadPhaseTearing)
- 		releaseCreateLock()
-@@ -257,8 +266,8 @@ func (l *LazyLoadShard) TryUnload(ctx context.Context, req UnloadRequest) bool {
- 	return unloaded
- }
- 
--// countBeforeTeardown is the exact object count of a shard an unload just marked
--// shut, or -1 if it cannot be read. No pin is left or can start, so no write
-+// countBeforeTeardown is the exact object count of a shard an unload is about to
-+// mark shut, or -1 if it cannot be read. No pin is left or can start, so no write
- // changes it. A disk count after the teardown would miss the memtable it
- // flushes: that segment gets the sidecar a cold count reads only at its next load.
- func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) int64 {
-@@ -272,7 +281,7 @@ func (l *LazyLoadShard) countBeforeTeardown(ctx context.Context, shard *Shard) i
- }
- 
- // dimensionsBeforeTeardown is each target vector's raw dimensionality of a shard
--// an unload just marked shut, read like countBeforeTeardown, or nil if one cannot
-+// an unload is about to mark shut, read like countBeforeTeardown, or nil if one cannot
- // be read or the gauges are off, which the disk fallback covers once they are
- // back on. The figures are raw, so the observer applies the vector index config
- // current at each pass, as a reload would.
-@@ -307,8 +316,8 @@ func compressesAtLoad(cfg schemaConfig.VectorIndexConfig) bool {
- 	}
- }
- 
--// compressionBeforeTeardown is, per target vector of a shard an unload just
--// marked shut, whether its index holds compressed data a load restores, which
-+// compressionBeforeTeardown is, per target vector of a shard an unload is about
-+// to mark shut, whether its index holds compressed data a load restores, which
- // excludes the BQ a load builds from the config of the moment.
- func compressionBeforeTeardown(shard *Shard) *map[string]bool {
- 	configs := shard.index.GetVectorIndexConfigs()
-```
-
-**File**: `adapters/repos/db/shard_lazyloader_unload_test.go` (modified, +1/-1)
-```diff
-@@ -435,7 +435,7 @@ func TestTryShutdownIdleChecksInUseBeforeIdle(t *testing.T) {
- 			release()
- 		}
- 		ran := false
--		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil)
-+		unloaded, err := s.tryShutdownIdle(testCtx(), func() bool { ran = true; return false }, nil, nil)
- 		require.NoError(t, err)
- 		require.False(t, unloaded)
- 		require.Equal(t, !pinned, ran, "the idle check runs only once the in-use check passed")
-```
-
-**File**: `adapters/repos/db/shard_shutdown.go` (modified, +5/-1)
-```diff
-@@ -356,9 +356,10 @@ func (s *Shard) performShutdown(ctx context.Context) (err error) {
- // a shard that is shut, pinned or asked to shut down or drop, and never sets
- // shutdownRequested, so a concurrent pin is never answered errShutdownInProgress.
- // stillIdle runs once no pin is left or can start, so it sees every stamp made under one.
-+// capture runs next, before shut is set, so a panic in it leaves the shard serving.
- // marked runs once shut is set, before the teardown; the caller releases
- // shardCreateLocks there.
--func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, marked func()) (bool, error) {
-+func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, capture, marked func()) (bool, error) {
- 	if !s.shutdownLock.TryLock() {
- 		return false, nil
- 	}
-@@ -372,6 +373,9 @@ func (s *Shard) tryShutdownIdle(ctx context.Context, stillIdle func() bool, mark
- 	if !stillIdle() {
- 		return false, nil
- 	}
-+	if capture != nil {
-+		capture()
-+	}
- 	if err := s.teardownLocked(ctx, marked); err != nil {
- 		if s.teardownErr == nil {
- 			s.teardownErr = err
-```
-
-**File**: `adapters/repos/db/shard_unloader_test.go` (modified, +57/-10)
-```diff
-@@ -296,14 +296,61 @@ func TestNodesStatusReleasesItsPinOnPanic(t *testing.T) {
- }
- 
- func TestLazyLoadShard_PanicWhileSavingTheFiguresKeepsTheShardServing(t *testing.T) {
--	f := newUnloadFixture(t)
--	id := f.put(t)
--	s := f.lazy.currentShard()
--	restore := replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
--	func() {
--		defer func() { require.NotNil(t, recover()) }()
--		f.lazy.TryUnload(testCtx(), UnloadRequest{})
--	}()
--	restore()
--	require.True(t, f.exists(t, id), "the collector logs a panicked unload as a shard that stays loaded")
-+	for _, tt := range []struct {
-+		name string
-+		arm  func(t *testing.T, f *unloadFixture, s *Shard) func()
-+	}{
-+		{name: "count", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
-+			f.lazy.unloadCountHook = func() { panic("injected count panic") }
-+			return func() { f.lazy.unloadCountHook = nil }
-+		}},
-+		{name: "compression", arm: func(t *testing.T, f *unloadFixture, s *Shard) func() {
-+			return replaceLegacyVectorIndex(t, s, func(v VectorIndex) VectorIndex { return panickingCompressedIndex{v} })
-+		}},
-+	} {
-+		for _, shutdown := range []bool{false, true} {
-+			t.Run(fmt.Sprintf("%s, shutdown=%v", tt.name, shutdown), func(t *testing.T) {
-+				f := newUnloadFixture(t)
-+				id := f.put(t)
-+				s := f.lazy.currentShard()
-+				undo := tt.arm(t, f, s)
-+				func() {
-+					defer func() { require.NotNil(t, recover()) }()
-+					f.lazy.TryUnload(testCtx(), UnloadRequest{})
-+				}()
-+				undo()
-+
-+				require.Same(t, s, f.lazy.currentShard())
-+				require.False(t, s.teardownFinished(), "a vector index drop takes the loaded path")
-+				require.EqualValues(t, 1, f.unloader.registry.Loaded())
-+				require.False(t, f.lazy.idleUnloaded.Load())
-+				require.EqualValues(t, -1, f.lazy.coldCount.Load())
-+				require.Nil(t, f.lazy.savedDims.Load())
-+				require.Nil(t, f.lazy.savedCompression.Load())
-+				node, _ := f.index.shardNodeStatus(testCtx(), f.name, f.lazy, 1, 1)
-+				require.True(t, node.Loaded)
-+				require.True(t, f.exists(t, id))
-+				f.put(t)
-+				_, release, err := f.index.getOrInitShard(testCtx(), f.name)
-+				require.NoError(t, err)
-+				release()
-+				require.Same(t, f.lazy, f.index.shards.Load(f.name))
-+				require.Same(t, s, f.lazy.currentShard())
-+
-+				if shutdown {
-+					require.NoError(t, f.lazy.Shutdown(testCtx()))
-+					require.True(t, s.shut.Load())
-+					require.NoError(t, s.teardownError())
-+					require.Zero(t, f.unloader.registry.Loaded())
-+					return
-+				}
-+				require.True(t, f.lazy.TryUnload(testCtx(), UnloadRequest{}))
-+				count, ok := f.lazy.idleUnloadedCount()
-+				require.True(t, ok)
-+				require.EqualValues(t, 2, count)
-+				require.True(t, f.exists(t, id))
-+				require.EqualValues(t, 1, f.unloader.registry.Loaded())
-+			})
-+		}
-+	}
- }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14161** (2026-12-03): traverser: look up a nearObject beacon's class by name before scanning the schema (@g-despot)
-- **PR #14157** (2026-12-03): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14156** (2026-12-03): backup: make BACKUP_DEDUPE_ENABLED a runtime config (@jeroiraz)
-- **PR #14152** (2026-12-03): fix(objects): key batch reference authorization by class and tenant (@amourao)
-- **PR #14149** (2026-12-02): mcp: refuse tool calls the operational mode forbids (@g-despot)
-- **PR #14147** (2026-12-02): fix: add Content-Type: application/json to Weaviate Embeddings requests (@danmichaeljones)
+- **PR #14181** (2026-12-04): prepare release v1.41.1 (@antas-marcin)
+- **PR #14180** (2026-12-04): Merge stable/v1.41 into main (@asdine)
+- **PR #14179** (2026-12-04): Merge stable/v1.40 into stable/v1.41 (@asdine)
+- **PR #14178** (2026-12-04): prepare release v1.40.10 (@antas-marcin)
+- **PR #14177** (2026-12-04): Merge stable/v1.39 into stable/v1.40 (@asdine)
+- **PR #14176** (closed): fix(hfresh): keep tenants with the same name in different collections on their own task queues (v1.40) (@asdine)
 
 ---
 
@@ -2076,40 +1918,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Read a shard whose idle unload panicked after the shut mark as shut
+## X. drop every queue and index of a shard even when one fails
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_lazyloader_unload.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_drop.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8edbf087`: Read a shard whose idle unload panicked after the shut mark as shut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d884637`: drop every queue and index of a shard even when one fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_drop.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	settled := false
-	defer func() {
-		// A panic after the shut mark leaves the shard published shut, which must read as shut, not as idle-unloaded.
-		if !settled && shard.shut.Load() {
-			l.idleUnloaded.Store(false)
-			l.coldCount.Store(-1)
-			l.markUnloaded()
-		}
-	}()
-	settled = true
+	var dropErrs []error
+	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
+		if err := queue.Drop(ctx); err != nil {
+			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
+	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
+		if err := queue.Drop(ctx); err != nil {
+			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
+	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
+		if err := index.Drop(ctx, keepFiles); err != nil {
+			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
+	// Every queue and index is dropped before a failure is returned. A queue left
+	// open stays registered on the scheduler, so a shard created again under
+	// this name could not register its own.
+	if len(dropErrs) > 0 {
+		return stderrors.Join(dropErrs...)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
+		if err = queue.Drop(ctx); err != nil {
+			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
+	if err != nil {
+		return err
+	}
+
+	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
+		if err = queue.Drop(ctx); err != nil {
+			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
+	if err != nil {
+		return err
+	}
+
+	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
+		if err = index.Drop(ctx, keepFiles); err != nil {
+			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
+	if err != nil {
+		return err
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8edbf087` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d884637` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

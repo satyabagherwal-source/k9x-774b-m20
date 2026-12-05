@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:05:31.736Z",
+  "last_updated": "2026-12-05T03:15:27.018Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10911,8 +10911,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "32b2161c08270475bca850380ee31263fc631b721a72082614ac1d9b52c28597",
-      "created_at": "2026-12-04T01:54:27.552Z"
+      "content_hash": "fc60378aadcdea3d484257f7e61c540b626fbf4fb3dad850e9b5d29df40202f8",
+      "created_at": "2026-12-05T03:15:21.423Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -16300,8 +16300,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "cbeb0535ea2a44a1d5ede6fac4eba3a3a63fd6626413c0afcd0d69806247d127",
-      "created_at": "2026-12-04T03:23:32.917Z"
+      "content_hash": "ad481e4f3eacab6994759aa7acb2a8af78d54c865d0b6147e183af0e7d8ae8cb",
+      "created_at": "2026-12-05T03:15:16.095Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16411,8 +16411,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "4d1efa2e0b8cac36f9ca97803349fd751424ae7b14438a18be7d3b22bc662364",
-      "created_at": "2026-12-04T03:23:37.634Z"
+      "content_hash": "fcd5b6c4de409fb379957d695390467b821ff5620e35267b48bc4aaf03727a2f",
+      "created_at": "2026-12-05T03:15:25.952Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -29597,8 +29597,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "41ee978172c3d502925bfad6ee51e69e8be58620c742b92513ef3ac1d599e8aa",
-      "created_at": "2026-12-04T01:54:33.977Z"
+      "content_hash": "621067b734c356a241ce944cbcb682865c29ecd78b6e5daf4833c6f3cb2c18b4",
+      "created_at": "2026-12-05T03:15:27.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -49177,8 +49177,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-37B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-37b-a4b-research-knowledge-intelligence-ai-sage-gigachat4-3.md",
       "repository": "ai-sage/GigaChat4-37B-A4B",
-      "content_hash": "cd51990e8df6da1258b6cb1aa44f41c398ff3f06d7889b9ff47a0fa2240d7fd5",
-      "created_at": "2026-11-28T04:47:58.881Z"
+      "content_hash": "a76a6499a21ea535a189b2b847c1be71d9353c8a993fe141eeed00b195ec5aec",
+      "created_at": "2026-12-05T03:15:06.847Z"
     },
     "DOM-D-174E1CF1": {
       "record_id": "DOM-D-174E1CF1",
@@ -49228,8 +49228,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-37b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-37b-a4b-learnings-research-knowledge-intelligence-hf-ai-sag.md",
       "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
-      "content_hash": "c1591ebbdc81f92f926a9e8e147749ac1a045876a6a68fad6898f0f5c9a83e71",
-      "created_at": "2026-11-28T04:48:53.361Z"
+      "content_hash": "ce27f5ebd67c408e9259e068d94570e9ad8d73c2d5b6c9819f6abc6753523302",
+      "created_at": "2026-12-05T03:15:24.921Z"
     },
     "domain_intelligence-architecture-intelligence-chroma-core-chroma-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chroma-core-chroma-core-invariants",

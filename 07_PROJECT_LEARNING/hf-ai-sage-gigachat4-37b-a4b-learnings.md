@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ai-sage-g`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:47:57.967Z  
+> **Timestamp**: 2026-12-05T03:15:05.845Z  
 > **Learning ID**: `learn-huggingface-ai-sage-gigachat4-37b-a4b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:47:57.866Z  
+> **Harvest Timestamp**: 2026-12-05T03:15:05.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 348 downloads | 96 likes
+- **Stars / Engagement**: 3382 downloads | 170 likes
 
 ---
 

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T03:23:37.212Z",
+  "timestamp": "2026-12-05T03:15:25.527Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T03:23:37.212Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:15:25.527Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `17bceb9e`  
+> **Source Version**: `d46f9656`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T03:23:30.971Z  
+> **Timestamp**: 2026-12-05T03:15:14.079Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:23:30.965Z  
+> **Harvest Timestamp**: 2026-12-05T03:15:14.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4341 stars
+- **Stars / Engagement**: 4356 stars
 
 ---
 
@@ -2363,274 +2363,397 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17bceb9e` (2026-12-03)
-**Commit Message**: Fix the ResourcesView lint error that fails main's Frontend check (#3103)
-
-Main's Frontend check fails on lint since #3095:
-`react-hooks/exhaustive-deps` reports a missing `selectedKindQuery`
-dependency in `web/src/components/resources/ResourcesView.tsx:314`. It's
-the only lint error, so every push to main is red until it's fixed.
-
-The live-refetch callback #3095 added calls
-`selectedKindQuery.refetch()` through the query object, so the rule asks
-for the whole object as a dependency. Adding it would rebuild the memo
-on every render. Instead `refetch` is read into `refetchSelectedKind`
-and used in the callback and the dependency list, which already tracked
-`selectedKindQuery.refetch`. Behavior is unchanged.
-
-## Tests
-
-- `eslint src/components/resources/ResourcesView.tsx`: main's version
-reports the error; this branch reports 0 errors (the 4 warnings are
-unchanged).
-- `vitest run src/components/resources/ResourcesView`: 6 passed.
-
-**File**: `web/src/components/resources/ResourcesView.tsx` (modified, +4/-3)
-```diff
-@@ -297,6 +297,7 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
-   })
- 
-   // Map to ResourceQueryResult shape
-+  const refetchSelectedKind = selectedKindQuery.refetch
-   const selectedKindQueryResult: ResourceQueryResult | undefined = useMemo(() => {
-     if (!selectedKind) return undefined
-     return {
-@@ -307,11 +308,11 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
-       isLoading: waitingForGuardCount || selectedKindQuery.isLoading,
-       error: selectedKindQueryBlocked ? undefined : selectedKindQuery.error,
-       refetch: selectedKindReadLive
--        ? () => { void selectedKindQuery.refetch(); void refetchCertExpiry() }
--        : selectedKindQuery.refetch,
-+        ? () => { void refetchSelectedKind(); void refetchCertExpiry() }
-+        : refetchSelectedKind,
-       dataUpdatedAt: selectedKindQuery.dataUpdatedAt,
-     }
--  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, selectedKindQuery.refetch, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
-+  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, refetchSelectedKind, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
- 
-   // An empty filtered list reads as "there are none" unless it says what the
-   // filter hides. Under --namespace-scope the cache holds no other namespace,
-```
-
----
-
-### Incident Patch 2: `c0274d92` (2026-12-03)
-**Commit Message**: Fix a flaky Cloud discover test: read the first render where it happens (#3098)
-
-## Why
-
-`useCloudInstallDiscover > never shows a default caller the cached
-answer while it asks again` fails intermittently in CI ("expected
-'ready' to be 'pending'"). It failed twice in a row on #3027, which
-doesn't touch the hook, and passes locally.
-
-## Cause
-
-The test checked what the probe showed *after* `act()` returned. By then
-the mocked `fetch` could already have resolved and the probe re-rendered
-with data, depending on how busy the runner is. So the assertion
-sometimes saw "ready" even though the first render was "pending", the
-behaviour the test is meant to pin.
-
-## Change
-
-The probe records its own first render, during that render, so the value
-no longer depends on timing. Test-only; no product code changes.
-
-## Testing
-
-- Ran the file five times in a row locally: all pass.
-- Temporarily made the default caller share the reusable cache key (the
-bug this test guards against): the test fails as it should. Reverted.
-
-**File**: `web/src/api/cloudInstallDiscover.test.tsx` (modified, +12/-5)
-```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment jsdom
--import { act } from 'react'
-+import { act, useRef } from 'react'
- import { createRoot, type Root } from 'react-dom/client'
- import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-@@ -11,18 +11,25 @@ let host: HTMLDivElement
- let client: QueryClient
- let calls = 0
- 
-+const firstRenders: string[] = []
-+
- function Probe({ maxAgeMs }: { maxAgeMs?: number }) {
-   const q = useCloudInstallDiscover(true, 'kind-dev', maxAgeMs === undefined ? undefined : { maxAgeMs })
--  return <span>{q.data ? 'ready' : 'pending'}</span>
-+  const shown = q.data ? 'ready' : 'pending'
-+  // Recorded during the first render itself: read after act() instead, the
-+  // fetch may already have resolved, depending on how busy the machine is.
-+  const recorded = useRef(false)
-+  if (!recorded.current) {
-+    recorded.current = true
-+    firstRenders.push(shown)
-+  }
-+  return <span>{shown}</span>
- }
- 
--const firstRenders: string[] = []
--
- async function mountProbe(maxAgeMs?: number) {
-   await act(async () => {
-     root.render(<QueryClientProvider client={client}><Probe maxAgeMs={maxAgeMs} /></QueryClientProvider>)
-   })
--  firstRenders.push(host.textContent ?? '')
-   await vi.waitFor(() => expect(host.textContent).toBe('ready'))
-   await act(async () => root.unmount())
-   root = createRoot(host)
-```
-
----
-
-### Incident Patch 3: `61f41c64` (2026-12-03)
-**Commit Message**: Fix main's Frontend lint and a CodeQL alert from the kagent workspace (#3093)
+### Incident Patch 1: `d46f9656` (2026-12-04)
+**Commit Message**: Fix clipped controls and labels on laptop-sized Radar windows (#3108)
 
 ## Summary
 
-Main's **Frontend** check has failed since #2861 merged (lint errors),
-and CodeQL raised one alert on the same change. All four lint errors and
-the alert are fixed here.
+Laptop-sized Radar windows could cut off cluster utilization, hide
+Timeline filters, or clip the short status labels that operators scan
+first. Give those controls and labels enough space while keeping the
+full desktop layout compact.
 
-- **`react-hooks/exhaustive-deps`** in `kagent/shared.tsx`: the effect
-that pages the kagent session summary called `summary.fetchNextPage`
-without listing it. It now takes `fetchNextPage` from the query and
-lists it. React Query keeps that function stable, so the effect runs
-exactly as before.
-- **`react-hooks/rules-of-hooks`** in `api/kagent.test.ts`: two tests
-called the mocked hooks inside loops. One becomes `it.each`, the other
-is unrolled; both assert the same things.
-- **`@typescript-eslint/no-unsafe-function-type`** in the same test: two
-casts to the bare `Function` type now name the real signatures.
-- **CodeQL `js/incomplete-multi-character-sanitization`** in
-`KagentWorkspace.test.tsx`: a test stripped tags with a regex. It now
-reads `textContent` from the DOM it already parses two lines below.
+## What changed
 
-## Testing
+- **Home and Timeline.** Home keeps cluster information, health gauges,
+and CPU and memory utilization in three columns at laptop widths. The
+gauge spacing and size adapt to the card. In Timeline, the time range
+sits beside the List and Timeline switch. When the list offers routine
+activity, Kinds, Deleted, routine activity, and the visible event count
+share the next row.
+- **Tables and headings.** GitOps reserves space for the sync badge and
+its reconciliation indicator. Services gives Type and Endpoints room for
+their labels and lets Selector yield space. Capacity keeps severity
+chips readable beside long explanations. Page headers let summary
+actions wrap under the full title in split windows.
+- **Global search.** The cluster controls yield space to the search
+field as the header narrows. The results panel stays inside the
+viewport, and crowded quer
 
-`npm run lint` in `web/`: 0 errors. `make tsc` passes. `vitest` on
-`src/api/kagent.test.ts` and `src/component
-
-**File**: `web/src/api/kagent.test.ts` (modified, +14/-22)
+**File**: `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx` (modified, +3/-3)
 ```diff
-@@ -21,14 +21,12 @@ beforeEach(() => {
-   state.context = 'one'
-   state.base = '/api'
- })
--it('gates configuration and runtime on the workspace capability, including during capability loading', () => {
--  for (const support of ['unsupported', 'unknown']) {
--    state.workspace = support
--    useKagentWorkspace([])
--    expect(vi.mocked(useQuery).mock.calls.at(-1)![0].enabled).toBe(false)
--    useKagentSessionSummary([])
--    expect(vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0].enabled).toBe(false)
--  }
-+it.each(['unsupported', 'unknown'])('gates configuration and runtime on the workspace capability while it is %s', (support) => {
-+  state.workspace = support
-+  useKagentWorkspace([])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].enabled).toBe(false)
-+  useKagentSessionSummary([])
-+  expect(vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0].enabled).toBe(false)
- })
- it('keeps retrying pending discovery and keeps the ordinary error budget', () => {
-   useKagentWorkspace([])
-@@ -43,26 +41,20 @@ it('keeps retrying pending discovery and keeps the ordinary error budget', () =>
- it('separates namespaces, contexts and API hosts and carries cancellation', async () => {
-   useKagentWorkspace(['b', 'a'])
-   const first = vi.mocked(useQuery).mock.calls.at(-1)![0]
--  await (first.queryFn as Function)({ signal: new AbortController().signal })
-+  await (first.queryFn as (context: { signal: AbortSignal }) => Promise<unknown>)({ signal: new AbortController().signal })
-   expect(fetchJSON).toHaveBeenCalledWith('/kagent/workspace?namespaces=a%2Cb', expect.any(AbortSignal))
--  for (const change of [
--    () => {
--      state.context = 'two'
--    },
--    () => {
--      state.base = '/other'
--    },
--  ]) {
--    change()
--    useKagentWorkspace(['a', 'b'])
--    expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
--  }
-+  state.context = 'two'
-+  useKagentWorkspace(['a', 'b'])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
-+  state.base = '/other'
-+  useKagentWorkspace(['a', 'b'])
-+  expect(vi.mocked(useQuery).mock.calls.at(-1)![0].queryKey).not.toEqual(first.queryKey)
-   expect(first.placeholderData).toBeUndefined()
- })
- it('pages the fleet summary instead of treating its first 1000 Agents as the fleet', () => {
-   useKagentSessionSummary([])
-   const options = vi.mocked(useInfiniteQuery).mock.calls.at(-1)![0]
--  const next = options.getNextPageParam as Function
-+  const next = options.getNextPageParam as (lastPage: { offset: number; rows: unknown[]; total: number }) => number | undefined
-   expect(next({ offset: 0, rows: Array(1000), total: 1001 })).toBe(1000)
-   expect(next({ offset: 1000, rows: [1], total: 1001 })).toBeUndefined()
-   expect(next({ offset: 0, rows: [], total: 1001 })).toBeUndefined()
+@@ -841,7 +841,7 @@ export function GitOpsTableView({
+             the bottom row's action trigger sits under them and can't be clicked
+             once the list fills the viewport. Only needed when the actions column
+             is present — consumers without onRowAction (e.g. Hub) skip the slack. */}
+-        <div className={clsx('min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
++        <div className={clsx('@container/gitops-table min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
+           {headerSlot}
+           {mode !== 'applications' ? (
+             <div className={clsx('flex items-center justify-center text-sm text-theme-text-secondary', headerSlot ? 'py-12' : 'h-full')}>
+@@ -1346,8 +1346,8 @@ function GitOpsTable({
+         <tr>
+           <SortableTh label="Application" sortKey="name" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className={showActions ? 'w-[16%]' : 'w-[22%]'} />
+           <SortableTh label="Project" sortKey="project" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
+-          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
+-          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
++          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-[8.75rem]" />
++          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-32" />
+           <th className={clsx(TH_CLASS, showDestination ? 'w-[20%]' : 'w-[28%]')}>Source</th>
+           {showDestination && <th className={clsx(TH_CLASS, 'w-[14%]')}>Destination</th>}
+           <SortableTh label="Activity" sortKey="lastSync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[10%]" />
 ```
 
-**File**: `web/src/components/kagent/KagentWorkspace.test.tsx` (modified, +2/-2)
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +3/-3)
 ```diff
-@@ -525,10 +525,10 @@ describe('object pages', () => {
-         onOpen={open}
-       />,
-     )
--    expect(out.replace(/<[^>]+>/g, '')).toContain('Tools asked: missing-tool (missing)')
-+    const doc = new DOMParser().parseFromString(out, 'text/html')
-+    expect(doc.body.textContent).toContain('Tools asked: missing-tool (missing)')
-     expect(out).toContain('Not offered: missing-tool')
-     expect(out).toContain('Tools offered (2)')
--    const doc = new DOMParser().parseFromString(out, 'text/html')
-     expect([...doc.querySelectorAll('li .truncate')].map((tool) => tool.textContent)).toEqual(['get-pods', 'get-events'])
-     expect(out).not.toContain('Filter offered tools')
-     expect(out).toContain('aria-expanded="false"')
+@@ -829,9 +829,9 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+   services: [
+     { key: 'name', label: 'Name' },
+     { key: 'namespace', label: 'Namespace', width: 'w-48' },
+-    { key: 'type', label: 'Type', width: 'w-28', sizing: 'fit' },
+-    { key: 'selector', label: 'Selector', width: 'w-48', sizing: 'grow', growWeight: 2 },
+-    { key: 'endpoints', label: 'Endpoints', width: 'w-24', sizing: 'fit' },
++    { key: 'type', label: 'Type', width: 'w-32', sizing: 'fit' },
++    { key: 'selector', label: 'Selector', width: 'w-40', sizing: 'grow', growWeight: 2 },
++    { key: 'endpoints', label: 'Endpoints', width: 'w-32', sizing: 'fit' },
+     { key: 'ports', label: 'Ports', width: 'w-40', sizing: 'fit' },
+     { key: 'externalIP', label: 'External', width: 'w-40', dropOrder: 1 },
+     { key: 'age', label: 'Age', width: 'w-24' },
 ```
 
-**File**: `web/src/components/kagent/shared.tsx` (modified, +5/-16)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineList.tsx` (modified, +7/-5)
 ```diff
-@@ -258,23 +258,12 @@ export function useKagentRuntime(namespaces: string[], enabled = true) {
-   const feature = useRadarFeature('kagentWorkspace')
-   const status = useSubstrateStatus(enabled && feature.support === 'supported')
-   const summary = useKagentSessionSummary(namespaces, enabled && status.data?.apiTier.state === 'connected')
-+  const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = summary
-+  const pageCount = summary.data?.pages.length
+@@ -855,6 +855,9 @@ export function TimelineList({ events, isLoading, onRefresh, onQueryChange, hasL
+   const rowContext = useMemo<RowContext>(() => ({
+     expandedItem, toggleExpanded, onResourceClick, compact, selectedEventId, onSelectEvent, foldMotion, isFoldOpen, toggleFold, gitopsManager,
+   }), [expandedItem, toggleExpanded, onResourceClick, compact, selectedEventId, onSelectEvent, foldMotion, isFoldOpen, toggleFold, gitopsManager])
++  const routineActivity = onShowRoutineChange && (
++    <RoutineActivityToggle shown={showRoutine} count={routineCount} onChange={onShowRoutineChange} />
++  )
+ 
+   return (
+     <div className="flex flex-col h-full w-full">
+@@ -875,15 +878,16 @@ export function TimelineList({ events, isLoading, onRefresh, onQueryChange, hasL
+           timeRange={hideRangeSelector ? undefined : timeRange}
+           onTimeRangeChange={hideRangeSelector ? undefined : setTimeRange}
+           counts={{ events: filteredActivity.length }}
++          routineActivity={routineActivity}
+           view={currentView}
+           onViewChange={onViewChange}
+           onRefresh={onRefresh}
+         />
+       )}
+ 
+ 
+-      {onShowRoutineChange && (
+-        <RoutineActivityToggle shown={showRoutine} count={routineCount} onChange={onShowRoutineChange} />
++      {compact && routineActivity && (
++        <div className="border-b border-theme-border px-4 py-1.5">{routineActivity}</div>
+       )}
+ 
+       {/* Timeline content */}
+@@ -1299,11 +1303,9 @@ function ActivityCard({ item, expanded, onToggle, onResourceClick, compact, sele
+ const ROUTINE_ACTIVITY_INFO =
+   'The everyday steps Kubernetes takes on its own: pods being created, scheduled and started, replica sets scaling, and jobs that a CronJob ran successfully. Hidden by default to keep the list short. Warnings, failures and changes to your deployments, cron jobs and other top-level resources always show.'
+ 
+-// Its own row under the toolbar: the filter row has no width to spare, and the
+-// hide must stay visible at every width.
+ function RoutineActivityToggle({ shown, count, onChange }: { shown: boolean; count: number; onChange: (shown: boolean) => void }) {
+   return (
+-    <div className="flex items-center gap-1.5 border-b border-theme-border px-4 py-1.5 text-xs text-theme-text-secondary">
++    <div className="flex flex-wrap items-center gap-1.5 text-xs text-theme-text-secondary">
+       <label className="flex cursor-pointer items-center gap-1.5">
+         <input
+           type="checkbox"
+```
+
+**File**: `packages/k8s-ui/src/components/timeline/TimelineToolbar.tsx` (modified, +41/-59)
+```diff
+@@ -1,6 +1,6 @@
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+ import { createPortal } from 'react-dom'
+-import type { RefObject } from 'react'
++import type { ReactNode, RefObject } from 'react'
+ import { clsx } from 'clsx'
+ import { MultiSelectPicker } from '../ui/MultiSelectPicker'
+ import { Tooltip } from '../ui/Tooltip'
+@@ -89,9 +89,10 @@ export interface TimelineToolbarProps {
+   timeRange?: TimeRange
+   onTimeRangeChange?: (range: TimeRange) => void
+ 
+-  // Right-side counts. Render what's given: `resources` is swimlane-only.
++  // Visible counts. `resources` is swimlane-only.
+   counts?: { events: number; resources?: number }
+   countsFiltered?: boolean
++  routineActivity?: ReactNode
+ 
+   // View toggle
+   view?: 'list' | 'swimlane'
+@@ -116,9 +117,7 @@ export function TimelineToolbar({
+   onSearchChange,
+   searchScope = 'timeline',
+   searchShortcutId,
+-  // Compact static width (single-row layout): the row is shared with the
+-  // meta controls, so the search takes a fixed slot; focus and typing can
+-  // never move the controls to its right.
++  // Focus and typing keep the search in the same slot.
+   searchClassName = 'w-44 shrink-0',
+   activityFilter,
+   onActivityFilterChange,
+@@ -137,6 +136,7 @@ export function TimelineToolbar({
+   onTimeRangeChange,
+   counts,
+   countsFiltered,
++  routineActivity,
+   view,
+   onViewChange,
+   onRefresh,
+@@ -162,21 +162,28 @@ export function TimelineToolbar({
+     : activitySel.source === 'k8s_events' ? stats.warnings
+     : stats.warnings + stats.unhealthy
+ 
++  const scopeFilters = (
++    <div className="flex flex-wrap items-center gap-2">
++      <KindsMenu kindFilter={kindFilter} onKindFilterChange={onKindFilterChange} kindOptions={kindOptions} />
++      <span className="mx-0.5 h-5 w-px shrink-0 bg-theme-border" aria-hidden />
++      <DeletedEventsToggle showDeleted={showDeleted} onChange={onShowDeletedChange} />
++      {pinnedCount > 0 && onPinnedOnlyChange && (
++        <PinnedOnlyToggle pinnedOnly={pinnedOnly} pinnedCount={pinnedCount} onChange={onPinnedOnlyChange} />
++      )}
++    </div>
++  )
++  const visibleCount = counts && (
++    <span className="ml-auto min-w-0 truncate text-xs text-theme-text-tertiary">
++      Showing {counts.resources !== undefined && `${pluralize(counts.resources, 'resource')} · `}
++      {pluralize(counts.events, 'event')}
++      {countsFiltered && ' (filtered)'}
++    </span>
++  )
++
+   return (
+-    // ONE control row: search + filter chips left, table controls
+-    // right. The former two-row stack was 90% air on its second row. The left
+-    // group scrolls within itself when the container is narrower than its
+-    // intrinsic width (e.g. the ~800px resource-drawer embed).
+-    // @container = inline-size CONTAINMENT (not just a query context): without
+-    // it the row's intrinsic min-content width propagates up and widens the
+-    // whole timeline pane past the viewport instead of the left group shrinking.
+     <div className="@container/toolbar border-b border-theme-border bg-theme-surface/50">
+-      <div className="flex items-center gap-3 px-4 py-2">
+-        {/* -m-1 p-1: the overflow-x-auto clip box would otherwise shave the
+-            search input's 2px focus ring on the left/top edge; the padding gives
+-            the ring room and the negative margin cancels the layout shift. The
+-            Kinds popover is portaled so this scroll container can't clip it. */}
+-        <div className="-m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1">
++      <div className={clsx('flex flex-wrap items-start gap-3 px-4 py-2', routineActivity && '@min-[1280px]/toolbar:pb-1')}>
++        <div className="flex min-w-0 grow basis-96 flex-wrap items-center gap-2">
+           {/* Search — always open, compact static width, FIRST. The `/` shortcut
+               still focuses it (SearchBox owns the shortcut) and the clear × stays. */}
+           <SearchBox
+@@ -192,7 +199,7 @@ export function TimelineToolbar({
+               (which stream) plus a PROBLEMS toggle (only the severity slice of
+               the picked source). Zero-count chips dim in place rather than
+               disappearing — position memory without visual weight. */}
+-          <div role="radiogroup" aria-label="Activity source" className="flex shrink-0 items-center gap-1.5">
++          <div role="radiogroup" aria-label="Activity source" className="flex flex-wrap items-center gap-1.5">
+             <SourceChip
+               active={activitySel.source === 'all'}
+               onClick={() => setSource('all')}
+@@ -222,54 +229,24 @@ export function TimelineToolbar({
+             onClick={toggleProblems}
+           />
+ 
+-          {/* Kinds filter — dashed "add a filter" chip beside the type chips. */}
+-          <KindsMenu
+-            kindFilter={kindFilter}
+-            onKindFilterChange={onKindFilterChange}
+-            kindOptions={kindOptions}
+-          />
+-
+-          {/* Deleted is SCOPE, not a type: it filters which r
+```
+
+**File**: `packages/k8s-ui/src/components/ui/PageHeader.tsx` (modified, +3/-6)
+```diff
+@@ -18,10 +18,7 @@ interface PageHeaderProps {
+ 
+ export function PageHeader({ icon: Icon, title, description, onBack, actions }: PageHeaderProps) {
+   return (
+-    // Phones: actions (freshness, summary tiles) wrap under the title
+-    // instead of squeezing it to nothing, and take the full row so summary
+-    // tiles can grow into it.
+-    <div className="flex items-center gap-4 phone:flex-wrap phone:gap-y-3">
++    <div className="flex flex-wrap items-center gap-4 phone:gap-y-3">
+       {onBack && (
+         <button
+           onClick={onBack}
+@@ -31,7 +28,7 @@ export function PageHeader({ icon: Icon, title, description, onBack, actions }:
+           <ArrowLeft className="w-5 h-5 text-theme-text-secondary" />
+         </button>
+       )}
+-      <div className="flex-1 min-w-0 phone:basis-full">
++      <div className="grow basis-48 min-w-0 phone:basis-full">
+         <div className="flex items-center gap-2">
+           <Icon className="w-5 h-5 text-theme-text-secondary shrink-0" />
+           <h1 className="text-lg font-semibold text-theme-text-primary truncate">{title}</h1>
+@@ -40,7 +37,7 @@ export function PageHeader({ icon: Icon, title, description, onBack, actions }:
+           <p className="text-sm text-theme-text-tertiary mt-1 ml-7 truncate phone:whitespace-normal phone:line-clamp-2">{description}</p>
+         )}
+       </div>
+-      {actions && <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 phone:shrink phone:basis-full phone:justify-start">{actions}</div>}
++      {actions && <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 shrink-0 phone:shrink phone:basis-full phone:justify-start">{actions}</div>}
+     </div>
+   )
+ }
+```
+
+**File**: `packages/k8s-ui/src/components/ui/SearchPillInput.tsx` (modified, +28/-17)
+```diff
+@@ -1,6 +1,6 @@
+ import { useRef, useState, useMemo, useEffect, useCallback } from 'react'
+ import { createPortal } from 'react-dom'
+-import { X } from 'lucide-react'
++import { ListFilter, X } from 'lucide-react'
+ import { clsx } from 'clsx'
+ import { Input } from './Input'
+ 
+@@ -114,19 +114,30 @@ export function SearchPillInput({
+   const [sel, setSel] = useState(0)
+   const [dismissed, setDismissed] = useState(false)
+   const [anchor, setAnchor] = useState<{ left: number; bottom: number } | null>(null)
+-  // Collapse a long pill list to a few + "+N more" so they don't flood the
+-  // field (e.g. a broad namespace scope seeded as ns: pills). Expanding wraps
+-  // them so every pill stays removable.
++  // Keep typing space when a narrow header is seeded with scope filters.
++  // Expanding wraps the pills so every filter stays removable.
+   const [pillsExpanded, setPillsExpanded] = useState(false)
+-  const MAX_VISIBLE_PILLS = 3
++  const [fieldWidth, setFieldWidth] = useState(0)
++  useEffect(() => {
++    const el = containerRef.current
++    if (!el) return
++    const update = () => setFieldWidth(el.clientWidth)
++    update()
++    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update)
++    observer?.observe(el)
++    return () => observer?.disconnect()
++  }, [])
++  const roomy = fieldWidth === 0 || fieldWidth >= 640
++  const visiblePillLimit = roomy ? 3 : fieldWidth >= 480 && pills.length < 3 ? 2 : fieldWidth >= 400 ? 1 : 0
++  const hasCollapsiblePills = pills.length > (roomy ? 4 : visiblePillLimit)
+   // Reset the expand toggle once there's nothing to collapse (pills cleared or
+   // trimmed) — otherwise a later seed of many pills would render expanded,
+   // re-flooding the field instead of collapsing.
    useEffect(() => {
--    if (
--      enabled &&
--      status.data?.apiTier.state === 'connected' &&
--      summary.hasNextPage &&
--      !summary.isFetchingNextPage &&
--      !summary.isFetchNextPageError
--    )
--      void summary.fetchNextPage()
--  }, [
--    enabled,
--    status.data?.apiTier.state,
--    summary.hasNextPage,
--    summary.isFetchingNextPage,
--    summary.isFetchNextPageError,
--    summary.data?.pages.length,
--  ])
-+    if (enabled && status.data?.apiTier.state === 'connected' && hasNextPage && !isFetchingNextPage && !isFetchNextPageError)
-+      void fetchNextPage()
-+  }, [enabled, status.data?.apiTier.state, hasNextPage, isFetchingNextPage, isFetchNextPageError, pageCount, fetchNextPage])
-   const currentTier = status.data?.apiTier
-   const pages = currentTier && currentTier.state !== 'connected' ? undefined : summary.data?.pages
-   const rows = [...new Map((pages?.flatMap((p) => p.rows) ?? []).map((row) => [`${row.agent.namespace}/${row.agent.name}`, row])).values()]
+-    if (pills.length <= MAX_VISIBLE_PILLS + 1) setPillsExpanded(false)
+-  }, [pills.length])
+-  const collapsePills = !pillsExpanded && pills.length > MAX_VISIBLE_PILLS + 1
+-  const shownPills = collapsePills ? pills.slice(0, MAX_VISIBLE_PILLS) : pills
++    if (!hasCollapsiblePills) setPillsExpanded(false)
++  }, [hasCollapsiblePills])
++  const collapsePills = !pillsExpanded && hasCollapsiblePills
++  const shownPills = collapsePills ? pills.slice(0, visiblePillLimit) : pills
+   const hiddenPillCount = pills.length - shownPills.length
+ 
+   const mod = useMemo(() => activeModifier(text, aliases), [text, aliases])
+@@ -219,19 +230,19 @@ export function SearchPillInput({
+       {collapsePills && hiddenPillCount > 0 && (
+         <button
+           type="button"
+-          tabIndex={-1}
+-          onMouseDown={(e) => { e.preventDefault(); setPillsExpanded(true) }}
+-          className="shrink-0 rounded-md bg-theme-elevated border border-theme-border-light px-1.5 py-0.5 text-xs font-medium text-theme-text-secondary hover:text-theme-text-primary whitespace-nowrap"
+-          title="Show all filters"
++          onMouseDown={(e) => e.preventDefault()}
++          onClick={() => setPillsExpanded(true)}
++          className="inline-flex shrink-0 items-center gap-1 rounded-md bg-theme-elevated border border-theme-border-light px-1.5 py-0.5 text-xs font-medium text-theme-text-secondary hover:text-theme-text-primary whitespace-nowrap"
++          aria-label="Show all search filters"
+         >
+-          +{hiddenPillCount} more
++          {shownPills.length === 0 ? <><ListFilter className="size-3" />{hiddenPillCount}</> : `+${hiddenPillCount} more`}
+         </button>
+       )}
+-      {pillsExpanded && pills.length > MAX_VISIBLE_PILLS + 1 && (
++      {pillsExpanded && hasCollapsiblePills && (
+         <button
+           type="button"
+-          tabIndex={-1}
+-          onMouseDown={(e) => { e.preventDefault(); setPillsExpanded(false) }}
++          onMouseDown={(e) => e.preventDefault()}
++          onClick={() => setPillsExpanded(false)}
+           className="shrink-0 rounded-md px-1.5 py-0.5 text-xs text-theme-text-tertiary hover:text-theme-text-primary whitespace-nowrap"
+         >
+           less
+```
+
+**File**: `web/src/App.tsx` (modified, +4/-11)
+```diff
+@@ -2067,10 +2067,10 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+           navbar is never squeezed by it — these thresholds react to real window width. */}
+       {!embedded && (
+       <header className="@container relative z-50 flex items-center justify-between px-4 py-2 bg-theme-base/90 backdrop-blur-sm border-b border-theme-border/50">
+-        {/* Fixed width keeps the omnibar steady as cluster and namespace names change. */}
+-        <div className="flex items-center gap-4 shrink-0 w-[492px]">
++        {/* The reserved width keeps search steady as cluster and namespace names change. */}
++        <div className="flex w-[492px] min-w-0 items-center gap-4">
+           <div className="flex items-center gap-2 min-w-0 flex-1">
+-            <ScopePill>
++            <ScopePill className="min-w-0 shrink!">
+               <ContextSwitcher ref={contextSwitcherRef} variant="segment" />
+               <NamespaceSwitcher
+                 key={namespacePickerFlash}
+@@ -2134,14 +2134,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+           </div>
+         </div>
+ 
+-        {/* Center: omnibar — standalone search + command surface (the ⌘K entry).
+-            Its container is one of three EQUAL flex-1 columns (see the left/right
+-            groups): equal side columns keep this middle column — and the search
+-            box centered in it — pinned regardless of how wide the left-side
+-            chrome gets (cluster name, namespace label, "Discovering…" /
+-            "Disconnected" text). Overflowing side content truncates instead of
+-            dragging the box. Same pattern as Radar Hub's ClusterTopBar. */}
+-        <div className="hidden @min-[720px]:flex flex-1 justify-center min-w-0 px-3">
++        <div className="hidden @min-[720px]:flex min-w-56 flex-1 justify-center px-3">
+           <RadarOmnibar
+             ref={omnibarRef}
+             onNavigateView={(view) => setMainView(view)}
+```
+
+**File**: `web/src/components/capacity/CapacityDemand.tsx` (modified, +2/-1)
+```diff
+@@ -575,10 +575,11 @@ function DemandGroupCard({
+                           issue.severity === "critical" ? "error" : "warning"
+                         }
+                         size="sm"
++                        className="shrink-0"
+                       >
+                         {issue.severity}
+                       </Badge>
+-                      <div className="min-w-0 text-theme-text-secondary">
++                      <div className="min-w-0 break-words text-theme-text-secondary">
+                         <p>
+                           <span className="font-medium text-theme-text-primary">
+                             {humanizeCode(issue.reason)}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3108** (2026-12-04): Fix clipped controls and labels on laptop-sized Radar windows (@nadaverell)
 - **PR #3103** (2026-12-03): Fix the ResourcesView lint error that fails main's Frontend check (@hisco)
 - **PR #3102** (2026-12-03): What's New for v1.23.0 (@nadaverell)
+- **PR #3099** (2026-12-04): Open the Agent Substrate actor drawer where the resource drawer opens (@nadaverell)
 - **PR #3098** (2026-12-03): Fix a flaky Cloud discover test: read the first render where it happens (@nadaverell)
 - **PR #3097** (2026-12-03): Stop counting free actor slots as room on the Substrate Overview (@nadaverell)
-- **PR #3096** (2026-12-03): Read Secrets as the signed-in person when Radar doesn't collect them (@hisco)
-- **PR #3095** (2026-12-03): Let operators control Radar's Secret access and turn off risky actions (@hisco)
 
 ---
 
@@ -2650,36 +2773,35 @@ reads `textContent` from the DOM it already parses two lines below.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the ResourcesView lint error that fails main's Frontend check
+## X. clipped controls and labels on laptop-sized Radar windows
 
 **RULE**:
-When implementing operations in `web/src/components/resources/ResourcesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17bceb9e`: the ResourcesView lint error that fails main's Frontend check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d46f9656`: clipped controls and labels on laptop-sized Radar windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/components/resources/ResourcesView.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  const refetchSelectedKind = selectedKindQuery.refetch
-        ? () => { void refetchSelectedKind(); void refetchCertExpiry() }
-        : refetchSelectedKind,
-  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, refetchSelectedKind, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
+        <div className={clsx('@container/gitops-table min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
+          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-[8.75rem]" />
+          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%] @max-[1400px]/gitops-table:w-32" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        ? () => { void selectedKindQuery.refetch(); void refetchCertExpiry() }
-        : selectedKindQuery.refetch,
-  }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, selectedKindQuery.refetch, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
+        <div className={clsx('min-h-0 min-w-0 flex-1 overflow-auto bg-theme-base', onRowAction && 'pb-20')}>
+          <SortableTh label="Sync" sortKey="sync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
+          <SortableTh label="Health" sortKey="health" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[9%]" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17bceb9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d46f9656` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

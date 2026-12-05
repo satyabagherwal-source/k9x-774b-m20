@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:05:32.209Z",
+  "last_updated": "2026-12-05T03:15:27.471Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -1158,7 +1158,7 @@
       "staged_for_review": 1
     },
     "weaviate-weaviate-learnings.md": {
-      "processed_at": "2026-12-04T01:54:33.244Z",
+      "processed_at": "2026-12-05T03:15:26.439Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1658,7 +1658,7 @@
       "staged_for_review": 1
     },
     "skyhook-io-radar-learnings.md": {
-      "processed_at": "2026-12-04T03:23:36.911Z",
+      "processed_at": "2026-12-05T03:15:25.217Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4058,8 +4058,8 @@
       "staged_for_review": 1
     },
     "hf-ai-sage-gigachat4-37b-a4b-learnings.md": {
-      "processed_at": "2026-11-28T04:48:52.972Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T03:15:24.609Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "chroma-core-chroma-learnings.md": {
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7836,
+  "total_dossiers_evaluated": 7839,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5883
+  "total_staged_for_review": 5885
 }

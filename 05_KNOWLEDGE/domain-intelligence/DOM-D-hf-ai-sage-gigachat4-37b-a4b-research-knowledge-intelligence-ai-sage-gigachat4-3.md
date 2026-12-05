@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
   "source_version": "hf-ai-sage-gigachat4-37b-a4b",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:47:58.880Z",
+  "timestamp": "2026-12-05T03:15:06.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) (Revision: `hf-ai-sage`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:47:58.880Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:15:06.846Z`  
 > **Learning ID**: `learn-huggingface-ai-sage-gigachat4-37b-a4b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:47:57.866Z  
+> **Harvest Timestamp**: 2026-12-05T03:15:05.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 348 downloads | 96 likes
+- **Stars / Engagement**: 3382 downloads | 170 likes
 
 ---
 
