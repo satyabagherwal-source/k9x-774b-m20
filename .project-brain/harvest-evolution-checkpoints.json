@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:07:51.795Z",
+  "last_updated": "2026-12-05T10:20:56.803Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T07:56:16.664Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-05T09:51:38.473Z",
+      "processed_at": "2026-12-05T10:20:55.371Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1263,7 +1263,7 @@
       "staged_for_review": 1
     },
     "yshrsmz-buildkonfig-learnings.md": {
-      "processed_at": "2026-12-02T21:30:45.761Z",
+      "processed_at": "2026-12-05T10:20:54.064Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4198,7 +4198,7 @@
       "staged_for_review": 0
     },
     "hf-ashmotv-h3-style-transfer-lora-learnings.md": {
-      "processed_at": "2026-12-01T15:11:43.101Z",
+      "processed_at": "2026-12-05T10:20:52.058Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -4433,7 +4433,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7944,
-  "total_canonical_promoted": 749,
-  "total_staged_for_review": 5946
+  "total_dossiers_evaluated": 7947,
+  "total_canonical_promoted": 750,
+  "total_staged_for_review": 5948
 }

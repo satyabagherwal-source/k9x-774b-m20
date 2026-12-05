@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T10:04:05.329Z",
+  "last_updated": "2026-12-05T10:20:17.904Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13101,14 +13101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yshrsmz-buildkonfig",
-      "content_hash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
-      "verified_at": "2026-12-02T21:30:31.600Z",
+      "content_hash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
+      "verified_at": "2026-12-05T10:19:19.106Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:30:31.600Z"
+      "last_updated": "2026-12-05T10:19:19.106Z"
     },
     "aliarifsoydas/sitemap-checker": {
       "repository": "aliarifsoydas/sitemap-checker",
@@ -20916,14 +20916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "content_hash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
-      "verified_at": "2026-12-01T15:10:51.107Z",
+      "content_hash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
+      "verified_at": "2026-12-05T10:20:17.903Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:10:51.107Z"
+      "last_updated": "2026-12-05T10:20:17.903Z"
     },
     "ibm-granite/granite-docling-v2-500m": {
       "repository": "ibm-granite/granite-docling-v2-500m",

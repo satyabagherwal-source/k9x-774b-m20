@@ -16392,3 +16392,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-0724ae3f` | `project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | 2026-12-05T10:05:25.312Z |
 | `learn-dom-k-6422a774` | `project://prof18-feed-flow` | `fe589c1c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prof18-feed-flow-learnings.md` | 2026-12-05T10:06:20.745Z |
 | `learn-dom-k-74213efa` | `project://freenet-freenet-core` | `6c51f3ea` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | 2026-12-05T10:07:49.781Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `c634c654` | Multi-dimensional audit evidence | 2026-12-05T10:19:19.097Z |
+| `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2026-12-05T10:20:17.894Z |
+| `learn-dom-h-7ea34ed1` | `project://hf-ashmotv-h3-style-transfer-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | 2026-12-05T10:20:52.058Z |

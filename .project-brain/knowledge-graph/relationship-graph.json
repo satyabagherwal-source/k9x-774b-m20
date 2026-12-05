@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T10:07:49.777Z",
+  "updated_at": "2026-12-05T10:20:52.054Z",
   "statistics": {
-    "total_nodes": 753,
+    "total_nodes": 754,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
-      "H": 155,
+      "H": 156,
       "J": 23,
       "K": 58,
       "L": 12,
@@ -16804,6 +16804,28 @@
       ],
       "created_at": "2026-12-05T10:07:49.777Z",
       "updated_at": "2026-12-05T10:07:49.777Z"
+    },
+    "DOM-H-7EA34ED1": {
+      "id": "DOM-H-7EA34ED1",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Inadvertent Alpha Doubling in Multi-LoRA Merging (BUG-H3ST-02)",
+      "summary": "Double scaling factor application: once during safetensor weight extraction and once inside the linear layer forward hook. -> Keep weight matrices raw $(B \\times A)$ in safetensors; never bake scaling constants into serialized weight values if an external runtime mu",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ashmotv-h3-style-transfer-lora/hf-ashmotv-h3-style-transfer-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:20:22.216Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ashmotv-h3-style-transfer-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-05T10:20:52.054Z",
+      "updated_at": "2026-12-05T10:20:52.054Z"
     }
   },
   "edges": [

@@ -8703,10 +8703,10 @@
     "repository": "yshrsmz/BuildKonfig",
     "platform": "github",
     "sourceUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "sourceVersion": "19f325e8",
+    "sourceVersion": "c634c654",
     "license": "Apache-2.0",
-    "contentHash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
-    "lastHarvestedAt": "2026-12-02T21:30:31.589Z",
+    "contentHash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
+    "lastHarvestedAt": "2026-12-05T10:19:19.097Z",
     "learningId": "learn-github-yshrsmz-buildkonfig"
   },
   "aliarifsoydas-sitemap-checker": {
@@ -13835,8 +13835,8 @@
     "sourceUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
     "sourceVersion": "hf-ashmotv-h3-style-transfer-lora",
     "license": "Open-Source",
-    "contentHash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
-    "lastHarvestedAt": "2026-12-01T15:10:51.098Z",
+    "contentHash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
+    "lastHarvestedAt": "2026-12-05T10:20:17.894Z",
     "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {

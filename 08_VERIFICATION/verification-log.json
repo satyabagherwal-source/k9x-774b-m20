@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-8RKY",
-    "timestamp": "2026-12-03T20:26:05.602Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-M6LW",
-    "timestamp": "2026-12-03T20:36:31.604Z",
-    "repository": "OpenUncensored/Ergo-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
-    "contentHash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-M8LR",
     "timestamp": "2026-12-03T20:36:34.191Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -7490,6 +7460,36 @@
     "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
     "contentHash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-G5H0",
+    "timestamp": "2026-12-05T10:19:19.092Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HEU9",
+    "timestamp": "2026-12-05T10:20:17.889Z",
+    "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+    "contentHash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
     "barriers": {

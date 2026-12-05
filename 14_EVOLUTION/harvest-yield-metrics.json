@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:04:05.325Z",
-  "total_cycles_completed": 15484,
-  "total_learnings_persisted": 15484,
-  "total_rules_promoted": 13448,
+  "last_updated": "2026-12-05T10:20:17.900Z",
+  "total_cycles_completed": 15486,
+  "total_learnings_persisted": 15486,
+  "total_rules_promoted": 13451,
   "history": [
-    {
-      "timestamp": "2026-12-04T20:12:31.124Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:12:35.559Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T20:24:50.208Z",
       "repository": "tencent/Hy4",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T10:04:05.325Z",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:19:19.103Z",
+      "repository": "yshrsmz/BuildKonfig",
+      "learningId": "learn-github-yshrsmz-buildkonfig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:20:17.900Z",
+      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+      "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
       "promotedRulesCount": 2,
       "status": "PROMOTED"
     }

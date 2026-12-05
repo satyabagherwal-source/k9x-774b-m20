@@ -16359,3 +16359,6 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:05:25.312Z` | `hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0724AE3F` [Domain K] | Yes (`5a9b977b...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:06:20.745Z` | `prof18-feed-flow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6422A774` [Domain K] | Yes (`f6f30b16...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:07:49.781Z` | `freenet-freenet-core` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-74213EFA` [Domain K] | Yes (`1bf3de22...`) |
+| `CYCLE-20261205-G5H0` | `2026-12-05T10:19:19.092Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12416` | Yes (`5c90b439...`) |
+| `CYCLE-20261205-HEU9` | `2026-12-05T10:20:17.889Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12417, Rule 12418` | Yes (`aedab9db...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:20:52.058Z` | `hf-ashmotv-h3-style-transfer-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7EA34ED1` [Domain H] | Yes (`cee5db47...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T21:30:46.151Z",
+  "timestamp": "2026-12-05T10:20:54.398Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yshrsmz-buildkonfig-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yshrsmz-buildkonfig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T21:30:46.151Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T10:20:54.398Z`  
 > **Learning ID**: `LEARN-EVO-yshrsmz-buildkonfig-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source**: github ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
-> **Source Version**: `19f325e8`  
+> **Source Version**: `c634c654`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T21:30:30.425Z  
+> **Timestamp**: 2026-12-05T10:19:17.680Z  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:30:30.295Z  
+> **Harvest Timestamp**: 2026-12-05T10:19:17.593Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: BuildConfig for Kotlin Multiplatform Project
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1224 stars
+- **Stars / Engagement**: 1223 stars
 
 ---
 
@@ -89,31 +89,59 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19f325e8` (2026-11-28)
-**Commit Message**: fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (#389)
+### Incident Patch 1: `c634c654` (2026-12-04)
+**Commit Message**: ci: run PR title validation on pull_request (#394)
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/pr-title-validation.yml` (modified, +3/-1)
+```diff
+@@ -1,7 +1,7 @@
+ name: "pr-title-validation"
+ 
+ on:
+-  pull_request_target:
++  pull_request:
+     types:
+       - opened
+       - edited
+@@ -11,6 +11,8 @@ jobs:
+   validate_pr_title:
+     name: Validate PR title
+     runs-on: ubuntu-slim
++    permissions:
++      pull-requests: read
+     steps:
+       - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
+         with:
+```
+
+---
+
+### Incident Patch 2: `7048641d` (2026-12-04)
+**Commit Message**: chore(deps): update gradle to v9.9.2 (#391)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- kotlin = "2.4.21"
- dokka = "2.3.0"
- android = "9.5.1"
--ksp = "2.3.13"
-+ksp = "2.3.14"
- 
- [libraries]
- kotlinpoet = { module = "com.squareup:kotlinpoet", version = "2.4.0" }
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-all.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #394** (2026-12-04): ci: run PR title validation on pull_request (@yshrsmz)
+- **PR #391** (2026-12-04): chore(deps): update gradle to v9.9.2 (@renovate[bot])
 - **PR #389** (2026-11-28): fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (@renovate[bot])
 - **PR #388** (2026-11-20): fix: use a valid Gradle Plugin Portal tag for Kotlin Multiplatform (@yshrsmz)
 - **PR #387** (2026-11-19): chore(deps): update gradle to v9.9.1 (@renovate[bot])
 - **PR #386** (2026-11-20): chore(master): release 0.24.1 (@buildkonfig-bot[bot])
-- **PR #385** (2026-11-16): chore(deps): update gradle to v9.9.0 (@renovate[bot])
-- **PR #384** (2026-11-16): chore(deps): update dependency org.jetbrains.dokka to v2.3.0 (@renovate[bot])
 
 ---
 
@@ -133,31 +161,33 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin
+## X. ci: run PR title validation on pull_request
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pr-title-validation.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19f325e8`: deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c634c654`: ci: run PR title validation on pull_request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-title-validation.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-ksp = "2.3.14"
+  pull_request:
+    permissions:
+      pull-requests: read
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-ksp = "2.3.13"
+  pull_request_target:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19f325e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c634c654` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T10:04:09.258Z",
-    "lastVerified": "2026-12-05T10:04:09.258Z",
+    "lastChecked": "2026-12-05T10:20:22.060Z",
+    "lastVerified": "2026-12-05T10:20:22.060Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -312,12 +312,12 @@
     "lastVerified": "2026-12-05T01:51:43.892Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T09:27:16.511Z",
-    "lastVerified": "2026-12-05T09:27:16.511Z",
+    "lastChecked": "2026-12-05T10:19:25.433Z",
+    "lastVerified": "2026-12-05T10:19:25.433Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -326,7 +326,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc0a1944"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1322,9 +1323,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-05T04:41:28.661Z",
+    "lastChecked": "2026-12-05T10:19:20.569Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-05T04:41:28.661Z"
+    "lastVerified": "2026-12-05T10:19:20.569Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2182,13 +2183,13 @@
     "officialUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T15:10:50.042Z",
-    "lastVerified": "2026-12-01T15:10:50.042Z",
+    "lastChecked": "2026-12-05T10:19:12.968Z",
+    "lastVerified": "2026-12-05T10:19:12.968Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-    "contentHash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
-    "promotedRulesCount": 0,
+    "contentHash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3576,9 +3577,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-04T07:59:57.657Z",
+    "lastChecked": "2026-12-05T10:19:22.936Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-04T07:59:57.657Z"
+    "lastVerified": "2026-12-05T10:19:22.936Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -4199,9 +4200,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-04T02:04:05.636Z",
+    "lastChecked": "2026-12-05T10:19:10.427Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-04T02:04:05.636Z"
+    "lastVerified": "2026-12-05T10:19:10.427Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -5579,9 +5580,9 @@
   "goss-org-goss": {
     "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
-    "lastChecked": "2026-12-04T11:46:24.172Z",
+    "lastChecked": "2026-12-05T10:19:17.952Z",
     "revisionIdentifier": "4a57a5f9",
-    "lastVerified": "2026-12-04T11:46:24.172Z"
+    "lastVerified": "2026-12-05T10:19:17.952Z"
   },
   "arangodb-arangodb": {
     "name": "arangodb/arangodb",
@@ -10086,14 +10087,14 @@
     "officialUrl": "https://github.com/yshrsmz/BuildKonfig",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T21:30:30.295Z",
-    "lastVerified": "2026-12-02T21:30:30.295Z",
+    "lastChecked": "2026-12-05T10:19:17.593Z",
+    "lastVerified": "2026-12-05T10:19:17.593Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
+    "contentHash": "5c90b439ae2fa5565e3f41fa5b867dc739c20f221ee1cdbf5b1c8173245594a3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

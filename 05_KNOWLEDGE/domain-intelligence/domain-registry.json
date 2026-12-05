@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T10:07:51.047Z",
-  "total_records": 3415,
+  "last_updated": "2026-12-05T10:20:56.291Z",
+  "total_records": 3418,
   "domains": {
     "A": {
       "total": 34,
@@ -2050,7 +2050,7 @@
       ]
     },
     "H": {
-      "total": 838,
+      "total": 841,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2889,7 +2889,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i",
         "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in",
-        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear"
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear",
+        "domain_intelligence-technical-construction-intelligence-ashmotv-h3-style-transfer-lora-core-invarian",
+        "DOM-H-7EA34ED1",
+        "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-"
       ]
     },
     "I": {
@@ -16206,8 +16209,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "10b38493d9a91915f4fbb276a2153ceae74d7e46f06afe306b1806f92b2a8b74",
-      "created_at": "2026-12-05T09:51:39.218Z"
+      "content_hash": "106e970bc90a14afcae458b2cfd7dd677c7a66e6660f480b1ca4592378339980",
+      "created_at": "2026-12-05T10:20:56.291Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -54973,8 +54976,8 @@
       "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
       "repository": "yshrsmz/BuildKonfig",
-      "content_hash": "5450434f2331e5cd281d64014ac5b58948797940ed0dbe1f3676acc3c743bf8f",
-      "created_at": "2026-12-02T21:30:32.286Z"
+      "content_hash": "1e24e2dfd75ed40bb5c2927707139acca0e0d0ca65f8fd5965feea2d88bbbb5d",
+      "created_at": "2026-12-05T10:19:19.624Z"
     },
     "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
@@ -54982,8 +54985,8 @@
       "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-learnings-architecture-intelligence-yshrsmz-buildkonfig-lear.md",
       "repository": "yshrsmz-buildkonfig-learnings",
-      "content_hash": "6731514fc0fd7483e0e53d89921e83d72c1d6b5a25088977921aab655e1e48ab",
-      "created_at": "2026-12-02T21:30:46.629Z"
+      "content_hash": "0798f8ad09417811af44788def2e5adbace7b0ff46709a76382a6abe5eb2a98e",
+      "created_at": "2026-12-05T10:20:54.817Z"
     },
     "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
@@ -59114,6 +59117,58 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T10:07:49.579Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ashmotv-h3-style-transfer-lora-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ashmotv-h3-style-transfer-lora-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ashmotv-h3-style-transfer-lora-technical-construction-intelligence-ashmotv-h3.md",
+      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+      "content_hash": "9a84e62d520c40155972767196834ccf13ac7a7392eb0f09bc2a6d8a649fdbba",
+      "created_at": "2026-12-05T10:20:18.420Z"
+    },
+    "DOM-H-7EA34ED1": {
+      "record_id": "DOM-H-7EA34ED1",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Inadvertent Alpha Doubling in Multi-LoRA Merging (BUG-H3ST-02)",
+      "content": "Keep weight matrices raw $(B \\times A)$ in safetensors; never bake scaling constants into serialized weight values if an external runtime multiplier is expected.",
+      "content_hash": "cee5db47450dd1e82ca6f127202afe7b3b515d3c0814d595a1010db0d9205145",
+      "summary": "Double scaling factor application: once during safetensor weight extraction and once inside the linear layer forward hook. -> Keep weight matrices raw $(B \\times A)$ in safetensors; never bake scaling constants into serialized weight values if an external runtime mu",
+      "provenance": {
+        "source_uri": "project://hf-ashmotv-h3-style-transfer-lora/hf-ashmotv-h3-style-transfer-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:20:22.216Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ashmotv-h3-style-transfer-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`pipeline_tag: image-to-video`, base model `minimax-h3`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:20:52.011Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ashmotv-h3-style-transfer-lora-learnings-technical-construction-intelligence-.md",
+      "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
+      "content_hash": "d5d407535095da6f8bfc97653ad7c74f286d907e32fe34add2d627337d810c05",
+      "created_at": "2026-12-05T10:20:53.021Z"
     }
   }
 }
