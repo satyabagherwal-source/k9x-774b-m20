@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T04:20:07.576Z",
+  "updated_at": "2026-12-05T04:31:24.223Z",
   "stats": {
-    "total_discovered": 14436,
-    "approved_pending_harvest": 13721,
+    "total_discovered": 14438,
+    "approved_pending_harvest": 13723,
     "harvested_count": 0,
     "rejected_count": 715,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13722,
+      "COMMUNITY_AND_EXPERT": 13724,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -312617,6 +312617,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
         "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-A628BD500D11": {
+      "id": "SRC-A628BD500D11",
+      "url": "https://github.com/user-attachments/assets/b00bcc40-e4c5-47f3-9b1f-91697f0e1590",
+      "title": "https://github.com/user-attachments/assets/b00bcc40-e4c5-47f3-9b1f-91697f0e1590",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T04:31:24.084Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buresdv-cork-learnings.md",
+        "fileName": "buresdv-cork-learnings.md"
+      }
+    },
+    "SRC-C12743505D47": {
+      "id": "SRC-C12743505D47",
+      "url": "https://github.com/user-attachments/assets/f76c224e-53e5-4080-9552-ece088d3cb99",
+      "title": "https://github.com/user-attachments/assets/f76c224e-53e5-4080-9552-ece088d3cb99",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T04:31:24.223Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buresdv-cork-learnings.md",
+        "fileName": "buresdv-cork-learnings.md"
       }
     }
   }

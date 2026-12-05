@@ -16275,3 +16275,6 @@
 | `CYCLE-20261205-LUJL` | `2026-12-05T04:19:49.857Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12355` | Yes (`9f4affde...`) |
 | `CYCLE-20261205-M31N` | `2026-12-05T04:20:00.875Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12341` | Yes (`e4e613f6...`) |
 | `CYCLE-20261205-M4QC` | `2026-12-05T04:20:03.060Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12356` | Yes (`72784040...`) |
+| `CYCLE-20261205-0BZ1` | `2026-12-05T04:31:05.629Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`41b5b8a2...`) |
+| `CYCLE-20261205-0HHY` | `2026-12-05T04:31:12.790Z` | `buresdv/Cork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12357` | Yes (`99c13154...`) |
+| `CYCLE-20261205-0M30` | `2026-12-05T04:31:18.732Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12358` | Yes (`9f1d774b...`) |

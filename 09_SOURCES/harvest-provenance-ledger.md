@@ -16308,3 +16308,6 @@ Every entry in this ledger must capture:
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `b40ee0ec` | Multi-dimensional audit evidence | 2026-12-05T04:19:49.862Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `1c437cb9` | Multi-dimensional audit evidence | 2026-12-05T04:20:00.881Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `9cd0fa80` | Multi-dimensional audit evidence | 2026-12-05T04:20:03.065Z |
+| `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-05T04:31:05.634Z |
+| `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `441c8b28` | Multi-dimensional audit evidence | 2026-12-05T04:31:12.795Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `0e9a00d4` | Multi-dimensional audit evidence | 2026-12-05T04:31:18.738Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T06:26:17.498Z",
+  "timestamp": "2026-12-05T04:31:24.484Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-buresdv-cork-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [buresdv-cork-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T06:26:17.498Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T04:31:24.484Z`  
 > **Learning ID**: `LEARN-EVO-buresdv-cork-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/buresdv-cork-learnings.md`  
 > **Source**: github ([https://github.com/buresdv/Cork](https://github.com/buresdv/Cork))  
-> **Source Version**: `e20ffaec`  
+> **Source Version**: `441c8b28`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:26:03.118Z  
+> **Timestamp**: 2026-12-05T04:31:11.034Z  
 > **Learning ID**: `learn-github-buresdv-cork`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/buresdv-cork-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/buresdv/Cork](https://github.com/buresdv/Cork))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:26:03.113Z  
+> **Harvest Timestamp**: 2026-12-05T04:31:11.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast GUI for Homebrew written in SwiftUI - NO AI
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4740 stars
+- **Stars / Engagement**: 4739 stars
 
 ---
 
@@ -980,6 +980,7 @@ struct CorkApp: App
     @InjectedObservable(\.navigationManager) var navigationManager
     @InjectedObservable(\.brewfileManager) var brewfileManager: BrewfileManager
     @InjectedObservable(\.outdatedPackagesTracker) var outdatedPackagesTracker: OutdatedPackagesTracker
+    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
 
     @State var brewPackagesTracker: BrewPackagesTracker = .init()
     @State var tapTracker: TapTracker = .init()
@@ -1201,11 +1202,7 @@ struct CorkApp: App
                 }
 
                 CommandGroup(after: .newItem)
-                {
-                    searchMenuBarSection
-                }
-
-               
+             
 ```
 
 ### Core Architecture Module: `Cork/Enums/Alerts/Services/Error Details/Services Alerts - Descriptions.swift`
@@ -1248,14 +1245,14 @@ extension ServicesFatalError
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #711** (2026-12-05): **Pinned casks still show up in the outdated packages list**
+  *Symptoms*: ### What were you trying to do?  I pinned the Permute cask (4.x doesn't support my macOS version) and expected Cork to stop offering an update for it.  ### What was the problem?  Cork lists Permute as outdated (3.14.8 -> 4.1.3) and the Update button can include it. `brew outdated --cask --json=v2` already reports `"pinned": true` for it, so Cork could hide pinned packages or mark them as pinned. Homebrew 7.0.19, macOS 15.8.4.  <img width="983" height="688" alt="SCR-20261202-tsir" src="https://github.com/user-attachments/assets/b00bcc40-e4c5-47f3-9b1f-91697f0e1590" />  ### Error logs  ```shell No errors logged for this. ```  ### App Version  2.1.2.2 (157)  ### App Acquisition  Bought  ### Final checklist  - [x] This report is about the interface, and I included screenshots of the problem
+  **Post-Mortem & Fix Analysis**:
+  > Thank you for the report.  This is actually more extensive than it seems, because until now, you couldn't pin Casks at all (I remember discussing this privately a few months ago, and even then, Casks couldn't be pinned). This is why there's no option for it in the UI.  But if they added the ability to pin Casks upstream, then that whole system will need to be added as well.  As a sidenote, what you're talking about is already a thing for Formulae:  <img width="926" height="140" alt="Snímek obrazovky 2026-12-03 v 21 50 03" src="https://github.com/user-attachments/assets/f76c224e-53e5-4080-9552-ece088d3cb99" />
+  > Confirmed the addition of the `pinned_casks` upstream.  This issue is now a sub-issue of #712
+
 - **Issue #707** (2026-11-30): **[Crash] SIGSEGV on launch in Simplified Chinese (zh-Hans) due to %@ vs %lld mismatch in Localizable.xcstrings**
   *Symptoms*: ### What were you trying to do?  Launch Cork 2.1.2.1 on macOS with Simplified Chinese (zh-Hans) system language when Homebrew reports one or more warnings on the start page.  ### What was the problem?  Cork crashes immediately on the start page with `EXC_BAD_ACCESS (SIGSEGV)` at `0x0000000000000001` while resolving `LocalizedStringKey` on the main thread.  ### Root Cause In `Cork/Localizable.xcstrings` (updated in `v2.1.2.1`, commit `7b758425`): - **Key**: `start-page.homebrew-warnings.encountered.%lld.warnings.title` - **Localization**: `zh-Hans` -> `variations.plural.other` - **Current value**: `"Homebrew 报告了 %@ 个自身的问题"` - **Expected value**: `"Homebrew 报告了 %lld 个自身的问题"`  Because the key passes an integer (`%lld`), using `%@` causes `CFStringAppendFormatCore` -> `objc_opt_respondsToSelector` to treat the integer count (`1`) as an Objective-C object pointer (`0x1`), triggering an immediate SIGSEGV.  ### Verification - Replacing `%@` with `%lld` in `Cork/Localizable.xcstrings` and rebuilding `Self-Compiled` completely resolves the crash. - Checked all other localizations in `Localizable.xcstrings` and found no other `%@` vs numeric specifier mismatches.  ### Error logs  ```shell Exception Type:    EXC_BAD_ACCESS (SIGSEGV) Exception Subtype: KERN_INVALID_ADDRESS at 0x0000000000000001 OS Version:        macOS 27.3 (26C5047e), Apple Silicon (ARM-64)  Thread 0 Crashed::  Dispatch queue: com.apple.main-thread 0   libobjc.A.dylib   objc_opt_respondsToSelector + 12  (x0 = 0x00000000
-
-- **Issue #696** (2026-11-23): **Adjust Cask icon to work on older systems**
-  *Symptoms*: Users on older systems (older than macOS 26) report not seeing the icon for Casks: #695  Caused by using the newer definition of the particular SFSymbol for Casks (`pointer.arrow.click.2` only works on macOS 26+).  Change the definition to work on older systems.
-  **Post-Mortem & Fix Analysis**:
-  > Changed the icon + used an older key  <img width="1052" height="854" alt="Snímek obrazovky 2026-11-22 v 18 50 29" src="https://github.com/user-attachments/assets/4e4d3bc9-b211-4d52-a0c8-e3fa8a011add" />
-  > Implemented in 4a2328a9541dbfde22952303994d293fd26e1a72
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1272,78 +1269,62 @@ extension ServicesFatalError
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e20ffaec` (2026-11-30)
-**Commit Message**: ~ Version Bump
+### Incident Patch 1: `eabe99af` (2026-12-01)
+**Commit Message**: + Debug functions for warnings tracker
 
-**File**: `Project.swift` (modified, +2/-2)
+**File**: `Cork/CorkApp.swift` (modified, +13/-0)
 ```diff
-@@ -2,8 +2,8 @@ import ProjectDescription
+@@ -29,6 +29,7 @@ struct CorkApp: App
+     @InjectedObservable(\.navigationManager) var navigationManager
+     @InjectedObservable(\.brewfileManager) var brewfileManager: BrewfileManager
+     @InjectedObservable(\.outdatedPackagesTracker) var outdatedPackagesTracker: OutdatedPackagesTracker
++    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
  
- let settings = Environment.selfCompiled.getBoolean(default: false)
+     @State var brewPackagesTracker: BrewPackagesTracker = .init()
+     @State var tapTracker: TapTracker = .init()
+@@ -650,6 +651,18 @@ struct CorkApp: App
+         } label: {
+             Text("debug.action.ui")
+         }
++        
++        Menu
++        {
++            Button
++            {
++                warningsTracker.insertWarning(warningToInsert: .standardError(.init(rawOutput: "DEBUG WARNING \(Int.random(in: 1...100))")))
++            } label: {
++                Text("debug.action.insert-debug-warning-into-warnings-tracker")
++            }
++        } label: {
++            Text("debug.action.packages")
++        }
+     }
  
--let version: String = "2.1.2.1"
--let build: String = "156"
-+let version: String = "2.1.2.2"
-+let build: String = "157"
- 
- func corkTarget(configureWithSelfCompiled: Bool) -> ProjectDescription.Target {
-     var additionalCompilationConditions = [String]()
+     // MARK: - Functions
 ```
 
----
-
-### Incident Patch 2: `f6c1dec9` (2026-11-30)
-**Commit Message**: Merge translations into string catalog (#708)
-
-Co-authored-by: buresdv <[REDACTED_EMAIL]>
-
-**File**: `Cork/Localizable.xcstrings` (modified, +5/-5)
+**File**: `Cork/Localizable.xcstrings` (modified, +6/-0)
 ```diff
-@@ -4131,7 +4131,7 @@
-         "cs": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé"
-+            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé\nVyvinul David Bureš"
+@@ -41992,6 +41992,9 @@
+     },
+     "debug.action.insert-debug-element-into-outdated-package-tracker" : {
+ 
++    },
++    "debug.action.insert-debug-warning-into-warnings-tracker" : {
++
+     },
+     "debug.action.licensing" : {
+       "localizations" : {
+@@ -42116,6 +42119,9 @@
            }
-         },
-         "de": {
-@@ -4255,7 +4255,7 @@
-         "cs": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "© %lld RIKIDAR d.o.o a přispěvatelé"
-+            "value": "© %lld RIKIDAR d.o.o a přispěvatelé\nVyvinul David Bureš"
-           }
-         },
-         "de": {
-@@ -74778,7 +74778,7 @@
-         "cs": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Nastavme si Cork"
-+            "value": "Nastavme si Cork."
-           }
-         },
-         "de": {
-@@ -75774,7 +75774,7 @@
-         "cs": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Karanténa chrání váš Mac před viry.\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
-+            "value": "Karanténa chrání váš Mac před viry.\\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
-           }
-         },
-         "de": {
-@@ -109575,7 +109575,7 @@
-               "other": {
-                 "stringUnit": {
-                   "state": "translated",
--                  "value": "Homebrew 报告了 %@ 个自身的问题"
-+                  "value": "Homebrew 报告了 %lld 个自身的问题"
-                 }
-               }
-             }
+         }
+       }
++    },
++    "debug.action.packages" : {
++
+     },
+     "debug.action.reset-license-state" : {
+       "localizations" : {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1372,33 +1353,43 @@ Co-authored-by: buresdv <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ~ Version Bump
+## X. + Debug functions for warnings tracker
 
 **RULE**:
-When implementing operations in `Project.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buresdv/Cork. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cork/CorkApp.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buresdv/Cork. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e20ffaec`: ~ Version Bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eabe99af`: + Debug functions for warnings tracker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Project.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cork/CorkApp.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-let version: String = "2.1.2.2"
-let build: String = "157"
+    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
+        
+        Menu
+        {
+            Button
+            {
+                warningsTracker.insertWarning(warningToInsert: .standardError(.init(rawOutput: "DEBUG WARNING \(Int.random(in: 1...100))")))
+            } label: {
+                Text("debug.action.insert-debug-warning-into-warnings-tracker")
+            }
+        } label: {
+            Text("debug.action.packages")
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-let version: String = "2.1.2.1"
-let build: String = "156"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e20ffaec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eabe99af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

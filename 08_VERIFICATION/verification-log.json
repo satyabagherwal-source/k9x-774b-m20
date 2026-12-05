@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-AMR4",
-    "timestamp": "2026-12-03T17:11:35.344Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-APF6",
-    "timestamp": "2026-12-03T17:11:38.802Z",
-    "repository": "cockroachdb/cockroach",
-    "learningId": "learn-github-cockroachdb-cockroach",
-    "contentHash": "d2414b77cdceff2c6bc34907263c8d074d9cd189ffe00dce519ea051d6ede380",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-QOGM",
-    "timestamp": "2026-12-03T17:24:04.054Z",
-    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-    "contentHash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-QP8I",
     "timestamp": "2026-12-03T17:24:05.058Z",
     "repository": "Automattic/harper",
@@ -7490,6 +7445,51 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "727840400b6d59c2e6c0d36479a501bbd5d6ff00b9681914b2040ef5d9177607",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-0BZ1",
+    "timestamp": "2026-12-05T04:31:05.629Z",
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-0HHY",
+    "timestamp": "2026-12-05T04:31:12.790Z",
+    "repository": "buresdv/Cork",
+    "learningId": "learn-github-buresdv-cork",
+    "contentHash": "99c13154c315550cbe6ac63d0fa3f93651ee1dec313d26fba53d1e8741417c66",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-0M30",
+    "timestamp": "2026-12-05T04:31:18.732Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

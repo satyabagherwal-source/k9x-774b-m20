@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T23:35:27.913Z",
+  "timestamp": "2026-12-05T04:31:23.415Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-mistralai-mistral-multimodal-embed-1b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-mistralai-mistral-multimodal-embed-1b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T23:35:27.913Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T04:31:23.415Z`  
 > **Learning ID**: `LEARN-EVO-hf-mistralai-mistral-multimodal-embed-1b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-mistralai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T23:34:33.355Z  
+> **Timestamp**: 2026-12-05T04:31:04.782Z  
 > **Learning ID**: `learn-huggingface-mistralai-mistral-multimodal-embed-1b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:34:33.202Z  
+> **Harvest Timestamp**: 2026-12-05T04:31:04.654Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 28 downloads | 93 likes
+- **Stars / Engagement**: 6338 downloads | 507 likes
 
 ---
 

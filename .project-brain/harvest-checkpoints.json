@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T04:20:03.076Z",
+  "last_updated": "2026-12-05T04:31:18.749Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "4d5e066de1647d0caa627829b5f0f933228afbcde24b9023c7f6e45431f4668b",
-      "verified_at": "2026-12-04T23:34:50.357Z",
+      "content_hash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
+      "verified_at": "2026-12-05T04:31:18.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:34:50.357Z"
+      "last_updated": "2026-12-05T04:31:18.748Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -12411,14 +12411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-buresdv-cork",
-      "content_hash": "9ea8cd1ec3b0b00e184af4a00c20f9088e6ad43c42dbc00f6a6d081a7ace65b9",
-      "verified_at": "2026-12-01T06:26:03.959Z",
+      "content_hash": "99c13154c315550cbe6ac63d0fa3f93651ee1dec313d26fba53d1e8741417c66",
+      "verified_at": "2026-12-05T04:31:12.806Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T06:26:03.959Z"
+      "last_updated": "2026-12-05T04:31:12.806Z"
     },
     "productdevbook/port-killer": {
       "repository": "productdevbook/port-killer",
@@ -20796,14 +20796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
-      "verified_at": "2026-11-30T23:34:34.095Z",
+      "content_hash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
+      "verified_at": "2026-12-05T04:31:05.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:34:34.095Z"
+      "last_updated": "2026-12-05T04:31:05.645Z"
     },
     "poseljacob/Inkling-2-Mini-tweet-v5": {
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T04:20:11.377Z",
+  "last_updated": "2026-12-05T04:31:27.006Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30722,
+  "total_items": 30727,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "6f16770e",
-      "content_hash": "f94de05c46892eae2e74e00a3d2d5bded8fc7cd8bb5694684a68250c5ae9d9aa",
+      "source_version": "0e9a00d4",
+      "content_hash": "a214c431c8b274e3ee1091f94d80fccd2f745bcac678e7ce89f364595d1f9c94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:34:50.876Z"
+      "persisted_at": "2026-12-05T04:31:19.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "6f16770e",
-      "content_hash": "f77376436e48f26cbafb6e1a7abdba2617dbdfa537158935a55cb5090ab53ff3",
+      "source_version": "0e9a00d4",
+      "content_hash": "0b9bc596fa977cc619a0067001c4152c0bd44152afb62c980a8cf19f5cab739a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:34:51.102Z"
+      "persisted_at": "2026-12-05T04:31:20.048Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "50de20b35abff67efed9b74639ae4d57e0fe31a579b3af7e52ba48b6e1d2972b",
+      "content_hash": "67cce0b1dffd45751c63ea6e2f7762aec5c733ec41f54605c44027c2a36ed2b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T23:34:59.175Z"
+      "persisted_at": "2026-12-05T04:31:26.427Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "34a0b511e38561de8ca58703ab14e20ebf5304620fddd5c17fb63933d273b71b",
+      "content_hash": "95cd0de613c10db51076ec71c8f574c5b43cb5ce9eea830a56ffc36e3e7118d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:34:59.412Z"
+      "persisted_at": "2026-12-05T04:31:27.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222691,8 +222691,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "6f16770e",
-      "content_hash": "4d5e066de1647d0caa627829b5f0f933228afbcde24b9023c7f6e45431f4668b",
+      "source_version": "0e9a00d4",
+      "content_hash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223050,6 +223050,11 @@
           "number": 12320,
           "title": "hybrid X25519MLKEM768 key exchange for QUIC",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12358,
+          "title": "sync main to 0.2.172 after release",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223057,7 +223062,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:34:50.068Z",
+      "verified_at": "2026-12-05T04:31:18.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286887,10 +286892,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "20786ed7",
-      "content_hash": "7d792358811b79e61666f95865bb480236d151ec1087ab53bf86d73fb6170c1a",
+      "source_version": "0e9a00d4",
+      "content_hash": "1cee72dd779b5aa2b2e5ec67b4784424295a7b4ba79f958f01871aeac9c398a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:37:23.081Z"
+      "persisted_at": "2026-12-05T04:31:19.769Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -286950,9 +286955,9 @@
       "title": "Agent Contract: freenet-freenet-core-learnings Autonomous Specialist Persona",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "850850ec5cef077538307d90f4771aedfea66db9907c3aa2311f4afc6fda95d8",
+      "content_hash": "e115282bb93e2454a59aa083004e6a006bd1b01cfc619ca9f1f91fdd8fd67b63",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:37:29.519Z"
+      "persisted_at": "2026-12-05T04:31:26.732Z"
     },
     "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -335491,8 +335496,8 @@
       "slug": "buresdv-cork",
       "platform": "github",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "e20ffaec",
-      "content_hash": "9ea8cd1ec3b0b00e184af4a00c20f9088e6ad43c42dbc00f6a6d081a7ace65b9",
+      "source_version": "441c8b28",
+      "content_hash": "99c13154c315550cbe6ac63d0fa3f93651ee1dec313d26fba53d1e8741417c66",
       "dossier_path": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "promoted_rules": [
@@ -335510,6 +335515,11 @@
           "number": 10956,
           "title": "^ Startup hang",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12357,
+          "title": "+ Debug functions for warnings tracker",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335517,7 +335527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T06:26:03.698Z",
+      "verified_at": "2026-12-05T04:31:12.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335559,10 +335569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "repository": "buresdv/Cork",
-      "source_version": "e20ffaec",
-      "content_hash": "6a408b29febe9400d11eb177bfd9d36c4a4b5c92b35e4ddb860886ba871167e9",
+      "source_version": "441c8b28",
+      "content_hash": "9eba0c868a689f996a0593ae9f69d31416f17d0f3b57af0682d1419e026f1bc9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:26:04.445Z"
+      "persisted_at": "2026-12-05T04:31:13.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork",
@@ -335571,10 +335581,10 @@
       "relative_path": "08_VERIFICATION/buresdv-cork-verification-protocol-empirical-defect-shield-for-buresdv-cork.md",
       "title": "Verification Protocol: Empirical Defect Shield for buresdv/Cork",
       "repository": "buresdv/Cork",
-      "source_version": "e20ffaec",
-      "content_hash": "3cbe8f448dc0886eabc40b8843a541a4ae27915d4db2df67ae8d19eb777c85cf",
+      "source_version": "441c8b28",
+      "content_hash": "c9354c4bd4cae8616c2cc785196dc70f733533105f38027b910215166c70940d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:26:04.661Z"
+      "persisted_at": "2026-12-05T04:31:13.809Z"
     },
     "rule-10009": {
       "learning_id": "rule-10009",
@@ -335634,9 +335644,9 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccdd6b9bfea8453c7927e9b9e76bd2f6858eb09cab6a54ba22555067309e05ac",
+      "content_hash": "e235aa86078f30bcf321c494081837fefdd02bf7a9c7e3d6b99d0b2a5cc7066f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:26:17.838Z"
+      "persisted_at": "2026-12-05T04:31:24.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings",
@@ -335646,9 +335656,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for buresdv-cork-learnings",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dc9e229a4e6e29135fdf77b1c2189cb3fb9d374c75de373d7a8066caee5c1fc",
+      "content_hash": "74c1a5ff721f22fc4e2a44c268b2ee12aca13e90b726e26a1dd0053a4ac7f83d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:26:18.047Z"
+      "persisted_at": "2026-12-05T04:31:25.302Z"
     },
     "rule-10010": {
       "learning_id": "rule-10010",
@@ -392473,7 +392483,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
+      "content_hash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "promoted_rules": [],
@@ -392482,7 +392492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:34:33.738Z",
+      "verified_at": "2026-12-05T04:31:05.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -392499,9 +392509,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "e9eab3c4f0c04793cf55da3430f2ceb4e0bd2ca7f6fc43b1ee8909d681a5c032",
+      "content_hash": "a2e6a12cc14a7f4769255f2468bf854327a8976e083fb980776ff81257af45f0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:34:34.377Z"
+      "persisted_at": "2026-12-05T04:31:06.011Z"
     },
     "rule-11460": {
       "learning_id": "rule-11460",
@@ -392563,9 +392573,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "75868810ee6f1768cf90a4a34954ae219236dc50a7be0bb4aa1a2e2854bc16c5",
+      "content_hash": "70856ce7f85185d03889ec7d6c54e87939fdd55527de2ef3a1e959721c84d288",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:35:28.043Z"
+      "persisted_at": "2026-12-05T04:31:23.577Z"
     },
     "rule-11462": {
       "learning_id": "rule-11462",
@@ -426036,6 +426046,70 @@
       "content_hash": "f9955263a2caed32d813c756dc61ac23d04ed91996ab7f7dc8a475878dfb74b1",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T04:20:08.047Z"
+    },
+    "rule-12357": {
+      "learning_id": "rule-12357",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12357,
+      "title": "+ Debug functions for warnings tracker",
+      "source_url": "https://github.com/buresdv/Cork",
+      "source_version": "441c8b28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T04:31:12.412Z"
+    },
+    "candidate_directive-debug-functions-for-warnings-tracker": {
+      "item_id": "candidate_directive-debug-functions-for-warnings-tracker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0QNF-debug-functions-for-warnings-tracker.md",
+      "title": "+ Debug functions for warnings tracker",
+      "repository": "buresdv-cork-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ac3e25400051f642ec5d2872439b1ee9b55d951ac4576f391fe08e9a1ecb1c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T04:31:24.651Z"
+    },
+    "rule-12358": {
+      "learning_id": "rule-12358",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12358,
+      "title": "sync main to 0.2.172 after release",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "0e9a00d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T04:31:18.366Z"
+    },
+    "candidate_directive-sync-main-to-0-2-172-after-release": {
+      "item_id": "candidate_directive-sync-main-to-0-2-172-after-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0ME5-sync-main-to-0-2-172-after-release.md",
+      "title": "sync main to 0.2.172 after release",
+      "repository": "freenet/freenet-core",
+      "source_version": "0e9a00d4",
+      "content_hash": "2ef159a26817a74c6061726c38ddbf2134aab88f449b9d03476f1c4e78ddfafa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T04:31:19.141Z"
+    },
+    "candidate_directive-build-sync-main-to-0-2-172-after-release": {
+      "item_id": "candidate_directive-build-sync-main-to-0-2-172-after-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0RRD-build-sync-main-to-0-2-172-after-release.md",
+      "title": "build: sync main to 0.2.172 after release",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "092d8b3a13c546cee8be2e32697dad4790ca5656bca2d26b3d3f823ff1a036f1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T04:31:26.096Z"
     }
   },
   "ai-builder-brain": {

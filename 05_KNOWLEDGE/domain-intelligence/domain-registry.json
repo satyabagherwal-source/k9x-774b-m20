@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T04:20:11.052Z",
+  "last_updated": "2026-12-05T04:31:26.427Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10743,8 +10743,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "f94de05c46892eae2e74e00a3d2d5bded8fc7cd8bb5694684a68250c5ae9d9aa",
-      "created_at": "2026-12-04T23:34:50.876Z"
+      "content_hash": "a214c431c8b274e3ee1091f94d80fccd2f745bcac678e7ce89f364595d1f9c94",
+      "created_at": "2026-12-05T04:31:19.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10821,8 +10821,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "50de20b35abff67efed9b74639ae4d57e0fe31a579b3af7e52ba48b6e1d2972b",
-      "created_at": "2026-12-04T23:34:59.175Z"
+      "content_hash": "67cce0b1dffd45751c63ea6e2f7762aec5c733ec41f54605c44027c2a36ed2b5",
+      "created_at": "2026-12-05T04:31:26.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -41153,8 +41153,8 @@
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "repository": "buresdv/Cork",
-      "content_hash": "6a408b29febe9400d11eb177bfd9d36c4a4b5c92b35e4ddb860886ba871167e9",
-      "created_at": "2026-12-01T06:26:04.445Z"
+      "content_hash": "9eba0c868a689f996a0593ae9f69d31416f17d0f3b57af0682d1419e026f1bc9",
+      "created_at": "2026-12-05T04:31:13.498Z"
     },
     "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants",
@@ -41171,8 +41171,8 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-learnings-architecture-intelligence-buresdv-cork-learnings-core-inv.md",
       "repository": "buresdv-cork-learnings",
-      "content_hash": "ccdd6b9bfea8453c7927e9b9e76bd2f6858eb09cab6a54ba22555067309e05ac",
-      "created_at": "2026-12-01T06:26:17.838Z"
+      "content_hash": "e235aa86078f30bcf321c494081837fefdd02bf7a9c7e3d6b99d0b2a5cc7066f",
+      "created_at": "2026-12-05T04:31:24.972Z"
     },
     "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants",
@@ -52388,8 +52388,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-      "content_hash": "e9eab3c4f0c04793cf55da3430f2ceb4e0bd2ca7f6fc43b1ee8909d681a5c032",
-      "created_at": "2026-11-30T23:34:34.377Z"
+      "content_hash": "a2e6a12cc14a7f4769255f2468bf854327a8976e083fb980776ff81257af45f0",
+      "created_at": "2026-12-05T04:31:06.011Z"
     },
     "DOM-D-83164F17": {
       "record_id": "DOM-D-83164F17",
@@ -52439,8 +52439,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
-      "content_hash": "75868810ee6f1768cf90a4a34954ae219236dc50a7be0bb4aa1a2e2854bc16c5",
-      "created_at": "2026-11-30T23:35:28.043Z"
+      "content_hash": "70856ce7f85185d03889ec7d6c54e87939fdd55527de2ef3a1e959721c84d288",
+      "created_at": "2026-12-05T04:31:23.577Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
