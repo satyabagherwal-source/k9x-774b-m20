@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T19:30:50.127Z",
+  "last_updated": "2026-12-05T19:40:43.300Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -226164,7 +226164,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
+      "content_hash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -226189,7 +226189,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:12:07.479Z",
+      "verified_at": "2026-12-05T19:40:27.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232913,9 +232913,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d9d691e008236bd92f67fa2b01ad310a5ad2ed9970927921730709d89293402",
+      "content_hash": "5ef779ca2605a4e46b2b8e0812d28d21575f3b14a61c76d8008d642ff8995254",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T18:29:53.534Z"
+      "persisted_at": "2026-12-05T19:40:43.051Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232925,9 +232925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "605b01229a5054e5238a50d20cfafd06e3ef86262c4acd848dee7e69d151c37d",
+      "content_hash": "c533ca4768208e6b127cb49435dfda86bcdfc79da8e11cc026dc6867ab861422",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:29:53.778Z"
+      "persisted_at": "2026-12-05T19:40:43.300Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243829,9 +243829,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "aebe816be0a2c9cf42dd338843e3d28f968d060a2634a861b971362907c81349",
+      "content_hash": "520c2c159c65fb8c17a52700ef8b4cc7ad967c16daf325133701b5d75e050391",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T18:29:52.401Z"
+      "persisted_at": "2026-12-05T19:40:41.909Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -304324,9 +304324,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "f8876d8200333b030d5a4902011872ec84a898cfd13d82abdb6e5a770d0d52c4",
+      "content_hash": "ef881f07cf620dc34836a05641a3e7fc7ccca054983609b1f9be0ba70137e0c7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:12:08.112Z"
+      "persisted_at": "2026-12-05T19:40:28.537Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -304362,9 +304362,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "11c2fb2b34b849374fe4735a71efedcd1b0b6bde0cc3e98da550ac974ade73a8",
+      "content_hash": "faa14febb3b76ca777adb330079d3c9c3d6b6e72ebd70075cacc493c75e86550",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:12:29.564Z"
+      "persisted_at": "2026-12-05T19:40:40.017Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -357808,13 +357808,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9BVB-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I3YT-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad6934cb09485e883750d467907f47c90660bc9bcd4f0c1eb30b8f521647313",
+      "content_hash": "5ab72f86e0e3fb5ece1d9a775ac90594e5ffea11798d3fc6299c26879be18847",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T19:05:53.496Z"
+      "persisted_at": "2026-12-05T19:40:42.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

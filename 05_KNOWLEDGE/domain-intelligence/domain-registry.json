@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T19:30:49.888Z",
+  "last_updated": "2026-12-05T19:40:43.051Z",
   "total_records": 3446,
   "domains": {
     "A": {
@@ -16237,8 +16237,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8d9d691e008236bd92f67fa2b01ad310a5ad2ed9970927921730709d89293402",
-      "created_at": "2026-12-05T18:29:53.534Z"
+      "content_hash": "5ef779ca2605a4e46b2b8e0812d28d21575f3b14a61c76d8008d642ff8995254",
+      "created_at": "2026-12-05T19:40:43.051Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19096,8 +19096,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "aebe816be0a2c9cf42dd338843e3d28f968d060a2634a861b971362907c81349",
-      "created_at": "2026-12-05T18:29:52.401Z"
+      "content_hash": "520c2c159c65fb8c17a52700ef8b4cc7ad967c16daf325133701b5d75e050391",
+      "created_at": "2026-12-05T19:40:41.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33460,8 +33460,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "f8876d8200333b030d5a4902011872ec84a898cfd13d82abdb6e5a770d0d52c4",
-      "created_at": "2026-12-01T22:12:08.112Z"
+      "content_hash": "ef881f07cf620dc34836a05641a3e7fc7ccca054983609b1f9be0ba70137e0c7",
+      "created_at": "2026-12-05T19:40:28.537Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -33511,8 +33511,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "11c2fb2b34b849374fe4735a71efedcd1b0b6bde0cc3e98da550ac974ade73a8",
-      "created_at": "2026-12-01T22:12:29.564Z"
+      "content_hash": "faa14febb3b76ca777adb330079d3c9c3d6b6e72ebd70075cacc493c75e86550",
+      "created_at": "2026-12-05T19:40:40.017Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",

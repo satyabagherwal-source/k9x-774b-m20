@@ -16503,3 +16503,4 @@ Every entry in this ledger must capture:
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `3427c94f` | Multi-dimensional audit evidence | 2026-12-05T19:15:52.573Z |
 | `learn-dom-d-62fdb942` | `project://hf-sliderforthewin-looped-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | 2026-12-05T19:16:27.746Z |
 | `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-05T19:30:35.347Z |
+| `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T19:40:28.255Z |

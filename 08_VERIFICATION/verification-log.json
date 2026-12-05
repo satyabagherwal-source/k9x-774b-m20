@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-C6V2",
-    "timestamp": "2026-12-04T02:32:40.382Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "eb14af3739803d6c05091167d469c01d71c57da5adcfbd327a8979a0d45f259c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-CC6T",
     "timestamp": "2026-12-04T02:32:47.285Z",
     "repository": "tursodatabase/turso",
@@ -7490,6 +7475,21 @@
     "repository": "zai-org/GLM-5.2",
     "learningId": "learn-huggingface-zai-org-glm-5-2",
     "contentHash": "e139472fe9c1bfa31911fbffb44e443a5df94214d069da91cff3d05ac85f5402",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HSRE",
+    "timestamp": "2026-12-05T19:40:28.250Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

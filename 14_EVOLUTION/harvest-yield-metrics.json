@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T19:30:35.353Z",
-  "total_cycles_completed": 15587,
-  "total_learnings_persisted": 15587,
+  "last_updated": "2026-12-05T19:40:28.262Z",
+  "total_cycles_completed": 15588,
+  "total_learnings_persisted": 15588,
   "total_rules_promoted": 13511,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:35:32.716Z",
-      "repository": "igorescodro/alkaa",
-      "learningId": "learn-github-igorescodro-alkaa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:45:26.866Z",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-05T19:30:35.353Z",
       "repository": "zai-org/GLM-5.2",
       "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:40:28.262Z",
+      "repository": "openai/gpt-oss-20b",
+      "learningId": "learn-huggingface-openai-gpt-oss-20b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

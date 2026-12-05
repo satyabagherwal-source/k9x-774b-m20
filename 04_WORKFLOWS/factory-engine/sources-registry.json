@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T19:30:47.023Z",
-    "lastVerified": "2026-12-05T19:30:47.023Z",
+    "lastChecked": "2026-12-05T19:40:39.515Z",
+    "lastVerified": "2026-12-05T19:40:39.515Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,8 +291,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T13:49:25.142Z",
-    "lastVerified": "2026-12-05T13:49:25.142Z",
+    "lastChecked": "2026-12-05T19:40:34.577Z",
+    "lastVerified": "2026-12-05T19:40:34.577Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T18:52:46.982Z",
-    "lastVerified": "2026-12-05T18:52:46.982Z",
+    "lastChecked": "2026-12-05T19:40:39.505Z",
+    "lastVerified": "2026-12-05T19:40:39.505Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1484,9 +1484,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-04T22:43:21.871Z",
+    "lastChecked": "2026-12-05T19:40:32.039Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-04T22:43:21.871Z"
+    "lastVerified": "2026-12-05T19:40:32.039Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -4797,12 +4797,12 @@
     "officialUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T22:12:06.971Z",
-    "lastVerified": "2026-12-01T22:12:06.971Z",
+    "lastChecked": "2026-12-05T19:40:27.390Z",
+    "lastVerified": "2026-12-05T19:40:27.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
+    "contentHash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6315,9 +6315,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-04T20:57:14.266Z",
+    "lastChecked": "2026-12-05T19:40:36.994Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-04T20:57:14.266Z"
+    "lastVerified": "2026-12-05T19:40:36.994Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -6957,9 +6957,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-04T11:46:16.692Z",
+    "lastChecked": "2026-12-05T19:40:24.486Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-04T11:46:16.692Z"
+    "lastVerified": "2026-12-05T19:40:24.486Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -11022,9 +11022,9 @@
   "jordansinger-swiftui-kit": {
     "name": "SwiftUI-Kit",
     "officialUrl": "https://github.com/jordansinger/SwiftUI-Kit",
-    "lastChecked": "2026-12-03T05:15:11.777Z",
+    "lastChecked": "2026-12-05T19:40:29.627Z",
     "revisionIdentifier": "1211aa6b",
-    "lastVerified": "2026-12-03T05:15:11.777Z"
+    "lastVerified": "2026-12-05T19:40:29.627Z"
   },
   "aio-libs-aiohttp": {
     "name": "aio-libs/aiohttp",
