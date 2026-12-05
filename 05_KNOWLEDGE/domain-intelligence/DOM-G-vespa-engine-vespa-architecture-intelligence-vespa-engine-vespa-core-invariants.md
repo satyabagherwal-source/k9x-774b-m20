@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "05025183",
+  "source_version": "9e7e7a5c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T22:12:56.778Z",
+  "timestamp": "2026-12-05T20:42:51.648Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `05025183`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T22:12:56.778Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `9e7e7a5c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T20:42:51.648Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:12:54.672Z  
+> **Harvest Timestamp**: 2026-12-05T20:42:50.338Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7207 stars
+- **Stars / Engagement**: 7208 stars
 
 ---
 
@@ -1079,182 +1079,250 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f96acb5` (2026-12-04)
-**Commit Message**: Require cell type float for searchable-labels tensor attributes
+### Incident Patch 1: `9e7e7a5c` (2026-12-05)
+**Commit Message**: Merge pull request #38779 from vespa-engine/glebashnik/triton-onnx-model-cost
 
-The label posting lists only support float weights for now, so
-double cells would be silently converted to float; reject them to
-avoid surprises caused by that conversion.
+Scale the estimated cost of ONNX models in Triton by a flag-controlled factor
 
-For int8 and bfloat16 the reason is different: those cell types are
-mostly chosen to save memory, but the posting lists would use the same
-amount of memory anyway, so users would be surprised by
-larger-than-expected memory usage.
-
-Note that a bare tensor(x{}) has double cells, so it must now be
-written as tensor<float>(x{}) to use searchable-labels.
-
-**File**: `config-model/src/main/java/com/yahoo/schema/document/Attribute.java` (modified, +4/-0)
+**File**: `config-model-api/abi-spec.json` (modified, +1/-0)
 ```diff
-@@ -253,6 +253,10 @@ public void setSearchableLabels(boolean value) {
-         if (tt.dimensions().size() != 1 || ! tt.dimensions().get(0).isMapped()) {
-             throw badGen.get();
-         }
-+        if (tt.valueType() != TensorType.Value.FLOAT) {
-+            throw new IllegalArgumentException(this + " does not support 'searchable-labels'. " +
-+                                               "Only supported for tensor types with cell type 'float'");
-+        }
-         this.searchableLabels = value;
-     }
-     public void setFastSearch(boolean fastSearch)                { this.fastSearch = fastSearch; }
+@@ -1540,6 +1540,7 @@
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag useTritonFlag()",
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonShareOnnxSessionFlag()",
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxPoolingFlag()",
++      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
+       "public boolean ignoreConnectivityChecksAtStartup()",
+       "public boolean skipConnectivityChecksAtStartup()",
+       "public boolean requireExplicitDocprocCluster()",
 ```
 
-**File**: `config-model/src/test/derived/attributes/attributes.cfg` (modified, +1/-1)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ModelContext.java` (modified, +1/-0)
 ```diff
-@@ -547,7 +547,7 @@ attribute[].arity 8
- attribute[].lowerbound -9223372036854775808
- attribute[].upperbound 9223372036854775807
- attribute[].densepostinglistthreshold 0.4
--attribute[].tensortype "tensor(x{})"
-+attribute[].tensortype "tensor<float>(x{})"
- attribute[].imported false
- attribute[].maxuncommittedmemory 77777
- attribute[].distancemetric EUCLIDEAN
+@@ -130,6 +130,7 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> useTritonFlag() { return () -> false; }
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> false; }
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> false; }
++        @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> 1.5; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean ignoreConnectivityChecksAtStartup() { return false; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean skipConnectivityChecksAtStartup() { return false; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default boolean requireExplicitDocprocCluster() { return false; }
 ```
 
-**File**: `config-model/src/test/derived/attributes/attributes.sd` (modified, +1/-1)
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/TestProperties.java` (modified, +7/-0)
 ```diff
-@@ -107,7 +107,7 @@ schema attributes {
-       attribute: fast-rank
+@@ -83,6 +83,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
+     private boolean useTriton = false;
+     private boolean tritonShareOnnxSession = false;
+     private boolean tritonOnnxPooling = false;
++    private double tritonOnnxModelCostFactor = 1.5;
+     private OptionalInt metricsProxyHeapSizeInMib = OptionalInt.empty();
+     private OptionalInt metricsProxyAdminNodeHeapSizeInMib = OptionalInt.empty();
+     private boolean ignoreConnectivityChecksAtStartup = false;
+@@ -156,6 +157,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
+     @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return () -> useTriton; }
+     @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> tritonShareOnnxSession; }
+     @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> tritonOnnxPooling; }
++    @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> tritonOnnxModelCostFactor; }
+     @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return () -> metricsProxyHeapSizeInMib.orElse(0); }
+     @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return metricsProxyAdminNodeHeapSizeInMib; }
+     @Override public boolean ignoreConnectivityChecksAtStartup() { return ignoreConnectivityChecksAtStartup; }
+@@ -397,6 +399,11 @@ public TestProperties setTritonOnnxPooling(boolean value) {
+         return this;
      }
  
--    field a14 type tensor(x{}) {
-+    field a14 type tensor<float>(x{}) {
-       indexing: attribute
-       attribute {
-         fast-rank
++    public TestProperties setTritonOnnxModelCostFactor(double value) {
++        this.tritonOnnxModelCostFactor = value;
++        return this;
++    }
++
+     public TestProperties setIgnoreConnectivityChecksAtStartup(boolean value) {
+         this.ignoreConnectivityChecksAtStartup = value;
+         return this;
 ```
 
-**File**: `config-model/src/test/derived/attributes/index-info.cfg` (modified, +1/-1)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidator.java` (modified, +3/-3)
 ```diff
-@@ -178,7 +178,7 @@ indexinfo[].command[].command "type tensor(x{})"
- indexinfo[].command[].indexname "a14"
- indexinfo[].command[].command "attribute"
- indexinfo[].command[].indexname "a14"
--indexinfo[].command[].command "type tensor(x{})"
-+indexinfo[].command[].command "type tensor<float>(x{})"
- indexinfo[].command[].indexname "a7_arr"
- indexinfo[].command[].command "lowercase"
- indexinfo[].command[].indexname "a7_arr"
+@@ -27,11 +27,11 @@ public void validate(Context context) {
+                 context.deployState().getDeployLogger().log(Level.FINE, "Host resources unknown or percentage overridden with 'allocated-memory'");
+                 return;
+             }
+-            long jvmModelCost = appCluster.onnxModelCostCalculator().aggregatedModelCostInBytes();
+-            if (jvmModelCost > 0) {
++            long onnxModelCost = appCluster.estimatedOnnxModelCostInBytes();
++            if (onnxModelCost > 0) {
+                 double availableMemoryGb = mp.asAbsoluteGb().getAsDouble();
+                 int percentageOfTotal = mp.ofContainerTotal().getAsInt();
+-                double modelCostGb = jvmModelCost / (1024D * 1024 * 1024);
++                double modelCostGb = onnxModelCost / (1024D * 1024 * 1024);
+                 context.deployState().getDeployLogger().log(Level.FINE, () -> Text.format("JVM: %d%% (limit: %d%%), %.2fGB (limit: %.2fGB), ONNX: %.2fGB",
+                         percentageOfTotal, percentLimit, availableMemoryGb, gbLimit, modelCostGb));
+                 if (percentageOfTotal < percentLimit) {
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/schema/processing/PagedAttributeValidatorTestCase.java` (modified, +1/-1)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/RestartOnDeployForOnnxModelChangesValidator.java` (modified, +1/-1)
 ```diff
-@@ -87,7 +87,7 @@ void non_dense_fast_rank_tensor_attribute_does_not_support_paged_setting() throw
-     void searchable_labels_tensor_attribute_does_not_support_paged_setting() throws ParseException {
-         var sd = joinLines("schema test {",
-                 "  document test {",
--                "    field foo type tensor(x{}) {",
-+                "    field foo type tensor<float>(x{}) {",
-                 "      indexing: attribute",
-                 "      attribute {",
-                 "        fast-rank",
+@@ -131,7 +131,7 @@ private static boolean enoughMemoryToAvoidRestart(ApplicationContainerCluster cl
+     }
+ 
+     private static double onnxModelCostInGb(ApplicationContainerCluster clusterInCurrentModel) {
+-        return (double) clusterInCurrentModel.onnxModelCostCalculator().aggregatedModelCostInBytes() / 1024 / 1024 / 1024;
++        return (double) clusterInCurrentModel.estimatedOnnxModelCostInBytes() / 1024 / 1024 / 1024;
+     }
+ 
+ }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/schema/processing/SearchableLabelsValidatorTestCase.java` (modified, +1/-1)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ApplicationContainerCluster.java` (modified, +12/-1)
 ```diff
-@@ -14,7 +14,7 @@ public class SearchableLabelsValidatorTestCase {
-     private static String schema(String rankSetting) {
-         return joinLines("schema test {",
-                 "  document test {",
--                "    field foo type tensor(x{}) {",
-+                "    field foo type tensor<float>(x{}) {",
-                 "      indexing: attribute",
-                 "      attribute {",
-                 "        fast-rank",
+@@ -110,6 +110,7 @@ public final class ApplicationContainerCluster extends ContainerCluster<Applicat
+     private final int transport_connections_per_target;
+     private final boolean tritonShareOnnxSession;
+     private final boolean tritonOnnxPooling;
++    private final double tritonOnnxModelCostFactor;
+     private boolean usesTritonForOnnx = false;
+     private boolean usesTritonForLlamacpp = false;
+     private int maxDocumentOperationRequestSizeMib = new DocumentOperationExecutorConfig.Builder().build().maxDocumentOperationRequestSizeMib();
+@@ -163,6 +164,10 @@ public ApplicationContainerCluster(TreeConfigProducer<?> parent, String configSu
+                                        .withClusterType(ClusterSpec.Type.container)
+                                        .withClusterId(id())
+                                        .value();
++        tritonOnnxModelCostFactor = deployState.featureFlags().tritonOnnxModelCostFactorFlag()
++                                               .withClusterType(ClusterSpec.Type.container)
++                                               .withClusterId(id())
++                                               .value();
+         var heapSizeFromFlag = deployState.featureFlags().heapSizePercentage(Optional.of(getName()));
+         heapSizePercentageOfAvailableMemory = heapSizeFromFlag > 0
+                 ? Math.min(99, heapSizeFromFlag)
+@@ -270,7 +275,7 @@ public Optional<JvmMemoryPercentage> getMemoryPercentage() {
+             double totalMemoryGb = getContainers().stream().mapToDouble(c -> c.getHostResource().realResources().memoryGiB()).min().orElseThrow();
+             double totalMemoryMinusOverhead = Math.max(0, totalMemoryGb - Host.memoryOverheadGiB);
+             // Use configured inference memory if set, otherwise use automatic ONNX model cost estimation
+-            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(() -> onnxModelCostCalculator.aggregatedModelCostInBytes()) / (1024D * 1024 * 1024);
++            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(this::estimatedOnnxModelCostInBytes) / (1024D * 1024 * 1024);
+             double availableMemoryGb = Math.max(0, totalMemoryMinusOverhead - onnxModelCostGb);
+             int memoryPercentageOfAvailable = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryMinusOverhead);
+             int memoryPercentageOfTotal = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryGb);
+@@ -463,6 +468,12 @@ public List<ApplicationClusterEndpoint> endpoints() {
+ 
+     public OnnxModelCost.Calculator onnxModelCostCalculator() { return onnxModelCostCalculator; }
+ 
++    /** Returns the estimated memory cost of the ONNX models in this cluster, in bytes, scaled by a factor for models that run in Triton. */
++    public long estimatedOnnxModelCostInBytes() {
++        long cost = onnxModelCostCalculator.aggregatedModelCostInBytes();
++        return usesTritonForOnnx ? (long) (cost * tritonOnnxModelCostFactor) : cost;
++    }
++
+     /** Returns whether the deployment in given deploy state should have endpoints */
+     private static boolean configureEndpoints(DeployState deployState) {
+         // TODO(bjorncs|onurkaracali|morioramdenbourg, 2025-08-27) handle endpoints for K8s
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/schema/processing/TensorFieldTestCase.java` (modified, +22/-3)
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidatorTest.java` (modified, +39/-5)
 ```diff
-@@ -4,6 +4,7 @@
- import com.yahoo.schema.derived.TestableDeployLogger;
- import com.yahoo.schema.document.Attribute;
- import com.yahoo.schema.parser.ParseException;
-+import com.yahoo.tensor.TensorType;
+@@ -14,7 +14,11 @@
+ import com.yahoo.config.model.test.MockApplicationPackage;
+ import com.yahoo.config.provision.ApplicationId;
+ import com.yahoo.config.provision.ClusterSpec;
++import com.yahoo.config.provision.Environment;
+ import com.yahoo.config.provision.NodeResources;
++import com.yahoo.config.provision.RegionName;
++import com.yahoo.config.provision.SystemName;
++import com.yahoo.config.provision.Zone;
+ import com.yahoo.text.Text;
+ import com.yahoo.vespa.model.VespaModel;
  import org.junit.jupiter.api.Test;
- 
- import java.util.List;
-@@ -165,18 +166,18 @@ void tensors_with_at_least_one_mapped_dimension_can_be_fast_rank() throws ParseE
-     @Test
-     void tensors_with_exactly_one_mapped_dimension_can_have_searchable_labels() throws ParseException {
-         var attr = getAttributeFromSd(
--                "field t1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank \n attribute: searchable-labels }", "t1");
-+                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute: fast-rank \n attribute: searchable-labels }", "t1");
-         assertTrue(attr.isSearchableLabels());
-         assertTrue(getAttributeFromSd(
-                 "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }", "t1").isSearchableLabels());
-         assertFalse(getAttributeFromSd(
-                 "field t1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank }", "t1").isSearchableLabels());
-         // 'fast-search' gives the same backend storage and is also accepted
-         assertTrue(getAttributeFromSd(
--                "field t1 type tensor(x{}) { indexing: attribute \n attribute { fast-search \n searchable-labels } }", "t1").isSearchableLabels());
-+                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-search \n searchable-labels } }", "t1").isSearchableLabels());
-         // without 'fast-rank' the backend stores serialized tensors, with label postings
-         attr = getAttributeFromSd(
--                "field t1 type tensor(x{}) { indexing: attribute \n attribute: searchable-labels }", "t1");
-+                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute: searchable-labels }", "t1");
-         assertTrue(attr.isSearchableLabels());
-         assertFalse(attr.isFastRank());
-     }
-@@ -202,6 +203,24 @@ void multi_mapped_tensor_attribute_cannot_have_searchable_labels() throws ParseE
-         assertSearchableLabelsNotSupported("tensor(a{},b{})");
+@@ -58,6 +62,21 @@ void accepts_adequate_heap_size() throws IOException, SAXException {
+         assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
      }
  
 +    @Test
-+    void non_float_tensor_attribute_cannot_have_searchable_labels() throws ParseException {
-+        assertSearchableLabelsNotSupportedForCellType("tensor(x{})");
-+        assertSearchableLabelsNotSupportedForCellType("tensor<double>(x{})");
-+        assertSearchableLabelsNotSupportedForCellType("tensor<bfloat16>(x{})");
-+        assertSearchableLabelsNotSupportedForCellType("tensor<int8>(x{})");
++    void fails_on_too_low_jvm_percentage_with_triton_onnx_model_cost_factor() throws IOException, SAXException {
++        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.5);
++        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
++        ValidationTester.expect(new JvmHeapSizeValidator(), model, deployState,
++                                "Allocated percentage of memory of JVM in cluster 'container' is too low (7% < 15%). Estimated cost of ONNX models is 7.50GB");
 +    }
 +
-+    private void assertSearchableLabelsNotSupportedForCellType(String type) throws ParseException {
-+        try {
-+            createFromString(getSd("field f1 type " + type + " { indexing: attribute \n attribute { fast-rank \n searchable-labels } }"));
-+            fail("Expected exception for " + type);
-+        }
-+        catch (IllegalArgumentException e) {
-+            assertEquals("attribute 'f1' (" + TensorType.fromSpec(type) + ") does not support 'searchable-labels'. Only supported for tensor types with cell type 'float'", e.getMessage());
-+        }
++    @Test
++    void accepts_adequate_jvm_percentage_with_triton_onnx_model_cost_factor_of_one() throws IOException, SAXException {
++        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.0);
++        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
++        assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
 +    }
 +
-     private void assertSearchableLabelsNotSupported(String type) throws ParseException {
-         try {
-             createFromString(getSd("field f1 type " + type + " { indexing: attribute \n attribute { fast-rank \n searchable-labels } }"));
+     @Test
+     void accepts_services_with_explicit_jvm_size() throws IOException, SAXException {
+         String servicesXml =
+@@ -81,6 +100,20 @@ void accepts_services_with_explicit_jvm_size() throws IOException, SAXException
+     }
+ 
+     private static DeployState createDeployState(String servicesXml, double nodeGb, long modelCostBytes) {
++        return deployStateBuilder(servicesXml, nodeGb, modelCostBytes).build();
++    }
++
++    private static DeployState createDeployStateWithTriton(double nodeGb, long modelCostBytes, double tritonOnnxModelCostFactor) {
++        return deployStateBuilder(servicesXml(nodeGb), nodeGb, modelCostBytes)
++                .properties(new TestProperties().setHostedVespa(true)
++                                                .setUseTriton(true)
++                                                .setTritonOnnxModelCostFactor(tritonOnnxModelCostFactor))
++                .zone(new Zone(SystemName.Public, Environment.prod, RegionName.defaultName()))
++                .sidecarProvider((clusterId, minNodeResources, needTriton) -> List.of())
++                .build();
++    }
++
++    private static DeployState.Builder deployStateBuilder(String servicesXml, double nodeGb, long modelCostBytes) {
+         return new DeployState.Builder()
+                 .applicationPackage(
+                         new MockApplicationPackage.Builder()
+@@ -89,13 +122,15 @@ private static DeployState createDeployState(String servicesXml, double nodeGb,
+                 .modelHostProvisioner(new InMemoryProvisioner(5, new NodeResources(4, nodeGb, 125, 0.3), true))
+                 .endpoints(Set.of(new ContainerEndpoint("container", ApplicationClusterEndpoint.Scope.zone, List.of("c.example.com"))))
+                 .properties(new TestProperties().setHostedVespa(true))
+-                .onnxModelCost(new ModelCostDummy(modelCostBytes))
+-                .build();
++                .onnxModelCost(new ModelCostDummy(modelCostBytes));
+     }
+ 
+     private static DeployState createDeployState(double nodeGb, long modelCostBytes) {
+-        String servicesXml =
+-                Text.format("""
++        return createDeployState(servicesXml(nodeGb), nodeGb, modelCostBytes);
++    }
++
++    private static String servicesXml(double nodeGb) {
++        return Text.format("""
+                 <?xml version="1.0" encoding="utf-8" ?>
+                 <services version='1.0'>
+                     <container version='1.0'>
+@@ -108,7 +143,6 @@ private static DeployState createDeployState(double nodeGb, long modelCostBytes)
+                         </component>
+                     </container>
+                 </services>""", nodeGb);
+-        return createDeployState(servicesXml, nodeGb, modelCostBytes);
+     }
+ 
+     private static class ModelCostDummy implements OnnxModelCost, OnnxModelCost.Calculator {
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/search/AttributeChangeValidatorTest.java` (modified, +2/-2)
+**File**: `configserver/src/main/java/com/yahoo/vespa/config/server/deploy/ModelContextImpl.java` (modified, +1/-0)
 ```diff
-@@ -112,8 +112,8 @@ void changing_fast_rank_require_restart() {
- 
-     @Test
-     void changing_searchable_labels_require_restart() {
--        new Fixture("field f1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank }",
--                "field f1 type tensor(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }").
-+        new Fixture("field f1 type tensor<float>(x{}) { indexing: attribute \n attribute: fast-rank }",
-+                "field f1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }").
-                 assertValidation(newRestartAction(ClusterSpec.Id.from("test"),
-                 "Field 'f1' changed: add attribute 'searchable-labels'"));
-     }
+@@ -257,6 +257,7 @@ private <T, F extends Flag<T, F>, U extends UnboundFlag<T, F, U>> ModelContext.F
+         @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return flag(Flags.USE_TRITON); }
+         @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return flag(Flags.TRITON_SHARE_ONNX_SESSION); }
+         @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return flag(Flags.TRITON_ONNX_POOLING); }
++        @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return flag(Flags.TRITON_ONNX_MODEL_COST_FACTOR); }
+         @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return flag(Flags.METRICS_PROXY_HEAP_SIZE_IN_MIB); }
+         @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return toOptionalInt(flag(Flags.METRICS_PROXY_ADMIN_HEAP_SIZE_IN_MIB).value()); }
+         @Override public boolean ignoreConnectivityChecksAtStartup() { return flag(PermanentFlags.IGNORE_CONNECTIVITY_CHECKS_AT_STARTUP).value(); }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38779** (2026-12-05): Scale the estimated cost of ONNX models in Triton by a flag-controlled factor (@glebashnik)
 - **PR #38777** (2026-12-04): Drain pending spi operations before listing active buckets. (@toregge)
 - **PR #38775** (2026-12-04): Require cell type float for searchable-labels tensor attributes (@arnej27959)
 - **PR #38774** (2026-12-04): Add sparseTensorDotProduct query operator (@arnej27959)
 - **PR #38773** (2026-12-04): add flag for TLSv1.3 on hosted mTLS endpoints (@andreer)
 - **PR #38771** (2026-12-04): Rename tensor attribute setting 'label-postings' to 'searchable-labels' (@arnej27959)
-- **PR #38769** (2026-12-03): Bump pre-commit clang-format hook to v22.1.8 (@arnej27959)
 
 ---
 
@@ -1274,24 +1342,21 @@ written as tensor<float>(x{}) to use searchable-labels.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require cell type float for searchable-labels tensor attributes
+## X. Empirical Invariant Guard in abi-spec.json
 
 **RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/schema/document/Attribute.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f96acb5`: Require cell type float for searchable-labels tensor attributes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e7e7a5c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/schema/document/Attribute.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        if (tt.valueType() != TensorType.Value.FLOAT) {
-            throw new IllegalArgumentException(this + " does not support 'searchable-labels'. " +
-                                               "Only supported for tensor types with cell type 'float'");
-        }
+      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1301,7 +1366,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f96acb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e7e7a5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -16514,3 +16514,7 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `a9a472f9` | Multi-dimensional audit evidence | 2026-12-05T20:22:25.964Z |
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T20:32:26.539Z |
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `be63b87a` | Multi-dimensional audit evidence | 2026-12-05T20:32:34.730Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-05T20:42:36.562Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `2741e36b` | Multi-dimensional audit evidence | 2026-12-05T20:42:38.758Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `9e7e7a5c` | Multi-dimensional audit evidence | 2026-12-05T20:42:51.347Z |
+| `learn-dom-h-9ed8140f` | `project://restatedev-restate` | `2741e36b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-05T20:43:26.048Z |

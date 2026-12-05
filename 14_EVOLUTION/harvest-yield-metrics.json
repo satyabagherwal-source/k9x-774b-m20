@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:32:34.736Z",
-  "total_cycles_completed": 15598,
-  "total_learnings_persisted": 15598,
-  "total_rules_promoted": 13515,
+  "last_updated": "2026-12-05T20:42:51.353Z",
+  "total_cycles_completed": 15601,
+  "total_learnings_persisted": 15601,
+  "total_rules_promoted": 13517,
   "history": [
-    {
-      "timestamp": "2026-12-05T03:34:50.425Z",
-      "repository": "ai-sage/GigaAM-v4",
-      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:34:52.775Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:45:54.699Z",
-      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:46:03.290Z",
       "repository": "PeerDB-io/peerdb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T20:32:34.736Z",
       "repository": "iPlug2/iPlug2",
       "learningId": "learn-github-iplug2-iplug2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:42:36.568Z",
+      "repository": "deepseek-ai/DeepSeek-V3",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:42:38.765Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:42:51.353Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

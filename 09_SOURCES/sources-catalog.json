@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "b6b6645852443436329fbc530a937c17af9f4d9e7d5e36244c271f093ba15524",
-    "lastHarvestedAt": "2026-12-01T23:12:51.375Z",
+    "contentHash": "38ccb1fbb0deb4474255f38551dccf24b445ce3897b50193ca8ae21f428744a0",
+    "lastHarvestedAt": "2026-12-05T20:42:36.562Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "05025183",
+    "sourceVersion": "9e7e7a5c",
     "license": "Apache-2.0",
-    "contentHash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
-    "lastHarvestedAt": "2026-12-04T22:12:56.387Z",
+    "contentHash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
+    "lastHarvestedAt": "2026-12-05T20:42:51.347Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "62a7fe7c",
+    "sourceVersion": "2741e36b",
     "license": "NOASSERTION",
-    "contentHash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
-    "lastHarvestedAt": "2026-12-04T13:35:51.294Z",
+    "contentHash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
+    "lastHarvestedAt": "2026-12-05T20:42:38.758Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {

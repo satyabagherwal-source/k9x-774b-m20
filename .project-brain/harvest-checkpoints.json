@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:32:34.739Z",
+  "last_updated": "2026-12-05T20:42:51.356Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "b6b6645852443436329fbc530a937c17af9f4d9e7d5e36244c271f093ba15524",
-      "verified_at": "2026-12-01T23:12:51.386Z",
+      "content_hash": "38ccb1fbb0deb4474255f38551dccf24b445ce3897b50193ca8ae21f428744a0",
+      "verified_at": "2026-12-05T20:42:36.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:12:51.386Z"
+      "last_updated": "2026-12-05T20:42:36.571Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
-      "verified_at": "2026-12-04T22:12:56.399Z",
+      "content_hash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
+      "verified_at": "2026-12-05T20:42:51.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:12:56.399Z"
+      "last_updated": "2026-12-05T20:42:51.356Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
-      "verified_at": "2026-12-04T13:35:51.304Z",
+      "content_hash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
+      "verified_at": "2026-12-05T20:42:38.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:35:51.304Z"
+      "last_updated": "2026-12-05T20:42:38.767Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",

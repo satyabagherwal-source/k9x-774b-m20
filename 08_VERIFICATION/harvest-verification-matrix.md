@@ -16481,3 +16481,7 @@
 | `CYCLE-20261205-ZRFQ` | `2026-12-05T20:22:25.958Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12476` | Yes (`4f529d9d...`) |
 | `CYCLE-20261205-CMUD` | `2026-12-05T20:32:26.533Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`69a092e2...`) |
 | `CYCLE-20261205-CT5W` | `2026-12-05T20:32:34.724Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12477` | Yes (`8cde13c6...`) |
+| `CYCLE-20261205-PPJG` | `2026-12-05T20:42:36.556Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`38ccb1fb...`) |
+| `CYCLE-20261205-PR8H` | `2026-12-05T20:42:38.753Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12478` | Yes (`f85f12f0...`) |
+| `CYCLE-20261205-Q0Y5` | `2026-12-05T20:42:51.341Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`17777cbd...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T20:43:26.048Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9ED8140F` [Domain H] | Yes (`01d38556...`) |

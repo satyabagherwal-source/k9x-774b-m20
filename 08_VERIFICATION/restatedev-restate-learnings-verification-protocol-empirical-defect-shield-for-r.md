@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T13:36:05.705Z",
+  "timestamp": "2026-12-05T20:43:26.956Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-restatedev-restate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [restatedev-restate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T13:36:05.705Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T20:43:26.956Z`  
 > **Learning ID**: `LEARN-EVO-restatedev-restate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source**: github ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
-> **Source Version**: `62a7fe7c`  
+> **Source Version**: `2741e36b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T13:35:49.776Z  
+> **Timestamp**: 2026-12-05T20:42:37.259Z  
 > **Learning ID**: `learn-github-restatedev-restate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:35:49.771Z  
+> **Harvest Timestamp**: 2026-12-05T20:42:37.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4781 stars
+- **Stars / Engagement**: 4787 stars
 
 ---
 
@@ -1636,13 +1636,11 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6163** (2026-12-04): **`restatectl nodes remove` refusal prints a literal `{node_id}` placeholder**
-  *Symptoms*: ## Summary  `restatectl nodes remove` correctly refuses to remove a node that is still unsafe to disable (exit code 1), but the top-level error line carries an uninterpolated placeholder instead of the node id:  ``` Error: It is not safe to disable node {node_id}   ├─ log server cannot be disabled because it is in read-write state ```  The underlying cause below it is formatted correctly, which makes the missing interpolation easy to spot — and makes the refusal line the only place that should have named the node, naming nothing. The same literal appears for every refusal reason, for every node id, and with `--json`.  ## Environment  - `restatectl` 1.8.1 (`restatectl 1.8.1 (20efb1b aarch64-apple-darwin)`) - `restate-server` v1.8.1, commit `20efb1b` (release binary, single node,   default configuration, auto-provisioned) - Reproduced on macOS; this is CLI-side message construction, platform   independent - Upstream `main` still contains the same line (checked 2026-12-04), so this   is not specific to the 1.8.1 release  ## Reproduction  Start a node and read its id:  ```bash D=$(mktemp -d /tmp/restate-r10.XXXXXX) restate-server --no-logo --listen-mode tcp --base-dir "$D" >"$D/server.log" 2>&1 & SERVER=$!  until restatectl nodes list >"$D/nodes.txt" 2>/dev/null && grep -q 'N[0-9]' "$D/nodes.txt"; do   sleep 0.3 done ID=$(grep -oE 'N[0-9]+' "$D/nodes.txt" | head -1) ```  Remove it while it is still a read-write log server:  ```bash NO_COLOR=1 restatectl nodes remove --nodes "$ID"
+- **Issue #6177** (2026-12-04): **[Metadata] Decode metadata store values off the async worker**
+  *Symptoms*: ### Problem  Stability: `MetadataStoreClient::get` decodes the value inline on an async worker. For a large schema, such as 50 to 71 MB on a 3-node cluster, the decode takes more than a second. The worker's other tasks wait meanwhile, and the failure detector, which allows 1 s (10 ticks of 100 ms), declares healthy peers dead. #6173 stops idle checks from reading unchanged values. Reads that real changes cause remain, such as a node fetching a new schema version from the metadata store after a deployment registration, when its peers do not deliver it in time.  ### Change  On a multi-threaded runtime, `MetadataStoreClient::get` decodes in `block_in_place`, so the other tasks of that worker move to another thread meanwhile. On a current-thread runtime, and outside a runtime, the decode runs inline as before.  ### Not changed  - Metadata received from peers is still decoded where the network layer receives it. - `block_in_place` panics in a `LocalSet` on a multi-threaded runtime. Restate spawns local tasks only on its current-thread runtimes, where the decode stays inline. `spawn_blocking` would avoid this, at the cost of `Send + 'static` bounds on `get`.  ### Testing  - `cargo nextest run` for restate-core, restate-metadata-store, restate-metadata-providers, restate-metadata-server, restate-bifrost and restate-admin: 160 passed, with #6173 below. `cargo clippy --all-features --all-targets -D warnings` on the four metadata crates and `cargo fmt --check` are clean. - End to end, 
 
-- **Issue #6102** (2026-11-30): **V2 returns wrong LIMIT pages during index backfill**
-  *Symptoms*: ORDER BY created_at LIMIT 50 skips rows until backfill finishes (repro up to 1.15M rows). Pushed-down limit is applied to unsorted fallback batches before sorting. Opt-in feature.
-  **Post-Mortem & Fix Analysis**:
-  >  <!-- PULLFROG_DIVIDER_DO_NOT_REMOVE_PLZ --> <sup><a href="https://pullfrog.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pullfrog.com/logos/frog-squircle-18px.png"><img src="https://pullfrog.com/logos/frog-green-full-18px.png" width="9px" height="9px" style="vertical-align: middle; " alt="Pullfrog"></picture></a>&nbsp;&nbsp;｜ [Build this ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=build) ｜ [Make a plan ➔](https://pullfrog.com/trigger/restatedev/restate/6102?action=plan)</sup>
+- **Issue #6173** (2026-12-04): **[Metadata] Stop idle checks from fetching and decoding unchanged metadata**
+  *Symptoms*: ### Problem  Stability: on a 3-node cluster with a 50 to 71 MB schema, the failure detector declares healthy nodes dead up to 52 times an hour. Each false failover moves partition leaders back and forth and reseals logs.  When a node has heard of no metadata change for `metadata-update-interval` (10 s plus up to 30% jitter), its metadata update task fetches the item from the metadata store. For the schema, `MetadataStoreClient::get` fetches the whole value and decodes it inline on an async worker, even when the version has not changed. At 71 MB the slowest read took 1.56 s, longer than the failure detector's 1 s (10 ticks of 100 ms). The gaps between failovers seen by one node fall on multiples of about 12 s, the idle check's rhythm. On the same cluster, the slowest read was 0.08 s when the schema was 5.4 MB.  A local 3-node cluster built from main reproduces it: with 334 deployments of 131 KB and each node capped at 0.25 CPU, an idle schema read takes 1.2 s, and nodes stalled 107 and 111 times in two 10-minute runs. 193 of those 218 stalls came within 50 ms of a schema read completing. This change brought that to 0 (see Testing).  ### Change  **Idle checks read the version first** (`update_task.rs`). When the only reason to read is that the node has been idle, the task calls `get_version` and fetches the value only if the metadata store has a newer version. Every other reason (first start, a version observed from a peer) still fetches the value, and so does a failed `get_ver
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1659,723 +1657,464 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c277c7a` (2026-12-03)
-**Commit Message**: [Storage] Read a missing span context or trace id as no trace
+### Incident Patch 1: `dbfc3e36` (2026-12-04)
+**Commit Message**: [Memory] Grow a local pool by the deficit within its upper bound (#6172)
 
-Every stored span context carries its trace id as a protobuf `bytes`
-field, and writers fill it with all 16 bytes even when there is no
-trace. Untraced invocations, the usual case without tracing, so store
-20 bytes for nothing: the span context field, its 18-byte body, and the
-16 zero bytes in it. That's once in their status, once in each call or
-send command, and once in inbox, outbox and timer entries.
+* [Memory] Grow a local pool by the deficit within its upper bound
 
-Readers rejected a trace id of anything but exactly 16 bytes and a
-missing span context, so writers can't leave them out while a replica
-might run, or roll back to, a release that requires them. This change
-only relaxes the readers; writers keep storing both.
+LocalMemoryPool::try_reserve grows its capacity by the deficit only,
+but checked capacity + size against the upper bound. With capacity kept
+from earlier, released leases, it refused requests that
+check_out_of_memory deems feasible, and reserve then waited for a
+release that never comes when nothing is in flight. An invocation
+replay stopped forever at the first entry larger than the bound minus
+the capacity it already held.
 
-- `try_bytes_into_trace_id` accepts 16 bytes or none, reading none as
-  `TraceId::INVALID`, and names the length it got otherwise. Span
-  contexts, linked span relations and the lazy invocation status
-  reader all decode through it.
-- `span_context_or_empty` reads a missing span context as
-  `ServiceInvocationSpanContext::empty()` for invocation statuses,
-  service invocations, journal v2 call and send commands, and journal
-  v1 call results. The lazy status read
+* Address review: overflow-free bound check, mixed in-flight test, release note sections
 
-**File**: `crates/storage-api/proto/dev/restate/storage/v1/domain.proto` (modified, +8/-0)
+* Tighten comment on LocalMemoryPool::try_reserve bound check
+
+**File**: `crates/memory/src/local_pool.rs` (modified, +54/-3)
 ```diff
-@@ -390,7 +390,13 @@ message ServiceInvocationResponseSink {
-   }
- }
- 
-+// Since v1.8.2, readers take a missing field of this type as an empty span
-+// context. Writers still store every span context, even an empty one, and may
-+// leave it out only on partitions held to v1.8.2 or newer. See the TODO(v1.9)
-+// in protobuf_types.rs.
- message SpanContext {
-+  // 16 bytes, or none for no trace since v1.8.2. Writers still store no trace
-+  // as 16 zero bytes, under the same rule as a missing span context.
-   bytes trace_id = 1;
-   uint64 span_id = 2;
-   uint32 trace_flags = 3;
-@@ -399,12 +405,14 @@ message SpanContext {
-   optional SpanRelation span_relation = 6;
- }
- 
-+// Reads only the trace id of a stored SpanContext.
- message SpanContextLite { bytes trace_id = 1; }
- 
- message SpanRelation {
-   message Parent { uint64 span_id = 1; }
- 
-   message Linked {
-+    // Same encoding as SpanContext.trace_id.
-     bytes trace_id = 1;
-     uint64 span_id = 2;
-   }
-```
-
-**File**: `crates/storage-api/src/protobuf_types.rs` (modified, +320/-44)
-```diff
-@@ -486,14 +486,14 @@ pub mod v1 {
-                             PreFlightInvocationArgument::Input(PreFlightInvocationInput {
-                                 argument,
-                                 headers,
--                                span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                span_context: span_context_or_empty(span_context)?,
-                             })
-                         } else {
-                             PreFlightInvocationArgument::Journal(PreFlightInvocationJournal {
-                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
-                                     length: journal_length,
-                                     commands,
--                                    span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                    span_context: span_context_or_empty(span_context)?,
-                                 },
-                                 pinned_deployment: derive_pinned_deployment(
-                                     deployment_id,
-@@ -536,14 +536,14 @@ pub mod v1 {
-                             PreFlightInvocationArgument::Input(PreFlightInvocationInput {
-                                 argument,
-                                 headers,
--                                span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                span_context: span_context_or_empty(span_context)?,
-                             })
-                         } else {
-                             PreFlightInvocationArgument::Journal(PreFlightInvocationJournal {
-                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
-                                     length: journal_length,
-                                     commands,
--                                    span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                    span_context: span_context_or_empty(span_context)?,
-                                 },
-                                 pinned_deployment: derive_pinned_deployment(
-                                     deployment_id,
-@@ -592,7 +592,7 @@ pub mod v1 {
-                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
-                                     length: journal_length,
-                                     commands,
--                                    span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                    span_context: span_context_or_empty(span_context)?,
-                                 },
-                                 pinned_deployment: derive_pinned_deployment(
-                                     deployment_id,
-@@ -636,8 +636,7 @@ pub mod v1 {
-                                             crate::invocation_status_table::JournalMetadata {
-                                                 length: journal_length,
-                                                 commands,
--                                                span_context: expect_or_fail!(span_context)?
--                                                    .try_into()?,
-+                                                span_context: span_context_or_empty(span_context)?,
-                                             },
-                                         pinned_deployment: derive_pinned_deployment(
-                                             deployment_id,
-@@ -673,7 +672,7 @@ pub mod v1 {
-                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
-                                     length: journal_length,
-                                     commands,
--                                    span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                    span_context: span_context_or_empty(span_context)?,
-                                 },
-                                 pinned_deployment: derive_pinned_deployment(
-                                     deployment_id,
-@@ -717,7 +716,7 @@ pub mod v1 {
-                                 journal_metadata: crate::invocation_status_table::JournalMetadata {
-                                     length: journal_length,
-                                     commands,
--                                    span_context: expect_or_fail!(span_context)?.try_into()?,
-+                                    span_context: span_context_or_empty(span_context)?,
-                                 },
-                                 pinned_deployment: derive_pinned_deployment(
-                                     deployment_id,
-@@ -1734,11 +1733,7 @@ pub mod v1 {
-                         .ok_or_else(|| ConversionError::missing_field("invocation_target"))?,
-                 )?;
- 
--                let span_context =
--                    restate_types::invocation::ServiceInvocationSpanContext::try_from(
--               
-```
-
----
-
-### Incident Patch 2: `3f94a815` (2026-12-03)
-**Commit Message**: [QueryEngineV2] Serve a plain ORDER BY on never-NULL key columns in key order
-
-A key-ordered read returns its rows in key order, NULLs first, and declared
-only that order. A plain `ORDER BY` puts NULLs last. The schema shows key
-columns such as `partition_key` as nullable, so DataFusion didn't treat the
-two orders as the same, and this query sorted every invocation:
-
-```sql
-SELECT partition_key, id FROM sys_invocation_status
-ORDER BY partition_key LIMIT 10
-```
-
-With `ORDER BY partition_key NULLS FIRST`, it read 10 rows per partition.
-`partition_key` isn't the only affected column: the same happened to any key
-order that starts with never-NULL columns, such as `service_name` in the
-statistics tables.
-
-## Changes
-- An order term records whether its column is never NULL, that is, whether
-  the column's native type isn't an `Option`. Index orders already work this
-  way. The flag travels to workers with the order. Orders from an older
-  coordinator don't carry it, and those reads behave as before.
-- A key-ordered read also declares each order with NULLs last on its
-  never-NULL columns. The copy stops before the order's first function of
-  the ID: SQL can't name those functions, and th
-
-**File**: `crates/distributed-datafusion/src/access.rs` (modified, +1/-1)
-```diff
-@@ -497,7 +497,7 @@ fn rebuilt<V: ViewBinding, R: ViewReader<V>>() -> Vec<PrimaryColumnOf<V>> {
- 
- /// Whether `column` can hold NULL: its native type takes a NULL literal, which
- /// only an `Option` does ([`SelectionValue`]).
--fn takes_null<S: SelectionSchema>(column: S::Column) -> bool {
-+pub(crate) fn takes_null<S: SelectionSchema>(column: S::Column) -> bool {
-     struct Null;
-     impl ValuePredicateBuilder for Null {
-         fn build<V: SelectionValue>(self) -> Option<ValuePredicate<V>> {
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/partition_read_tests.rs` (modified, +8/-3)
-```diff
-@@ -1074,13 +1074,18 @@ async fn lanes_merge_their_partitions_and_bound_each_read() {
-             .unwrap_or(value.len());
-         value[..digits].parse().unwrap()
-     };
--    // Key order is `partition_key` with NULLs first, as key-ordered reads declare
--    // it.
-+    // `partition_key` is never NULL, so key order holds wherever a query puts
-+    // NULLs.
-     for (sql, source) in [
-         (
-             "SELECT id FROM sys_invocation_status ORDER BY created_at DESC LIMIT 3",
-             "IndexScanExec",
-         ),
-+        (
-+            "SELECT partition_key, id FROM sys_invocation_status \
-+             ORDER BY partition_key LIMIT 3",
-+            "TableScanExec",
-+        ),
-         (
-             "SELECT partition_key, id FROM sys_invocation_status \
-              ORDER BY partition_key NULLS FIRST LIMIT 3",
-@@ -1122,7 +1127,7 @@ async fn lanes_merge_their_partitions_and_bound_each_read() {
-     // Every row, merged in key order, and the newest of an index page past an
-     // OFFSET.
-     for sql in [
--        "SELECT partition_key, id FROM sys_invocation_status ORDER BY partition_key NULLS FIRST",
-+        "SELECT partition_key, id FROM sys_invocation_status ORDER BY partition_key",
-         "SELECT id FROM sys_invocation_status ORDER BY created_at DESC LIMIT 4 OFFSET 7",
-         "SELECT COUNT(*) FROM sys_invocation_status",
-     ] {
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/partition_reads.rs` (modified, +16/-4)
-```diff
-@@ -120,7 +120,10 @@ impl PartitionReadExec {
- 
-     /// The orders of each lane's rows: the template's own. A lane of one storage
-     /// partition keeps all of them; a lane of several merges its partitions by the
--    /// first, the only one that then holds, as DataFusion's own merge does.
-+    /// first, which then holds, as DataFusion's own merge does. So do the orders
-+    /// that differ from it, or from its start, only in where NULLs go: a template
-+    /// declares those only on columns that are never NULL, as a key-ordered read
-+    /// does, so they're the same order of rows.
-     fn lane_orderings(
-         input: &Arc<dyn ExecutionPlan>,
-         lanes: usize,
-@@ -130,9 +133,18 @@ impl PartitionReadExec {
-         if properties.output_partitioning().partition_count() != 1 {
-             return Vec::new();
-         }
--        let orderings = properties.equivalence_properties().oeq_class().iter();
--        let kept = if lanes == partitions { usize::MAX } else { 1 };
--        orderings.take(kept).cloned().collect()
-+        let orderings = properties.equivalence_properties().oeq_class();
-+        let Some(first) = orderings.first().filter(|_| lanes != partitions) else {
-+            return orderings.iter().cloned().collect();
-+        };
-+        let same_rows = |ordering: &&LexOrdering| {
-+            ordering.len() <= first.len()
-+                && ordering.iter().zip(first.iter()).all(|(sort, merged)| {
-+                    sort.expr.eq(&merged.expr)
-+                        && sort.options.descending == merged.options.descending
-+                })
-+        };
-+        orderings.iter().filter(same_rows).cloned().collect()
+@@ -31,7 +31,6 @@
+ use std::fmt;
+ use std::future::Future;
+ use std::num::NonZeroUsize;
+-use std::ops::Add;
+ use std::pin::Pin;
+ use std::sync::Arc;
+ use std::sync::atomic::{AtomicUsize, Ordering};
+@@ -218,8 +217,11 @@ impl LocalMemoryPool {
+         if available < size {
+             // Need additional memory from the global pool.
+             let deficit = size - available;
+-            let capacity = self.local_capacity.size();
+-            if capacity.add(ByteCount::from(size)) > self.upper_bound {
++            let capacity = self.local_capacity.size().as_usize();
++            // Check `deficit`, not `size`: `available` is already part of `capacity`, and this
++            // bound must match `check_out_of_memory` so `reserve` never waits with nothing in
++            // flight.
++            if deficit > self.upper_bound.as_usize().saturating_sub(capacity) {
+                 return None;
+             }
+             if !self.local_capacity.try_grow(deficit) {
+@@ -670,6 +672,55 @@ mod tests {
+         drop(lease2);
      }
  
-     fn properties(
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/source.rs` (modified, +43/-16)
-```diff
-@@ -244,6 +244,7 @@ impl SourceDescriptor {
-             let terms = self.ordering.iter().map(|column| SourceTerm {
-                 column: column.clone(),
-                 function: None,
-+                never_null: false,
-             });
-             return SourceOrders(vec![SourceOrder {
-                 terms: terms.collect(),
-@@ -1229,6 +1230,12 @@ fn filtered(
- /// emits it, for a JOIN that merges on it, and otherwise on the function of the ID
- /// where the read projects the ID. Never both: an order that ties neither, such as
- /// the key field's then the function's, would make a merge evaluate the function.
-+///
-+/// Keys sort NULL first. Where an order starts with columns that are never NULL,
-+/// it's also declared with NULLs last on them, right after itself: the same rows
-+/// in the same order, as a plain `ORDER BY partition_key`, which puts NULLs last,
-+/// spells it. That copy ends before the order's first function, which SQL can't
-+/// name; a JOIN, which merges on it, asks for NULLs first.
- fn key_orderings(orders: &SourceOrders, schema: &Schema) -> Vec<Vec<PhysicalSortExpr>> {
-     let ordering = |order: &SourceOrder, key_fields: bool| -> Vec<PhysicalSortExpr> {
-         order
-@@ -1250,22 +1257,42 @@ fn key_orderings(orders: &SourceOrders, schema: &Schema) -> Vec<Vec<PhysicalSort
-             })
-             .collect()
-     };
--    orders
--        .0
--        .iter()
--        .map(|order| {
--            let key_fields = order.terms.iter().any(|term| {
--                term.function
--                    .as_deref()
--                    .and_then(OrderFunction::from_name)
--                    .is_some_and(|function| {
--                        schema.index_of(&function.key_field(&term.column)).is_ok()
--                    })
--            });
--            ordering(order, key_fields)
--        })
--        .filter(|ordering| !ordering.is_empty())
--        .collect()
-+    let nulls_last = |order: &SourceOrder, ordering: &[PhysicalSortExpr]| {
-+        let columns = order
-+            .terms
-+            .iter()
-+            .take_while(|term| term.function.is_none());
-+        let copy: Vec<_> = columns
-+            .zip(ordering)
-+            .map(|(term, sort)| PhysicalSortExpr {
-+                expr: Arc::clone(&sort.expr),
-+                options: SortOptions {
-+                    nulls_first: !term.never_null,
-+                    ..sort.options
-+                },
-+            })
-+            .collect();
-+        copy.iter()
-+            .any(|sort| !sort.options.nulls_first)
-+            .then_some(copy)
-+    };
-+    let mut orderings = Vec::new();
-+    for order in &orders.0 {
-+        let key_fields = order.terms.iter().any(|term| {
-+            term.function
-+                .as_deref()
-+                .and_then(OrderFunction::from_name)
-+                .is_some_and(|function| schema.index_of(&function.key_field(&term.column)).is_ok())
-+        });
-+        let ordering = ordering(order, key_fields);
-+        if ordering.is_empty() {
-+            continue;
-+        }
-+        let copy = nulls_last(order, &ordering);
-+        orderings.push(ordering);
-+        orderings.extend(copy);
++    /// Capacity kept from an earlier, already released lease counts toward a larger request:
++    /// only the deficit is grown, so only the deficit counts against the upper bound.
++    #[tokio::test]
++    async fn reserve_grows_from_retained_capacity_up_to_upper_bound() {
++        let global = pool(10000);
++        let mut budget =
++            LocalMemoryPool::new(global.clone(), global.empty_lease(), bc(0), nzb(200));
++
++        drop(budget.try_reserve(150).unwrap());
++        assert_eq!(budget.local_capacity(), 150);
++        assert_eq!(budget.in_flight(), 0);
++
++        let lease = budget
++            .try_reserve(180)
++            .expect("150 retained + 30 grown fits under 200");
++        assert_eq!(budget.local_capacity(), 180);
++        drop(lease);
++
++        assert!(budget.try_reserve(201).is_none());
++
++        // Nothing is in flight, so a refused but feasible reserve would wait forever.
++        let lease = tokio::time::timeout(std::time::Duration::from_secs(1), budget.reserve(200, 0))
++            .await
++            .expect("reserve must not wait when no lease is in flight")
++            .unwrap();
++        assert_eq!(budget.local_capacity(), 200);
++        drop(lease);
++        drop(budget);
++
++        // Part of the retained capacity in flight, part free.
++        let mut budget =
++            LocalMemoryPool::new(global.clone(), global.empty_lease(), bc(0), nzb(200));
++        drop(budget.try_reserve(150).unwrap());
++        let held = budget.try_reserve(50).unwrap();
++        assert_eq!(budget.available(), 100);
++
++        assert!(budget.try_reserve(151).is_none());
++        let lease = budget
++            .try_reserve(150)
++            .expect("50 in flight + 100 free + 50 grown fits under 200");
++        assert_eq!(budget.local_capacity(), 200);
++        assert_eq!(budget.in_flight(), 200);
++
++        drop(lease);
++        drop(held);
++        drop(budget);
++        assert_eq!(global.used().as_usize(), 0);
 +    }
-+    orderings
- }
- 
- /// Sorts the `rows` that match `predicate` with the query's memory pool. The
++
+     #[test]
+     fn initial_local_capacity() {
+         let global = pool(1000);
 ```
 
-**File**: `crates/distributed-datafusion/src/distributed/source_tests.rs` (modified, +39/-12)
+**File**: `release-notes/unreleased/invoker-replay-large-entry.md` (added, +23/-0)
 ```diff
-@@ -640,8 +640,9 @@ async fn compact_partition_templates_preserve_keys_statistics_and_codec() {
- 
- /// Every lane keeps its template's order: a lane of one storage partition keeps
- /// all of its orders, a lane that merges several keeps the first, which it
--/// merges by. The order is the template's actual output order: remapped through
--/// a projection, gone with the ordered column. Rewrites recompute it.
-+/// merges by, and its copy with NULLs last on a column that is never NULL. The
-+/// order is the template's actual output order: remapped through a projection,
-+/// gone with the ordered column. Rewrites recompute it.
- #[test]
- fn partition_reads_keep_template_order_in_every_lane() {
-     use datafusion::arrow::datatypes::{DataType, Field};
-@@ -695,16 +696,18 @@ fn partition_reads_keep_template_order_in_every_lane() {
-         }),
-         Vec::new(),
-     );
--    // A key-ordered scan that delivers two orders.
--    let order = |column: &str| SourceOrder {
-+    // A key-ordered scan that delivers two orders, the first on a column that is
-+    // never NULL.
-+    let order = |column: &str, never_null| SourceOrder {
-         terms: vec![SourceTerm {
-             column: column.into(),
-             function: None,
-+            never_null,
-         }],
-     };
-     let keys = source(
-         SourceWork::TableScan(reads()),
--        vec![order("id"), order("created_at")],
-+        vec![order("id", true), order("created_at", false)],
-     );
-     let column = |name: &str, index| ProjectionExpr::new(Arc::new(Column::new(name, index)), name);
-     let swapped: Arc<dyn ExecutionPlan> = Arc::new(
-@@ -722,8 +725,13 @@ fn partition_reads_keep_template_order_in_every_lane() {
-         (&index, 2, 2, vec![newest]),
-         (&swapped, 4, 3, vec!["created_at@0 DESC NULLS LAST"]),
-         (&without, 3, 3, vec![]),
--        (&keys, 3, 3, vec!["id@0 ASC", "created_at@1 ASC"]),
--        (&keys, 2, 2, vec!["id@0 ASC"]),
-+        (
-+            &keys,
-+            3,
-+            3,
-+            vec!["id@0 ASC", "id@0 ASC NULLS LAST", "created_at@1 ASC"],
-+        ),
-+        (&keys, 2, 2, vec!["id@0 ASC", "id@0 ASC NULLS LAST"]),
-     ] {
-         let reads: Arc<dyn ExecutionPlan> = Arc::new(
-             PartitionReadExec::new(vec![Arc::clone(template)], parallelism, None).unwrap(),
-@@ -1147,6 +1155,9 @@ async fn partition_reads_filter_before_emitting_only_without_a_fetch() {
- /// A key-ordered read declares each order of its source up to the first term it
- /// doesn't project or whose function it doesn't know, an order of several terms
- /// as one ordering; workers that predate orders get the first of plain columns.
-+/// An order that starts with columns that are never NULL is also declared with
-+/// NULLs last on them, up to its first function; one on a column that can be
-+/// NULL isn't.
- #[test]
- fn key_ordered_reads_declare_their_orders() {
-     use datafusion::arrow::datatypes::{DataType, Field};
-@@ -1156,6 +1167,7 @@ fn key_ordered_reads_declare_their_orders() {
-     let term = |column: &str, function: Option<&str>| SourceTerm {
-         column: column.into(),
-         function: function.map(Into::into),
-+        never_null: column != "name",
-     };
-     let orders = SourceOrders(vec![
-         SourceOrder {
-@@ -1167,6 +1179,9 @@ fn key_ordered_reads_declare_their_orders() {
-         SourceOrder {
-             terms: vec![term("id", Some("unknown")), term("index", None)],
-         },
-+        SourceOrder {
-+            terms: vec![term("name", None)],
-+        },
-     ]);
-     let field = |name: &str| match name {
-         "partition_key" => Field::new(name, DataType::UInt64, false),
-@@ -1177,21 +1192,33 @@ fn key_ordered_reads_declare_their_orders() {
-         (
-             &["partition_key", "id", "index"][..],
-             vec![
--                vec!["partition_key@0"],
--                vec!["invocation_id(id@1)", "index@2"],
-+                vec!["partition_key@0 ASC"],
-+                vec!["partition_key@0 ASC NULLS LAST"],
-+                vec!["invocation_id(id@1) ASC", "index@2 ASC"],
-             ],
-         ),
-         (
-             &["id", "partition_key"],
--            vec![vec!["partition_key@1"], vec!["invocation_id(id@0)"]],
-+            vec![
-+                vec!["partition_key@1 ASC"],
-+                vec!["partition_key@1 ASC NULLS LAST"],
-+                vec!["invocation_id(id@0) ASC"],
-+            ],
-+        ),
-+        (
-+            &["name", "partition_key"],
-+            vec![
-+                vec!["partition_key@1 ASC"],
-+                vec!["partition_key@1 ASC NULLS LAST"],
-+                vec!["name@0 ASC"],
-+            ],
-         ),
--        (&["index", "partition_key"], vec![vec!["partition_key@1"]]),
-         (&["index"], vec![]),
-     ] {
-         let schema = Schema::new(columns.iter().map(|name| field(name)).collect::<Vec<_>>());
-         let orderings: Vec<Vec<String>> = key_orderings(&orders, &schema)
-             .iter()
--            .map(|ordering| ordering.iter
-```
-
-**File**: `crates/distributed-datafusion/src/source_registry.rs` (modified, +8/-1)
-```diff
-@@ -30,7 +30,7 @@ use restate_util_string::ReString;
- use restate_worker_api::ProcessorsManagerHandle;
- 
- use crate::QuerySource;
--use crate::access::{DeclaredIndex, PinnedKeys, SelectPrimary};
-+use crate::access::{DeclaredIndex, PinnedKeys, SelectPrimary, takes_null};
- use crate::placement::PartitionPlacement;
- use crate::sharding::PartitionSource;
- use crate::table_providers::{Scan, ScanPartition};
-@@ -414,6 +414,10 @@ pub(crate) struct SourceTerm {
-     pub(crate) column: String,
-     #[bilrost(2)]
-     pub(crate) function: Option<String>,
-+    /// Whether a column term's column is never NULL, so that the order holds
-+    /// wherever a query puts NULLs.
-+    #[bilrost(3)]
-+    pub(crate) never_null: bool,
- }
- 
- /// `T::ORDERS` on `T`'s SQL columns. A column term must name one of them, and a
-@@ -438,6 +442,8 @@ fn orders<T: PartitionSource>() -> SourceOrders {
-             SourceTerm {
-                 column: column.to_owned(),
-                 function: None,
-+                never_null: T::Schema::column_from_sql(column)
-+                    .is_some_and(|column| !takes_null::<T::Schema>(column)),
-             }
-         }
-         OrderTerm::Function(function) => {
-@@ -453,6 +459,7 @@ fn orders<T: PartitionSource>() -> SourceOrders {
-             SourceTerm {
-                 column: name.to_owned(),
-                 function: Some(function.name().to_owned()),
-+                never_null: false,
-             }
-         }
-     };
+@@ -0,0 +1,23 @@
++# Retrying an invocation with large journal entries no longer hangs
++
++## Bug Fix
++
++### What Changed
++
++An attempt that replays a journal with several large entries no longer stops partway through.
++
++### Why This Matters
++
++Such an attempt could stop sending the journal to the deployment and wait forever, without an error
++and without its inactivity or abort timeout firing. It happened when an entry was larger than the
++memory left in the invocation's budget after earlier large entries, even though the entry was within
++`worker.invoker.per-invocation-memory-limit`. The invocation stayed `running`, and every new
++attempt, including after a leader change, stopped at the same entry.
++
++### Impact on Users
++
++Invocations stuck this way recover on their next attempt after upgrading.
++
++### Migration Guidance
++
++None.
 ```
 
 ---
 
-### Incident Patch 3: `37929c78` (2026-12-03)
-**Commit Message**: [Worker] Turn byte offsets on once a partition requires v1.8.2 anyway
+### Incident Patch 2: `368dfeca` (2026-12-04)
+**Commit Message**: [Types] Add an order-preserving fixed-width base62 codec
 
-Byte offsets require v1.8.2, and they only change what replicas record
-from then on: tracking starts at the barrier that enables it, with no
-migration. Once a barrier holds every replica of a partition to v1.8.2,
-enabling them costs no further rollback, so they should ride along on it
-like `vq_lifecycle_refined` and preflight termination retention, instead
-of waiting for v1.9.0 or `experimental-enable-byte-offsets`.
+Adds an ordered chunk codec to `base62_util` for the upcoming compact, sortable `BlobId` text.
 
-- `PartitionFeatureChange::rides_along` is now true for
-  `EnableByteOffsets`. Byte offsets ship in v1.8.2, the release their
-  minimum version names.
-- A partition whose elected leader has indexes enabled, or that enables
-  another v1.8.2 feature such as the invocation status output blob, now
-  turns byte offsets on in the same barrier. The option and v1.9.0 still
-  turn them on as before.
-- Config docs and release notes say so.
+`encode_ordered_base62` reads a chunk of 1 to 16 bytes as a big-endian integer and writes it in the standard `0-9A-Za-z` alphabet, left-padded with `0` to a fixed width; `decode_ordered_base62` reverses it. For chunks of one size, byte order equals ASCII text order, so keys built from several chunks sort the same as bytes and as text.
 
-Tests:
-- `changes_ride_along_once_replicas_are_held_to_their_version`: byte
-  offsets ride along with another queued v1.8.2 change, an earlier one,
-  or a barrier at v1.8.2, and not when they are enabled or queued
-  already, nor twice.
-- `features_ride_along_with_existing_
+- `ordered_base62_len` is the exact width (the smallest `w` with `62^w >= 256^bytes`). The legacy `ceil(bits / 6)` is too small for some sizes, such as 12 bytes.
+- Decoding accepts only the encoder's output: it rejects wrong lengths, bytes outside the alphabet, and values that do not fit in `N` bytes.
+- Unsupported chunk sizes fail to compile, and neither direction allocates.
+- The legacy ID helpers and their output are unchanged. `base62_util` is now public, so the `id_encoding` benchmarks measure the production codec against upstream `base62` and the legacy helpers.
 
-**File**: `crates/types/src/config/common.rs` (modified, +3/-2)
+Per 5- to 14-byte chunk, encoding takes 4.3–8.4 ns and decoding 3.5–9.1 ns (Criterion, pinned cores).
+
+**File**: `crates/types/benches/id_encoding.rs` (modified, +238/-2)
 ```diff
-@@ -1211,8 +1211,9 @@ experimental! {
-     ///
-     /// When enabled, partitions track how far they have applied their log and written their
-     /// partition store in bytes, next to their applied LSN. A partition turns them on when it
--    /// next elects a leader with this option enabled. Leaders running v1.9.0 or newer turn them
--    /// on regardless of this option, once every worker node in the cluster runs v1.9.0 or newer.
-+    /// next elects a leader with this option enabled. Any leader turns them on regardless of this
-+    /// option once the partition requires v1.8.2 anyway, for example for indexes, and leaders
-+    /// running v1.9.0 or newer once every worker node in the cluster runs v1.9.0 or newer.
-     ///
-     /// Only enable once all nodes run v1.8.2 or newer. Once a partition has enabled it, it stays
-     /// enabled even if this option is removed.
-```
-
-**File**: `crates/types/src/partitions/features.rs` (modified, +1/-1)
-```diff
-@@ -158,6 +158,7 @@ impl PartitionFeatureChange {
-     pub fn rides_along(self) -> bool {
-         match self {
-             Self::EnablePreflightInvocationTerminationRetention
-+            | Self::EnableByteOffsets
-             | Self::EnableVqLifecycleRefined => true,
-             // These still need their own enablement decision.
-             Self::EnableJournalV2
-@@ -166,7 +167,6 @@ impl PartitionFeatureChange {
-             | Self::EnableVqueuesSkipCompleted
-             | Self::EnableInconsistentStateMutationCleanup
-             | Self::EnablePreflightSignalRecording
--            | Self::EnableByteOffsets
-             | Self::EnableInvocationStatusOutputBlob
-             | Self::RetireJournalV1 => false,
-         }
-```
-
-**File**: `crates/worker-api/src/processor/features.rs` (modified, +27/-1)
-```diff
-@@ -292,16 +292,30 @@ mod tests {
-         ] {
-             assert_eq!(riding, [EnablePreflightInvocationTerminationRetention]);
-         }
--        // An earlier barrier, this barrier's changes, or this barrier's own version.
-+        // An earlier barrier, this barrier's changes, or this barrier's own version. Byte offsets
-+        // ride along too, unless they are enabled or queued already.
-         for riding in [
-             with_byte_offsets.riding_along(&[], None),
-             defaults.riding_along(&[EnableByteOffsets], None),
-+        ] {
-+            assert_eq!(
-+                riding,
-+                [
-+                    EnablePreflightInvocationTerminationRetention,
-+                    EnableVqLifecycleRefined
-+                ]
-+            );
+@@ -9,9 +9,18 @@
+ // by the Apache License, Version 2.0.
+ 
+ use std::fmt::Write;
++use std::hint::black_box;
+ 
+-use criterion::{Criterion, criterion_group, criterion_main};
++use criterion::measurement::WallTime;
++use criterion::{BenchmarkGroup, BenchmarkId, Criterion, criterion_group, criterion_main};
++use rand::rngs::SmallRng;
++use rand::{RngExt, SeedableRng};
+ 
++use restate_types::base62_util::{
++    base62_encode_fixed_width_u64, base62_encode_fixed_width_u128, decode_ordered_base62,
++    encode_ordered_base62, ordered_base62_len,
++};
++use restate_types::errors::IdDecodeError;
+ use restate_types::identifiers::AwakeableIdentifier;
+ use restate_types::identifiers::InvocationId;
+ use restate_types::identifiers::ResourceId;
+@@ -49,10 +58,237 @@ pub fn id_encoding(c: &mut Criterion) {
+     });
+ }
+ 
++/// Inputs per corpus. A power of two, so `% CORPUS_LEN` on the cursor compiles to a mask.
++const CORPUS_LEN: usize = 1024;
++
++/// A deterministic corpus of `N`-byte chunks, built outside the timed loops.
++///
++/// Boundary values first (zero, the maximum, around 62^k, 10·62^k and 36·62^k), then seeded random
++/// chunks. One in four random chunks has leading zero bytes, so digit counts vary.
++struct Corpus<const N: usize> {
++    chunks: Vec<[u8; N]>,
++    /// The chunks as big-endian integers, for the upstream and legacy encoders.
++    values: Vec<u128>,
++    /// The chunks' ordered text, `ordered_base62_len(N)` bytes each, back to back.
++    texts: Vec<u8>,
++}
++
++impl<const N: usize> Corpus<N> {
++    const WIDTH: usize = ordered_base62_len(N);
++
++    fn new() -> Self {
++        let max = u128::MAX >> (128 - 8 * N);
++        let mut values = vec![0, max];
++        let mut power = Some(1u128);
++        while let Some(p) = power.filter(|p| *p <= max) {
++            for step in [1, 10, 36] {
++                if let Some(v) = p.checked_mul(step) {
++                    values.extend([v - 1, v, v.saturating_add(1)]);
++                }
++            }
++            power = p.checked_mul(62);
 +        }
-+        for riding in [
-+            features(&[EnableVqueues, EnableInvocationStatusOutputBlob]).riding_along(&[], None),
-+            defaults.riding_along(&[EnableInvocationStatusOutputBlob], None),
-             defaults.riding_along(&[], Some(&RESTATE_VERSION_1_8_2)),
-         ] {
-             assert_eq!(
-                 riding,
-                 [
-                     EnablePreflightInvocationTerminationRetention,
-+                    EnableByteOffsets,
-                     EnableVqLifecycleRefined
-                 ]
-             );
-@@ -318,6 +332,18 @@ mod tests {
-                 )
-                 .is_empty()
-         );
-+        assert!(
-+            defaults
-+                .riding_along(
-+                    &[
-+                        EnablePreflightInvocationTerminationRetention,
-+                        EnableByteOffsets,
-+                        EnableVqLifecycleRefined
-+                    ],
-+                    None
-+                )
-+                .is_empty()
-+        );
-         let enabled = features(&[
-             EnableByteOffsets,
-             EnablePreflightInvocationTerminationRetention,
-```
-
-**File**: `crates/worker/src/partition/leadership/mod.rs` (modified, +14/-4)
-```diff
-@@ -1342,6 +1342,7 @@ mod tests {
- 
-     /// Both an earlier partition feature and the index registry's local version floor cause
-     /// the next leader to propose the riding features, even with no other changes queued.
-+    /// Byte offsets ride along with the index registry's floor.
-     #[rstest]
-     #[case::byte_offsets(false)]
-     #[case::index_registry(true)]
-@@ -1452,12 +1453,21 @@ mod tests {
-             .into_typed::<VersionBarrierCommand>()
-             .into_inner()
-             .unwrap();
-+        let expected: &[PartitionFeatureChange] = if indexes {
-+            &[
-+                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention,
-+                PartitionFeatureChange::EnableByteOffsets,
-+                PartitionFeatureChange::EnableVqLifecycleRefined,
-+            ]
-+        } else {
-+            &[
-+                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention,
-+                PartitionFeatureChange::EnableVqLifecycleRefined,
-+            ]
++        values.retain(|v| *v <= max);
++
++        let mut rng = SmallRng::seed_from_u64(0x62 + N as u64);
++        while values.len() < CORPUS_LEN {
++            let mut chunk = [0; 16];
++            let leading_zeros = match rng.random_range(0..4) {
++                0 => rng.random_range(1..=N),
++                _ => 0,
++            };
++            rng.fill(&mut chunk[16 - N + leading_zeros..]);
++            values.push(u128::from_be_bytes(chunk));
++        }
++
++        let chunks: Vec<[u8; N]> = values
++            .iter()
++            .map(|v| v.to_be_bytes()[16 - N..].try_into().unwrap())
++            .collect();
++        let mut texts = vec![0; Self::WIDTH * CORPUS_LEN];
++        for (i, chunk) in chunks.iter().enumerate() {
++            encode_ordered_base62(chunk, &mut texts[i * Self::WIDTH..][..Self::WIDTH]);
++        }
++        Self {
++            chunks,
++            values,
++            texts,
++        }
++    }
++
++    fn text(&self, i: usize) -> &[u8] {
++        &self.texts[i * Self::WIDTH..][..Self::WIDTH]
++    }
++
++    fn ordered_encode(&self, group: &mut BenchmarkGroup<'_, WallTime>) {
++        group.bench_function(BenchmarkId::from_parameter(N), |b| {
++            let mut buf = [0; 22];
++            let out = &mut buf[..Self::WIDTH];
++            let mut i = 0;
++            b.iter(|| {
++                encode_ordered_base62(black_box(&self.chunks[i]), out);
++                black_box(&*out);
++                i = (i + 1) % CORPUS_LEN;
++            })
++        });
++    }
++
++    fn ordered_decode(&self, group: &mut BenchmarkGroup<'_, WallTime>) {
++        group.bench_function(BenchmarkId::from_parameter(N), |b| {
++            let mut i = 0;
++            b.iter(|| {
++                let text = black_box(self.text(i));
++                i = (i + 1) % CORPUS_LEN;
++                decode_ordered_base62::<N>(text)
++            })
++        });
++    }
++
++    /// Decoding malformed text: a missing character, a byte outside the alphabet, and a value
++    /// too large for `N` bytes. The inputs are corrupted copies of the corpus.
++    fn ordered_decode_reject(&self, group: &mut BenchmarkGroup<'_, WallTime>) {
++        use IdDecodeError::{Codec, Format, Length};
++
++        let width = Self::WIDTH;
++        let corrupt = |at: usize, byte: u8| {
++            let mut texts = self.texts.clone();
++            for text in texts.chunks_exact_mut(width) {
++                text[at] = byte;
++            }
++            texts
 +        };
-         assert_eq!(
-             barrier.feature_changes,
--            [
--                PartitionFeatureChange::EnablePreflightInvocationTerminationRetention.id(),
--                PartitionFeatureChange::EnableVqLifecycleRefined.id(),
--            ]
-+            expected.iter().map(|c| c.id()).collect::<Vec<_>>()
-         );
-         assert_eq!(barrier.version, *restate_types::RESTATE_VERSION_1_8_2);
-         // Proposing alone must not change the local FSM. Once the barrier is applied,
++        let cases = [
++            ("length", self.texts.clone(), width - 1, Length),
++            ("invalid-char", corrupt(width - 1, b'-'), width, Codec),
++            ("overflow", corrupt(0, b'z'), width, Format),
++        ];
++        for (name, texts, len, error) in cases {
++            let text = |i: usize| &texts[i * width..][..len];
++            for i in 0..CORPUS_LEN {
++                assert_eq!(decode_ordered_base62::<N>(text(i)), Err(error.clone()));
++            }
++            group.bench_
 ```
 
-**File**: `release-notes/unreleased/indexes.md` (modified, +4/-3)
+**File**: `crates/types/src/base62_util.rs` (modified, +368/-2)
 ```diff
-@@ -88,9 +88,10 @@ serving while they are built.
-   processing the partition. Turning the option off does not lower the minimum or allow those
-   replicas to roll back to an older version.
- - At that leader election, the partition also automatically enables
--  [retention for invocations terminated before execution](automatic-preflight-termination-retention.md)
--  and [refined VQueue lifecycle tracking](vq-lifecycle-refined.md). Both stay enabled after indexes
--  are turned off.
-+  [retention for invocations terminated before execution](automatic-preflight-termination-retention.md),
-+  [byte offsets](partition-byte-offsets.md) and
-+  [refined VQueue lifecycle tracking](vq-lifecycle-refined.md). All three stay enabled after
-+  indexes are turned off.
+@@ -8,11 +8,41 @@
+ // the Business Source License, use of this software will be governed
+ // by the Apache License, Version 2.0.
  
- ### Migration Guidance
+-//! Note: We use base62 [0-9a-zA-Z], that's why we use encode_alternative functions on
+-//! base62 crate. Otherwise, by default it uses [0-9A-Za-z].
++//! Fixed-width base62 text for identifiers.
++//!
++//! The module has two independent facilities.
++//!
++//! **Legacy ID helpers** ([`base62_encode_fixed_width_u64`], [`base62_encode_fixed_width_u128`],
++//! [`base62_max_length_for_type`]) write the text of the existing resource IDs. They use the
++//! *alternative* alphabet `0-9a-zA-Z` and encode the integer after a numeric `to_be()` swap, so
++//! the text does not sort like the number. The swap depends on the host's byte order (a byte
++//! reversal on little-endian hosts, a no-op on big-endian ones); every target we build for is
++//! little-endian. Their output is part of the ID format: do not change it.
++//!
++//! **Ordered chunk codec** ([`ordered_base62_len`], [`encode_ordered_base62`],
++//! [`decode_ordered_base62`]) turns a chunk of 1 to 16 bytes into fixed-width text that sorts like
++//! the bytes. The chunk is read as a big-endian unsigned integer, written in the *standard*
++//! alphabet `0-9A-Za-z`, and left-padded with `0`:
++//!
++//! ```text
++//!  chunk (5 bytes)         value        text (7 characters)
++//!  00 00 00 00 3d   ->     61       ->  "000000z"
++//!  00 00 00 00 3e   ->     62       ->  "0000010"
++//!  ff ff ff ff ff   ->     2^40 - 1 ->  "JMAIjoV"
++//! ```
++//!
++//! For chunks of one size, raw-byte order equals ASCII string order. Big-endian bytes compare like
++//! their values. Equal-width numerals also compare like their values, digit by digit from the most
++//! significant one. And the alphabet is in ASCII order (`0` < `9` < `A` < `Z` < `a` < `z`), so
++//! comparing characters compares digits. Without the padding, `"10"` (62) would sort before `"z"`
++//! (61). Concatenated fixed-width chunks keep the property, so a key built from several chunks
++//! sorts the same as bytes and as text. This is case-sensitive bytewise collation, not
++//! locale-aware sorting.
  
+ use std::{mem::size_of, num::NonZeroU128};
+ 
++use crate::errors::IdDecodeError;
++
+ const BITS_PER_BASE62_CHAR: usize = 6;
+ const BITS_PER_BYTE: usize = 8;
+ 
+@@ -119,3 +149,339 @@ pub fn base62_encode_fixed_width_u128(i: u128, out: &mut [u8]) -> usize {
+ pub const fn base62_max_length_for_type<T>() -> usize {
+     (size_of::<T>() * BITS_PER_BYTE).div_ceil(BITS_PER_BASE62_CHAR)
+ }
++
++/// Number of characters [`encode_ordered_base62`] writes for a chunk of `bytes` bytes.
++///
++/// The width is exact: the smallest `w` with `62^w >= 256^bytes`, so every chunk fits and none
++/// wastes a character. For example 5 → 7, 8 → 11, 12 → 17, 14 → 19 and 16 → 22.
++/// [`base62_max_length_for_type`]'s `ceil(bits / 6)` is not such a bound: it gives 16 for 12 bytes.
++///
++/// # Panics
++///
++/// If `bytes` is not in `1..=16`. In a const context this is a compile error.
++pub const fn ordered_base62_len(bytes: usize) -> usize {
++    assert!(
++        1 <= bytes && bytes <= 16,
++        "ordered base62 supports chunks of 1..=16 bytes"
++    );
++    // The width is the digit count of the largest chunk, 256^bytes - 1, since
++    // 62^w >= 256^bytes <=> 62^w > 256^bytes - 1. The shift avoids overflowing at 16 bytes.
++    let mut rest = u128::MAX >> (128 - 8 * bytes);
++    let mut width = 1;
++    while rest >= BASE as u128 {
++        rest /= BASE as u128;
++        width += 1;
++    }
++    width
++}
++
++/// Writes `bytes` into `out` as fixed-width base62 text that sorts like the bytes.
++///
++/// The chunk is read as a big-endian unsigned integer, written in the standard alphabet
++/// `0-9A-Za-z`, and left-padded with `0` to exactly [`ordered_base62_len`]`(N)` characters, so
++/// every byte of `out` is overwritten. `N` must be in `1..=16`: other sizes do not compile.
++/// Does not allocate.
++///
++/// # Panics
++///
++/// If `out.len() != ordered_base62_len(N)`.
++///
++/// # Example
++///
++/// ```
++/// use restate_types::base62_util::{
++///     decode_ordered_base62, encode_ordered_base62, ordered_base62_len,
++/// };
++///
++/// let mut text = [0; ordered_base62_len(5)];
++/// encode_ordered_base62(&[0, 0, 0, 0, 62], &mut text);
++/// assert_eq!(&text, b"0000010");
++/// assert_eq!(decode_ordered_base62::<5>(&text), Ok([0, 0, 0, 0, 62]));
++/// ```
++///
++/// Unsupported chunk sizes are rejected at compile time:
++///
++/// ```compile_fail,E0080
++/// # use restate_types::base62_util::encode_ordered_base62;
++/// encode_ordered_base62(&[0; 17], &mut [0; 23]);
++/// ```
++pub fn encode_ordered_base62<const N: usize>(bytes: &[u8; N], out: &mut [u8]) {
++    // A const block, so an unsupported `N` fails the build instead of panicking.
++    let width = const { ordered_base62_len(N) };
++    assert_eq!(out.len(), width, "output length for {N}-byte chunks");
++
++    // Right-align the chunk: its big-endian value, with no host-endian swap.
++    let mut be_byt
 ```
 
-**File**: `release-notes/unreleased/partition-byte-offsets-by-default.md` (modified, +4/-2)
+**File**: `crates/types/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,9 @@
- Partition leaders running v1.9.0 or newer turn byte-offset tracking on automatically once every
- worker node in the cluster runs v1.9.0 or newer. Each partition turns it on the next time it elects
- a leader after that, for example when its leader's node restarts. Disabled worker nodes don't
--count. In v1.8.2, it remains opt-in through `experimental-enable-byte-offsets = true`.
-+count. In v1.8.2, a partition turns it on by itself only once it requires v1.8.2 anyway, for
-+example because its leader has indexes enabled; otherwise it remains opt-in through
-+`experimental-enable-byte-offsets = true`.
+@@ -12,7 +12,6 @@
  
- ### Why This Matters
+ pub mod limit_key;
  
-@@ -20,7 +22,7 @@ enabled.
-   `false`, once every worker node runs v1.9.0 or newer.
- - While a worker node still runs an older version, tracking isn't turned on automatically, so a
-   cluster that is being upgraded to v1.9 can still roll back to any v1.8 release, unless you
--  enabled `experimental-enable-byte-offsets`.
-+  enabled `experimental-enable-byte-offsets` or a partition already requires v1.8.2.
- - Once enabled, tracking stays enabled and the partition requires Restate v1.8.2 or newer.
+-mod base62_util;
+ mod id_util;
+ mod locking;
+ mod macros;
+@@ -26,6 +25,7 @@ pub mod cluster;
+ pub mod cluster_state;
+ pub mod health;
  
- ### Migration Guidance
++pub mod base62_util;
+ pub mod blob;
+ pub mod cluster_marker;
+ pub mod config;
 ```
 
-**File**: `release-notes/unreleased/partition-byte-offsets.md` (modified, +4/-1)
+---
+
+### Incident Patch 3: `112e372b` (2026-12-04)
+**Commit Message**: [UI] Updating Restate UI to v1.1.13 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.13/ui-v1.1.13.tar (#6178)
+
+Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -27,7 +27,10 @@ Partition snapshots record them, as of the snapshot's applied LSN, in the same f
- `byte_offsets_base_lsn` is the same, for example to estimate how much of the log lies between
- the snapshot and the replica.
+@@ -9433,8 +9433,8 @@ dependencies = [
  
--To turn byte offsets on, upgrade all nodes to v1.8.2 or newer, then enable:
-+At leader election, a partition turns them on automatically when its existing or proposed minimum
-+Restate version is v1.8.2 or newer, for example because its elected leader has indexes enabled.
-+The minimum then applies to every replica of the partition, so turning byte offsets on costs no
-+further rollback. To turn them on everywhere, upgrade all nodes to v1.8.2 or newer, then enable:
+ [[package]]
+ name = "restate-web-ui"
+-version = "1.1.12"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.12#ab946db4c2ce2a94a2c1b756bb82e7f5fd62878e"
++version = "1.1.13"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.13#faa823c66cc1099d2951f30f74b548f29f0783f3"
  
- ```toml
- experimental-enable-byte-offsets = true
+ [[package]]
+ name = "restate-worker"
+```
+
+**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
+ restate-types = { workspace = true }
+ restate-util-string = { workspace = true }
+ restate-wal-protocol = { workspace = true }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.12", tag = "v1.1.12" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.13", tag = "v1.1.13" }
+ 
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6165** (2026-12-04): [Invoker] Only suspend invocations eagerly after 200 ms of idling (@MohamedBassem)
-- **PR #6164** (2026-12-04): fix: literal {node_id} placeholder in restatectl nodes remove refusal (@lsytj0413)
-- **PR #6160** (2026-12-04): [Storage] Read a missing span context or trace id as no trace (@AhmedSoliman)
-- **PR #6159** (2026-12-03): [ci] Move the e2e main pin to the enabled preemption tests (@MohamedBassem)
-- **PR #6157** (2026-12-03): [QueryEngineV2] Read an ordered index when a condition names a stage twice (@AhmedSoliman)
-- **PR #6156** (2026-12-03): [QueryEngineV2] Merge a partition's layouts in key order, and let a Top-K stop reading (@AhmedSoliman)
+- **PR #6180** (2026-12-04): [PartitionStore] Stop reporting the v2 delete-journal perf metrics twice (@MohamedBassem)
+- **PR #6178** (2026-12-04): [Restate UI] Update to v1.1.13 (@restatedev-web-ui[bot])
+- **PR #6177** (closed): [Metadata] Decode metadata store values off the async worker (@rielas)
+- **PR #6176** (2026-12-04): [storage-query] List the partition stores' blobs in sys_blob (@AhmedSoliman)
+- **PR #6175** (2026-12-04): [storage-query] Name the blob holding a journal entry's content (@AhmedSoliman)
+- **PR #6173** (closed): [Metadata] Stop idle checks from fetching and decoding unchanged metadata (@rielas)
 
 ---
 
@@ -2395,38 +2134,58 @@ Tests:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Storage] Read a missing span context or trace id as no trace
+## X. [Memory] Grow a local pool by the deficit within its upper bound
 
 **RULE**:
-When implementing operations in `crates/storage-api/proto/dev/restate/storage/v1/domain.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/memory/src/local_pool.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c277c7a`: [Storage] Read a missing span context or trace id as no trace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbfc3e36`: [Memory] Grow a local pool by the deficit within its upper bound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/storage-api/proto/dev/restate/storage/v1/domain.proto`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/memory/src/local_pool.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Since v1.8.2, readers take a missing field of this type as an empty span
-// context. Writers still store every span context, even an empty one, and may
-// leave it out only on partitions held to v1.8.2 or newer. See the TODO(v1.9)
-// in protobuf_types.rs.
-  // 16 bytes, or none for no trace since v1.8.2. Writers still store no trace
-  // as 16 zero bytes, under the same rule as a missing span context.
-// Reads only the trace id of a stored SpanContext.
-    // Same encoding as SpanContext.trace_id.
+            let capacity = self.local_capacity.size().as_usize();
+            // Check `deficit`, not `size`: `available` is already part of `capacity`, and this
+            // bound must match `check_out_of_memory` so `reserve` never waits with nothing in
+            // flight.
+            if deficit > self.upper_bound.as_usize().saturating_sub(capacity) {
+    /// Capacity kept from an earlier, already released lease counts toward a larger request:
+    /// only the deficit is grown, so only the deficit counts against the upper bound.
+    #[tokio::test]
+    async fn reserve_grows_from_retained_capacity_up_to_upper_bound() {
+        let global = pool(10000);
+        let mut budget =
+            LocalMemoryPool::new(global.clone(), global.empty_lease(), bc(0), nzb(200));
+
+        drop(budget.try_reserve(150).unwrap());
+        assert_eq!(budget.local_capacity(), 150);
+        assert_eq!(budget.in_flight(), 0);
+
+        let lease = budget
+            .try_reserve(180)
+            .expect("150 retained + 30 grown fits under 200");
+        assert_eq!(budget.local_capacity(), 180);
+        drop(lease);
+
+        assert!(budget.try_reserve(201).is_none());
+
+        // Nothing is in flight,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::ops::Add;
+            let capacity = self.local_capacity.size();
+            if capacity.add(ByteCount::from(size)) > self.upper_bound {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c277c7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbfc3e36` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

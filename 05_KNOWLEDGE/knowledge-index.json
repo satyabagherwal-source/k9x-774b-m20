@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T20:32:42.313Z",
+  "last_updated": "2026-12-05T20:43:29.901Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31095,
+  "total_items": 31097,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228403,7 +228403,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "b6b6645852443436329fbc530a937c17af9f4d9e7d5e36244c271f093ba15524",
+      "content_hash": "38ccb1fbb0deb4474255f38551dccf24b445ce3897b50193ca8ae21f428744a0",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "promoted_rules": [],
@@ -228412,7 +228412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:12:50.971Z",
+      "verified_at": "2026-12-05T20:42:36.217Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228429,9 +228429,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "c9ca2a0b70f17c9a0ffb9d69609fa821e57a5213552d385a3d347068133479e6",
+      "content_hash": "f59803845e564b60c176a64ff83f3481d186e6de003505c953f463fbffb184b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:12:51.685Z"
+      "persisted_at": "2026-12-05T20:42:36.851Z"
     },
     "learn-github-keybase-client": {
       "learning_id": "learn-github-keybase-client",
@@ -228554,9 +228554,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "c68ae0d88828d1558b35a80e422941fe25de3307648617999bd72e34ce7c43c4",
+      "content_hash": "fa2f9acb8220295d878f4c42415cedcd7e8577382bf759f792fef0a5885f0c90",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:13:08.781Z"
+      "persisted_at": "2026-12-05T20:43:28.311Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -228933,8 +228933,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "62a7fe7c",
-      "content_hash": "ddb14d7de07115abbfcd7b826e03db12cd816f3a1f22e08fc7af1b1dddce4f50",
+      "source_version": "2741e36b",
+      "content_hash": "f85f12f09dff627f504cd1203d58addd7e1a8649f7429e6c3c5e0ae355fcd5d7",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -229027,6 +229027,11 @@
           "number": 12224,
           "title": "[Storage] Read a missing span context or trace id as no trace",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12478,
+          "title": "[Memory] Grow a local pool by the deficit within its upper bound",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229034,7 +229039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:35:50.922Z",
+      "verified_at": "2026-12-05T20:42:38.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229128,10 +229133,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "62a7fe7c",
-      "content_hash": "dce5e44653f979038bfeaaf6a76117347bc42b11af5dcdb2184c188a0cfa25d3",
+      "source_version": "2741e36b",
+      "content_hash": "e1216964103fb14bbfe6d594a321c7b148010e1264866c8d371ecb80a2acea18",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T13:35:51.986Z"
+      "persisted_at": "2026-12-05T20:42:39.317Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -229152,10 +229157,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "62a7fe7c",
-      "content_hash": "b4c065c660d0e4d4b1b02048c3910f08c78ae9a81bf6873d70c74377227cde59",
+      "source_version": "2741e36b",
+      "content_hash": "154d79f515c75959193ee3ed44c6adc3d1d51ba233fdd7d98a58832bd24623b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:35:52.247Z"
+      "persisted_at": "2026-12-05T20:42:39.564Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -229165,9 +229170,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "33c045a4cbfa16967d5a8a5b975c2028d718dfa04357299bfca2cbf44b79d1eb",
+      "content_hash": "bcae8de90b8a2ca832a274d720f823590702bf3bbb8bbc0df13cbf5d09418bd5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T13:36:06.207Z"
+      "persisted_at": "2026-12-05T20:43:27.403Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -229189,9 +229194,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "67299de197a5406fdc7d4bae4a9f211afd1b3099365180e793497aaef24ee722",
+      "content_hash": "310a4d730d0a3092e5c343907fc6c444d6586cd4aac050160d281d4c8b90d8d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:36:06.471Z"
+      "persisted_at": "2026-12-05T20:43:27.682Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -243990,8 +243995,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "05025183",
-      "content_hash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
+      "source_version": "9e7e7a5c",
+      "content_hash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -244068,7 +244073,7 @@
         {
           "number": 12101,
           "title": "Empirical Invariant Guard in abi-spec.json",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 12305,
@@ -244081,7 +244086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:12:56.008Z",
+      "verified_at": "2026-12-05T20:42:51.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244123,10 +244128,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "05025183",
-      "content_hash": "96343ea8d066990d9491818a2dc42809755f54b02c53b6469ea53519cd14f550",
+      "source_version": "9e7e7a5c",
+      "content_hash": "4f87ec967fd90f909b4f3cf56c438988896ac70d8ac9ad0e72dcbe48800a6739",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T22:12:57.105Z"
+      "persisted_at": "2026-12-05T20:42:51.906Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -244135,10 +244140,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "05025183",
-      "content_hash": "50106cb7771581ae473d6e7a472ca4ce884d3231cba03737c05f769698e3d880",
+      "source_version": "9e7e7a5c",
+      "content_hash": "b710f873710cdc8f814cbc779807094423154f2c9f37d47b6d337342cd8c0e10",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T22:12:57.424Z"
+      "persisted_at": "2026-12-05T20:42:52.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -244147,10 +244152,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "05025183",
-      "content_hash": "df4e110dda261a197cefbd70aa18bd2e7d78d12c2c732466d2051bb23a81bba6",
+      "source_version": "9e7e7a5c",
+      "content_hash": "09e914160d947fd3d15dc14f127a84e40b39a6515e5a83e9f4e429c0ff987331",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:12:57.702Z"
+      "persisted_at": "2026-12-05T20:42:52.365Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -244358,9 +244363,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "9186a7a9a7b2fea8c9b92453df291eee1d82e008b0d67d44bf116d0a25169fe2",
+      "content_hash": "a906c35d3c87fda0c570a4dca864c3d132c61386337c11f42b250cb5fe6bb1fe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:38.888Z"
+      "persisted_at": "2026-12-05T20:43:29.396Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -244370,9 +244375,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0fb10aaa295d2e62e1bcbc5604fb500e0883b19a93d2223bb72616874f6caf7",
+      "content_hash": "3a1e8508406132d70d211b0274c7b562d6aa876e47cd28f274c2bf5dfd06ee7b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:39.186Z"
+      "persisted_at": "2026-12-05T20:43:29.662Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -244382,9 +244387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "3248ea2d2a61853ef8f652a2cdb46a21d0fd96da26cd7c4e2adb8a310def5e74",
+      "content_hash": "d39316b10bf1f1a8b697667f80ec56c8783071d10e4f8e9da64d85a36b81f1e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:48:39.457Z"
+      "persisted_at": "2026-12-05T20:43:29.901Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -416909,25 +416914,25 @@
       "rule_number": 12101,
       "title": "Empirical Invariant Guard in abi-spec.json",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "f6ed4e4e",
+      "source_version": "9e7e7a5c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T20:49:31.877Z"
+      "verified_at": "2026-12-05T20:42:51.037Z"
     },
     "candidate_directive-empirical-invariant-guard-in-abi-spec-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-abi-spec-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2X9C-empirical-invariant-guard-in-abi-spec-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QU3J-empirical-invariant-guard-in-abi-spec-json.md",
       "title": "Empirical Invariant Guard in abi-spec.json",
-      "repository": "vespa-engine/vespa",
-      "source_version": "f6ed4e4e",
-      "content_hash": "8e83226867ad8463f8db5d0fa63ce8c3a5c57f42514378fc982305a18fc88789",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f1df76706991d69c4fb871604fa49572126f82cf00be0c256ab677f6ec10fbe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T20:49:32.647Z"
+      "persisted_at": "2026-12-05T20:43:29.120Z"
     },
     "candidate_directive-socketio-align-context-dispatch-with-rest-handler": {
       "item_id": "candidate_directive-socketio-align-context-dispatch-with-rest-handler",
@@ -431497,6 +431502,32 @@
       "content_hash": "b61d3d86e68c0e8cbf9a82adf0c8683aeca970de4eb8d1c71aed251ad7b8db8b",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T20:32:40.441Z"
+    },
+    "rule-12478": {
+      "learning_id": "rule-12478",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12478,
+      "title": "[Memory] Grow a local pool by the deficit within its upper bound",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "2741e36b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T20:42:38.443Z"
+    },
+    "candidate_directive-memory-grow-a-local-pool-by-the-deficit-within-its-upper-bound": {
+      "item_id": "candidate_directive-memory-grow-a-local-pool-by-the-deficit-within-its-upper-bound",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSK0-memory-grow-a-local-pool-by-the-deficit-within-its-upper-bound.md",
+      "title": "[Memory] Grow a local pool by the deficit within its upper bound",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "274c71da9a067ac54695d2c6c0c819f4ef8453207938ff07e5d22f132897ff86",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T20:43:27.132Z"
     }
   },
   "ai-builder-brain": {

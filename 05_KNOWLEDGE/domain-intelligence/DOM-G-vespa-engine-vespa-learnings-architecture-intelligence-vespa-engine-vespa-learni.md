@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:48:38.395Z",
+  "timestamp": "2026-12-05T20:43:28.975Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:48:38.395Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T20:43:28.975Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine-vespa-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `441ca4e4`  
+> **Source Version**: `9e7e7a5c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:48:32.384Z  
+> **Timestamp**: 2026-12-05T20:42:50.342Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:48:32.235Z  
+> **Harvest Timestamp**: 2026-12-05T20:42:50.338Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7204 stars
+- **Stars / Engagement**: 7208 stars
 
 ---
 
@@ -1093,183 +1093,250 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a981cf79` (2026-12-02)
-**Commit Message**: Merge pull request #38740 from vespa-engine/fix/cve-deps-2026-12-02
+### Incident Patch 1: `9e7e7a5c` (2026-12-05)
+**Commit Message**: Merge pull request #38779 from vespa-engine/glebashnik/triton-onnx-model-cost
 
-Bump addressable to 2.10.0 (4 HIGH CVEs) and refresh root Jekyll gems
+Scale the estimated cost of ONNX models in Triton by a flag-controlled factor
 
-**File**: `Gemfile.lock` (modified, +7/-7)
+**File**: `config-model-api/abi-spec.json` (modified, +1/-0)
 ```diff
-@@ -1,8 +1,8 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    Ascii85 (2.0.1)
--    addressable (2.9.2)
-+    Ascii85 (2.0.2)
-+    addressable (2.10.0)
-       public_suffix (>= 2.0.2, < 8.0)
-     afm (1.0.1)
-     async (2.46.0)
-@@ -35,7 +35,7 @@ GEM
-     google-protobuf (4.36.2-x86_64-linux-gnu)
-       bigdecimal
-       rake (~> 13.3)
--    hashery (2.1.2)
-+    hashery (2.2.2)
-     html-proofer (5.2.3)
-       addressable (~> 2.3)
-       async (~> 2.1)
-@@ -80,7 +80,7 @@ GEM
-     jekyll-watch (2.2.1)
-       listen (~> 3.0)
-     json (2.21.2)
--    kramdown (2.5.2)
-+    kramdown (2.6.1)
-       rexml (>= 3.4.4)
-     kramdown-parser-gfm (1.1.0)
-       kramdown (~> 2.0)
-@@ -104,7 +104,7 @@ GEM
-       afm (>= 0.2.1, < 2)
-       hashery (~> 2.0)
-       ttfunk
--    public_suffix (7.0.5)
-+    public_suffix (7.1.0)
-     racc (1.8.1)
-     rainbow (3.1.1)
-     rake (13.4.2)
-@@ -119,8 +119,8 @@ GEM
-     terminal-table (3.0.2)
-       unicode-display_width (>= 1.1.1, < 3)
-     ttfunk (1.7.0)
--    typhoeus (1.7.1)
--      ethon (>= 0.19.1, < 0.20.0)
-+    typhoeus (1.8.0)
-+      ethon (>= 0.19.2, < 0.20.0)
-     unicode-display_width (2.6.0)
-     webrick (1.9.2)
-     yell (2.2.2)
+@@ -1540,6 +1540,7 @@
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag useTritonFlag()",
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonShareOnnxSessionFlag()",
+       "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxPoolingFlag()",
++      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
+       "public boolean ignoreConnectivityChecksAtStartup()",
+       "public boolean skipConnectivityChecksAtStartup()",
+       "public boolean requireExplicitDocprocCluster()",
 ```
 
----
-
-### Incident Patch 2: `784acd78` (2026-12-02)
-**Commit Message**: Merge pull request #38754 from vespa-engine/revert-38752-sebastiannberg/product-discovery-rnc-cleanup
-
-**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ModelContext.java` (modified, +1/-0)
 ```diff
-@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
-    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
-    ProductDiscoveryProduct? &
-    ProductDiscoveryCategory? &
--   ProductDiscoveryRules?
-+   element variant-presentation { empty }? &
-+   element ranking-tags-registry { empty }?
- }
- 
- ProductDiscoveryProduct = element product {
-    attribute document-type { text }? &
--   attribute namespace { text }?
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
- }
- 
- ProductDiscoveryCategory = element category {
-    attribute document-type { text }? &
--   attribute namespace { text }?
--}
--
--ProductDiscoveryRules = element rules {
--   element rank-input { text }*
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
- }
+@@ -130,6 +130,7 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> useTritonFlag() { return () -> false; }
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> false; }
+         @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> false; }
++        @ModelFeatureFlag(owners = {"glebashnik"}) default FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> 1.5; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean ignoreConnectivityChecksAtStartup() { return false; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean skipConnectivityChecksAtStartup() { return false; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default boolean requireExplicitDocprocCluster() { return false; }
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
+**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/TestProperties.java` (modified, +7/-0)
 ```diff
-@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
-         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
-                "<services>\n" +
-                "  <" + element + " version='1.0'>\n" +
--               "    <product document-type='model' namespace='model' />\n" +
--               "    <category />\n" +
--               "    <rules>\n" +
--               "      <rank-input>w_name</rank-input>\n" +
--               "      <rank-input>w_description</rank-input>\n" +
--               "    </rules>\n" +
-+               "    <product document-type='model' namespace='model' id-field='id' />\n" +
-+               "    <category id-field='id' />\n" +
-+               "    <variant-presentation />\n" +
-+               "    <ranking-tags-registry />\n" +
-                "  </" + element + ">\n" +
-                "</services>\n";
+@@ -83,6 +83,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
+     private boolean useTriton = false;
+     private boolean tritonShareOnnxSession = false;
+     private boolean tritonOnnxPooling = false;
++    private double tritonOnnxModelCostFactor = 1.5;
+     private OptionalInt metricsProxyHeapSizeInMib = OptionalInt.empty();
+     private OptionalInt metricsProxyAdminNodeHeapSizeInMib = OptionalInt.empty();
+     private boolean ignoreConnectivityChecksAtStartup = false;
+@@ -156,6 +157,7 @@ public class TestProperties implements ModelContext.Properties, ModelContext.Fea
+     @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return () -> useTriton; }
+     @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return () -> tritonShareOnnxSession; }
+     @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return () -> tritonOnnxPooling; }
++    @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return () -> tritonOnnxModelCostFactor; }
+     @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return () -> metricsProxyHeapSizeInMib.orElse(0); }
+     @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return metricsProxyAdminNodeHeapSizeInMib; }
+     @Override public boolean ignoreConnectivityChecksAtStartup() { return ignoreConnectivityChecksAtStartup; }
+@@ -397,6 +399,11 @@ public TestProperties setTritonOnnxPooling(boolean value) {
+         return this;
      }
+ 
++    public TestProperties setTritonOnnxModelCostFactor(double value) {
++        this.tritonOnnxModelCostFactor = value;
++        return this;
++    }
++
+     public TestProperties setIgnoreConnectivityChecksAtStartup(boolean value) {
+         this.ignoreConnectivityChecksAtStartup = value;
+         return this;
 ```
 
----
-
-### Incident Patch 3: `780590ba` (2026-12-02)
-**Commit Message**: Revert "Add rank input to product discovery rnc"
-
-**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidator.java` (modified, +3/-3)
 ```diff
-@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
-    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
-    ProductDiscoveryProduct? &
-    ProductDiscoveryCategory? &
--   ProductDiscoveryRules?
-+   element variant-presentation { empty }? &
-+   element ranking-tags-registry { empty }?
- }
- 
- ProductDiscoveryProduct = element product {
-    attribute document-type { text }? &
--   attribute namespace { text }?
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
- }
- 
- ProductDiscoveryCategory = element category {
-    attribute document-type { text }? &
--   attribute namespace { text }?
--}
--
--ProductDiscoveryRules = element rules {
--   element rank-input { text }*
-+   attribute namespace { text }? &
-+   attribute id-field { text }?
- }
+@@ -27,11 +27,11 @@ public void validate(Context context) {
+                 context.deployState().getDeployLogger().log(Level.FINE, "Host resources unknown or percentage overridden with 'allocated-memory'");
+                 return;
+             }
+-            long jvmModelCost = appCluster.onnxModelCostCalculator().aggregatedModelCostInBytes();
+-            if (jvmModelCost > 0) {
++            long onnxModelCost = appCluster.estimatedOnnxModelCostInBytes();
++            if (onnxModelCost > 0) {
+                 double availableMemoryGb = mp.asAbsoluteGb().getAsDouble();
+                 int percentageOfTotal = mp.ofContainerTotal().getAsInt();
+-                double modelCostGb = jvmModelCost / (1024D * 1024 * 1024);
++                double modelCostGb = onnxModelCost / (1024D * 1024 * 1024);
+                 context.deployState().getDeployLogger().log(Level.FINE, () -> Text.format("JVM: %d%% (limit: %d%%), %.2fGB (limit: %.2fGB), ONNX: %.2fGB",
+                         percentageOfTotal, percentLimit, availableMemoryGb, gbLimit, modelCostGb));
+                 if (percentageOfTotal < percentLimit) {
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/RestartOnDeployForOnnxModelChangesValidator.java` (modified, +1/-1)
 ```diff
-@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
-         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
-                "<services>\n" +
-                "  <" + element + " version='1.0'>\n" +
--               "    <product document-type='model' namespace='model' />\n" +
--               "    <category />\n" +
--               "    <rules>\n" +
--               "      <rank-input>w_name</rank-input>\n" +
--               "      <rank-input>w_description</rank-input>\n" +
--               "    </rules>\n" +
-+               "    <product document-type='model' namespace='model' id-field='id' />\n" +
-+               "    <category id-field='id' />\n" +
-+               "    <variant-presentation />\n" +
-+               "    <ranking-tags-registry />\n" +
-                "  </" + element + ">\n" +
-                "</services>\n";
+@@ -131,7 +131,7 @@ private static boolean enoughMemoryToAvoidRestart(ApplicationContainerCluster cl
      }
+ 
+     private static double onnxModelCostInGb(ApplicationContainerCluster clusterInCurrentModel) {
+-        return (double) clusterInCurrentModel.onnxModelCostCalculator().aggregatedModelCostInBytes() / 1024 / 1024 / 1024;
++        return (double) clusterInCurrentModel.estimatedOnnxModelCostInBytes() / 1024 / 1024 / 1024;
+     }
+ 
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ApplicationContainerCluster.java` (modified, +12/-1)
+```diff
+@@ -110,6 +110,7 @@ public final class ApplicationContainerCluster extends ContainerCluster<Applicat
+     private final int transport_connections_per_target;
+     private final boolean tritonShareOnnxSession;
+     private final boolean tritonOnnxPooling;
++    private final double tritonOnnxModelCostFactor;
+     private boolean usesTritonForOnnx = false;
+     private boolean usesTritonForLlamacpp = false;
+     private int maxDocumentOperationRequestSizeMib = new DocumentOperationExecutorConfig.Builder().build().maxDocumentOperationRequestSizeMib();
+@@ -163,6 +164,10 @@ public ApplicationContainerCluster(TreeConfigProducer<?> parent, String configSu
+                                        .withClusterType(ClusterSpec.Type.container)
+                                        .withClusterId(id())
+                                        .value();
++        tritonOnnxModelCostFactor = deployState.featureFlags().tritonOnnxModelCostFactorFlag()
++                                               .withClusterType(ClusterSpec.Type.container)
++                                               .withClusterId(id())
++                                               .value();
+         var heapSizeFromFlag = deployState.featureFlags().heapSizePercentage(Optional.of(getName()));
+         heapSizePercentageOfAvailableMemory = heapSizeFromFlag > 0
+                 ? Math.min(99, heapSizeFromFlag)
+@@ -270,7 +275,7 @@ public Optional<JvmMemoryPercentage> getMemoryPercentage() {
+             double totalMemoryGb = getContainers().stream().mapToDouble(c -> c.getHostResource().realResources().memoryGiB()).min().orElseThrow();
+             double totalMemoryMinusOverhead = Math.max(0, totalMemoryGb - Host.memoryOverheadGiB);
+             // Use configured inference memory if set, otherwise use automatic ONNX model cost estimation
+-            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(() -> onnxModelCostCalculator.aggregatedModelCostInBytes()) / (1024D * 1024 * 1024);
++            double onnxModelCostGb = inferenceMemoryBytes.orElseGet(this::estimatedOnnxModelCostInBytes) / (1024D * 1024 * 1024);
+             double availableMemoryGb = Math.max(0, totalMemoryMinusOverhead - onnxModelCostGb);
+             int memoryPercentageOfAvailable = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryMinusOverhead);
+             int memoryPercentageOfTotal = (int) (heapSizePercentageOfAvailable * availableMemoryGb / totalMemoryGb);
+@@ -463,6 +468,12 @@ public List<ApplicationClusterEndpoint> endpoints() {
+ 
+     public OnnxModelCost.Calculator onnxModelCostCalculator() { return onnxModelCostCalculator; }
+ 
++    /** Returns the estimated memory cost of the ONNX models in this cluster, in bytes, scaled by a factor for models that run in Triton. */
++    public long estimatedOnnxModelCostInBytes() {
++        long cost = onnxModelCostCalculator.aggregatedModelCostInBytes();
++        return usesTritonForOnnx ? (long) (cost * tritonOnnxModelCostFactor) : cost;
++    }
++
+     /** Returns whether the deployment in given deploy state should have endpoints */
+     private static boolean configureEndpoints(DeployState deployState) {
+         // TODO(bjorncs|onurkaracali|morioramdenbourg, 2025-08-27) handle endpoints for K8s
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidatorTest.java` (modified, +39/-5)
+```diff
+@@ -14,7 +14,11 @@
+ import com.yahoo.config.model.test.MockApplicationPackage;
+ import com.yahoo.config.provision.ApplicationId;
+ import com.yahoo.config.provision.ClusterSpec;
++import com.yahoo.config.provision.Environment;
+ import com.yahoo.config.provision.NodeResources;
++import com.yahoo.config.provision.RegionName;
++import com.yahoo.config.provision.SystemName;
++import com.yahoo.config.provision.Zone;
+ import com.yahoo.text.Text;
+ import com.yahoo.vespa.model.VespaModel;
+ import org.junit.jupiter.api.Test;
+@@ -58,6 +62,21 @@ void accepts_adequate_heap_size() throws IOException, SAXException {
+         assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
+     }
+ 
++    @Test
++    void fails_on_too_low_jvm_percentage_with_triton_onnx_model_cost_factor() throws IOException, SAXException {
++        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.5);
++        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
++        ValidationTester.expect(new JvmHeapSizeValidator(), model, deployState,
++                                "Allocated percentage of memory of JVM in cluster 'container' is too low (7% < 15%). Estimated cost of ONNX models is 7.50GB");
++    }
++
++    @Test
++    void accepts_adequate_jvm_percentage_with_triton_onnx_model_cost_factor_of_one() throws IOException, SAXException {
++        var deployState = createDeployStateWithTriton(9, 5L * 1024 * 1024 * 1024, 1.0);
++        var model = new VespaModel(new NullConfigModelRegistry(), deployState);
++        assertDoesNotThrow(() -> ValidationTester.validate(new JvmHeapSizeValidator(), model, deployState));
++    }
++
+     @Test
+     void accepts_services_with_explicit_jvm_size() throws IOException, SAXException {
+         String servicesXml =
+@@ -81,6 +100,20 @@ void accepts_services_with_explicit_jvm_size() throws IOException, SAXException
+     }
+ 
+     private static DeployState createDeployState(String servicesXml, double nodeGb, long modelCostBytes) {
++        return deployStateBuilder(servicesXml, nodeGb, modelCostBytes).build();
++    }
++
++    private static DeployState createDeployStateWithTriton(double nodeGb, long modelCostBytes, double tritonOnnxModelCostFactor) {
++        return deployStateBuilder(servicesXml(nodeGb), nodeGb, modelCostBytes)
++                .properties(new TestProperties().setHostedVespa(true)
++                                                .setUseTriton(true)
++                                                .setTritonOnnxModelCostFactor(tritonOnnxModelCostFactor))
++                .zone(new Zone(SystemName.Public, Environment.prod, RegionName.defaultName()))
++                .sidecarProvider((clusterId, minNodeResources, needTriton) -> List.of())
++                .build();
++    }
++
++    private static DeployState.Builder deployStateBuilder(String servicesXml, double nodeGb, long modelCostBytes) {
+         return new DeployState.Builder()
+                 .applicationPackage(
+                         new MockApplicationPackage.Builder()
+@@ -89,13 +122,15 @@ private static DeployState createDeployState(String servicesXml, double nodeGb,
+                 .modelHostProvisioner(new InMemoryProvisioner(5, new NodeResources(4, nodeGb, 125, 0.3), true))
+                 .endpoints(Set.of(new ContainerEndpoint("container", ApplicationClusterEndpoint.Scope.zone, List.of("c.example.com"))))
+                 .properties(new TestProperties().setHostedVespa(true))
+-                .onnxModelCost(new ModelCostDummy(modelCostBytes))
+-                .build();
++                .onnxModelCost(new ModelCostDummy(modelCostBytes));
+     }
+ 
+     private static DeployState createDeployState(double nodeGb, long modelCostBytes) {
+-        String servicesXml =
+-                Text.format("""
++        return createDeployState(servicesXml(nodeGb), nodeGb, modelCostBytes);
++    }
++
++    private static String servicesXml(double nodeGb) {
++        return Text.format("""
+                 <?xml version="1.0" encoding="utf-8" ?>
+                 <services version='1.0'>
+                     <container version='1.0'>
+@@ -108,7 +143,6 @@ private static DeployState createDeployState(double nodeGb, long modelCostBytes)
+                         </component>
+                     </container>
+                 </services>""", nodeGb);
+-        return createDeployState(servicesXml, nodeGb, modelCostBytes);
+     }
+ 
+     private static class ModelCostDummy implements OnnxModelCost, OnnxModelCost.Calculator {
+```
+
+**File**: `configserver/src/main/java/com/yahoo/vespa/config/server/deploy/ModelContextImpl.java` (modified, +1/-0)
+```diff
+@@ -257,6 +257,7 @@ private <T, F extends Flag<T, F>, U extends UnboundFlag<T, F, U>> ModelContext.F
+         @Override public ModelContext.FeatureFlag<Boolean> useTritonFlag() { return flag(Flags.USE_TRITON); }
+         @Override public ModelContext.FeatureFlag<Boolean> tritonShareOnnxSessionFlag() { return flag(Flags.TRITON_SHARE_ONNX_SESSION); }
+         @Override public ModelContext.FeatureFlag<Boolean> tritonOnnxPoolingFlag() { return flag(Flags.TRITON_ONNX_POOLING); }
++        @Override public ModelContext.FeatureFlag<Double> tritonOnnxModelCostFactorFlag() { return flag(Flags.TRITON_ONNX_MODEL_COST_FACTOR); }
+         @Override public ModelContext.FeatureFlag<Integer> metricsProxyHeapSizeInMibFlag() { return flag(Flags.METRICS_PROXY_HEAP_SIZE_IN_MIB); }
+         @Override public OptionalInt metricsProxyAdminNodeHeapSizeInMib() { return toOptionalInt(flag(Flags.METRICS_PROXY_ADMIN_HEAP_SIZE_IN_MIB).value()); }
+         @Override public boolean ignoreConnectivityChecksAtStartup() { return flag(PermanentFlags.IGNORE_CONNECTIVITY_CHECKS_AT_STARTUP).value(); }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38754** (2026-12-02): Revert "Add rank input to product discovery rnc" (@hmusum)
-- **PR #38753** (2026-12-02): Avoid internal server error if timing out waiting for other cfgs preparations (@hakonhall)
-- **PR #38752** (2026-12-02): Add rank input to product discovery rnc (@sebastiannberg)
-- **PR #38749** (2026-12-02): Use smart pointers in map from persistence iterator ids to iterators. (@toregge)
-- **PR #38747** (2026-12-02): Enable struct field indexes by default (allow-struct-field-index=allow_alone) (@arnej27959)
-- **PR #38744** (2026-12-02): use match_view in element_id_extractor (@johansolbakken)
+- **PR #38779** (2026-12-05): Scale the estimated cost of ONNX models in Triton by a flag-controlled factor (@glebashnik)
+- **PR #38777** (2026-12-04): Drain pending spi operations before listing active buckets. (@toregge)
+- **PR #38775** (2026-12-04): Require cell type float for searchable-labels tensor attributes (@arnej27959)
+- **PR #38774** (2026-12-04): Add sparseTensorDotProduct query operator (@arnej27959)
+- **PR #38773** (2026-12-04): add flag for TLSv1.3 on hosted mTLS endpoints (@andreer)
+- **PR #38771** (2026-12-04): Rename tensor attribute setting 'label-postings' to 'searchable-labels' (@arnej27959)
 
 ---
 
@@ -1289,43 +1356,31 @@ Bump addressable to 2.10.0 (4 HIGH CVEs) and refresh root Jekyll gems
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Gemfile.lock
+## X. Empirical Invariant Guard in abi-spec.json
 
 **RULE**:
-When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a981cf79`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e7e7a5c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    Ascii85 (2.0.2)
-    addressable (2.10.0)
-    hashery (2.2.2)
-    kramdown (2.6.1)
-    public_suffix (7.1.0)
-    typhoeus (1.8.0)
-      ethon (>= 0.19.2, < 0.20.0)
+      "public com.yahoo.config.model.api.ModelContext$FeatureFlag tritonOnnxModelCostFactorFlag()",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    Ascii85 (2.0.1)
-    addressable (2.9.2)
-    hashery (2.1.2)
-    kramdown (2.5.2)
-    public_suffix (7.0.5)
-    typhoeus (1.7.1)
-      ethon (>= 0.19.1, < 0.20.0)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a981cf79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e7e7a5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
