@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T13:49:18.736Z",
+  "last_updated": "2026-12-05T14:11:50.989Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -785,14 +785,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-      "content_hash": "fc0145927fed28f3632d102f385214f62a4bbb5228e4e120a77f895d0eaee45a",
-      "verified_at": "2026-12-01T18:01:43.080Z",
+      "content_hash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+      "verified_at": "2026-12-05T14:11:50.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:01:43.080Z"
+      "last_updated": "2026-12-05T14:11:50.988Z"
     },
     "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "97a42ad99896f27fa47f9c6e8d13465a5ccd5256c58cb16a32a54b1160302af0",
-      "verified_at": "2026-12-04T05:05:18.628Z",
+      "content_hash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+      "verified_at": "2026-12-05T14:10:09.325Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:05:18.628Z"
+      "last_updated": "2026-12-05T14:10:09.325Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
-      "verified_at": "2026-12-04T16:37:44.208Z",
+      "content_hash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
+      "verified_at": "2026-12-05T14:10:17.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:37:44.208Z"
+      "last_updated": "2026-12-05T14:10:17.060Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",

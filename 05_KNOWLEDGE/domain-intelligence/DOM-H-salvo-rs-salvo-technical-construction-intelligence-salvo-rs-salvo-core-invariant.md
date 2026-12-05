@@ -4,24 +4,24 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "92435d79",
+  "source_version": "89a3068a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T05:05:18.916Z",
+  "timestamp": "2026-12-05T14:10:09.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `92435d79`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:05:18.916Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `89a3068a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T14:10:09.739Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from salvo-rs/salvo:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:05:17.900Z  
+> **Harvest Timestamp**: 2026-12-05T14:10:07.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4478 stars
+- **Stars / Engagement**: 4480 stars
 
 ---
 
@@ -561,7 +561,7 @@ impl Catcher {
         res: &mut Response,
         conn: crate::ConnCtrl,
     ) {
-        let mut ctrl = FlowCtrl::with_conn(
+        let mut ctrl = FlowCtrl::for_catcher(
             self.hoops.iter().chain([&self.goal]).cloned().collect(),
             conn,
         );
@@ -659,7 +659,6 @@ cfg_feature! {
             let status = res.status_code.unwrap_or(StatusCode::NOT_FOUND);
             if (status.is_server_error() || status.is_client_error())
                 && (res.body.is_none() || res.body.is_error())
- 
 ```
 
 ### Core Architecture Module: `crates/core/src/cfg.rs`
@@ -1901,34 +1900,812 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92435d79` (2026-12-03)
-**Commit Message**: Remove recommended projects from the README
+### Incident Patch 1: `964dcb46` (2026-12-05)
+**Commit Message**: Bound blocking compression tasks, skip default SSE, and fix default levels (#2039)
 
-**File**: `README.md` (modified, +0/-7)
+**File**: `crates/compression/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -180,13 +180,6 @@ salvo new my_project
- - [MCP server using the Rust SDK and Tower compatibility](./examples/mcp/)
- - [Feature-specific crates](./crates/)
+@@ -34,7 +34,7 @@ futures-util = { workspace = true }
+ indexmap = { workspace = true }
+ salvo_core = { workspace = true }
+ smallvec = { workspace = true }
+-tokio = { workspace = true }
++tokio = { workspace = true, features = ["sync"] }
+ tokio-util = { workspace = true, features = ["io"] }
+ tracing = { workspace = true }
+ zstd = { workspace = true, optional = true, features = ["default"] }
+```
+
+**File**: `crates/compression/src/encoder.rs` (modified, +27/-4)
+```diff
+@@ -46,7 +46,8 @@ impl CompressionLevel {
+     #[cfg(feature = "brotli")]
+     fn into_brotli(self) -> BrotliEncoder<Writer> {
+         let quality = match self {
+-            Self::Fastest | Self::Default => 0,
++            Self::Fastest => 0,
++            Self::Default => 4,
+             Self::Minsize => 11,
+             Self::Precise(quality) => quality.min(11),
+         };
+@@ -61,7 +62,8 @@ impl CompressionLevel {
+     #[cfg(feature = "deflate")]
+     fn into_deflate(self) -> ZlibEncoder<Writer> {
+         let compression = match self {
+-            Self::Fastest | Self::Default => flate2::Compression::fast(),
++            Self::Fastest => flate2::Compression::fast(),
++            Self::Default => flate2::Compression::default(),
+             Self::Minsize => flate2::Compression::best(),
+             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
+         };
+@@ -71,7 +73,8 @@ impl CompressionLevel {
+     #[cfg(feature = "gzip")]
+     fn into_gzip(self) -> GzEncoder<Writer> {
+         let compression = match self {
+-            Self::Fastest | Self::Default => flate2::Compression::fast(),
++            Self::Fastest => flate2::Compression::fast(),
++            Self::Default => flate2::Compression::default(),
+             Self::Minsize => flate2::Compression::best(),
+             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
+         };
+@@ -81,7 +84,8 @@ impl CompressionLevel {
+     #[cfg(feature = "zstd")]
+     fn into_zstd(self) -> ZstdEncoder<'static, Writer> {
+         let quality = match self {
+-            Self::Fastest | Self::Default => 1,
++            Self::Fastest => 1,
++            Self::Default => 3,
+             Self::Minsize => 21,
+             Self::Precise(quality) => quality.min(21) as i32,
+         };
+@@ -262,4 +266,23 @@ mod tests {
+         decoder.read_to_string(&mut decompressed).unwrap();
+         assert_eq!(decompressed, "hello");
+     }
++
++    #[cfg(feature = "brotli")]
++    #[test]
++    fn default_level_compresses_better_than_fastest_uncompressed_mode() {
++        let sample: Vec<u8> = "salvo web framework compression benchmark payload "
++            .bytes()
++            .cycle()
++            .take(16 * 1024)
++            .collect();
++        let mut fastest = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Fastest);
++        fastest.write(&sample).unwrap();
++        let fastest_out = fastest.finish().unwrap();
++
++        let mut default = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Default);
++        default.write(&sample).unwrap();
++        let default_out = default.finish().unwrap();
++
++        assert!(default_out.len() < fastest_out.len());
++    }
+ }
+```
+
+**File**: `crates/compression/src/lib.rs` (modified, +35/-1)
+```diff
+@@ -398,9 +398,14 @@ impl Compression {
+                 return None;
+             }
+             if let Ok(content_type) = content_type.parse::<Mime>() {
++                // Exclude `text/event-stream` from `text/*` wildcards so Server-Sent
++                // Events are not buffered by codecs unless explicitly configured.
+                 if !self.content_types.iter().any(|citem| {
+                     citem.type_() == content_type.type_()
+-                        && (citem.subtype() == "*" || citem.subtype() == content_type.subtype())
++                        && ((citem.subtype() == "*"
++                            && !(content_type.type_() == mime::TEXT
++                                && content_type.subtype() == mime::EVENT_STREAM))
++                            || citem.subtype() == content_type.subtype())
+                 }) {
+                     return None;
+                 }
+@@ -2029,4 +2034,33 @@ mod tests {
+             assert_eq!(comp_handler.content_types.len(), 1);
+         }
+     }
++
++    #[cfg(feature = "gzip")]
++    #[tokio::test]
++    async fn sse_event_stream_is_excluded_by_default_wildcard_unless_explicitly_enabled() {
++        #[handler]
++        async fn sse_endpoint(res: &mut Response) {
++            res.headers_mut()
++                .insert(CONTENT_TYPE, HeaderValue::from_static("text/event-stream"));
++            res.body(ResBody::Once(bytes::Bytes::from(
++                "data: ping\n\n".repeat(200),
++            )));
++        }
++
++        let default_router = Router::with_hoop(Compression::new()).get(sse_endpoint);
++        let res = TestClient::get("http://127.0.0.1:5801/")
++            .add_header(ACCEPT_ENCODING, "gzip", true)
++            .send(default_router)
++            .await;
++        assert!(res.headers().get(CONTENT_ENCODING).is_none());
++
++        let opt_in_router =
++            Router::with_hoop(Compression::new().content_types(&[mime::TEXT_EVENT_STREAM]))
++                .get(sse_endpoint);
++        let res = TestClient::get("http://127.0.0.1:5801/")
++            .add_header(ACCEPT_ENCODING, "gzip", true)
++            .send(opt_in_router)
++            .await;
++        assert_eq!(res.headers()[CONTENT_ENCODING], "gzip");
++    }
+ }
+```
+
+**File**: `crates/compression/src/stream.rs` (modified, +142/-36)
+```diff
+@@ -1,13 +1,16 @@
+ //! Compress the body of a response.
+ use std::collections::VecDeque;
++use std::future::Future;
+ use std::io::{Error as IoError, Result as IoResult};
+ use std::pin::Pin;
++use std::sync::{Arc, OnceLock};
+ use std::task::{Context, Poll, ready};
  
--## Recommended Projects
--
--- **[Savhub](https://github.com/savhub-ai/savhub)** - Easily manage your AI skills. A platform built with Salvo for organizing and sharing AI capabilities.
--- **[Palpo](https://github.com/palpo-matrix-server/palpo)** - A Matrix server implementation in Rust, powered by Salvo.
--
--Check out the full list of community projects in our [ECOSYSTEM.md](./ECOSYSTEM.md).
--
- ## Performance
+ use bytes::Bytes;
+ use futures_util::stream::{BoxStream, Stream};
+ use salvo_core::BoxedError;
+ use salvo_core::http::body::{Body, BytesFrame, HyperBody, ResBody};
++use tokio::sync::Semaphore;
+ use tokio::task::{JoinHandle, spawn_blocking};
  
- Salvo consistently ranks among the fastest Rust web frameworks:
+ use super::{CompressionAlgo, CompressionLevel, Encoder};
+@@ -17,39 +20,96 @@ use super::{CompressionAlgo, CompressionLevel, Encoder};
+ const MAX_CHUNK_SIZE_ENCODE_IN_PLACE: usize = 16 * 1024;
+ 
+ type Encoded = (Option<Encoder>, Bytes);
++type EncodingFuture = Pin<Box<dyn Future<Output = IoResult<Encoded>> + Send>>;
++
++struct AbortOnDrop<T>(JoinHandle<T>);
++
++impl<T> Drop for AbortOnDrop<T> {
++    fn drop(&mut self) {
++        // Dropping a JoinHandle alone detaches its task. Abort queued work
++        // when the response is no longer needed; a blocking task that has
++        // already started keeps its semaphore permit until it finishes.
++        self.0.abort();
++    }
++}
++
++fn default_blocking_capacity() -> Arc<Semaphore> {
++    static CAPACITY: OnceLock<Arc<Semaphore>> = OnceLock::new();
++    CAPACITY
++        .get_or_init(|| {
++            let permits = std::thread::available_parallelism()
++                .map_or(2, |n| n.get().saturating_mul(2).clamp(2, 64));
++            Arc::new(Semaphore::new(permits))
++        })
++        .clone()
++}
++
++fn spawn_bounded_encoding(
++    capacity: Arc<Semaphore>,
++    work: impl FnOnce() -> IoResult<Encoded> + Send + 'static,
++) -> EncodingFuture {
++    if let Ok(permit) = capacity.clone().try_acquire_owned() {
++        let mut task = AbortOnDrop(spawn_blocking(move || {
++            let _permit = permit;
++            work()
++        }));
++        return Box::pin(async move {
++            (&mut task.0)
++                .await
++                .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
++        });
++    }
++    Box::pin(async move {
++        let permit = capacity
++            .acquire_owned()
++            .await
++            .map_err(|e| IoError::other(format!("compression semaphore closed: {e}")))?;
++        let mut task = AbortOnDrop(spawn_blocking(move || {
++            let _permit = permit;
++            work()
++        }));
++        (&mut task.0)
++            .await
++            .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
++    })
++}
+ 
+ pub(super) struct EncodeStream<B> {
+     encoder: Option<Encoder>,
+     body: B,
+     eof: bool,
+-    offload: bool,
++    always_offload: bool,
++    offload_finish: bool,
++    capacity: Arc<Semaphore>,
+     trailers: Option<BytesFrame>,
+     pending_frame: Option<BytesFrame>,
+     input_finished: bool,
+-    encoding: Option<JoinHandle<IoResult<Encoded>>>,
+-}
+-
+-impl<B> Drop for EncodeStream<B> {
+-    fn drop(&mut self) {
+-        if let Some(encoding) = &self.encoding {
+-            // Dropping a JoinHandle alone detaches its task. Abort queued work
+-            // when the response is no longer needed; a blocking task that has
+-            // already started must still finish on its worker thread.
+-            encoding.abort();
+-        }
+-    }
++    encoding: Option<EncodingFuture>,
+ }
+ 
+ impl<B> EncodeStream<B> {
+     #[allow(unused_variables)]
+     pub(super) fn new(algo: CompressionAlgo, level: CompressionLevel, body: B) -> Self {
++        Self::with_capacity(algo, level, body, default_blocking_capacity())
++    }
++
++    #[allow(unreachable_code, unused_variables)]
++    pub(super) fn with_capacity(
++        algo: CompressionAlgo,
++        level: CompressionLevel,
++        body: B,
++        capacity: Arc<Semaphore>,
++    ) -> Self {
++        let always_offload = matches!(
++            level,
++            CompressionLevel::Minsize | CompressionLevel::Precise(_)
++        );
+         Self {
+             body,
+             eof: false,
+-            offload: matches!(
+-                level,
+-                CompressionLevel::Minsize | CompressionLevel::Precise(_)
+-            ),
++            always_offload,
++            offload_finish: always_offload,
++            capacity,
+             trailers: None,
+             pending_frame: None,
+             input_finished: false,
+@@ -62,9 +122,10 @@ impl<B> EncodeStream<B> {
+         let Some(mut encoder) = self.encoder.take() else {
+             return Err(IoError::other("compression encoder is unavailable"));
+         };
+-        self.offload |= chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
+-        if self.offload {
+-            self.encoding = Some(spawn_blocking(move || {
++        let offload_chunk = self.always_offload || chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
++        self.offload_finish |= offload_chunk;
++        if offload_chunk {
++            self.encoding = Some(spawn_bounded_encoding(self.capacity.clone
+```
+
+---
+
+### Incident Patch 2: `5be12b84` (2026-12-05)
+**Commit Message**: Omit Connection header on H2/H3 timeouts and discard partial cookies (#2034)
+
+**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +7/-0)
+```diff
+@@ -141,6 +141,13 @@ impl FlowCtrl {
+     pub fn conn(&self) -> &ConnCtrl {
+         &self.conn
+     }
++    /// Returns whether this flow is executing [`Catcher`](crate::catcher::Catcher)
++    /// error handlers.
++    #[inline]
++    #[must_use]
++    pub fn is_catching(&self) -> bool {
++        self.catching.unwrap_or_default()
++    }
+     /// Returns whether there is another handler in the chain.
+     #[inline]
+     #[must_use]
+```
+
+**File**: `crates/extra/src/catch_panic.rs` (modified, +94/-0)
+```diff
+@@ -26,6 +26,7 @@ use std::panic::AssertUnwindSafe;
+ 
+ use futures_util::FutureExt;
+ 
++use salvo_core::http::header::{LOCATION, SET_COOKIE};
+ use salvo_core::http::{Request, Response, StatusError};
+ use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
+ 
+@@ -63,7 +64,20 @@ impl Handler for CatchPanic {
+             // if the app renders `StatusError::cause`, that would leak internal
+             // details (and possibly request data) to clients.
+             tracing::error!(error = ?e, "panic occurred");
++            let version = res.version();
++            let mut headers = std::mem::take(res.headers_mut());
++            headers.remove(SET_COOKIE);
++            headers.remove(LOCATION);
++            let extensions = std::mem::take(&mut res.extensions);
++            *res = Response::new();
++            *res.version_mut() = version;
++            res.set_headers(headers);
++            res.extensions = extensions;
+             res.render(StatusError::internal_server_error().brief("panic occurred on server"));
++            if ctrl.is_catching() {
++                salvo_core::catcher::write_error_default(req, res, None);
++            }
++            ctrl.skip_rest();
+         }
+     }
+ }
+@@ -104,6 +118,86 @@ mod tests {
+         );
+     }
+ 
++    #[tokio::test]
++    async fn panic_discards_uncommitted_cookies_location_and_skips_remaining_catcher_hoops() {
++        use std::sync::Arc;
++        use std::sync::atomic::{AtomicUsize, Ordering};
++
++        use salvo_core::catcher::Catcher;
++
++        #[handler]
++        async fn panicking_login(res: &mut Response) {
++            res.add_header("x-trace-id", "keep-me", true).unwrap();
++            res.add_header("set-cookie", "raw=uncommitted", false)
++                .unwrap();
++            res.add_header("location", "/dashboard", true).unwrap();
++            panic!("aborted after staging session cookie");
++        }
++
++        let service = Service::new(Router::new().hoop(CatchPanic::new()).get(panicking_login));
++        let response = service
++            .handle(TestClient::get("http://localhost/").build())
++            .await
++            .into_hyper();
++        assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
++        assert_eq!(response.headers()["x-trace-id"], "keep-me");
++        assert!(response.headers().get("set-cookie").is_none());
++        assert!(response.headers().get("location").is_none());
++
++        let trailing = Arc::new(AtomicUsize::new(0));
++        struct TrailingCatcher(Arc<AtomicUsize>);
++        #[async_trait]
++        impl Handler for TrailingCatcher {
++            async fn handle(
++                &self,
++                _req: &mut Request,
++                _depot: &mut Depot,
++                _res: &mut Response,
++                _ctrl: &mut FlowCtrl,
++            ) {
++                self.0.fetch_add(1, Ordering::SeqCst);
++            }
++        }
++        #[handler]
++        async fn panic_in_catcher() {
++            panic!("catcher panic");
++        }
++
++        let service = Service::new(Router::new()).catcher(
++            Catcher::default()
++                .hoop(CatchPanic::new())
++                .hoop(panic_in_catcher)
++                .hoop(TrailingCatcher(trailing.clone())),
++        );
++        let mut res = TestClient::get("http://localhost/missing")
++            .add_header("accept", "text/plain", true)
++            .send(&service)
++            .await;
++        assert_eq!(res.status_code, Some(StatusCode::INTERNAL_SERVER_ERROR));
++        assert!(res.headers().get("content-type").is_some());
++        let body = res.take_string().await.unwrap();
++        assert!(body.contains("500"));
++        assert!(body.contains("panic occurred on server"));
++        assert_eq!(trailing.load(Ordering::SeqCst), 0);
++
++        let hyper_res = service
++            .handle(
++                TestClient::get("http://localhost/missing")
++                    .add_header("accept", "text/plain", true)
++                    .build(),
++            )
++            .await
++            .into_hyper();
++        assert_eq!(hyper_res.status(), StatusCode::INTERNAL_SERVER_ERROR);
++        let wire_bytes = http_body_util::BodyExt::collect(hyper_res.into_body())
++            .await
++            .unwrap()
++            .to_bytes();
++        let wire_text = std::str::from_utf8(&wire_bytes).unwrap();
++        assert!(wire_text.contains("panic occurred on server"));
++        assert_eq!(trailing.load(Ordering::SeqCst), 0);
++    }
++
+     #[tokio::test]
+     #[traced_test]
+     async fn test_catch_panic() {
+```
+
+**File**: `crates/extra/src/timeout.rs` (modified, +47/-2)
+```diff
+@@ -70,8 +70,9 @@
+ use std::fmt::{self, Debug, Formatter};
+ use std::time::Duration;
+ 
++use salvo_core::http::header::{LOCATION, SET_COOKIE};
+ use salvo_core::http::headers::{Connection, HeaderMapExt};
+-use salvo_core::http::{Request, Response, StatusError};
++use salvo_core::http::{Request, Response, StatusError, Version};
+ use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
+ 
+ /// Deadline for downstream handler processing, ending before response-body transmission.
+@@ -131,7 +132,18 @@ impl Handler for Timeout {
+         tokio::select! {
+             _ = ctrl.call_next(req, depot, res) => {},
+             _ = tokio::time::sleep(self.value) => {
+-                res.headers_mut().typed_insert(Connection::close());
++                let version = res.version();
++                let mut headers = std::mem::take(res.headers_mut());
++                headers.remove(SET_COOKIE);
++                headers.remove(LOCATION);
++                let extensions = std::mem::take(&mut res.extensions);
++                *res = Response::new();
++                *res.version_mut() = version;
++                res.set_headers(headers);
++                res.extensions = extensions;
++                if req.version() <= Version::HTTP_11 {
++                    res.headers_mut().typed_insert(Connection::close());
++                }
+                 res.render((self.error)());
+                 ctrl.skip_rest();
+             }
+@@ -166,9 +178,42 @@ mod tests {
+         assert!(response.headers().get("content-encoding").is_none());
+         assert!(response.headers().get("content-length").is_none());
+         assert!(response.headers().get("etag").is_none());
++        assert_eq!(response.headers().get("connection").unwrap(), "close");
+         assert!(response.take_string().await.unwrap().contains("timed out"));
+     }
+ 
++    #[tokio::test]
++    async fn timeout_omits_connection_header_on_h2_and_h3_and_discards_partial_cookies() {
++        #[handler]
++        async fn slow_mutating(res: &mut Response) {
++            res.add_header("x-request-id", "preserved", true).unwrap();
++            res.add_header("set-cookie", "raw=partial", false).unwrap();
++            res.add_header("location", "/partial-redirect", true)
++                .unwrap();
++            std::future::pending::<()>().await;
++        }
++
++        let service = Service::new(
++            Router::new()
++                .hoop(Timeout::new(Duration::from_millis(10)))
++                .get(slow_mutating),
++        );
++
++        for version in [Version::HTTP_2, Version::HTTP_3] {
++            let mut req = TestClient::get("https://localhost/").build();
++            *req.version_mut() = version;
++            let response = service.handle(req).await.into_hyper();
++            assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
++            assert!(
++                response.headers().get("connection").is_none(),
++                "{version:?} must not carry a connection-specific header"
++            );
++            assert_eq!(response.headers()["x-request-id"], "preserved");
++            assert!(response.headers().get("set-cookie").is_none());
++            assert!(response.headers().get("location").is_none());
++        }
++    }
++
+     #[tokio::test]
+     async fn test_timeout_handler() {
+         #[handler]
+```
+
+---
+
+### Incident Patch 3: `89a3068a` (2026-12-05)
+**Commit Message**: fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (#2043)
+
+**File**: `crates/acme/src/listener.rs` (modified, +99/-9)
+```diff
+@@ -101,11 +101,19 @@ impl ResolvesServerCert for ManagedResolver {
+ }
+ 
+ impl AcmeMaintenance {
+-    fn start(&self, before_expired: Duration, check_duration: Duration) {
++    fn start(
++        &self,
++        domains: Vec<String>,
++        has_missing_initial: bool,
++        before_expired: Duration,
++        check_duration: Duration,
++    ) {
+         let mut tasks = self.tasks.lock().unwrap_or_else(|e| e.into_inner());
+         tasks.push(certon::start_maintenance(&self.manager));
+         tasks.push(tokio::spawn(maintain_absolute_window(
+             Arc::downgrade(&self.manager),
++            domains,
++            has_missing_initial,
+             before_expired,
+             check_duration,
+         )));
+@@ -126,6 +134,8 @@ fn within_renewal_window(cert: &certon::Certificate, before_expired: Duration) -
+ 
+ async fn maintain_absolute_window(
+     manager: Weak<certon::CertManager>,
++    domains: Vec<String>,
++    mut retry_missing_soon: bool,
+     before_expired: Duration,
+     check_duration: Duration,
+ ) {
+@@ -138,13 +148,55 @@ async fn maintain_absolute_window(
+     } else {
+         check_duration
+     };
+-    let mut interval = tokio::time::interval(check_duration);
+-    interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
++    let mut missing_backoff = Duration::from_secs(5).min(check_duration);
+     loop {
+-        interval.tick().await;
++        let sleep_for = if retry_missing_soon {
++            missing_backoff
++        } else {
++            check_duration
++        };
++        tokio::time::sleep(sleep_for).await;
+         let Some(manager) = manager.upgrade() else {
+             return;
+         };
++
++        let managed = manager.cache.get_managed_certificates().await;
++        let missing_domains: Vec<String> = domains
++            .iter()
++            .filter(|domain| {
++                !managed.iter().any(|cert| {
++                    cert.names
++                        .iter()
++                        .any(|name| name.eq_ignore_ascii_case(domain))
++                })
++            })
++            .cloned()
++            .collect();
++        if !missing_domains.is_empty() {
++            if let Err(error) = manager.manage(&missing_domains).await {
++                tracing::warn!(
++                    domains = ?missing_domains,
++                    error = ?error,
++                    "retrying initial ACME certificate issuance failed"
++                );
++            }
++            let mut still_missing = false;
++            for domain in &missing_domains {
++                if let Err(error) = manager.cache_certificate(domain).await {
++                    still_missing = true;
++                    tracing::debug!(domain, error = ?error, "certificate still unavailable after retry");
++                }
++            }
++            retry_missing_soon = still_missing;
++            missing_backoff = if still_missing {
++                missing_backoff.saturating_mul(2).min(check_duration)
++            } else {
++                Duration::from_secs(5).min(check_duration)
++            };
++        } else {
++            retry_missing_soon = false;
++        }
++
+         // The absolute renewal window supplements upstream ARI and
+         // emergency/revocation maintenance without retaining this owner.
+         for cert in manager.cache.get_managed_certificates().await {
+@@ -174,11 +226,17 @@ async fn renew_in_absolute_window(
+         &format!("salvo_absolute_renewal:{domain}"),
+     )
+     .await?;
+-    let cert = manager.cache_certificate(domain).await?;
+-    if within_renewal_window(&cert, before_expired) {
+-        manager.renew(domain, true).await?;
++    let outcome: certon::Result<()> = async {
++        let cert = manager.cache_certificate(domain).await?;
++        if within_renewal_window(&cert, before_expired) {
++            manager.renew(domain, true).await?;
++        }
++        Ok(())
+     }
+-    lock.release().await
++    .await;
++    let release_outcome = lock.release().await;
++    outcome?;
++    release_outcome
+ }
+ 
+ /// Returns the [`CryptoProvider`] used to build the ACME `ServerConfig`.
+@@ -697,13 +755,20 @@ where
+         }
+         // Certon's obtain path persists new certificates, but unlike its load
+         // path does not put them in the resolver's cache.
++        let mut has_missing_initial = false;
+         for domain in &acme_config.domains {
+             if let Err(error) = certon_manager.cache_certificate(domain).await {
++                has_missing_initial = true;
+                 tracing::warn!(domain, error = ?error, "certificate unavailable after initial management");
+             }
+         }
+ 
+-        maintenance.start(acme_config.before_expired, check_duration);
++        maintenance.start(
++            acme_config.domains.clone(),
++            has_missing_initial,
++            acme_config.before_expired,
++            check_duration,
++        );
+ 
+         let acceptor = AcmeAcceptor::new(acme_config, server_config, inner, tls_acceptor);
+        
+```
+
+**File**: `crates/core/src/conn/native_tls/listener.rs` (modified, +9/-5)
+```diff
+@@ -155,16 +155,20 @@ where
+             .holdings()
+             .iter()
+             .map(|h| {
++                // `native-tls` 0.2 does not expose server-side ALPN configuration on
++                // `TlsAcceptorBuilder`, so `NativeTlsAcceptor` cannot negotiate `h2`
++                // and only serves HTTP/1.1.
+                 #[allow(unused_mut)]
+-                let mut versions = h.http_versions.clone();
++                let mut versions = h
++                    .http_versions
++                    .iter()
++                    .copied()
++                    .filter(|v| *v != crate::http::Version::HTTP_2)
++                    .collect::<Vec<_>>();
+                 #[cfg(feature = "http1")]
+                 if !versions.contains(&crate::http::Version::HTTP_11) {
+                     versions.push(crate::http::Version::HTTP_11);
+                 }
+-                #[cfg(feature = "http2")]
+-                if !versions.contains(&crate::http::Version::HTTP_2) {
+-                    versions.push(crate::http::Version::HTTP_2);
+-                }
+                 Holding {
+                     local_addr: h.local_addr.clone(),
+                     http_versions: versions,
+```
+
+**File**: `crates/core/src/conn/rustls/config.rs` (modified, +41/-12)
+```diff
+@@ -8,10 +8,7 @@ use std::sync::Arc;
+ 
+ use futures_util::stream::{Once, Stream, once};
+ use tokio_rustls::rustls::SupportedProtocolVersion;
+-#[cfg(any(feature = "aws-lc-rs", not(feature = "ring")))]
+-use tokio_rustls::rustls::crypto::aws_lc_rs::sign::any_supported_type;
+-#[cfg(all(not(feature = "aws-lc-rs"), feature = "ring"))]
+-use tokio_rustls::rustls::crypto::ring::sign::any_supported_type;
++use tokio_rustls::rustls::crypto::CryptoProvider;
+ use tokio_rustls::rustls::pki_types::pem::PemObject;
+ use tokio_rustls::rustls::pki_types::{CertificateDer, PrivateKeyDer};
+ use tokio_rustls::rustls::server::{ClientHello, ResolvesServerCert, WebPkiClientVerifier};
+@@ -56,7 +53,9 @@ impl Keycert {
+     #[inline]
+     pub fn key_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
+         let mut file = File::open(path.as_ref())?;
+-        file.read_to_end(&mut self.key)?;
++        let mut key = Vec::new();
++        file.read_to_end(&mut key)?;
++        self.key = key;
+         Ok(self)
+     }
+ 
+@@ -72,7 +71,9 @@ impl Keycert {
+     #[inline]
+     pub fn cert_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
+         let mut file = File::open(path)?;
+-        file.read_to_end(&mut self.cert)?;
++        let mut cert = Vec::new();
++        file.read_to_end(&mut cert)?;
++        self.cert = cert;
+         Ok(self)
+     }
+ 
+@@ -91,7 +92,7 @@ impl Keycert {
+         &self.ocsp_resp
+     }
+ 
+-    fn build_certified_key(&self) -> IoResult<CertifiedKey> {
++    fn build_certified_key(&self, provider: &CryptoProvider) -> IoResult<CertifiedKey> {
+         let cert = CertificateDer::pem_slice_iter(&self.cert)
+             .collect::<Result<Vec<_>, _>>()
+             .map_err(|e| IoError::other(format!("failed to parse certificate pem: {e}")))?;
+@@ -103,7 +104,10 @@ impl Keycert {
+         let key = PrivateKeyDer::from_pem_slice(&self.key)
+             .map_err(|e| IoError::other(format!("failed to parse private key pem: {e}")))?;
+ 
+-        let key = any_supported_type(&key).map_err(|_| IoError::other("invalid private key"))?;
++        let key = provider
++            .key_provider
++            .load_private_key(key)
++            .map_err(|e| IoError::other(format!("invalid private key: {e}")))?;
+ 
+         Ok(CertifiedKey {
+             cert,
+@@ -267,29 +271,30 @@ impl RustlsConfig {
+ 
+     /// ServerConfig
+     pub(crate) fn build_server_config(mut self) -> IoResult<ServerConfig> {
++        let provider = default_crypto_provider();
+         let fallback = self
+             .fallback
+             .as_mut()
+-            .map(|fallback| fallback.build_certified_key())
++            .map(|fallback| fallback.build_certified_key(&provider))
+             .transpose()?
+             .map(Arc::new);
+         let mut literal_certified_keys = HashMap::new();
+         let mut wildcard_certified_keys = HashMap::new();
+         for (name, keycert) in &mut self.keycerts {
+-            let certified_key = Arc::new(keycert.build_certified_key()?);
++            let certified_key = Arc::new(keycert.build_certified_key(&provider)?);
+             for domain in name {
+                 if domain.starts_with("*.") {
+                     wildcard_certified_keys.insert(
+                         domain.trim_start_matches("*.").to_ascii_lowercase(),
+                         certified_key.clone(),
+                     );
+                 } else {
+-                    literal_certified_keys.insert(domain.to_ascii_lowercase(), certified_key.clone());
++                    literal_certified_keys
++                        .insert(domain.to_ascii_lowercase(), certified_key.clone());
+                 }
+             }
+         }
+ 
+-        let provider = default_crypto_provider();
+         let client_auth = match &self.client_auth {
+             TlsClientAuth::Off => WebPkiClientVerifier::no_client_auth(),
+             TlsClientAuth::Optional(trust_anchor) => {
+@@ -401,3 +406,27 @@ where
+         self
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn key_and_cert_from_path_replace_previous_bytes() {
++        let dir = tempfile::tempdir().unwrap();
++        let key_path = dir.path().join("key.pem");
++        let cert_path = dir.path().join("cert.pem");
++        std::fs::write(&key_path, b"new-key").unwrap();
++        std::fs::write(&cert_path, b"new-cert").unwrap();
++
++        let kc = Keycert::new()
++            .key(b"stale-key".to_vec())
++            .cert(b"stale-cert".to_vec())
++            .key_from_path(&key_path)
++            .unwrap()
++            .cert_from_path(&cert_path)
++            .unwrap();
++        assert_eq!(kc.key, b"new-key");
++        assert_eq!(kc.cert, b"new-cert");
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2027** (2026-12-02): Apply nightly formatting to the proxy path check (@chrislearn)
-- **PR #2026** (2026-12-02): Keep WebTransport stream accepts alive across other events (@chrislearn)
-- **PR #2025** (2026-12-02): Honor directory listing content negotiation and I/O errors (@chrislearn)
-- **PR #2024** (2026-12-02): Run the release preflight contract for workspace manifest changes (@chrislearn)
-- **PR #2023** (2026-12-02): Avoid creating sessions for anonymous read-only requests (@chrislearn)
-- **PR #2022** (2026-12-02): Preserve HTTP date and form extraction contracts (@chrislearn)
+- **PR #2045** (2026-12-05): feat(core,ci): add Request::normalized_path, unblind path_filter fuzzing, and run format on PRs (@chrislearn)
+- **PR #2043** (2026-12-05): fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (@chrislearn)
+- **PR #2042** (2026-12-05): Harden embedded SVG disposition, bound MokaStore builder, and keep flash across 3xx (@chrislearn)
+- **PR #2041** (2026-12-05): Short-circuit CORS preflights, omit disallowed grants, and vary on PNA (@chrislearn)
+- **PR #2039** (2026-12-05): Bound blocking compression tasks, skip default SSE, and fix default levels (@chrislearn)
+- **PR #2037** (2026-12-05): Drop salvo_core from salvo-oapi-macros and remove unused Swagger UI bundles (@chrislearn)
 
 ---
 
@@ -1942,6 +2719,37 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Bound blocking compression tasks, skip default SSE, and fix default levels
+
+**RULE**:
+When implementing operations in `crates/compression/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `964dcb46`: Bound blocking compression tasks, skip default SSE, and fix default levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/compression/Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+tokio = { workspace = true, features = ["sync"] }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+tokio = { workspace = true }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `964dcb46` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

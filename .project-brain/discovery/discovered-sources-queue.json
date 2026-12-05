@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T13:36:18.912Z",
+  "updated_at": "2026-12-05T14:11:56.456Z",
   "stats": {
-    "total_discovered": 14556,
+    "total_discovered": 14558,
     "approved_pending_harvest": 13833,
     "harvested_count": 0,
-    "rejected_count": 723,
+    "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13834,
+      "COMMUNITY_AND_EXPERT": 13836,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -315201,6 +315201,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
         "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-6773FE5AB53F": {
+      "id": "SRC-6773FE5AB53F",
+      "url": "http://127.0.0.1:5801/",
+      "title": "http://127.0.0.1:5801/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T14:11:56.233Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-9F58241EF5DE": {
+      "id": "SRC-9F58241EF5DE",
+      "url": "http://localhost/missing",
+      "title": "http://localhost/missing",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T14:11:56.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
       }
     }
   }

@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "fc0145927fed28f3632d102f385214f62a4bbb5228e4e120a77f895d0eaee45a",
-    "lastHarvestedAt": "2026-12-01T18:01:43.070Z",
+    "contentHash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+    "lastHarvestedAt": "2026-12-05T14:11:50.977Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "92435d79",
+    "sourceVersion": "89a3068a",
     "license": "Apache-2.0",
-    "contentHash": "97a42ad99896f27fa47f9c6e8d13465a5ccd5256c58cb16a32a54b1160302af0",
-    "lastHarvestedAt": "2026-12-04T05:05:18.620Z",
+    "contentHash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+    "lastHarvestedAt": "2026-12-05T14:10:09.313Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "218979c7",
+    "sourceVersion": "3bf3ea0f",
     "license": "Apache-2.0",
-    "contentHash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
-    "lastHarvestedAt": "2026-12-04T16:37:44.201Z",
+    "contentHash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
+    "lastHarvestedAt": "2026-12-05T14:10:17.049Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {

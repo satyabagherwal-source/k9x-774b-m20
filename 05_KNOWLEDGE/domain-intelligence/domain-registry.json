@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T13:49:33.569Z",
-  "total_records": 3429,
+  "last_updated": "2026-12-05T14:12:01.087Z",
+  "total_records": 3431,
   "domains": {
     "A": {
       "total": 34,
@@ -1490,7 +1490,7 @@
       ]
     },
     "G": {
-      "total": 556,
+      "total": 558,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2047,7 +2047,9 @@
         "domain_intelligence-architecture-intelligence-supersoniclabs-julia-1-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-apple-lensvlm-9b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11461,8 +11463,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "ab971914ef8f130dc42895267a265049af49fd319c096b6f076e6f234ecab297",
-      "created_at": "2026-12-04T16:37:44.754Z"
+      "content_hash": "867dd7bced42cb5a086d67d453d721aa4a375df7e3f84c8868d99de8ecc24bc1",
+      "created_at": "2026-12-05T14:10:17.810Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11530,8 +11532,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "1d467a0c0d7ea3abcaf91345bdf8bcbe59ea7fed295c72f0f4a320fb968bfc15",
-      "created_at": "2026-12-04T16:37:51.004Z"
+      "content_hash": "c9a0ad64e6325014cfb471c98bf8744b240be3640722608a0877bfce0f66a985",
+      "created_at": "2026-12-05T14:12:01.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -11722,8 +11724,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "fc1bfe50da50b7c4d2a579fc14fb2693a104af9c5897a56feb0202f7fab6ca19",
-      "created_at": "2026-12-04T05:05:18.917Z"
+      "content_hash": "70a1738800a4a849cd5ffcd2ba02bf833c7d1136aa9cd21411d1f9128b813570",
+      "created_at": "2026-12-05T14:10:10.113Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -11749,8 +11751,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "3c643e2c6309ce1d7ead975b6c3290d3d9c4a6c0a2a54398f7e393badabe3ce9",
-      "created_at": "2026-12-04T05:06:06.095Z"
+      "content_hash": "d11860834f43a06a935fbe308f9558fc3fecfd99c71693b8b8f0151b4f73691b",
+      "created_at": "2026-12-05T14:11:57.382Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -59362,6 +59364,24 @@
       "repository": "mtkennerly-ludusavi-learnings",
       "content_hash": "428d0389f2c0887f20e0a45bb9e1deedcec39b6c61fcf1ff5f5f856a574c881c",
       "created_at": "2026-12-05T11:47:55.977Z"
+    },
+    "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-unsloth-qwen3-8-27b-gguf-architecture-intelligence-unsloth-qwen3-8-27b-gguf-c.md",
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "content_hash": "fe405c216060c4d95fa68f03e6ea74f8ce7f9579993446b8f00c00d15f4ee466",
+      "created_at": "2026-12-05T14:11:51.661Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-unsloth-qwen3-8-27b-gguf-learnings-architecture-intelligence-hf-unsloth-qwen3.md",
+      "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "content_hash": "7904af67a934c80436b97c486d8273c58adbd7f1ba5ad076bdd8114b313b91a8",
+      "created_at": "2026-12-05T14:11:59.370Z"
     }
   }
 }

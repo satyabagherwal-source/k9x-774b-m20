@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-O6A2",
-    "timestamp": "2026-12-03T22:58:02.571Z",
-    "repository": "Diffuspace/Clover-35B-A3B-Preview",
-    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-O89I",
-    "timestamp": "2026-12-03T22:58:05.142Z",
-    "repository": "orf/gping",
-    "learningId": "learn-github-orf-gping",
-    "contentHash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-OE9A",
-    "timestamp": "2026-12-03T22:58:12.910Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-OI1M",
     "timestamp": "2026-12-03T22:58:17.818Z",
     "repository": "volcengine/OpenViking",
@@ -7492,6 +7447,51 @@
     "contentHash": "d0c3ebe8847da496f619c7a89ba94f3a30c17bf31047e64e9ac64c1847abc8a2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-P0D5",
+    "timestamp": "2026-12-05T14:10:09.305Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-P6C3",
+    "timestamp": "2026-12-05T14:10:17.043Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-R6T8",
+    "timestamp": "2026-12-05T14:11:50.972Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

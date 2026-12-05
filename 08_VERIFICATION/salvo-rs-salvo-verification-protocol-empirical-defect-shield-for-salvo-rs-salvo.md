@@ -4,22 +4,22 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "534cfc73",
+  "source_version": "89a3068a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T02:08:43.867Z",
+  "timestamp": "2026-12-05T14:10:09.745Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `534cfc73`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T02:08:43.867Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `89a3068a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T14:10:09.745Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `salvo-rs/salvo` (Commit: `534cfc73`)
+- **Target Repository**: `salvo-rs/salvo` (Commit: `89a3068a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:08:42.218Z  
+> **Harvest Timestamp**: 2026-12-05T14:10:07.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4477 stars
+- **Stars / Engagement**: 4480 stars
 
 ---
 
@@ -558,7 +558,7 @@ impl Catcher {
         res: &mut Response,
         conn: crate::ConnCtrl,
     ) {
-        let mut ctrl = FlowCtrl::with_conn(
+        let mut ctrl = FlowCtrl::for_catcher(
             self.hoops.iter().chain([&self.goal]).cloned().collect(),
             conn,
         );
@@ -656,7 +656,6 @@ cfg_feature! {
             let status = res.status_code.unwrap_or(StatusCode::NOT_FOUND);
             if (status.is_server_error() || status.is_client_error())
                 && (res.body.is_none() || res.body.is_error())
- 
 ```
 
 ### Core Architecture Module: `crates/core/src/cfg.rs`
@@ -1898,524 +1897,812 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `534cfc73` (2026-12-02)
-**Commit Message**: Release 1.2.2
+### Incident Patch 1: `964dcb46` (2026-12-05)
+**Commit Message**: Bound blocking compression tasks, skip default SSE, and fix default levels (#2039)
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
+**File**: `crates/compression/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
- 
- ## [Unreleased]
- 
-+## [1.2.2] - 2026-12-02
-+
-+### Fixed
-+
-+- Reject ambiguous path parameters during strict proxy forwarding. The built-in
-+  pooled proxy clients also reject NTLM and Negotiate credentials before forwarding.
-+- Preserve form parsing errors in `Request::try_form_or_query`. File and seekable
-+  responses handle modification times outside the HTTP date range without panicking.
-+- Skip the session cookie and store write for new, unchanged sessions when
-+  `save_unchanged(false)` is set. Existing sessions still renew their configured TTL.
-+- Honor `Accept` when serving directory listings, include `Vary: Accept`, and
-+  report directory read errors. Return HTTP 406 when no listing format is acceptable.
-+- Keep pending stream accepts alive in both WebTransport examples while handling
-+  other events, and continue serving the session after an empty stream.
-+
- ## [1.2.1] - 2026-11-17
- 
- ### Added
+@@ -34,7 +34,7 @@ futures-util = { workspace = true }
+ indexmap = { workspace = true }
+ salvo_core = { workspace = true }
+ smallvec = { workspace = true }
+-tokio = { workspace = true }
++tokio = { workspace = true, features = ["sync"] }
+ tokio-util = { workspace = true, features = ["io"] }
+ tracing = { workspace = true }
+ zstd = { workspace = true, optional = true, features = ["default"] }
 ```
 
-**File**: `Cargo.toml` (modified, +22/-22)
+**File**: `crates/compression/src/encoder.rs` (modified, +27/-4)
 ```diff
-@@ -3,7 +3,7 @@ members = ["crates/*"]
- resolver = "3"
- 
- [workspace.package]
--version = "1.2.1"
-+version = "1.2.2"
- authors = ["Chris Young <chris@veco.id>"]
- edition = "2024"
- rust-version = "1.95"
-@@ -25,28 +25,28 @@ categories = [
- 
- [workspace.dependencies]
- # Internal crate requirements track workspace.package.version.
--salvo_macros = { version = "1.2.1", path = "crates/macros", default-features = false }
--salvo_core = { version = "1.2.1", path = "crates/core", default-features = false }
--salvo_extra = { version = "1.2.1", path = "crates/extra", default-features = false }
--salvo-acme = { version = "1.2.1", path = "crates/acme", default-features = false }
--salvo-compression = { version = "1.2.1", path = "crates/compression", default-features = false }
--salvo-cache = { version = "1.2.1", path = "crates/cache", default-features = false }
--salvo-cors = { version = "1.2.1", path = "crates/cors", default-features = false }
--salvo-csrf = { version = "1.2.1", path = "crates/csrf", default-features = false }
--salvo-flash = { version = "1.2.1", path = "crates/flash", default-features = false }
-+salvo_macros = { version = "1.2.2", path = "crates/macros", default-features = false }
-+salvo_core = { version = "1.2.2", path = "crates/core", default-features = false }
-+salvo_extra = { version = "1.2.2", path = "crates/extra", default-features = false }
-+salvo-acme = { version = "1.2.2", path = "crates/acme", default-features = false }
-+salvo-compression = { version = "1.2.2", path = "crates/compression", default-features = false }
-+salvo-cache = { version = "1.2.2", path = "crates/cache", default-features = false }
-+salvo-cors = { version = "1.2.2", path = "crates/cors", default-features = false }
-+salvo-csrf = { version = "1.2.2", path = "crates/csrf", default-features = false }
-+salvo-flash = { version = "1.2.2", path = "crates/flash", default-features = false }
- salvo-http3 = { version = "0.7.0", default-features = false }
--salvo-jwt-auth = { version = "1.2.1", path = "crates/jwt-auth", default-features = false }
--salvo-oapi = { version = "1.2.1", path = "./crates/oapi", default-features = false }
--salvo-oapi-macros = { version = "1.2.1", path = "crates/oapi-macros", default-features = false }
--salvo-otel = { version = "1.2.1", path = "crates/otel", default-features = false }
--salvo-proxy = { version = "1.2.1", path = "crates/proxy", default-features = false }
--salvo-rate-limiter = { version = "1.2.1", path = "crates/rate-limiter", default-features = false }
--salvo-serde-util = { version = "1.2.1", path = "crates/serde-util", default-features = true }
--salvo-serve-static = { version = "1.2.1", path = "crates/serve-static", default-features = false }
--salvo-session = { version = "1.2.1", path = "crates/session", default-features = false }
--salvo-craft = { version = "1.2.1", path = "crates/craft", default-features = false }
--salvo-craft-macros = { version = "1.2.1", path = "crates/craft-macros", default-features = false }
--salvo-tus = { version = "1.2.1", path = "crates/tus", default-features = false }
-+salvo-jwt-auth = { version = "1.2.2", path = "crates/jwt-auth", default-features = false }
-+salvo-oapi = { version = "1.2.2", path = "./crates/oapi", default-features = false }
-+salvo-oapi-macros = { version = "1.2.2", path = "crates/oapi-macros", default-features = false }
-+salvo-otel = { version = "1.2.2", path = "crates/otel", default-features = false }
-+salvo-proxy = { version = "1.2.2", path = "crates/proxy", default-features = false }
-+salvo-rate-limiter = { version = "1.2.2", path = "crates/rate-limiter", default-features = false }
-+salvo-serde-util = { version = "1.2.2", path = "crates/serde-util", default-features = true }
-+salvo-serve-static = { version = "1.2.2", path = "crates/serve-static", default-features = false }
-+salvo-session = { version = "1.2.2", path = "crates/session", default-features = false }
-+salvo-craft = { version = "1.2.2", path = "crates/craft", default-features = false }
-+salvo-craft-macros = { version = "1.2.2", path = "crates/craft-macros", default-features = false }
-+salvo-tus = { version = "1.2.2", path = "crates/tus", default-features = false }
- 
- certon = "0.4"
- 
+@@ -46,7 +46,8 @@ impl CompressionLevel {
+     #[cfg(feature = "brotli")]
+     fn into_brotli(self) -> BrotliEncoder<Writer> {
+         let quality = match self {
+-            Self::Fastest | Self::Default => 0,
++            Self::Fastest => 0,
++            Self::Default => 4,
+             Self::Minsize => 11,
+             Self::Precise(quality) => quality.min(11),
+         };
+@@ -61,7 +62,8 @@ impl CompressionLevel {
+     #[cfg(feature = "deflate")]
+     fn into_deflate(self) -> ZlibEncoder<Writer> {
+         let compression = match self {
+-            Self::Fastest | Self::Default => flate2::Compression::fast(),
++            Self::Fastest => flate2::Compression::fast(),
++            Self::Default => flate2::Compression::default(),
+             Self::Minsize => flate2::Compression::best(),
+             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
+         };
+@@ -71,7 +73,8 @@ impl CompressionLevel {
+     #[cfg(feature = "gzip")]
+     fn into_gzip(self) -> GzEncoder<Writer> {
+         let compression = match self {
+-            Self::Fastest | Self::Default => flate2::Compression::fast(),
++            Self::Fastest => flate2::Compression::fast(),
++            Self::Default => flate2::Compression::default(),
+             Self::Minsize => flate2::Compression::best(),
+             Self::Precise(quality) => flate2::Compression::new(quality.min(10)),
+         };
+@@ -81,7 +84,8 @@ impl CompressionLevel {
+     #[cfg(feature = "zstd")]
+     fn into_zstd(self) -> ZstdEncoder<'static, Writer> {
+         let quality = match self {
+-            Self::Fastest | Self::Default => 1,
++            Self::Fastest => 1,
++            Self::Default => 3,
+             Self::Minsize => 21,
+             Self::Precise(quality) => quality.min(21) as i32,
+         };
+@@ -262,4 +266,23 @@ mod tests {
+         decoder.read_to_string(&mut decompressed).unwrap();
+         assert_eq!(decompressed, "hello");
+     }
++
++    #[cfg(feature = "brotli")]
++    #[test]
++    fn default_level_compresses_better_than_fastest_uncompressed_mode() {
++        let sample: Vec<u8> = "salvo web framework compression benchmark payload "
++            .bytes()
++            .cycle()
++            .take(16 * 1024)
++            .collect();
++        let mut fastest = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Fastest);
++        fastest.write(&sample).unwrap();
++        let fastest_out = fastest.finish().unwrap();
++
++        let mut default = Encoder::new(CompressionAlgo::Brotli, CompressionLevel::Default);
++        default.write(&sample).unwrap();
++        let default_out = default.finish().unwrap();
++
++        assert!(default_out.len() < fastest_out.len());
++    }
+ }
 ```
 
-**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
+**File**: `crates/compression/src/lib.rs` (modified, +35/-1)
 ```diff
-@@ -691,14 +691,14 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
- 
- [[package]]
- name = "salvo"
--version = "1.2.1"
-+version = "1.2.2"
- dependencies = [
-  "salvo_core",
- ]
- 
- [[package]]
- name = "salvo-serde-util"
--version = "1.2.1"
-+version = "1.2.2"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -707,7 +707,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_core"
--version = "1.2.1"
-+version = "1.2.2"
- dependencies = [
-  "async-trait",
-  "base64 0.23.1",
-@@ -746,7 +746,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_macros"
--version = "1.2.1"
-+version = "1.2.2"
- dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
+@@ -398,9 +398,14 @@ impl Compression {
+                 return None;
+             }
+             if let Ok(content_type) = content_type.parse::<Mime>() {
++                // Exclude `text/event-stream` from `text/*` wildcards so Server-Sent
++                // Events are not buffered by codecs unless explicitly configured.
+                 if !self.content_types.iter().any(|citem| {
+                     citem.type_() == content_type.type_()
+-                        && (citem.subtype() == "*" || citem.subtype() == content_type.subtype())
++                        && ((citem.subtype() == "*"
++                            && !(content_type.type_() == mime::TEXT
++                                && content_type.subtype() == mime::EVENT_STREAM))
++                            || citem.subtype() == content_type.subtype())
+                 }) {
+                     return None;
+                 }
+@@ -2029,4 +2034,33 @@ mod tests {
+             assert_eq!(comp_handler.content_types.len(), 1);
+         }
+     }
++
++    #[cfg(feature = "gzip")]
++    #[tokio::test]
++    async fn sse_event_stream_is_excluded_by_default_wildcard_unless_explicitly_enabled() {
++        #[handler]
++        async fn sse_endpoint(res: &mut Response) {
++            res.headers_mut()
++                .insert(CONTENT_TYPE, HeaderValue::from_static("text/event-stream"));
++            res.body(ResBody::Once(bytes::Bytes::from(
++                "data: ping\n\n".repeat(200),
++            )));
++        }
++
++        let default_router = Router::with_hoop(Compression::new()).get(sse_endpoint);
++        let res = TestClient::get("http://127.0.0.1:5801/")
++            .add_header(ACCEPT_ENCODING, "gzip", true)
++            .send(default_router)
++            .await;
++        assert!(res.headers().get(CONTENT_ENCODING).is_none());
++
++        let opt_in_router =
++            Router::with_hoop(Compression::new().content_types(&[mime::TEXT_EVENT_STREAM]))
++                .get(sse_endpoint);
++        let res = TestClient::get("http://127.0.0.1:5801/")
++            .add_header(ACCEPT_ENCODING, "gzip", true)
++            .send(opt_in_router)
++            .await;
++        assert_eq!(res.headers()[CONTENT_ENCODING], "gzip");
++    }
+ }
 ```
 
-**File**: `examples/mcp/README.md` (modified, +1/-1)
+**File**: `crates/compression/src/stream.rs` (modified, +142/-36)
 ```diff
-@@ -35,7 +35,7 @@ For a standalone application, enable these features:
+@@ -1,13 +1,16 @@
+ //! Compress the body of a response.
+ use std::collections::VecDeque;
++use std::future::Future;
+ use std::io::{Error as IoError, Result as IoResult};
+ use std::pin::Pin;
++use std::sync::{Arc, OnceLock};
+ use std::task::{Context, Poll, ready};
  
- ```toml
- [dependencies]
--salvo = { version = "1.2.1", features = ["tower-compat"] }
-+salvo = { version = "1.2.2", features = ["tower-compat"] }
- rmcp = { version = "3.5.1", features = ["server", "transport-streamable-http-server"] }
- tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
- ```
+ use bytes::Bytes;
+ use futures_util::stream::{BoxStream, Stream};
+ use salvo_core::BoxedError;
+ use salvo_core::http::body::{Body, BytesFrame, HyperBody, ResBody};
++use tokio::sync::Semaphore;
+ use tokio::task::{JoinHandle, spawn_blocking};
+ 
+ use super::{CompressionAlgo, CompressionLevel, Encoder};
+@@ -17,39 +20,96 @@ use super::{CompressionAlgo, CompressionLevel, Encoder};
+ const MAX_CHUNK_SIZE_ENCODE_IN_PLACE: usize = 16 * 1024;
+ 
+ type Encoded = (Option<Encoder>, Bytes);
++type EncodingFuture = Pin<Box<dyn Future<Output = IoResult<Encoded>> + Send>>;
++
++struct AbortOnDrop<T>(JoinHandle<T>);
++
++impl<T> Drop for AbortOnDrop<T> {
++    fn drop(&mut self) {
++        // Dropping a JoinHandle alone detaches its task. Abort queued work
++        // when the response is no longer needed; a blocking task that has
++        // already started keeps its semaphore permit until it finishes.
++        self.0.abort();
++    }
++}
++
++fn default_blocking_capacity() -> Arc<Semaphore> {
++    static CAPACITY: OnceLock<Arc<Semaphore>> = OnceLock::new();
++    CAPACITY
++        .get_or_init(|| {
++            let permits = std::thread::available_parallelism()
++                .map_or(2, |n| n.get().saturating_mul(2).clamp(2, 64));
++            Arc::new(Semaphore::new(permits))
++        })
++        .clone()
++}
++
++fn spawn_bounded_encoding(
++    capacity: Arc<Semaphore>,
++    work: impl FnOnce() -> IoResult<Encoded> + Send + 'static,
++) -> EncodingFuture {
++    if let Ok(permit) = capacity.clone().try_acquire_owned() {
++        let mut task = AbortOnDrop(spawn_blocking(move || {
++            let _permit = permit;
++            work()
++        }));
++        return Box::pin(async move {
++            (&mut task.0)
++                .await
++                .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
++        });
++    }
++    Box::pin(async move {
++        let permit = capacity
++            .acquire_owned()
++            .await
++            .map_err(|e| IoError::other(format!("compression semaphore closed: {e}")))?;
++        let mut task = AbortOnDrop(spawn_blocking(move || {
++            let _permit = permit;
++            work()
++        }));
++        (&mut task.0)
++            .await
++            .map_err(|e| IoError::other(format!("blocking compression task failed: {e}")))?
++    })
++}
+ 
+ pub(super) struct EncodeStream<B> {
+     encoder: Option<Encoder>,
+     body: B,
+     eof: bool,
+-    offload: bool,
++    always_offload: bool,
++    offload_finish: bool,
++    capacity: Arc<Semaphore>,
+     trailers: Option<BytesFrame>,
+     pending_frame: Option<BytesFrame>,
+     input_finished: bool,
+-    encoding: Option<JoinHandle<IoResult<Encoded>>>,
+-}
+-
+-impl<B> Drop for EncodeStream<B> {
+-    fn drop(&mut self) {
+-        if let Some(encoding) = &self.encoding {
+-            // Dropping a JoinHandle alone detaches its task. Abort queued work
+-            // when the response is no longer needed; a blocking task that has
+-            // already started must still finish on its worker thread.
+-            encoding.abort();
+-        }
+-    }
++    encoding: Option<EncodingFuture>,
+ }
+ 
+ impl<B> EncodeStream<B> {
+     #[allow(unused_variables)]
+     pub(super) fn new(algo: CompressionAlgo, level: CompressionLevel, body: B) -> Self {
++        Self::with_capacity(algo, level, body, default_blocking_capacity())
++    }
++
++    #[allow(unreachable_code, unused_variables)]
++    pub(super) fn with_capacity(
++        algo: CompressionAlgo,
++        level: CompressionLevel,
++        body: B,
++        capacity: Arc<Semaphore>,
++    ) -> Self {
++        let always_offload = matches!(
++            level,
++            CompressionLevel::Minsize | CompressionLevel::Precise(_)
++        );
+         Self {
+             body,
+             eof: false,
+-            offload: matches!(
+-                level,
+-                CompressionLevel::Minsize | CompressionLevel::Precise(_)
+-            ),
++            always_offload,
++            offload_finish: always_offload,
++            capacity,
+             trailers: None,
+             pending_frame: None,
+             input_finished: false,
+@@ -62,9 +122,10 @@ impl<B> EncodeStream<B> {
+         let Some(mut encoder) = self.encoder.take() else {
+             return Err(IoError::other("compression encoder is unavailable"));
+         };
+-        self.offload |= chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
+-        if self.offload {
+-            self.encoding = Some(spawn_blocking(move || {
++        let offload_chunk = self.always_offload || chunk.len() >= MAX_CHUNK_SIZE_ENCODE_IN_PLACE;
++        self.offload_finish |= offload_chunk;
++        if offload_chunk {
++            self.encoding = Some(spawn_bounded_encoding(self.capacity.clone
 ```
 
 ---
 
-### Incident Patch 2: `caffbc45` (2026-12-02)
-**Commit Message**: Keep WebTransport stream accepts alive across other events (#2026)
+### Incident Patch 2: `5be12b84` (2026-12-05)
+**Commit Message**: Omit Connection header on H2/H3 timeouts and discard partial cookies (#2034)
 
-* Keep WebTransport stream accepts alive across other events
-
-* Keep WebTransport sessions alive after an empty stream
-
-**File**: `.github/workflows/webtransport-examples.yml` (added, +35/-0)
+**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,35 @@
-+name: WebTransport examples
-+permissions:
-+  contents: read
-+on:
-+  pull_request:
-+    paths: &webtransport_paths
-+      - 'examples/webtransport*/**'
-+      - 'examples/Cargo.toml'
-+      - 'Cargo.toml'
-+      - 'crates/core/Cargo.toml'
-+      - 'crates/salvo/Cargo.toml'
-+      - 'crates/core/certs/**'
-+      - 'crates/core/src/conn/**'
-+      - 'crates/core/src/http/request.rs'
-+      - 'crates/core/src/proto.rs'
-+      - 'crates/core/src/server.rs'
-+      - 'crates/core/src/service.rs'
-+      - '.github/workflows/webtransport-examples.yml'
-+  push:
-+    branches: [main]
-+    paths: *webtransport_paths
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
-+jobs:
-+  loopback:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        with:
-+          toolchain: stable
-+      - run: cargo test -p example-webtransport -p example-webtransport-acme-http01
-+        working-directory: ./examples
-```
-
-**File**: `examples/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -55,6 +55,7 @@ parking_lot = "0.12.5"
- password-hash = "0.5.0"
- reqwest = "0.13.1"
- salvo = { path = "../crates/salvo", default-features = true }
-+salvo-http3 = { version = "0.7.0", default-features = false }
- serde = "1.0.228"
- serde_json = "1.0.148"
- thiserror = "2.0.17"
-```
-
-**File**: `examples/webtransport-acme-http01/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ salvo = { workspace = true, features = [
-     "anyhow",
-     "serve-static",
- ] }
-+salvo-http3.workspace = true
- tokio = { workspace = true, features = ["macros"] }
- tracing.workspace = true
- tracing-subscriber.workspace = true
-```
-
-**File**: `examples/webtransport-acme-http01/src/main.rs` (modified, +32/-10)
-```diff
-@@ -4,6 +4,7 @@ use anyhow::{Context, Result};
- use bytes::Bytes;
- use salvo::prelude::*;
- use salvo::proto::webtransport;
-+use salvo_http3::ConnectionState;
- use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
- use tokio::pin;
- 
-@@ -44,8 +45,12 @@ async fn send_chunked(mut send: impl AsyncWrite + Unpin, data: Bytes) -> anyhow:
- }
- 
- #[handler]
--async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
--    let session = req.web_transport_mut().await.unwrap();
-+async fn connect(req: &mut Request, res: &mut Response) -> Result<(), salvo::Error> {
-+    if req.method() != salvo::http::Method::CONNECT {
-+        res.add_header(salvo::http::header::ALLOW, "CONNECT", true)?;
-+        return Err(StatusError::method_not_allowed().into());
-+    }
-+    let session = req.web_transport_mut().await?;
-     let session_id = session.session_id();
- 
-     // This will open a bidirectional stream and send a message to the client right after
-@@ -57,6 +62,11 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
-     tokio::spawn(async move {
-         log_result!(open_bidi_test(stream).await);
-     });
-+    // A pending accept may already own a stream while it waits for its first frame.
-+    // Other events must not drop that accept or start reading from a different stream.
-+    let accepting_bi = session.accept_bi();
-+    pin!(accepting_bi);
-+    let mut listen_for_bi = true;
-     loop {
-         tokio::select! {
-             datagram = datagram_reader.read_datagram() => {
-@@ -72,19 +82,27 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
-                 datagram_sender.send_datagram(datagram)?;
-             }
-             uni_stream = session.accept_uni() => {
--                let (id, stream) = uni_stream?.unwrap();
-+                let Some((id, stream)) = uni_stream? else { break };
- 
-                 let send = session.open_uni(id).await?;
-                 tokio::spawn( async move { log_result!(echo_stream(send, stream).await); });
-             }
--            stream = session.accept_bi() => {
--                if let Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) = stream? {
--                    let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
--                    tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
-+            stream = &mut accepting_bi, if listen_for_bi => {
-+                match stream? {
-+                    Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) => {
-+                        let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
-+                        tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
-+                    }
-+                    // GOAWAY drains the HTTP/3 listener. The other session traffic
-+                    // can continue until the transport itself closes.
-+                    None if session.is_closing() => {
-+                        listen_for_bi = false;
-+                        continue;
-+                    }
-+                    // An individual stream can finish before sending its type.
-+                    None | Some(webtransport::server::AcceptedBi::Request(_, _)) => {}
-                 }
--            }
--            else => {
--                break
-+                accepting_bi.set(session.accept_bi());
-             }
-         }
+@@ -141,6 +141,13 @@ impl FlowCtrl {
+     pub fn conn(&self) -> &ConnCtrl {
+         &self.conn
      }
-@@ -138,3 +156,7 @@ async fn main() {
-     Server::new(acceptor).serve(router).await;
-     http_task.abort();
- }
-+
-+#[cfg(test)]
-+#[path = "../../webtransport/src/interleaving_test.rs"]
-+mod interleaving_test;
++    /// Returns whether this flow is executing [`Catcher`](crate::catcher::Catcher)
++    /// error handlers.
++    #[inline]
++    #[must_use]
++    pub fn is_catching(&self) -> bool {
++        self.catching.unwrap_or_default()
++    }
+     /// Returns whether there is another handler in the chain.
+     #[inline]
+     #[must_use]
 ```
 
-**File**: `examples/webtransport/Cargo.toml` (modified, +1/-0)
+**File**: `crates/extra/src/catch_panic.rs` (modified, +94/-0)
 ```diff
-@@ -9,6 +9,7 @@ rust-version.workspace = true
- anyhow.workspace = true
- futures-util.workspace = true
- salvo = { workspace = true, features = ["quinn", "anyhow", "serve-static"] }
-+salvo-http3.workspace = true
- tokio = { workspace = true, features = ["macros"] }
- tracing.workspace = true
- tracing-subscriber.workspace = true
-```
-
-**File**: `examples/webtransport/src/interleaving_test.rs` (added, +157/-0)
-```diff
-@@ -0,0 +1,157 @@
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use anyhow::{Context, Result};
-+use bytes::Bytes;
-+use rustls::pki_types::CertificateDer;
-+use rustls::pki_types::pem::PemObject;
-+use salvo::conn::quinn::QuinnAcceptor;
-+use salvo::conn::rustls::{Keycert, RustlsConfig, default_crypto_provider};
-+use salvo::prelude::*;
-+use salvo::proto::quinn::{self, rustls};
-+use tokio::io::AsyncReadExt;
-+use tokio::time::timeout;
-+
-+const WAIT: Duration = Duration::from_secs(10);
-+const CERT: &[u8] = include_bytes!("../../../crates/core/certs/cert.pem");
-+const CHAIN: &[u8] = include_bytes!("../../../crates/core/certs/chain.pem");
-+const KEY: &[u8] = include_bytes!("../../../crates/core/certs/key.pem");
-+
-+#[tokio::test]
-+async fn an_ordinary_request_reports_a_handshake_error() {
-+    let mut response = Response::new();
-+    super::connect
-+        .handle(
-+            &mut Request::new(),
-+            &mut Depot::new(),
-+            &mut response,
-+            &mut FlowCtrl::new(Vec::new()),
-+        )
-+        .await;
-+    assert_eq!(response.status_code, Some(StatusCode::METHOD_NOT_ALLOWED));
-+    assert_eq!(response.headers()[salvo::http::header::ALLOW], "CONNECT");
-+}
-+
-+#[tokio::test]
-+async fn other_streams_and_datagrams_preserve_the_pending_bidi_accept() -> Result<()> {
-+    let server_config =
-+        RustlsConfig::new(Keycert::new().cert(CERT).key(KEY)).build_quinn_config()?;
-+    let server_endpoint = quinn::Endpoint::server(server_config, "127.0.0.1:0".parse()?)?;
-+    let address = server_endpoint.local_addr()?;
-+    let server = Server::new(QuinnAcceptor::new(
-+        server_endpoint,
-+        address,
-+        Default::default(),
-+    ));
-+    let handle = server.handle();
-+    let mut task = tokio::spawn(server.try_serve(Router::new().goal(super::connect)));
-+
-+    let result = timeout(WAIT, async {
-+        let mut roots = rustls::RootCertStore::empty();
-+        for cert in CertificateDer::pem_slice_iter(CHAIN) {
-+            roots.add(cert?)?;
-+        }
-+        let mut tls = rustls::ClientConfig::builder_with_provider(default_crypto_provider())
-+            .with_safe_default_protocol_versions()?
-+            .with_root_certificates(roots)
-+            .with_no_client_auth();
-+        tls.alpn_protocols = vec![b"h3".to_vec()];
-+        let mut client = quinn::Endpoint::client("127.0.0.1:0".parse()?)?;
-+        client.set_default_client_config(quinn::ClientConfig::new(Arc::new(
-+            quinn::crypto::rustls::QuicClientConfig::try_from(tls)?,
-+        )));
-+        let connection = client.connect(address, "testserver.com")?.await?;
-+        let mut control = connection.open_uni().await?;
-+        // HTTP/3 control stream and SETTINGS enabling CONNECT, datagrams and WebTransport.
-+        control
-+            .write_all(&[
-+                0, 4, 14, 8, 1, 0x33, 1, 0xab, 0x60, 0x37, 0x42, 1, 0xab, 0x60, 0x37, 0x43, 1,
-+            ])
-+            .await?;
-+        let (mut request, mut response) = connection.open_bi().await?;
-+        assert_eq!(request.id().index(), 0);
-+        request.write_all(&connect_headers()).await?;
-+        assert_eq!(response.read_u8().await?, 1); // response HEADERS
-+
-+        let (mut stream, mut echoed) = connection.open_bi().await?;
-+        // Split the normal two-byte WebTransport stream type across writes.
-+        stream.write_all(&[0x40]).await?;
-+        for payload in [b"\0one", b"\0two"] {
-+            connection.send_datagram(Bytes::from_static(payload))?;
-+            assert_eq!(connection.read_datagram().await?.as_ref(), payload);
-+        }
-+        let mut uni = connection.open_uni().await?;
-+        uni.write_all(b"\x40\x54\0uni").await?;
-+        uni.finish()?;
-+        // Keep the HTTP/3 control and QPACK streams open for the whole session.
-+        let mut protocol_streams = Vec::new();
-+        let mut uni_echo = loop {
-+            let mut incoming = connection.accept_uni().await?;
-+            if incoming.read_u8().await? == 0x40 && incoming.read_u8().await? == 0x54 {
-+                break incoming;
+@@ -26,6 +26,7 @@ use std::panic::AssertUnwindSafe;
+ 
+ use futures_util::FutureExt;
+ 
++use salvo_core::http::header::{LOCATION, SET_COOKIE};
+ use salvo_core::http::{Request, Response, StatusError};
+ use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
+ 
+@@ -63,7 +64,20 @@ impl Handler for CatchPanic {
+             // if the app renders `StatusError::cause`, that would leak internal
+             // details (and possibly request data) to clients.
+             tracing::error!(error = ?e, "panic occurred");
++            let version = res.version();
++            let mut headers = std::mem::take(res.headers_mut());
++            headers.remove(SET_COOKIE);
++            headers.remove(LOCATION);
++            let extensions = std::mem::take(&mut res.extensions);
++            *res = Response::new();
++            *res.version_mut() = version;
++            res.set_headers(headers);
++            res.extensions = extensions;
+             res.render(StatusError::internal_server_error().brief("panic occurred on server"));
++            if ctrl.is_catching() {
++                salvo_core::catcher::write_error_default(req, res, None);
 +            }
-+            protocol_streams.push(incoming);
-+        };
-+        assert_eq!(uni_echo.read_u8().await?, 0); // session ID
-+        assert_eq!(uni_echo.read_to_end(16).await?, b"uni");
-+
-+        stream.write_all(&[0x41, 0, b'p', b'i', b'n', b'g']).await?;
-+        stream.finish()?;
-+        assert_eq!(echoed.read_to_end(16).await?, b"ping");
-+
-+        // Finishing one unused stream does not close the WebTransport session.
-+        let (mut unused, _unused_recv) = connection.open_bi().await?;
-+        unused.finish()?;
-+        let (mut next, mut next_echo) = connection.open_bi().await?;
-+        next.write_all(b"\x40\x41\0next").await?;
-+        next.finish()?;
-+        assert_eq!(next_echo.read_to_end(16).await?, b"next");
-+
-+        // Draining HTTP/3 requests leaves the established datagram session usable.
-+        control.write_all(&[7, 1, 0]).await?; // GOAWAY, push ID zero
-+        let (mut unused, _unused_rec
-```
-
-**File**: `examples/webtransport/src/main.rs` (modified, +31/-10)
-```diff
-@@ -6,6 +6,7 @@ use rcgen::{CertificateParams, KeyPair};
- use salvo::conn::rustls::{Keycert, RustlsConfig};
- use salvo::prelude::*;
- use salvo::proto::webtransport;
-+use salvo_http3::ConnectionState;
- use sha2::{Digest, Sha256};
- use time::{Duration as TimeDuration, OffsetDateTime};
- use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
-@@ -83,8 +84,12 @@ async fn send_chunked(mut send: impl AsyncWrite + Unpin, data: Bytes) -> anyhow:
- }
- 
- #[handler]
--async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
--    let session = req.web_transport_mut().await.unwrap();
-+async fn connect(req: &mut Request, res: &mut Response) -> Result<(), salvo::Error> {
-+    if req.method() != salvo::http::Method::CONNECT {
-+        res.add_header(salvo::http::header::ALLOW, "CONNECT", true)?;
-+        return Err(StatusError::method_not_allowed().into());
-+    }
-+    let session = req.web_transport_mut().await?;
-     let session_id = session.session_id();
- 
-     // This will open a bidirectional stream and send a message to the client right after
-@@ -96,6 +101,11 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
-     tokio::spawn(async move {
-         log_result!(open_bidi_test(stream).await);
-     });
-+    // A pending accept may already own a stream while it waits for its first frame.
-+    // Other events must not drop that accept or start reading from a different stream.
-+    let accepting_bi = session.accept_bi();
-+    pin!(accepting_bi);
-+    let mut listen_for_bi = true;
-     loop {
-         tokio::select! {
-             datagram = datagram_reader.read_datagram() => {
-@@ -111,19 +121,27 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
-                 datagram_sender.send_datagram(datagram)?;
-             }
-             uni_stream = session.accept_uni() => {
--                let (id, stream) = uni_stream?.unwrap();
-+                let Some((id, stream)) = uni_stream? else { break };
- 
-                 let send = session.open_uni(id).await?;
-                 tokio::spawn( async move { log_result!(echo_stream(send, stream).await); });
-             }
--            stream = session.accept_bi() => {
--                if let Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) = stream? {
--                    let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
--                    tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
-+            stream = &mut accepting_bi, if listen_for_bi => {
-+                match stream? {
-+                    Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) => {
-+                        let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
-+                        tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
-+                    }
-+                    // GOAWAY drains the HTTP/3 listener. The other session traffic
-+                    // can continue until the transport itself closes.
-+                    None if session.is_closing() => {
-+                        listen_for_bi = false;
-+                        continue;
-+                    }
-+                    // An individual stream can finish before sending its type.
-+                    None | Some(webtransport::server::AcceptedBi::Request(_, _)) => {}
-                 }
--            }
--            else => {
--                break
-+                accepting_bi.set(session.accept_bi());
-             }
++            ctrl.skip_rest();
          }
      }
-@@ -200,3 +218,6 @@ mod tests {
-         config.build_quinn_config().unwrap();
+ }
+@@ -104,6 +118,86 @@ mod tests {
+         );
+     }
+ 
++    #[tokio::test]
++    async fn panic_discards_uncommitted_cookies_location_and_skips_remaining_catcher_hoops() {
++        use std::sync::Arc;
++        use std::sync::atomic::{AtomicUsize, Ordering};
++
++        use salvo_core::catcher::Catcher;
++
++        #[handler]
++        async fn panicking_login(res: &mut Response) {
++            res.add_header("x-trace-id", "keep-me", true).unwrap();
++            res.add_header("set-cookie", "raw=uncommitted", false)
++                .unwrap();
++            res.add_header("location", "/dashboard", true).unwrap();
++            panic!("aborted after staging session cookie");
++        }
++
++        let service = Service::new(Router::new().hoop(CatchPanic::new()).get(panicking_login));
++        let response = service
++            .handle(TestClient::get("http://localhost/").build())
++            .await
++            .into_hyper();
++        assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
++        assert_eq!(response.headers()["x-trace-id"], "keep-me");
++        assert!(response.headers().get("set-cookie").is_none());
++        assert!(response.headers().get("location").is_none());
++
++        let trailing = Arc::new(AtomicUsize::new(0));
++        struct TrailingCatcher(Arc<AtomicUsize>);
++        #[async_trait]
++        impl Handler for TrailingCatcher {
++            async fn handle(
++                &self,
++                _req: &mut Request,
++                _depot: &mut Depot,
++                _res: &mut Response,
++                _ctrl: &mut FlowCtrl,
++            ) {
++                self.0.fetch_add(1, Ordering::SeqCst);
++            }
++        }
++        #[handler]
++        async fn panic_in_catcher() {
++            panic!("catcher panic");
++        }
++
++        let service = Service::new(Router::new()).catcher(
++            Catcher::default()
++                .hoop(CatchPanic::new())
++                .hoop(panic_in_catcher)
++                .hoop(TrailingCatcher(trailing.clone())),
++        );
++        let mut res = TestClient::get("http://localhost/missing")
++            .add_header("accept", "text/plain", true)
++            .send(&service)
++            .await;
++        assert_eq!(res.status_code, Some(StatusCode::INTERNAL_SERVER_ERROR));
++        assert!(res.headers().get("content-type").is_some());
++        let body = res.take_string().await.unwrap();
++        assert!(body.contains("500"));
++        assert!(body.contains("panic occurred on server"));
++        assert_eq!(trailing.load(Ordering::SeqCst), 0);
++
++        let hyper_res = service
++            .handle(
++                TestClient::get("http://localhost/missing")
++                    .add_header("accept", "text/plain", true)
++                    .build(),
++            )
++            .await
++            .into_hyper();
++        assert_eq!(hyper_res.status(), StatusCode::INTERNAL_SERVER_ERROR);
++        let wire_bytes = http_body_util::BodyExt::collect(hyper_res.into_body())
++            .await
++            .unwrap()
++            .to_bytes();
++        let wire_text = std::str::from_utf8(&wire_bytes).unwrap();
++        assert!(wire_text.contains("panic occurred on server"));
++        assert_eq!(trailing.load(Ordering::SeqCst), 0);
++    }
++
+     #[tokio::test]
+     #[traced_test]
+     async fn test_catch_panic() {
+```
+
+**File**: `crates/extra/src/timeout.rs` (modified, +47/-2)
+```diff
+@@ -70,8 +70,9 @@
+ use std::fmt::{self, Debug, Formatter};
+ use std::time::Duration;
+ 
++use salvo_core::http::header::{LOCATION, SET_COOKIE};
+ use salvo_core::http::headers::{Connection, HeaderMapExt};
+-use salvo_core::http::{Request, Response, StatusError};
++use salvo_core::http::{Request, Response, StatusError, Version};
+ use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
+ 
+ /// Deadline for downstream handler processing, ending before response-body transmission.
+@@ -131,7 +132,18 @@ impl Handler for Timeout {
+         tokio::select! {
+             _ = ctrl.call_next(req, depot, res) => {},
+             _ = tokio::time::sleep(self.value) => {
+-                res.headers_mut().typed_insert(Connection::close());
++                let version = res.version();
++                let mut headers = std::mem::take(res.headers_mut());
++                headers.remove(SET_COOKIE);
++                headers.remove(LOCATION);
++                let extensions = std::mem::take(&mut res.extensions);
++                *res = Response::new();
++                *res.version_mut() = version;
++                res.set_headers(headers);
++                res.extensions = extensions;
++                if req.version() <= Version::HTTP_11 {
++                    res.headers_mut().typed_insert(Connection::close());
++                }
+                 res.render((self.error)());
+                 ctrl.skip_rest();
+             }
+@@ -166,9 +178,42 @@ mod tests {
+         assert!(response.headers().get("content-encoding").is_none());
+         assert!(response.headers().get("content-length").is_none());
+         assert!(response.headers().get("etag").is_none());
++        assert_eq!(response.headers().get("connection").unwrap(), "close");
+         assert!(response.take_string().await.unwrap().contains("timed out"));
+     }
+ 
++    #[tokio::test]
++    async fn timeout_omits_connection_header_on_h2_and_h3_and_discards_partial_cookies() {
++        #[handler]
++        async fn slow_mutating(res: &mut Response) {
++            res.add_header("x-request-id", "preserved", true).unwrap();
++            res.add_header("set-cookie", "raw=partial", false).unwrap();
++            res.add_header("location", "/partial-redirect", true)
++                .unwrap();
++            std::future::pending::<()>().await;
++        }
++
++        let service = Service::new(
++            Router::new()
++                .hoop(Timeout::new(Duration::from_millis(10)))
++                .get(slow_mutating),
++        );
++
++        for version in [Version::HTTP_2, Version::HTTP_3] {
++            let mut req = TestClient::get("https://localhost/").build();
++            *req.version_mut() = version;
++            let response = service.handle(req).await.into_hyper();
++            assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
++            assert!(
++                response.headers().get("connection").is_none(),
++                "{version:?} must not carry a connection-specific header"
++            );
++            assert_eq!(response.headers()["x-request-id"], "preserved");
++            assert!(response.headers().get("set-cookie").is_none());
++            assert!(response.headers().get("location").is_none());
++        }
++    }
++
+     #[tokio::test]
+     async fn test_timeout_handler() {
+         #[handler]
+```
+
+---
+
+### Incident Patch 3: `89a3068a` (2026-12-05)
+**Commit Message**: fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (#2043)
+
+**File**: `crates/acme/src/listener.rs` (modified, +99/-9)
+```diff
+@@ -101,11 +101,19 @@ impl ResolvesServerCert for ManagedResolver {
+ }
+ 
+ impl AcmeMaintenance {
+-    fn start(&self, before_expired: Duration, check_duration: Duration) {
++    fn start(
++        &self,
++        domains: Vec<String>,
++        has_missing_initial: bool,
++        before_expired: Duration,
++        check_duration: Duration,
++    ) {
+         let mut tasks = self.tasks.lock().unwrap_or_else(|e| e.into_inner());
+         tasks.push(certon::start_maintenance(&self.manager));
+         tasks.push(tokio::spawn(maintain_absolute_window(
+             Arc::downgrade(&self.manager),
++            domains,
++            has_missing_initial,
+             before_expired,
+             check_duration,
+         )));
+@@ -126,6 +134,8 @@ fn within_renewal_window(cert: &certon::Certificate, before_expired: Duration) -
+ 
+ async fn maintain_absolute_window(
+     manager: Weak<certon::CertManager>,
++    domains: Vec<String>,
++    mut retry_missing_soon: bool,
+     before_expired: Duration,
+     check_duration: Duration,
+ ) {
+@@ -138,13 +148,55 @@ async fn maintain_absolute_window(
+     } else {
+         check_duration
+     };
+-    let mut interval = tokio::time::interval(check_duration);
+-    interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
++    let mut missing_backoff = Duration::from_secs(5).min(check_duration);
+     loop {
+-        interval.tick().await;
++        let sleep_for = if retry_missing_soon {
++            missing_backoff
++        } else {
++            check_duration
++        };
++        tokio::time::sleep(sleep_for).await;
+         let Some(manager) = manager.upgrade() else {
+             return;
+         };
++
++        let managed = manager.cache.get_managed_certificates().await;
++        let missing_domains: Vec<String> = domains
++            .iter()
++            .filter(|domain| {
++                !managed.iter().any(|cert| {
++                    cert.names
++                        .iter()
++                        .any(|name| name.eq_ignore_ascii_case(domain))
++                })
++            })
++            .cloned()
++            .collect();
++        if !missing_domains.is_empty() {
++            if let Err(error) = manager.manage(&missing_domains).await {
++                tracing::warn!(
++                    domains = ?missing_domains,
++                    error = ?error,
++                    "retrying initial ACME certificate issuance failed"
++                );
++            }
++            let mut still_missing = false;
++            for domain in &missing_domains {
++                if let Err(error) = manager.cache_certificate(domain).await {
++                    still_missing = true;
++                    tracing::debug!(domain, error = ?error, "certificate still unavailable after retry");
++                }
++            }
++            retry_missing_soon = still_missing;
++            missing_backoff = if still_missing {
++                missing_backoff.saturating_mul(2).min(check_duration)
++            } else {
++                Duration::from_secs(5).min(check_duration)
++            };
++        } else {
++            retry_missing_soon = false;
++        }
++
+         // The absolute renewal window supplements upstream ARI and
+         // emergency/revocation maintenance without retaining this owner.
+         for cert in manager.cache.get_managed_certificates().await {
+@@ -174,11 +226,17 @@ async fn renew_in_absolute_window(
+         &format!("salvo_absolute_renewal:{domain}"),
+     )
+     .await?;
+-    let cert = manager.cache_certificate(domain).await?;
+-    if within_renewal_window(&cert, before_expired) {
+-        manager.renew(domain, true).await?;
++    let outcome: certon::Result<()> = async {
++        let cert = manager.cache_certificate(domain).await?;
++        if within_renewal_window(&cert, before_expired) {
++            manager.renew(domain, true).await?;
++        }
++        Ok(())
+     }
+-    lock.release().await
++    .await;
++    let release_outcome = lock.release().await;
++    outcome?;
++    release_outcome
+ }
+ 
+ /// Returns the [`CryptoProvider`] used to build the ACME `ServerConfig`.
+@@ -697,13 +755,20 @@ where
+         }
+         // Certon's obtain path persists new certificates, but unlike its load
+         // path does not put them in the resolver's cache.
++        let mut has_missing_initial = false;
+         for domain in &acme_config.domains {
+             if let Err(error) = certon_manager.cache_certificate(domain).await {
++                has_missing_initial = true;
+                 tracing::warn!(domain, error = ?error, "certificate unavailable after initial management");
+             }
+         }
+ 
+-        maintenance.start(acme_config.before_expired, check_duration);
++        maintenance.start(
++            acme_config.domains.clone(),
++            has_missing_initial,
++            acme_config.before_expired,
++            check_duration,
++        );
+ 
+         let acceptor = AcmeAcceptor::new(acme_config, server_config, inner, tls_acceptor);
+        
+```
+
+**File**: `crates/core/src/conn/native_tls/listener.rs` (modified, +9/-5)
+```diff
+@@ -155,16 +155,20 @@ where
+             .holdings()
+             .iter()
+             .map(|h| {
++                // `native-tls` 0.2 does not expose server-side ALPN configuration on
++                // `TlsAcceptorBuilder`, so `NativeTlsAcceptor` cannot negotiate `h2`
++                // and only serves HTTP/1.1.
+                 #[allow(unused_mut)]
+-                let mut versions = h.http_versions.clone();
++                let mut versions = h
++                    .http_versions
++                    .iter()
++                    .copied()
++                    .filter(|v| *v != crate::http::Version::HTTP_2)
++                    .collect::<Vec<_>>();
+                 #[cfg(feature = "http1")]
+                 if !versions.contains(&crate::http::Version::HTTP_11) {
+                     versions.push(crate::http::Version::HTTP_11);
+                 }
+-                #[cfg(feature = "http2")]
+-                if !versions.contains(&crate::http::Version::HTTP_2) {
+-                    versions.push(crate::http::Version::HTTP_2);
+-                }
+                 Holding {
+                     local_addr: h.local_addr.clone(),
+                     http_versions: versions,
+```
+
+**File**: `crates/core/src/conn/rustls/config.rs` (modified, +41/-12)
+```diff
+@@ -8,10 +8,7 @@ use std::sync::Arc;
+ 
+ use futures_util::stream::{Once, Stream, once};
+ use tokio_rustls::rustls::SupportedProtocolVersion;
+-#[cfg(any(feature = "aws-lc-rs", not(feature = "ring")))]
+-use tokio_rustls::rustls::crypto::aws_lc_rs::sign::any_supported_type;
+-#[cfg(all(not(feature = "aws-lc-rs"), feature = "ring"))]
+-use tokio_rustls::rustls::crypto::ring::sign::any_supported_type;
++use tokio_rustls::rustls::crypto::CryptoProvider;
+ use tokio_rustls::rustls::pki_types::pem::PemObject;
+ use tokio_rustls::rustls::pki_types::{CertificateDer, PrivateKeyDer};
+ use tokio_rustls::rustls::server::{ClientHello, ResolvesServerCert, WebPkiClientVerifier};
+@@ -56,7 +53,9 @@ impl Keycert {
+     #[inline]
+     pub fn key_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
+         let mut file = File::open(path.as_ref())?;
+-        file.read_to_end(&mut self.key)?;
++        let mut key = Vec::new();
++        file.read_to_end(&mut key)?;
++        self.key = key;
+         Ok(self)
+     }
+ 
+@@ -72,7 +71,9 @@ impl Keycert {
+     #[inline]
+     pub fn cert_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
+         let mut file = File::open(path)?;
+-        file.read_to_end(&mut self.cert)?;
++        let mut cert = Vec::new();
++        file.read_to_end(&mut cert)?;
++        self.cert = cert;
+         Ok(self)
+     }
+ 
+@@ -91,7 +92,7 @@ impl Keycert {
+         &self.ocsp_resp
+     }
+ 
+-    fn build_certified_key(&self) -> IoResult<CertifiedKey> {
++    fn build_certified_key(&self, provider: &CryptoProvider) -> IoResult<CertifiedKey> {
+         let cert = CertificateDer::pem_slice_iter(&self.cert)
+             .collect::<Result<Vec<_>, _>>()
+             .map_err(|e| IoError::other(format!("failed to parse certificate pem: {e}")))?;
+@@ -103,7 +104,10 @@ impl Keycert {
+         let key = PrivateKeyDer::from_pem_slice(&self.key)
+             .map_err(|e| IoError::other(format!("failed to parse private key pem: {e}")))?;
+ 
+-        let key = any_supported_type(&key).map_err(|_| IoError::other("invalid private key"))?;
++        let key = provider
++            .key_provider
++            .load_private_key(key)
++            .map_err(|e| IoError::other(format!("invalid private key: {e}")))?;
+ 
+         Ok(CertifiedKey {
+             cert,
+@@ -267,29 +271,30 @@ impl RustlsConfig {
+ 
+     /// ServerConfig
+     pub(crate) fn build_server_config(mut self) -> IoResult<ServerConfig> {
++        let provider = default_crypto_provider();
+         let fallback = self
+             .fallback
+             .as_mut()
+-            .map(|fallback| fallback.build_certified_key())
++            .map(|fallback| fallback.build_certified_key(&provider))
+             .transpose()?
+             .map(Arc::new);
+         let mut literal_certified_keys = HashMap::new();
+         let mut wildcard_certified_keys = HashMap::new();
+         for (name, keycert) in &mut self.keycerts {
+-            let certified_key = Arc::new(keycert.build_certified_key()?);
++            let certified_key = Arc::new(keycert.build_certified_key(&provider)?);
+             for domain in name {
+                 if domain.starts_with("*.") {
+                     wildcard_certified_keys.insert(
+                         domain.trim_start_matches("*.").to_ascii_lowercase(),
+                         certified_key.clone(),
+                     );
+                 } else {
+-                    literal_certified_keys.insert(domain.to_ascii_lowercase(), certified_key.clone());
++                    literal_certified_keys
++                        .insert(domain.to_ascii_lowercase(), certified_key.clone());
+                 }
+             }
+         }
+ 
+-        let provider = default_crypto_provider();
+         let client_auth = match &self.client_auth {
+             TlsClientAuth::Off => WebPkiClientVerifier::no_client_auth(),
+             TlsClientAuth::Optional(trust_anchor) => {
+@@ -401,3 +406,27 @@ where
+         self
      }
  }
 +
 +#[cfg(test)]
-+mod interleaving_test;
++mod tests {
++    use super::*;
++
++    #[test]
++    fn key_and_cert_from_path_replace_previous_bytes() {
++        let dir = tempfile::tempdir().unwrap();
++        let key_path = dir.path().join("key.pem");
++        let cert_path = dir.path().join("cert.pem");
++        std::fs::write(&key_path, b"new-key").unwrap();
++        std::fs::write(&cert_path, b"new-cert").unwrap();
++
++        let kc = Keycert::new()
++            .key(b"stale-key".to_vec())
++            .cert(b"stale-cert".to_vec())
++            .key_from_path(&key_path)
++            .unwrap()
++            .cert_from_path(&cert_path)
++            .unwrap();
++        assert_eq!(kc.key, b"new-key");
++        assert_eq!(kc.cert, b"new-cert");
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2027** (2026-12-02): Apply nightly formatting to the proxy path check (@chrislearn)
-- **PR #2026** (2026-12-02): Keep WebTransport stream accepts alive across other events (@chrislearn)
-- **PR #2025** (2026-12-02): Honor directory listing content negotiation and I/O errors (@chrislearn)
-- **PR #2024** (2026-12-02): Run the release preflight contract for workspace manifest changes (@chrislearn)
-- **PR #2023** (2026-12-02): Avoid creating sessions for anonymous read-only requests (@chrislearn)
-- **PR #2022** (2026-12-02): Preserve HTTP date and form extraction contracts (@chrislearn)
+- **PR #2045** (2026-12-05): feat(core,ci): add Request::normalized_path, unblind path_filter fuzzing, and run format on PRs (@chrislearn)
+- **PR #2043** (2026-12-05): fix(tls,acme): honor custom rustls provider, omit unsupported native-tls h2, and harden acme renewal (@chrislearn)
+- **PR #2042** (2026-12-05): Harden embedded SVG disposition, bound MokaStore builder, and keep flash across 3xx (@chrislearn)
+- **PR #2041** (2026-12-05): Short-circuit CORS preflights, omit disallowed grants, and vary on PNA (@chrislearn)
+- **PR #2039** (2026-12-05): Bound blocking compression tasks, skip default SSE, and fix default levels (@chrislearn)
+- **PR #2037** (2026-12-05): Drop salvo_core from salvo-oapi-macros and remove unused Swagger UI bundles (@chrislearn)
 
 ---
 
@@ -2435,45 +2722,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 1.2.2
+## X. Bound blocking compression tasks, skip default SSE, and fix default levels
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/compression/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `534cfc73`: Release 1.2.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `964dcb46`: Bound blocking compression tasks, skip default SSE, and fix default levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/compression/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [1.2.2] - 2026-12-02
-
-### Fixed
-
-- Reject ambiguous path parameters during strict proxy forwarding. The built-in
-  pooled proxy clients also reject NTLM and Negotiate credentials before forwarding.
-- Preserve form parsing errors in `Request::try_form_or_query`. File and seekable
-  responses handle modification times outside the HTTP date range without panicking.
-- Skip the session cookie and store write for new, unchanged sessions when
-  `save_unchanged(false)` is set. Existing sessions still renew their configured TTL.
-- Honor `Accept` when serving directory listings, include `Vary: Accept`, and
-  report directory read errors. Return HTTP 406 when no listing format is acceptable.
-- Keep pending stream accepts alive in both WebTransport examples while handling
-  other events, and continue serving the session after an empty stream.
-
+tokio = { workspace = true, features = ["sync"] }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+tokio = { workspace = true }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `534cfc73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `964dcb46` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

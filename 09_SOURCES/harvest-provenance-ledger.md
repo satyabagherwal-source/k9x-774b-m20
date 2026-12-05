@@ -16436,3 +16436,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T13:36:00.931Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `32b340d9` | Multi-dimensional audit evidence | 2026-12-05T13:36:11.831Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T13:49:18.725Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `89a3068a` | Multi-dimensional audit evidence | 2026-12-05T14:10:09.313Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `3bf3ea0f` | Multi-dimensional audit evidence | 2026-12-05T14:10:17.049Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-05T14:11:50.977Z |

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T13:02:15.603Z",
+    "lastChecked": "2026-12-05T14:10:17.352Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T13:02:15.603Z"
+    "lastVerified": "2026-12-05T14:10:17.352Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T13:49:30.156Z",
-    "lastVerified": "2026-12-05T13:49:30.156Z",
+    "lastChecked": "2026-12-05T14:11:55.128Z",
+    "lastVerified": "2026-12-05T14:11:55.128Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -381,9 +381,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-05T07:44:52.143Z",
+    "lastChecked": "2026-12-05T14:10:12.603Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-05T07:44:52.143Z"
+    "lastVerified": "2026-12-05T14:10:12.603Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3272,13 +3272,13 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T18:01:42.021Z",
-    "lastVerified": "2026-12-01T18:01:42.021Z",
+    "lastChecked": "2026-12-05T14:10:04.935Z",
+    "lastVerified": "2026-12-05T14:10:04.935Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "fc0145927fed28f3632d102f385214f62a4bbb5228e4e120a77f895d0eaee45a",
-    "promotedRulesCount": 0,
+    "contentHash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -4591,9 +4591,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-04T14:18:49.116Z",
+    "lastChecked": "2026-12-05T14:10:14.831Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-04T14:18:49.116Z"
+    "lastVerified": "2026-12-05T14:10:14.831Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -5289,14 +5289,14 @@
     "officialUrl": "https://github.com/salvo-rs/salvo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T05:05:17.900Z",
-    "lastVerified": "2026-12-04T05:05:17.900Z",
+    "lastChecked": "2026-12-05T14:10:07.432Z",
+    "lastVerified": "2026-12-05T14:10:07.432Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "97a42ad99896f27fa47f9c6e8d13465a5ccd5256c58cb16a32a54b1160302af0",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "c16a88c069be594f5931636b27360378e930a43e755304d89001c8b0ee0da129",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6663,14 +6663,14 @@
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T16:37:42.923Z",
-    "lastVerified": "2026-12-04T16:37:42.923Z",
+    "lastChecked": "2026-12-05T14:10:15.316Z",
+    "lastVerified": "2026-12-05T14:10:15.316Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
+    "contentHash": "f9cc3e5a5c36f0893b25c803fc718f4064c2b53b573344b40982510b5436e620",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10433,9 +10433,9 @@
   "oblador-hush": {
     "name": "hush",
     "officialUrl": "https://github.com/oblador/hush",
-    "lastChecked": "2026-12-03T00:30:21.092Z",
+    "lastChecked": "2026-12-05T14:10:07.271Z",
     "revisionIdentifier": "2e96f4f7",
-    "lastVerified": "2026-12-03T00:30:21.092Z"
+    "lastVerified": "2026-12-05T14:10:07.271Z"
   },
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",

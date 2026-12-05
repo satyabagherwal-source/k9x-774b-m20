@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T13:49:33.211Z",
+  "last_updated": "2026-12-05T14:12:00.741Z",
   "directives": [
     {
       "id": "CD-001",
@@ -110203,6 +110203,68 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B181B1-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-RBI7",
+      "directive_title": "Bound blocking compression tasks, skip default SSE, and fix default levels",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RBI7-bound-blocking-compression-tasks-skip-default-sse-and-fix-default-levels.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RECK",
+      "directive_title": "v1/bundle: enforce path separator boundary when checking tarball skipDir prefixe",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RECK-v1-bundle-enforce-path-separator-boundary-when-checking-tarball-skipdir-prefixe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-32154B",
+      "directive_title": "Bound blocking compression tasks, skip default SSE, and fix default levels",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "salvo-rs-salvo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-32154B-bound-blocking-compression-tasks-skip-de.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-RCRR",
+      "directive_title": "Hybrid Linear-Quadratic KV/SSM State Isolation Rule",
+      "source_repo": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RCRR-hybrid-linear-quadratic-kv-ssm-state-isolation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RCRT",
+      "directive_title": "Multi-Token Prediction (MTP) Speculative Rollback Guard",
+      "source_repo": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RCRT-multi-token-prediction-mtp-speculative-rollback-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FCB539",
+      "directive_title": "v1/bundle: enforce path separator boundary when checking tarball skipDir prefixe",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-policy-agent-opa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FCB539-v1-bundle-enforce-path-separator-boundar.md",
       "staged_date": "2026-12-05"
     }
   ]

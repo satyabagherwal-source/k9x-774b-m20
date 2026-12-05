@@ -16403,3 +16403,6 @@
 | `CYCLE-20261205-H3TQ` | `2026-12-05T13:36:00.926Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`ffea0a3b...`) |
 | `CYCLE-20261205-HC8J` | `2026-12-05T13:36:11.827Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12443` | Yes (`345c5aba...`) |
 | `CYCLE-20261205-Y7EO` | `2026-12-05T13:49:18.720Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`d0c3ebe8...`) |
+| `CYCLE-20261205-P0D5` | `2026-12-05T14:10:09.305Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12444` | Yes (`c16a88c0...`) |
+| `CYCLE-20261205-P6C3` | `2026-12-05T14:10:17.043Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12445` | Yes (`f9cc3e5a...`) |
+| `CYCLE-20261205-R6T8` | `2026-12-05T14:11:50.972Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12446, Rule 1381` | Yes (`942b1199...`) |
