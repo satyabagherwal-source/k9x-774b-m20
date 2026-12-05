@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T15:36:47.195Z",
+  "last_updated": "2026-12-05T15:47:50.633Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -905,14 +905,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
-      "content_hash": "db6478cae115e0a8ac487cbbbc3f63f32fa88c3e30ea58b86ef363fa3ebd9994",
-      "verified_at": "2026-12-01T19:02:52.350Z",
+      "content_hash": "845ded8a01e6b874ebbdbd7ef8277d3769e712cdca1bb23b7dab82a8039cce97",
+      "verified_at": "2026-12-05T15:47:50.632Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:02:52.350Z"
+      "last_updated": "2026-12-05T15:47:50.632Z"
     },
     "google/electra-base-discriminator": {
       "repository": "google/electra-base-discriminator",

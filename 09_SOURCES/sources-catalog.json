@@ -715,8 +715,8 @@
     "sourceUrl": "https://huggingface.co/google-bert/bert-base-uncased",
     "sourceVersion": "hf-google-bert-bert-base-uncased",
     "license": "Open-Source",
-    "contentHash": "db6478cae115e0a8ac487cbbbc3f63f32fa88c3e30ea58b86ef363fa3ebd9994",
-    "lastHarvestedAt": "2026-12-01T19:02:52.340Z",
+    "contentHash": "845ded8a01e6b874ebbdbd7ef8277d3769e712cdca1bb23b7dab82a8039cce97",
+    "lastHarvestedAt": "2026-12-05T15:47:50.622Z",
     "learningId": "learn-huggingface-google-bert-bert-base-uncased"
   },
   "hf-google-electra-base-discriminator": {

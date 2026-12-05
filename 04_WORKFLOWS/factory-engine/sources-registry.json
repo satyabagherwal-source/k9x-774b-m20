@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T15:03:13.373Z",
+    "lastChecked": "2026-12-05T15:48:01.902Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T15:03:13.373Z"
+    "lastVerified": "2026-12-05T15:48:01.902Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T15:36:58.557Z",
-    "lastVerified": "2026-12-05T15:36:58.557Z",
+    "lastChecked": "2026-12-05T15:48:01.913Z",
+    "lastVerified": "2026-12-05T15:48:01.913Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1044,9 +1044,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-05T09:38:42.258Z",
+    "lastChecked": "2026-12-05T15:47:56.955Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-05T09:38:42.258Z"
+    "lastVerified": "2026-12-05T15:47:56.955Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3677,12 +3677,12 @@
     "officialUrl": "https://huggingface.co/google-bert/bert-base-uncased",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T19:02:51.486Z",
-    "lastVerified": "2026-12-01T19:02:51.486Z",
+    "lastChecked": "2026-12-05T15:47:49.739Z",
+    "lastVerified": "2026-12-05T15:47:49.739Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "db6478cae115e0a8ac487cbbbc3f63f32fa88c3e30ea58b86ef363fa3ebd9994",
+    "contentHash": "845ded8a01e6b874ebbdbd7ef8277d3769e712cdca1bb23b7dab82a8039cce97",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5084,9 +5084,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-04T16:28:38.553Z",
+    "lastChecked": "2026-12-05T15:47:59.388Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-04T16:28:38.553Z"
+    "lastVerified": "2026-12-05T15:47:59.388Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -5734,9 +5734,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-04T06:16:31.331Z",
+    "lastChecked": "2026-12-05T15:47:46.911Z",
     "revisionIdentifier": "ac6adcc6",
-    "lastVerified": "2026-12-04T06:16:31.331Z"
+    "lastVerified": "2026-12-05T15:47:46.911Z"
   },
   "hf-openai-clip-vit-base-patch32": {
     "name": "openai/clip-vit-base-patch32",
@@ -7175,12 +7175,12 @@
     "lastVerified": "2026-12-04T14:50:44.448Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "fabio-rovai/open-ontologies",
+    "name": "open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T18:25:18.629Z",
-    "lastVerified": "2026-12-04T18:25:18.629Z",
+    "lastChecked": "2026-12-05T15:47:54.394Z",
+    "lastVerified": "2026-12-05T15:47:54.394Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -7189,7 +7189,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "dfb8fd6a"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -10625,9 +10626,9 @@
   "yannickl-dynamiccolor": {
     "name": "DynamicColor",
     "officialUrl": "https://github.com/yannickl/DynamicColor",
-    "lastChecked": "2026-12-03T01:57:18.261Z",
+    "lastChecked": "2026-12-05T15:47:52.029Z",
     "revisionIdentifier": "cf7c6eed",
-    "lastVerified": "2026-12-03T01:57:18.261Z"
+    "lastVerified": "2026-12-05T15:47:52.029Z"
   },
   "buriy-python-readability": {
     "name": "python-readability",

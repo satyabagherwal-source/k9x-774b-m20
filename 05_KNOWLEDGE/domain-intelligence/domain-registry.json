@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T15:37:01.266Z",
+  "last_updated": "2026-12-05T15:48:05.024Z",
   "total_records": 3437,
   "domains": {
     "A": {
@@ -10170,8 +10170,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "89eeeb844d566f9075eed2c6a18478a36e9ef038a74b4fefc7dee9a7315737de",
-      "created_at": "2026-12-05T14:51:29.661Z"
+      "content_hash": "5a4604e0ec5435db894cf509bfcf27cc4c9cdcfc34c7290320ba15dfe889e98f",
+      "created_at": "2026-12-05T15:48:03.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12018,8 +12018,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "1a5c016387fb0a773016f9e653980b89f5730119d3dbb8671a4dde8183216ce1",
-      "created_at": "2026-12-01T19:02:52.643Z"
+      "content_hash": "4d5a9e08b5e55836db2a652b16e1ae0cd747693c2a4982a998ef2324d021a511",
+      "created_at": "2026-12-05T15:47:50.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -12087,8 +12087,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "e11504b8100c1faa9af6b6b4d46a233293825122d3b1e5bf2ee50a78194c466b",
-      "created_at": "2026-12-01T19:03:07.771Z"
+      "content_hash": "fc577bb538d98c9345d7238db242daed63a9d802df57d26b3955f8a45073de2f",
+      "created_at": "2026-12-05T15:48:02.464Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -47384,8 +47384,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "56e09582dac7c8bb3f027ee86931e5e590b355584d50b3e0b033264867e5c24c",
-      "created_at": "2026-12-05T14:51:30.944Z"
+      "content_hash": "c517f34ce87ae648e692ae61c447d491e029faf295d96cc0daae6ead5b29c7ec",
+      "created_at": "2026-12-05T15:48:05.024Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
