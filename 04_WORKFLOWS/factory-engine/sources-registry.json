@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T07:02:34.424Z",
+    "lastChecked": "2026-12-05T07:44:57.243Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T07:02:34.424Z"
+    "lastVerified": "2026-12-05T07:44:57.243Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T07:35:52.871Z",
-    "lastVerified": "2026-12-05T07:35:52.871Z",
+    "lastChecked": "2026-12-05T07:44:59.112Z",
+    "lastVerified": "2026-12-05T07:44:59.112Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -381,9 +381,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-05T02:45:32.976Z",
+    "lastChecked": "2026-12-05T07:44:52.143Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-05T02:45:32.976Z"
+    "lastVerified": "2026-12-05T07:44:52.143Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1272,12 +1272,12 @@
     "officialUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T13:13:35.032Z",
-    "lastVerified": "2026-12-01T13:13:35.032Z",
+    "lastChecked": "2026-12-05T07:44:44.737Z",
+    "lastVerified": "2026-12-05T07:44:44.737Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "0e400f538021c843a82af6d7cf6531e5a60333b3fdfa9290bc49cd19b75db619",
+    "contentHash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2875,9 +2875,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-04T06:04:57.990Z",
+    "lastChecked": "2026-12-05T07:44:54.717Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-04T06:04:57.990Z"
+    "lastVerified": "2026-12-05T07:44:54.717Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -3519,9 +3519,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-03T23:58:03.310Z",
+    "lastChecked": "2026-12-05T07:44:42.168Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-03T23:58:03.310Z"
+    "lastVerified": "2026-12-05T07:44:42.168Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -4853,14 +4853,14 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:40:03.781Z",
-    "lastVerified": "2026-12-04T07:40:03.781Z",
+    "lastChecked": "2026-12-05T07:44:54.202Z",
+    "lastVerified": "2026-12-05T07:44:54.202Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
+    "contentHash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9843,9 +9843,9 @@
   "zoontek-react-native-permissions": {
     "name": "react-native-permissions",
     "officialUrl": "https://github.com/zoontek/react-native-permissions",
-    "lastChecked": "2026-12-02T19:35:09.249Z",
+    "lastChecked": "2026-12-05T07:44:47.228Z",
     "revisionIdentifier": "2dad426e",
-    "lastVerified": "2026-12-02T19:35:09.249Z"
+    "lastVerified": "2026-12-05T07:44:47.228Z"
   },
   "a4csi-schema-org-validate": {
     "name": "schema-org-validate",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:35:49.011Z",
+  "last_updated": "2026-12-05T07:44:55.536Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "0e400f538021c843a82af6d7cf6531e5a60333b3fdfa9290bc49cd19b75db619",
-      "verified_at": "2026-12-01T13:13:35.754Z",
+      "content_hash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
+      "verified_at": "2026-12-05T07:44:45.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:13:35.754Z"
+      "last_updated": "2026-12-05T07:44:45.526Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
-      "verified_at": "2026-12-04T07:40:05.687Z",
+      "content_hash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
+      "verified_at": "2026-12-05T07:44:55.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:40:05.687Z"
+      "last_updated": "2026-12-05T07:44:55.535Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T07:35:54.345Z",
+  "updated_at": "2026-12-05T07:45:00.441Z",
   "stats": {
-    "total_discovered": 14491,
-    "approved_pending_harvest": 13770,
+    "total_discovered": 14493,
+    "approved_pending_harvest": 13772,
     "harvested_count": 0,
     "rejected_count": 721,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13775,
+      "COMMUNITY_AND_EXPERT": 13777,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -313785,6 +313785,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
         "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-D08FEF5214D2": {
+      "id": "SRC-D08FEF5214D2",
+      "url": "https://github.com/pulumi/pulumi/pull/17204",
+      "title": "https://github.com/pulumi/pulumi/pull/17204",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:45:00.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-881ED8D1537C": {
+      "id": "SRC-881ED8D1537C",
+      "url": "https://cli.codecov.io/latest/linux/codecov",
+      "title": "https://cli.codecov.io/latest/linux/codecov",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:45:00.441Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
       }
     }
   }

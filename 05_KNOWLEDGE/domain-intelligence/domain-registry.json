@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T07:35:56.668Z",
+  "last_updated": "2026-12-05T07:45:02.408Z",
   "total_records": 3382,
   "domains": {
     "A": {
@@ -12773,8 +12773,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "93852986851e0019bd967ac20d4f9d4b7fb5f6c1f0d56a0ef5c3e51eb6f7ccab",
-      "created_at": "2026-12-05T06:20:57.874Z"
+      "content_hash": "9ef9a23f5553a23c05be4ddf39cfc8cc4e554879a1506eb061648ca21eb35628",
+      "created_at": "2026-12-05T07:45:02.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18789,8 +18789,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "8f00caa3291e8a9d882ed35206338c9e21454c42525d1dc78e179c5b35fbecb4",
-      "created_at": "2026-12-04T07:40:06.394Z"
+      "content_hash": "0d6debe2a520bd45526ff5c0bd8636107ad21c200a2c3a9d19f2a713045b6e30",
+      "created_at": "2026-12-05T07:44:56.071Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -18858,8 +18858,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "eaf26ee63ba34fc2eb8539fdef43e318b29fc8513cb89d2d113a40c114a11a06",
-      "created_at": "2026-12-04T07:40:13.109Z"
+      "content_hash": "cb1abada1fb9c8c50e962dc9bd876f1ebd7af1cc90276916337b335fc2847d5d",
+      "created_at": "2026-12-05T07:45:01.175Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -30623,8 +30623,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "3a8b87d0f25cdbec0b7c728d47fc85a371b7ddee5ca000d054d893eb975671e0",
-      "created_at": "2026-12-01T13:13:35.996Z"
+      "content_hash": "ff487081acc4b1340cc7e015641b74499e03099121f44d72f5ec62f23f2159d2",
+      "created_at": "2026-12-05T07:44:45.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -30632,8 +30632,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "a90ac2eb07bbab766aef59893055e65908c3f8f2073aa7e835c432dd9a32ac7a",
-      "created_at": "2026-12-01T13:13:56.719Z"
+      "content_hash": "6985dfa569a660d70dcabdf523ea274f40da1b9bcb535ec936b361b6e164a5f9",
+      "created_at": "2026-12-05T07:44:59.608Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",

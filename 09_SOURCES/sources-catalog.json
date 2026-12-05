@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "0e400f538021c843a82af6d7cf6531e5a60333b3fdfa9290bc49cd19b75db619",
-    "lastHarvestedAt": "2026-12-01T13:13:35.746Z",
+    "contentHash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
+    "lastHarvestedAt": "2026-12-05T07:44:45.517Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "e430bee8",
+    "sourceVersion": "23bdb430",
     "license": "Apache-2.0",
-    "contentHash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
-    "lastHarvestedAt": "2026-12-04T07:40:05.675Z",
+    "contentHash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
+    "lastHarvestedAt": "2026-12-05T07:44:55.527Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {

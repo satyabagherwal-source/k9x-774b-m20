@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:35:49.006Z",
-  "total_cycles_completed": 15455,
-  "total_learnings_persisted": 15455,
-  "total_rules_promoted": 13407,
+  "last_updated": "2026-12-05T07:44:55.532Z",
+  "total_cycles_completed": 15457,
+  "total_learnings_persisted": 15457,
+  "total_rules_promoted": 13408,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:25:13.653Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:25:17.391Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:25:19.730Z",
       "repository": "fabio-rovai/open-ontologies",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T07:35:49.006Z",
       "repository": "rainbow-me/rainbow",
       "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:44:45.523Z",
+      "repository": "Contrastive-LM/CLM-v0.1-8B",
+      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:44:55.532Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

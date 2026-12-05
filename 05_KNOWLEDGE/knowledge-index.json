@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T07:35:57.000Z",
+  "last_updated": "2026-12-05T07:45:02.654Z",
   "total_verified_learnings": 9225,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30777,
+  "total_items": 30779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220827,9 +220827,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "93852986851e0019bd967ac20d4f9d4b7fb5f6c1f0d56a0ef5c3e51eb6f7ccab",
+      "content_hash": "9ef9a23f5553a23c05be4ddf39cfc8cc4e554879a1506eb061648ca21eb35628",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T06:20:57.874Z"
+      "persisted_at": "2026-12-05T07:45:02.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220839,9 +220839,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "664496aa8648e164334974749ab57d13dd055d4db974c5dbf006e2d07f9f57d6",
+      "content_hash": "3f47dd90442f1993998120b8bb2289db215393908af3b2d3a2e878adeec4e2af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:20:58.281Z"
+      "persisted_at": "2026-12-05T07:45:02.654Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -242895,8 +242895,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "e430bee8",
-      "content_hash": "eda73e4bc309f3df6c80dfb934fe478a060f10204ccbf3f09f4e901d9a91bc80",
+      "source_version": "23bdb430",
+      "content_hash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -242979,6 +242979,11 @@
           "number": 12194,
           "title": "the Azure and AWS credential checks in cloud tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12378,
+          "title": "Support property names that are not identifiers in PCL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242986,7 +242991,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:40:05.288Z",
+      "verified_at": "2026-12-05T07:44:55.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243028,10 +243033,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "e430bee8",
-      "content_hash": "8f00caa3291e8a9d882ed35206338c9e21454c42525d1dc78e179c5b35fbecb4",
+      "source_version": "23bdb430",
+      "content_hash": "0d6debe2a520bd45526ff5c0bd8636107ad21c200a2c3a9d19f2a713045b6e30",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T07:40:06.394Z"
+      "persisted_at": "2026-12-05T07:44:56.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -243040,10 +243045,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "e430bee8",
-      "content_hash": "39dd96fa8e2055f106453df8c7a12bb9fbab96c71a839a522150c7b1383b47be",
+      "source_version": "23bdb430",
+      "content_hash": "cd75ce6e45d41699bfa4320cd7ecbeb3e1c3ec861bcfa9bf924105ff5a286f49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:40:06.700Z"
+      "persisted_at": "2026-12-05T07:44:56.308Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -243238,9 +243243,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaf26ee63ba34fc2eb8539fdef43e318b29fc8513cb89d2d113a40c114a11a06",
+      "content_hash": "cb1abada1fb9c8c50e962dc9bd876f1ebd7af1cc90276916337b335fc2847d5d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T07:40:13.109Z"
+      "persisted_at": "2026-12-05T07:45:01.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -243250,9 +243255,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7c9542a46b823f04bcbe174c05cc8da1748d3ebb71b18d8060aa0c8e14278ac",
+      "content_hash": "6ffeb8a9668175ddaf5629584263c13a9a2af7b9bc39814b1e2c2fceaf12a61e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:40:13.437Z"
+      "persisted_at": "2026-12-05T07:45:01.405Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -293435,7 +293440,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "0e400f538021c843a82af6d7cf6531e5a60333b3fdfa9290bc49cd19b75db619",
+      "content_hash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -293444,7 +293449,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:13:35.462Z",
+      "verified_at": "2026-12-05T07:44:45.213Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293461,9 +293466,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "3a8b87d0f25cdbec0b7c728d47fc85a371b7ddee5ca000d054d893eb975671e0",
+      "content_hash": "ff487081acc4b1340cc7e015641b74499e03099121f44d72f5ec62f23f2159d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:13:35.996Z"
+      "persisted_at": "2026-12-05T07:44:45.800Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -293499,9 +293504,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a90ac2eb07bbab766aef59893055e65908c3f8f2073aa7e835c432dd9a32ac7a",
+      "content_hash": "6985dfa569a660d70dcabdf523ea274f40da1b9bcb535ec936b361b6e164a5f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:13:56.719Z"
+      "persisted_at": "2026-12-05T07:44:59.608Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -357365,13 +357370,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5ZLA-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQQN-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8667a0ba6fa6e99ca19bbd1787de310d44de621d5442357c7d7ac4576832e2fd",
+      "content_hash": "042ddc87932f4044f615043c633469e38a344462e497359a6f8677cb6e64a24b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T07:23:27.215Z"
+      "persisted_at": "2026-12-05T07:45:02.111Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -426878,6 +426883,32 @@
       "content_hash": "fb46bca22d24e5ea06344eb5b51304be994f6fda97db3f4b698159fc20a0ed1f",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T07:35:54.774Z"
+    },
+    "rule-12378": {
+      "learning_id": "rule-12378",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12378,
+      "title": "Support property names that are not identifiers in PCL",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "23bdb430",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:44:55.231Z"
+    },
+    "candidate_directive-support-property-names-that-are-not-identifiers-in-pcl": {
+      "item_id": "candidate_directive-support-property-names-that-are-not-identifiers-in-pcl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPSM-support-property-names-that-are-not-identifiers-in-pcl.md",
+      "title": "Support property names that are not identifiers in PCL",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d3cc145c2fe81d91869c3ca777398fed2daf941a091f618ff4dbc1dc204fd19",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T07:45:00.893Z"
     }
   },
   "ai-builder-brain": {

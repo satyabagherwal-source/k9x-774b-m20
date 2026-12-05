@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `e430bee8`  
+> **Source Version**: `23bdb430`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T07:40:03.790Z  
+> **Timestamp**: 2026-12-05T07:44:54.209Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:40:03.781Z  
+> **Harvest Timestamp**: 2026-12-05T07:44:54.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25982 stars
+- **Stars / Engagement**: 25981 stars
 
 ---
 
@@ -1689,13 +1689,11 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #26017** (2026-12-04): **Go SDK generated from a schema file has no go.mod**
+  *Symptoms*: `pulumi package gen-sdk --language go` from a schema file writes no `go.mod`, so the SDK can't be published as a Go module without creating one by hand. Generating for `terraform-provider` and `hcl` does write a `go.mod`.  ### Steps to reproduce  ```bash pulumi package get-schema pulumiverse/time > schema.json pulumi package gen-sdk ./schema.json --language go --out sdk ls sdk/go ```  The same happens when generating from a Git-sourced component, for example `github.com/pulumi/pulumi-component-provider-ts-boilerplate@173945da8357`.  ### Actual  No `go.mod` in the output.  ### Expected  A `go.mod` whose module path matches `language.go.importBasePath`, or a documented reason the publisher creates it. Is the difference from `terraform-provider` and `hcl` intended?  Found while writing the pre-publishing SDKs guide (pulumi/docs#23263). Reproduced with Pulumi CLI v3.279.0 on macOS arm64.  I'm happy to send a PR if the fix is simple, or to hold off if you'd rather take it on. 
+
 - **Issue #26008** (2026-12-03): **Go SDK: callback server started by hooks/transforms is never stopped, leaking a listener per inline program run**
   *Symptoms*: ### What happened?  In the Go SDK, the callback server started by the first `RegisterErrorHook` / transform / resource hook on a `pulumi.Context` is never stopped.  `newCallbackServer()` (`sdk/go/pulumi/callback.go`) passes its `stop` channel as `rpcutil.ServeOptions.Cancel`, but nothing in the SDK ever sends on or closes that channel, and `Context.Close()` only closes the engine and monitor connections. Each context that registers a callback therefore leaves a gRPC server listening on `127.0.0.1:<random port>` plus its goroutines for the life of the process.  This is harmless for a one-shot `pulumi up`, but with Automation API inline programs every `Up` builds a new `Context` in the same long-lived process, so a service that registers an error hook on each run accumulates one listener per run.  ### Example  ```go package leak  import ( 	"runtime" 	"testing" 	"time"  	"github.com/pulumi/pulumi/sdk/v3/go/common/resource" 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi" )  type mocks struct{}  func (mocks) NewResource(args pulumi.MockResourceArgs) (string, resource.PropertyMap, error) { 	return args.Name + "-id", args.Inputs, nil }  func (mocks) Call(args pulumi.MockCallArgs) (resource.PropertyMap, error) { return args.Args, nil }  func run(t *testing.T, register bool) int { 	before := runtime.NumGoroutine() 	for range 50 { 		err := pulumi.RunErr(func(ctx *pulumi.Context) error { 			if register { 				_, err := ctx.RegisterErrorHook("retry", func(*pulumi.ErrorHookArgs) (bool, error)
-
-- **Issue #25994** (2026-12-03): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-03T07:07:23.000Z](https://github.com/pulumi/pulumi/actions/runs/47054351353)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528372): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528376): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528408): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528428)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528452): Authenticate with Pulumi Cloud (failure)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528466): Package (cancelled)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-03T10:54:56.000Z](https://github.com/pulumi/pulumi/actions/runs/47088399193)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1712,286 +1710,1223 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aed51531` (2026-12-03)
-**Commit Message**: Fix the Azure and AWS credential checks in cloud tests (#25976)
+### Incident Patch 1: `23bdb430` (2026-12-04)
+**Commit Message**: Support property names that are not identifiers in PCL (#25246)
 
-The Azure Key Vault tests in `pkg/secrets/cloud` asked for a token with
-no scopes. That request always fails, and the tests skip on that error,
-so they have not run since #19827. Ask for the Key Vault scope
-(`https://vault.azure.net/.default`).
+A schema property name such as `@top!` is not an HCL identifier. PCL can
+already quote nested object keys, but HCL requires the attributes of a
+resource body to be identifiers, and the root of a property path such as
+`ignoreChanges = [foo.bar]` must be a variable name.
 
-`TestAwsLogin` called STS without a region. That call always fails, and
-the test skips on that error, so it never ran. Set `AWS_REGION` to
-`us-west-2`, as the other AWS tests do.
+A resource or component body now takes the attribute `_`, an object
+literal that sets properties by quoted name:
 
-#25973 found both problems: it makes these tests fail in CI when a
-credential check fails, instead of skipping.
+```hcl
+resource "res" "quoted-names:index:Resource" {
+    plain = "plain"
+    _ = {
+        "@top!" = { "@inner!" = "inner" }
+    }
+    options {
+        ignoreChanges = [_["@top!"]["@inner!"]]
+    }
+}
+```
 
-**File**: `pkg/secrets/cloud/azure_test.go` (modified, +3/-1)
+The binder expands `_` into one input for each key, so `Resource.Inputs`
+holds the exact schema names and the interpreter needs no change. A name
+set both directly and under `_` is an error. A plain identifier name
+under `_` is allowed. An unknown key under `_` is an error, like a
+top-level key. In the property path options, `_["@top!"]` refers to that
+property and evaluates to the path `["@top!"]`.
+
+The new `l2-quoted-names` conformance test uses names that are not
+identifiers at the top level and in nested objects, for resource inputs
+
+
+**File**: `pkg/codegen/pcl/binder.go` (modified, +5/-0)
 ```diff
-@@ -38,7 +38,9 @@ func getAzureCaller(ctx context.Context, t *testing.T) *azidentity.DefaultAzureC
- 	if err != nil {
- 		t.Skipf("Skipping, could not load azure config: %s", err)
+@@ -41,6 +41,11 @@ import (
+ const (
+ 	pulumiPackage          = "pulumi"
+ 	LogicalNamePropertyKey = "__logicalName"
++	// QuotedPropertiesKey names the attribute of a resource or component body that holds properties by quoted name,
++	// as in `_ = { "foo!" = 1 }`. HCL body attributes must be identifiers, so a property whose name is not an
++	// identifier can only be set this way. In a property path such as `ignoreChanges`, `_["foo!"]` refers to that
++	// property.
++	QuotedPropertiesKey = "_"
+ )
+ 
+ type ComponentProgramBinderArgs struct {
+```
+
+**File**: `pkg/codegen/pcl/binder_component.go` (modified, +17/-9)
+```diff
+@@ -258,7 +258,6 @@ func (b *binder) bindSourcelessComponent(node *Component, block *model.Block) hc
+ 				}
+ 			default:
+ 				node.Inputs = append(node.Inputs, item)
+-				inputProperties[item.Name] = item.Value.Type()
+ 			}
+ 		case *model.Block:
+ 			if item.Type != "options" {
+@@ -273,6 +272,12 @@ func (b *binder) bindSourcelessComponent(node *Component, block *model.Block) hc
+ 		}
  	}
--	_, err = credentials.GetToken(ctx, policy.TokenRequestOptions{})
-+	_, err = credentials.GetToken(ctx, policy.TokenRequestOptions{
-+		Scopes: []string{"https://vault.azure.net/.default"},
-+	})
- 	if err != nil && strings.Contains(err.Error(), "failed to acquire a token") {
- 		t.Skipf("Skipping, could not acquire Azure token: %s", err)
+ 
++	inputs, expandDiags := expandQuotedProperties(node.Inputs)
++	diagnostics = append(diagnostics, expandDiags...)
++	node.Inputs = inputs
++	for _, input := range node.Inputs {
++		inputProperties[input.Name] = input.Value.Type()
++	}
+ 	node.InputType = model.NewObjectType(inputProperties)
+ 
+ 	if node.Token == "" {
+@@ -450,15 +455,7 @@ func (b *binder) bindComponent(node *Component) hcl.Diagnostics {
+ 				continue
+ 			}
+ 			// all other attributes are part of the inputs
+-			_, knownInput := componentInputs[item.Name]
+-
+-			if !knownInput {
+-				diagnostics = append(diagnostics, unsupportedAttribute(item.Name, item.Syntax.NameRange))
+-				return diagnostics
+-			}
+-
+ 			node.Inputs = append(node.Inputs, item)
+-			providedInputs = append(providedInputs, item.Name)
+ 		case *model.Block:
+ 			switch item.Type {
+ 			case "options":
+@@ -473,6 +470,17 @@ func (b *binder) bindComponent(node *Component) hcl.Diagnostics {
+ 		}
  	}
+ 
++	inputs, expandDiags := expandQuotedProperties(node.Inputs)
++	diagnostics = append(diagnostics, expandDiags...)
++	node.Inputs = inputs
++	for _, input := range node.Inputs {
++		if _, knownInput := componentInputs[input.Name]; !knownInput {
++			diagnostics = append(diagnostics, unsupportedAttribute(input.Name, input.Syntax.NameRange))
++			return diagnostics
++		}
++		providedInputs = append(providedInputs, input.Name)
++	}
++
+ 	if objectType, ok := node.InputType.(*model.ObjectType); ok {
+ 		diag := func(d *hcl.Diagnostic) {
+ 			if b.options.skipResourceTypecheck && d.Severity == hcl.DiagError {
 ```
 
-**File**: `tests/integration/backend/diy/backend_aws_test.go` (modified, +1/-0)
+**File**: `pkg/codegen/pcl/binder_quoted_test.go` (added, +242/-0)
 ```diff
-@@ -45,6 +45,7 @@ func getAwsCaller(t *testing.T) (context.Context, aws.Config) {
- 
- func TestAwsLogin(t *testing.T) {
- 	t.Chdir("project")
-+	t.Setenv("AWS_REGION", "us-west-2")
- 
- 	ctx, cfg := getAwsCaller(t)
- 
+@@ -0,0 +1,242 @@
++// Copyright 2026, Pulumi Corporation.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package pcl_test
++
++import (
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/model"
++	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/syntax"
++	"github.com/pulumi/pulumi/pkg/v3/codegen/pcl"
++	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
++)
++
++var quotedLoader = mockLoader{schema.PackageSpec{
++	Name:    "quoted",
++	Version: "1.0.0",
++	Types: map[string]schema.ComplexTypeSpec{
++		"quoted:index:Inner": {ObjectTypeSpec: schema.ObjectTypeSpec{
++			Type: "object",
++			Properties: map[string]schema.PropertySpec{
++				"bar":  {TypeSpec: schema.TypeSpec{Type: "string"}},
++				"baz!": {TypeSpec: schema.TypeSpec{Type: "string"}},
++			},
++		}},
++	},
++	Resources: map[string]schema.ResourceSpec{
++		"quoted:index:Resource": {
++			ObjectTypeSpec: schema.ObjectTypeSpec{
++				Properties: map[string]schema.PropertySpec{
++					"out!": {TypeSpec: schema.TypeSpec{Type: "string"}},
++				},
++			},
++			InputProperties: map[string]schema.PropertySpec{
++				"foo!":  {TypeSpec: schema.TypeSpec{Ref: "#/types/quoted:index:Inner"}},
++				"plain": {TypeSpec: schema.TypeSpec{Type: "string"}},
++			},
++		},
++	},
++}}
++
++// TestBindQuotedProperties checks that the `_` attribute sets properties by quoted name, and that `_` roots a
++// property path by quoted name.
++func TestBindQuotedProperties(t *testing.T) {
++	t.Parallel()
++
++	cases := []struct {
++		name   string
++		source string
++		// The input names of the resource or component, in order, if binding succeeds.
++		inputs []string
++		// The value of the ignoreChanges option of the resource.
++		ignoreChanges []string
++		// The value of the hideDiffs option of the resource.
++		hideDiffs []string
++		// The summaries of the diagnostics.
++		diagnostics []string
++	}{
++		{
++			name: "quoted name",
++			source: `resource "r" "quoted:index:Resource" {
++	plain = "a"
++	_ = { "foo!" = { "baz!" = "b" } }
++}`,
++			inputs: []string{"plain", "foo!"},
++		},
++		{
++			name: "identifier name under _",
++			source: `resource "r" "quoted:index:Resource" {
++	_ = { "plain" = "a" }
++}`,
++			inputs: []string{"plain"},
++		},
++		{
++			name: "name set directly and under _",
++			source: `resource "r" "quoted:index:Resource" {
++	plain = "a"
++	_ = { "plain" = "b" }
++}`,
++			diagnostics: []string{"duplicate attribute 'plain'"},
++		},
++		{
++			name: "name set twice under _",
++			source: `resource "r" "quoted:index:Resource" {
++	_ = { "foo!" = {}, "foo!" = {} }
++}`,
++			diagnostics: []string{"duplicate attribute 'foo!'"},
++		},
++		{
++			name: "unknown name under _",
++			source: `resource "r" "quoted:index:Resource" {
++	_ = { "nope!" = "a" }
++}`,
++			diagnostics: []string{"unsupported attribute 'nope!'"},
++		},
++		{
++			name: "_ is not an object literal",
++			source: `resource "r" "quoted:index:Resource" {
++	_ = "a"
++}`,
++			diagnostics: []string{"attribute '_' must be an object literal"},
++		},
++		{
++			name: "key under _ is not a literal",
++			source: `k = "plain"
++resource "r" "quoted:index:Resource" {
++	_ = { (k) = "a" }
++}`,
++			diagnostics: []string{"the keys of attribute '_' must be non-empty string literals"},
++		},
++		{
++			name: "property paths",
++			source: `resource "r" "quoted:index:Resource" {
++	options {
++		ignoreChanges = [plain, _["foo!"].bar, _["foo!"]["baz!"], _["plain"]]
++	}
++}`,
++			inputs:        []string{},
++			ignoreChanges: []string{"plain", `["foo!"].bar`, `["foo!"]["baz!"]`, "plain"},
++		},
++		{
++			name: "property path of _ alone",
++			source: `resource "r" "quoted:index:Resource" {
++	options {
++		ignoreChanges = [_]
++	}
++}`,
++			diagnostics: []string{"cannot assign expression of type " +
++				"({ foo!: { bar: string?, baz!: string? }?, plain: string? }) " +
++				"to location of type list(Property | output(Property)) | output(list(Property)): "},
++		},
++		{
++			name: "property path of an unknown quoted name",
++			source: `resource "r" "quoted:index:Resource" {
++	options {
++		ignoreChanges = [_["nope!"]]
++	}
++}`,
++			diagnostics: []string{"unknown property 'nope!' among [foo! plain]"},
++		},
++		{
++			name: "property path of an output",
++			source: `resource "r" "quoted:index:Resource" {
++	options {
++		hideDiffs = [_["out!"], _["foo!"]["baz!"]]
++	}
++}`,
++			inputs:    []string{},
++			hideDiffs: []string{`["out!"]`, `["foo!"]["baz!"]`},
++		},
++		{
++			name: "ignoreChanges of an ou
 ```
 
----
-
-### Incident Patch 2: `45e2d287` (2026-12-03)
-**Commit Message**: Fix Go SDK callback server leak on Context.Close (#26010)
-
-## Summary
-- The callback server lazily started by `RegisterErrorHook`, transforms
-and resource hooks was never stopped. Each `pulumi.Context` that
-registered a callback left a gRPC server listening on a loopback port
-plus its goroutines for the life of the process.
-- For Automation API inline programs, which build a new `Context` per
-run, a service that registers a hook accumulated one listener per run.
-- Add `callbackServer.Close` (closes the stop channel and waits on
-`handle.Done`) and call it from `Context.Close`.
-
-Fixes #26008
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Opus 4.7 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `changelog/pending/20261203--sdk-go--fix-callback-server-leak.yaml` (added, +4/-0)
+**File**: `pkg/codegen/pcl/binder_resource.go` (modified, +64/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: sdk/go
-+kind: fix
-+body: Stop the callback server on `Context.Close` so hooks and transforms no longer leak a listener per inline program run
-+time: 2026-12-03T00:00:00.000000000+00:00
-```
-
-**File**: `sdk/go/pulumi/callback.go` (modified, +15/-0)
-```diff
-@@ -35,6 +35,7 @@ type callbackServer struct {
- 	pulumirpc.UnsafeCallbacksServer
+@@ -558,9 +558,68 @@ func (b *binder) bindAndCollectBaseResourceBlock(
+ 		}
+ 	}
  
- 	stop          chan bool
-+	stopOnce      sync.Once
- 	handle        rpcutil.ServeHandle
- 	functions     map[string]callbackFunction
- 	functionsLock sync.RWMutex
-@@ -62,6 +63,20 @@ func newCallbackServer() (*callbackServer, error) {
- 	return callbackServer, nil
++	inputs, expandDiags := expandQuotedProperties(inputs)
++	diagnostics = append(diagnostics, expandDiags...)
++
+ 	return block, inputs, options, logicalName, diagnostics
  }
  
-+// Close gracefully stops the callback server, releasing its listener and goroutines.
-+// Safe to call more than once and on a zero-value server (used by tests).
-+func (s *callbackServer) Close() error {
-+	s.stopOnce.Do(func() {
-+		if s.stop != nil {
-+			close(s.stop)
++// expandQuotedProperties replaces the QuotedPropertiesKey attribute in attrs with one attribute for each of its
++// items, named by the item's key. A name set both directly and under QuotedPropertiesKey is an error.
++func expandQuotedProperties(attrs []*model.Attribute) ([]*model.Attribute, hcl.Diagnostics) {
++	var diagnostics hcl.Diagnostics
++	expanded := slice.Prealloc[*model.Attribute](len(attrs))
++	seen := map[string]bool{}
++	add := func(attr *model.Attribute) {
++		if seen[attr.Name] {
++			diagnostics = append(diagnostics, duplicateAttribute(attr.Name, attr.Syntax.NameRange))
++			return
 +		}
-+	})
-+	if s.handle.Done != nil {
-+		return <-s.handle.Done
++		seen[attr.Name] = true
++		expanded = append(expanded, attr)
 +	}
++
++	var quoted []*model.Attribute
++	for _, attr := range attrs {
++		if attr.Name == QuotedPropertiesKey {
++			quoted = append(quoted, attr)
++			continue
++		}
++		add(attr)
++	}
++
++	for _, attr := range quoted {
++		object, ok := attr.Value.(*model.ObjectConsExpression)
++		if !ok {
++			diagnostics = append(diagnostics, errorf(attr.Value.SyntaxNode().Range(),
++				"attribute '%v' must be an object literal", QuotedPropertiesKey))
++			continue
++		}
++		for _, item := range object.Items {
++			keyRange := item.Key.SyntaxNode().Range()
++			name := LiteralValueString(item.Key)
++			if name == "" {
++				diagnostics = append(diagnostics, errorf(keyRange,
++					"the keys of attribute '%v' must be non-empty string literals", QuotedPropertiesKey))
++				continue
++			}
++			value, _ := item.Value.SyntaxNode().(hclsyntax.Expression)
++			add(&model.Attribute{
++				Syntax: &hclsyntax.Attribute{
++					Name:      name,
++					Expr:      value,
++					SrcRange:  hcl.RangeBetween(keyRange, item.Value.SyntaxNode().Range()),
++					NameRange: keyRange,
++				},
++				Name:  name,
++				Value: item.Value,
++			})
++		}
++	}
++
++	return expanded, diagnostics
++}
++
+ // propertyValueHint names the values a property admits when its schema restricts them to a
+ // constant or to the members of an enum.
+ func propertyValueHint(property *schema.Property) string {
+@@ -741,6 +800,7 @@ func (s *optionsScopes) GetScopeForAttribute(attr *hclsyntax.Attribute) (*model.
+ 			propertyTypes = []model.Type{s.resource.GetOutputType(), s.resource.GetInputType()}
+ 		}
+ 		scope := model.NewRootScope(syntax.None)
++		quoted := map[string]model.Type{}
+ 		for _, propertyType := range propertyTypes {
+ 			obj, ok := model.ResolveOutputs(propertyType).(*model.ObjectType)
+ 			if !ok {
+@@ -751,8 +811,12 @@ func (s *optionsScopes) GetScopeForAttribute(attr *hclsyntax.Attribute) (*model.
+ 					Path:         hcl.Traversal{hcl.TraverseRoot{Name: k}},
+ 					PropertyType: t,
+ 				})
++				if _, ok := quoted[k]; !ok {
++					quoted[k] = t
++				}
+ 			}
+ 		}
++		scope.Define(QuotedPropertiesKey, &quotedResourceProperties{properties: model.NewObjectType(quoted)})
+ 		return scope, nil
+ 	default:
+ 		return s.root, nil
+```
+
+**File**: `pkg/codegen/pcl/diagnostics.go` (modified, +4/-0)
+```diff
+@@ -106,6 +106,10 @@ func tokenMustBeStringLiteral(tokenExpr model.Expression) *hcl.Diagnostic {
+ 	return errorf(tokenExpr.SyntaxNode().Range(), "invoke token must be a string literal")
+ }
+ 
++func duplicateAttribute(attrName string, nameRange hcl.Range) *hcl.Diagnostic {
++	return errorf(nameRange, "duplicate attribute '%v'", attrName)
++}
++
+ func duplicateBlock(blockType string, typeRange hcl.Range) *hcl.Diagnostic {
+ 	return errorf(typeRange, "duplicate block of type '%v'", blockType)
+ }
+```
+
+**File**: `pkg/codegen/pcl/resource.go` (modified, +53/-10)
+```diff
+@@ -15,8 +15,8 @@
+ package pcl
+ 
+ import (
+-	"bytes"
+ 	"fmt"
++	"strings"
+ 
+ 	"github.com/blang/semver"
+ 	"github.com/hashicorp/hcl/v2"
+@@ -25,6 +25,7 @@ import (
+ 	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/model"
+ 	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/syntax"
+ 	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
+ 	"github.com/zclconf/go-cty/cty"
+ )
+@@ -326,28 +327,42 @@ func (*ResourceProperty) SyntaxNode() hclsyntax.Node {
+ }
+ 
+ func (p *ResourceProperty) Value(*hcl.EvalContext) (cty.Value, hcl.Diagnostics) {
+-	var buffer bytes.Buffer
+-	for _, t := range p.Path {
+-		var err error
++	return cty.StringVal(propertyPathString(p.Path)), nil
++}
++
++// propertyPathString renders a property traversal as an engine property path. A name that the engine path syntax
++// cannot spell bare, such as `foo!`, is written as a quoted index.
++func propertyPathString(traversal hcl.Traversal) string {
++	var buffer strings.Builder
++	writeName := func(name string, first bool) {
++		switch {
++		case resource.PropertyPath{name}.String() != name:
++			fmt.Fprintf(&buffer, `["%s"]`, model.EscapeString(name))
++		case first:
++			buffer.WriteString(name)
++		default:
++			fmt.Fprintf(&buffer, ".%s", name)
++		}
++	}
++	for i, t := range traversal {
+ 		switch t := t.(type) {
+ 		case hcl.TraverseRoot:
+-			_, err = fmt.Fprint(&buffer, t.Name)
++			writeName(t.Name, i == 0)
+ 		case hcl.TraverseAttr:
+-			_, err = fmt.Fprintf(&buffer, ".%s", t.Name)
++			writeName(t.Name, i == 0)
+ 		case hcl.TraverseIndex:
+ 			switch t.Key.Type() {
+ 			case cty.String:
+-				_, err = fmt.Fprintf(&buffer, `["%s"]`, model.EscapeString(t.Key.AsString()))
++				fmt.Fprintf(&buffer, `["%s"]`, model.EscapeString(t.Key.AsString()))
+ 			case cty.Number:
+ 				idx, _ := t.Key.AsBigFloat().Int64()
+-				_, err = fmt.Fprintf(&buffer, "[%d]", idx)
++				fmt.Fprintf(&buffer, "[%d]", idx)
+ 			default:
+ 				contract.Failf("unexpected traversal index of type %v", t.Key.Type())
+ 			}
+ 		}
+-		contract.IgnoreError(err)
+ 	}
+-	return cty.StringVal(buffer.String()), nil
++	return buffer.String()
+ }
+ 
+ func (p *ResourceProperty) Traverse(traverser hcl.Traverser) (model.Traversable, hcl.Diagnostics) {
+@@ -362,6 +377,34 @@ func (p *ResourceProperty) Type() model.Type {
+ 	return ResourcePropertyType
+ }
+ 
++// quotedResourceProperties is the QuotedPropertiesKey root of a property path. Indexing it by a property name gives
++// the ResourceProperty of that name, so `_["foo!"].bar` is the path `["foo!"].bar`.
++type quotedResourceProperties struct {
++	properties *model.ObjectType
++}
++
++func (*quotedResourceProperties) SyntaxNode() hclsyntax.Node {
++	return syntax.None
++}
++
++func (q *quotedResourceProperties) Traverse(traverser hcl.Traverser) (model.Traversable, hcl.Diagnostics) {
++	key, _ := model.GetTraverserKey(traverser)
++	if !key.IsKnown() || key.Type() != cty.String {
++		return model.DynamicType, hcl.Diagnostics{errorf(traverser.SourceRange(),
++			"'%v' must be indexed by a property name", QuotedPropertiesKey)}
++	}
++	propertyType, diagnostics := q.properties.Traverse(traverser)
++	return &ResourceProperty{
++		Path:         hcl.Traversal{hcl.TraverseRoot{Name: key.AsString(), SrcRange: traverser.SourceRange()}},
++		PropertyType: propertyType.(model.Type),
++	}, diagnostics
++}
++
++// Type is the type of the properties, so that `_` alone is not a property path.
++func (q *quotedResourceProperties) Type() model.Type {
++	return q.properties
++}
++
+ // NeedsVersionResourceOption returns false if the version resource matches the version in the schema.
+ //
+ // Languages that bake versions into their generated schemas can use NeedsVersionResourceOption to omit redundant
+```
+
+**File**: `pkg/codegen/pcl/rewrite_properties.go` (modified, +1/-26)
+```diff
+@@ -15,9 +15,6 @@
+ package pcl
+ 
+ import (
+-	"bytes"
+-	"fmt"
+-
+ 	"github.com/hashicorp/hcl/v2"
+ 	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/model"
+ 	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/syntax"
+@@ -39,31 +36,9 @@ func RewritePropertyReferences(expr model.Expression) model.Expression {
+ 			return expr, nil
+ 		}
+ 
+-		var buffer bytes.Buffer
+-		for _, t := range p.Path {
+-			var err error
+-			switch t := t.(type) {
+-			case hcl.TraverseRoot:
+-				_, err = fmt.Fprint(&buffer, t.Name)
+-			case hcl.TraverseAttr:
+-				_, err = fmt.Fprintf(&buffer, ".%s", t.Name)
+-			case hcl.TraverseIndex:
+-				switch t.Key.Type() {
+-				case cty.String:
+-					_, err = fmt.Fprintf(&buffer, `["%s"]`, model.EscapeString(t.Key.AsString()))
+-				case cty.Number:
+-					idx, _ := t.Key.AsBigFloat().Int64()
+-					_, err = fmt.Fprintf(&buffer, "[%d]", idx)
+-				default:
+-					contract.Failf("unexpected traversal index of type %v", t.Key.Type())
+-				}
+-			}
+-			contract.IgnoreError(err)
+-		}
+-
+ 		// TODO: transfer internal trivia
+ 
+-		propertyPath := cty.StringVal(buffer.String())
++		propertyPath := cty.StringVal(propertyPathString(p.Path))
+ 		value := &model.TemplateExpression{
+ 			Parts: []model.Expression{
+ 				&model.LiteralValueExpression{
+```
+
+**File**: `pkg/testing/pulumi-test-language/providers/quoted_names_provider.go` (added, +258/-0)
+```diff
+@@ -0,0 +1,258 @@
++// Copyright 2026, Pulumi Corporation.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package providers
++
++import (
++	"context"
++	"encoding/json"
++	"fmt"
++
++	"github.com/blang/semver"
++
++	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
++	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
++	"github.com/pulumi/pulumi/sdk/v3/go/property"
++)
++
++// QuotedNamesProvider is used to test names that are not identifiers in any language. The module and member names of
++// the type, resource and function tokens start with `_` or `-` and hold `.`, `/`, `-`, `_` and digits. Resource
++// inputs, resource outputs, function arguments and function results each carry a property name such as `@top!` or
++// `a.b/c` at the top level and in a nested object.
++type QuotedNamesProvider struct {
++	plugin.UnimplementedProvider
++}
++
++var _ plugin.Provider = (*QuotedNamesProvider)(nil)
++
++func (p *QuotedNamesProvider) Close() error {
 +	return nil
 +}
 +
- func (s *callbackServer) RegisterCallback(function callbackFunction) (*pulumirpc.Callback, error) {
- 	uuid, err := uuid.NewRandom()
- 	if err != nil {
-```
-
-**File**: `sdk/go/pulumi/context.go` (modified, +8/-0)
-```diff
-@@ -274,6 +274,14 @@ func (ctx *Context) Close() error {
- 			return err
- 		}
- 	}
-+	ctx.state.callbacksLock.Lock()
-+	defer ctx.state.callbacksLock.Unlock()
-+	if ctx.state.callbacks != nil {
-+		if err := ctx.state.callbacks.Close(); err != nil {
-+			return err
-+		}
-+		ctx.state.callbacks = nil
++func (p *QuotedNamesProvider) Configure(
++	context.Context, plugin.ConfigureRequest,
++) (plugin.ConfigureResponse, error) {
++	return plugin.ConfigureResponse{}, nil
++}
++
++func (p *QuotedNamesProvider) GetSchema(
++	context.Context, plugin.GetSchemaRequest,
++) (plugin.GetSchemaResponse, error) {
++	inner := schema.TypeSpec{Ref: "#/types/quoted-names:_my-module.v2/sub_3:-Inner_v1.x/thing-2"}
++	properties := map[string]schema.PropertySpec{
++		"plain": {TypeSpec: schema.TypeSpec{Type: "string"}},
++		"@top!": {TypeSpec: inner},
++		"a.b/c": {TypeSpec: schema.TypeSpec{Type: "string"}},
 +	}
- 	return nil
- }
- 
++	required := []string{"plain", "@top!", "a.b/c"}
++
++	pkg := schema.PackageSpec{
++		Name:    "quoted-names",
++		Version: "65.0.0",
++		Types: map[string]schema.ComplexTypeSpec{
++			"quoted-names:_my-module.v2/sub_3:-Inner_v1.x/thing-2": {
++				ObjectTypeSpec: schema.ObjectTypeSpec{
++					Type: "object",
++					Properties: map[string]schema.PropertySpec{
++						"@in.ner/x": {TypeSpec: schema.TypeSpec{Type: "string"}},
++					},
++					Required: []string{"@in.ner/x"},
++				},
++			},
++		},
++		Resources: map[string]schema.ResourceSpec{
++			"quoted-names:_my-module.v2/sub_3:-Resource_v1.x/thing-2": {
++				ObjectTypeSpec: schema.ObjectTypeSpec{
++					Type:       "object",
++					Properties: properties,
++					Required:   required,
++				},
++				InputProperties: properties,
++				RequiredInputs:  required,
++			},
++		},
++		Functions: map[string]schema.FunctionSpec{
++			"quoted-names:_my-module.v2/sub_3:-invoke_v1.x/thing-2": {
++				Inputs: &schema.ObjectTypeSpec{
++					Type:       "object",
++					Properties: properties,
++					Required:   required,
++				},
++				ReturnType: &schema.ReturnTypeSpec{
++					ObjectTypeSpec: &schema.ObjectTypeSpec{
++						Type:       "object",
++						Properties: properties,
++						Required:   required,
++					},
++				},
++			},
++		},
++	}
++
++	jsonBytes, err := json.Marshal(pkg)
++	return plugin.GetSchemaResponse{Schema: jsonBytes}, err
++}
++
++func (p *QuotedNamesProvider) CheckConfig(
++	_ context.Context, req plugin.CheckConfigRequest,
++) (plugin.CheckConfigResponse, error) {
++	version, ok := req.News.GetOk("version")
++	if !ok {
++		return plugin.CheckConfigResponse{
++			Failures: makeCheckConfigFailure("version", "missing version"),
++		}, nil
++	}
++	if !version.IsString() {
++		return plugin.CheckConfigResponse{
++			Failures: makeCheckConfigFailure("version", "version is not a string"),
++		}, nil
++	}
++	if version.AsString() != "65.0.0" {
++		return plugin.CheckConfigResponse{
++			Failures: makeCheckConfigFailure("version", "version is not 65.0.0"),
++		}, nil
++	}
++	if req.News.Len() != 1 {
++		return plugin.CheckConfigResponse{
++			Failures: makeCheckConfigFailure("", fmt.Sprintf("too many properties: %v", req.News)),
++		}, nil
++	}
++	return plugin.CheckConfigResponse{Properties: req.News}, nil
++}
++
++// checkQuotedNames returns a failure unless props holds exactly the properties of the schema, by their exact names.
++func checkQuotedNames(props property.Map) []plugin.CheckFailure {
++	for _, name := range []string{"plain", "a.b/c"} {
++		if v, ok := props.GetOk(name); !ok || !v.IsString() {
++			return makeCheckFailure(resource.PropertyKey(name), fmt.Sprintf("missing string %q: %v", name, props))
++		}
++	}
++	top, ok := props.GetOk("@top!")
++	if !ok || !top.IsMap() {
++		return makeCheckFailure("@top!", fmt.Sprintf("missing object \"@top!\": %v", props))
++	}
++	if inner, ok := top.
 ```
 
 ---
 
-### Incident Patch 3: `d5b60cb5` (2026-12-03)
-**Commit Message**: Fix Go doc refs to function outputs (#25918)
+### Incident Patch 2: `589376af` (2026-12-04)
+**Commit Message**: Run PR CI for pull requests from forks (#25973)
 
-Go doc refs to a function output rendered as `Fun.Out`. `Fun` is the
-function, not a type, so the docs named a field that does not exist. The
-output struct is `FunResult`, so name it in the ref.
+Pull requests from forks now run the same CI as pull requests from
+branches, so maintainers no longer need `/run-acceptance-tests`. The
+merge queue runs the full CI with secrets before a change merges, so the
+PR runs do not need secrets.
 
-Fixes https://github.com/pulumi/pulumi/issues/25913
+A fork run gets no OIDC token, so it cannot fetch secrets from ESC. The
+test jobs set `PULUMI_CI_SECRETS_UNAVAILABLE` on fork runs and do not
+fetch secrets. Go, Node.js and Python tests read secrets through a
+shared helper. When a secret is missing, the helper skips the test
+outside of CI and on fork runs, and fails the test on all other CI runs,
+so a missing secret can no longer silently disable a test. Codecov
+accepts fork uploads without a token.
 
-**File**: `changelog/pending/20261130--sdkgen-go--fix-function-output-doc-refs.yaml` (added, +4/-0)
+The PR workflows check out the head SHA, because the head branch only
+exists in the fork. The concurrency groups use the PR number, because
+two forks can use the same branch name.
+
+This removes the `/run-acceptance-tests` command, the dispatch workflow
+and the maintainer comment on community PRs.
+
+**File**: `.github/workflows/ci-run-test.yml` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+component: sdkgen/go
-+kind: fix
-+body: Fix Go doc references to function outputs so they name the `Result` type instead of the function
-+time: 2026-11-30T16:05:00.000000000+00:00
+@@ -91,6 +91,9 @@ env:
+   SEGMENT_DOWNLOAD_TIMEOUT_MIN: 10
+   ESC_ACTION_ENVIRONMENT: pulumi/github-secrets/pulumi-pulumi
+   ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: PULUMI_ACCESS_TOKEN=PULUMI_PROD_ACCESS_TOKEN,OTEL_EXPORTER_OTLP_ENDPOINT
++  # Pull requests from forks get no OIDC token, so they cannot fetch secrets from ESC. Tests that
++  # need a secret skip when this is true and fail when it is not.
++  PULUMI_CI_SECRETS_UNAVAILABLE: ${{ github.event.pull_request.head.repo.fork == true }}
+ 
+ jobs:
+   test:
+@@ -116,13 +119,15 @@ jobs:
+     steps:
+       - name: Authenticate with Pulumi Cloud
+         id: pulumi-auth
++        if: env.PULUMI_CI_SECRETS_UNAVAILABLE != 'true'
+         uses: pulumi/auth-actions@40602447438aac90bca2b87b4528a81120a388b1 # main
+         with:
+           organization: pulumi
+           requested-token-type: urn:pulumi:token-type:access_token:organization
+           export-environment-variables: false
+       - name: Fetch secrets from ESC
+         id: esc-secrets
++        if: env.PULUMI_CI_SECRETS_UNAVAILABLE != 'true'
+         uses: pulumi/esc-action@eec71a90d9989af7ff14bd700b83fc72fae36119 # v4
+         with:
+           pulumi-access-token: ${{ steps.pulumi-auth.outputs.pulumi-access-token }}
+@@ -488,7 +493,8 @@ jobs:
+         with:
+           directory: junit/
+           fail_ci_if_error: false
+-          override_branch: ${{ github.event_name == 'merge_group' && 'master' || github.head_ref }}
++          # Codecov accepts uploads without a token only for "<owner>:<branch>" branches.
++          override_branch: ${{ github.event_name == 'merge_group' && 'master' || (github.event.pull_request.head.repo.fork && github.event.pull_request.head.label) || github.head_ref }}
+           verbose: true
+           token: ${{ steps.esc-secrets.outputs.CODECOV_TOKEN }}
+       - name: Summarize Test Time by Package
 ```
 
-**File**: `pkg/codegen/go/gen.go` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +4/-1)
 ```diff
-@@ -1151,7 +1151,7 @@ func (pkg *pkgContext) docRefResolver(selfRef schema.DocRef) func(schema.DocRef)
- 		case schema.DocRefKindFunctionInputProperty:
- 			base = pkg.docRefFunctionName(ref.Function) + "Args"
- 		case schema.DocRefKindFunctionOutputProperty:
--			base = pkg.docRefFunctionName(ref.Function)
-+			base = pkg.docRefFunctionName(ref.Function) + "Result"
- 		case schema.DocRefKindType, schema.DocRefKindTypeProperty:
- 			base = pkg.tokenToType(ref.Type.String())
- 		case schema.DocRefKindProvider, schema.DocRefKindProviderProperty:
+@@ -500,15 +500,18 @@ jobs:
+     if: ${{ inputs.enable-coverage }}
+     runs-on: ubuntu-latest
+     steps:
++      # Pull requests from forks get no OIDC token. Codecov accepts their uploads without a token.
+       - name: Authenticate with Pulumi Cloud
+         id: pulumi-auth
++        if: ${{ !github.event.pull_request.head.repo.fork }}
+         uses: pulumi/auth-actions@40602447438aac90bca2b87b4528a81120a388b1 # main
+         with:
+           organization: pulumi
+           requested-token-type: urn:pulumi:token-type:access_token:organization
+           export-environment-variables: false
+       - name: Fetch secrets from ESC
+         id: esc-secrets
++        if: ${{ !github.event.pull_request.head.repo.fork }}
+         uses: pulumi/esc-action@eec71a90d9989af7ff14bd700b83fc72fae36119 # v4
+         with:
+           pulumi-access-token: ${{ steps.pulumi-auth.outputs.pulumi-access-token }}
+@@ -536,7 +539,7 @@ jobs:
+             path: coverage
+       # For PRs we need to set the merge base manually, otherwise it is sometimes incorrect.  See https://github.com/pulumi/pulumi/pull/17204#issuecomment-2405599310
+       - name: Set codecov PR base
+-        if: github.event_name == 'pull_request'
++        if: github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork
+         run: |
+           curl -Os https://cli.codecov.io/latest/linux/codecov
+           sudo chmod +x codecov
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/docs-28.0.0/docs/fun.go` (modified, +2/-2)
+**File**: `.github/workflows/command-dispatch.yml` (removed, +0/-39)
 ```diff
-@@ -23,7 +23,7 @@ func Fun(ctx *pulumi.Context, args *FunArgs, opts ...pulumi.InvokeOption) (*FunR
- }
- 
- type FunArgs struct {
--	// Will be used to set Fun.Out.
-+	// Will be used to set FunResult.Out.
- 	In bool `pulumi:"in"`
- }
- 
-@@ -38,7 +38,7 @@ func FunOutput(ctx *pulumi.Context, args FunOutputArgs, opts ...pulumi.InvokeOpt
- }
- 
- type FunOutputArgs struct {
--	// Will be used to set Fun.Out.
-+	// Will be used to set FunResult.Out.
- 	In pulumi.BoolInput `pulumi:"in"`
- }
- 
+@@ -1,39 +0,0 @@
+-permissions: write-all # Equivalent to default permissions plus id-token: write
+-env:
+-  ESC_ACTION_ENVIRONMENT: pulumi/github-secrets/pulumi-pulumi
+-  ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: false
+-name: Command Dispatch for PR events
+-on:
+-  issue_comment:
+-    types: [created]
+-
+-# Enables maintainers with "write" permission to trigger jobs on external pull requests.
+-
+-jobs:
+-  command-dispatch:
+-    runs-on: ubuntu-latest
+-    steps:
+-      - name: Authenticate with Pulumi Cloud
+-        id: pulumi-auth
+-        uses: pulumi/auth-actions@40602447438aac90bca2b87b4528a81120a388b1 # main
+-        with:
+-          organization: pulumi
+-          requested-token-type: urn:pulumi:token-type:access_token:organization
+-          export-environment-variables: false
+-      - name: Fetch secrets from ESC
+-        id: esc-secrets
+-        uses: pulumi/esc-action@eec71a90d9989af7ff14bd700b83fc72fae36119 # v4
+-        with:
+-          pulumi-access-token: ${{ steps.pulumi-auth.outputs.pulumi-access-token }}
+-      - name: Dispatch command
+-        uses: peter-evans/slash-command-dispatch@40877f718dce0101edfc7aea2b3800cc192f9ed5 # v2
+-        with:
+-          token: ${{ steps.esc-secrets.outputs.PULUMI_BOT_TOKEN }}
+-          reaction-token: ${{ secrets.GITHUB_TOKEN }}
+-          permission: write
+-          issue-type: pull-request
+-          repository: pulumi/pulumi
+-          commands: |
+-            run-acceptance-tests
+-            run-docs-gen
+-            run-codegen
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/docs-28.0.0/docs/multiWord.go` (modified, +2/-2)
+**File**: `.github/workflows/on-community-pr.yml` (removed, +0/-34)
 ```diff
-@@ -23,7 +23,7 @@ func MultiWord(ctx *pulumi.Context, args *MultiWordArgs, opts ...pulumi.InvokeOp
- }
- 
- type MultiWordArgs struct {
--	// Will be used to set MultiWord.Out.
-+	// Will be used to set MultiWordResult.Out.
- 	In bool `pulumi:"in"`
- }
- 
-@@ -38,7 +38,7 @@ func MultiWordOutput(ctx *pulumi.Context, args MultiWordOutputArgs, opts ...pulu
- }
- 
- type MultiWordOutputArgs struct {
--	// Will be used to set MultiWord.Out.
-+	// Will be used to set MultiWordResult.Out.
- 	In pulumi.BoolInput `pulumi:"in"`
- }
- 
+@@ -1,34 +0,0 @@
+-# SECURITY: This PR run on untrusted branches.
+-#
+-# Changes to "permissions" and "secrets" should be narrowly scoped and carefully reviewed.
+-#
+-# Reusable workflows, "uses" jobs, *must* specify the main branch.
+-
+-name: Community Pull Request
+-on:
+-  pull_request_target:
+-
+-permissions:
+-  contents: read
+-  # Only required for the PR and changelog comment.
+-  pull-requests: write
+-
+-jobs:
+-  comment-on-pr:
+-    name: Maintainer comment
+-    # We only care about commenting on a PR if the PR is from a fork
+-    if: github.event.pull_request.head.repo.full_name != github.repository
+-    runs-on: ubuntu-latest
+-    steps:
+-      - name: Comment PR
+-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
+-        with:
+-          message: |
+-            PR is now waiting for a maintainer to take action.
+-
+-            **Note for the maintainer:**  Commands available:
+-
+-            * `/run-acceptance-tests` - used to test run the acceptance tests for the project
+-            * `/run-codegen` - used to test the Pull Request against downstream codegen
+-            * `/run-docs-gen` - used to test the Pull Request against documentation generation
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/docs-28.0.0/docs/resource.go` (modified, +1/-1)
+**File**: `.github/workflows/on-pr-neo.yml` (modified, +8/-16)
 ```diff
-@@ -13,7 +13,7 @@ import (
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
- )
+@@ -16,24 +16,22 @@ on:
+       - "pkg/cmd/pulumi/neo/**"
  
--// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out. Pass MultiWordArgs.In to MultiWord to read MultiWord.Out.
-+// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using FunResult.Out. Pass MultiWordArgs.In to MultiWord to read MultiWordResult.Out.
- type Resource struct {
- 	pulumi.CustomResourceState
+ concurrency:
+-  group: ${{ github.workflow }}-neo-${{ github.head_ref }}
++  group: ${{ github.workflow }}-neo-${{ github.event.pull_request.number }}
+   cancel-in-progress: true
  
+ jobs:
+   info:
+     name: info
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     uses: ./.github/workflows/ci-info.yml
+     permissions:
+       contents: read
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       is-snapshot: true
+     secrets: inherit
+ 
+   version-set:
+     name: version-set
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     runs-on: ubuntu-latest
+     outputs:
+       # set-output JSON-encodes the value, so consumers must fromJSON-unwrap it
+@@ -42,7 +40,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+         with:
+-          ref: ${{ github.head_ref }}
++          ref: ${{ github.event.pull_request.head.sha }}
+       - uses: ./.github/actions/retry
+         with:
+           action: jdx/mise-action@v2
+@@ -57,20 +55,18 @@ jobs:
+ 
+   lint:
+     name: Lint
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [version-set]
+     uses: ./.github/workflows/ci-lint.yml
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       version-set: ${{ needs.version-set.outputs.version-set }}
+ 
+   neo-unit-tests:
+     name: Neo unit tests
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [info, version-set]
+     uses: ./.github/workflows/ci-run-test.yml
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       version: ${{ needs.info.outputs.version }}
+       platform: ubuntu-latest
+       test-name: neo unit tests
+@@ -82,11 +78,10 @@ jobs:
+ 
+   neo-unit-tests-windows:
+     name: Neo unit tests (windows)
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [info, version-set]
+     uses: ./.github/workflows/ci-run-test.yml
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       version: ${{ needs.info.outputs.version }}
+       platform: windows-latest
+       test-name: neo unit tests windows
+@@ -98,11 +93,10 @@ jobs:
+ 
+   build-cli:
+     name: build CLI
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [info, version-set]
+     uses: ./.github/workflows/ci-build-binaries.yml
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       version: ${{ needs.info.outputs.version }}
+       os: linux
+       arch: amd64
+@@ -117,10 +111,8 @@ jobs:
+     if: always()
+     runs-on: ubuntu-latest
+     steps:
+-      # Mirror on-pr.yml: community PRs route through on-community-pr.yml,
+-      # so don't gate on lint/test results when the PR is from a fork.
+       - name: CI failed
+-        if: ${{ github.event.pull_request.head.repo.full_name == github.repository && (needs.lint.result != 'success' || needs.neo-unit-tests.result != 'success' || needs.neo-unit-tests-windows.result != 'success' || needs.build-cli.result != 'success') }}
++        if: ${{ needs.lint.result != 'success' || needs.neo-unit-tests.result != 'success' || needs.neo-unit-tests-windows.result != 'success' || needs.build-cli.result != 'success' }}
+         run: exit 1
+       - name: CI succeeded
+         run: exit 0
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/local/projects/l2-docs/sdks/docs-28.0.0/docs/fun.go` (modified, +2/-2)
+**File**: `.github/workflows/on-pr.yml` (modified, +5/-16)
 ```diff
-@@ -23,7 +23,7 @@ func Fun(ctx *pulumi.Context, args *FunArgs, opts ...pulumi.InvokeOption) (*FunR
- }
+@@ -14,12 +14,9 @@ on:
+       - "pkg/cmd/pulumi/neo/**"
  
- type FunArgs struct {
--	// Will be used to set Fun.Out.
-+	// Will be used to set FunResult.Out.
- 	In bool `pulumi:"in"`
- }
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.head_ref }}
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+   cancel-in-progress: true
  
-@@ -38,7 +38,7 @@ func FunOutput(ctx *pulumi.Context, args FunOutputArgs, opts ...pulumi.InvokeOpt
- }
+-# The jobs in this workflow are only run on branches. The `on-community-pr.yml` job provides
+-# commands for running workflows from forks.
+-
+ jobs:
+   changes:
+     runs-on: ubuntu-latest
+@@ -41,18 +38,17 @@ jobs:
+   info:
+     name: info
+     needs: [changes]
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.code == 'true' }}
++    if: ${{ needs.changes.outputs.code == 'true' }}
+     uses: ./.github/workflows/ci-info.yml
+     permissions:
+       contents: read
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       is-snapshot: true
+     secrets: inherit
  
- type FunOutputArgs struct {
--	// Will be used to set Fun.Out.
-+	// Will be used to set FunResult.Out.
- 	In pulumi.BoolInput `pulumi:"in"`
- }
+   ci:
+     name: CI
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [info]
+     uses: ./.github/workflows/ci.yml
+     permissions:
+@@ -62,7 +58,7 @@ jobs:
+       # To comment changelog style findings on PRs.
+       pull-requests: write
+     with:
+-      ref: ${{ github.head_ref }}
++      ref: ${{ github.event.pull_request.head.sha }}
+       version: ${{ needs.info.outputs.version }}
+       lint: true
+       # codegen tests are not the fastest, but we want to run them
+@@ -85,7 +81,6 @@ jobs:
  
+   performance-gate:
+     name: Performance Gate
+-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+     needs: [info]
+     uses: ./.github/workflows/ci-performance-gate.yml
+     permissions:
+@@ -108,14 +103,8 @@ jobs:
+       - name: File filter failed
+         if: needs.changes.result != 'success'
+         run: exit 1
+-      # If the PR is a community PR, we don't run the usual checks, but instead
+-      # require maintainers to run them manually by commenting with
+-      # /run-acceptance-tests. Since the checks then run outside of the PR,
+-      # ci-ok is not a useful status in these cases. We thus want to skip this
+-      # job for community PRs. We detect community contributions by checking if
+-      # the head repository is different to the base repository.
+       - name: CI failed
+-        if: ${{ github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.code == 'true' && needs.ci.result != 'success' }}
++        if: ${{ needs.changes.outputs.code == 'true' && needs.ci.result != 'success' }}
+         run: exit 1
+       - name: CI succeeded
+         run: exit 0
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/local/projects/l2-docs/sdks/docs-28.0.0/docs/multiWord.go` (modified, +2/-2)
+**File**: `.github/workflows/pr-test-acceptance-on-dispatch.yml` (removed, +0/-87)
 ```diff
-@@ -23,7 +23,7 @@ func MultiWord(ctx *pulumi.Context, args *MultiWordArgs, opts ...pulumi.InvokeOp
- }
- 
- type MultiWordArgs struct {
--	// Will be used to set MultiWord.Out.
-+	// Will be used to set MultiWordResult.Out.
- 	In bool `pulumi:"in"`
- }
- 
-@@ -38,7 +38,7 @@ func MultiWordOutput(ctx *pulumi.Context, args MultiWordOutputArgs, opts ...pulu
- }
- 
- type MultiWordOutputArgs struct {
--	// Will be used to set MultiWord.Out.
-+	// Will be used to set MultiWordResult.Out.
- 	In pulumi.BoolInput `pulumi:"in"`
- }
- 
+@@ -1,87 +0,0 @@
+-# SECURITY: This PR run on untrusted branches when a maintainer comments "/run-acceptance-tests".
+-#
+-# Changes "permissions" and "secrets" should be narrowly scoped and carefully reviewed.
+-#
+-# Reusable workflows, "uses" jobs, *must* specify the main branch.
+-
+-name: dispatched-acceptance-test
+-
+-on:
+-  repository_dispatch:
+-    types: [run-acceptance-tests-command]
+-
+-permissions:
+-  contents: read
+-  # Only the 'changelog-comment' job should use this permission.
+-  pull-requests: write
+-  # To sign artifacts.
+-  id-token: write
+-
+-env:
+-  ESC_ACTION_ENVIRONMENT: pulumi/github-secrets/pulumi-pulumi
+-  ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: false
+-
+-concurrency:
+-  group: ${{ github.workflow }}-${{ github.event.client_payload.pull_request.number }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  info:
+-    name: info
+-    uses: pulumi/pulumi/.github/workflows/ci-info.yml@master
+-    permissions:
+-      contents: read
+-    with:
+-      ref: ${{ github.ref }}
+-      is-snapshot: true
+-    secrets: inherit
+-
+-  comment-notification:
+-    runs-on: ubuntu-latest
+-    if: ${{ github.event_name == 'repository_dispatch' }}
+-    permissions:
+-      contents: read
+-      pull-requests: write
+-      id-token: write
+-    steps:
+-      - name: Authenticate with Pulumi Cloud
+-        id: pulumi-auth
+-        uses: pulumi/auth-actions@40602447438aac90bca2b87b4528a81120a388b1 # main
+-        with:
+-          organization: pulumi
+-          requested-token-type: urn:pulumi:token-type:access_token:organization
+-          export-environment-variables: false
+-      - name: Fetch secrets from ESC
+-        id: esc-secrets
+-        uses: pulumi/esc-action@eec71a90d9989af7ff14bd700b83fc72fae36119 # v4
+-        with:
+-          pulumi-access-token: ${{ steps.pulumi-auth.outputs.pulumi-access-token }}
+-      - name: Update with Result
+-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4
+-        with:
+-          token: ${{ steps.esc-secrets.outputs.PULUMI_BOT_TOKEN }}
+-          repository: ${{ github.event.client_payload.github.payload.repository.full_name }}
+-          comment-id: ${{ github.event.client_payload.github.payload.comment.id }}
+-          issue-number: ${{ github.event.client_payload.github.payload.issue.number }}
+-          body: |
+-            Please view the results of the acceptance tests [Here](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+-
+-  ci:
+-    name: CI
+-    needs: [info]
+-    uses: pulumi/pulumi/.github/workflows/ci.yml@master
+-    permissions:
+-      contents: read
+-      # To sign artifacts.
+-      id-token: write
+-      # Requested by the changelog lint job; unused on dispatch runs.
+-      pull-requests: write
+-    with:
+-      ref: refs/pull/${{ github.event.client_payload.pull_request.number }}/merge
+-      version: ${{ needs.info.outputs.version }}
+-      lint: true
+-      test-version-sets: current
+-      integration-test-platforms: ubuntu-latest
+-      acceptance-test-platforms: 'windows-latest'
+-      # We'll only upload coverage artifacts with the periodic-coverage cron workflow.
+-      enable-coverage: false
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/local/projects/l2-docs/sdks/docs-28.0.0/docs/resource.go` (modified, +1/-1)
+**File**: `pkg/backend/httpstate/backend_test.go` (modified, +5/-16)
 ```diff
-@@ -13,7 +13,7 @@ import (
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
- )
+@@ -25,7 +25,6 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"net/http/httptest"
+-	"os"
+ 	"slices"
+ 	"strings"
+ 	"sync"
+@@ -95,9 +94,7 @@ func TestWelcomeUserNewProjectHint(t *testing.T) {
+ //nolint:paralleltest // mutates global configuration
+ func TestEnabledFullyQualifiedStackNames(t *testing.T) {
+ 	// Arrange
+-	if os.Getenv("PULUMI_ACCESS_TOKEN") == "" {
+-		t.Skipf("Skipping: PULUMI_ACCESS_TOKEN is not set")
+-	}
++	ptesting.RequireSecret(t, "PULUMI_ACCESS_TOKEN")
  
--// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out. Pass MultiWordArgs.In to MultiWord to read MultiWord.Out.
-+// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using FunResult.Out. Pass MultiWordArgs.In to MultiWord to read MultiWordResult.Out.
- type Resource struct {
- 	pulumi.CustomResourceState
+ 	ctx := t.Context()
+ 
+@@ -136,9 +133,7 @@ func TestEnabledFullyQualifiedStackNames(t *testing.T) {
+ //nolint:paralleltest // mutates global configuration
+ func TestDisabledFullyQualifiedStackNames(t *testing.T) {
+ 	// Arrange
+-	if os.Getenv("PULUMI_ACCESS_TOKEN") == "" {
+-		t.Skipf("Skipping: PULUMI_ACCESS_TOKEN is not set")
+-	}
++	ptesting.RequireSecret(t, "PULUMI_ACCESS_TOKEN")
+ 
+ 	ctx := t.Context()
+ 
+@@ -583,9 +578,7 @@ func TestParseStackReferenceExplicitOrgBeatsEnvVar(t *testing.T) {
+ 
+ //nolint:paralleltest // mutates global state
+ func TestDisableIntegrityChecking(t *testing.T) {
+-	if os.Getenv("PULUMI_ACCESS_TOKEN") == "" {
+-		t.Skipf("Skipping: PULUMI_ACCESS_TOKEN is not set")
+-	}
++	ptesting.RequireSecret(t, "PULUMI_ACCESS_TOKEN")
+ 
+ 	ctx := t.Context()
+ 
+@@ -740,9 +733,7 @@ func (t *mockTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+ //nolint:paralleltest // mutates global configuration
+ func TestListStackNames(t *testing.T) {
+ 	// Arrange
+-	if os.Getenv("PULUMI_ACCESS_TOKEN") == "" {
+-		t.Skipf("Skipping: PULUMI_ACCESS_TOKEN is not set")
+-	}
++	ptesting.RequireSecret(t, "PULUMI_ACCESS_TOKEN")
+ 
+ 	ctx := t.Context()
+ 
+@@ -857,9 +848,7 @@ func TestListStackNames(t *testing.T) {
+ //nolint:paralleltest // mutates global configuration
+ func TestListStackNamesVsListStacks(t *testing.T) {
+ 	// Arrange
+-	if os.Getenv("PULUMI_ACCESS_TOKEN") == "" {
+-		t.Skipf("Skipping: PULUMI_ACCESS_TOKEN is not set")
+-	}
++	ptesting.RequireSecret(t, "PULUMI_ACCESS_TOKEN")
+ 
+ 	ctx := t.Context()
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26037** (closed): Test external contributor CI (2) (@cloudlarker)
+- **PR #26036** (closed): Test external contributor CI (@cloudlarker)
+- **PR #26028** (closed): Resolve component outputs named id in the Go SDK (@jkodroff)
+- **PR #26016** (2026-12-04): Remove callback stub override in state migration test (@Frassle)
 - **PR #26010** (2026-12-03): Fix Go SDK callback server leak on Context.Close (@Frassle)
 - **PR #26007** (2026-12-03): Move diffs to property module (@Frassle)
-- **PR #26004** (2026-12-03): Convert more of plans to property.Map (@Frassle)
-- **PR #26000** (2026-12-03): Python: improve RPCManager.do_rpc typing (@julienp)
-- **PR #25990** (closed): Run the golangci-lint plugin tests in CI (@iwahbe)
-- **PR #25988** (2026-12-03): Lint testify messages that are a lone `%v` or `%s` format (@iwahbe)
 
 ---
 
@@ -2011,30 +2946,32 @@ Fixes https://github.com/pulumi/pulumi/issues/25913
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the Azure and AWS credential checks in cloud tests
+## X. Support property names that are not identifiers in PCL
 
 **RULE**:
-When implementing operations in `pkg/secrets/cloud/azure_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/codegen/pcl/binder.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aed51531`: the Azure and AWS credential checks in cloud tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23bdb430`: Support property names that are not identifiers in PCL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/secrets/cloud/azure_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/codegen/pcl/binder.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	_, err = credentials.GetToken(ctx, policy.TokenRequestOptions{
-		Scopes: []string{"https://vault.azure.net/.default"},
-	})
+	// QuotedPropertiesKey names the attribute of a resource or component body that holds properties by quoted name,
+	// as in `_ = { "foo!" = 1 }`. HCL body attributes must be identifiers, so a property whose name is not an
+	// identifier can only be set this way. In a property path such as `ignoreChanges`, `_["foo!"]` refers to that
+	// property.
+	QuotedPropertiesKey = "_"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	_, err = credentials.GetToken(ctx, policy.TokenRequestOptions{})
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aed51531` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23bdb430` are properly handled with clean fallback behavior.

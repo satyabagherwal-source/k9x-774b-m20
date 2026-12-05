@@ -16352,3 +16352,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-05T07:23:12.977Z |
 | `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T07:35:41.286Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `e5ee9401` | Multi-dimensional audit evidence | 2026-12-05T07:35:48.994Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-05T07:44:45.517Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `23bdb430` | Multi-dimensional audit evidence | 2026-12-05T07:44:55.527Z |
