@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-WMFN",
-    "timestamp": "2026-12-04T03:44:32.915Z",
-    "repository": "dragonflyoss/dragonfly",
-    "learningId": "learn-github-dragonflyoss-dragonfly",
-    "contentHash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-WQN2",
-    "timestamp": "2026-12-04T03:44:38.366Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-9ZAW",
     "timestamp": "2026-12-04T03:54:56.120Z",
     "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -7492,6 +7462,36 @@
     "contentHash": "fdd0b8804745f3d0d275fcb8980e4bd66b6a9483dd871b7761936cbe7bbb788b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-L5RP",
+    "timestamp": "2026-12-05T21:07:03.925Z",
+    "repository": "baidu/Unlimited-OCR",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LDE3",
+    "timestamp": "2026-12-05T21:07:13.803Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

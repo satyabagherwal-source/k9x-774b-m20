@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:55:54.632Z",
-  "total_cycles_completed": 15602,
-  "total_learnings_persisted": 15602,
-  "total_rules_promoted": 13517,
+  "last_updated": "2026-12-05T21:07:13.816Z",
+  "total_cycles_completed": 15604,
+  "total_learnings_persisted": 15604,
+  "total_rules_promoted": 13518,
   "history": [
-    {
-      "timestamp": "2026-12-05T03:46:08.845Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:55:54.200Z",
-      "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:55:56.072Z",
       "repository": "fallow-rs/fallow",
@@ -1403,6 +1389,20 @@
       "repository": "google/cellgemma-e4b",
       "learningId": "learn-huggingface-google-cellgemma-e4b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T21:07:03.939Z",
+      "repository": "baidu/Unlimited-OCR",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T21:07:13.816Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

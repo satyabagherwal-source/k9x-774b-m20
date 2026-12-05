@@ -16486,3 +16486,5 @@
 | `CYCLE-20261205-Q0Y5` | `2026-12-05T20:42:51.341Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`17777cbd...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T20:43:26.048Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9ED8140F` [Domain H] | Yes (`01d38556...`) |
 | `CYCLE-20261205-6TBW` | `2026-12-05T20:55:54.620Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`fdd0b880...`) |
+| `CYCLE-20261205-L5RP` | `2026-12-05T21:07:03.925Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`d2fbfd24...`) |
+| `CYCLE-20261205-LDE3` | `2026-12-05T21:07:13.803Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12479` | Yes (`4c34c276...`) |

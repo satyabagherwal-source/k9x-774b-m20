@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:56:08.827Z",
+  "last_updated": "2026-12-05T21:07:21.582Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-74AG",
+      "id": "CD-LJDZ",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-74AG-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LJDZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111264,6 +111264,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1D0625-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-LDPG",
+      "directive_title": "isolate rules by container and volume mount",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "a266c91e",
+      "staged_file": "11_INBOX/candidate-directives/CD-LDPG-isolate-rules-by-container-and-volume-mount.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-LI6F",
+      "directive_title": "iochaos): isolate rules by container and volume mount",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LI6F-iochaos-isolate-rules-by-container-and-volume-mount.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-BD3B42",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BD3B42-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T20:56:09.166Z",
-  "total_records": 3447,
+  "last_updated": "2026-12-05T21:07:21.910Z",
+  "total_records": 3449,
   "domains": {
     "A": {
       "total": 34,
@@ -3462,7 +3462,7 @@
       ]
     },
     "L": {
-      "total": 44,
+      "total": 46,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3507,7 +3507,9 @@
         "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian"
       ]
     },
     "M": {
@@ -10180,8 +10182,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2740a41f8f13ddff42987fea5612739ecf3bb3907f99f2fd2b34822dd23ddb9b",
-      "created_at": "2026-12-05T20:56:09.166Z"
+      "content_hash": "e65f653e7aea0d4a79acf4ec3779c633eed5a486f54ce3bb5c35da431646cf42",
+      "created_at": "2026-12-05T21:07:21.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15068,8 +15070,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "67e464c8fa0678e166a311c92dffc9813754342053a4bfc2e3d937f96d0b63d5",
-      "created_at": "2026-12-01T23:24:39.428Z"
+      "content_hash": "50d1526f2e4073811cd6f65d1c70fe7fb0a325d9d6713ea3b47b9f081b226d7d",
+      "created_at": "2026-12-05T21:07:04.320Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -15119,8 +15121,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "e661fed5ed500c859d118291d2b1e5cb51b8e3799262af909f49e469307487da",
-      "created_at": "2026-12-01T23:25:37.877Z"
+      "content_hash": "baa28c66897be13986cf16e297b215aaf3049242ffcc4c1e4ef2ab444e52b0e2",
+      "created_at": "2026-12-05T21:07:18.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -59707,6 +59709,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T20:43:26.007Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-chaos-mesh-chaos-mesh-deployment-operations-intelligence-chaos-mesh-chaos-mesh-c.md",
+      "repository": "chaos-mesh/chaos-mesh",
+      "content_hash": "166d400539c6803df228f83a5e28a4fbd3208ba560d53e923394e2d2c496e092",
+      "created_at": "2026-12-05T21:07:14.538Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-chaos-mesh-chaos-mesh-learnings-deployment-operations-intelligence-chaos-mesh-ch.md",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "content_hash": "ef59a6a5c61db5482d6a463456314364158edbfe9bfd8aad46215e0e3ecd8342",
+      "created_at": "2026-12-05T21:07:20.349Z"
     }
   }
 }

@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
-    "lastHarvestedAt": "2026-12-01T23:24:39.097Z",
+    "contentHash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
+    "lastHarvestedAt": "2026-12-05T21:07:03.931Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "4337af8d",
+    "sourceVersion": "a266c91e",
     "license": "Apache-2.0",
-    "contentHash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
-    "lastHarvestedAt": "2026-12-05T00:05:44.084Z",
+    "contentHash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
+    "lastHarvestedAt": "2026-12-05T21:07:13.808Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {

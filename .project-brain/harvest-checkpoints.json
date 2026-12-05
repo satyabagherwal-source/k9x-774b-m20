@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:55:54.636Z",
+  "last_updated": "2026-12-05T21:07:13.821Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
-      "verified_at": "2026-12-01T23:24:39.108Z",
+      "content_hash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
+      "verified_at": "2026-12-05T21:07:03.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:24:39.108Z"
+      "last_updated": "2026-12-05T21:07:03.943Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
-      "verified_at": "2026-12-05T00:05:44.092Z",
+      "content_hash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
+      "verified_at": "2026-12-05T21:07:13.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:05:44.092Z"
+      "last_updated": "2026-12-05T21:07:13.820Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",

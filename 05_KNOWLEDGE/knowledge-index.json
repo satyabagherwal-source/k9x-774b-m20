@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T20:56:09.427Z",
+  "last_updated": "2026-12-05T21:07:22.251Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31097,
+  "total_items": 31102,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2740a41f8f13ddff42987fea5612739ecf3bb3907f99f2fd2b34822dd23ddb9b",
+      "content_hash": "e65f653e7aea0d4a79acf4ec3779c633eed5a486f54ce3bb5c35da431646cf42",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:56:09.166Z"
+      "persisted_at": "2026-12-05T21:07:21.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "52f023aedf4668ee1a1ecb4a4bb6b00978b1aac9c654addb4687be42235a0236",
+      "content_hash": "4852727c3a33a97288e09c87d9a5f5aea5db7aeff6a78f76bfa5d3492c9447dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:56:09.427Z"
+      "persisted_at": "2026-12-05T21:07:22.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -229279,7 +229279,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
+      "content_hash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "promoted_rules": [],
@@ -229288,7 +229288,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:24:38.703Z",
+      "verified_at": "2026-12-05T21:07:03.518Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229305,9 +229305,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "repository": "baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "67e464c8fa0678e166a311c92dffc9813754342053a4bfc2e3d937f96d0b63d5",
+      "content_hash": "50d1526f2e4073811cd6f65d1c70fe7fb0a325d9d6713ea3b47b9f081b226d7d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:24:39.428Z"
+      "persisted_at": "2026-12-05T21:07:04.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants",
@@ -229317,9 +229317,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "e661fed5ed500c859d118291d2b1e5cb51b8e3799262af909f49e469307487da",
+      "content_hash": "baa28c66897be13986cf16e297b215aaf3049242ffcc4c1e4ef2ab444e52b0e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:25:37.877Z"
+      "persisted_at": "2026-12-05T21:07:18.399Z"
     },
     "learn-huggingface-aleph-alpha-kolibri-1": {
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -273747,8 +273747,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "4337af8d",
-      "content_hash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
+      "source_version": "a266c91e",
+      "content_hash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -273806,6 +273806,11 @@
           "number": 12325,
           "title": "bump github.com/jackc/pgx/v5 from 5.9.2 to 5.13.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12479,
+          "title": "isolate rules by container and volume mount",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273813,7 +273818,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:05:43.775Z",
+      "verified_at": "2026-12-05T21:07:13.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273867,10 +273872,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "4337af8d",
-      "content_hash": "a58fe20c5df6e44a898e9d8428e1ffc20c273ed66ff0105fdafec221cba73415",
+      "source_version": "a266c91e",
+      "content_hash": "4ccb339e61bac314095ece6f3119412fe9b4f09b4a08d23f8c118ff8ab39b6c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:05:44.856Z"
+      "persisted_at": "2026-12-05T21:07:14.855Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -273966,9 +273971,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "11674f84195d67f355a00aa5ca16d13b4f3d850ccd340164a2e28852b8ee7f96",
+      "content_hash": "e39539c9f26b120b194840b0dd886ae5aaeccae2eb3104354d53effb89e57e01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T00:05:50.960Z"
+      "persisted_at": "2026-12-05T21:07:20.665Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -368806,13 +368811,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-74AG-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LJDZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "417346281bd178f2005e53254c5ed7794503062ad324d8f5be886d9996047552",
+      "content_hash": "4918174b6e6f1b430073c5110dd4922f961756cfb9f45e74fbbf8168d0da11ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:56:08.827Z"
+      "persisted_at": "2026-12-05T21:07:21.582Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -431528,6 +431533,68 @@
       "content_hash": "274c71da9a067ac54695d2c6c0c819f4ef8453207938ff07e5d22f132897ff86",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T20:43:27.132Z"
+    },
+    "rule-12479": {
+      "learning_id": "rule-12479",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12479,
+      "title": "isolate rules by container and volume mount",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "a266c91e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T21:07:13.430Z"
+    },
+    "candidate_directive-isolate-rules-by-container-and-volume-mount": {
+      "item_id": "candidate_directive-isolate-rules-by-container-and-volume-mount",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDPG-isolate-rules-by-container-and-volume-mount.md",
+      "title": "isolate rules by container and volume mount",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "a266c91e",
+      "content_hash": "84749f0a75e57c55d25f8634e3efd99825caf920eb418f822df58a923f1a1ab4",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T21:07:14.213Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-chaos-mesh-chaos-mesh-deployment-operations-intelligence-chaos-mesh-chaos-mesh-c.md",
+      "title": "Deployment & Operations Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "a266c91e",
+      "content_hash": "166d400539c6803df228f83a5e28a4fbd3208ba560d53e923394e2d2c496e092",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T21:07:14.538Z"
+    },
+    "candidate_directive-iochaos-isolate-rules-by-container-and-volume-mount": {
+      "item_id": "candidate_directive-iochaos-isolate-rules-by-container-and-volume-mount",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LI6F-iochaos-isolate-rules-by-container-and-volume-mount.md",
+      "title": "iochaos): isolate rules by container and volume mount",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d622de11f0bf0d029f13c73e5071d4aa2e9654a1b0310d8c811af2dff4f9a9e6",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T21:07:20.007Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-chaos-mesh-chaos-mesh-learnings-deployment-operations-intelligence-chaos-mesh-ch.md",
+      "title": "Deployment & Operations Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef59a6a5c61db5482d6a463456314364158edbfe9bfd8aad46215e0e3ecd8342",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T21:07:20.349Z"
     }
   },
   "ai-builder-brain": {
