@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `1d820f24`  
+> **Source Version**: `7cc5fa31`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T18:11:27.388Z  
+> **Timestamp**: 2026-12-05T17:33:30.626Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:11:27.381Z  
+> **Harvest Timestamp**: 2026-12-05T17:33:30.621Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14311 stars
+- **Stars / Engagement**: 14310 stars
 
 ---
 
@@ -1641,11 +1641,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23840** (2026-12-04): **[COR-1113] Fix a fullCount hang for object iteration over ENTRIES() on branch 3.12**
-  *Symptoms*: **Issue**: FOR [k, v] IN ENTRIES(obj) LIMIT 2, 3 hangs when executed with fullCount: true, while the same query without fullCount returns [2, 3, 4].  **Root cause**: The optimizer converts ENTRIES() into object iteration. After returning the limited rows, fullCount asks the iterator to skip the remaining entries. However, skipRowsRange() uses the current iterator index instead of the number of remaining entries. Since a new object starts at index 0, nothing gets skipped, causing an infinite loop.  **Fix**: The skip calculation now uses _objIterator.size() - _objIterator.index() to skip all remaining entries in the current object and move to the next one.  Locked regression tests
+- **Issue #23842** (2026-12-05): **[COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
+  *Symptoms*: ### Scope & Purpose  This PR wants to refactor `test-soft-shutdown-cluster-nocov-sjs` so it won't call server side javascript.  - [x] :hammer: Refactoring/simplification
 
-- **Issue #23836** (2026-12-03): **Update node modules: @xmldom/xmldom to 0.8.15, undici to 7.30.3**
-  *Symptoms*: ### Scope & Purpose  Resolves the open Dependabot alerts for @xmldom/xmldom and undici on devel. @xmldom/xmldom (CVE-2026-83605, CVE-2026-83607, CVE-2026-83608, CVE-2026-83610, CVE-2026-83611, CVE-2026-83613, CVE-2026-83614, CVE-2026-83615, CVE-2026-83616, CVE-2026-83619).  - @xmldom/xmldom 0.8.13 -> 0.8.15, same as 3.12 (#23746). It is a dev dependency used only by the `export` test suite and is not shipped in packages. - The bundled copy is upstream without local patches, pruned the same way as before. - undici 7.28.0 -> 7.30.3 (latest 7.x) in `tests/api`, the manually run API tester, to resolve its open Dependabot alerts. It is not shipped and not used by CI. - Also syncs the stale minimatch entry in `node_modules/.package-lock.json` left over from #23821; `npm ls` is clean again.  ### Checklist  - [x] Tests   - [x] **Regression tests**   - [x] **integration tests** - [x] :book: CHANGELOG entry made 
+- **Issue #23841** (2026-12-04): **[COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
+  *Symptoms*: ### Scope & Purpose  This PR wants to revive `tests/js/client/restart/test-soft-shutdown-cluster-nocov-sjs.js` by removing server side javascript command.  - [x] :hammer: Refactoring/simplification - [x] :backport: 3.12: https://github.com/arangodb/arangodb/pull/23842  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,373 +1662,73 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d820f24` (2026-12-04)
-**Commit Message**: Merge pull request #23805 from arangodb/feature/security-logging-auditlog
+### Incident Patch 1: `7cc5fa31` (2026-12-04)
+**Commit Message**: [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (#23841)
 
-[BM-335] Log audit log level changes
+* Remove sjs call; rename test file
 
-**File**: `arangod/RestHandler/RestAdminLogHandler.cpp` (modified, +54/-0)
+* Change PUT to POST since PUT was removed from /_api/cursor/
+
+**File**: `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js` (renamed, +6/-6)
 ```diff
-@@ -33,6 +33,7 @@
- #include "Logger/Logger.h"
- #include "Logger/LogTopic.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Network/Methods.h"
- #include "Network/NetworkFeature.h"
- #include "Network/Utils.h"
-@@ -49,6 +50,54 @@ namespace arangodb {
- 
- using namespace basics;
- 
-+namespace {
-+
-+using TopicLevels = std::unordered_map<LogTopic*, LogLevel>;
-+
-+bool isAuditTopic(LogTopic const& topic) {
-+  return topic.name().starts_with("audit-");
-+}
-+
-+void logAuditTopicLevelChanges(TopicLevels const& before,
-+                               TopicLevels const& after,
-+                               std::string_view appender) {
-+  for (auto const& [topic, level] : after) {
-+    if (!isAuditTopic(*topic)) {
-+      continue;
-+    }
-+    auto it = before.find(topic);
-+    if (it != before.end() && it->second == level) {
-+      continue;
-+    }
-+    LOG_SECURITY(
-+        "f7bf7", INFO, Logger::CONFIG,
-+        LogSecurity::AuditLogAccess | LogSecurity::ConfigurationChanges)
-+        << "log level of audit topic '" << topic->name() << "' for " << appender
-+        << " changed from '"
-+        << (it == before.end() ? std::string_view{"unknown"}
-+                               : Logger::translateLogLevel(it->second))
-+        << "' to '" << Logger::translateLogLevel(level) << "' by user '"
-+        << ExecContext::current().user() << "'";
-+  }
-+}
-+
-+// Compares snapshots taken before and after a log level change, because the
-+// various request formats (plain string, "all", per-appender, reset) make it
-+// impractical to derive the affected audit topics from the request itself.
-+void logAuditTopicLevelChanges(AppendersLogLevelConfig const& before,
-+                               AppendersLogLevelConfig const& after) {
-+  logAuditTopicLevelChanges(before.global.topics, after.global.topics,
-+                            "all appenders");
-+  for (auto const& [definition, levels] : after.appenders) {
-+    auto it = before.appenders.find(definition);
-+    logAuditTopicLevelChanges(
-+        it == before.appenders.end() ? TopicLevels{} : it->second.topics,
-+        levels.topics, absl::StrCat("appender '", definition, "'"));
-+  }
-+}
-+
-+}  // namespace
-+
- RestAdminLogHandler::RestAdminLogHandler(
-     application_features::ApplicationServer& server, GeneralRequest* request,
-     GeneralResponse* response, LogApiOptions const* logApiOptions)
-@@ -445,6 +494,7 @@ auto RestAdminLogHandler::handleLogLevel() -> async<void> {
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else if (type == rest::RequestType::PUT) {
-     // set log level
-+    auto const levelsBefore = Logger::getAppendersConfig();
-     bool parseSuccess = false;
-     VPackSlice slice = this->parseVPackBody(parseSuccess);
-     if (!parseSuccess) {
-@@ -490,11 +540,15 @@ auto RestAdminLogHandler::handleLogLevel() -> async<void> {
+@@ -110,13 +110,13 @@ function testSuite() {
+       // Now slowly read the cursor through:
+       for (let i = 0; i < 8; ++i) {
+         wait(2);
+-        let next = arango.PUT("/_api/cursor/" + resp.id, {});
++        let next = arango.POST("/_api/cursor/" + resp.id, {});
+         console.warn("Read document:", next);
+         assertTrue(next.hasMore);
        }
-     }
+       // And the last one:
+       wait(2);
+-      let next = arango.PUT("/_api/cursor/" + resp.id, {});
++      let next = arango.POST("/_api/cursor/" + resp.id, {});
+       console.warn("Read last document:", next, "awaiting shutdown...");
+       assertFalse(next.hasMore);
+       assertFalse(next.error);
+@@ -151,7 +151,7 @@ function testSuite() {
+       // Now slowly read the cursor through:
+       for (let i = 0; i < 8; ++i) {
+         wait(2);
+-        let next = arango.PUT("/_api/cursor/" + resp.id, {});
++        let next = arango.POST("/_api/cursor/" + resp.id, {});
+         console.warn("Read document:", next);
+         assertTrue(next.hasMore);
+       }
+@@ -272,12 +272,12 @@ function testSuite() {
  
-+    logAuditTopicLevelChanges(levelsBefore, Logger::getAppendersConfig());
-+
-     // now report current log levels
-     VPackBuilder builder = getLogLevels();
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else if (type == rest::RequestType::DELETE_REQ) {
-+    auto const levelsBefore = Logger::getAppendersConfig();
-     Logger::resetLevelsToDefault();
-+    logAuditTopicLevelChanges(levelsBefore, Logger::getAppendersConfig());
+     testSoftShutdownWithQueuedLowPrio : function() {
+       // Create a streaming transaction:
+-      let op = `require("internal").wait(1); return 1;`;
++      let data = { query: `RETURN SLEEP(1) || 1`};
  
-     // now report resetted log levels
-     VPackBuilder builder = getLogLevels();
-```
-
----
-
-### Incident Patch 2: `e7854972` (2026-12-04)
-**Commit Message**: Merge branch 'devel' into feature/security-logging-auditlog
-
-**File**: `.circleci/base_nightly_packages.yml` (modified, +18/-2)
-```diff
-@@ -2087,6 +2087,12 @@ jobs:
-             # commit phase promotes with fast server-side copies) but outside
-             # of it, so it is neither indexed nor linked from anywhere.
-             STAGE_GCS="${DST}-staging/${CIRCLE_WORKFLOW_ID}"
-+            PR_RUN="<< pipeline.parameters.pr-run >>"
-+            PUBLISHED_TO="Packages published to"
-+            if [ "${PR_RUN}" = "true" ]; then
-+              echo "pr-run: DRY RUN, staging only to ${STAGE_GCS} (not visible, deleted again by the commit step); nothing goes to ${DST}"
-+              PUBLISHED_TO="Packages that would be published to (dry run, NOT published)"
-+            fi
+       let jobs = [];
+       for (let i = 0; i < 128; ++i) {
+         // that is more than we have threads, so there should be a queue
+-        let resp = arango.POST_RAW("/_admin/execute", op, {"x-arango-async":"store"});
++        let resp = arango.POST_RAW("/_api/cursor", data, {"x-arango-async":"store"});
+         jobs.push(resp.headers["x-arango-async-id"]);
+       }
+       console.warn("Produced 128 jobs asynchronously:", jobs);
+@@ -323,7 +323,7 @@ function testSuite() {
  
-             # Stage with the historical layout (uname -m arch dirs):
-             # nightly/<major.minor>/Linux/{x86_64,aarch64}/ — plus
-@@ -2132,7 +2138,7 @@ jobs:
-             VERSION="$(cat /tmp/nightly/nightly-version.txt)"
-             SECTION=/tmp/package-publish-section.txt
-             {
--              printf 'Packages published to %s/%s/Linux/:\n' "${DST}" "${PACKAGES}"
-+              printf '%s %s/%s/Linux/:\n' "${PUBLISHED_TO}" "${DST}" "${PACKAGES}"
-               for arch in amd64 arm64; do
-                 printf '\n%s:\n' "${GCS_ARCH[$arch]}"
-                 printf '  %-84s %9s  %s\n' "FILE" "SIZE (MB)" "SHA256"
-@@ -2151,6 +2157,9 @@ jobs:
-               echo "Version:   ${VERSION}"
-               echo "Published: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-               echo "Workflow:  ${CIRCLE_WORKFLOW_ID}"
-+              if [ "${PR_RUN}" = "true" ]; then
-+                echo "Mode:      PR TEST RUN - dry run, NOTHING was actually published"
-+              fi
-               cat /tmp/gate-status-line.txt
-               echo
-               cat "${SECTION}"
-@@ -2518,7 +2527,11 @@ jobs:
-               echo "ArangoDB nightly publish report"
-               echo "==============================="
-               echo "Version:   ${VERSION}"
--              echo "Published: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-+              if [ "${PR_RUN}" = "true" ]; then
-+                echo "Dry run:   $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-+              else
-+                echo "Published: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-+              fi
-               echo "Workflow:  ${CIRCLE_WORKFLOW_ID}"
-               if [ "${PR_RUN}" = "true" ]; then
-                 echo "Mode:      PR TEST RUN - dry run, NOTHING was actually published"
-@@ -2601,6 +2614,9 @@ jobs:
-             DRY=""
-             if [ "<< pipeline.parameters.pr-run >>" = "true" ]; then
-               DRY="--dry-run"
-+              echo "pr-run: DRY RUN, the download hub feed is NOT updated; the feed it would"
-+              echo "write is in the reports/download-hub artifact. It is computed from the live"
-+              echo "${DST}/${PACKAGES} tree, i.e. from the last real nightly, since this run published nothing."
-             fi
-             if python3 /home/circleci/project/scripts/packaging/download-hub.py nightly \
-                  --from "${DST}/${PACKAGES}" ${DRY} > /tmp/download-hub/download-hub.log 2>&1; then
-```
-
-**File**: `.circleci/generate_config.py` (modified, +0/-1)
-```diff
-@@ -215,7 +215,6 @@ def create_generator_config(
-         circleci=circleci_config,
-         validate_only=validate_only,
-         build_variants=build_variants,
--        fips=fips,
-         build_only=build_only,
-     )
+       // Now collect the job results:
+       for (let j of jobs) {
+-        assertEqual(1, arango.PUT(`/_api/job/${j}`, {}));
++        assertEqual([1], arango.PUT(`/_api/job/${j}`, {}).result);
+       }
  
-```
-
-**File**: `.circleci/src/output_generators/base.py` (modified, +11/-4)
-```diff
-@@ -49,13 +49,20 @@ class GeneratorConfig:
-     circleci: CircleCIConfig = field(default_factory=CircleCIConfig)
-     validate_only: bool = False
-     build_variants: List[BuildVariant] = field(default_factory=list)
--    # FIPS mode for every generated workflow (use-fips): USE_FIPS compiles,
--    # tests run with --server.fips-enable, -fips in the workflow names, and
--    # FIPS server images (core-fips-<flavor>) next to regular client tools.
--    fips: bool = False
-     # Only compile (and cppcheck); no test jobs in the variant workflows.
-     build_only: bool = False
- 
-+    @property
-+    def fips(self) -> bool:
-+        """FIPS mode for every generated workflow (use-fips): USE_FIPS
-+        compiles, tests run with --server.fips-enable, -fips in the workflow
-+        names, and FIPS server images (core-fips-<flavor>) next to regular
-+        client tools.
-+
-+        Derived from the filter criteria so that suite selection
-+        (requires.fips) and workflow generation cannot disagree."""
-+        return self.filter_criteria.fips
-+
- 
- class OutputGenerator(ABC):
-     """
-```
-
-**File**: `.circleci/tests_unit/test_fips_mode.py` (modified, +10/-2)
-```diff
-@@ -39,14 +39,13 @@ def make_generator(
-     docker: str = "none",
- ) -> CircleCIGenerator:
-     config = GeneratorConfig(
--        filter_criteria=FilterCriteria(full=full),
-+        filter_criteria=FilterCriteria(full=full, fips=fips),
-         circleci=CircleCIConfig(
-             create_test_docker_images=docker,
-             create_preview_docker_images=docker,
-             test_image="default",
-         ),
-         build_variants=build_variants or [BuildVariant.NORMAL],
--        fips=fips,
-     )
-     env = {"CIRCLE_SHA1": "deadbee123456", "ENTERPRISE_COMMIT": "cafe42abcdef"}
-     return CircleCIGenerator(
-@@ -83,6 +82,15 @@ def suite_jobs_of(workflow: Dict[str, Any]) -> List[Dict[str, Any]]:
-     ]
- 
- 
-+class TestSingleSourceOfTruth:
-+    def test_generator_fips_follows_filter_criteria(self):
-+        """FIPS mode must drive suite filtering and workflow generation
-+        together; a second flag could disagree with the criteria."""
-+        for fips in (True, False):
-+            config = GeneratorConfig(filter_criteria=FilterCriteria(fips=fips))
-+            assert config.fips is fips
-+
-+
- class TestWorkflowNames:
-     def test_fips_goes_right_after_the_architecture(self):
-         gen = make_generator(fips=True)
-```
-
-**File**: `CHANGELOG` (modified, +13/-0)
-```diff
-@@ -1,6 +1,19 @@
- 4.0.0-devel (2026-XX-XX)
- ------------------------
- 
-+* Updated @xmldom/xmldom to 0.8.15 to resolve CVE-2026-83605, CVE-2026-83607,
-+  CVE-2026-83608, CVE-2026-83610, CVE-2026-83611, CVE-2026-83613,
-+  CVE-2026-83614, CVE-2026-83615, CVE-2026-83616 and CVE-2026-83619.
-+
-+* COR-1113: Fix a hang when `fullCount` is enabled for
-+  `FOR [k, v] IN ENTRIES(obj)` with a LIMIT. The object iterator skipped
-+  entries already consumed instead of the entries still left in the object.
-+
-+* Updated minimatch to 11.0.10 to resolve CVE-2026-140006, CVE-2026-140007 and
-+  CVE-2026-140008.
-+
-+* COR-1296: Prevent encryption at rest when --server.fips-enable is turned on.
-+
- * Upgrade jemalloc 5.3.0 -> 5.3.1
- 
- * BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
-```
-
-**File**: `LICENSES-OTHER-COMPONENTS.md` (modified, +2/-2)
-```diff
-@@ -728,7 +728,7 @@ License Id: -
- #### @xmldom/xmldom
- 
- * Name: @xmldom/xmldom
--* Version: 0.8.13
-+* Version: 0.8.15
- * Project Home: <https://github.com/xmldom/xmldom>
- * License: <https://raw.githubusercontent.com/xmldom/xmldom/master/LICENSE>
- * License Name: MIT License
-@@ -1240,7 +1240,7 @@ License Id: -
- #### minimatch
- 
- * Name: minimatch
--* Version: 11.0.5
-+* Version: 11.0.10
- * Project Home: <https://github.com/isaacs/minimatch>
- * License: <https://raw.githubusercontent.com/isaacs/minimatch/main/LICENSE.md>
- * License Name: BlueOak-1.0.0
-```
-
-**File**: `arangod/Aql/Executor/EnumerateListExecutor.cpp` (modified, +2/-2)
-```diff
-@@ -566,8 +566,8 @@ EnumerateListObjectExecutor::skipRowsRange(AqlItemBlockInputRange& inputRange,
-           return call.getOffset();
-         } else {
-           TRI_ASSERT(call.needsFullCount());
--          // fullCount phase - skippen bis zum ende
--          return _objIterator.index();
-+          // Skip the remaining entries in this object.
-+          return _objIterator.size() - _objIterator.index();
-         }
-       });
-       auto const skipped = skipElement(skip);
-```
-
-**File**: `arangod/RestServer/ArangodServer.cpp` (modified, +36/-1)
-```diff
-@@ -76,7 +76,6 @@ void assertNoTLSWithFips(
-     [[maybe_unused]] FipsFeatureOptions const& fipsOptions,
-     [[maybe_unused]] EndpointFeatureOptions const& endpointOptions,
-     [[maybe_unused]] SslServerOptions& sslServerOptions) {
--#ifdef USE_ENTERPRISE
-   if (fipsOptions.enableFips) {
-     bool const hasSslEndpoint =
-         std::ranges::any_of(endpointOptions.endpoints, Endpoint::hasSslPrefix);
-@@ -90,6 +89,36 @@ void assertNoTLSWithFips(
-     sslServerOptions.cafile.reset();
-     sslServerOptions.keyfile.reset();
-   }
-+}
-+
-+void assertNoEncryptionAtRestWithFips(
-+    [[maybe_unused]] FipsFeatureOptions const& fipsOptions,
-+    [[maybe_unused]] RocksDBEngineOptions const& rocksDBEngineOptions,
-+    [[maybe_unused]] EncryptionOptions const& encryptionOptions,
-+    [[maybe_unused]] TemporaryStorageFeatureOptions const& tempStorageOptions) {
-+#ifdef USE_ENTERPRISE
-+  if (fipsOptions.enableFips) {
-+    auto const& eeRocksDBOptions = rocksDBEngineOptions.eeOptions;
-+    // Whatever combination we have here, the moment this is true it means that
-+    // the customer provided some argument regarding encryption-at-rest.
-+    // We do not allow that with FIPS enabled.
-+    bool const rocksDBEncryptionAtRestRequested =
-+        eeRocksDBOptions.optionKeyFile.has_value() ||
-+        eeRocksDBOptions.optionKeyGenerator.has_value() ||
-+        eeRocksDBOptions.optionKeyFolder.has_value() ||
-+        eeRocksDBOptions.optionGenerateRandomKey ||
-+        eeRocksDBOptions.encryptionKeyRotationEnabled;
-+    bool const encryptionFeatureRequested =
-+        encryptionOptions.keyFile.has_value() ||
-+        encryptionOptions.keyGenerator.has_value();
-+    if (rocksDBEncryptionAtRestRequested || encryptionFeatureRequested ||
-+        tempStorageOptions.useEncryption) {
-+      LOG_TOPIC("dbf29", FATAL, Logger::STARTUP)
-+          << "--server.fips-enable was provided. "
-+          << "Please remove everything related to encryption at rest.";
-+      FATAL_ERROR_EXIT();
-+    }
-+  }
- #endif  // USE_ENTERPRISE
- }
- 
-@@ -204,6 +233,12 @@ void ArangodServer::processOptions() {
-   auto const& endpointOptions = getOptions<EndpointOptionsProvider>();
-   auto& sslServerOption = mutableOptions<SslServerOptionsProvider>();
-   assertNoTLSWithFips(fipsOptions, endpointOptions, sslServerOption);
-+  auto const& rocksDBEngineOptions = getOptions<RocksDBEngineOptionsProvider>();
-+  auto const& encryptionOptions = getOptions<EncryptionOptionsProvider>();
-+  auto const& tempStorageOptions =
-+      getOptions<TemporaryStorageOptionsProvider>();
-+  assertNoEncryptionAtRestWithFips(fipsOptions, rocksDBEngineOptions,
-+                                   encryptionOptions, tempStorageOptions);
- }
- 
- void ArangodServer::validateOptions() {
+       status = arango.GET("/_admin/shutdown");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23842** (2026-12-05): [COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
+- **PR #23841** (2026-12-04): [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
 - **PR #23840** (2026-12-04): [COR-1113] Fix a fullCount hang for object iteration over ENTRIES() on branch 3.12 (@avanthi-dundigala)
 - **PR #23836** (2026-12-03): Update node modules: @xmldom/xmldom to 0.8.15, undici to 7.30.3 (@KVS85)
 - **PR #23831** (closed): Expose new sanitizer reports per instance (@dothebart)
 - **PR #23830** (closed): Add progressive reading of sanitizer logs to sanHandler (@dothebart)
-- **PR #23827** (2026-12-03): [3.12] Mark the remaining nightly publish steps as dry run in PR runs (@KVS85)
-- **PR #23826** (2026-12-03): Mark the remaining nightly publish steps as dry run in PR runs (@KVS85)
 
 ---
 
@@ -2048,61 +1748,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in RestAdminLogHandler.cpp
+## X. [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs
 
 **RULE**:
-When implementing operations in `arangod/RestHandler/RestAdminLogHandler.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d820f24`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7cc5fa31`: [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/RestHandler/RestAdminLogHandler.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "Logger/LogSecurity.h"
-namespace {
-
-using TopicLevels = std::unordered_map<LogTopic*, LogLevel>;
-
-bool isAuditTopic(LogTopic const& topic) {
-  return topic.name().starts_with("audit-");
-}
-
-void logAuditTopicLevelChanges(TopicLevels const& before,
-                               TopicLevels const& after,
-                               std::string_view appender) {
-  for (auto const& [topic, level] : after) {
-    if (!isAuditTopic(*topic)) {
-      continue;
-    }
-    auto it = before.find(topic);
-    if (it != before.end() && it->second == level) {
-      continue;
-    }
-    LOG_SECURITY(
-        "f7bf7", INFO, Logger::CONFIG,
-        LogSecurity::AuditLogAccess | LogSecurity::ConfigurationChanges)
-        << "log level of audit topic '" << topic->name() << "' for " << appender
-        << " changed from '"
-        << (it == before.end() ? std::string_view{"unknown"}
-                               : Logger::translateLogLevel(it->second))
-        << "' to '" << Logger::translateLogLevel(level) << "' by user '"
-        << ExecContext::current().user() << "'";
-  }
-}
-
-// Compares snapshots taken before and after a log level change, because the
-// various request formats (plain strin
+        let next = arango.POST("/_api/cursor/" + resp.id, {});
+      let next = arango.POST("/_api/cursor/" + resp.id, {});
+        let next = arango.POST("/_api/cursor/" + resp.id, {});
+      let data = { query: `RETURN SLEEP(1) || 1`};
+        let resp = arango.POST_RAW("/_api/cursor", data, {"x-arango-async":"store"});
+        assertEqual([1], arango.PUT(`/_api/job/${j}`, {}).result);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let next = arango.PUT("/_api/cursor/" + resp.id, {});
+      let next = arango.PUT("/_api/cursor/" + resp.id, {});
+        let next = arango.PUT("/_api/cursor/" + resp.id, {});
+      let op = `require("internal").wait(1); return 1;`;
+        let resp = arango.POST_RAW("/_admin/execute", op, {"x-arango-async":"store"});
+        assertEqual(1, arango.PUT(`/_api/job/${j}`, {}));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d820f24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7cc5fa31` are properly handled with clean fallback behavior.

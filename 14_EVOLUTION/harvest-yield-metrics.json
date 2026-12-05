@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:21:44.409Z",
-  "total_cycles_completed": 15564,
-  "total_learnings_persisted": 15564,
-  "total_rules_promoted": 13501,
+  "last_updated": "2026-12-05T17:33:32.017Z",
+  "total_cycles_completed": 15567,
+  "total_learnings_persisted": 15567,
+  "total_rules_promoted": 13503,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:08:07.206Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:08:18.234Z",
-      "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:08:18.243Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T01:17:33.977Z",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T17:21:44.409Z",
       "repository": "apple/foundationdb",
       "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:33:16.583Z",
+      "repository": "hexgrad/Kokoro-82M",
+      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:33:24.314Z",
+      "repository": "hmlongco/Factory",
+      "learningId": "learn-github-hmlongco-factory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:33:32.017Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

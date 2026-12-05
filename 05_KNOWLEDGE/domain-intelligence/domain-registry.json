@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T17:21:51.324Z",
-  "total_records": 3441,
+  "last_updated": "2026-12-05T17:33:38.500Z",
+  "total_records": 3443,
   "domains": {
     "A": {
       "total": 34,
@@ -2912,7 +2912,7 @@
       ]
     },
     "I": {
-      "total": 203,
+      "total": 205,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3116,7 +3116,9 @@
         "domain_intelligence-content-information-intelligence-rook-rook-core-invariants",
         "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
-        "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-hmlongco-factory-core-invariants",
+        "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants"
       ]
     },
     "J": {
@@ -12841,8 +12843,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "1d4eb5f7fb88e9a9fc28b1380f0cf4cf150bf4e293f31388380ae8647e89f4e9",
-      "created_at": "2026-12-01T20:20:20.812Z"
+      "content_hash": "98266171fb96f027866b4691dab9834dd2b6ae5abb01bd5d10b31a7d86387222",
+      "created_at": "2026-12-05T17:33:16.861Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -12928,8 +12930,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "9438df5bfcb2ac3939359e62cacaf28b6e2c0a9e75a169595c6c668a8ce0b0c1",
-      "created_at": "2026-12-01T20:20:32.175Z"
+      "content_hash": "97f2184c95ac1bad7c6f57d04ba09111758ae4d6ee1a87fb11023ad673eca4d3",
+      "created_at": "2026-12-05T17:33:36.016Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -17594,8 +17596,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "60a858c36e497dfa85df72ab4e388cace25c6b702f5f60cf60a2dad15c084de2",
-      "created_at": "2026-12-04T18:11:29.807Z"
+      "content_hash": "fdb2aa22182949ec697b115e981ba5e141d0ba17a86bd3043f19908609421b9e",
+      "created_at": "2026-12-05T17:33:32.545Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17663,8 +17665,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "a5e3125eba170b046f60efa33e96b3f0979bc521c3af1ca6a1d7ffb1b8bf588a",
-      "created_at": "2026-12-03T17:44:13.024Z"
+      "content_hash": "7b97a8d1f3822b0777bc99cc7ea7b6e3e4af920802f6e6275f507639d32bf14a",
+      "created_at": "2026-12-05T17:33:38.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -59581,6 +59583,24 @@
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
       "content_hash": "8a2dfad8a8e501c2d47a6a110ed90801327d79fb78948df12923f90aaf79b201",
       "created_at": "2026-12-05T17:21:39.648Z"
+    },
+    "domain_intelligence-content-information-intelligence-hmlongco-factory-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-hmlongco-factory-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: hmlongco/Factory Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hmlongco-factory-content-information-intelligence-hmlongco-factory-core-invarian.md",
+      "repository": "hmlongco/Factory",
+      "content_hash": "5833ac256240abaaa798c55b428e18ac3fd008e8f879eecc1c015002e6ff2db0",
+      "created_at": "2026-12-05T17:33:24.827Z"
+    },
+    "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: hmlongco-factory-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hmlongco-factory-learnings-content-information-intelligence-hmlongco-factory-lea.md",
+      "repository": "hmlongco-factory-learnings",
+      "content_hash": "0efe1484a0d0d8edf7f17b11ecd193883ede4c020f5fd3cabb40b14ced9e3dde",
+      "created_at": "2026-12-05T17:33:37.198Z"
     }
   }
 }

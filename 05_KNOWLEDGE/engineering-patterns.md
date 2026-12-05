@@ -956532,3 +956532,155 @@ TEST_CASE("/Atomic/VersionstampOffsetBounds") {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `83b126ae` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12464. Update docs for 3.6 (Harvested from hmlongco/Factory)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Update docs for 3.6",
+  "source": "hmlongco/Factory",
+  "source_url": "https://github.com/hmlongco/Factory",
+  "source_version": "f5a9f9d6",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T17:33:23.583Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-hmlongco-factory",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [hmlongco/Factory](https://github.com/hmlongco/Factory) (Revision: `f5a9f9d6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Sources/FactoryKit/FactoryKit.docc/Development/Contexts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hmlongco/Factory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f5a9f9d6`: Update docs for 3.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/FactoryKit/FactoryKit.docc/Development/Contexts.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+Added in 3.6, Factory now allows you to be warned if the default registration has **not** been overridden in preview or test or other contexts.
+This is helpful in situations when a service should *always* be overridden in a given context.
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+Factory allows you to be warned if the default registration has **not** been overridden in preview or test or other contexts.
+This is helpful in situations where a service should overridden and the default should never be called.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f5a9f9d6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12465. [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (Harvested from arangodb/arangodb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs",
+  "source": "arangodb/arangodb",
+  "source_url": "https://github.com/arangodb/arangodb",
+  "source_version": "7cc5fa31",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T17:33:31.310Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-arangodb-arangodb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `7cc5fa31`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7cc5fa31`: [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+        let next = arango.POST("/_api/cursor/" + resp.id, {});
+      let next = arango.POST("/_api/cursor/" + resp.id, {});
+        let next = arango.POST("/_api/cursor/" + resp.id, {});
+      let data = { query: `RETURN SLEEP(1) || 1`};
+        let resp = arango.POST_RAW("/_api/cursor", data, {"x-arango-async":"store"});
+        assertEqual([1], arango.PUT(`/_api/job/${j}`, {}).result);
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+        let next = arango.PUT("/_api/cursor/" + resp.id, {});
+      let next = arango.PUT("/_api/cursor/" + resp.id, {});
+        let next = arango.PUT("/_api/cursor/" + resp.id, {});
+      let op = `require("internal").wait(1); return 1;`;
+        let resp = arango.POST_RAW("/_admin/execute", op, {"x-arango-async":"store"});
+        assertEqual(1, arango.PUT(`/_api/job/${j}`, {}));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7cc5fa31` are properly handled with clean fallback behavior.

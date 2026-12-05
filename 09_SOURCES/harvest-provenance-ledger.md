@@ -16479,3 +16479,6 @@ Every entry in this ledger must capture:
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `bf43c03c` | Multi-dimensional audit evidence | 2026-12-05T17:21:30.951Z |
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `c589078a` | Multi-dimensional audit evidence | 2026-12-05T17:21:39.103Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `83b126ae` | Multi-dimensional audit evidence | 2026-12-05T17:21:44.404Z |
+| `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-05T17:33:16.577Z |
+| `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `f5a9f9d6` | Multi-dimensional audit evidence | 2026-12-05T17:33:24.308Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `7cc5fa31` | Multi-dimensional audit evidence | 2026-12-05T17:33:32.011Z |

@@ -16446,3 +16446,6 @@
 | `CYCLE-20261205-J3NM` | `2026-12-05T17:21:30.946Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12461` | Yes (`4d96f78a...`) |
 | `CYCLE-20261205-J9Y1` | `2026-12-05T17:21:39.097Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12462` | Yes (`b9d891ee...`) |
 | `CYCLE-20261205-JE1A` | `2026-12-05T17:21:44.398Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12463` | Yes (`b2fa06ee...`) |
+| `CYCLE-20261205-Y84B` | `2026-12-05T17:33:16.572Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`92bfc631...`) |
+| `CYCLE-20261205-YE32` | `2026-12-05T17:33:24.302Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12464` | Yes (`a0e47212...`) |
+| `CYCLE-20261205-YK12` | `2026-12-05T17:33:32.006Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12465` | Yes (`4ade1d46...`) |

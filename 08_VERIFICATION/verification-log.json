@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-9WMH",
-    "timestamp": "2026-12-04T01:06:54.953Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "50b6e434258be044cd40bbdc26900c1470a3fd3de82f73b80335c26f2728a371",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-9WOP",
-    "timestamp": "2026-12-04T01:06:55.033Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-OG80",
-    "timestamp": "2026-12-04T01:18:13.536Z",
-    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-    "contentHash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ONXL",
     "timestamp": "2026-12-04T01:18:23.529Z",
     "repository": "Permify/permify",
@@ -7490,6 +7445,51 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Y84B",
+    "timestamp": "2026-12-05T17:33:16.572Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "92bfc631ec6d9c8774f0edc10f1a47bb4d90fd266b833b4b20fc3076220d640a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YE32",
+    "timestamp": "2026-12-05T17:33:24.302Z",
+    "repository": "hmlongco/Factory",
+    "learningId": "learn-github-hmlongco-factory",
+    "contentHash": "a0e47212aa0b8eecb8341bb3e5c52d0b410504d33bbd73ed88432b8414b59e0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YK12",
+    "timestamp": "2026-12-05T17:33:32.006Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

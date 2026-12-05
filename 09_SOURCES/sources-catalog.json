@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "5147776cc7662988123f7f0ed7b45c72d4e59922634bd77d79e56e66f398353e",
-    "lastHarvestedAt": "2026-12-01T20:20:20.446Z",
+    "contentHash": "92bfc631ec6d9c8774f0edc10f1a47bb4d90fd266b833b4b20fc3076220d640a",
+    "lastHarvestedAt": "2026-12-05T17:33:16.577Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "1d820f24",
+    "sourceVersion": "7cc5fa31",
     "license": "NOASSERTION",
-    "contentHash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
-    "lastHarvestedAt": "2026-12-04T18:11:29.099Z",
+    "contentHash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
+    "lastHarvestedAt": "2026-12-05T17:33:32.011Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -9353,10 +9353,10 @@
     "repository": "hmlongco/Factory",
     "platform": "github",
     "sourceUrl": "https://github.com/hmlongco/Factory",
-    "sourceVersion": "5f4ea2bf",
+    "sourceVersion": "f5a9f9d6",
     "license": "MIT",
-    "contentHash": "0cb83928fcbfbe8f0b21ebcb6c77a7908ad6ead0fcdf8b3baf95366ae0349c25",
-    "lastHarvestedAt": "2026-11-08T21:16:42.038Z",
+    "contentHash": "a0e47212aa0b8eecb8341bb3e5c52d0b410504d33bbd73ed88432b8414b59e0a",
+    "lastHarvestedAt": "2026-12-05T17:33:24.308Z",
     "learningId": "learn-github-hmlongco-factory"
   },
   "fb55-htmlparser2": {

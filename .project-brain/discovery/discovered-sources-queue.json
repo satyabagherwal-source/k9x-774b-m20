@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T17:21:49.227Z",
+  "updated_at": "2026-12-05T17:33:37.920Z",
   "stats": {
-    "total_discovered": 14589,
-    "approved_pending_harvest": 13864,
+    "total_discovered": 14593,
+    "approved_pending_harvest": 13868,
     "harvested_count": 0,
     "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13867,
+      "COMMUNITY_AND_EXPERT": 13871,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -315913,6 +315913,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
         "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-11128A2CEBA3": {
+      "id": "SRC-11128A2CEBA3",
+      "url": "https://github.com/hmlongco/Factory",
+      "title": "https://github.com/hmlongco/Factory",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:33:36.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-A3B355269B4B": {
+      "id": "SRC-A3B355269B4B",
+      "url": "https://hmlongco.github.io/Factory/documentation/factorykit/scenes",
+      "title": "https://hmlongco.github.io/Factory/documentation/factorykit/scenes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:33:36.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-BE464FF877ED": {
+      "id": "SRC-BE464FF877ED",
+      "url": "https://hmlongco.github.io/Factory/documentation/factorykit/contexts",
+      "title": "https://hmlongco.github.io/Factory/documentation/factorykit/contexts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:33:36.612Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-59B91B34BDFF": {
+      "id": "SRC-59B91B34BDFF",
+      "url": "https://github.com/arangodb/arangodb/pull/23842",
+      "title": "https://github.com/arangodb/arangodb/pull/23842",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:33:37.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
+        "fileName": "arangodb-arangodb-learnings.md"
       }
     }
   }
