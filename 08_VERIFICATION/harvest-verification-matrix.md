@@ -16473,3 +16473,4 @@
 | `CYCLE-20261205-HSRE` | `2026-12-05T19:40:28.250Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`9b203980...`) |
 | `CYCLE-20261205-UIX6` | `2026-12-05T19:50:22.026Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`55385af0...`) |
 | `CYCLE-20261205-UUVE` | `2026-12-05T19:50:37.514Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12474` | Yes (`8777c3c5...`) |
+| `CYCLE-20261205-7K7N` | `2026-12-05T20:00:30.227Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`54813d90...`) |

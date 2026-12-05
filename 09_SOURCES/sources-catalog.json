@@ -935,8 +935,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceVersion": "hf-stabilityai-stable-diffusion-3-medium",
     "license": "Open-Source",
-    "contentHash": "4ce5a5adb2a044a068ca6908acb62298621365dbf36360a7591e11bff58cab4c",
-    "lastHarvestedAt": "2026-12-01T22:30:49.063Z",
+    "contentHash": "54813d902387b225aece383697bf329bf0406f4e5926ab592e7ecda291ae4099",
+    "lastHarvestedAt": "2026-12-05T20:00:30.232Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium"
   },
   "hf-bigscience-bloom": {

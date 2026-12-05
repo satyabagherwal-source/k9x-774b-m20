@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T19:50:40.954Z",
-    "lastVerified": "2026-12-05T19:50:40.954Z",
+    "lastChecked": "2026-12-05T20:00:41.653Z",
+    "lastVerified": "2026-12-05T20:00:41.653Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T19:15:53.244Z",
-    "lastVerified": "2026-12-05T19:15:53.244Z",
+    "lastChecked": "2026-12-05T20:00:41.643Z",
+    "lastVerified": "2026-12-05T20:00:41.643Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -464,9 +464,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-05T14:25:58.334Z",
+    "lastChecked": "2026-12-05T20:00:36.595Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-05T14:25:58.334Z"
+    "lastVerified": "2026-12-05T20:00:36.595Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1630,9 +1630,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-04T23:04:31.561Z",
+    "lastChecked": "2026-12-05T20:00:34.182Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-04T23:04:31.561Z"
+    "lastVerified": "2026-12-05T20:00:34.182Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -4930,12 +4930,12 @@
     "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T22:30:48.335Z",
-    "lastVerified": "2026-12-01T22:30:48.335Z",
+    "lastChecked": "2026-12-05T20:00:29.445Z",
+    "lastVerified": "2026-12-05T20:00:29.445Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-    "contentHash": "4ce5a5adb2a044a068ca6908acb62298621365dbf36360a7591e11bff58cab4c",
+    "contentHash": "54813d902387b225aece383697bf329bf0406f4e5926ab592e7ecda291ae4099",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6446,9 +6446,9 @@
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
     "officialUrl": "https://github.com/apache/incubator-pegasus",
-    "lastChecked": "2026-12-04T21:22:30.755Z",
+    "lastChecked": "2026-12-05T20:00:39.159Z",
     "revisionIdentifier": "02051942",
-    "lastVerified": "2026-12-04T21:22:30.755Z"
+    "lastVerified": "2026-12-05T20:00:39.159Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -7089,9 +7089,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-04T12:30:47.985Z",
+    "lastChecked": "2026-12-05T20:00:26.643Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-04T12:30:47.985Z"
+    "lastVerified": "2026-12-05T20:00:26.643Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -11061,9 +11061,9 @@
   "simibac-confettiswiftui": {
     "name": "ConfettiSwiftUI",
     "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
-    "lastChecked": "2026-12-03T05:33:55.803Z",
+    "lastChecked": "2026-12-05T20:00:31.742Z",
     "revisionIdentifier": "9ae5bc2c",
-    "lastVerified": "2026-12-03T05:33:55.803Z"
+    "lastVerified": "2026-12-05T20:00:31.742Z"
   },
   "rdfjs-n3.js": {
     "name": "rdfjs/N3.js",
