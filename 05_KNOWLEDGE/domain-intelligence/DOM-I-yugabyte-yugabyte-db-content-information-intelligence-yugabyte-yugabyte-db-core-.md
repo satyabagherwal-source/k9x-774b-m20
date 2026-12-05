@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "ce602dd7",
+  "source_version": "0cb46741",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T21:50:11.316Z",
+  "timestamp": "2026-12-05T18:39:48.489Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `ce602dd7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T21:50:11.316Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0cb46741`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T18:39:48.489Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:50:09.614Z  
+> **Harvest Timestamp**: 2026-12-05T18:39:46.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10682 stars
+- **Stars / Engagement**: 10685 stars
 
 ---
 
@@ -2257,13 +2257,15 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40036** (2026-12-02): **[BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964)**
-  *Symptoms*: ## Summary  The node_exporter 1.12.1-fips binary that YBA installs on DB nodes and the YBA host was built with Go 1.26.8. govulncheck finds nine Go standard-library CVEs linked into it: CVE-2026-78663 (critical), CVE-2026-56866, CVE-2026-78659, CVE-2026-78660, CVE-2026-78669, CVE-2026-94439, CVE-2026-94440, CVE-2026-97031 and CVE-2026-97032.  This PR moves to [v1.13.1-fips](https://github.com/yugabyte/node_exporter/releases/tag/v1.13.1-fips). It is upstream node_exporter v1.13.1, built by the fork's FIPS release workflow with Go 1.27.4 and `GOFIPS140=v1.0.0`. The pin changes in the third-party dependency list, the YNP node_exporter module and, on 2025.2 only, the legacy Ansible `swamper` role.  Upstream 1.13 changes `node_cpu_frequency_hertz` back to its pre-1.12 behaviour and moves netstat parsing to procfs. YBA uses neither the cpufreq metrics nor any netstat series other than `node_netstat_Tcp_RetransSegs`, which upstream's e2e fixture still emits unchanged.  Original commit: 05a0be02eac0e4b0b8fcf6a3ff3d4eb6172048a2 / #39964  ## Merge conflicts  - `managed/support/thirdparty-dependencies.txt:1`: kept 2025.2's azcopy line above the new node_exporter URLs. - `managed/yba-installer/Makefile:45`: kept 2025.2's version; its yba-installer doesn't bundle node_exporter, so there's no `NODE_EXPORTER_VERSION` to bump. - `managed/devops/roles/swamper/meta/main.yml:20`: not in the original commit, since master no longer has this role's pin. Bumped it too.  ## Test plan  - [x] The FIPS
-
-- **Issue #40032** (2026-12-02): **[BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772)**
-  *Symptoms*: Summary:  The node agent JWT was passed to ybops as --node_agent_auth_token, so any local user on the YBA host could read it in the process command line. YBA now sets YB_NODE_AGENT_AUTH_TOKEN in the ybops process environment, and ybops reads it there.  With yb.log.logEnvVars on, env var values whose names look sensitive (TOKEN, SECRET, PASSWORD, CREDENTIAL, PRIVATE, _KEY) are now logged as REDACTED. This covers the new token and the cloud provider credentials that were already passed as env vars.  Original commit: 0a00b7a / #39772  Test Plan: - Added ShellProcessHandlerTest#testRedactEnvVars. - Ran ShellProcessHandlerTest, NodeManagerTest and NodeUniverseManagerTest. - Created an onprem universe with node agent. While ybops was running, checked that ps shows no token on the command line, and that the RPC calls to node agent succeeded. - Turned on yb.log.logEnvVars and checked that application.log shows YB_NODE_AGENT_AUTH_TOKEN=REDACTED.   Subscribers: yugaware  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
+- **Issue #40401** (2026-12-05): **[BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
+  *Symptoms*: Fix tests
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40032) <!-- Reviewable:end --> 
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40401) <!-- Reviewable:end --> 
+
+- **Issue #40400** (2026-12-05): **[BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
+  *Symptoms*: Fix tests and formatting
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40400) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2280,180 +2282,299 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6eccbf89` (2026-12-02)
-**Commit Message**: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply (#39182)
+### Incident Patch 1: `618da404` (2026-12-05)
+**Commit Message**: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset (#40322)
 
-## Summary
+## Problem
 
-With write pipelining, a write or row lock is acked once the leader has
-applied its intents (`WriteOperation::SubmittedToLeaderQueue`), but the
-tablet's in-memory locks (`WriteQuery::docdb_locks_`) stayed held until
-`WriteQuery::Complete`, after the quorum commit. `SharedLockManager` is
-not transaction-aware, so:
+On pg19, changing `yb_xcluster_consistency_level` a second time in a
+session (RESET, another SET, `DISCARD ALL`, `RESET ALL`) fails with
+`ERROR: pfree called with invalid pointer`, and the backend then crashes
+with SIGSEGV. With Connection Manager, the next client on that backend
+loses its connection. Reported in
+[#40126](https://github.com/yugabyte/yugabyte-db/issues/40126).
 
-- a later statement of the same transaction on the same row (`SELECT ...
-FOR UPDATE` then `UPDATE`, or two `UPDATE`s of a row) waited for the
-earlier op to replicate, which loses the pipelining gain on those
-statements;
-- other transactions waited on the in-memory lock, outside the wait
-queue, deadlock detection and `NOWAIT`, instead of reaching conflict
-resolution.
-
-The in-memory locks only have to cover the window from conflict
-resolution until the intents are written. The async-write callback now
-releases them once the early apply succeeds, before acking the client.
-This covers both pipelined writes and the internal lock write of
-row-lock and SERIALIZABLE reads. If the early apply fails, the locks are
-kept and released in `Complete` as before. The callback runs under the
-
-
-**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +36/-0)
-```diff
-@@ -957,6 +957,42 @@ TEST_F(YSqlAsyncWriteTest, SelectForUpdateAsyncWrite) {
-   ASSERT_EQ(rows, "1, a; 2, x; 3, c");
- }
- 
-+// A pipelined write's row locks are released once the leader applies its intents, so the same
-+// transaction can keep writing those rows without waiting for quorum commit.
-+TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
-+  ASSERT_OK(conn_->ExecuteFormat(
-+      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
-+  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
-+  auto other_conn = ASSERT_RESULT(Connect());
-+
-+  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
-+  // statement's locks to be released at quorum commit hits the statement timeout.
-+  const auto follower_delay = MonoDelta(30s);
-+  const auto statement_timeout = MonoDelta(5s);
-+  for (auto* conn : {conn_.get(), &other_conn}) {
-+    ASSERT_OK(conn->ExecuteFormat(
-+        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
-+  }
-+  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
-+
-+  ASSERT_OK(conn_->Execute("BEGIN"));
-+  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
-+  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'x' WHERE key = 2", kTableName));
-+  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'y' WHERE key = 2", kTableName));
-+
-+  // Another transaction still conflicts with the row, through the intents.
-+  auto status = ResultToStatus(
-+      other_conn.FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE NOWAIT", kTableName));
-+  ASSERT_NOK(status);
-+  ASSERT_STR_CONTAINS(status.ToString(), "could not obtain lock");
-+
-+  ResumeFollowersAndWait(follower_peers, follower_delay);
-+  ASSERT_OK(conn_->CommitTransaction());
-+  ASSERT_EQ(
-+      ASSERT_RESULT(conn_->FetchAllAsString(Format("SELECT * FROM $0 ORDER BY key", kTableName))),
-+      "1, a; 2, y; 3, c");
-+}
-+
- // The ack (async_write_op_id) of the read path's internal lock write (SELECT ... FOR UPDATE,
- // FK checks, serializable reads) must reach the client, which gates COMMIT on the lock write's
- // quorum fate.
+```sql
+SET yb_xcluster_consistency_level = 'database';
+RESET yb_xcluster_consistency_level;  -- ERROR, then the backend crashes
 ```
 
-**File**: `src/yb/tablet/write_query.cc` (modified, +2/-0)
+## Cause
+
+The check hook `check_yb_xcluster_consistency_level` allocates its GUC
+extra with `malloc()`
+([pg_yb_utils.c#L7656](https://github.com/yugabyte/yugabyte-db/blob/bddc7df1f8db4540a0b09cfd7db0bf63e537b87f/src/postgres/src/backend/utils/misc/pg_yb_utils.c#L7656)).
+Since PG 16
+([407b50f2d421](https://github.com/postgres/postgres/commit/407b50f2d421bca5b134a0033176ea8f8c68dc6b)),
+GUC code frees the extra with `pfree()`, which fails on memory that did
+not come from a Postgres memory context.
+
+## Fix
+
+Allocate the extra with `guc_malloc(LOG, sizeof(int))` instead of
+`malloc()`, the way u
+
+**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +1/-1)
 ```diff
-@@ -349,6 +349,8 @@ void WriteQuery::DoStartSynchronization(const Status& status) {
+@@ -7681,7 +7681,7 @@ check_yb_xcluster_consistency_level(char **newval, void **extra, GucSource sourc
+ 	else
+ 		return false;
  
-         Status status;
-         if (opid.ok()) {
-+          // Intents are applied, so we can release these locks now.
-+          query->Release();
-           query->context_->RegisterAsyncWrite(*opid);
-           opid->ToPB(query->response_->mutable_async_write_op_id());
-         } else {
+-	*extra = malloc(sizeof(int));
++	*extra = guc_malloc(LOG, sizeof(int));
+ 	if (!*extra)
+ 		return false;
+ 	*((int *) *extra) = newConsistency;
 ```
 
----
-
-### Incident Patch 2: `03639ab6` (2026-12-02)
-**Commit Message**: [#35912] DocDB: Wait for leader change in ObjectLockTest.AcquireAndReleaseDDLLockAcrossMasterFailover (#36417)
-
-## Summary
-
-The test failed for two reasons that together turned a rejected release into a 60 s timeout.
-
-- `StepDownMasterLeader()` requests a graceful step-down, and Raft can delay it ("Delay step down ... graceful: 1"). So the call returns before leadership has moved. The following `GetLeaderMiniMaster()` call could then return the old leader. `leader_master2` was then the same master as `leader_master1`, and that master soon gave up leadership. The likely trigger is 7e5c3c4f60 ([#34778] request the first YSQL lease immediately). Since that change, the test body starts while startup sys catalog writes are still in flight, so the step-down is delayed more often.
-- The old leader rejected the DDL lock release in the response body ("Master is not the leader"). `ReleaseLockGloballyAt` returned only the RPC status and dropped `resp.error()`. The test therefore went on to wait 60 s for the lock to clear instead of failing right away.
-
-Fixes:
-- After the step-down, the test calls `WaitFor` (up to `kTimeout`) until `GetLeaderMiniMaster()` returns a master other than `leader_ma
-
-**File**: `src/yb/integration-tests/object_lock-test.cc` (modified, +10/-2)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.guc.out` (modified, +32/-0)
 ```diff
-@@ -523,7 +523,8 @@ Status ReleaseLockGloballyAt(
-   controller.set_timeout(rpc_timeout);
-   auto req = ReleaseRequestFor<master::ReleaseObjectLocksGlobalRequestPB>(
-       session_host_uuid, owner, lease_epoch, clock, apply_after);
--  return proxy->ReleaseObjectLocksGlobal(req, &resp, &controller);
-+  RETURN_NOT_OK(proxy->ReleaseObjectLocksGlobal(req, &resp, &controller));
-+  return ResponseStatus(resp);
- }
+@@ -511,6 +511,38 @@ ERROR:  invalid value for parameter "yb_extra_commands_to_retry": "COPY FROM, AL
+ DETAIL:  "COPY FROM" cannot be retried (COPY may double-apply rows; ANALYZE errors out on retry).
+ RESET yb_extra_commands_to_retry;
+ RESET yb_extra_commands_to_retry_in_proc;
++-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
++-- extra data allocated by its check hook.
++SET yb_xcluster_consistency_level = 'database';
++SET yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ tablet
++(1 row)
++
++RESET yb_xcluster_consistency_level;
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ database
++(1 row)
++
++BEGIN;
++SET LOCAL yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ tablet
++(1 row)
++
++COMMIT;
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ database
++(1 row)
++
+ -- cleanup
+ RESET foo;
+ ERROR:  unrecognized configuration parameter "foo"
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.guc.sql` (modified, +13/-0)
+```diff
+@@ -257,6 +257,19 @@ SET yb_extra_commands_to_retry = 'COPY FROM, ALTER TABLE';      -- ERROR
+ RESET yb_extra_commands_to_retry;
+ RESET yb_extra_commands_to_retry_in_proc;
  
- Status ReleaseLockGlobally(
-@@ -2283,8 +2284,15 @@ TEST_F_EX(ObjectLockTest, AcquireAndReleaseDDLLockAcrossMasterFailover, MultiMas
-   DumpMasterAndTServerLocks(cluster_.get(), "Before step down");
-   LOG(INFO) << "Stepping down from " << leader_master1->ToString();
-   ASSERT_OK(cluster_->StepDownMasterLeader());
-+  // Graceful step down may be delayed, so the old leader can still report itself as leader.
-+  master::MiniMaster* leader_master2 = nullptr;
-+  ASSERT_OK(WaitFor(
-+      [&]() -> Result<bool> {
-+        leader_master2 = VERIFY_RESULT(cluster_->GetLeaderMiniMaster());
-+        return leader_master2 != leader_master1;
-+      },
-+      kTimeout, "Wait for master leader change"));
-   ASSERT_OK(cluster_->WaitForTabletServerCount(num_ts));
--  auto* leader_master2 = ASSERT_RESULT(cluster_->GetLeaderMiniMaster());
-   auto master_local_lock_manager2 = leader_master2->master()
-                                         ->catalog_manager_impl()
-                                         ->object_lock_info_manager()
++-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
++-- extra data allocated by its check hook.
++SET yb_xcluster_consistency_level = 'database';
++SET yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++RESET yb_xcluster_consistency_level;
++SHOW yb_xcluster_consistency_level;
++BEGIN;
++SET LOCAL yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++COMMIT;
++SHOW yb_xcluster_consistency_level;
++
+ -- cleanup
+ RESET foo;
+ RESET yb_enable_bitmapscan;
 ```
 
 ---
 
-### Incident Patch 3: `e89d5430` (2026-12-02)
-**Commit Message**: [#39662] YSQL: Fix PgObjectLocksTestGlobalLocksRollingRestart.FastPathWriteDeadlockIsDetected detection delay (#39663)
+### Incident Patch 2: `0cb46741` (2026-12-05)
+**Commit Message**: [#39727] YSQL: Fix RaftConsensusITest.TestAddRemoveObserver by waiting for paused daemons to fully stop (#39728)
 
 ## Summary
 
-After the test restarts a tserver, leader elections and load-balancer leader moves shift status tablet leaders, and the new leader starts without the deadlock detector's in-memory wait-for edges. In the local repro the writer's status tablet leader moved 30ms after the writer began waiting. The edges were re-sent only at the next full report (`send_wait_for_report_interval_ms`, 60s by default), so the deadlock was found exactly 30s in, after the ALTER had already hit its 30s statement timeout at the line 2196 assertion. The `PgObjectLocksTestGlobalLocksRollingRestart` fixture now starts tservers with `--send_wait_for_report_interval_ms=1000`, so lost edges are re-reported within about 1s; a regression in fast-path lock-owner tagging would still make the ALTER time out.
+`ExternalDaemon::Pause()` sent `SIGSTOP` and returned right away, but the kernel stops a process's threads asynchronously, so a "paused" follower could still ack the leader's Raft update and the 100ms write at `raft_consensus-itest.cc:2342` returned `OK` instead of timing out (same failure locally and in CI).
+`Pause()` now waits, bounded by `WaitFor` with `10s * kTimeMultiplier`, until `waitid(P_PID, pid, WSTOPPED | WNOHANG | WNOWAIT)` reports the process stopped; `WNOWAIT` leaves the wait status for `Subprocess` to reap, and a daemon that died returns `TimedOut`.
+This replaces the duplicate `PgThinClientExternalFailoverTest::Freeze` helper in `yb_thin_client-itest.cc` with direct `Pause()` calls.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTestGlobalLocksRollingRestart.FastPathWrit
+./yb_build.sh release --clang21 --cxx-test raft_consensus-itest --gtest-filter RaftConsensusITest.TestAddRemoveObserver -n 180 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, this
 
-**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +7/-0)
+**File**: `src/yb/integration-tests/external_daemon.cc` (modified, +14/-1)
 ```diff
-@@ -2681,6 +2681,13 @@ TEST_F(PgObjectLocksTestConcurrentDdlDisabled, DdlInOtherDatabaseDoesNotWait) {
- // A DDL on any node must not miss a write from a transaction on another.
- class PgObjectLocksTestGlobalLocksRollingRestart : public PgObjectLocksTestMixModeDuringPromotion {
-  protected:
-+  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* opts) override {
-+    PgObjectLocksTestMixModeDuringPromotion::UpdateMiniClusterOptions(opts);
-+    // After a restart, elections and leader rebalancing move status tablet leaders, which drops the
-+    // deadlock detector's wait-for edges until the next full report (60s by default).
-+    opts->extra_tserver_flags.emplace_back("--send_wait_for_report_interval_ms=1000");
-+  }
+@@ -13,6 +13,8 @@
+ 
+ #include "yb/integration-tests/external_daemon.h"
+ 
++#include <sys/wait.h>
 +
-   void PromoteAll() {
-     for (size_t i = 0; i < cluster_->num_tablet_servers(); ++i) {
-       ASSERT_OK(cluster_->SetFlag(
+ #include <chrono>
+ #include <memory>
+ #include <mutex>
+@@ -44,6 +46,7 @@
+ 
+ #include "yb/util/backoff_waiter.h"
+ #include "yb/util/env.h"
++#include "yb/util/errno.h"
+ #include "yb/util/format.h"
+ #include "yb/util/logging.h"
+ #include "yb/util/json_document.h"
+@@ -407,7 +410,17 @@ Status ExternalDaemon::Pause() {
+   VLOG(1) << "Pausing " << ProcessNameAndPidStr();
+   RETURN_NOT_OK(process_->Kill(SIGSTOP));
+   is_paused_ = true;
+-  return Status::OK();
++  // kill() returns before the group stop completes, so threads may keep running and e.g. ack
++  // Raft updates. WNOWAIT leaves the child's wait status for Subprocess.
++  return WaitFor(
++      [pid = process_->pid()]() -> Result<bool> {
++        siginfo_t info = {};
++        if (waitid(P_PID, pid, &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
++          return STATUS_FROM_ERRNO("waitid", errno);
++        }
++        return info.si_pid != 0;
++      },
++      10s * kTimeMultiplier, Format("$0 stops", ProcessNameAndPidStr()));
+ }
+ 
+ Status ExternalDaemon::Resume() {
+```
+
+**File**: `src/yb/thin_client/yb_thin_client-itest.cc` (modified, +3/-19)
+```diff
+@@ -3243,22 +3243,6 @@ TEST_F(PgThinClientExternalTlsTest, UpsertAndReadOverTls) {
+ class PgThinClientExternalFailoverTest : public PgThinClientExternalTest {
+  protected:
+   PgThinClientExternalFailoverTest() : PgThinClientExternalTest(/* encrypted= */ false) {}
+-
+-  // SIGSTOP lands asynchronously, so a tserver just paused may still answer the next RPC. Waits
+-  // until all its threads have stopped.
+-  static Status Freeze(ExternalDaemon* daemon) {
+-    RETURN_NOT_OK(daemon->Pause());
+-    return WaitFor(
+-        [daemon]() -> Result<bool> {
+-          siginfo_t info = {};
+-          // WNOWAIT leaves the stop unreaped.
+-          if (waitid(P_PID, daemon->pid(), &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
+-            return STATUS_FROM_ERRNO("waitid", errno);
+-          }
+-          return info.si_pid != 0;
+-        },
+-        10s * kTimeMultiplier, "tserver stops");
+-  }
+ };
+ 
+ // A frozen tserver, like a partitioned pod, accepts connections but never answers, so every RPC to
+@@ -3285,7 +3269,7 @@ TEST_F(PgThinClientExternalFailoverTest, WritesMoveOffAFrozenTserver) {
+   }
+ 
+   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
+-  ASSERT_OK(Freeze(frozen_ts));
++  ASSERT_OK(frozen_ts->Pause());
+   const auto frozen_at = CoarseMonoClock::Now();
+ 
+   ASSERT_OK(UpsertKeysWithRetries(
+@@ -3329,7 +3313,7 @@ TEST_F(PgThinClientExternalFailoverTest, PagedScanAcrossAFrozenTserver) {
+   ASSERT_FALSE(first_page.paging_state.empty());
+ 
+   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
+-  ASSERT_OK(Freeze(frozen_ts));
++  ASSERT_OK(frozen_ts->Pause());
+ 
+   {
+     auto out = ReadKeys(
+@@ -3380,7 +3364,7 @@ TEST_F(PgThinClientExternalFailoverTest, PageInFlightWhenItsTserverDies) {
+   // Frozen, the tserver holds the page unanswered until it is killed. The guard resumes it if the
+   // test fails first, so teardown can stop it.
+   ScopedResumeExternalDaemon resume_dying_ts(dying_ts);
+-  ASSERT_OK(Freeze(dying_ts));
++  ASSERT_OK(dying_ts->Pause());
+   auto in_flight = StartReadKeys(
+       client.get(), table.get(), kHashKey, v_id, kPageLimit, first_page.paging_state,
+       /* options= */ nullptr);
+```
+
+---
+
+### Incident Patch 3: `39435ea2` (2026-12-04)
+**Commit Message**: [#39204] YSQL: Run OnlineSchemaChangeTriggerFlushPlpgsqlLoop with the object lock fast path (#39205)
+
+## Summary
+
+The test expects a PL/pgSQL loop of INSERTs with a trigger to batch into
+a few flushes. The object lock fast path is off by default on macOS.
+Without it each trigger firing takes the target table's object lock by
+RPC, which flushes the write buffer, so the test saw one flush per
+iteration.
+
+The test now runs in a fixture that turns on
+`pg_client_use_shared_memory` and `enable_object_lock_fastpath`, so its
+full name is now
+`PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`.
+
+## Test plan
+
+Platform: macOS (arm64), release build.
+
+- `./yb_build.sh release --cxx-test pg_mini-test --gtest_filter
+PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`:
+passes. The test under its old name failed without the fix.
+
+**File**: `src/yb/yql/pgwrapper/pg_mini-test.cc` (modified, +13/-1)
+```diff
+@@ -113,6 +113,7 @@ DECLARE_bool(TEST_tablet_pause_apply_write_ops);
+ DECLARE_bool(delete_intents_sst_files);
+ DECLARE_bool(enable_automatic_tablet_splitting);
+ DECLARE_bool(enable_colocated_table_tombstone_cache);
++DECLARE_bool(enable_object_lock_fastpath);
+ DECLARE_bool(enable_schema_packing_gc);
+ DECLARE_bool(enable_tracing);
+ DECLARE_bool(enable_wait_queues);
+@@ -6270,9 +6271,20 @@ TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushSecondaryIndexes) {
+   ASSERT_LE(three_idx, 30) << "secondary indexes add writes, not O(rows) flushes";
+ }
+ 
++// Without the lock fast path (off by default on macOS) each trigger firing takes the target's
++// object lock by RPC, which flushes the write buffer.
++class PgMiniTestSingleNodeObjectLockFastpath : public PgMiniTestSingleNode {
++ protected:
++  void SetUp() override {
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_pg_client_use_shared_memory) = true;
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_lock_fastpath) = true;
++    PgMiniTestSingleNode::SetUp();
++  }
++};
++
+ // With yb_speculatively_execute_pl_statements on, a PL/pgSQL loop of INSERTs batches into one
+ // flush, and the trigger must not turn that back into a flush per iteration.
+-TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
++TEST_F(PgMiniTestSingleNodeObjectLockFastpath, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
+   constexpr int kIters = 50;
+   auto conn = ASSERT_RESULT(Connect());
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40036** (2026-12-02): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@anmalysh-yb)
-- **PR #40032** (2026-12-02): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
-- **PR #40031** (closed): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
-- **PR #40026** (2026-12-02): [BACKPORT 2026.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
-- **PR #40024** (closed): [BACKPORT 2026.2.0][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
-- **PR #40023** (closed): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
+- **PR #40401** (2026-12-05): [BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40400** (2026-12-05): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40399** (closed): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40390** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24318] YBA: Don't make an AZ added in Edit Placement a preferred leader zone (#40263) (@haikarthikssk)
+- **PR #40389** (2026-12-05): [BACKPORT 2026.2.0][PLAT-23745] YBA: Keep leader affinity and default region when editing placement in the UI (#39389) (@haikarthikssk)
+- **PR #40383** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24268] YBA: YBA returns 500 "Error retrieving HA config" on all APIs when the database is slow (#40156) (@nkhogen)
 
 ---
 
@@ -2473,51 +2594,31 @@ _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#33726] DocDB: Write pipelining: release in-memory row locks at early apply
+## X. [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/utils/misc/pg_yb_utils.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6eccbf89`: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `618da404`: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/utils/misc/pg_yb_utils.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-// A pipelined write's row locks are released once the leader applies its intents, so the same
-// transaction can keep writing those rows without waiting for quorum commit.
-TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
-  ASSERT_OK(conn_->ExecuteFormat(
-      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
-  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
-  auto other_conn = ASSERT_RESULT(Connect());
-
-  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
-  // statement's locks to be released at quorum commit hits the statement timeout.
-  const auto follower_delay = MonoDelta(30s);
-  const auto statement_timeout = MonoDelta(5s);
-  for (auto* conn : {conn_.get(), &other_conn}) {
-    ASSERT_OK(conn->ExecuteFormat(
-        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
-  }
-  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
-
-  ASSERT_OK(conn_->Execute("BEGIN"));
-  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
-  ASSERT_OK(conn_->ExecuteFormat("
+	*extra = guc_malloc(LOG, sizeof(int));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	*extra = malloc(sizeof(int));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6eccbf89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `618da404` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

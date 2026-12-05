@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T18:29:53.534Z",
+  "last_updated": "2026-12-05T18:39:55.104Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -10176,8 +10176,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b642eeafcc7b6d5d769d573ef0af80eee68ba9dd980aaf25333051b95c434942",
-      "created_at": "2026-12-05T17:58:57.224Z"
+      "content_hash": "8ae3d1d1688713a6b03a8b91ab0dec27bfd9571ab351f296f57ba1ce972e0132",
+      "created_at": "2026-12-05T18:39:55.104Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13674,8 +13674,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "3184647603d13bf20ed6a1ad868d759400b8af2181ccb386db854553a2b6ad98",
-      "created_at": "2026-12-01T21:24:23.170Z"
+      "content_hash": "d8472e69b731b0e6df1d8b9e079e885bcf6d463d835b4804d121a89abfe58388",
+      "created_at": "2026-12-05T18:39:31.821Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -13761,8 +13761,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "69c99b285e2d31ef36473b565e44d25d2f55197d8b2407eeae5d5d6a61ec7872",
-      "created_at": "2026-12-01T21:24:41.751Z"
+      "content_hash": "9e5e7e64e9ed182e37e0efee5fe7881672a3248f42842f0c5578c657736287c6",
+      "created_at": "2026-12-05T18:39:52.170Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -18334,8 +18334,8 @@
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "9be04c54e1029994549c4352a2d48f4a3336dbba4e02060eed24660ef004df7c",
-      "created_at": "2026-12-02T21:50:11.584Z"
+      "content_hash": "93fe7ca97611261206044bf1d98efee0d871af91d4d46debf6f1bc4266016f68",
+      "created_at": "2026-12-05T18:39:48.747Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -18403,8 +18403,8 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-learnings-content-information-intelligence-yugabyte-yugabyt.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "afcd31d575a7019b027a21b13ffcb6b3ff6c0e79d6adc2ba804a2e942e550e8c",
-      "created_at": "2026-12-02T21:50:18.042Z"
+      "content_hash": "d07bd85b2ef1d0e26a570deb0abb12aa62e3043f86546a36a530f7c4ce80e614",
+      "created_at": "2026-12-05T18:39:53.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants",

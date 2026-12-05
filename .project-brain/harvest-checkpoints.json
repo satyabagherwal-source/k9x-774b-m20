@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T18:29:38.388Z",
+  "last_updated": "2026-12-05T18:39:48.210Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1145,14 +1145,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
-      "verified_at": "2026-12-01T21:24:22.921Z",
+      "content_hash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
+      "verified_at": "2026-12-05T18:39:31.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:24:22.921Z"
+      "last_updated": "2026-12-05T18:39:31.565Z"
     },
     "Tongyi-MAI/Z-Image-Turbo": {
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
-      "verified_at": "2026-12-04T19:41:18.556Z",
+      "content_hash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
+      "verified_at": "2026-12-05T18:39:48.209Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:41:18.556Z"
+      "last_updated": "2026-12-05T18:39:48.209Z"
     },
     "React95/React95": {
       "repository": "React95/React95",

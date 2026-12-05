@@ -885,8 +885,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4-pro",
     "license": "Open-Source",
-    "contentHash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
-    "lastHarvestedAt": "2026-12-01T21:24:22.913Z",
+    "contentHash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
+    "lastHarvestedAt": "2026-12-05T18:39:31.557Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro"
   },
   "hf-tongyi-mai-z-image-turbo": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "f54bb65f",
+    "sourceVersion": "0cb46741",
     "license": "NOASSERTION",
-    "contentHash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
-    "lastHarvestedAt": "2026-12-04T19:41:18.548Z",
+    "contentHash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
+    "lastHarvestedAt": "2026-12-05T18:39:48.201Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

@@ -16459,3 +16459,5 @@
 | `CYCLE-20261205-LODU` | `2026-12-05T18:19:30.354Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`3127f07a...`) |
 | `CYCLE-20261205-M0K3` | `2026-12-05T18:19:46.131Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12469` | Yes (`c6dd346c...`) |
 | `CYCLE-20261205-YPJA` | `2026-12-05T18:29:38.374Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`f323d2af...`) |
+| `CYCLE-20261205-BF8G` | `2026-12-05T18:39:31.552Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`cece9f99...`) |
+| `CYCLE-20261205-BS2S` | `2026-12-05T18:39:48.196Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12470` | Yes (`d7f8477e...`) |

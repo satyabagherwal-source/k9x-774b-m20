@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T18:29:53.778Z",
+  "last_updated": "2026-12-05T18:39:55.341Z",
   "total_verified_learnings": 9230,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31070,
+  "total_items": 31072,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b642eeafcc7b6d5d769d573ef0af80eee68ba9dd980aaf25333051b95c434942",
+      "content_hash": "8ae3d1d1688713a6b03a8b91ab0dec27bfd9571ab351f296f57ba1ce972e0132",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:58:57.224Z"
+      "persisted_at": "2026-12-05T18:39:55.104Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a1d42e4eed65886469e57f2337b5e865ba23025a2bbef0e934d42aca5e669f3",
+      "content_hash": "b068f38d7f5e6e8231d91cb23e2dc38b6445be4d757442c41b2bd7d4bf7a747c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:58:57.452Z"
+      "persisted_at": "2026-12-05T18:39:55.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -224266,7 +224266,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
+      "content_hash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "promoted_rules": [],
@@ -224275,7 +224275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T21:24:22.603Z",
+      "verified_at": "2026-12-05T18:39:31.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224292,9 +224292,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "3184647603d13bf20ed6a1ad868d759400b8af2181ccb386db854553a2b6ad98",
+      "content_hash": "d8472e69b731b0e6df1d8b9e079e885bcf6d463d835b4804d121a89abfe58388",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:24:23.170Z"
+      "persisted_at": "2026-12-05T18:39:31.821Z"
     },
     "learn-github-graphprotocol-graph-node": {
       "learning_id": "learn-github-graphprotocol-graph-node",
@@ -224734,9 +224734,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "69c99b285e2d31ef36473b565e44d25d2f55197d8b2407eeae5d5d6a61ec7872",
+      "content_hash": "9e5e7e64e9ed182e37e0efee5fe7881672a3248f42842f0c5578c657736287c6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:24:41.751Z"
+      "persisted_at": "2026-12-05T18:39:52.170Z"
     },
     "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry": {
       "item_id": "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry",
@@ -240793,8 +240793,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "f54bb65f",
-      "content_hash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
+      "source_version": "0cb46741",
+      "content_hash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -240892,6 +240892,11 @@
           "number": 12280,
           "title": "[#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespac",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12470,
+          "title": "[#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240899,7 +240904,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:41:18.243Z",
+      "verified_at": "2026-12-05T18:39:47.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240941,10 +240946,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "ce602dd7",
-      "content_hash": "9be04c54e1029994549c4352a2d48f4a3336dbba4e02060eed24660ef004df7c",
+      "source_version": "0cb46741",
+      "content_hash": "93fe7ca97611261206044bf1d98efee0d871af91d4d46debf6f1bc4266016f68",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T21:50:11.584Z"
+      "persisted_at": "2026-12-05T18:39:48.747Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona",
@@ -240965,10 +240970,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "f54bb65f",
-      "content_hash": "62ff9e1b52323cb62786386e0eade2e6e1ce03c401ee3df2194e706436545b16",
+      "source_version": "0cb46741",
+      "content_hash": "59f2f196d2ec9dbc2f4b7052ced75ab32d6c28e1a38c4947857f7e4eac19d1b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:41:19.356Z"
+      "persisted_at": "2026-12-05T18:39:48.966Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -241014,9 +241019,9 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "afcd31d575a7019b027a21b13ffcb6b3ff6c0e79d6adc2ba804a2e942e550e8c",
+      "content_hash": "d07bd85b2ef1d0e26a570deb0abb12aa62e3043f86546a36a530f7c4ce80e614",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T21:50:18.042Z"
+      "persisted_at": "2026-12-05T18:39:53.988Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona",
@@ -241038,9 +241043,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ab961c8f4247c6e9b10297e9cf8380ae522734143ab23bc3391a3b41fc9224b",
+      "content_hash": "25cd445380ebc7f344dc7905c560e5bd423e2b57f3d568f33b025dced0358536",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:47:47.430Z"
+      "persisted_at": "2026-12-05T18:39:54.216Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -368761,13 +368766,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V8NL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BX84-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9017ae374e3a5fa21982962d53fc740a09414aae11a699d5d5b07499b8d0bc5",
+      "content_hash": "8858a52d35b4e48a16a14725b250fcedd8b90ae0160588dde94b57fcb940bd83",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:58:56.919Z"
+      "persisted_at": "2026-12-05T18:39:54.871Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -431126,6 +431131,32 @@
       "content_hash": "b2487918334e250623db7a4c6f316839c80bee9bb276f62cb09d2d98b1fe07ee",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T18:19:51.477Z"
+    },
+    "rule-12470": {
+      "learning_id": "rule-12470",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12470,
+      "title": "[#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "0cb46741",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T18:39:47.911Z"
+    },
+    "candidate_directive-40126-ysql-fix-crash-when-yb_xcluster_consistency_level-is-reset": {
+      "item_id": "candidate_directive-40126-ysql-fix-crash-when-yb_xcluster_consistency_level-is-reset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BWCK-40126-ysql-fix-crash-when-yb_xcluster_consistency_level-is-reset.md",
+      "title": "[#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d332484a7f3296e1e65d0a4969a2687f0b9b73497ef433e29d9e62c89f29633",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T18:39:53.737Z"
     }
   },
   "ai-builder-brain": {

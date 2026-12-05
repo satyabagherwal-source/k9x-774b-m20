@@ -16492,3 +16492,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-05T18:19:30.359Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `e4a9ee7e` | Multi-dimensional audit evidence | 2026-12-05T18:19:46.137Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T18:29:38.379Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-05T18:39:31.557Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0cb46741` | Multi-dimensional audit evidence | 2026-12-05T18:39:48.201Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "f54bb65f",
+  "source_version": "0cb46741",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T19:41:18.860Z",
+  "timestamp": "2026-12-05T18:39:48.492Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `f54bb65f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T19:41:18.860Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0cb46741`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T18:39:48.492Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `f54bb65f`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `0cb46741`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:41:17.091Z  
+> **Harvest Timestamp**: 2026-12-05T18:39:46.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2254,11 +2254,15 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40320** (2026-12-04): **[pg19][#35218] YSQL: Restore pg_yb_profile_oid_index OID 8052**
-  *Symptoms*: ## Summary  The pg19 branch moved `pg_yb_profile_oid_index` from 8052 to 9811 because upstream PG 19 development assigned 8052 to `pg_get_publication_sequences` (merge 4c01ae04c6d8).  Upstream PG commit c7cb8e5b73c6d090f60320ddd7e15f6aeda180c1 (pre-release `renumber_oids.pl`) moved `pg_get_publication_sequences` to 6434, so 8052 is free again. The REL_19_RC2 merge (90f4f270ab2e821d0bbd645dab82984e4b6fd1df, post-merge fix C) brought in that renumbering and restored the other freed YB OIDs (#35219, #37895), but missed this index.  This restores 8052 and removes the three `TODO(#35218)` markers. `yb.orig.profile.sql` and `yb.orig.profile.out` now match master, and `pg_yb_profile.h` differs from master only in PG19's index macro syntax. It also matches the V30 ysql_migration, which creates the index `WITH (table_oid = 8052)`, so PG15 and PG19 clusters agree on the index's DocDB table OID.  Fixes #35218.  ## Test plan - [x] `unused_oids` lists 8052 as free; `duplicate_oids` is clean. - [x] `./yb_build.sh release --java-test 'org.yb.pgsql.TestPgRegressProfile'` (after reinitdb) - [x] `./yb_build.sh release --java-test 'org.yb.pgsql.TestYbProfileFlag'` - [x] `./yb_build.sh release --java-test 'org.yb.pgsql.TestYbRoleProfile'`: 18/20 pass. The 2 `testProfilesOnOldDbVersion` cases fail as they already do on pg19: the PG15_12 catalog snapshot cannot accept PG19 connections.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #40401** (2026-12-05): **[BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
+  *Symptoms*: Fix tests
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40401) <!-- Reviewable:end --> 
 
-- **Issue #40317** (2026-12-04): **[pg19][#37893] test: restore default max test failure count to 200**
-  *Symptoms*: ## Summary  Spark test jobs on pg19 abort after `DEFAULT_MAX_NUM_TEST_FAILURES` (1000) test failures. D56714 raised it from 200 so full pg19 CI runs reported every failure. This sets it back to 200, master's value, ahead of the pg19 -> master merge, and removes the `TODO(#37893)`. `python/yugabyte/run_tests_on_spark.py` now matches master.  Per-run overrides (`--max-num-test_failures`, `YB_MAX_NUM_TEST_FAILURES`) are unchanged.  Fixes #37893.  ## Test plan Jenkins: skip - [x] `python3 -m py_compile python/yugabyte/run_tests_on_spark.py` - [x] `git diff origin/master -- python/yugabyte/run_tests_on_spark.py` is empty.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #40400** (2026-12-05): **[BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers**
+  *Symptoms*: Fix tests and formatting
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40400) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2275,227 +2279,299 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `deba25c3` (2026-12-04)
-**Commit Message**: [#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespaces leader-only MVCC crash (#40158)
+### Incident Patch 1: `618da404` (2026-12-05)
+**Commit Message**: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset (#40322)
 
-## Summary
+## Problem
 
-CSI recorded a tserver FATAL at `mvcc.cc:481` on a transaction status tablet replica on master (build 2.33.0.0-b120, `alma8-clang21-release`). This is not the yb-master load-balancer crash tracked in #33918.
+On pg19, changing `yb_xcluster_consistency_level` a second time in a
+session (RESET, another SET, `DISCARD ALL`, `RESET ALL`) fails with
+`ERROR: pfree called with invalid pointer`, and the backend then crashes
+with SIGSEGV. With Connection Manager, the next client on that backend
+loses its connection. Reported in
+[#40126](https://github.com/yugabyte/yugabyte-db/issues/40126).
 
-`TabletPeer::ChangeConfigReplicated` put MVCC into leader-only mode whenever the committed Raft config had one peer, without checking that the peer was this replica. When the load balancer adds a replica to an RF1 tablespace transaction status tablet, remote bootstrap can copy the leader's one-peer config before `ADD_SERVER` commits. The new follower then enters leader-only mode and hands out `clock_->Now()` as its safe time. When an operation the leader assigned earlier arrives later with a lower hybrid time, the follower crashes.
-
-Changes:
-- `tablet_peer.cc`: leader-only mode is set only when the single peer in the config is this replica (`permanent_uuid()`). A real RF1 leader behaves as before.
-- The test now hits this race more often, using new test-only gflags plus tserver WAL sync latency (`log_inject_latency`, 20 ms):
-  - master: `TEST_delay_de
-
-**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressTablespaces.java` (modified, +10/-0)
-```diff
-@@ -65,6 +65,16 @@ protected void customizeMiniClusterBuilder(MiniYBClusterBuilder builder) {
-     // tiered-storage preview flag.
-     builder.addCommonFlag("enable_tiered_storage", "true");
-     builder.addCommonFlag("allowed_preview_flags_csv", "enable_tiered_storage");
-+    // Widen the race in which the load balancer adds replicas to an RF1 transaction status table
-+    // of a dropped tablespace (its placement falls back to RF3 until the table is deleted):
-+    // WAL sync latency delays the ADD_SERVER commit past the remote bootstrap snapshot, so the
-+    // new replica gets a config without itself, and the sleep before opening it lets the leader
-+    // assign hybrid times to later operations before the new replica starts.
-+    builder.addMasterFlag("TEST_delay_delete_txn_table_with_missing_tablespace_ms", "10000");
-+    builder.addCommonTServerFlag("TEST_sleep_before_open_remote_bootstrapped_tablet_ms", "1000");
-+    builder.addCommonTServerFlag("log_inject_latency", "true");
-+    builder.addCommonTServerFlag("log_inject_latency_ms_mean", "20");
-+    builder.addCommonTServerFlag("log_inject_latency_ms_stddev", "0");
-   }
- 
-   @Override
+```sql
+SET yb_xcluster_consistency_level = 'database';
+RESET yb_xcluster_consistency_level;  -- ERROR, then the backend crashes
 ```
 
-**File**: `src/yb/master/catalog_manager.cc` (modified, +19/-2)
+## Cause
+
+The check hook `check_yb_xcluster_consistency_level` allocates its GUC
+extra with `malloc()`
+([pg_yb_utils.c#L7656](https://github.com/yugabyte/yugabyte-db/blob/bddc7df1f8db4540a0b09cfd7db0bf63e537b87f/src/postgres/src/backend/utils/misc/pg_yb_utils.c#L7656)).
+Since PG 16
+([407b50f2d421](https://github.com/postgres/postgres/commit/407b50f2d421bca5b134a0033176ea8f8c68dc6b)),
+GUC code frees the extra with `pfree()`, which fails on memory that did
+not come from a Postgres memory context.
+
+## Fix
+
+Allocate the extra with `guc_malloc(LOG, sizeof(int))` instead of
+`malloc()`, the way u
+
+**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +1/-1)
 ```diff
-@@ -217,6 +217,7 @@
- #include "yb/util/random_util.h"
- #include "yb/util/scope_exit.h"
- #include "yb/util/size_literals.h"
-+#include "yb/util/source_location.h"
- #include "yb/util/status_format.h"
- #include "yb/util/status_log.h"
- #include "yb/util/status.h"
-@@ -247,6 +248,9 @@ TAG_FLAG(tablet_creation_timeout_ms, advanced);
- DEFINE_test_flag(bool, disable_tablet_deletion, false,
-     "Whether catalog manager should disable tablet deletion.");
+@@ -7681,7 +7681,7 @@ check_yb_xcluster_consistency_level(char **newval, void **extra, GucSource sourc
+ 	else
+ 		return false;
  
-+DEFINE_test_flag(int32, delay_delete_txn_table_with_missing_tablespace_ms, 0,
-+    "Delay deleting a transaction status table whose tablespace was dropped.");
-+
- DEFINE_test_flag(bool, get_ysql_catalog_version_from_sys_catalog, false,
-     "Whether catalog manager should get the ysql catalog version "
-     "from the sys_catalog.");
-@@ -7864,14 +7868,27 @@ Status CatalogManager::GetIndexBackfillProgress(const GetIndexBackfillProgressRe
- 
- Status CatalogManager::ScheduleDeleteTable(
-     const scoped_refptr<TableInfo>& table, const LeaderEpoch& epoch) {
--  return background_tasks_thread_pool_->SubmitFunc([this, table, epoch]() {
-+  auto delete_table = [this, table, epoch]() {
-     DeleteTableRequestPB del_tbl_req;
-     DeleteTableResponsePB del_tbl_resp;
-     del_tbl_req.mutable_table()->set_table_name(table->name());
-     del_tbl_req.mutable_table()->set_table_id(table->id());
- 
-     WARN_NOT_OK(DeleteTable(&del_tbl_req, &del_tbl_resp, nullptr, epoch), "Failed to delete table");
--  });
-+  };
-+  const auto delay_ms = FLAGS_TEST_delay_delete_txn_table_with_missing_tablespace_ms;
-+  if (delay_ms <= 0) {
-+    return background_tasks_thread_pool_->SubmitFunc(std::move(delete_table));
-+  }
-+  // Wait on a reactor timer, not on a pool worker: the pool also runs YSQL DDL verification.
-+  return ResultToStatus(master_->messenger()->ScheduleOnReactor(
-+      [this, delete_table](const Status& status) {
-+        if (status.ok()) {
-+          WARN_NOT_OK(background_tasks_thread_pool_->SubmitFunc(delete_table),
-+                      "Failed to schedule delete table");
-+        }
-+      },
-+      MonoDelta::FromMilliseconds(delay_ms), SOURCE_LOCATION()));
- }
- 
- Status CatalogManager::DeleteTable(
+-	*extra = malloc(sizeof(int));
++	*extra = guc_malloc(LOG, sizeof(int));
+ 	if (!*extra)
+ 		return false;
+ 	*((int *) *extra) = newConsistency;
 ```
 
-**File**: `src/yb/tablet/tablet_peer.cc` (modified, +4/-1)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.guc.out` (modified, +32/-0)
 ```diff
-@@ -441,7 +441,10 @@ void TabletPeer::BecomeReplica() {
- }
- 
- void TabletPeer::ChangeConfigReplicated(const RaftConfigPB& config) {
--  tablet_->mvcc_manager()->SetLeaderOnlyMode(config.peers_size() == 1);
-+  // A replica remote bootstrapped before its ADD_SERVER committed gets the leader's single-peer
-+  // config without itself; it is a follower, so it must not hand out Now as safe time.
-+  tablet_->mvcc_manager()->SetLeaderOnlyMode(
-+      config.peers_size() == 1 && config.peers(0).permanent_uuid() == permanent_uuid());
- }
- 
- uint64_t TabletPeer::NumSSTFiles() {
+@@ -511,6 +511,38 @@ ERROR:  invalid value for parameter "yb_extra_commands_to_retry": "COPY FROM, AL
+ DETAIL:  "COPY FROM" cannot be retried (COPY may double-apply rows; ANALYZE errors out on retry).
+ RESET yb_extra_commands_to_retry;
+ RESET yb_extra_commands_to_retry_in_proc;
++-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
++-- extra data allocated by its check hook.
++SET yb_xcluster_consistency_level = 'database';
++SET yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ tablet
++(1 row)
++
++RESET yb_xcluster_consistency_level;
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ database
++(1 row)
++
++BEGIN;
++SET LOCAL yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ tablet
++(1 row)
++
++COMMIT;
++SHOW yb_xcluster_consistency_level;
++ yb_xcluster_consistency_level 
++-------------------------------
++ database
++(1 row)
++
+ -- cleanup
+ RESET foo;
+ ERROR:  unrecognized configuration parameter "foo"
 ```
 
-**File**: `src/yb/tserver/ts_tablet_manager.cc` (modified, +6/-0)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.guc.sql` (modified, +13/-0)
 ```diff
-@@ -121,6 +121,7 @@
- #include "yb/tserver/tserver_error.h"
- #include "yb/tserver/tserver_xcluster_context_if.h"
+@@ -257,6 +257,19 @@ SET yb_extra_commands_to_retry = 'COPY FROM, ALTER TABLE';      -- ERROR
+ RESET yb_extra_commands_to_retry;
+ RESET yb_extra_commands_to_retry_in_proc;
  
-+#include "yb/util/atomic.h"
- #include "yb/util/backoff_waiter.h"
- #include "yb/util/cgroups.h"
- #include "yb/util/debug-util.h"
-@@ -196,6 +197,9 @@ DEFINE_test_flag(double, fault_crash_after_rb_finish_before_open, 0.0,
-                  "after RemoteBootstrapClient::Finish() has marked the superblock "
-                  "as TABLET_DATA_READY but before OpenTablet() has been called.");
- 
-+DEFINE_test_flag(int32, sleep_before_open_remote_bootstrapped_tablet_ms, 0,
-+                 "Sleep between remote bootstrap download and OpenTablet().");
++-- Test replacing and resetting yb_xcluster_consistency_level, which frees the
++-- extra data allocated by its check hook.
++SET yb_xcluster_consistency_level = 'database';
++SET yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++RESET yb_xcluster_consistency_level;
++SHOW yb_xcluster_consistency_level;
++BEGIN;
++SET LOCAL yb_xcluster_consistency_level = 'tablet';
++SHOW yb_xcluster_consistency_level;
++COMMIT;
++SHOW yb_xcluster_consistency_level;
 +
- DEFINE_test_flag(double, fault_crash_in_split_after_log_copied, 0.0,
-                  "Fraction of the time when the tablet will crash immediately after initiating a "
-                  "Log::CopyTo from parent to child tablet, but before marking the child tablet as "
-@@ -2265,6 +2269,8 @@ Status TSTabletManager::StartRemoteBootstrap(const StartRemoteBootstrapRequestPB
- 
-   MAYBE_FAULT(FLAGS_TEST_fault_crash_after_rb_finish_before_open);
- 
-+  AtomicFlagSleepMs(&FLAGS_TEST_sleep_before_open_remote_bootstrapped_tablet_ms);
-+
-   LOG(INFO) << kLogPrefix << "Remote bootstrap: Opening tablet";
-   OpenTablet(meta, nullptr, std::nullopt);
-   // If OpenTablet fails, tablet_peer->error() will be set.
+ -- cleanup
+ RESET foo;
+ RESET yb_enable_bitmapscan;
 ```
 
 ---
 
-### Incident Patch 2: `ba310c08` (2026-12-04)
-**Commit Message**: [#38834] YSQL: Fix PgObjectLocksTestMixModeDuringPromotion.LegacyRewriteNeverEmptiesLegacyReader (#38851)
+### Incident Patch 2: `0cb46741` (2026-12-05)
+**Commit Message**: [#39727] YSQL: Fix RaftConsensusITest.TestAddRemoveObserver by waiting for paused daemons to fully stop (#39728)
 
 ## Summary
 
-A `REPEATABLE READ` transaction without global object locks refreshes its relcache in the middle of the transaction. But an autonomous DDL that took no object locks (here `ALTER COLUMN TYPE`) does not wait for the reader's lock on `test`. So once the next lock (on `other`) applied the invalidations, the reader switched to the rewritten relfilenode and read an empty table at its old snapshot (`count` 0 vs 10), which was the failure CSI saw. The race depended on whether the catalog-version heartbeat reached the reader's tserver before that lock.
-
-`RelationClearRelation` now records the old relfilenode of each non-catalog relation that the transaction locked before the refresh (`YbRelationLockClearedByMe`), keeping one entry per distinct (relid, relfilenode) pair. `YbNewSelect` and `YbNewSample` raise a serialization failure when a scan starts on a recorded relation whose relfilenode has changed.
-
-The check runs at scan start rather than when the relation is pinned, for two reasons:
-- A scan can start while an earlier pin (an open cursor or executor) is still held.
-- 
-
-**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +5/-1)
-```diff
-@@ -2387,7 +2387,11 @@ class PgObjectLocksTestMixModeDuringPromotionNoListenNotify
- // object locks, which reads the latest catalog after its next new lock. A table rewrite then leaves
- // the reader's snapshot older than the new table. The reader must get an error or the rows it saw
- // before, never the empty new table.
--TEST_F_EX(PgObjectLocksTestMixModeDuringPromotion, LegacyRewriteNeverEmptiesLegacyReader,
-+// TODO(#36687): Enable once a DDL that takes no object locks cannot rewrite a table under a reader
-+// that refreshes its catalog mid-transaction. Since f23c0ff6d80 a reader without global object
-+// locks refreshes this way too, so it can return 0 rows for the 10-row table (wrong result).
-+TEST_F_EX(PgObjectLocksTestMixModeDuringPromotion,
-+          YB_DISABLE_TEST(LegacyRewriteNeverEmptiesLegacyReader),
-           PgObjectLocksTestMixModeDuringPromotionNoListenNotify) {
-   auto* ts1 = cluster_->tablet_server(0);
-   auto* ts2 = cluster_->tablet_server(1);
-```
-
----
-
-### Incident Patch 3: `45832f23` (2026-12-04)
-**Commit Message**: [#40222] DocDB: Fix QLTransactionTest.WriteBatchDuringShutdown use-after-free and post-restart leader race (#40223)
-
-## Summary
-
-Sync points are shared by the whole process, so every in-process tserver runs the test's `RaftConsensus::UpdateReplica` callback. That callback read `permanent_uuid()` and `tablet_id()` through a raw `follower` `TabletPeer*`, which `mini_tserver->Shutdown()` frees while the other tservers keep calling it. This is the ASAN heap-use-after-free that CSI recorded. The callback now captures `follower_uuid` and `tablet_id` by value. With the crash gone, the test can reach its leader check, where the load balancer could step down the tablet leader right after the restart and leave the `ASSERT_EQ(peers.size(), 1)` check with no leader, so the test now sets `FLAGS_enable_load_balancing` to `false`.
+`ExternalDaemon::Pause()` sent `SIGSTOP` and returned right away, but the kernel stops a process's threads asynchronously, so a "paused" follower could still ack the leader's Raft update and the 100ms write at `raft_consensus-itest.cc:2342` returned `OK` instead of timing out (same failure locally and in CI).
+`Pause()` now waits, bounded by `WaitFor` with `10s * kTimeMultiplier`, until `waitid(P_PID, pid, WSTOPPED | WNOHANG | WNOWAIT)` reports the process stopped; `WNOWAIT` leaves the wait status for `Subprocess` to reap, and a daemon that died returns `TimedOut`.
+This replaces the duplicate `PgThinClientExternalFailoverTest::Freeze` helper in `yb_thin_client-itest.cc` with direct `Pause()` calls.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh asan --clang21 --cxx-test ql-transaction-test --gtest-filter QLTransactionTest.WriteBatchDuringShutdown -n 100 --stop-at-failure -- -p 6
+./yb_build.sh release --clang21 --cxx-test raft_consensus-itest --gtest-filter RaftConsensusITest.TestAddRemoveObserver -n 180 --stop-at-failure -- -p 6
 Ran the above locally with no failures.
-Before the fix, this test r
+Before the fix, this
 
-**File**: `src/yb/client/ql-transaction-test.cc` (modified, +6/-3)
+**File**: `src/yb/integration-tests/external_daemon.cc` (modified, +14/-1)
 ```diff
-@@ -2040,6 +2040,8 @@ TEST_F_EX(QLTransactionTest, TransactionsEarlyLoadedTest, QLTransactionTestSingl
+@@ -13,6 +13,8 @@
  
- TEST_F_EX(QLTransactionTest, YB_DEBUG_ONLY_TEST(WriteBatchDuringShutdown),
-           QLTransactionTestSingleTablet) {
-+  // Load balancer moves leaders to the restarted tserver, so the leader check can see none.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_load_balancing) = false;
-   tablet::TabletPeer* follower;
+ #include "yb/integration-tests/external_daemon.h"
+ 
++#include <sys/wait.h>
++
+ #include <chrono>
+ #include <memory>
+ #include <mutex>
+@@ -44,6 +46,7 @@
+ 
+ #include "yb/util/backoff_waiter.h"
+ #include "yb/util/env.h"
++#include "yb/util/errno.h"
+ #include "yb/util/format.h"
+ #include "yb/util/logging.h"
+ #include "yb/util/json_document.h"
+@@ -407,7 +410,17 @@ Status ExternalDaemon::Pause() {
+   VLOG(1) << "Pausing " << ProcessNameAndPidStr();
+   RETURN_NOT_OK(process_->Kill(SIGSTOP));
+   is_paused_ = true;
+-  return Status::OK();
++  // kill() returns before the group stop completes, so threads may keep running and e.g. ack
++  // Raft updates. WNOWAIT leaves the child's wait status for Subprocess.
++  return WaitFor(
++      [pid = process_->pid()]() -> Result<bool> {
++        siginfo_t info = {};
++        if (waitid(P_PID, pid, &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
++          return STATUS_FROM_ERRNO("waitid", errno);
++        }
++        return info.si_pid != 0;
++      },
++      10s * kTimeMultiplier, Format("$0 stops", ProcessNameAndPidStr()));
+ }
+ 
+ Status ExternalDaemon::Resume() {
+```
+
+**File**: `src/yb/thin_client/yb_thin_client-itest.cc` (modified, +3/-19)
+```diff
+@@ -3243,22 +3243,6 @@ TEST_F(PgThinClientExternalTlsTest, UpsertAndReadOverTls) {
+ class PgThinClientExternalFailoverTest : public PgThinClientExternalTest {
+  protected:
+   PgThinClientExternalFailoverTest() : PgThinClientExternalTest(/* encrypted= */ false) {}
+-
+-  // SIGSTOP lands asynchronously, so a tserver just paused may still answer the next RPC. Waits
+-  // until all its threads have stopped.
+-  static Status Freeze(ExternalDaemon* daemon) {
+-    RETURN_NOT_OK(daemon->Pause());
+-    return WaitFor(
+-        [daemon]() -> Result<bool> {
+-          siginfo_t info = {};
+-          // WNOWAIT leaves the stop unreaped.
+-          if (waitid(P_PID, daemon->pid(), &info, WSTOPPED | WNOHANG | WNOWAIT) != 0) {
+-            return STATUS_FROM_ERRNO("waitid", errno);
+-          }
+-          return info.si_pid != 0;
+-        },
+-        10s * kTimeMultiplier, "tserver stops");
+-  }
+ };
+ 
+ // A frozen tserver, like a partitioned pod, accepts connections but never answers, so every RPC to
+@@ -3285,7 +3269,7 @@ TEST_F(PgThinClientExternalFailoverTest, WritesMoveOffAFrozenTserver) {
+   }
+ 
+   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
+-  ASSERT_OK(Freeze(frozen_ts));
++  ASSERT_OK(frozen_ts->Pause());
+   const auto frozen_at = CoarseMonoClock::Now();
+ 
+   ASSERT_OK(UpsertKeysWithRetries(
+@@ -3329,7 +3313,7 @@ TEST_F(PgThinClientExternalFailoverTest, PagedScanAcrossAFrozenTserver) {
+   ASSERT_FALSE(first_page.paging_state.empty());
+ 
+   ScopedResumeExternalDaemon resume_frozen_ts(frozen_ts);
+-  ASSERT_OK(Freeze(frozen_ts));
++  ASSERT_OK(frozen_ts->Pause());
+ 
    {
-     auto peers = ASSERT_RESULT(ListTabletPeersForTableName(
-@@ -2064,12 +2066,13 @@ TEST_F_EX(QLTransactionTest, YB_DEBUG_ONLY_TEST(WriteBatchDuringShutdown),
-       start_shutdown_latch.CountDown();
-     }
-   });
-+  // Capture ids by value: other tservers hit this callback after the follower peer is freed.
-   sync_point->SetCallBack(
-       "RaftConsensus::UpdateReplica",
--      [follower, &write_batch_latch, &start_shutdown_latch, &apply_op_id](void* arg) {
-+      [follower_uuid, tablet_id, &write_batch_latch, &start_shutdown_latch,
-+       &apply_op_id](void* arg) {
-     auto* request = static_cast<consensus::LWConsensusRequestPB*>(arg);
--    if (request->dest_uuid() != follower->permanent_uuid() ||
--        request->tablet_id() != follower->tablet_id()) {
-+    if (request->dest_uuid() != follower_uuid || request->tablet_id() != tablet_id) {
-       return;
-     }
-     LOG(INFO) << "RaftConsensus::UpdateReplica: " << request->ShortDebugString();
+     auto out = ReadKeys(
+@@ -3380,7 +3364,7 @@ TEST_F(PgThinClientExternalFailoverTest, PageInFlightWhenItsTserverDies) {
+   // Frozen, the tserver holds the page unanswered until it is killed. The guard resumes it if the
+   // test fails first, so teardown can stop it.
+   ScopedResumeExternalDaemon resume_dying_ts(dying_ts);
+-  ASSERT_OK(Freeze(dying_ts));
++  ASSERT_OK(dying_ts->Pause());
+   auto in_flight = StartReadKeys(
+       client.get(), table.get(), kHashKey, v_id, kPageLimit, first_page.paging_state,
+       /* options= */ nullptr);
+```
+
+---
+
+### Incident Patch 3: `39435ea2` (2026-12-04)
+**Commit Message**: [#39204] YSQL: Run OnlineSchemaChangeTriggerFlushPlpgsqlLoop with the object lock fast path (#39205)
+
+## Summary
+
+The test expects a PL/pgSQL loop of INSERTs with a trigger to batch into
+a few flushes. The object lock fast path is off by default on macOS.
+Without it each trigger firing takes the target table's object lock by
+RPC, which flushes the write buffer, so the test saw one flush per
+iteration.
+
+The test now runs in a fixture that turns on
+`pg_client_use_shared_memory` and `enable_object_lock_fastpath`, so its
+full name is now
+`PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`.
+
+## Test plan
+
+Platform: macOS (arm64), release build.
+
+- `./yb_build.sh release --cxx-test pg_mini-test --gtest_filter
+PgMiniTestSingleNodeObjectLockFastpath.OnlineSchemaChangeTriggerFlushPlpgsqlLoop`:
+passes. The test under its old name failed without the fix.
+
+**File**: `src/yb/yql/pgwrapper/pg_mini-test.cc` (modified, +13/-1)
+```diff
+@@ -113,6 +113,7 @@ DECLARE_bool(TEST_tablet_pause_apply_write_ops);
+ DECLARE_bool(delete_intents_sst_files);
+ DECLARE_bool(enable_automatic_tablet_splitting);
+ DECLARE_bool(enable_colocated_table_tombstone_cache);
++DECLARE_bool(enable_object_lock_fastpath);
+ DECLARE_bool(enable_schema_packing_gc);
+ DECLARE_bool(enable_tracing);
+ DECLARE_bool(enable_wait_queues);
+@@ -6270,9 +6271,20 @@ TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushSecondaryIndexes) {
+   ASSERT_LE(three_idx, 30) << "secondary indexes add writes, not O(rows) flushes";
+ }
+ 
++// Without the lock fast path (off by default on macOS) each trigger firing takes the target's
++// object lock by RPC, which flushes the write buffer.
++class PgMiniTestSingleNodeObjectLockFastpath : public PgMiniTestSingleNode {
++ protected:
++  void SetUp() override {
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_pg_client_use_shared_memory) = true;
++    ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_lock_fastpath) = true;
++    PgMiniTestSingleNode::SetUp();
++  }
++};
++
+ // With yb_speculatively_execute_pl_statements on, a PL/pgSQL loop of INSERTs batches into one
+ // flush, and the trigger must not turn that back into a flush per iteration.
+-TEST_F(PgMiniTestSingleNode, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
++TEST_F(PgMiniTestSingleNodeObjectLockFastpath, OnlineSchemaChangeTriggerFlushPlpgsqlLoop) {
+   constexpr int kIters = 50;
+   auto conn = ASSERT_RESULT(Connect());
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40320** (2026-12-04): [pg19][#35218] YSQL: Restore pg_yb_profile_oid_index OID 8052 (@fizaaluthra)
-- **PR #40317** (2026-12-04): [pg19][#37893] test: restore default max test failure count to 200 (@fizaaluthra)
-- **PR #40298** (2026-12-04): [BACKPORT 2026.1][PLAT-24292] ui: Stop Edit Universe from turning off client-to-node TLS on K8s universes (#40129) (@Lingeshwar)
-- **PR #40296** (2026-12-04): [#37194] DocDB: Vector index: cosine index returns zero vectors ahead of closer rows (@arybochkin)
-- **PR #40287** (2026-12-04): [2026.1][PLAT-24267] YBA: Bundle Perf Advisor 1.6.0-b18 (@anmalysh-yb)
-- **PR #40268** (2026-12-04): [BACKPORT 2026.2][PLAT-24256] YBA: Reject a read replica whose version differs from the primary's (#39980) (@satvik279)
+- **PR #40401** (2026-12-05): [BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40400** (2026-12-05): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40399** (closed): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40390** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24318] YBA: Don't make an AZ added in Edit Placement a preferred leader zone (#40263) (@haikarthikssk)
+- **PR #40389** (2026-12-05): [BACKPORT 2026.2.0][PLAT-23745] YBA: Keep leader affinity and default region when editing placement in the UI (#39389) (@haikarthikssk)
+- **PR #40383** (2026-12-05): [BACKPORT 2026.2.0][PLAT-24268] YBA: YBA returns 500 "Error retrieving HA config" on all APIs when the database is slow (#40156) (@nkhogen)
 
 ---
 
@@ -2515,40 +2591,31 @@ Before the fix, this test r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespac
+## X. [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset
 
 **RULE**:
-When implementing operations in `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressTablespaces.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/utils/misc/pg_yb_utils.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `deba25c3`: [#33918] DocDB: Fix org.yb.pgsql.TestPgRegressTablespaces#testPgRegressTablespaces leader-only MVCC crash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `618da404`: [#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressTablespaces.java`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/utils/misc/pg_yb_utils.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    // Widen the race in which the load balancer adds replicas to an RF1 transaction status table
-    // of a dropped tablespace (its placement falls back to RF3 until the table is deleted):
-    // WAL sync latency delays the ADD_SERVER commit past the remote bootstrap snapshot, so the
-    // new replica gets a config without itself, and the sleep before opening it lets the leader
-    // assign hybrid times to later operations before the new replica starts.
-    builder.addMasterFlag("TEST_delay_delete_txn_table_with_missing_tablespace_ms", "10000");
-    builder.addCommonTServerFlag("TEST_sleep_before_open_remote_bootstrapped_tablet_ms", "1000");
-    builder.addCommonTServerFlag("log_inject_latency", "true");
-    builder.addCommonTServerFlag("log_inject_latency_ms_mean", "20");
-    builder.addCommonTServerFlag("log_inject_latency_ms_stddev", "0");
+	*extra = guc_malloc(LOG, sizeof(int));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	*extra = malloc(sizeof(int));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `deba25c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `618da404` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

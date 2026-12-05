@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T18:29:50.025Z",
-    "lastVerified": "2026-12-05T18:29:50.025Z",
+    "lastChecked": "2026-12-05T18:39:51.678Z",
+    "lastVerified": "2026-12-05T18:39:51.679Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T17:58:53.351Z",
+    "lastChecked": "2026-12-05T18:39:42.979Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T17:58:53.351Z"
+    "lastVerified": "2026-12-05T18:39:42.979Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1038,9 +1038,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-04T21:49:54.919Z",
+    "lastChecked": "2026-12-05T18:39:35.470Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-04T21:49:54.919Z"
+    "lastVerified": "2026-12-05T18:39:35.470Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -2155,12 +2155,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T12:41:04.824Z",
-    "lastVerified": "2026-12-05T12:41:04.824Z",
+    "lastChecked": "2026-12-05T18:39:38.032Z",
+    "lastVerified": "2026-12-05T18:39:38.032Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2169,7 +2169,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "057cb155"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4486,12 +4487,12 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T21:24:22.160Z",
-    "lastVerified": "2026-12-01T21:24:22.160Z",
+    "lastChecked": "2026-12-05T18:39:30.788Z",
+    "lastVerified": "2026-12-05T18:39:30.788Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
+    "contentHash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5995,14 +5996,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-04T19:41:17.091Z",
-    "lastVerified": "2026-12-04T19:41:17.091Z",
+    "lastChecked": "2026-12-05T18:39:46.827Z",
+    "lastVerified": "2026-12-05T18:39:46.827Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "5428af79abe36c7318f4bd3e487dda5cf1c825fcab8480fdb7467f024f11193f",
+    "contentHash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6700,9 +6701,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-04T10:01:16.519Z",
+    "lastChecked": "2026-12-05T18:39:28.145Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-04T10:01:16.519Z"
+    "lastVerified": "2026-12-05T18:39:28.145Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -10907,9 +10908,9 @@
   "blackjacx-wwdc": {
     "name": "WWDC",
     "officialUrl": "https://github.com/Blackjacx/WWDC",
-    "lastChecked": "2026-12-03T04:25:04.054Z",
+    "lastChecked": "2026-12-05T18:39:33.055Z",
     "revisionIdentifier": "4973be7a",
-    "lastVerified": "2026-12-03T04:25:04.054Z"
+    "lastVerified": "2026-12-05T18:39:33.055Z"
   },
   "nodejs-undici": {
     "name": "nodejs/undici",

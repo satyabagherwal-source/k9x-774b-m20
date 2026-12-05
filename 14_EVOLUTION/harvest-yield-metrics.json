@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:29:38.385Z",
-  "total_cycles_completed": 15577,
-  "total_learnings_persisted": 15577,
-  "total_rules_promoted": 13507,
+  "last_updated": "2026-12-05T18:39:48.207Z",
+  "total_cycles_completed": 15579,
+  "total_learnings_persisted": 15579,
+  "total_rules_promoted": 13508,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:02:37.056Z",
-      "repository": "sand-ai/MAGI-2-preview",
-      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T02:02:39.127Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:02:48.874Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1389,20 @@
       "repository": "Qwen/Qwen3.8-Flash-Next",
       "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:39:31.562Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:39:48.207Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
