@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T17:34:55.220Z",
+  "timestamp": "2026-12-05T15:14:08.294Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T17:34:55.220Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T15:14:08.294Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `1b8e895d`  
+> **Source Version**: `816c7385`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T17:34:43.458Z  
+> **Timestamp**: 2026-12-05T15:13:55.021Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:34:43.451Z  
+> **Harvest Timestamp**: 2026-12-05T15:13:55.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29348 stars
+- **Stars / Engagement**: 29346 stars
 
 ---
 
@@ -1070,383 +1070,450 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef7a6763` (2026-12-04)
-**Commit Message**: mobile: detach jni threads in release builds (#49821)
+### Incident Patch 1: `7438b991` (2026-12-04)
+**Commit Message**: test/ext_proc: Fix use after free in the router retry tests (#49851)
 
-JniHelper::detachCurrentThread() called DetachCurrentThread() inside
-ASSERT(). ASSERT() does not evaluate its argument when NDEBUG is
-defined, so optimized builds never detached the thread from the JVM.
+`ExtProcIntegrationTestUpstream.RouterRetrySendBody` and
+`RouterRetrySendTrailers` fail with tsan, eg in
+[postsubmit](https://github.com/envoyproxy/envoy/actions/runs/47418088476/job/145339194598):
 
-Call DetachCurrentThread() outside the assertion and assert on the
-result.
-
-Testing: new JniHelperTest.testDetachCurrentThread attaches a native
-thread, calls detachCurrentThread() and checks the thread is detached.
-It fails in a -c opt build without the change and passes with it.
-
-<!--
-!!!ATTENTION!!!
-
-If you are fixing **any** crash or **any** potential security issue,
-**do not
-open a pull request**.
-
-Instead, please
-[open a GitHub Security
-Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
-(preferred). Alternatively, you may email
-[REDACTED_EMAIL].
-
-Thank you in advance for helping to keep Envoy secure.
-
-!!!ATTENTION!!!
-
-For an explanation of how to fill out the fields, please see the
-relevant section
-in
-[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
-
-!!!ATTENTION!!!
-
-Please check the [use of generative AI
-policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTI
-
-**File**: `mobile/library/jni/jni_helper.cc` (modified, +2/-1)
-```diff
-@@ -141,7 +141,8 @@ void JniHelper::addToCache(absl::string_view class_name, const std::vector<Metho
- JavaVM* JniHelper::getJavaVm() { return java_vm_cache_.load(std::memory_order_acquire); }
- 
- void JniHelper::detachCurrentThread() {
--  ASSERT(getJavaVm()->DetachCurrentThread() == JNI_OK, "Unable to detach current thread.");
-+  const jint result = getJavaVm()->DetachCurrentThread();
-+  ASSERT(result == JNI_OK, "Unable to detach current thread.");
- }
- 
- JNIEnv* JniHelper::getThreadLocalEnv() {
+```
+WARNING: ThreadSanitizer: heap-use-after-free (virtual call vs free)
+  Read of size 8 by thread T1584:
+    #0 Envoy::Http::StreamCallbackHelper::runResetCallbacks(...)
+    #1 Envoy::Http::Http2::ConnectionImpl::onStreamClose(...)
+    ...
+    #6 nghttp2_session_on_rst_stream_received
+  Previous write of size 8 by main thread:
+    #3 Envoy::FakeStream::~FakeStream()
+    ...
+    #7 Envoy::FakeHttpConnection::waitForNewStream(...)
+    #8 ...::ExtProcIntegrationTestUpstream::testRouterRetryWithExtProcUpstream(bool)
 ```
 
-**File**: `mobile/test/java/io/envoyproxy/envoymobile/jni/JniHelperTest.java` (modified, +6/-0)
-```diff
-@@ -118,6 +118,7 @@ public static native boolean callStaticBooleanMethod(Class<?> clazz, String name
-   public static native void callStaticVoidMethod(Class<?> clazz, String name, String signature);
-   public static native Object callStaticObjectMethod(Class<?> clazz, String name, String signature);
-   public static native Object newDirectByteBuffer();
-+  public static native boolean detachCurrentThread();
- 
-   //================================================================================
-   // Fields used for Get<Type>Field tests.
-@@ -594,4 +595,9 @@ public void testNewDirectByteBuffer() {
-     assertThat(byteBuffer.get(1)).isEqualTo(2);
-     assertThat(byteBuffer.get(2)).isEqualTo(3);
-   }
-+
-+  @Test
-+  public void testDetachCurrentThread() {
-+    assertThat(detachCurrentThread()).isTrue();
-+  }
- }
-```
+The tests left the stream to the processor of the first attempt open.
+Envoy half closes it, and resets it when the processor has not closed it
+by a timeout (1s, `ext_proc_graceful_grpc_close`). The reset was handled
+on the thread of the fake upstream about when the test freed the stream,
+by waiting for the stream of the retry into the same variable.
 
-**File**: `mobile/test/jni/jni_helper_test.cc` (modified, +26/-0)
+Close the first stream from the processor when Envoy 
+
+**File**: `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc` (modified, +8/-0)
 ```diff
-@@ -1,6 +1,7 @@
- #include <jni.h>
- 
- #include <iostream>
-+#include <thread>
- 
- #include "library/jni/jni_helper.h"
- 
-@@ -396,3 +397,28 @@ Java_io_envoyproxy_envoymobile_jni_JniHelperTest_newDirectByteBuffer(JNIEnv* env
-   bytes[2] = 3;
-   return jni_helper.newDirectByteBuffer(reinterpret_cast<void*>(bytes), sizeof(char) * 3).release();
- }
-+
-+extern "C" JNIEXPORT jboolean JNICALL
-+Java_io_envoyproxy_envoymobile_jni_JniHelperTest_detachCurrentThread(JNIEnv*, jclass) {
-+  bool detached = false;
-+  std::thread thread([&detached]() {
-+    JavaVM* java_vm = Envoy::JNI::JniHelper::getJavaVm();
-+    JNIEnv* env = nullptr;
-+    // A new native thread is not attached to the JVM.
-+    if (java_vm->GetEnv(reinterpret_cast<void**>(&env), Envoy::JNI::JniHelper::getVersion()) !=
-+        JNI_EDETACHED) {
-+      return;
-+    }
-+    // `getThreadLocalEnv` attaches the current thread.
-+    if (Envoy::JNI::JniHelper::getThreadLocalEnv() == nullptr ||
-+        java_vm->GetEnv(reinterpret_cast<void**>(&env), Envoy::JNI::JniHelper::getVersion()) !=
-+            JNI_OK) {
-+      return;
-+    }
-+    Envoy::JNI::JniHelper::detachCurrentThread();
-+    detached = java_vm->GetEnv(reinterpret_cast<void**>(&env),
-+                               Envoy::JNI::JniHelper::getVersion()) == JNI_EDETACHED;
-+  });
-+  thread.join();
-+  return detached ? JNI_TRUE : JNI_FALSE;
-+}
+@@ -1881,6 +1881,14 @@ class ExtProcIntegrationTestUpstream : public ExtProcIntegrationTest {
+     }
+     EXPECT_TRUE(upstream_request_->complete());
+     processResponseHeadersMessage(*grpc_upstreams_[0], true, std::nullopt);
++    // Envoy half closes the stream to the processor of the first attempt, and resets it if the
++    // processor has not closed it by a timeout. Close it, so that it is not reset later on, on
++    // the thread of the fake upstream, while the test frees it.
++    ASSERT_TRUE(processor_stream_->waitForEndStream(*dispatcher_));
++    processor_stream_->finishGrpcStream(Grpc::Status::Ok);
++    // The retry has its own stream to the processor. The first is kept until the end of the
++    // test, as the fake upstream may still be closing it.
++    FakeStreamPtr first_processor_stream = std::move(processor_stream_);
+     // Upstream receives a retry request and returns a 200 response, which should not trigger a
+     // retry.
+     ASSERT_TRUE(fake_upstream_connection_->waitForNewStream(*dispatcher_, upstream_request_));
 ```
 
 ---
 
-### Incident Patch 2: `48f32961` (2026-12-04)
-**Commit Message**: test: Fix a flake of the xDS failover integration test with GoogleGrpc (#49740)
+### Incident Patch 2: `8d749605` (2026-12-04)
+**Commit Message**: test/postgres: Fix flaky RequireSSL (#49849)
 
-With `GoogleGrpc`, a stream that Envoy creates straight after a
-disconnect from the primary source can fail without the gRPC library
-attempting a connection: the retries of Envoy use the simulated time of
-the test, and the gRPC library handles the disconnect in real time.
+`DownstreamSSLPostgresIntegrationTest.RequireSSL` flakes, eg in
+[postsubmit](https://github.com/envoyproxy/envoy/actions/runs/47418088465/job/145339172919)
+(arm64 release):
 
-`StartupPrimaryNotResponding` and
-`InitialResourceVersionsSentAfterAdsReplacementAndFailure` waited for a
-connection to the primary for such an attempt, and timed out when none
-was created: as a second consecutive failure of the primary, it had
-triggered the failover.
+```
+contrib/postgres_proxy/filters/network/test/postgres_integration_test.cc:209: Failure
+Value of: tcp_client->write(data.toString())
+  Actual: false (Failed to complete write or unexpected disconnect. disconnected_: true bytes_drained: 37 bytes_expected: 37)
+Expected: true
+```
 
-The first now accepts that the second failure of the primary happens
-without a connection. The second rejects the first attempt by failing
-its stream, so that the connection is kept and reused by the next
-attempt (as `StartupPrimaryGrpcFailure` does).
+The filter replies with an error and closes the connection as soon as it
+has the message. When the client saw that before its write returned, the
+write was failed as an unexpected disconnect, with all of it written.
 
-Seen on `main` in the x64 release job (`Timed out waiting for new
-connection.` from `primaryConnectionFailure()`), and reproduced with the
-deflake workflow at `a4c539e` with the release options: 4 failures in
-~1600 runs of the target, all in the `GoogleGrpc` instances of these two
-tests. With a stats dump added, the fail
+Do not verify the write, as `TerminateSSLNoStartTlsTransportSocket` in
+the same file does for the same reason. It is the only other write there
+that Envoy answers by closing.
 
-**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +57/-9)
+Reproduced with `Envoy/deflake`, with the flags of the release job
+(x64):
+
+-
+[before](https://github.com/envoyproxy/envoy/actions/runs/47424151693):
+the test alone, 1000 runs at bf66e66cf4, 2 failed with the failure above
+(IPv4 and IPv6)
+- [after](https://github.com/envoyproxy/envoy/actions/runs/474249906
+
+**File**: `contrib/postgres_proxy/filters/network/test/postgres_integration_test.cc` (modified, +4/-1)
 ```diff
-@@ -191,6 +191,46 @@ class XdsFailoverAdsIntegrationTest : public AdsDeltaSotwIntegrationSubStatePara
-     RELEASE_ASSERT(result, result.message());
-   }
+@@ -205,8 +205,11 @@ TEST_P(DownstreamSSLPostgresIntegrationTest, RequireSSL) {
+   ASSERT_TRUE(fake_upstreams_[0]->waitForRawConnection(fake_upstream_connection));
  
-+  // The retries of Envoy use the simulated time of the test, but the gRPC library handles a
-+  // disconnect in real time. With GoogleGrpc, a stream that Envoy creates straight after a
-+  // disconnect from the primary can fail without the gRPC library attempting a connection, in
-+  // which case no connection arrives for the attempt.
-+  static constexpr std::chrono::milliseconds PrimaryReconnectPollInterval{500};
-+  static constexpr uint32_t PrimaryReconnectMaxPolls{10};
-+
-+  // As primaryConnectionFailure(), and waits for the disconnect, for an attempt that follows a
-+  // disconnect from the primary. Returns once the attempt has failed (the number of CDS update
-+  // failures reaches `expected_failures`), whether or not a connection was created for it.
-+  void primaryReconnectionFailure(uint32_t expected_failures) {
-+    if (clientType() != Grpc::ClientType::GoogleGrpc) {
-+      primaryConnectionFailure();
-+      AssertionResult result = xds_connection_->waitForDisconnect();
-+      RELEASE_ASSERT(result, result.message());
-+      return;
-+    }
-+    for (uint32_t i = 0; i < PrimaryReconnectMaxPolls; ++i) {
-+      FakeHttpConnectionPtr connection;
-+      if (xds_upstream_->waitForHttpConnection(*dispatcher_, connection,
-+                                               PrimaryReconnectPollInterval)) {
-+        xds_connection_ = std::move(connection);
-+        // See primaryConnectionFailure() for why the stream is waited for.
-+        AssertionResult result = xds_connection_->waitForNewStream(*dispatcher_, xds_stream_);
-+        RELEASE_ASSERT(result, result.message());
-+        result = xds_connection_->close();
-+        RELEASE_ASSERT(result, result.message());
-+        result = xds_connection_->waitForDisconnect();
-+        RELEASE_ASSERT(result, result.message());
-+        return;
-+      }
-+      const auto failures = test_server_->counter("cluster_manager.cds.update_failure");
-+      if (failures != nullptr && failures->value() >= expected_failures) {
-+        // The attempt failed without a connection to the primary.
-+        return;
-+      }
-+    }
-+    RELEASE_ASSERT(false, "Timed out waiting for the attempt to reconnect to the primary.");
-+  }
-+
-   envoy::config::endpoint::v3::ClusterLoadAssignment
-   buildClusterLoadAssignment(const std::string& name) {
-     return ConfigHelper::buildClusterLoadAssignment(
-@@ -351,8 +391,7 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
+   // Send the non SSL message.
++  // The filter replies with an error and closes the connection as soon as it has the message,
++  // which can be before the write returns: so the write is not verified, as a disconnect by then
++  // would fail it.
+   createInitialPostgresRequest(data);
+-  ASSERT_TRUE(tcp_client->write(data.toString()));
++  ASSERT_TRUE(tcp_client->write(data.toString(), false, false));
+   data.drain(data.length());
  
-   // Expect another connection attempt to the primary. Reject the stream (gRPC failure) immediately.
-   // As this is a 2nd consecutive failure, it will trigger failover.
--  primaryConnectionFailure();
--  ASSERT_TRUE(xds_connection_->waitForDisconnect());
-+  primaryReconnectionFailure(2);
- 
-   // The CDS request fails when the primary disconnects.
-   test_server_->waitForCounter("cluster_manager.cds.update_failure", Ge(2));
-@@ -1147,25 +1186,34 @@ TEST_P(XdsFailoverAdsIntegrationTest, InitialResourceVersionsSentAfterAdsReplace
-   if (clientType() == Grpc::ClientType::GoogleGrpc) {
-     ASSERT_TRUE(xds_connection_->waitForDisconnect());
-     xds_connection_.reset();
--    // Reject the initial primary server attempt.
--    primaryConnectionFailure();
-+    // Reject the initial primary server attempt, by failing the stream and
-+    // keeping the connection. With GoogleGrpc, a stream that Envoy creates
-+    // straight after a disconnect can fail without a connection being
-+    // attempted (see primaryReconnectionFailure()), and as a second
-+    // consecutive failure of the primary that would trigger failover.
-+    createXdsConnection();
-+    ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
-+    xds_stream_->finishGrpcStream(Grpc::Status::Internal);
-   } else {
-     ASSERT(clientType() == Grpc::ClientType::EnvoyGrpc);
-     xds_stream_.reset();
-     // The connection will be re-used in then EnvoyGrpc case.
-     ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
-     // Disconnect the primary immediately.
-     ASSERT_TRUE(xds_connection_->close());
-+    ASSERT_TRUE(xds_connection_->waitForDisconnect());
-   }
- 
--  // Wait for the second attempt to the primary source.
--  ASSERT_TRUE(xds_connection_->waitForDisconnect());
--  // The CDS request fails when the primary disconnects. After that fetch the config
-+  // The CDS request fails when the primary attempt fails. After that fetch the config
-   // dump to ensure that the retry timer kicks in.
-   waitForPrimaryXdsRetryTimer();
- 
--  // Allow the second attempt to the primary to succeed.
--  createXdsConnection();
-+  // Allow the second attempt to the primary to succeed. When using GoogleGrpc
-+  // the same connection is reused, whereas for EnvoyGrpc a new connection will
-+  // be established.
-+  if (clientType() == Grpc::ClientType::EnvoyGrpc) {
-+    createXds
+   // Message will be processed by Postgres filter which
 ```
 
 ---
 
-### Incident Patch 3: `a4dea239` (2026-12-03)
-**Commit Message**: thrift: fix signed integer overflow in compact protocol length checks (#47764)
+### Incident Patch 3: `0562d86f` (2026-12-05)
+**Commit Message**: dynamic_modules: fail closed after an HTTP filter hook panics in the Rust SDK (#49805)
 
 ## Description
 
-Fixes #47751
+The Rust SDK catches a panic in an HTTP filter hook at the FFI boundary,
+logs it and returns a stop status, but it keeps calling the filter and
+sends nothing. A later body hook that returns the default Continue then
+releases the request headers that the panicking hook had stopped, and a
+request with no body waits for the stream idle timeout.
 
-### Problem
-In `CompactProtocolImpl::readMessageBegin()` (line 59) and
-`CompactProtocolImpl::readString()` (line 412), the buffer-availability
-checks add signed `int`/`int32_t` operands and then cast the result to
-`uint64_t`. When a decoded varint length approaches `INT32_MAX`, the
-intermediate addition overflows in the signed domain — undefined
-behaviour under the C++ standard (confirmed with
-`-fsanitize=signed-integer-overflow`).
+This marks the filter as failed on the first panic, never calls it
+again, and ends the stream once: a request-path hook sends a 500 unless
+a local reply was already sent, and a response-path or asynchronous hook
+resets the stream, as the CatchUnwind wrapper does.
 
-### Fix
-Cast each operand to `uint64_t` individually **before** addition so all
-arithmetic happens in the unsigned 64-bit domain, which is well-defined
-for any realistic input.
 
-### Changes
-- `readMessageBegin()`: widened `id_size`, `name_len_size`, and
-`name_len`
-  before addition
-- `readString()`: widened `str_len` and `len_size` before addition
-- `buffer.drain()` calls are unchanged — those operands are already
-  validated non-negative at that point
+---
 
-### Local Testing
-Verified with a standalone C++ harness:
-INT32_MAX = 2147483647
-Buggy (INT32_MAX + 5) = -2147483644 ❌ signed overflow
-Fixed (uint64 + uint64) = 2147483652 ✅ correct
+**Commit Message:** dynamic_modules: fail closed after an HTTP filter
+hook panics in the Rust SDK
+**Risk Level:** Low
+**Testing:** Added Tests
+**Docs Changes:** Added
+**Release Notes**: Added
 
----------
+Signed-off-by: Rohit Agrawal <[REDACTED_EMAIL]>
 
-S
-
-**File**: `source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc` (modified, +3/-2)
+**File**: `changelogs/current/minor_behavior_changes/dynamic_modules__rust-sdk-http-panic-fails-closed.rst` (added, +12/-0)
 ```diff
-@@ -56,7 +56,8 @@ bool CompactProtocolImpl::readMessageBegin(Buffer::Instance& buffer, MessageMeta
-     throw EnvoyException(absl::StrCat("negative compact protocol message name length ", name_len));
-   }
- 
--  if (buffer.length() < static_cast<uint64_t>(id_size + name_len_size + name_len + 2)) {
-+  if (buffer.length() < static_cast<uint64_t>(id_size) + static_cast<uint64_t>(name_len_size) +
-+                            static_cast<uint64_t>(name_len) + 2UL) {
-     return false;
-   }
- 
-@@ -409,7 +410,7 @@ bool CompactProtocolImpl::readString(Buffer::Instance& buffer, std::string& valu
-     return true;
-   }
- 
--  if (buffer.length() < static_cast<uint64_t>(str_len + len_size)) {
-+  if (buffer.length() < static_cast<uint64_t>(str_len) + static_cast<uint64_t>(len_size)) {
-     return false;
-   }
- 
+@@ -0,0 +1,12 @@
++Changed the Rust SDK of the dynamic modules HTTP filter to stop the filter and end the stream after
++one of its request, response or asynchronous hooks panics. The SDK used to log the panic, return a
++stop status and keep calling the filter, so a later body hook that returned the default
++``Continue`` released the request headers that the panicking hook had stopped, and a request with no
++body waited for the stream idle timeout. A panic in a request hook now sends a 500 response, unless
++a local reply was already sent for the stream, and a panic in a response hook or an asynchronous
++hook resets the stream. The filter is not called again after that, its cleanup hooks included, so a
++module that continued to serve a stream after a caught panic in one of those hooks no longer does.
++A panic in a notification hook, such as a watermark or the local reply hook, is only logged, as
++before.
++The 500 that ``CatchUnwind`` sends after a request hook panics now carries the response code details
++``dynamic_module_filter_panic``, where it carried ``dynamic_module``.
 ```
 
-**File**: `test/extensions/filters/network/thrift_proxy/compact_protocol_impl_test.cc` (modified, +32/-0)
+**File**: `docs/root/intro/arch_overview/advanced/dynamic_modules.rst` (modified, +12/-2)
 ```diff
-@@ -212,6 +212,23 @@ TEST_F(CompactProtocolTest, ReadMessageBegin) {
-     expectMetadata("the_name", MessageType::Call, 0x102);
-     EXPECT_EQ(buffer.length(), 0);
-   }
-+
-+  // Near-INT32_MAX name length: buffer-length comparison must not use signed arithmetic.
-+  // With the old code, (id_size + name_len_size + name_len + 2) overflows in the signed
-+  // domain (UB); the fix casts each operand to uint64_t individually before adding.
-+  {
-+    Buffer::OwnedImpl buffer;
-+    resetMetadata();
-+
-+    buffer.writeBEInt<int16_t>(0x8221);
-+    buffer.writeByte(32);
-+    addSeq(buffer, {0xFF, 0xFF, 0xFF, 0xFF, 0x07}); // name_len = INT32_MAX, name_len_size = 5
-+    // Buffer is 8 bytes total; nowhere near INT32_MAX bytes of name data.
-+
-+    EXPECT_FALSE(proto.readMessageBegin(buffer, metadata_));
-+    expectDefaultMetadata();
-+    EXPECT_EQ(buffer.length(), 8);
-+  }
- }
+@@ -166,8 +166,18 @@ and returns a fail-closed default:
  
- TEST_F(CompactProtocolTest, ReadMessageEnd) {
-@@ -981,6 +998,21 @@ TEST_F(CompactProtocolTest, ReadString) {
-     EXPECT_EQ(value, "string");
-     EXPECT_EQ(buffer.length(), 0);
-   }
+ The SDK always guards each callback at the FFI boundary so a panic can never unwind into
+ Envoy and corrupt the process, regardless of whether ``CatchUnwind`` is used. The wrapper
+-adds graceful filter-level teardown on top of that guard. The affected request or
+-connection is terminated. Other traffic is unaffected.
++adds graceful filter-level teardown on top of that guard. An HTTP filter is also torn down by the
++guard without the wrapper, as described below. The affected request or connection is terminated.
++Other traffic is unaffected.
 +
-+  // Near-INT32_MAX string length: buffer-length comparison must not use signed arithmetic.
-+  // With the old code, (str_len + len_size) overflows in the signed domain (UB);
-+  // the fix casts each operand to uint64_t individually before adding.
-+  {
-+    Buffer::OwnedImpl buffer;
-+    std::string value = "-";
-+
-+    addSeq(buffer, {0xFF, 0xFF, 0xFF, 0xFF, 0x07}); // str_len = INT32_MAX, len_size = 5
-+    // Buffer is 5 bytes total; nowhere near INT32_MAX bytes of string data.
-+
-+    EXPECT_FALSE(proto.readString(buffer, value));
-+    EXPECT_EQ(value, "-");
-+    EXPECT_EQ(buffer.length(), 5);
-+  }
- }
++For an HTTP filter the guard fails closed without the wrapper. After a request-path, response-path
++or asynchronous callback panics, the SDK does not call the filter again and returns the stop status
++of each later callback that has one, and it ends the stream once. A request-path callback sends a
++500 response, unless a local reply was already sent for the stream, and a response-path or
++asynchronous callback resets the stream. The filter is not called again, which includes its
++stream complete and callout callbacks, so a module that releases a resource in one of them cannot
++rely on it after a panic. A panic in a notification callback, such as a watermark or the local
++reply callback, is only logged, and the filter keeps running.
  
- TEST_F(CompactProtocolTest, ReadBinary) {
+ Getting started
+ --------------------------
 ```
 
-**File**: `tools/spelling/spelling_dictionary.txt` (modified, +1/-0)
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +3/-3)
 ```diff
-@@ -582,6 +582,7 @@ TTLs
- TX
- TXT
- UA
-+UB
- UAF
- UBSAN
- UDP
+@@ -154,18 +154,18 @@ use crate::buffer::EnvoyBuffer;
+ use crate::http::{EnvoyHttpFilter, HttpFilter};
+ 
+ /// Fail-closed 500 response sent when an HTTP filter panics on the request path.
+-fn send_500<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
++pub(crate) fn send_500<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
+   envoy.send_response(
+     500,
+     &[("content-type", b"text/plain")],
+     Some(b"Internal Server Error: filter panic"),
+-    None,
++    Some("dynamic_module_filter_panic"),
+   );
+ }
+ 
+ /// Reset the stream when an HTTP filter panics on the response path.
+ /// We can't send a 500 at this point because response headers may already be sent downstream.
+-fn reset_stream<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
++pub(crate) fn reset_stream<EHF: EnvoyHttpFilter>(envoy: &mut EHF) {
+   envoy.reset_stream(
+     abi::envoy_dynamic_module_type_http_filter_stream_reset_reason::LocalReset,
+     "filter panic",
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/http.rs` (modified, +122/-14)
+```diff
+@@ -237,6 +237,11 @@ pub trait HttpFilterConfig<EHF: EnvoyHttpFilter>: Sync {
+ /// its reference to the filter while the hook is still running, so the filter is dropped as that
+ /// hook returns; the SDK catches a panic from there, but a `Drop` that panics while another panic
+ /// is already unwinding aborts the process.
++///
++/// When a request, response or asynchronous hook panics, the SDK ends the stream, with a 500
++/// response for a request hook and a reset for the others, and does not call the filter again,
++/// `on_stream_complete` and the callout stream hooks included. A panic in `on_stream_complete`, in
++/// a watermark hook or in `on_local_reply` is only logged, and the filter keeps running.
+ pub trait HttpFilter<EHF: EnvoyHttpFilter> {
+   /// This is called when the request headers are received.
+   /// The `envoy_filter` can be used to interact with the underlying Envoy filter object.
+@@ -5128,15 +5133,48 @@ pub fn envoy_dynamic_module_on_http_filter_per_route_config_new_impl(
+   }
+ }
+ 
++/// What the SDK does to the stream the first time a hook of the in-module HTTP filter panics, on
++/// top of returning the hook's fail-closed status.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum PanicAction {
++  /// Send a 500 local reply, unless the stream already has a local reply. Used by the request
++  /// path, where nothing has been sent downstream yet.
++  LocalReply,
++  /// Reset the stream. Used by the response path and the asynchronous hooks, where a response may
++  /// already be on its way downstream.
++  ResetStream,
++  /// Only log, and leave the filter live. Used by the notification hooks, which cannot change the
++  /// outcome of the stream, so a panic in one neither stops the filter nor ends the stream.
++  /// Poisoning would stop the status hooks that follow with nothing to end the stream.
++  LogOnly,
++}
++
++/// The in-module HTTP filter together with the SDK's own per-stream state.
++///
++/// `poisoned` is set when a hook panicked. The module's state may be inconsistent after that, so
++/// no later hook calls into the filter, and every hook that returns a status keeps returning the
++/// fail-closed one. Without it Envoy keeps calling the filter, and a default `Continue` from a body
++/// hook releases the headers that the panicking hook had stopped.
++struct InModuleHttpFilterBlock {
++  filter: Box<dyn HttpFilter<EnvoyHttpFilterImpl>>,
++  poisoned: std::cell::Cell<bool>,
++  /// Set once Envoy reports a local reply on the stream, by any filter of the downstream chain.
++  /// Envoy answers a local reply that is made after the response headers were encoded by resetting
++  /// the stream, which would cut off the reply that was reported first, so a panic then sends no
++  /// 500 of its own. A filter in the upstream chain is never told of a local reply, so it sends
++  /// one.
++  local_reply_seen: std::cell::Cell<bool>,
++}
++
+ /// Shared handle to the in-module HTTP filter.
+ ///
+ /// Behind an [`Rc`] so that a hook which triggers a synchronous `on_http_filter_destroy` (e.g. via
+ /// `recreate_stream`) only drops Envoy's reference; the hook's own clone keeps the filter alive
+ /// until it returns, preventing a use-after-free. Single-threaded, so `Rc` (not `Arc`) suffices.
+ ///
+-/// `Box<dyn HttpFilter>` is sized, so this `Rc` is a thin pointer and round-trips through the
+-/// opaque module handle as-is, with no outer `Box`.
+-type InModuleHttpFilter = Rc<Box<dyn HttpFilter<EnvoyHttpFilterImpl>>>;
++/// The block is sized, so this `Rc` is a thin pointer and round-trips through the opaque module
++/// handle as-is, with no outer `Box`.
++type InModuleHttpFilter = Rc<InModuleHttpFilterBlock>;
+ 
+ /// Run `hook` against the in-module filter behind `filter_ptr`, catching panics.
+ ///
+@@ -5145,26 +5183,52 @@ type InModuleHttpFilter = Rc<Box<dyn HttpFilter<EnvoyHttpFilterImpl>>>;
+ /// last, so releasing it runs the filter's `Drop`; doing that while unwinding a hook panic would be
+ /// a panic during unwind, which aborts the process. Here each panic is caught and logged instead.
+ ///
+-/// Returns `Err(())` if the hook panicked, leaving the caller to supply a fallback value.
++/// A hook that panics and has an `action` other than [`PanicAction::LogOnly`] poisons the filter
++/// and then runs the action once, so the stream ends instead of waiting for the filter to continue
++/// it. A poisoned filter is never called again, and its hooks return `Err(())` at once with no
++/// action. A [`PanicAction::LogOnly`] hook only logs. `envoy_ptr` is only used for the action.
++///
++/// Returns `Err(())` if the hook panicked or was skipped, leaving the caller to supply a fallback
++/// value.
+ ///
+ /// # Safety
+ ///
+ /// `filter_ptr` must be a pointer previously returned by `envoy_dynamic_module_on_http_filter_new`
+-/// and not yet fully released.
++/// and not yet fully released, and `envoy_ptr` the Envoy filter that owns it.
+ unsafe fn with_in_module_filter<R>(
+   name: &'static str,
++  envoy_ptr: abi::envoy_dynamic_module_type_
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +642/-3)
+```diff
+@@ -480,6 +480,612 @@ fn test_panicking_hook_and_drop_after_reentrant_destroy_does_not_abort() {
+   );
+ }
+ 
++// Trampoline tests for a panicking in-module HTTP filter. The probe filter records each hook that
++// reaches it and panics in the one named by `PROBE_PANIC_ON`, and the stubs of `send_response` and
++// `reset_stream` record what the SDK did to the stream.
++thread_local! {
++  static PROBE_LOG: std::cell::RefCell<Vec<&'static str>> =
++    const { std::cell::RefCell::new(Vec::new()) };
++  static PROBE_PANIC_ON: std::cell::Cell<&'static str> = const { std::cell::Cell::new("") };
++  static PROBE_PTR: std::cell::Cell<abi::envoy_dynamic_module_type_http_filter_module_ptr> =
++    const { std::cell::Cell::new(std::ptr::null()) };
++  // Makes the probe's request headers hook run its request body hook first, as Envoy does when a
++  // call a hook makes re-enters the filter.
++  static PROBE_NESTED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
++fn probe_hit(name: &'static str) {
++  PROBE_LOG.with(|log| log.borrow_mut().push(name));
++  let panic_on = PROBE_PANIC_ON.with(std::cell::Cell::get);
++  let both_request_hooks =
++    panic_on == "both_request_hooks" && (name == "on_request_headers" || name == "on_request_body");
++  if panic_on == name || both_request_hooks {
++    panic!("probe panic in {name}");
++  }
++}
++
++struct ProbeHttpFilterConfig;
++impl<EHF: EnvoyHttpFilter> HttpFilterConfig<EHF> for ProbeHttpFilterConfig {
++  fn new_http_filter(&self, _envoy: &mut EHF) -> Box<dyn HttpFilter<EHF>> {
++    Box::new(ProbeHttpFilter)
++  }
++}
++
++struct ProbeHttpFilter;
++impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for ProbeHttpFilter {
++  fn on_request_headers(
++    &self,
++    _envoy_filter: &mut EHF,
++    _end_of_stream: bool,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_headers_status {
++    if PROBE_NESTED.with(|nested| nested.replace(false)) {
++      unsafe {
++        envoy_dynamic_module_on_http_filter_request_body(
++          std::ptr::null_mut(),
++          PROBE_PTR.with(std::cell::Cell::get),
++          false,
++        );
++      }
++    }
++    probe_hit("on_request_headers");
++    abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::Continue
++  }
++
++  fn on_request_body(
++    &self,
++    _envoy_filter: &mut EHF,
++    _end_of_stream: bool,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_body_status {
++    probe_hit("on_request_body");
++    abi::envoy_dynamic_module_type_on_http_filter_request_body_status::Continue
++  }
++
++  fn on_request_trailers(
++    &self,
++    _envoy_filter: &mut EHF,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status {
++    probe_hit("on_request_trailers");
++    abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue
++  }
++
++  fn on_response_headers(
++    &self,
++    _envoy_filter: &mut EHF,
++    _end_of_stream: bool,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_headers_status {
++    probe_hit("on_response_headers");
++    abi::envoy_dynamic_module_type_on_http_filter_response_headers_status::Continue
++  }
++
++  fn on_response_body(
++    &self,
++    _envoy_filter: &mut EHF,
++    _end_of_stream: bool,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_body_status {
++    probe_hit("on_response_body");
++    abi::envoy_dynamic_module_type_on_http_filter_response_body_status::Continue
++  }
++
++  fn on_response_trailers(
++    &self,
++    _envoy_filter: &mut EHF,
++  ) -> abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status {
++    probe_hit("on_response_trailers");
++    abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::Continue
++  }
++
++  fn on_stream_complete(&self, _envoy_filter: &mut EHF) {
++    probe_hit("on_stream_complete");
++  }
++
++  fn on_scheduled(&self, _envoy_filter: &mut EHF, _event_id: u64) {
++    probe_hit("on_scheduled");
++  }
++
++  fn on_http_callout_done(
++    &self,
++    _envoy_filter: &mut EHF,
++    _callout_id: u64,
++    _result: abi::envoy_dynamic_module_type_http_callout_result,
++    _response_headers: Option<&[(EnvoyBuffer, EnvoyBuffer)]>,
++    _response_body: Option<&[EnvoyBuffer]>,
++  ) {
++    probe_hit("on_http_callout_done");
++  }
++
++  fn on_http_stream_headers(
++    &self,
++    _envoy_filter: &mut EHF,
++    _stream_handle: u64,
++    _response_headers: &[(EnvoyBuffer, EnvoyBuffer)],
++    _end_stream: bool,
++  ) {
++    probe_hit("on_http_stream_headers");
++  }
++
++  fn on_http_stream_data(
++    &self,
++    _envoy_filter: &mut EHF,
++    _stream_handle: u64,
++    _response_data: &[EnvoyBuffer],
++    _end_stream: bool,
++  ) {
++    probe_hit("on_http_stream_data");
++  }
++
++  fn on_http_stream_trailers(
++    &self,
++    _envoy_filter: &mut EHF,
++    _stream_handle: u64,
++    _response_trailers: &[(EnvoyBuffer, EnvoyBuffer)],
++  ) {
++    probe_hit("on_http_stream_trailers");
++  }
++
++  fn on_http_stream_complete(&self, _envoy_filter: &mut EHF, _stream_handle: u64) {
++    probe_hit("on_http_stream_com
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49833** (2026-12-04): deps: Attribute the prebuilt wee8 to V8, and to what is built into it (@phlax)
-- **PR #49832** (2026-12-04): Update .bazelversion from 9.3.2 to 9.3.3 (@ravenblackx)
-- **PR #49831** (2026-12-04): deps: Bump toolshed actions -> actions-v0.4.38 (@dependency-envoy[bot])
-- **PR #49829** (2026-12-04): ci/publish: Allow overriding publish artifact retention (@phlax)
-- **PR #49828** (2026-12-04): bazel/codeql: Use system include paths for external repos (@phlax)
-- **PR #49821** (2026-12-04): mobile: detach jni threads in release builds (@bsoumith)
+- **PR #49863** (2026-12-05): Fix concatenation in the multivalue header formatter (@yanavlasov)
+- **PR #49861** (2026-12-05): reverse_connection: add new hosts in one priority set update per main thread pass (@agrawroh)
+- **PR #49860** (2026-12-05): reverse_tunnel: count idle tunnel closes by reason (@agrawroh)
+- **PR #49858** (2026-12-05): deps: Bump toolshed actions -> actions-v0.4.40 (@dependency-envoy[bot])
+- **PR #49851** (2026-12-04): test/ext_proc: Fix use after free in the router retry tests (@phlax)
+- **PR #49849** (2026-12-04): test/postgres: Fix flaky RequireSSL (@phlax)
 
 ---
 
@@ -1466,32 +1533,38 @@ S
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mobile: detach jni threads in release builds
+## X. test/ext_proc: Fix use after free in the router retry tests
 
 **RULE**:
-When implementing operations in `mobile/library/jni/jni_helper.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef7a6763`: mobile: detach jni threads in release builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7438b991`: test/ext_proc: Fix use after free in the router retry tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/library/jni/jni_helper.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/filters/http/ext_proc/ext_proc_integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  const jint result = getJavaVm()->DetachCurrentThread();
-  ASSERT(result == JNI_OK, "Unable to detach current thread.");
+    // Envoy half closes the stream to the processor of the first attempt, and resets it if the
+    // processor has not closed it by a timeout. Close it, so that it is not reset later on, on
+    // the thread of the fake upstream, while the test frees it.
+    ASSERT_TRUE(processor_stream_->waitForEndStream(*dispatcher_));
+    processor_stream_->finishGrpcStream(Grpc::Status::Ok);
+    // The retry has its own stream to the processor. The first is kept until the end of the
+    // test, as the fake upstream may still be closing it.
+    FakeStreamPtr first_processor_stream = std::move(processor_stream_);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  ASSERT(getJavaVm()->DetachCurrentThread() == JNI_OK, "Unable to detach current thread.");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef7a6763` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7438b991` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

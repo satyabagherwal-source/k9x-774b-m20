@@ -705,8 +705,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
     "license": "Open-Source",
-    "contentHash": "d4f9fb5ae0bbf5a605317172b4633d02e1b062c88e440fc5bf0f7c911ae51a54",
-    "lastHarvestedAt": "2026-12-01T18:43:06.425Z",
+    "contentHash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
+    "lastHarvestedAt": "2026-12-05T15:13:46.448Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2"
   },
   "hf-google-bert-bert-base-uncased": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "41361bd3",
+    "sourceVersion": "6ce05be9",
     "license": "NOASSERTION",
-    "contentHash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
-    "lastHarvestedAt": "2026-12-05T14:26:09.703Z",
+    "contentHash": "6d880f8d6cc58d9bf9e6534b46d9a8ab347930c010a9c3f37158d7a390ae4889",
+    "lastHarvestedAt": "2026-12-05T15:14:03.090Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "1b8e895d",
+    "sourceVersion": "816c7385",
     "license": "Apache-2.0",
-    "contentHash": "00d9b200e2998429050f80fc6c64e31655489e689207080f87e29ff86e95831e",
-    "lastHarvestedAt": "2026-12-04T17:34:45.178Z",
+    "contentHash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
+    "lastHarvestedAt": "2026-12-05T15:13:56.484Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {

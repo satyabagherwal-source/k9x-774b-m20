@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T15:03:50.794Z",
+  "updated_at": "2026-12-05T15:14:08.116Z",
   "stats": {
-    "total_discovered": 14566,
-    "approved_pending_harvest": 13841,
+    "total_discovered": 14570,
+    "approved_pending_harvest": 13845,
     "harvested_count": 0,
     "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13844,
+      "COMMUNITY_AND_EXPERT": 13848,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -315407,6 +315407,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
         "fileName": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md"
+      }
+    },
+    "SRC-D8D35CCF1DB7": {
+      "id": "SRC-D8D35CCF1DB7",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/47418088476/job/145339194598",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/47418088476/job/145339194598",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T15:14:07.761Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-8D5C0DDB09B6": {
+      "id": "SRC-8D5C0DDB09B6",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/47418088465/job/145339172919",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/47418088465/job/145339172919",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T15:14:07.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-7E925038F4FD": {
+      "id": "SRC-7E925038F4FD",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/47424151693",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/47424151693",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T15:14:07.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-8411086CCB0B": {
+      "id": "SRC-8411086CCB0B",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/474249906",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/474249906",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T15:14:08.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
       }
     }
   }

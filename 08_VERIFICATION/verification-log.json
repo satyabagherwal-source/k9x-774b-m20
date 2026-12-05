@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-SXEU",
-    "timestamp": "2026-12-03T23:29:43.974Z",
-    "repository": "LiquidAI/LFM3-Audio-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
-    "contentHash": "15d6315b047d1bbedd08b2e79df9cefcd6d373b75a909163e5d1c218aa15987d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-T023",
-    "timestamp": "2026-12-03T23:29:47.403Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-T3QX",
-    "timestamp": "2026-12-03T23:29:52.185Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-T5M8",
     "timestamp": "2026-12-03T23:29:54.609Z",
     "repository": "siderolabs/talos",
@@ -7490,6 +7445,51 @@
     "repository": "temporalio/temporal",
     "learningId": "learn-github-temporalio-temporal",
     "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YTOQ",
+    "timestamp": "2026-12-05T15:13:46.442Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Z1FJ",
+    "timestamp": "2026-12-05T15:13:56.479Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Z6J1",
+    "timestamp": "2026-12-05T15:14:03.085Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "6d880f8d6cc58d9bf9e6534b46d9a8ab347930c010a9c3f37158d7a390ae4889",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

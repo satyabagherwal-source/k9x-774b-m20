@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T15:03:53.459Z",
+  "last_updated": "2026-12-05T15:14:10.371Z",
   "total_records": 3437,
   "domains": {
     "A": {
@@ -11817,8 +11817,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "659ab5bc7ec1545f4e2ba94cc77c5d8647a51bd26cef281e117463c842e731b5",
-      "created_at": "2026-12-01T18:43:06.785Z"
+      "content_hash": "549c46c423de579d73fd68232d85e2dc2d8d0b974a6fad5aadd3d442cfea8250",
+      "created_at": "2026-12-05T15:13:46.740Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -11841,11 +11841,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
-      "content_hash": "8135f6f3d1a0582e40783007a31e0d951ffaa6e5c138b6304f61740a450ccdf8",
-      "created_at": "2026-12-02T03:15:46.800Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "content_hash": "6f2638e220096d77ffbe03ba95e990cffe6dcd27d799ebe8f05b96d830f41cb5",
+      "created_at": "2026-12-05T15:14:07.241Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -11889,8 +11889,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "24dd81f545e481dec541427360b1752ac2a359ae7bfc6efa5bf8407dee0feab9",
-      "created_at": "2026-12-04T17:34:45.969Z"
+      "content_hash": "93843a3d1c8063ea3aaa04653bed030c02e96af2bf8800a4c0afc0ee7141e415",
+      "created_at": "2026-12-05T15:13:57.043Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12009,8 +12009,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "2fc80b2b110973dede050fc44ed2d2378cc93ede24e7ae46cccb6fb92879e53a",
-      "created_at": "2026-12-04T17:34:55.750Z"
+      "content_hash": "8f743d3a10b2c79bedbc36d4a912c895437fff8b4302716f2fa36508b4cab428",
+      "created_at": "2026-12-05T15:14:08.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -13494,8 +13494,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "9a5cb78959246f3a9314c864b0d82ab370119ba0cc4297d0341c3307fa109386",
-      "created_at": "2026-12-05T14:26:10.255Z"
+      "content_hash": "4ba0bf720040f29263c8946286b1cb43e5fe9e7f48b633b02ab8d267a699bb40",
+      "created_at": "2026-12-05T15:14:03.682Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13563,8 +13563,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "546c48962add48d01a05f7d2ede5c2f3c50d9b39b6197cea15cdd508aa5e8a06",
-      "created_at": "2026-12-05T14:26:49.344Z"
+      "content_hash": "1c09033cfc821a00f384c08393f9c308c54da77f9b3e589f33c11b3cd5c8c236",
+      "created_at": "2026-12-05T15:14:10.371Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",

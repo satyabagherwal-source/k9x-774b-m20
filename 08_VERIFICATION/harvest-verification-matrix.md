@@ -16417,3 +16417,6 @@
 | `CYCLE-20261205-L07Z` | `2026-12-05T15:03:01.727Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`b58f9eea...`) |
 | `CYCLE-20261205-L7W7` | `2026-12-05T15:03:11.671Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12449` | Yes (`697c6b9c...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T15:03:50.720Z` | `hf-obliteratus-qwen4-35b-a3b-obliterated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C0C34CFD` [Domain D] | Yes (`b98d77b1...`) |
+| `CYCLE-20261205-YTOQ` | `2026-12-05T15:13:46.442Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`ad8a95ba...`) |
+| `CYCLE-20261205-Z1FJ` | `2026-12-05T15:13:56.479Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12450` | Yes (`fc0a4c1d...`) |
+| `CYCLE-20261205-Z6J1` | `2026-12-05T15:14:03.085Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12451` | Yes (`6d880f8d...`) |

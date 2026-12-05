@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T15:03:15.509Z",
-    "lastVerified": "2026-12-05T15:03:15.509Z",
+    "lastChecked": "2026-12-05T15:14:06.669Z",
+    "lastVerified": "2026-12-05T15:14:06.669Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,12 +133,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T14:26:08.240Z",
-    "lastVerified": "2026-12-05T14:26:08.240Z",
+    "lastChecked": "2026-12-05T15:14:01.554Z",
+    "lastVerified": "2026-12-05T15:14:01.554Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
+    "contentHash": "6d880f8d6cc58d9bf9e6534b46d9a8ab347930c010a9c3f37158d7a390ae4889",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -837,9 +837,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-05T08:58:23.894Z",
+    "lastChecked": "2026-12-05T15:13:52.700Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-05T08:58:23.894Z"
+    "lastVerified": "2026-12-05T15:13:52.700Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -3536,12 +3536,12 @@
     "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T18:43:05.439Z",
-    "lastVerified": "2026-12-01T18:43:05.439Z",
+    "lastChecked": "2026-12-05T15:13:45.585Z",
+    "lastVerified": "2026-12-05T15:13:45.585Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-    "contentHash": "d4f9fb5ae0bbf5a605317172b4633d02e1b062c88e440fc5bf0f7c911ae51a54",
+    "contentHash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4895,12 +4895,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "slatedb-slatedb": {
-    "name": "slatedb/slatedb",
+    "name": "slatedb",
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T15:41:58.996Z",
-    "lastVerified": "2026-12-04T15:41:58.996Z",
+    "lastChecked": "2026-12-05T15:13:55.249Z",
+    "lastVerified": "2026-12-05T15:13:55.249Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
@@ -4909,7 +4909,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0213853a"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5483,9 +5484,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-04T05:35:19.285Z",
+    "lastChecked": "2026-12-05T15:13:42.710Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-04T05:35:19.285Z"
+    "lastVerified": "2026-12-05T15:13:42.710Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -6980,14 +6981,14 @@
     "officialUrl": "https://github.com/envoyproxy/envoy",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T17:34:43.451Z",
-    "lastVerified": "2026-12-04T17:34:43.451Z",
+    "lastChecked": "2026-12-05T15:13:55.016Z",
+    "lastVerified": "2026-12-05T15:13:55.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "00d9b200e2998429050f80fc6c64e31655489e689207080f87e29ff86e95831e",
+    "contentHash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10523,9 +10524,9 @@
   "johnbean393-sidekick": {
     "name": "Sidekick",
     "officialUrl": "https://github.com/johnbean393/Sidekick",
-    "lastChecked": "2026-12-03T01:28:10.875Z",
+    "lastChecked": "2026-12-05T15:13:47.890Z",
     "revisionIdentifier": "83b3e6e0",
-    "lastVerified": "2026-12-03T01:28:10.875Z"
+    "lastVerified": "2026-12-05T15:13:47.890Z"
   },
   "ryze-ai-adgent-open-seo-mcp-claude-skills": {
     "name": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",

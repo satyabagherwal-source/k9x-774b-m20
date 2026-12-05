@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T15:03:11.686Z",
+  "last_updated": "2026-12-05T15:14:03.100Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -890,14 +890,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "d4f9fb5ae0bbf5a605317172b4633d02e1b062c88e440fc5bf0f7c911ae51a54",
-      "verified_at": "2026-12-01T18:43:06.436Z",
+      "content_hash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
+      "verified_at": "2026-12-05T15:13:46.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:43:06.436Z"
+      "last_updated": "2026-12-05T15:13:46.456Z"
     },
     "google-bert/bert-base-uncased": {
       "repository": "google-bert/bert-base-uncased",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
-      "verified_at": "2026-12-05T14:26:09.712Z",
+      "content_hash": "6d880f8d6cc58d9bf9e6534b46d9a8ab347930c010a9c3f37158d7a390ae4889",
+      "verified_at": "2026-12-05T15:14:03.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T14:26:09.712Z"
+      "last_updated": "2026-12-05T15:14:03.099Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "00d9b200e2998429050f80fc6c64e31655489e689207080f87e29ff86e95831e",
-      "verified_at": "2026-12-04T17:34:45.193Z",
+      "content_hash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
+      "verified_at": "2026-12-05T15:13:56.493Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:34:45.193Z"
+      "last_updated": "2026-12-05T15:13:56.493Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",

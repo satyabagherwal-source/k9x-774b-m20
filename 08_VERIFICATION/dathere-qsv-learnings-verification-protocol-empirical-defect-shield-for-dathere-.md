@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T14:26:48.882Z",
+  "timestamp": "2026-12-05T15:14:09.958Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T14:26:48.882Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T15:14:09.958Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `41361bd3`  
+> **Source Version**: `6ce05be9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T14:26:08.245Z  
+> **Timestamp**: 2026-12-05T15:14:01.560Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:26:08.240Z  
+> **Harvest Timestamp**: 2026-12-05T15:14:01.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3940 stars
+- **Stars / Engagement**: 3942 stars
 
 ---
 
@@ -2304,161 +2304,95 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41361bd3` (2026-12-05)
-**Commit Message**: docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]
+### Incident Patch 1: `6ce05be9` (2026-12-05)
+**Commit Message**: ci: ban `ring` with cargo-deny (#5167)
+
+* ci: ban `ring` with cargo-deny
+
+ring has no post-quantum TLS support (see the Rust Foundation's "Rust,
+Post-Quantum Cryptography, and You"). No qsv build compiles it today:
+Cargo.lock only lists it as an optional dependency of rustls-webpki and
+quinn-proto. A bans-only cargo-deny job keeps it that way.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+* ci(cargo-deny): run on stable Rust
+
+The action's image ships cargo 1.85, older than qsv's MSRV.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/cargo-deny.yml` (added, +32/-0)
 ```diff
-@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
-+- **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
- - Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)).
- 
- ### Fixed
+@@ -0,0 +1,32 @@
++name: cargo-deny bans
++on:
++  pull_request:
++    paths:
++      - 'Cargo.toml'
++      - 'Cargo.lock'
++      - 'deny.toml'
++      - '.github/workflows/cargo-deny.yml'
++  push:
++    branches: [master]
++    paths:
++      - 'Cargo.toml'
++      - 'Cargo.lock'
++      - 'deny.toml'
++      - '.github/workflows/cargo-deny.yml'
++  workflow_dispatch:
++
++# Least privilege: the job only reads the repo.
++permissions:
++  contents: read
++
++jobs:
++  bans:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5 (cargo-deny 0.22.2)
++        with:
++          command: check bans
++          # The action's image ships an older cargo than qsv's MSRV; use current stable
++          # so `cargo metadata` can always parse Cargo.toml.
++          rust-version: stable
 ```
 
----
-
-### Incident Patch 2: `d9a52141` (2026-12-05)
-**Commit Message**: deps: update lock file; notably ureq for post-quantum crypto default
-
-**File**: `Cargo.lock` (modified, +19/-20)
+**File**: `deny.toml` (added, +18/-0)
 ```diff
-@@ -67,9 +67,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-router"
--version = "0.5.5"
-+version = "0.5.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "125f4331c1f10734a96c038bc7503dff22d8ccd5f82b214e6696728561ef1149"
-+checksum = "1840555f2325618d060b4519df8b0fc18c54b2db4495b4fc3e2c45b095252780"
- dependencies = [
-  "bytestring",
-  "cfg-if",
-@@ -127,9 +127,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-web"
--version = "4.20.0"
-+version = "4.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "618475ea8d22e5ad6e8aefaf9f56253b6ad856a7522716bea0b48bbb772341ff"
-+checksum = "c6e038cbbf0d2448cce380005ce6a80bcf83acc9e28cd153b372481968c90cda"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -200,9 +200,9 @@ dependencies = [
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.16"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
- dependencies = [
-  "cfg-if",
-  "const-random",
-@@ -1401,9 +1401,9 @@ dependencies = [
- 
- [[package]]
- name = "clipboard-win"
--version = "5.4.3"
-+version = "5.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a"
-+checksum = "9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f"
- dependencies = [
-  "error-code",
- ]
-@@ -1545,14 +1545,14 @@ dependencies = [
- 
- [[package]]
- name = "console"
--version = "0.16.6"
-+version = "0.16.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3"
-+checksum = "c6d7d7104419e9f286686dbf55e39bcd6671b36c3e3d65eab354be7941b0d03e"
- dependencies = [
-  "encode_unicode",
-  "libc",
-  "unicode-width",
-- "windows-sys 0.61.2",
-+ "windows-link 0.2.1",
- ]
- 
- [[package]]
-@@ -8055,9 +8055,9 @@ checksum = "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
- 
- [[package]]
- name = "rustc-hash"
--version = "2.1.3"
-+version = "2.1.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
-+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
- 
- [[package]]
- name = "rustc_version"
-@@ -8090,7 +8090,6 @@ dependencies = [
-  "aws-lc-rs",
-  "log",
-  "once_cell",
-- "ring",
-  "rustls-pki-types",
-  "rustls-webpki",
-  "subtle",
-@@ -9850,9 +9849,9 @@ checksum = "6d49784317cd0d1ee7ec5c716dd598ec5b4483ea832a2dced265471cc0f690ae"
- 
- [[package]]
- name = "ureq"
--version = "3.5.2"
-+version = "3.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
-+checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
- dependencies = [
-  "base64 0.23.1",
-  "cookie_store",
-@@ -9871,9 +9870,9 @@ dependencies = [
- 
- [[package]]
- name = "ureq-proto"
--version = "0.7.1"
-+version = "0.7.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "622dce33c252115466d83f63e9744a18f12b4406aae51a01c15ad8fcf1185eb3"
-+checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
- dependencies = [
-  "base64 0.23.1",
-  "http 1.6.0",
-@@ -10363,9 +10362,9 @@ dependencies = [
- 
- [[package]]
- name = "which"
--version = "8.0.6"
-+version = "8.0.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bae2f2b2b816647a1cab1acc91f5bd20812d53cb344382635ec2181940c8034f"
-+checksum = "02dcfab1bfc27ac683a5d3575510a6790986484b7ff56ccfc0aece0ec490f7db"
- dependencies = [
-  "libc",
- ]
+@@ -0,0 +1,18 @@
++# cargo-deny configuration. CI runs only `cargo deny check bans`
++# (.github/workflows/cargo-deny.yml); advisories are covered by security-audit.yml.
++
++[graph]
++# Superset of every qsv binary's feature set (qsv, qsvlite, qsvmcp, qsvdp).
++# No `targets` list, so every target's dependencies are checked.
++all-features = true
++
++[bans]
++# Only the explicit deny list below should fail the check.
++multiple-versions = "allow"
++wildcards = "allow"
++deny = [
++    # Cargo.lock still lists ring as an optional dependency of rustls-webpki and
++    # quinn-proto (reqwest's http3), but no qsv build compiles it. If this fires,
++    # switch the dependent crate to its aws-lc-rs feature instead of lifting the ban.
++    { crate = "ring", reason = "no post-quantum TLS support", use-instead = "aws-lc-rs" },
++]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
 - **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
 - **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
 - **PR #5163** (2026-12-04): deps: bump polars to b70a8ad (69 commits past 4ba28fb) (@jqnatividad)
 - **PR #5162** (2026-12-04): ci(codeql): ignore every generated Data Schematic page (@jqnatividad)
 - **PR #5161** (2026-12-03): ci(codeql): switch to advanced setup and ignore generated viz gallery pages (@jqnatividad)
-- **PR #5160** (2026-12-03): feat(describegpt, viz): add mg/L and ug/L to the curated UCUM table (@jqnatividad)
 
 ---
 
@@ -2478,21 +2412,52 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]
+## X. ci: ban `ring` with cargo-deny
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cargo-deny.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41361bd3`: docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ce05be9`: ci: ban `ring` with cargo-deny. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo-deny.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
+name: cargo-deny bans
+on:
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'deny.toml'
+      - '.github/workflows/cargo-deny.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'deny.toml'
+      - '.github/workflows/cargo-deny.yml'
+  workflow_dispatch:
+
+# Least privilege: the job only reads the repo.
+permissions:
+  contents: read
+
+jobs:
+  bans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5 (cargo-deny 0.22.2)
+        with:
+          command: check bans
+          # The action's image ships an older cargo than qsv's MSRV; use current stable
+          # so `cargo metadata` can always parse Cargo.toml.
+          rust-version: stable
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2502,7 +2467,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41361bd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ce05be9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

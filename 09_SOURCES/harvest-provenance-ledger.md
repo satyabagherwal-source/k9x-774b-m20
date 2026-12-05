@@ -16450,3 +16450,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-05T15:03:01.732Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `20a637ed` | Multi-dimensional audit evidence | 2026-12-05T15:03:11.675Z |
 | `learn-dom-d-c0c34cfd` | `project://hf-obliteratus-qwen4-35b-a3b-obliterated` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | 2026-12-05T15:03:50.720Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T15:13:46.448Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `816c7385` | Multi-dimensional audit evidence | 2026-12-05T15:13:56.484Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6ce05be9` | Multi-dimensional audit evidence | 2026-12-05T15:14:03.090Z |
