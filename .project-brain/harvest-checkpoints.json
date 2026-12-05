@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T11:18:52.157Z",
+  "last_updated": "2026-12-05T11:33:54.540Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
-      "verified_at": "2026-12-01T15:58:11.377Z",
+      "content_hash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
+      "verified_at": "2026-12-05T11:33:45.598Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:58:11.377Z"
+      "last_updated": "2026-12-05T11:33:45.598Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -8376,14 +8376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-checkmarx-kics",
-      "content_hash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
-      "verified_at": "2026-12-03T15:36:03.583Z",
+      "content_hash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
+      "verified_at": "2026-12-05T11:33:54.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:36:03.583Z"
+      "last_updated": "2026-12-05T11:33:54.539Z"
     },
     "olric-data/olric": {
       "repository": "olric-data/olric",

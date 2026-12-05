@@ -16374,3 +16374,6 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T11:02:27.906Z` | `minglink-dsh-infinite-gen-5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1833D465` [Domain H] | Yes (`a2cd28d9...`) |
 | `CYCLE-20261205-KDM7` | `2026-12-05T11:18:35.503Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`8e474b16...`) |
 | `CYCLE-20261205-KQGB` | `2026-12-05T11:18:52.139Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12430` | Yes (`fcfab941...`) |
+| `CYCLE-20261205-3VU7` | `2026-12-05T11:33:45.583Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`0a9f93d3...`) |
+| `CYCLE-20261205-42QL` | `2026-12-05T11:33:54.525Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | Yes (`8243f4a6...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T11:34:30.731Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E106DDEE` [Domain D] | Yes (`5594e1f4...`) |

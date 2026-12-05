@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T11:19:01.006Z",
+  "last_updated": "2026-12-05T11:34:33.575Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T10:49:18.661Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-05T10:20:55.371Z",
+      "processed_at": "2026-12-05T11:34:32.036Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2003,7 +2003,7 @@
       "staged_for_review": 1
     },
     "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md": {
-      "processed_at": "2026-12-01T15:58:35.594Z",
+      "processed_at": "2026-12-05T11:33:57.785Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3898,9 +3898,9 @@
       "staged_for_review": 0
     },
     "checkmarx-kics-learnings.md": {
-      "processed_at": "2026-12-03T15:36:47.979Z",
+      "processed_at": "2026-12-05T11:34:30.731Z",
       "promoted_canonical": 1,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-comfy-org-z_image_turbo-learnings.md": {
       "processed_at": "2026-11-28T19:13:27.674Z",
@@ -4438,7 +4438,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7959,
-  "total_canonical_promoted": 752,
-  "total_staged_for_review": 5956
+  "total_dossiers_evaluated": 7962,
+  "total_canonical_promoted": 753,
+  "total_staged_for_review": 5957
 }

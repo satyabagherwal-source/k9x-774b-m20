@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T10:34:19.351Z",
+    "lastChecked": "2026-12-05T11:33:57.404Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T10:34:19.351Z"
+    "lastVerified": "2026-12-05T11:33:57.404Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T11:18:56.089Z",
-    "lastVerified": "2026-12-05T11:18:56.089Z",
+    "lastChecked": "2026-12-05T11:33:57.617Z",
+    "lastVerified": "2026-12-05T11:33:57.617Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1633,9 +1633,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-05T05:37:34.699Z",
+    "lastChecked": "2026-12-05T11:33:52.273Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-05T05:37:34.699Z"
+    "lastVerified": "2026-12-05T11:33:52.273Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2495,12 +2495,12 @@
     "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T15:58:10.318Z",
-    "lastVerified": "2026-12-01T15:58:10.318Z",
+    "lastChecked": "2026-12-05T11:33:44.768Z",
+    "lastVerified": "2026-12-05T11:33:44.768Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-    "contentHash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
+    "contentHash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -3882,9 +3882,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-04T10:01:28.964Z",
+    "lastChecked": "2026-12-05T11:33:54.918Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-04T10:01:28.964Z"
+    "lastVerified": "2026-12-05T11:33:54.918Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -4419,9 +4419,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-04T02:52:55.195Z",
+    "lastChecked": "2026-12-05T11:33:42.266Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-04T02:52:55.195Z"
+    "lastVerified": "2026-12-05T11:33:42.266Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -5903,22 +5903,21 @@
     "lastVerified": "2026-12-04T07:49:57.882Z"
   },
   "checkmarx-kics": {
-    "name": "kics",
+    "name": "Checkmarx/kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
     "sourceType": "github",
     "technology": "Open Policy Agent",
-    "lastChecked": "2026-12-04T13:21:33.804Z",
-    "lastVerified": "2026-12-04T13:21:33.804Z",
+    "lastChecked": "2026-12-05T11:33:53.807Z",
+    "lastVerified": "2026-12-05T11:33:53.807Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-checkmarx-kics",
-    "contentHash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "021a21ff"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -10183,9 +10182,9 @@
   "realm-realm-kotlin": {
     "name": "realm-kotlin",
     "officialUrl": "https://github.com/realm/realm-kotlin",
-    "lastChecked": "2026-12-02T22:26:15.974Z",
+    "lastChecked": "2026-12-05T11:33:47.415Z",
     "revisionIdentifier": "9cdc4556",
-    "lastVerified": "2026-12-02T22:26:15.974Z"
+    "lastVerified": "2026-12-05T11:33:47.415Z"
   },
   "m0ntydad0n-pseo-engine-oss": {
     "name": "pseo-engine-oss",

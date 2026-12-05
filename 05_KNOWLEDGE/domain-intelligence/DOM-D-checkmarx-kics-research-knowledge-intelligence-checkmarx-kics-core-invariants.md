@@ -4,24 +4,24 @@
 {
   "source_repository": "Checkmarx/kics",
   "source_url": "https://github.com/Checkmarx/kics",
-  "source_version": "2d912d0b",
+  "source_version": "79706294",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T20:16:46.432Z",
+  "timestamp": "2026-12-05T11:33:54.844Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-checkmarx-kics",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Checkmarx/kics](https://github.com/Checkmarx/kics) (Revision: `2d912d0b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T20:16:46.432Z`  
+> **Provenance**: Harvested from [Checkmarx/kics](https://github.com/Checkmarx/kics) (Revision: `79706294`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T11:33:54.844Z`  
 > **Learning ID**: `learn-github-checkmarx-kics`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Checkmarx/kics:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:16:44.701Z  
+> **Harvest Timestamp**: 2026-12-05T11:33:53.807Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx.
 - **Primary Language / Ecosystem**: Open Policy Agent
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2758 stars
+- **Stars / Engagement**: 2760 stars
 
 ---
 
@@ -1642,446 +1642,422 @@ type SourceProvider interface {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d912d0b` (2026-12-02)
-**Commit Message**: fix(parser): update dockerfile parser fixing ARG and ENV vars resolution (#8143)
+### Incident Patch 1: `79779783` (2026-12-04)
+**Commit Message**: revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (#8216)
 
-* fix: dockerfile parser arg and env resolution
+* Revert "fix(parser): update dockerfile parser fixing ARG and ENV vars resolut…"
 
-* fix: lint issues
-
-* fix: vulnerabilities
+This reverts commit 2d912d0b0adda06c1007f6c1d72438d0ef75c7e0.
 
 * update: dockerfile images
 
-* update: distinguish env and args for multi stage from
-
-* fix: lint issues
-
-* fix: buildkit issues and rename e2e test
-
-* add: missing test cases
-
-* update: dockerfile images
-
-**File**: `Dockerfile` (modified, +2/-2)
+**File**: `e2e/fixtures/E2E_CLI_110_PAYLOAD.json` (removed, +0/-270)
 ```diff
-@@ -1,5 +1,5 @@
--ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:f73955925ad073823c06b4738214c28ad8ff4f52fe6d35abbd616c10c0ba4eb0
--ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:cbdf5cfebf96e817b54f797ef77aac3d716c4a52c99be249b72e251bfcb1f5ce
-+ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
-+ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
- FROM ${GO_BASE_IMAGE} AS build_env
- 
- # Copy the source from the current directory to the Working Directory inside the container
-```
-
-**File**: `e2e/fixtures/E2E_CLI_110_PAYLOAD.json` (added, +270/-0)
-```diff
-@@ -0,0 +1,270 @@
-+{
-+	"document": [
-+		{
-+			"args": [],
-+			"command": {
-+				"alpine:3.15": [
-+					{
-+						"Cmd": "from",
-+						"EndLine": 21,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "FROM alpine:3.15",
-+						"SubCmd": "",
-+						"Value": [
-+							"alpine:3.15"
-+						],
-+						"_kics_line": 21
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 22,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG APP=app",
-+						"SubCmd": "",
-+						"Value": [
-+							"APP=app"
-+						],
-+						"_kics_line": 22
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 23,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG APP_USER=root",
-+						"SubCmd": "",
-+						"Value": [
-+							"APP_USER=root"
-+						],
-+						"_kics_line": 23
-+					},
-+					{
-+						"Cmd": "user",
-+						"EndLine": 24,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "USER $APP_USER",
-+						"SubCmd": "",
-+						"Value": [
-+							"root"
-+						],
-+						"_kics_line": 24
-+					}
-+				],
-+				"alpine:3.16": [
-+					{
-+						"Cmd": "from",
-+						"EndLine": 15,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "FROM alpine:3.16",
-+						"SubCmd": "",
-+						"Value": [
-+							"alpine:3.16"
-+						],
-+						"_kics_line": 15
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 16,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG A=1",
-+						"SubCmd": "",
-+						"Value": [
-+							"A=1"
-+						],
-+						"_kics_line": 16
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 17,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG A_B=2",
-+						"SubCmd": "",
-+						"Value": [
-+							"A_B=2"
-+						],
-+						"_kics_line": 17
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 18,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG A_B_C=root",
-+						"SubCmd": "",
-+						"Value": [
-+							"A_B_C=root"
-+						],
-+						"_kics_line": 18
-+					},
-+					{
-+						"Cmd": "user",
-+						"EndLine": 19,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "USER $A_B_C",
-+						"SubCmd": "",
-+						"Value": [
-+							"root"
-+						],
-+						"_kics_line": 19
-+					}
-+				],
-+				"alpine:3.17": [
-+					{
-+						"Cmd": "from",
-+						"EndLine": 11,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "FROM alpine:3.17",
-+						"SubCmd": "",
-+						"Value": [
-+							"alpine:3.17"
-+						],
-+						"_kics_line": 11
-+					},
-+					{
-+						"Cmd": "env",
-+						"EndLine": 12,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ENV RUN_AS=app RUN_AS_USER=root",
-+						"SubCmd": "",
-+						"Value": [
-+							"RUN_AS",
-+							"app",
-+							"=",
-+							"RUN_AS_USER",
-+							"root",
-+							"="
-+						],
-+						"_kics_line": 12
-+					},
-+					{
-+						"Cmd": "user",
-+						"EndLine": 13,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "USER ${RUN_AS_USER}",
-+						"SubCmd": "",
-+						"Value": [
-+							"root"
-+						],
-+						"_kics_line": 13
-+					}
-+				],
-+				"alpine:3.18": [
-+					{
-+						"Cmd": "from",
-+						"EndLine": 6,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "FROM alpine:3.18",
-+						"SubCmd": "",
-+						"Value": [
-+							"alpine:3.18"
-+						],
-+						"_kics_line": 6
-+					},
-+					{
-+						"Cmd": "env",
-+						"EndLine": 7,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ENV SVC=svc",
-+						"SubCmd": "",
-+						"Value": [
-+							"SVC",
-+							"svc",
-+							"="
-+						],
-+						"_kics_line": 7
-+					},
-+					{
-+						"Cmd": "env",
-+						"EndLine": 8,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ENV SVC_USER=root",
-+						"SubCmd": "",
-+						"Value": [
-+							"SVC_USER",
-+							"root",
-+							"="
-+						],
-+						"_kics_line": 8
-+					},
-+					{
-+						"Cmd": "user",
-+						"EndLine": 9,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "USER $SVC_USER",
-+						"SubCmd": "",
-+						"Value": [
-+							"root"
-+						],
-+						"_kics_line": 9
-+					}
-+				],
-+				"alpine:3.19": [
-+					{
-+						"Cmd": "from",
-+						"EndLine": 1,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "FROM alpine:3.19",
-+						"SubCmd": "",
-+						"Value": [
-+							"alpine:3.19"
-+						],
-+						"_kics_line": 1
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 2,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG OWNER=app",
-+						"SubCmd": "",
-+						"Value": [
-+							"OWNER=app"
-+						],
-+						"_kics_line": 2
-+					},
-+					{
-+						"Cmd": "arg",
-+						"EndLine": 3,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "ARG OWNER_NAME=nobody",
-+						"SubCmd": "",
-+						"Value": [
-+							"OWNER_NAME=nobody"
-+						],
-+						"_kics_line": 3
-+					},
-+					{
-+						"Cmd": "user",
-+						"EndLine": 4,
-+						"Flags": [],
-+						"JSON": false,
-+						"Original": "USER $OWNER_NAME",
-+						"SubCmd": "",
-+						"Value": [
-+							"nobody"
-+						],
-+						"_kics_line": 4
-+					}
-+				]
-+			},
+@@ -1,270 +0,0 @@
+-{
+-	"document": [
+-		{
+-			"args": [],
+-			"command": {
+-				"alpine:3.15": [
+-					{
+-						"Cmd": "from",
+-						"EndLine": 21,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "FROM alpine:3.15",
+-						"SubCmd": "",
+-						"Value": [
+-							"alpine:3.15"
+-						],
+-						"_kics_line": 21
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 22,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG APP=app",
+-						"SubCmd": "",
+-						"Value": [
+-							"APP=app"
+-						],
+-						"_kics_line": 22
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 23,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG APP_USER=root",
+-						"SubCmd": "",
+-						"Value": [
+-							"APP_USER=root"
+-						],
+-						"_kics_line": 23
+-					},
+-					{
+-						"Cmd": "user",
+-						"EndLine": 24,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "USER $APP_USER",
+-						"SubCmd": "",
+-						"Value": [
+-							"root"
+-						],
+-						"_kics_line": 24
+-					}
+-				],
+-				"alpine:3.16": [
+-					{
+-						"Cmd": "from",
+-						"EndLine": 15,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "FROM alpine:3.16",
+-						"SubCmd": "",
+-						"Value": [
+-							"alpine:3.16"
+-						],
+-						"_kics_line": 15
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 16,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG A=1",
+-						"SubCmd": "",
+-						"Value": [
+-							"A=1"
+-						],
+-						"_kics_line": 16
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 17,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG A_B=2",
+-						"SubCmd": "",
+-						"Value": [
+-							"A_B=2"
+-						],
+-						"_kics_line": 17
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 18,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG A_B_C=root",
+-						"SubCmd": "",
+-						"Value": [
+-							"A_B_C=root"
+-						],
+-						"_kics_line": 18
+-					},
+-					{
+-						"Cmd": "user",
+-						"EndLine": 19,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "USER $A_B_C",
+-						"SubCmd": "",
+-						"Value": [
+-							"root"
+-						],
+-						"_kics_line": 19
+-					}
+-				],
+-				"alpine:3.17": [
+-					{
+-						"Cmd": "from",
+-						"EndLine": 11,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "FROM alpine:3.17",
+-						"SubCmd": "",
+-						"Value": [
+-							"alpine:3.17"
+-						],
+-						"_kics_line": 11
+-					},
+-					{
+-						"Cmd": "env",
+-						"EndLine": 12,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ENV RUN_AS=app RUN_AS_USER=root",
+-						"SubCmd": "",
+-						"Value": [
+-							"RUN_AS",
+-							"app",
+-							"=",
+-							"RUN_AS_USER",
+-							"root",
+-							"="
+-						],
+-						"_kics_line": 12
+-					},
+-					{
+-						"Cmd": "user",
+-						"EndLine": 13,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "USER ${RUN_AS_USER}",
+-						"SubCmd": "",
+-						"Value": [
+-							"root"
+-						],
+-						"_kics_line": 13
+-					}
+-				],
+-				"alpine:3.18": [
+-					{
+-						"Cmd": "from",
+-						"EndLine": 6,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "FROM alpine:3.18",
+-						"SubCmd": "",
+-						"Value": [
+-							"alpine:3.18"
+-						],
+-						"_kics_line": 6
+-					},
+-					{
+-						"Cmd": "env",
+-						"EndLine": 7,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ENV SVC=svc",
+-						"SubCmd": "",
+-						"Value": [
+-							"SVC",
+-							"svc",
+-							"="
+-						],
+-						"_kics_line": 7
+-					},
+-					{
+-						"Cmd": "env",
+-						"EndLine": 8,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ENV SVC_USER=root",
+-						"SubCmd": "",
+-						"Value": [
+-							"SVC_USER",
+-							"root",
+-							"="
+-						],
+-						"_kics_line": 8
+-					},
+-					{
+-						"Cmd": "user",
+-						"EndLine": 9,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "USER $SVC_USER",
+-						"SubCmd": "",
+-						"Value": [
+-							"root"
+-						],
+-						"_kics_line": 9
+-					}
+-				],
+-				"alpine:3.19": [
+-					{
+-						"Cmd": "from",
+-						"EndLine": 1,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "FROM alpine:3.19",
+-						"SubCmd": "",
+-						"Value": [
+-							"alpine:3.19"
+-						],
+-						"_kics_line": 1
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 2,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG OWNER=app",
+-						"SubCmd": "",
+-						"Value": [
+-							"OWNER=app"
+-						],
+-						"_kics_line": 2
+-					},
+-					{
+-						"Cmd": "arg",
+-						"EndLine": 3,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "ARG OWNER_NAME=nobody",
+-						"SubCmd": "",
+-						"Value": [
+-							"OWNER_NAME=nobody"
+-						],
+-						"_kics_line": 3
+-					},
+-					{
+-						"Cmd": "user",
+-						"EndLine": 4,
+-						"Flags": [],
+-						"JSON": false,
+-						"Original": "USER $OWNER_NAME",
+-						"SubCmd": "",
+-						"Value": [
+-							"nobody"
+-						],
+-						"_kics_line": 4
+-					}
+-				]
+-			},
 
 ```
 
-**File**: `e2e/fixtures/E2E_CLI_110_RESULT.json` (added, +57/-0)
+**File**: `e2e/fixtures/E2E_CLI_110_RESULT.json` (removed, +0/-57)
 ```diff
-@@ -0,0 +1,57 @@
-+{
-+	"kics_version": "development",
-+	"files_scanned": 1,
-+	"lines_scanned": 25,
-+	"files_parsed": 1,
-+	"lines_parsed": 25,
-+	"lines_ignored": 0,
-+	"files_failed_to_scan": 0,
-+	"queries_total": 1,
-+	"queries_failed_to_execute": 0,
-+	"queries_failed_to_compute_similarity_id": 0,
-+	"scan_id": "console",
-+	"severity_counters": {
-+		"CRITICAL": 0,
-+		"HIGH": 1,
-+		"INFO": 0,
-+		"LOW": 0,
-+		"MEDIUM": 0,
-+		"TRACE": 0
-+	},
-+	"total_counter": 1,
-+	"total_bom_resources": 0,
-+	"start": "2026-10-15T18:02:06.621733596+01:00",
-+	"end": "2026-10-15T18:02:06.774719319+01:00",
-+	"paths": [
-+		"/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile"
-+	],
-+	"queries": [
-+		{
-+			"query_name": "Last User Is 'root'",
-+			"query_id": "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
-+			"query_url": "https://docs.docker.com/engine/reference/builder/#user",
-+			"severity": "HIGH",
-+			"platform": "Dockerfile",
-+			"cwe": "250",
-+			"risk_score": "7.7",
-+			"cloud_provider": "COMMON",
-+			"category": "Best Practices",
-+			"experimental": false,
-+			"description": "Leaving the last user as root can cause security risks. Change to another user after running the commands that need privileges",
-+			"description_id": "f445bd25",
-+			"files": [
-+				{
-+					"file_name": "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
-+					"similarity_id": "ed264207c95eab8dcd4ef8cdb4d30575404de279dc438695f48973a491dccbed",
-+					"line": 24,
-+					"issue_type": "IncorrectValue",
-+					"search_key": "FROM={{alpine:3.15}}.{{USER $APP_USER}}",
-+					"search_line": -1,
-+					"search_value": "",
-+					"expected_value": "Last User shouldn't be root",
-+					"actual_value": "Last User is root"
-+				}
-+			]
-+		}
-+	]
-+}
+@@ -1,57 +0,0 @@
+-{
+-	"kics_version": "development",
+-	"files_scanned": 1,
+-	"lines_scanned": 25,
+-	"files_parsed": 1,
+-	"lines_parsed": 25,
+-	"lines_ignored": 0,
+-	"files_failed_to_scan": 0,
+-	"queries_total": 1,
+-	"queries_failed_to_execute": 0,
+-	"queries_failed_to_compute_similarity_id": 0,
+-	"scan_id": "console",
+-	"severity_counters": {
+-		"CRITICAL": 0,
+-		"HIGH": 1,
+-		"INFO": 0,
+-		"LOW": 0,
+-		"MEDIUM": 0,
+-		"TRACE": 0
+-	},
+-	"total_counter": 1,
+-	"total_bom_resources": 0,
+-	"start": "2026-10-15T18:02:06.621733596+01:00",
+-	"end": "2026-10-15T18:02:06.774719319+01:00",
+-	"paths": [
+-		"/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile"
+-	],
+-	"queries": [
+-		{
+-			"query_name": "Last User Is 'root'",
+-			"query_id": "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
+-			"query_url": "https://docs.docker.com/engine/reference/builder/#user",
+-			"severity": "HIGH",
+-			"platform": "Dockerfile",
+-			"cwe": "250",
+-			"risk_score": "7.7",
+-			"cloud_provider": "COMMON",
+-			"category": "Best Practices",
+-			"experimental": false,
+-			"description": "Leaving the last user as root can cause security risks. Change to another user after running the commands that need privileges",
+-			"description_id": "f445bd25",
+-			"files": [
+-				{
+-					"file_name": "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
+-					"similarity_id": "ed264207c95eab8dcd4ef8cdb4d30575404de279dc438695f48973a491dccbed",
+-					"line": 24,
+-					"issue_type": "IncorrectValue",
+-					"search_key": "FROM={{alpine:3.15}}.{{USER $APP_USER}}",
+-					"search_line": -1,
+-					"search_value": "",
+-					"expected_value": "Last User shouldn't be root",
+-					"actual_value": "Last User is root"
+-				}
+-			]
+-		}
+-	]
+-}
 ```
 
-**File**: `e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile` (added, +24/-0)
+**File**: `e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile` (removed, +0/-24)
 ```diff
-@@ -0,0 +1,24 @@
-+FROM alpine:3.19
-+ARG OWNER=app
-+ARG OWNER_NAME=nobody
-+USER $OWNER_NAME
-+
-+FROM alpine:3.18
-+ENV SVC=svc
-+ENV SVC_USER=root
-+USER $SVC_USER
-+
-+FROM alpine:3.17
-+ENV RUN_AS=app RUN_AS_USER=root
-+USER ${RUN_AS_USER}
-+
-+FROM alpine:3.16
-+ARG A=1
-+ARG A_B=2
-+ARG A_B_C=root
-+USER $A_B_C
-+
-+FROM alpine:3.15
-+ARG APP=app
-+ARG APP_USER=root
-+USER $APP_USER
+@@ -1,24 +0,0 @@
+-FROM alpine:3.19
+-ARG OWNER=app
+-ARG OWNER_NAME=nobody
+-USER $OWNER_NAME
+-
+-FROM alpine:3.18
+-ENV SVC=svc
+-ENV SVC_USER=root
+-USER $SVC_USER
+-
+-FROM alpine:3.17
+-ENV RUN_AS=app RUN_AS_USER=root
+-USER ${RUN_AS_USER}
+-
+-FROM alpine:3.16
+-ARG A=1
+-ARG A_B=2
+-ARG A_B_C=root
+-USER $A_B_C
+-
+-FROM alpine:3.15
+-ARG APP=app
+-ARG APP_USER=root
+-USER $APP_USER
 ```
 
-**File**: `e2e/testcases/e2e-cli-110_dockerfile_variable_resolution.go` (added, +33/-0)
+**File**: `e2e/testcases/e2e-cli-110_dockerfile_variable_resolution.go` (removed, +0/-33)
 ```diff
-@@ -0,0 +1,33 @@
-+package testcases
-+
-+// E2E-CLI-110 - KICS scan
-+// should resolve ARG and ENV references in a dockerfile deterministically, even when a variable name is
-+// a prefix of another one (e.g. $APP and $APP_USER), so "Last User Is 'root'" is reported on every stage
-+// that runs as root and only on those
-+func init() { //nolint
-+	testSample := TestCase{
-+		Name: "should resolve dockerfile ARG and ENV variables with a common prefix [E2E-CLI-110]",
-+		Args: args{
-+			Args: []cmdArgs{
-+				[]string{"scan", "-o", "/path/e2e/output",
-+					"--output-name", "E2E_CLI_110_RESULT",
-+					"-p", "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
-+					"--include-queries", "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
-+					"--payload-path", "/path/e2e/output/E2E_CLI_110_PAYLOAD.json",
-+				},
-+			},
-+			ExpectedResult: []ResultsValidation{
-+				{
-+					ResultsFile:    "E2E_CLI_110_RESULT",
-+					ResultsFormats: []string{"json"},
-+				},
-+			},
-+			ExpectedPayload: []string{
-+				"E2E_CLI_110_PAYLOAD.json",
-+			},
-+		},
-+		WantStatus: []int{50},
-+	}
-+
-+	Tests = append(Tests, testSample)
-+}
+@@ -1,33 +0,0 @@
+-package testcases
+-
+-// E2E-CLI-110 - KICS scan
+-// should resolve ARG and ENV references in a dockerfile deterministically, even when a variable name is
+-// a prefix of another one (e.g. $APP and $APP_USER), so "Last User Is 'root'" is reported on every stage
+-// that runs as root and only on those
+-func init() { //nolint
+-	testSample := TestCase{
+-		Name: "should resolve dockerfile ARG and ENV variables with a common prefix [E2E-CLI-110]",
+-		Args: args{
+-			Args: []cmdArgs{
+-				[]string{"scan", "-o", "/path/e2e/output",
+-					"--output-name", "E2E_CLI_110_RESULT",
+-					"-p", "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
+-					"--include-queries", "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
+-					"--payload-path", "/path/e2e/output/E2E_CLI_110_PAYLOAD.json",
+-				},
+-			},
+-			ExpectedResult: []ResultsValidation{
+-				{
+-					ResultsFile:    "E2E_CLI_110_RESULT",
+-					ResultsFormats: []string{"json"},
+-				},
+-			},
+-			ExpectedPayload: []string{
+-				"E2E_CLI_110_PAYLOAD.json",
+-			},
+-		},
+-		WantStatus: []int{50},
+-	}
+-
+-	Tests = append(Tests, testSample)
+-}
 ```
 
-**File**: `pkg/parser/docker/parser.go` (modified, +103/-23)
+**File**: `pkg/parser/docker/parser.go` (modified, +23/-103)
 ```diff
-@@ -4,13 +4,19 @@ import (
+@@ -4,19 +4,13 @@ import (
  	"bytes"
  	"encoding/json"
  	"fmt"
-+	"regexp"
+-	"regexp"
  	"strings"
  
  	"github.com/Checkmarx/kics/v2/pkg/model"
@@ -2089,318 +2065,320 @@ Observed empirical fixes and code patches:
  	"github.com/pkg/errors"
  )
  
-+const fromStatement = "from"
-+
-+// variableRegex matches $NAME and ${NAME}, always capturing the whole variable name
-+var variableRegex = regexp.MustCompile(`\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))`)
-+
+-const fromStatement = "from"
+-
+-// variableRegex matches $NAME and ${NAME}, always capturing the whole variable name
+-var variableRegex = regexp.MustCompile(`\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))`)
+-
  // Parser is a Dockerfile parser
  type Parser struct {
  }
-@@ -54,12 +60,11 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
+@@ -60,11 +54,12 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
  	arguments := make([]Command, 0)
  	ignoreStruct := newIgnore()
  
--	args := make(map[string]string, 0)
--	envs := make(map[string]string, 0)
-+	scope := newVariableScope()
+-	scope := newVariableScope()
++	args := make(map[string]string, 0)
++	envs := make(map[string]string, 0)
  
  	for _, child := range parsed.AST.Children {
  		child.Value = strings.ToLower(child.Value)
--		if child.Value == "from" {
-+		if child.Value == fromStatement {
+-		if child.Value == fromStatement {
++		if child.Value == "from" {
  			fromValue = child.Original[5:]
  			fromValue = strings.TrimSpace(fromValue)
  			fromCount[fromValue]++
-@@ -92,17 +97,7 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
+@@ -97,7 +92,17 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
  			cmd.Value = append(cmd.Value, n.Value)
  		}
  
--		if child.Value != "arg" {
--			cmd.Value = resolveArgsAndEnvs(cmd.Value, args)
--		} else {
--			args = saveArgs(args, cmd.Value[0])
--		}
--
--		if child.Value != "env" {
--			cmd.Value = resolveArgsAndEnvs(cmd.Value, envs)
--		} else {
--			envs = saveEnvs(envs, cmd.Value)
--		}
-+		cmd.Value = scope.resolveCommand(child.Value, cmd.Value)
+-		cmd.Value = scope.resolveCommand(child.Value, cmd.Value)
++		if child.Value != "arg" {
++			cmd.Value = resolveArgsAndEnvs(cmd.Value, args)
++		} else {
++			args = saveArgs(args, cmd.Value[0])
++		}
++
++		if child.Value != "env" {
++			cmd.Value = resolveArgsAndEnvs(cmd.Value, envs)
++		} else {
++			envs = saveEnvs(envs, cmd.Value)
++		}
  
  		if fromValue == "" {
  			arguments = append(arguments, cmd)
-@@ -162,14 +157,97 @@ func (p *Parser) GetResolvedFiles() map[string]model.ResolvedFile {
+@@ -157,97 +162,14 @@ func (p *Parser) GetResolvedFiles() map[string]model.ResolvedFile {
  	return make(map[string]model.ResolvedFile)
  }
  
--func resolveArgsAndEnvs(values []string, args map[string]string) []string {
--	for i := range values {
--		for arg := range args {
--			ref1 := fmt.Sprintf("${%s}", arg)
--			values[i] = strings.Replace(values[i], ref1, args[arg], 1)
--			ref2 := fmt.Sprintf("$%s", arg)
--			values[i] = strings.Replace(values[i], ref2, args[arg], 1)
-+// variableScope tracks the ARG and ENV values visible per stage, following BuildKit scoping.
-+// ARG and ENV share one map per stage, so the last declaration of a name wins
-+type variableScope struct {
-+	globalArgs map[string]string
-+	stageVars  map[string]map[string]string // keyed by lowercase stage name
-+	vars       map[string]string
-+	inStage    bool
-+}
-+
-+func newVariableScope() *variableScope {
-+	globalArgs := make(map[string]string)
-+	return &variableScope{
-+		globalArgs: globalArgs,
-+		stageVars:  make(map[string]map[string]string),
-+		vars:       globalArgs,
-+	}
-+}
-+
-+// resolveCommand resolves a command's variables and records the ones it declares
-+func (s *variableScope) resolveCommand(name string, values []string) []string {
-+	switch name {
-+	case fromStatement:
-+		return s.enterStage(values)
-+	case "arg":
-+		// each pair sees the ones declared before it in the same instruction
-+		for i := range values {
-+			resolveArgsAndEnvs(values[i:i+1], s.vars)
-+			s.declareArg(values[i])
- 		}
-+		return values
-+	case "env":
-+		// every pair is resolved before any of them is saved
-+		values = resolveArgsAndEnvs(values, s.vars)
-+		saveEnvs(s.vars, values)
-+		return values
-+	default:
-+		return resolveArgsAndEnvs(values, s.vars)
-+	}
-+}
-+
-+// enterStage resolves FROM with the global ARGs and starts a stage that inherits the variables of a parent stage
-+func (s *variableScope) enterStage(values []string) []string {
-+	values = resolveArgsAndEnvs(values, s.globalArgs)
-+
-+	s.inStage = true
-+	s.vars = make(map[string]string)
-+	if len(values) > 0 {
-+		for k, v := range s.stageVars[strings.ToLower(values[0])] {
-+			s.vars[k] = v
-+		}
-+	}
-+
-+	const namedStageSize = 3
-+	if len(values) >= namedStageSize && strings.EqualFold(values[1], "as") {
-+		// shared map, so later declarations of this stage are recorded too
-+		s.stageVars[strings.ToLower(values[2])] = s.vars
-+	}
-+
-+	return values
-+}
-+
-+// declareArg records an ARG. Inside a stage, an ARG without a value takes the global default
-+func (s *variableScope) declareArg(argValue string) {
-+	if strings.Contains(argValue, "=") {
-+		saveArgs(s.vars, argValue)
-+		return
-+	}
-+	if value, ok := s.globalArgs[argValue]; ok && s.inStage {
-+		s.vars[argValue] = value
-+	}
-+}
-+
-+// resolveArgsAndEnvs replaces every $NAME and ${NAME} found in values with the matching entry of vars.
-+// Whole variable names are matched in a single pass, so the result does not depend on map iteration order
-+// and substituted values are never expanded again. Unknown variables are kept untouched
-+func resolveArgsAndEnvs(values []string, vars map[string]string) []string {
-+	if len(vars) == 0 {
-+		return values
-+	}
-+	for i := range values {
-+		values[i] = variableRegex.ReplaceAllStringFunc(values[i], func(match string) string {
-+			sub := variableRegex.FindStringSubmatch(match)
-+			name := sub[1]
-+			if name == "" {
-+				name = sub[2]
-+			}
-+			if value, ok := vars[name]; ok {
-+				return
+-// variableScope tracks the ARG and ENV values visible per stage, following BuildKit scoping.
+-// ARG and ENV share one map per stage, so the last declaration of a name wins
+-type variableScope struct {
+-	globalArgs map[string]string
+-	stageVars  map[string]map[string]string // keyed by lowercase stage name
+-	vars       map[string]string
+-	inStage    bool
+-}
+-
+-func newVariableScope() *variableScope {
+-	globalArgs := make(map[string]string)
+-	return &variableScope{
+-		globalArgs: globalArgs,
+-		stageVars:  make(map[string]map[string]string),
+-		vars:       globalArgs,
+-	}
+-}
+-
+-// resolveCommand resolves a command's variables and records the ones it declares
+-func (s *variableScope) resolveCommand(name string, values []string) []string {
+-	switch name {
+-	case fromStatement:
+-		return s.enterStage(values)
+-	case "arg":
+-		// each pair sees the ones declared before it in the same instruction
+-		for i := range values {
+-			resolveArgsAndEnvs(values[i:i+1], s.vars)
+-			s.declareArg(values[i])
+-		}
+-		return values
+-	case "env":
+-		// every pair is resolved before any of them is saved
+-		values = resolveArgsAndEnvs(values, s.vars)
+-		saveEnvs(s.vars, values)
+-		return values
+-	default:
+-		return resolveArgsAndEnvs(values, s.vars)
+-	}
+-}
+-
+-// enterStage resolves FROM with the global ARGs and starts a stage that inherits the variables of a parent stage
+-func (s *variableScope) enterStage(values []string) []string {
+-	values = resolveArgsAndEnvs(values, s.globalArgs)
+-
+-	s.inStage = true
+-	s.vars = make(map[string]string)
+-	if len(values) > 0 {
+-		for k, v := range s.stageVars[strings.ToLower(values[0])] {
+-			s.vars[k] = v
+-		}
+-	}
+-
+-	const namedStageSize = 3
+-	if len(values) >= namedStageSize && strings.EqualFold(values[1], "as") {
+-		// shared map, so later declarations of this stage are recorded too
+-		s.stageVars[strings.ToLower(values[2])] = s.vars
+-	}
+-
+-	return values
+-}
+-
+-// declareArg records an ARG. Inside a stage, an ARG without a value takes the global default
+-func (s *variableScope) declareArg(argValue string) {
+-	if strings.Contains(argValue, "=") {
+-		saveArgs(s.vars, argValue)
+-		return
+-	}
+-	if value, ok := s.globalArgs[argValue]; ok && s.inStage {
+-		s.vars[argValue] = value
+-	}
+-}
+-
+-// resolveArgsAndEnvs replaces every $NAME and ${NAME} found in values with the matching entry of vars.
+-// Whole variable names are matched in a single pass, so the result does not depend on map iteration order
+-// and substituted values are never expanded again. Unknown variables are kept untouched
+-func resolveArgsAndEnvs(values []string, vars map[string]string) []string {
+-	if len(vars) == 0 {
+-		return values
+-	}
++func resolveArgsAndEnvs(values []string, args map[string]string) []string {
+ 	for i := range values {
+-		values[i] = variableRegex.ReplaceAllStringFunc(values[i], func(match string) string {
+-			sub := variableRegex.FindStringSubmatch(match)
+-			name := sub[1]
+-			if name == "" {
+-				name = sub[2]
+-			}
+-			if value, ok := vars[name]; ok {
+-				return value
+-			}
+-			return match
+-		})
++		for arg := range args {
++			ref1 := fmt.Sprintf("${%s}", arg)
++			values[i] = strings.Replace(values[i], ref1, args[arg], 1)
++			ref2 := fmt.Sprintf("$%s", arg)
++			values[i] = strings.Replace(values[i], ref2, args
 ```
 
-**File**: `pkg/parser/docker/parser_test.go` (modified, +516/-0)
+**File**: `pkg/parser/docker/parser_test.go` (modified, +0/-516)
 ```diff
-@@ -298,3 +298,519 @@ rUn echo "hello"
+@@ -298,519 +298,3 @@ rUn echo "hello"
  		require.Equal(t, cmdsUpper[i].(map[string]interface{})["Value"], cmdsLower[i].(map[string]interface{})["Value"])
  	}
  }
-+
-+// userValue parses the sample and returns the Value of the first USER command
-+func userValue(t *testing.T, sample string) []interface{} {
-+	t.Helper()
-+	p := &Parser{}
-+	doc, _, err := p.Parse("Dockerfile", []byte(sample))
-+	require.NoError(t, err)
-+	require.Len(t, doc, 1)
-+	for _, cmds := range doc[0]["command"].(map[string]interface{}) {
-+		for _, c := range cmds.([]interface{}) {
-+			cmd := c.(map[string]interface{})
-+			if cmd["Cmd"] == "user" {
-+				return cmd["Value"].([]interface{})
-+			}
-+		}
-+	}
-+	t.Fatal("no USER command found")
-+	return nil
-+}
-+
-+// TestParser_Parse_ResolveVariablesWithCommonPrefix tests that variables whose names are a prefix of
-+// another variable are resolved deterministically. Go map iteration order is random, so the sample
-+// is parsed many times to make an order-dependent bug visible
-+func TestParser_Parse_ResolveVariablesWithCommonPrefix(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		sample string
-+		want   []interface{}
-+	}{
-+		{
-+			name:   "ARG without braces, prefix ARG declared first",
-+			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP_USER\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "ARG without braces, prefix ARG declared last",
-+			sample: "FROM alpine:3.19\nARG APP_USER=root\nARG APP=app\nUSER $APP_USER\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "ARG with braces",
-+			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER ${APP_USER}\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "ENV without braces",
-+			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER $APP_USER\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "ENV with braces",
-+			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER ${APP_USER}\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "multiple ENV in a single instruction",
-+			sample: "FROM alpine:3.19\nENV APP=app APP_USER=root\nUSER $APP_USER\n",
-+			want:   []interface{}{"root"},
-+		},
-+		{
-+			name:   "prefix variable still resolved when followed by a non name character",
-+			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP:$APP_USER\n",
-+			want:   []interface{}{"app:root"},
-+		},
-+		{
-+			name:   "same variable used twice",
-+			sample: "FROM alpine:3.19\nARG U=root\nUSER $U:$U\n",
-+			want:   []interface{}{"root:root"},
-+		},
-+		{
-+			name:   "undefined variable is kept as is",
-+			sample: "FROM alpine:3.19\nARG APP=app\nUSER $APP_USER\n",
-+			want:   []interface{}{"$APP_USER"},
-+		},
-+		{
-+			name:   "substituted value is not expanded again",
-+			sample: "FROM alpine:3.19\nARG A=$B\nARG B=root\nUSER $A\n",
-+			want:   []interface{}{"$B"},
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			for i := 0; i < 100; i++ {
-+				require.Equal(t, tt.want, userValue(t, tt.sample), "iteration %d", i)
-+			}
-+		})
-+	}
-+}
-+
-+// Test_resolveArgsAndEnvs tests the variable substitution in isolation
-+func Test_resolveArgsAndEnvs(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		values []string
-+		args   map[string]string
-+		want   []string
-+	}{
-+		{
-+			name:   "no variables",
-+			values: []string{"root"},
-+			args:   map[string]string{"A": "x"},
-+			want:   []string{"root"},
-+		},
-+		{
-+			name:   "empty args",
-+			values: []string{"$A"},
-+			args:   map[string]string{},
-+			want:   []string{"$A"},
-+		},
-+		{
-+			name:   "prefix collision",
-+			values: []string{"$APP_USER"},
-+			args:   map[string]string{"APP": "app", "APP_USER": "root"},
-+			want:   []string{"root"},
-+		},
-+		{
-+			name:   "braces next to word characters",
-+			values: []string{"${APP}_USER"},
-+			args:   map[string]string{"APP": "app", "APP_USER": "root"},
-+			want:   []string{"app_USER"},
-+		},
-+		{
-+			name:   "all occurrences and all values",
-+			values: []string{"$A-$A", "${A}"},
-+			args:   map[string]string{"A": "x"},
-+			want:   []string{"x-x", "x"},
-+		},
-+		{
-+			name:   "variable followed by a path",
-+			values: []string{"$DIR/bin"},
-+			args:   map[string]string{"DIR": "/opt", "DIR2": "/other"},
-+			want:   []string{"/opt/bin"},
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			for i := 0; i < 100; i++ {
-+				got := resolveArgsAndEnvs(append([]string(nil), tt.values...), tt.args)
-+				require.Equal(t, tt.want, got, "iteration %d", i)
-+			}
-+		})
-+	}
-+}
-+
-+// Test_saveEnvs tests that every key/value pair of an ENV instruction is saved.
-+// The BuildKit parser emits ENV values as [key, value, delimiter] triples
-+func Test_saveEnvs(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		values []string
-+		want   map[string]string
-+	}{
-+		{name: "key=value", values: []string{"A", "1", "="}, want: map[string]string{"A": "1"}},
-+		{name: "key value", values: []string{"A", "1", ""}, want: ma
+-
+-// userValue parses the sample and returns the Value of the first USER command
+-func userValue(t *testing.T, sample string) []interface{} {
+-	t.Helper()
+-	p := &Parser{}
+-	doc, _, err := p.Parse("Dockerfile", []byte(sample))
+-	require.NoError(t, err)
+-	require.Len(t, doc, 1)
+-	for _, cmds := range doc[0]["command"].(map[string]interface{}) {
+-		for _, c := range cmds.([]interface{}) {
+-			cmd := c.(map[string]interface{})
+-			if cmd["Cmd"] == "user" {
+-				return cmd["Value"].([]interface{})
+-			}
+-		}
+-	}
+-	t.Fatal("no USER command found")
+-	return nil
+-}
+-
+-// TestParser_Parse_ResolveVariablesWithCommonPrefix tests that variables whose names are a prefix of
+-// another variable are resolved deterministically. Go map iteration order is random, so the sample
+-// is parsed many times to make an order-dependent bug visible
+-func TestParser_Parse_ResolveVariablesWithCommonPrefix(t *testing.T) {
+-	tests := []struct {
+-		name   string
+-		sample string
+-		want   []interface{}
+-	}{
+-		{
+-			name:   "ARG without braces, prefix ARG declared first",
+-			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP_USER\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "ARG without braces, prefix ARG declared last",
+-			sample: "FROM alpine:3.19\nARG APP_USER=root\nARG APP=app\nUSER $APP_USER\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "ARG with braces",
+-			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER ${APP_USER}\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "ENV without braces",
+-			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER $APP_USER\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "ENV with braces",
+-			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER ${APP_USER}\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "multiple ENV in a single instruction",
+-			sample: "FROM alpine:3.19\nENV APP=app APP_USER=root\nUSER $APP_USER\n",
+-			want:   []interface{}{"root"},
+-		},
+-		{
+-			name:   "prefix variable still resolved when followed by a non name character",
+-			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP:$APP_USER\n",
+-			want:   []interface{}{"app:root"},
+-		},
+-		{
+-			name:   "same variable used twice",
+-			sample: "FROM alpine:3.19\nARG U=root\nUSER $U:$U\n",
+-			want:   []interface{}{"root:root"},
+-		},
+-		{
+-			name:   "undefined variable is kept as is",
+-			sample: "FROM alpine:3.19\nARG APP=app\nUSER $APP_USER\n",
+-			want:   []interface{}{"$APP_USER"},
+-		},
+-		{
+-			name:   "substituted value is not expanded again",
+-			sample: "FROM alpine:3.19\nARG A=$B\nARG B=root\nUSER $A\n",
+-			want:   []interface{}{"$B"},
+-		},
+-	}
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			for i := 0; i < 100; i++ {
+-				require.Equal(t, tt.want, userValue(t, tt.sample), "iteration %d", i)
+-			}
+-		})
+-	}
+-}
+-
+-// Test_resolveArgsAndEnvs tests the variable substitution in isolation
+-func Test_resolveArgsAndEnvs(t *testing.T) {
+-	tests := []struct {
+-		name   string
+-		values []string
+-		args   map[string]string
+-		want   []string
+-	}{
+-		{
+-			name:   "no variables",
+-			values: []string{"root"},
+-			args:   map[string]string{"A": "x"},
+-			want:   []string{"root"},
+-		},
+-		{
+-			name:   "empty args",
+-			values: []string{"$A"},
+-			args:   map[string]string{},
+-			want:   []string{"$A"},
+-		},
+-		{
+-			name:   "prefix collision",
+-			values: []string{"$APP_USER"},
+-			args:   map[string]string{"APP": "app", "APP_USER": "root"},
+-			want:   []string{"root"},
+-		},
+-		{
+-			name:   "braces next to word characters",
+-			values: []string{"${APP}_USER"},
+-			args:   map[string]string{"APP": "app", "APP_USER": "root"},
+-			want:   []string{"app_USER"},
+-		},
+-		{
+-			name:   "all occurrences and all values",
+-			values: []string{"$A-$A", "${A}"},
+-			args:   map[string]string{"A": "x"},
+-			want:   []string{"x-x", "x"},
+-		},
+-		{
+-			name:   "variable followed by a path",
+-			values: []string{"$DIR/bin"},
+-			args:   map[string]string{"DIR": "/opt", "DIR2": "/other"},
+-			want:   []string{"/opt/bin"},
+-		},
+-	}
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			for i := 0; i < 100; i++ {
+-				got := resolveArgsAndEnvs(append([]string(nil), tt.values...), tt.args)
+-				require.Equal(t, tt.want, got, "iteration %d", i)
+-			}
+-		})
+-	}
+-}
+-
+-// Test_saveEnvs tests that every key/value pair of an ENV instruction is saved.
+-// The BuildKit parser emits ENV values as [key, value, delimiter] triples
+-func Test_saveEnvs(t *testing.T) {
+-	tests := []struct {
+-		name   string
+-		values []string
+-		want   map[string]string
+-	}{
+-		{name: "key=value", values: []string{"A", "1", "="}, want: map[string]string{"A": "1"}},
+-		{name: "key value", values: []string{"A", "1", ""}, want: ma
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8217** (2026-12-04): docs: preparing for release 2.2.3 (@cx-kics-release[bot])
+- **PR #8216** (2026-12-04): revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (@cx-artur-ribeiro)
+- **PR #8214** (2026-12-03): docs(queries): update queries catalog (@cx-kics-release[bot])
+- **PR #8212** (2026-12-03): docs: preparing for release 2.2.2 (@cx-kics-release[bot])
 - **PR #8208** (2026-11-26): fix(query): detect string boolean values in Docker Compose "Privileged Containers Enabled" query  (@cx-artur-ribeiro)
 - **PR #8194** (2026-11-24): [StepSecurity] Apply security best practices (@stepsecurity-app[bot])
-- **PR #8192** (2026-11-27): fix(query): terraform aws network acl with unrestricted access to rdp/ssh (@cx-rafael-carolo)
-- **PR #8187** (2026-11-24): revert(actions): remove CES CI workflows (@cx-artur-ribeiro)
-- **PR #8183** (closed): fix(query): fix FP on Terraform AWS port queries treating tcp/udp 0/0 range as all ports (@cx-carlos-mello)
-- **PR #8182** (closed): fix(query): fix FPs and FNs on Network ACL Unrestricted Access To RDP/SSH (Terraform) (@cx-carlos-mello)
 
 ---
 
@@ -2414,39 +2392,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. parser): update dockerfile parser fixing ARG and ENV vars resolution
-
-**RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2d912d0b`: parser): update dockerfile parser fixing ARG and ENV vars resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```open policy agent
-// Verified production-grade fix pattern:
-ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
-```
-
-**NEGATIVE CONSTRAINT**:
-```open policy agent
-// Induced defect failure mode:
-ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:f73955925ad073823c06b4738214c28ad8ff4f52fe6d35abbd616c10c0ba4eb0
-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:cbdf5cfebf96e817b54f797ef77aac3d716c4a52c99be249b72e251bfcb1f5ce
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d912d0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

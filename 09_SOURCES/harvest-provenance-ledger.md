@@ -16407,3 +16407,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-1833d465` | `project://minglink-dsh-infinite-gen-5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/minglink-dsh-infinite-gen-5-learnings.md` | 2026-12-05T11:02:27.906Z |
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-05T11:18:35.508Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `951cd575` | Multi-dimensional audit evidence | 2026-12-05T11:18:52.144Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-05T11:33:45.589Z |
+| `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `79706294` | Multi-dimensional audit evidence | 2026-12-05T11:33:54.530Z |
+| `learn-dom-d-e106ddee` | `project://checkmarx-kics` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-05T11:34:30.731Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T11:19:00.710Z",
+  "last_updated": "2026-12-05T11:34:33.317Z",
   "total_verified_learnings": 9227,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113746,9 +113746,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "7a7f83c0513e5a43c6e25ce26c59dbb71d3b5118a6ee3936c4e7de2c67d25f6f",
+      "content_hash": "0c3780ec27aab5772e471ab163fe62a3de3ac148c3dc0a758ad4fe7dc018e1ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:58:11.708Z"
+      "persisted_at": "2026-12-05T11:33:45.860Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113842,9 +113842,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1984b5cf807cb9e46478e5c84d2b1bb45cc388476cc691b9847485cd0cb316a7",
+      "content_hash": "37897f04086efaffb95eaba692d4b0947f3ce6dfa3e8c7d4f13216bf25c1913b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:58:35.969Z"
+      "persisted_at": "2026-12-05T11:33:58.105Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -232792,9 +232792,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "106e970bc90a14afcae458b2cfd7dd677c7a66e6660f480b1ca4592378339980",
+      "content_hash": "302782cf5c907737c26444b8d41886dbf9494d9b1a3620664f8d08c07355048d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:20:56.291Z"
+      "persisted_at": "2026-12-05T11:34:33.034Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232804,9 +232804,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "742b7ec81284643604e2cf4483d223fac83fe4d016c228b6d28494d249028c75",
+      "content_hash": "bd278896e67642cb41cfe27719079e8ac86ad0e6844f6ad0288f12619350c24e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:20:56.559Z"
+      "persisted_at": "2026-12-05T11:34:33.317Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -295903,7 +295903,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
+      "content_hash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [],
@@ -295912,7 +295912,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:58:10.919Z",
+      "verified_at": "2026-12-05T11:33:45.247Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -353789,8 +353789,8 @@
       "slug": "checkmarx-kics",
       "platform": "github",
       "source_url": "https://github.com/Checkmarx/kics",
-      "source_version": "021a21ff",
-      "content_hash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
+      "source_version": "79706294",
+      "content_hash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
       "dossier_path": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "promoted_rules": [
@@ -353825,7 +353825,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:36:03.264Z",
+      "verified_at": "2026-12-05T11:33:54.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -353867,10 +353867,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "repository": "Checkmarx/kics",
-      "source_version": "2d912d0b",
-      "content_hash": "9ed6aefc8bb5bc52a43b06a57ee4f8e0ab15b379e98d5d32fd2e686685aa1e16",
+      "source_version": "79706294",
+      "content_hash": "bb4fe64835c9fb133c9329806f0489a107b7a0c20cdb1cdb68088f09fec39de8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T20:16:46.672Z"
+      "persisted_at": "2026-12-05T11:33:54.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics",
@@ -353904,9 +353904,9 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "29faa72584cf4e3271b64134211b39803330aeff982e95079206c5a489d2f77f",
+      "content_hash": "7f52b5b8a9f4185f499a4a7bcfade91b7ca2c283da10b1c5371a7bb5685161a9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T20:17:20.757Z"
+      "persisted_at": "2026-12-05T11:34:31.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings",
@@ -357587,13 +357587,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KWIW-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4W82-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e629be166c29c22a605b8df9c0dbea6023320e89b7ad12f895ce424cb9fcc3f3",
+      "content_hash": "695bc392d111dda8affb35a30407aadcb2da7e39a72efe125cd43368bd36c28b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T11:19:00.008Z"
+      "persisted_at": "2026-12-05T11:34:32.738Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

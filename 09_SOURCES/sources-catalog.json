@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
-    "lastHarvestedAt": "2026-12-01T15:58:11.362Z",
+    "contentHash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
+    "lastHarvestedAt": "2026-12-05T11:33:45.589Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -5503,10 +5503,10 @@
     "repository": "Checkmarx/kics",
     "platform": "github",
     "sourceUrl": "https://github.com/Checkmarx/kics",
-    "sourceVersion": "021a21ff",
+    "sourceVersion": "79706294",
     "license": "Apache-2.0",
-    "contentHash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
-    "lastHarvestedAt": "2026-12-03T15:36:03.573Z",
+    "contentHash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
+    "lastHarvestedAt": "2026-12-05T11:33:54.530Z",
     "learningId": "learn-github-checkmarx-kics"
   },
   "olric-data-olric": {
