@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T20:00:44.902Z",
+  "last_updated": "2026-12-05T20:10:47.160Z",
   "total_records": 3446,
   "domains": {
     "A": {
@@ -14483,8 +14483,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-research-knowledge-intelligence-meta-llama-llam.md",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "content_hash": "3ada14ef3b624c5433207d8cacde643fc0985dc980e3140801ae707765538d4b",
-      "created_at": "2026-12-01T22:41:57.451Z"
+      "content_hash": "957e3da421eefd34828882d775d284253e48a43320cf57a8c94aaf264f795769",
+      "created_at": "2026-12-05T20:10:31.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -14549,8 +14549,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-learnings-research-knowledge-intelligence-hf-me.md",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
-      "content_hash": "9c8c19812383183e6e0a1cf57ba134b9bf8dd641da35eb10af04864264fe6698",
-      "created_at": "2026-12-01T22:42:13.476Z"
+      "content_hash": "b47c3f83417e13c81a093844800d533dc5b8ba5da6177702edeb9665ec90c047",
+      "created_at": "2026-12-05T20:10:46.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari",
@@ -14567,8 +14567,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "59376e223dc653795f13658a24bc62cacb2504b2402e504a8b7c6c5ac258591f",
-      "created_at": "2026-12-03T06:43:48.253Z"
+      "content_hash": "a54e83cf86397c885d607e2d3709badc9f078a7dd8afb6bbf55741904a4b30ef",
+      "created_at": "2026-12-05T20:10:33.568Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14585,8 +14585,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "7fa0c8b1462b32be2f3966152ac50770174de412a86559055a6d319dd6c84ae8",
-      "created_at": "2026-12-03T06:43:59.846Z"
+      "content_hash": "4d181c78e77e160b802878f045c1e652bc23c54138323fb3218be93dfb49fed2",
+      "created_at": "2026-12-05T20:10:45.175Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -16237,8 +16237,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "6e103c317b90d05b8200907087094d322fa62a4f0db8df38abf5a178ff1643ee",
-      "created_at": "2026-12-05T20:00:44.902Z"
+      "content_hash": "3fab367ed5d92196ce798b8c2a077676afe3220e4f629007f7dfb503040cf51e",
+      "created_at": "2026-12-05T20:10:47.160Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

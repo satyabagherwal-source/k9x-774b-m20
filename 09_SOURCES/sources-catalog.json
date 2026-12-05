@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "82f0d2d896ba42b8f7fb4ef70ad5bd9343e1e6c9defd614e9a528615cee20886",
-    "lastHarvestedAt": "2026-12-01T22:41:57.084Z",
+    "contentHash": "cd41c11d85631f9a945203b5ac19a2a3beaa73299dc0c533fdbd9638de5dd817",
+    "lastHarvestedAt": "2026-12-05T20:10:31.491Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "0e7e4ab1",
+    "sourceVersion": "2fe99248",
     "license": "Apache-2.0",
-    "contentHash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
-    "lastHarvestedAt": "2026-12-03T06:43:47.971Z",
+    "contentHash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
+    "lastHarvestedAt": "2026-12-05T20:10:32.930Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

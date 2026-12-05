@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:00:45.327Z",
+  "last_updated": "2026-12-05T20:10:47.628Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T19:30:49.018Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-05T20:00:44.124Z",
+      "processed_at": "2026-12-05T20:10:46.308Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1238,9 +1238,9 @@
       "staged_for_review": 0
     },
     "domcyrus-rustnet-learnings.md": {
-      "processed_at": "2026-12-03T06:43:58.918Z",
+      "processed_at": "2026-12-05T20:10:43.048Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "jestjs-jest-learnings.md": {
       "processed_at": "2026-11-12T21:31:22.990Z",
@@ -2383,7 +2383,7 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-llama-2-7b-chat-hf-learnings.md": {
-      "processed_at": "2026-12-01T22:42:13.065Z",
+      "processed_at": "2026-12-05T20:10:45.685Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8085,
+  "total_dossiers_evaluated": 8088,
   "total_canonical_promoted": 757,
-  "total_staged_for_review": 6039
+  "total_staged_for_review": 6041
 }

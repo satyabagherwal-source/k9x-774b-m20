@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:00:30.241Z",
+  "last_updated": "2026-12-05T20:10:33.003Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1265,14 +1265,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "82f0d2d896ba42b8f7fb4ef70ad5bd9343e1e6c9defd614e9a528615cee20886",
-      "verified_at": "2026-12-01T22:41:57.095Z",
+      "content_hash": "cd41c11d85631f9a945203b5ac19a2a3beaa73299dc0c533fdbd9638de5dd817",
+      "verified_at": "2026-12-05T20:10:31.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:41:57.095Z"
+      "last_updated": "2026-12-05T20:10:31.499Z"
     },
     "meta-llama/Llama-2-7b": {
       "repository": "meta-llama/Llama-2-7b",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
-      "verified_at": "2026-12-03T06:43:47.978Z",
+      "content_hash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
+      "verified_at": "2026-12-05T20:10:33.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:43:47.978Z"
+      "last_updated": "2026-12-05T20:10:33.003Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",

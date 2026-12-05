@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T20:00:45.127Z",
+  "last_updated": "2026-12-05T20:10:47.408Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31085,
+  "total_items": 31087,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227685,7 +227685,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "82f0d2d896ba42b8f7fb4ef70ad5bd9343e1e6c9defd614e9a528615cee20886",
+      "content_hash": "cd41c11d85631f9a945203b5ac19a2a3beaa73299dc0c533fdbd9638de5dd817",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "promoted_rules": [],
@@ -227694,7 +227694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:41:56.707Z",
+      "verified_at": "2026-12-05T20:10:31.153Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227711,9 +227711,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "3ada14ef3b624c5433207d8cacde643fc0985dc980e3140801ae707765538d4b",
+      "content_hash": "957e3da421eefd34828882d775d284253e48a43320cf57a8c94aaf264f795769",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:41:57.451Z"
+      "persisted_at": "2026-12-05T20:10:31.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -227735,9 +227735,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c8c19812383183e6e0a1cf57ba134b9bf8dd641da35eb10af04864264fe6698",
+      "content_hash": "b47c3f83417e13c81a093844800d533dc5b8ba5da6177702edeb9665ec90c047",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:42:13.476Z"
+      "persisted_at": "2026-12-05T20:10:46.003Z"
     },
     "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1": {
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -227786,8 +227786,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "0e7e4ab1",
-      "content_hash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
+      "source_version": "2fe99248",
+      "content_hash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -227857,7 +227857,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T06:43:47.691Z",
+      "verified_at": "2026-12-05T20:10:32.618Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227899,10 +227899,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "0e7e4ab1",
-      "content_hash": "59376e223dc653795f13658a24bc62cacb2504b2402e504a8b7c6c5ac258591f",
+      "source_version": "2fe99248",
+      "content_hash": "a54e83cf86397c885d607e2d3709badc9f078a7dd8afb6bbf55741904a4b30ef",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T06:43:48.253Z"
+      "persisted_at": "2026-12-05T20:10:33.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -227911,10 +227911,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "73d99fe2",
-      "content_hash": "da93131159797df5c9da21b18b166413cfa62a56874d807de8e92a19c3d14de2",
+      "source_version": "2fe99248",
+      "content_hash": "520f80a9db11f64751cb3994802fd33d1e82d5286303463e31a597180af0e608",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:24:00.564Z"
+      "persisted_at": "2026-12-05T20:10:33.837Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -228027,9 +228027,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fa0c8b1462b32be2f3966152ac50770174de412a86559055a6d319dd6c84ae8",
+      "content_hash": "4d181c78e77e160b802878f045c1e652bc23c54138323fb3218be93dfb49fed2",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T06:43:59.846Z"
+      "persisted_at": "2026-12-05T20:10:45.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -228039,9 +228039,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac7513b285a5145a63cf61fbcf3a20927cd0380e693a33a69f274a56fc2ec54f",
+      "content_hash": "3a5a3dca03807133ac7c2aaec049591ea15e64d0616929734f52c9c339a39431",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:24:21.435Z"
+      "persisted_at": "2026-12-05T20:10:45.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -232913,9 +232913,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e103c317b90d05b8200907087094d322fa62a4f0db8df38abf5a178ff1643ee",
+      "content_hash": "3fab367ed5d92196ce798b8c2a077676afe3220e4f629007f7dfb503040cf51e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:00:44.902Z"
+      "persisted_at": "2026-12-05T20:10:47.160Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232925,9 +232925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f99bff07ebd7c15463dbe1ad108268fa90523f2f6f4ae80273492192888eb5ae",
+      "content_hash": "5bf79c22d95d1abcf0fd2971e309dcaad9c9600aaf4d4341c2b66a203cfb23f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:00:45.127Z"
+      "persisted_at": "2026-12-05T20:10:47.408Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -357813,13 +357813,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7VC7-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KS0V-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "77d53d29e0f111398977406d9926f9e065647170f5025327732bfd6a6083b4b4",
+      "content_hash": "1d1a7007674a611fa2d1025de2905369d9b303777aff31b7b60082219a112e00",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:00:44.648Z"
+      "persisted_at": "2026-12-05T20:10:46.879Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -431356,6 +431356,30 @@
       "content_hash": "494b5b75bdb38c60c3236f059b5ca9ec42ab0d80badda3981d2faf3e7f269625",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T19:50:42.181Z"
+    },
+    "candidate_directive-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle": {
+      "item_id": "candidate_directive-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KHJP-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle.md",
+      "title": "eliminate braille graph shimmer and add 30s/60s window toggle",
+      "repository": "domcyrus/rustnet",
+      "source_version": "2fe99248",
+      "content_hash": "28cacd2f9e7e7fe88fb8036012b70738dd78c20d9f7a908a7c3597cd15f8519f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-05T20:10:33.306Z"
+    },
+    "candidate_directive-ui-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle": {
+      "item_id": "candidate_directive-ui-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KQI6-ui-eliminate-braille-graph-shimmer-and-add-30s-60s-window-toggle.md",
+      "title": "ui): eliminate braille graph shimmer and add 30s/60s window toggle",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e297407990dad09ecaf8714bce987e6c4ec6fa7571087308e4dd0bc79102e281",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-05T20:10:44.914Z"
     }
   },
   "ai-builder-brain": {

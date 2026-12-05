@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:00:30.238Z",
-  "total_cycles_completed": 15591,
-  "total_learnings_persisted": 15591,
+  "last_updated": "2026-12-05T20:10:33.000Z",
+  "total_cycles_completed": 15593,
+  "total_learnings_persisted": 15593,
   "total_rules_promoted": 13512,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:55:31.273Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:05:17.715Z",
-      "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:15:06.571Z",
       "repository": "ai-sage/GigaChat4-37B-A4B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T20:00:30.238Z",
       "repository": "stabilityai/stable-diffusion-3-medium",
       "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:10:31.496Z",
+      "repository": "meta-llama/Llama-2-7b-chat-hf",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:10:33.000Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

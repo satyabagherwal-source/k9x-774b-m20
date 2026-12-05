@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T20:00:41.653Z",
-    "lastVerified": "2026-12-05T20:00:41.653Z",
+    "lastChecked": "2026-12-05T20:10:42.838Z",
+    "lastVerified": "2026-12-05T20:10:42.838Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T19:30:47.013Z",
+    "lastChecked": "2026-12-05T20:10:42.829Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T19:30:47.013Z"
+    "lastVerified": "2026-12-05T20:10:42.829Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -549,8 +549,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T14:37:12.425Z",
-    "lastVerified": "2026-12-05T14:37:12.425Z",
+    "lastChecked": "2026-12-05T20:10:37.782Z",
+    "lastVerified": "2026-12-05T20:10:37.782Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1691,12 +1691,12 @@
     "lastVerified": "2026-12-03T20:36:35.718Z"
   },
   "loft-sh-vcluster": {
-    "name": "loft-sh/vcluster",
+    "name": "vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T23:14:51.443Z",
-    "lastVerified": "2026-12-04T23:14:51.443Z",
+    "lastChecked": "2026-12-05T20:10:35.462Z",
+    "lastVerified": "2026-12-05T20:10:35.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
@@ -1705,7 +1705,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1d9f5651"
   },
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
@@ -4985,12 +4986,12 @@
     "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T22:41:56.250Z",
-    "lastVerified": "2026-12-01T22:41:56.250Z",
+    "lastChecked": "2026-12-05T20:10:30.647Z",
+    "lastVerified": "2026-12-05T20:10:30.647Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-    "contentHash": "82f0d2d896ba42b8f7fb4ef70ad5bd9343e1e6c9defd614e9a528615cee20886",
+    "contentHash": "cd41c11d85631f9a945203b5ac19a2a3beaa73299dc0c533fdbd9638de5dd817",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6504,8 +6505,8 @@
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T21:40:19.491Z",
-    "lastVerified": "2026-12-04T21:40:19.491Z",
+    "lastChecked": "2026-12-05T20:10:40.269Z",
+    "lastVerified": "2026-12-05T20:10:40.269Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
@@ -7143,22 +7144,21 @@
     "lastVerified": "2026-12-04T23:24:53.118Z"
   },
   "domcyrus-rustnet": {
-    "name": "rustnet",
+    "name": "domcyrus/rustnet",
     "officialUrl": "https://github.com/domcyrus/rustnet",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T12:45:12.952Z",
-    "lastVerified": "2026-12-04T12:45:12.952Z",
+    "lastChecked": "2026-12-05T20:10:32.152Z",
+    "lastVerified": "2026-12-05T20:10:32.152Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
+    "contentHash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
     "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0e7e4ab1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-autotrust-jev-27b-vl": {
     "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -11085,9 +11085,9 @@
   "williewangwei-swiftui-tutorials": {
     "name": "SwiftUI-Tutorials",
     "officialUrl": "https://github.com/WillieWangWei/SwiftUI-Tutorials",
-    "lastChecked": "2026-12-03T05:44:43.446Z",
+    "lastChecked": "2026-12-05T20:10:32.937Z",
     "revisionIdentifier": "0ced68b2",
-    "lastVerified": "2026-12-03T05:44:43.446Z"
+    "lastVerified": "2026-12-05T20:10:32.937Z"
   },
   "rdflib-rdflib": {
     "name": "RDFLib/rdflib",

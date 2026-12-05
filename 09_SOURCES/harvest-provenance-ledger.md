@@ -16507,3 +16507,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-05T19:50:22.030Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `ddb2d9f9` | Multi-dimensional audit evidence | 2026-12-05T19:50:37.519Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-05T20:00:30.232Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T20:10:31.491Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `2fe99248` | Multi-dimensional audit evidence | 2026-12-05T20:10:32.930Z |
