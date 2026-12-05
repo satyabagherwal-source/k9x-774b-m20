@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T02:45:41.306Z",
+  "last_updated": "2026-12-05T02:55:37.521Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -34603,8 +34603,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "74e1c802f42f4ce8c6614fa612b315b491c8fa79830dfb3bdfae71de04a048fb",
-      "created_at": "2026-11-28T05:55:39.718Z"
+      "content_hash": "e5ecd03601c691885837c20b1f41fdeaa3a9fc7d37ecad278133780c19c814c2",
+      "created_at": "2026-12-05T02:55:31.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",
@@ -37599,8 +37599,8 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-learnings-technical-construction-intelligence-topoteretes-cog.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "66ddb70f1d5d790391fd68a89ae3e231ab6fede83ac8209d32fa3ce2d5e3cab0",
-      "created_at": "2026-11-28T05:55:43.638Z"
+      "content_hash": "c1ed81336f4a72c69839eaa2510e5fe6694bd89d9fdebccd6ff94d4ec4ac19db",
+      "created_at": "2026-12-05T02:55:37.521Z"
     },
     "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants",
@@ -48576,8 +48576,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-research-knowledge-intelligence-ai-sage-gigachat4.md",
       "repository": "ai-sage/GigaChat4-708B-A41B",
-      "content_hash": "b239e9f59e320ed034379c57a53ba3dc2c858f4a43aebb9f3cc2df6b3f43e04b",
-      "created_at": "2026-11-27T17:32:05.306Z"
+      "content_hash": "4fdd959717742a753da1c6fbfe4572f25bb0ebef317992b2be39e81c9871fb72",
+      "created_at": "2026-12-05T02:55:16.798Z"
     },
     "DOM-D-33234269": {
       "record_id": "DOM-D-33234269",
@@ -48627,8 +48627,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-learnings-research-knowledge-intelligence-hf-ai-s.md",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
-      "content_hash": "840329a7c81f015c69a72e32a575c75b7877b36b2898901bec19497addf7f575",
-      "created_at": "2026-11-27T17:32:58.670Z"
+      "content_hash": "398af9e85b3564feaf50d76e64d71088dee439a0f9b730a417ee0e958aef2e4c",
+      "created_at": "2026-12-05T02:55:35.327Z"
     },
     "DOM-H-C23687A0": {
       "record_id": "DOM-H-C23687A0",
@@ -54599,8 +54599,8 @@
       "title": "Architecture Intelligence: zacharee/Bifrost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-architecture-intelligence-zacharee-bifrost-core-invariants.md",
       "repository": "zacharee/Bifrost",
-      "content_hash": "47c26b6c5cd048ec1e0ed1a66eea6b5c103ef23117c8b3e542b97e4e761d450a",
-      "created_at": "2026-12-02T14:58:31.442Z"
+      "content_hash": "adf7b4dbdcb00233d7e35e9f7b7cc84d3c83a44630eedf62bb2db9dde58afeab",
+      "created_at": "2026-12-05T02:55:23.597Z"
     },
     "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants",
@@ -54608,8 +54608,8 @@
       "title": "Architecture Intelligence: zacharee-bifrost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-learnings-architecture-intelligence-zacharee-bifrost-learnings-.md",
       "repository": "zacharee-bifrost-learnings",
-      "content_hash": "91dec7b3b950782e2b22fdbbb2d19ec804e3a929172aacb55c12df96ab1bde36",
-      "created_at": "2026-12-02T14:58:44.017Z"
+      "content_hash": "c100e718a35ed1a247c42c9a3bd6eab4525ab01ec7ede580addc4c710295c367",
+      "created_at": "2026-12-05T02:55:36.248Z"
     },
     "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",

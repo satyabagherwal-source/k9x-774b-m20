@@ -16252,3 +16252,6 @@
 | `CYCLE-20261205-VLIT` | `2026-12-05T02:35:26.261Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | Yes (`f0852dac...`) |
 | `CYCLE-20261205-VQHS` | `2026-12-05T02:35:32.704Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12345` | Yes (`cbd9f170...`) |
 | `CYCLE-20261205-8GXZ` | `2026-12-05T02:45:26.855Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`60c29763...`) |
+| `CYCLE-20261205-L3XC` | `2026-12-05T02:55:16.512Z` | `ai-sage/GigaChat4-708B-A41B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md` | Yes (`1c05e88b...`) |
+| `CYCLE-20261205-L8YG` | `2026-12-05T02:55:23.032Z` | `zacharee/Bifrost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12346` | Yes (`c3ac648c...`) |
+| `CYCLE-20261205-LFB2` | `2026-12-05T02:55:31.262Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12347` | Yes (`ee9816d7...`) |

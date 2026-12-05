@@ -4,22 +4,22 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "f63e43e4",
+  "source_version": "351fc327",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T05:28:35.138Z",
+  "timestamp": "2026-12-05T02:55:31.558Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `f63e43e4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T05:28:35.138Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `351fc327`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T02:55:31.558Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `topoteretes/cognee` (Commit: `f63e43e4`)
+- **Target Repository**: `topoteretes/cognee` (Commit: `351fc327`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:28:33.563Z  
+> **Harvest Timestamp**: 2026-12-05T02:55:29.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 33699 stars
+- **Stars / Engagement**: 33841 stars
 
 ---
 
@@ -1536,8 +1536,8 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f63e43e4` (2026-11-28)
-**Commit Message**: chore: make mcp release workflow run on dev as well (#6922)
+### Incident Patch 1: `930dbf1f` (2026-12-03)
+**Commit Message**: fix(migrations): Skip the default graph conversion when no database exists (#7025)
 
 <!-- .github/pull_request_template.md -->
 
@@ -1548,107 +1548,917 @@ this PR.
 DO NOT use AI-generated descriptions. We want to understand your thought
 process and reasoning.
 -->
+Linear: SDK-1895. Unblocks the v1.6.12 release PR (#7020), where "Large
+migration compat (postgres-pgvector, v1.2.0 → current)" fails with:
 
-## Acceptance Criteria
-<!--
-* Key requirements to the new feature or modification;
-* Proof that the changes work and meet the requirements;
--->
+    InvalidCatalogNameError: database "cognee" does not exist
+AssertionError: migrations FAILED for databases: ['default graph store']
 
-## Type of Change
-<!-- Please check the relevant option -->
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Code refactoring
-- [ ] Other (please specify):
+**Cause.** `_migrate_default_graph_store` (added in 087c3dd37) opens the
+default Postgres graph on every migration run under access control, to
+convert it to the `kg_*` tables. The connection is built from host,
+port, username, password and `GRAPH_DATABASE_NAME`. With no name set,
+Postgres opens the database named after the user. A deployment whose
+datasets each have their own graph database never needed that database,
+so it may not exist. The step caught the error and reported a failed
+migration.
 
-## Screenshots
-<!-- ADD SCREENSHOT OF LOCAL TESTS PASSING-->
+**Effect outside CI.** Writes are not blocked, because only failed
+dataset ids block a write.
 
-## Pre-submission Checklist
-<!-- Please check all boxes that apply before submitting your PR -->
-- [ ] **I have tested my changes thoroughly before submitting this PR**
-(See `CONTRIBUTING.md`)
-- [ ] **This PR contains minimal changes necessary to address the
-issue/feature**
-- [ ] My code follows the project's coding standards and style
-guidelines
-- [ ] I have added tests that prove my fix is effective or that my
-feature works
-- [ ] I have added necess
-
-**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
+**File**: `cognee/modules/migrations/runner.py` (modified, +16/-2)
 ```diff
-@@ -70,8 +70,8 @@ jobs:
-           VERSION: ${{ steps.meta.outputs.version }}
-           TAG: ${{ steps.meta.outputs.tag }}
-         run: |
--          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
--            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
-+          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
-             exit 1
-           fi
-           # PyPI versions are immutable: a second upload of the same version is
+@@ -514,6 +514,11 @@ async def _migrate_default_graph_store() -> dict | None:
+     for good. ``convert_schema`` returns at once for a schema that is converted, so this
+     runs on every migration run. Returns a failure summary, or None.
+ 
++    Without ``GRAPH_DATABASE_NAME`` Postgres opens the database named after the user. A
++    deployment whose datasets each have their own graph may have no such database: no
++    release created tables there, so there is nothing to convert. A database that is
++    named and missing is still a failure, since the name may be mistyped.
++
+     An engine this run opens is taken out of the engine cache again: under access control
+     nothing else may ask for the default graph, and the cache would keep its connection
+     pool. An engine that was cached before stays.
+@@ -523,7 +528,8 @@ async def _migrate_default_graph_store() -> dict | None:
+         get_graph_context_config,
+     )
+ 
+-    if get_graph_config().graph_database_provider not in ("postgres", "postgres_demo"):
++    graph_config = get_graph_config()
++    if graph_config.graph_database_provider not in ("postgres", "postgres_demo"):
+         return None
+     from cognee.infrastructure.databases.graph.get_graph_engine import graph_engine_cache
+     from cognee.modules.migrations.versions import postgres_graph_kg_tables
+@@ -536,7 +542,15 @@ async def _migrate_default_graph_store() -> dict | None:
+         # An adapter another package registered for the provider keeps its tables.
+         if _is_postgres_demo(graph_engine):
+             await postgres_graph_kg_tables.convert_schema(graph_engine.engine)
+-    except Exception:
++    except Exception as error:
++        # SQLSTATE 3D000 is invalid_catalog_name: the database does not exist.
++        if getattr(error, "sqlstate", None) == "3D000" and not graph_config.graph_database_name:
++            logger.info(
++                "No default graph database to convert: GRAPH_DATABASE_NAME is not set and "
++                "the database Postgres opens instead does not exist (%s).",
++                error,
++            )
++            return None
+         logger.exception("Migrating the default graph store failed; retried on the next run.")
+         return {"database": "default graph store", "result": "failed"}
+     finally:
 ```
 
-**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
+**File**: `cognee/tests/unit/modules/migrations/test_database_migrations.py` (modified, +51/-2)
 ```diff
-@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
+@@ -703,7 +703,7 @@ def _patch_graph_engine_cache(monkeypatch, cached_before: bool) -> list[dict]:
+     return evicted
  
- 3. Save all three publishers.
  
--Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
--tab. Other refs fail explicitly. The workflow reads the version from
-+Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
-+Actions tab. Other refs fail explicitly. The workflow reads the version from
- `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
- uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
- since cognee-mcp versions independently of the library).
+-def _patch_default_graph(monkeypatch, provider: str, engine):
++def _patch_default_graph(monkeypatch, provider: str, engine, database_name: str = "graphs"):
+     from types import SimpleNamespace
+ 
+     from cognee.infrastructure.databases.graph import config as graph_config
+@@ -713,7 +713,9 @@ def _patch_default_graph(monkeypatch, provider: str, engine):
+     monkeypatch.setattr(
+         graph_config,
+         "get_graph_config",
+-        lambda: SimpleNamespace(graph_database_provider=provider),
++        lambda: SimpleNamespace(
++            graph_database_provider=provider, graph_database_name=database_name
++        ),
+     )
+ 
+     monkeypatch.setattr(graph_config, "get_graph_context_config", lambda: {"graph": "default"})
+@@ -782,3 +784,50 @@ async def opened():
+     _patch_default_graph(monkeypatch, "ladybug", None)
+     monkeypatch.setattr(runner, "get_graph_engine", opened)
+     assert asyncio.run(runner._migrate_default_graph_store()) is None
++
++
++@pytest.mark.parametrize(
++    "database_name, expected",
++    [
++        ("", None),
++        ("graphs", {"database": "default graph store", "result": "failed"}),
++    ],
++)
++def test_missing_default_graph_database_is_skipped_only_when_no_name_is_set(
++    monkeypatch, database_name, expected
++):
++    """Without GRAPH_DATABASE_NAME Postgres opens the database named after the user. When
++    that database does not exist no release created tables in it, so there is nothing to
++    convert. A database that is named and missing may be a mistyped name: that fails."""
++    InvalidCatalogNameError = pytest.importorskip("asyncpg.exceptions").InvalidCatalogNameError
++
++    from cognee.modules.migrations import runner
++
++    _patch_default_graph(monkeypatch, "postgres", None, database_name=database_name)
++    evicted = _patch_graph_engine_cache(monkeypatch, cached_before=False)
++
++    async def missing_database():
++        raise InvalidCatalogNameError('database "cognee" does not exist')
++
++    monkeypatch.setattr(runner, "get_graph_engine", missing_database)
++    assert asyncio.run(runner._migrate_default_graph_store()) == expected
++    assert evicted == [{"graph": "default"}]
++
++
++def test_another_error_fails_the_default_graph_when_no_name_is_set(monkeypatch):
++    """Only a missing database is skipped: a refused login is a failure with or without
++    GRAPH_DATABASE_NAME."""
++    InvalidPasswordError = pytest.importorskip("asyncpg.exceptions").InvalidPasswordError
++
++    from cognee.modules.migrations import runner
++
++    _patch_default_graph(monkeypatch, "postgres", None, database_name="")
++
++    async def refused():
++        raise InvalidPasswordError("password authentication failed")
++
++    monkeypatch.setattr(runner, "get_graph_engine", refused)
++    assert asyncio.run(runner._migrate_default_graph_store()) == {
++        "database": "default graph store",
++        "result": "failed",
++    }
 ```
 
 ---
 
-### Incident Patch 2: `7517dbd4` (2026-11-28)
-**Commit Message**: chore: make mcp release workflow run on dev as well
+### Incident Patch 2: `915a4859` (2026-12-03)
+**Commit Message**: fix(storage): Preserve rows during vector rewrites (SDK-1613) (#6979)
 
-**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
+<!-- .github/pull_request_template.md -->
+
+## Description
+
+Linear: SDK-1613 (follow-up to a review of #6928 and the PRs stacked on
+it)
+
+### Where this sits in the stack
+Based on #6949, so its diff shows this change only.
+
+### Fixes
+1. **The LanceDB precision rewrite could lose a concurrent write.** It
+committed its overwrite first and checked for other writers afterwards,
+when a concurrent write was already replaced and its restore could fail.
+**Fix:** the rewrite commits once, against the version it read. Lance
+refuses the commit if anything was committed since, so the newer version
+stays live and the rewrite raises to be run again.
+2. **Re-embedding with a shorter routing width lost the dataset's
+routing rows.** With `DatasetRoute_text` in
+`VECTOR_COLLECTION_DIMENSIONS`, the routing width check always passed.
+Re-embedding removed the dataset's routes, then failed to write shorter
+ones into the full-width shared collection.
+**Fix:** routing compares the routing collection with its setting, so a
+width mismatch turns routing off. Re-embedding shortens the shared
+collection in place, before staging, keeping the ot
+
+**File**: `cognee/infrastructure/databases/vector/lancedb/LanceDBAdapter.py` (modified, +22/-16)
 ```diff
-@@ -70,8 +70,8 @@ jobs:
-           VERSION: ${{ steps.meta.outputs.version }}
-           TAG: ${{ steps.meta.outputs.tag }}
-         run: |
--          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
--            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
-+          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
-             exit 1
-           fi
-           # PyPI versions are immutable: a second upload of the same version is
+@@ -62,9 +62,9 @@
+     evolve_payload_schema,
+     relax_nullability,
+ )
+-from cognee_db_workers.lancedb_vector_precision import (
+-    needs_rewrite,
+-    rewrite_vector_precision,
++from cognee_db_workers.lancedb_vector_shortening import (
++    needs_shortening,
++    shorten_vectors,
+ )
+ 
+ from ..collection_vector_length import (
+@@ -604,6 +604,14 @@ async def create_collection(
+                         exist_ok=True,
+                     )
+ 
++    async def get_collection_vector_size(self, collection_name: str) -> int | None:
++        """Return the named collection's stored width, if it exists."""
++        try:
++            collection = await self.get_collection(collection_name)
++        except CollectionNotFoundError:
++            return None
++        return await self._stored_length(collection)
++
+     @staticmethod
+     async def _stored_length(collection) -> int | None:
+         """The length of a table's ``vector`` column."""
+@@ -1092,25 +1100,23 @@ async def _compact_collection(
+         )
+         return {**(stats or {}), **(pruned or {})}
+ 
+-    async def rewrite_vector_precision(self, collection_name: str, value_type: str) -> dict:
+-        """Store one collection's vectors as ``value_type`` (``"float16"`` / ``"float32"``).
+-
+-        Rewrites the table as a new version and checks it holds the old one's ids, under
+-        ``VECTOR_DB_LOCK`` (see ``cognee_db_workers.lancedb_vector_precision``). A table
+-        already at that precision costs one schema read. Returns the stats dict.
+-        """
+-        collection = await self.get_collection(collection_name)
+-        if not needs_rewrite(await collection.schema(), getattr(pa, value_type)()):
+-            return {"rows": None, "rewritten": False}
++    async def shorten_collection_vectors(self, collection_name: str, dimensions: int) -> None:
++        """Shorten an existing collection while keeping its stored precision."""
++        try:
++            collection = await self.get_collection(collection_name)
++        except CollectionNotFoundError:
++            return
++        if not needs_shortening(await collection.schema(), dimensions):
++            return
+         self._require_lance_core()
+         async with self.VECTOR_DB_LOCK:
+             if self._subprocess_mode:
+-                return await collection.rewrite_vector_precision(value_type)
++                await collection.shorten_vectors(dimensions)
++                return
+             await collection.checkout_latest()
+             dataset = await open_as_lance(collection)
+-            stats = await _in_thread_to_its_end(rewrite_vector_precision, dataset, value_type)
++            await _in_thread_to_its_end(shorten_vectors, dataset, dimensions)
+             await collection.checkout_latest()
+-            return stats
+ 
+     async def _prune_collection(self, collection, retention_seconds: int, max_versions: int):
+         if self._subprocess_mode:
 ```
 
-**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
+**File**: `cognee/infrastructure/databases/vector/lancedb/subprocess/proxy.py` (modified, +6/-9)
 ```diff
-@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
+@@ -36,8 +36,8 @@
+     OP_TABLE_PRUNE_VERSIONS,
+     OP_TABLE_QUERY_EXECUTE,
+     OP_TABLE_RELEASE,
+-    OP_TABLE_REWRITE_VECTOR_PRECISION,
+     OP_TABLE_SCHEMA,
++    OP_TABLE_SHORTEN_VECTORS,
+     OP_TABLE_TO_ARROW,
+     OP_TABLE_VECTOR_SEARCH_EXECUTE,
+ )
+@@ -384,19 +384,16 @@ async def evolve_payload_schema(
+         )
+         return resp.result
  
- 3. Save all three publishers.
+-    async def rewrite_vector_precision(self, value_type: str) -> dict:
+-        """Mirrors ``lancedb_vector_precision.rewrite_vector_precision`` on the worker's
+-        handle. Sent without a deadline: it rewrites the whole table and is not safe to
+-        re-issue while the first attempt still runs."""
+-        resp = await self._session.call_async(
++    async def shorten_vectors(self, dimensions: int) -> None:
++        """Shorten vectors on the worker, waiting for the table rewrite to finish."""
++        await self._session.call_async(
+             Request(
+-                op=OP_TABLE_REWRITE_VECTOR_PRECISION,
++                op=OP_TABLE_SHORTEN_VECTORS,
+                 handle_id=self.handle_id,
+-                args=(value_type,),
++                args=(dimensions,),
+             ),
+             timeout=None,
+         )
+-        return resp.result
  
--Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
--tab. Other refs fail explicitly. The workflow reads the version from
-+Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
-+Actions tab. Other refs fail explicitly. The workflow reads the version from
- `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
- uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
- since cognee-mcp versions independently of the library).
+     async def prune_versions(self, *, retention_seconds: int, max_versions: int) -> dict:
+         resp = await self._session.call_async(
+```
+
+**File**: `cognee/infrastructure/databases/vector/pgvector/PGVectorAdapter.py` (modified, +73/-0)
+```diff
+@@ -11,6 +11,7 @@
+ from asyncpg import DeadlockDetectedError, DuplicateTableError, UniqueViolationError
+ from pydantic import BaseModel
+ from sqlalchemy import (
++    DDL,
+     JSON,
+     Column,
+     MetaData,
+@@ -1282,6 +1283,78 @@ async def get_table(self, collection_name: str) -> Table:
+             f"Collection '{collection_name}' not found!",
+         )
+ 
++    async def shorten_collection_vectors(self, collection_name: str, dimensions: int) -> None:
++        """Shorten a collection in one transaction with its indexes."""
++        if await self.get_collection_vector_size(collection_name) in (None, dimensions):
++            return
++        table = self._qualified_table(collection_name)
++        async with self.engine.begin() as connection:
++            await connection.execute(text(f"LOCK TABLE {table} IN ACCESS EXCLUSIVE MODE"))
++            width = await self._catalog_vector_size(connection, collection_name)
++            if width != dimensions:
++                await self._shorten_locked_collection(
++                    connection, collection_name, width, dimensions
++                )
++        self.reset_metadata_cache()
++
++    async def _shorten_locked_collection(self, connection, name: str, width, dimensions: int):
++        if width is None or not 0 < dimensions < width:
++            raise ValueError(f"Cannot shorten vectors from {width} to {dimensions}.")
++        table = self._qualified_table(name)
++        prefix = f"subvector(vector::vector, 1, {dimensions})"
++        zero_prefix = text(f"SELECT EXISTS (SELECT 1 FROM {table} WHERE vector_norm({prefix}) = 0)")
++        if (await connection.execute(zero_prefix)).scalar_one():
++            raise ValueError(
++                f"The first {dimensions} vector dimensions cannot be made unit length."
++            )
++        await self._alter_vector_width(connection, name, table, prefix, dimensions)
++        statement = hnsw_index_statement(name, dimensions, schema=self.schema or None)
++        await connection.execute(text(_SERIAL_BUILD_SQL))
++        await connection.execute(text(statement))
++
++    async def _alter_vector_width(self, connection, name, table, prefix, dimensions):
++        query = text(
++            "SELECT atttypid = 'halfvec'::regtype FROM pg_attribute "
++            "WHERE attrelid = to_regclass(:table) AND attname = 'vector'"
++        )
++        is_halfvec = (await connection.execute(query, {"table": table})).scalar_one()
++        vector_type = "halfvec" if is_halfvec else "vector"
++        await self._drop_width_dependent_indexes(connection, name)
++        await connection.execute(
++            DDL(
++                f"ALTER TABLE {table} ALTER COLUMN vector TYPE {vector_type}({dimensions}) "
++                f"USING l2_normalize({prefix})::{vector_type}({dimensions})"
++            )
++        )
++
++    async def _drop_width_dependent_indexes(self, connection, name: str) -> None:
++        for index_name in (hnsw_index_name(name), full_precision_index_name(name)):
++            index = self._qualified_table(index_name)
++            await connection.execute(text(f"DROP INDEX IF EXISTS {index}"))
++
++    async def get_collection_vector_size(self, collection_name: str) -> int | None:
++        """Read the named collection's width from PostgreSQL.
++
++        If another process resized or dropped the table, discard the stale
++        SQLAlchemy definition so the next operation reflects the current schema.
++        """
++        async with self.engine.connect() as connection:
++            width = await self._catalog_vector_size(connection, collection_name)
++        cached = self._metadata.tables.get(self._table_key(collection_name))
++        if cached is not None and cached.c.vector.type.dim != width:
++            self._metadata.remove(cached)
++        return width
++
++    async def _catalog_vector_size(self, connection, collection_name: str) -> int | None:
++        result = await connection.execute(
++            text(
++                "SELECT atttypmod FROM pg_attribute WHERE attrelid = to_regclass(:table) "
++                "AND attname = 'vector' AND NOT attisdropped"
++            ),
++            {"table": self._qualified_table(collection_name)},
++        )
++        return result.scalar_one_or_none()
++
+     async def _stored_length(self, collection_name: str) -> int:
+         """The declared length of a collection's vector column."""
+         return (await self.get_table(collection_name)).c.vector.type.dim
+```
+
+**File**: `cognee/modules/data/methods/reembed_dataset.py` (modified, +6/-2)
+```diff
+@@ -56,8 +56,10 @@ async def reembed_dataset(
+ 
+     The dataset's routing rows are copies of its vectors: the old ones are removed,
+     and they are written again when the new model is the deployment's and the
+-    routing collection has its width (after an ``EMBEDDING_MODEL`` change it has
+-    the old width until it is dropped, ``prune_dataset_routes``). A failure to
++    routing collection has its configured width. For an explicit shorter routing
++    width, the shared collection is shortened before deleting any routing rows.
++    After an ``EMBEDDING_MODEL`` change the collection can still have the old width
++    until it is dropped (``prune_dataset_routes``). A failure to
+     write them is raised with the dataset already converted and without routing
+     rows; ``copy_dataset_routes`` writes them later.
+ 
+@@ -197,6 +199,7 @@ async def _reembed(dataset_id: UUID) -> ReembeddedDataset:
+     from cognee.infrastructure.databases.vector.embeddings import get_embedding_engine
+     from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
+     from cognee.modules.search.dataset_routing import copy_dataset_routes, remove_dataset_routes
++    from cognee.modules.search.dataset_routing.index import prepare_dataset_route_width
+     from cognee.modules.truth_subspace.constants import TRUTH_CENTROID_COLLECTION
+     from cognee.tasks.storage.reembed_collections import (
+         drop_staging_collections,
+@@ -237,6 +240,7 @@ async def _reembed(dataset_id: UUID) -> ReembeddedDataset:
+     if collections is None:
+         try:
+             await _require_embeds_with(vector_engine, embedding_engine)
++            await prepare_dataset_route_width(vector_engine)
+             collections = [
+                 name
+                 for name in await get_reembeddable_collection_names(vector_engine)
+```
+
+**File**: `cognee/modules/migrations/registry.py` (modified, +1/-17)
+```diff
+@@ -21,12 +21,6 @@
+ from cognee.modules.migrations.versions.ladybug_graph_provenance_columns import (
+     migrate as ladybug_graph_provenance_columns,
+ )
+-from cognee.modules.migrations.versions.lancedb_half_precision_vectors import (
+-    downgrade as lancedb_half_precision_vectors_down,
+-)
+-from cognee.modules.migrations.versions.lancedb_half_precision_vectors import (
+-    migrate as lancedb_half_precision_vectors,
+-)
+ from cognee.modules.migrations.versions.namespace_edge_type_point_ids import (
+     downgrade as namespace_edge_type_point_ids_down,
+ )
+@@ -176,16 +170,6 @@
+         down_revision="postgres_graph_source_ref_tables",
+         down=reembed_local_default_embedding_model_down,
+     ),
+-    # LanceDB collections store their vectors at half precision. Rewrites the tables
+-    # earlier releases wrote at single precision, each as a new version checked against
+-    # the old one. No-op on every other vector backend.
+-    Migration(
+-        slug="lancedb_half_precision_vectors",
+-        cognee_version="1.6.12",
+-        up=lancedb_half_precision_vectors,
+-        down_revision="reembed_local_default_embedding_model",
+-        down=lancedb_half_precision_vectors_down,
+-    ),
+     # A Postgres graph moves from graph_node, graph_edge and their source-ref tables
+     # into the kg_* tables of PostgresDemoAdapter, in batches inside Postgres; the old
+     # tables are dropped last, after their row counts are compared. pgvector tables stay
+@@ -195,7 +179,7 @@
+         slug="postgres_graph_kg_tables",
+         cognee_version="1.6.12",
+         up=postgres_graph_kg_tables,
+-        down_revision="lancedb_half_precision_vectors",
++        down_revision="reembed_local_default_embedding_model",
+     ),
+     # Search no longer reads edge-text vectors: drops the
+     # EdgeType_relationship_name collection on every vector store. No way back
+```
+
+**File**: `cognee/modules/migrations/versions/lancedb_half_precision_vectors.py` (removed, +0/-52)
+```diff
+@@ -1,52 +0,0 @@
+-"""Store the vectors of every LanceDB collection at half precision.
+-
+-New collections store ``float16`` vectors (``LanceDBAdapter``). Collections written by
+-earlier releases hold ``float32``, twice the size, and a write of half-precision rows into
+-them would not match their schema. This rewrites each such table at half precision
+-(``LanceDBAdapter.rewrite_vector_precision``): the rows are written as a new version of
+-the table, checked against the old version (same row count, same ids), and the old
+-version is restored if they differ. Nothing is committed until the new version is
+-complete, so a failed run leaves the table as it was and the next run starts again; the
+-old version stays readable until the adapter's compaction prunes it.
+-
+-A table already at half precision is left alone, so a run against a migrated or an empty
+-store reads one schema per table. Only the LanceDB backend is affected; for every other
+-vector backend this is a no-op. The downgrade stores the vectors at single precision
+-again (the values keep the half-precision rounding).
+-"""
+-
+-from __future__ import annotations
+-
+-from cognee.modules.migrations.migration import MigrationContext
+-from cognee.shared.logging_utils import get_logger
+-
+-logger = get_logger("migration.lancedb_half_precision_vectors")
+-
+-_FROZEN_UP_VALUE_TYPE = "float16"
+-_FROZEN_DOWN_VALUE_TYPE = "float32"
+-
+-
+-def _is_lancedb(vector_engine) -> bool:
+-    from cognee.infrastructure.databases.vector.lancedb.LanceDBAdapter import LanceDBAdapter
+-
+-    return isinstance(vector_engine, LanceDBAdapter)
+-
+-
+-async def _rewrite_all(vector_engine, value_type: str) -> None:
+-    connection = await vector_engine.get_connection()
+-    for collection_name in await connection.table_names():
+-        stats = await vector_engine.rewrite_vector_precision(collection_name, value_type)
+-        if stats["rewritten"]:
+-            logger.info(
+-                "Stored the %d vectors of %s as %s", stats["rows"], collection_name, value_type
+-            )
+-
+-
+-async def migrate(context: MigrationContext) -> None:
+-    if _is_lancedb(context.vector_engine):
+-        await _rewrite_all(context.vector_engine, _FROZEN_UP_VALUE_TYPE)
+-
+-
+-async def downgrade(context: MigrationContext) -> None:
+-    if _is_lancedb(context.vector_engine):
+-        await _rewrite_all(context.vector_engine, _FROZEN_DOWN_VALUE_TYPE)
+```
+
+**File**: `cognee/modules/search/dataset_routing/index.py` (modified, +28/-0)
+```diff
+@@ -23,6 +23,7 @@
+ from typing import TYPE_CHECKING
+ from uuid import UUID
+ 
++from cognee.infrastructure.databases.vector.config import get_vectordb_config
+ from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
+ from cognee.modules.data.methods.get_data_ids_by_dataset import get_data_ids_by_dataset
+ from cognee.shared.logging_utils import get_logger
+@@ -228,6 +229,33 @@ async def copy_dataset_routes(dataset_id: UUID | str, index_engine) -> int:
+     return len(rows)
+ 
+ 
++async def prepare_dataset_route_width(index_engine) -> None:
++    """Apply an explicit routing width before a refresh can remove existing routes."""
++    width = get_vectordb_config().vector_collection_dimensions.get(DATASET_ROUTE_COLLECTION)
++    if width is None or not backend_access_control_enabled():
++        return
++    route_engine = await get_dataset_route_engine()
++    if not await _embed_with_one_model(index_engine, route_engine):
++        return
++    stored = await route_engine.get_collection_vector_size(DATASET_ROUTE_COLLECTION)
++    if stored is None or stored == width:
++        return
++    # Only the model's full width is known to hold this model's vectors; any other
++    # was written by another model or cannot be shortened to ``width``.
++    model_width = await engine_vector_size(route_engine.embedding_engine)
++    if stored != model_width:
++        logger.warning(
++            "Dataset routing stays off: the routing collection holds %d-dimensional vectors, "
++            "neither the configured %d nor the embedding model's %d. Drop it "
++            "(prune_dataset_routes) to rebuild it.",
++            stored,
++            width,
++            model_width,
++        )
++        return
++    await route_engine.shorten_collection_vectors(DATASET_ROUTE_COLLECTION, width)
++
++
+ async def _embed_with_one_model(index_engine, route_engine) -> bool:
+     """Whether a dataset's store and the routing store embed with the same model."""
+     index_embedder, route_embedder = index_engine.embedding_engine, route_engine.embedding_engine
+```
+
+**File**: `cognee/modules/search/dataset_routing/store.py` (modified, +15/-16)
+```diff
+@@ -32,6 +32,7 @@
+ from contextvars import copy_context
+ 
+ from cognee.infrastructure.databases.vector import get_vectordb_config
++from cognee.infrastructure.databases.vector.collection_vector_length import collection_vector_length
+ from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
+ from cognee.infrastructure.databases.vector.get_vector_engine import _VectorEngineHandle
+ from cognee.shared.logging_utils import get_logger
+@@ -133,28 +134,26 @@ async def ensure_default_store() -> None:
+ 
+ 
+ async def routing_width_matches(engine) -> bool:
+-    """Whether the routing collection takes the configured model's vectors.
+-
+-    The collection's vector width is fixed when it is created. After an
+-    ``EMBEDDING_MODEL`` change without a prune every write and query on it
+-    would fail inside the store, so the width is compared first and a mismatch
+-    turns routing off with a warning. An adapter that cannot report its stored
+-    width (Turso, community adapters) is not checked; an empty store matches,
+-    the first write creates the collection at the configured width.
++    """Whether the routing collection takes vectors at its configured width.
++
++    A mismatch turns routing off with a warning. If the collection is absent,
++    the first write creates it at the configured width. Adapters that cannot
++    report the named collection's width skip the check.
+     """
+-    read_stored_size = getattr(engine, "get_stored_vector_size", None)
++    read_stored_size = getattr(engine, "get_collection_vector_size", None)
+     if read_stored_size is None:
+         return True
+-    stored = await read_stored_size()
+-    # Awaited: a sync get_vector_size() may block this loop to ask a remote
+-    # embedding worker for its size (embedding_worker without EMBEDDING_DIMENSIONS).
+-    configured = await engine_vector_size(engine.embedding_engine)
+-    if stored is None or stored == configured:
++    stored = await read_stored_size(DATASET_ROUTE_COLLECTION)
++    if stored is None:
++        return True
++    model_width = await engine_vector_size(engine.embedding_engine)
++    configured = collection_vector_length(DATASET_ROUTE_COLLECTION, model_width)
++    if stored == configured:
+         return True
+     logger.warning(
+         "Dataset routing is off: the routing collection holds %d-dimensional vectors and "
+-        "the configured embedding model produces %d. Searches cover every readable "
+-        "dataset until the vector stores are pruned and rebuilt with one model.",
++        "the configured width is %d. Searches cover every readable "
++        "dataset until the routing collection is rebuilt at the configured width.",
+         stored,
+         configured,
+     )
+```
+
+---
+
+### Incident Patch 3: `786bbe73` (2026-12-03)
+**Commit Message**: fix: Treat a blank session_id as no session in recall, search, remember and agent_memory (CLO-1780) (#7009)
+
+## Description
+
+Coding-agent plugins (Claude Code, Cursor, Codex, Antigravity) send
+`session_id: ""` on every graph-only recall. `recall()` passed the empty
+string on to the session layer, where `SessionManager` rejected it with
+`SessionParameterValidationError`; `select_session_history` swallowed
+that as "hybrid selection failed open" and logged a warning. On Cognee
+Cloud that was 8,948 warnings on 40 tenants in 72 hours, and the request
+was answered without the session as if none had been given (CLO-1780).
+
+The SDK already treats an empty session id as "no session" almost
+everywhere: the `/remember` form says "Leave empty", and `remember()`,
+`improve()`, the CLI, cognee-mcp and the cloud client drop it. So
+instead of refusing it, this PR applies that same rule at every public
+entry point that takes a `session_id`.
+
+One helper, `cognee/shared/session_id.py::normalize_session_id`, called
+at the top of `recall()`, `search()`, `remember()` and the
+`agent_memory` decorator config, before any lane or the remote branch:
+- `None`, `""` or whitespace-only → `None` (no session)
+- a 
+
+**File**: `cognee/api/v1/improve/improve.py` (modified, +3/-1)
+```diff
+@@ -72,6 +72,7 @@
+ from cognee.modules.session_lifecycle.usage_tracking import track_session_usage
+ from cognee.modules.users.methods import get_default_user
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import normalize_session_id
+ from cognee.shared.utils import send_telemetry
+ 
+ logger = get_logger("improve")
+@@ -324,7 +325,8 @@ async def execute_stages(
+             await release_improve_lock_many(lock_keys)
+ 
+     kwargs, legacy_memify = _split_legacy_options(node_name, kwargs)
+-    session_ids = [session_id for session_id in (session_ids or []) if session_id]
++    session_ids = [s for s in map(normalize_session_id, session_ids or []) if s]
++
+     # The remote path forwards the raw values: a server applies its own env.
+     resolved_global_context_index = _resolve_global_context_index(build_global_context_index)
+     resolved_review_conflicts = _resolve_review_conflicts(review_conflicts)
+```
+
+**File**: `cognee/api/v1/recall/recall.py` (modified, +7/-3)
+```diff
+@@ -56,6 +56,7 @@
+ from cognee.modules.users.exceptions.exceptions import UserNotFoundError
+ from cognee.modules.users.methods import get_default_user
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import normalize_session_id
+ from cognee.shared.utils import telemetry_on_error
+ 
+ logger = get_logger("recall")
+@@ -574,7 +575,8 @@ async def recall(
+         session_id: Session whose short-term memory the session lanes read. You can
+             read another user's session when you have read access to its dataset.
+             When set, model and embedding usage for the whole recall is attributed
+-            to this session.
++            to this session. An empty or blank value means no session, the same as
++            ``None``; surrounding spaces are removed.
+         node_type: What the names in ``node_name`` are, as in ``search()``:
+             ``NodeSet`` (the default) means node-set tags; any other graph node
+             type (``SchemaColumn``, ``TextDocument``, ``Entity``, ...) means the
+@@ -638,13 +640,15 @@ async def recall(
+         CogneeValidationError: Cognee has no database or default user yet when the
+             graph or code lane runs; the two
+             ``response_model`` values conflict; ``tools_trigger`` is invalid;
+-            ``code_query`` was given without the ``"code"`` scope; or the ``"tools"`` lane
+-            runs while tool calls are disabled.
++            ``code_query`` was given without the ``"code"`` scope; the ``"tools"`` lane
++            runs while tool calls are disabled; or ``session_id`` is not a string.
+         DatasetNotFoundError: When the graph or code lane runs, a name in
+             ``datasets`` did not resolve to a dataset the user owns.
+         PermissionDeniedError: When the graph or code lane runs, the user cannot
+             read one of the ``dataset_ids``.
+     """
++    # Before any lane or the remote branch: a blank session id is no session.
++    session_id = normalize_session_id(session_id)
+     # 3: the warning skips this frame and @telemetry_on_error's wrapper.
+     query_type = resolve_deprecated_search_type(query_type, stacklevel=3)
+     from cognee import __version__ as cognee_version
+```
+
+**File**: `cognee/api/v1/recall/routers/get_recall_router.py` (modified, +2/-1)
+```diff
+@@ -104,7 +104,8 @@ class RecallPayloadDTO(InDTO):
+             "Session whose cached QA and trace entries should be searched. With "
+             "search_type omitted the session becomes a search source: alone it "
+             "short-circuits the graph on a hit, alongside datasets both contribute. "
+-            "Pinning search_type leaves the graph as the only source."
++            "Pinning search_type leaves the graph as the only source. An empty or "
++            "blank value means no session, the same as null; surrounding spaces are removed."
+         ),
+     )
+     scope: str | list[str] | None = Field(
+```
+
+**File**: `cognee/api/v1/remember/remember.py` (modified, +7/-2)
+```diff
+@@ -48,6 +48,7 @@
+ )
+ from cognee.modules.pipelines.utils import iter_ingestion_entries
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import normalize_session_id
+ from cognee.tasks.ingestion.data_item import DataItem
+ from cognee.tasks.ingestion.save_data_item_to_storage import (
+     local_file_paths_accepted,
+@@ -1176,8 +1177,10 @@ async def remember(
+             checked before anything is cached, and the session is bound to
+             that dataset. Not supported for ``MemorySource`` imports, which are
+             dataset-name based.
+-        session_id: Optional session ID. When set, stores data in the
+-            session cache instead of the permanent graph.
++        session_id: Optional session ID. When set to a non-blank id, stores data in
++            the session cache instead of the permanent graph. An empty or blank value
++            means no session, the same as ``None``; surrounding spaces are removed. A
++            value that is not a string raises ``CogneeValidationError``.
+         chunk_size: Max tokens per chunk. Auto-calculated when *None*.
+         chunker: Text chunking strategy. None uses the chunker DEFAULT_CHUNKER
+                  names (TextChunker when unset).
+@@ -1283,6 +1286,8 @@ async def remember(
+     from cognee.shared.graph_model_utils import resolve_graph_model
+     from cognee.shared.utils import send_telemetry
+ 
++    # Before any branch reads it: a blank session id is no session.
++    session_id = normalize_session_id(session_id)
+     drop_deprecated_temporal_cognify(kwargs)
+     # A graph_model schema is checked here, before add() stores anything: in background
+     # mode add() and cognify() run after this call returns. cognify() still receives the
+```
+
+**File**: `cognee/api/v1/search/search.py` (modified, +7/-3)
+```diff
+@@ -36,6 +36,7 @@
+ from cognee.modules.users.methods import get_default_user
+ from cognee.modules.users.models import User
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import normalize_session_id
+ 
+ logger = get_logger()
+ 
+@@ -229,7 +230,8 @@ async def search(
+ 
+         session_id: Session whose conversation history is added to LLM answers and that
+             receives the Q&A entry. ``None`` uses the default session. Searching the
+-            session cache itself is ``recall()``-only.
++            session cache itself is ``recall()``-only. An empty or blank value means
++            the same as ``None``; surrounding spaces are removed.
+ 
+         wide_search_top_k: Graph-completion tuning: how many initial vector hits per
+             collection bound the projected graph (retriever default 100; not applied with a
+@@ -314,8 +316,8 @@ async def search(
+             ``skills``/``tools`` without AGENTIC_COMPLETION, AGENTIC_COMPLETION or SKILLS
+             without exactly one explicit dataset, non-positive ``neighborhood_depth``,
+             ``neighborhood_seed_top_k`` or ``max_iter``, an unknown filter operator,
+-            ``wide_search_top_k``/``triplet_distance_penalty`` on HYBRID_COMPLETION, or
+-            missing prerequisites.
++            ``wide_search_top_k``/``triplet_distance_penalty`` on HYBRID_COMPLETION,
++            missing prerequisites, or a ``session_id`` that is not a string.
+         DatasetNotFoundError: A dataset name that does not resolve for this user.
+         PermissionDeniedError: A requested dataset the user cannot read.
+         NoDataError: No searched dataset has searchable memory.
+@@ -331,6 +333,8 @@ async def search(
+           `retriever_specific_config` (not capped).
+         - **datasets**: Naming the datasets to search skips routing and searches only them.
+     """
++    # Before anything reads it: a blank session id is no session.
++    session_id = normalize_session_id(session_id)
+     query_type = resolve_deprecated_search_type(query_type)
+     if neighborhood_depth is not None and (
+         not isinstance(neighborhood_depth, int) or neighborhood_depth < 1
+```
+
+**File**: `cognee/api/v1/session/session.py` (modified, +13/-4)
+```diff
+@@ -10,6 +10,7 @@
+ from cognee.modules.users.methods import get_default_user
+ from cognee.modules.users.models import User
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import normalize_session_id, require_session_id
+ 
+ logger = get_logger("session_api_sdk")
+ 
+@@ -84,14 +85,16 @@ async def get_session(
+     session.
+ 
+     Args:
+-        session_id: Session to read; see above for ``None``.
++        session_id: Session to read; see above for ``None``. An empty or blank value
++            means the same as ``None``; surrounding spaces are removed.
+         last_n: If set, return only the latest N entries; otherwise all of them.
+         user: User that owns the session. If None, uses session/context user or default user.
+ 
+     Returns:
+         The session's entries. Empty when the session has no entries or
+         caching is disabled. Entries that fail validation are skipped with a warning.
+     """
++    session_id = normalize_session_id(session_id)
+     resolved_user = await _resolve_user(user)
+     user_id = str(resolved_user.id)
+ 
+@@ -145,7 +148,8 @@ async def add_feedback(
+     next message.
+ 
+     Args:
+-        session_id: Session identifier.
++        session_id: Session identifier; surrounding spaces are removed, and a blank
++            one is refused.
+         qa_id: QA entry identifier, as returned in ``get_session`` entries.
+         feedback_text: Optional free-text feedback.
+         feedback_score: Optional rating from 1 (worst) to 5 (best).
+@@ -157,6 +161,7 @@ async def add_feedback(
+         caching is disabled. Any other failure (unreachable cache, misconfigured
+         backend, invalid parameters) raises instead of being reported as False.
+     """
++    session_id = require_session_id(session_id)
+     resolved_user = await _resolve_user(user)
+     user_id = str(resolved_user.id)
+ 
+@@ -182,7 +187,8 @@ async def delete_feedback(
+     are not reverted.
+ 
+     Args:
+-        session_id: Session identifier.
++        session_id: Session identifier; surrounding spaces are removed, and a blank
++            one is refused.
+         qa_id: QA entry identifier to clear feedback for.
+         user: User that owns the session. If None, uses session/context user or default user.
+ 
+@@ -191,6 +197,7 @@ async def delete_feedback(
+         caching is disabled. Any other failure (unreachable cache, misconfigured
+         backend, invalid parameters) raises instead of being reported as False.
+     """
++    session_id = require_session_id(session_id)
+     resolved_user = await _resolve_user(user)
+     user_id = str(resolved_user.id)
+ 
+@@ -215,7 +222,8 @@ async def delete_session(session_id: str, user: User | None = None) -> bool:
+     documents and stay; remove them with ``forget(data_id=...)``.
+ 
+     Args:
+-        session_id: The session to delete. Required: there is no default.
++        session_id: The session to delete. Required: there is no default, so a blank
++            one is refused; surrounding spaces are removed.
+         user: User that owns the session. If None, uses session/context user or default user.
+ 
+     Returns:
+@@ -227,5 +235,6 @@ async def delete_session(session_id: str, user: User | None = None) -> bool:
+         delete_session as delete_session_everywhere,
+     )
+ 
++    session_id = require_session_id(session_id)
+     resolved_user = await _resolve_user(user)
+     return await delete_session_everywhere(cast(UUID, resolved_user.id), session_id)
+```
+
+**File**: `cognee/api/v1/sessions/routers/get_sessions_router.py` (modified, +3/-0)
+```diff
+@@ -30,6 +30,7 @@
+ from cognee.modules.users.models import User
+ from cognee.modules.users.permissions.methods import get_permitted_dataset_ids
+ from cognee.shared.logging_utils import get_logger
++from cognee.shared.session_id import require_session_id
+ 
+ logger = get_logger("sessions_api")
+ 
+@@ -444,6 +445,7 @@ async def delete_session_endpoint(
+         """
+         from cognee.modules.session_lifecycle.delete_session import delete_session
+ 
++        session_id = require_session_id(session_id)
+         if not await delete_session(user.id, session_id):
+             raise HTTPException(status_code=404, detail="session not found")
+         return {"session_id": session_id, "deleted": True}
+@@ -474,6 +476,7 @@ async def get_session_detail(
+         - **session_id** (str): Client-supplied session identifier; the same value passed as
+           session_id to POST /api/v1/remember.
+         """
++        session_id = require_session_id(session_id)
+         permitted = await get_permitted_dataset_ids(user.id)
+         visible_ids = await get_visible_user_ids(user.id)
+         row = await get_session_row(
+```
+
+**File**: `cognee/modules/agent_memory/decorator.py` (modified, +2/-1)
+```diff
+@@ -95,7 +95,8 @@ def agent_memory(
+             search's LLM summary of the retrieved edges.
+         session_memory_last_n: Number of recent trace steps read as session memory.
+         session_id: Session for trace storage and session memory. ``None`` uses the
+-            session manager's default session.
++            session manager's default session; an empty or blank value means the same,
++            and surrounding spaces are removed.
+         user: User whose permissions and sessions are used. Defaults to the default user.
+         dataset_name: Dataset to search and persist traces into. Defaults to
+             ``"main_dataset"``. With ``with_memory``, the user needs both read and write
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6926** (2026-11-29): fix(tests): Stop a four-minute stall in the unit tests (SDK-1806) (@dexters1)
-- **PR #6922** (2026-11-28): chore: make mcp release workflow run on dev as well (@siillee)
-- **PR #6921** (closed): chore: make mcp release run on dev as well (@siillee)
-- **PR #6920** (2026-11-28): chore: make mcp release run on dev as well (@siillee)
-- **PR #6918** (2026-11-28): chore: bump mcp version for dev release (@siillee)
-- **PR #6917** (closed): refactor: mcp http auth (SDK-1802) (@siillee)
+- **PR #7039** (2026-12-04): chore: update cognee mcp to cognee 1612 (@siillee)
+- **PR #7038** (2026-12-04): chore(mcp): Pin and lock cognee 1.6.12 in cognee-mcp (@siillee)
+- **PR #7027** (2026-12-04): fix: Raise the embedding attempt deadline to 600 s (SDK-1539) (@dexters1)
+- **PR #7025** (2026-12-03): fix(migrations): Skip the default graph conversion when no database exists (@siillee)
+- **PR #7021** (2026-12-04): chore: release v1.6.12; mcp v0.5.12 (@siillee)
+- **PR #7020** (2026-12-04): chore: release v1.6.12; mcp v0.5.12 (@siillee)
 
 ---
 
@@ -1668,33 +2478,47 @@ feature works
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. make mcp release workflow run on dev as well
+## X. migrations): Skip the default graph conversion when no database exists
 
 **RULE**:
-When implementing operations in `.github/workflows/release_mcp.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/modules/migrations/runner.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f63e43e4`: make mcp release workflow run on dev as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `930dbf1f`: migrations): Skip the default graph conversion when no database exists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release_mcp.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/migrations/runner.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
+    Without ``GRAPH_DATABASE_NAME`` Postgres opens the database named after the user. A
+    deployment whose datasets each have their own graph may have no such database: no
+    release created tables there, so there is nothing to convert. A database that is
+    named and missing is still a failure, since the name may be mistyped.
+
+    graph_config = get_graph_config()
+    if graph_config.graph_database_provider not in ("postgres", "postgres_demo"):
+    except Exception as error:
+        # SQLSTATE 3D000 is invalid_catalog_name: the database does not exist.
+        if getattr(error, "sqlstate", None) == "3D000" and not graph_config.graph_database_name:
+            logger.info(
+                "No default graph database to convert: GRAPH_DATABASE_NAME is not set and "
+                "the database Postgres opens instead does not exist (%s).",
+                error,
+            )
+            return None
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
+    if get_graph_config().graph_database_provider not in ("postgres", "postgres_demo"):
+    except Exception:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f63e43e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `930dbf1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

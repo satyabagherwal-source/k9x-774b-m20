@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T02:45:41.576Z",
+  "last_updated": "2026-12-05T02:55:37.760Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30694,
+  "total_items": 30699,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114705,10 +114705,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "f63e43e4",
-      "content_hash": "2d9bfe18a1b8d4d36ac35d4aca384e1e3a57f334d04bea1c0d6122b90a2850c3",
+      "source_version": "351fc327",
+      "content_hash": "febc96b4219770d8832804f8e8fe890eb5b024bf407162029e40a2cd948d24ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:28:35.573Z"
+      "persisted_at": "2026-12-05T02:55:32.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -267665,8 +267665,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "f63e43e4",
-      "content_hash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
+      "source_version": "351fc327",
+      "content_hash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -267704,6 +267704,11 @@
           "number": 11208,
           "title": "make mcp release workflow run on dev as well",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12347,
+          "title": "Skip the default graph conversion when no database exists",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267711,7 +267716,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:28:34.611Z",
+      "verified_at": "2026-12-05T02:55:30.961Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267790,9 +267795,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes-cognee-learnings",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "640fa5a6e717fcf7e44d605c9494ea77f759adee34b6e95f5e4088e807abb506",
+      "content_hash": "062eb6620be91c6100eac62f9b4f3d9eb982dff9add813b91c9dc394222ad430",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:28:39.932Z"
+      "persisted_at": "2026-12-05T02:55:37.760Z"
     },
     "learn-github-nguyenphutrong-quotio": {
       "learning_id": "learn-github-nguyenphutrong-quotio",
@@ -307796,10 +307801,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "dbc515bd",
-      "content_hash": "74e1c802f42f4ce8c6614fa612b315b491c8fa79830dfb3bdfae71de04a048fb",
+      "source_version": "351fc327",
+      "content_hash": "e5ecd03601c691885837c20b1f41fdeaa3a9fc7d37ecad278133780c19c814c2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T05:55:39.718Z"
+      "persisted_at": "2026-12-05T02:55:31.807Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -318389,9 +318394,9 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "66ddb70f1d5d790391fd68a89ae3e231ab6fede83ac8209d32fa3ce2d5e3cab0",
+      "content_hash": "c1ed81336f4a72c69839eaa2510e5fe6694bd89d9fdebccd6ff94d4ec4ac19db",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T05:55:43.638Z"
+      "persisted_at": "2026-12-05T02:55:37.521Z"
     },
     "rule-9611": {
       "learning_id": "rule-9611",
@@ -373043,7 +373048,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "d6417b48a2c18e925b831796244419d54a4f9b35e78d9d61230136dce87409fa",
+      "content_hash": "1c05e88b9e27561dccbdb4eef891d553ab19264cb480546bb81d581824c03b51",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "promoted_rules": [],
@@ -373052,7 +373057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T17:32:04.615Z",
+      "verified_at": "2026-12-05T02:55:16.184Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -373069,9 +373074,9 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "repository": "ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "b239e9f59e320ed034379c57a53ba3dc2c858f4a43aebb9f3cc2df6b3f43e04b",
+      "content_hash": "4fdd959717742a753da1c6fbfe4572f25bb0ebef317992b2be39e81c9871fb72",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T17:32:05.306Z"
+      "persisted_at": "2026-12-05T02:55:16.798Z"
     },
     "rule-10935": {
       "learning_id": "rule-10935",
@@ -373133,9 +373138,9 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
       "source_version": "HEAD",
-      "content_hash": "840329a7c81f015c69a72e32a575c75b7877b36b2898901bec19497addf7f575",
+      "content_hash": "398af9e85b3564feaf50d76e64d71088dee439a0f9b730a417ee0e958aef2e4c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T17:32:58.670Z"
+      "persisted_at": "2026-12-05T02:55:35.327Z"
     },
     "rule-10937": {
       "learning_id": "rule-10937",
@@ -404949,14 +404954,19 @@
       "slug": "zacharee-bifrost",
       "platform": "github",
       "source_url": "https://github.com/zacharee/Bifrost",
-      "source_version": "e070022d",
-      "content_hash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+      "source_version": "78cbd052",
+      "content_hash": "c3ac648c9aec3778c8714bba97ea78b439499602182d4705a24b0b0ccf9ffb7e",
       "dossier_path": "07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
       "promoted_rules": [
         {
           "number": 11795,
           "title": "Update TACs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12346,
+          "title": "Empirical Invariant Guard in tacs.csv",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -404965,7 +404975,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:58:30.390Z",
+      "verified_at": "2026-12-05T02:55:22.731Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -405007,10 +405017,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-architecture-intelligence-zacharee-bifrost-core-invariants.md",
       "title": "Architecture Intelligence: zacharee/Bifrost Core Invariants",
       "repository": "zacharee/Bifrost",
-      "source_version": "e070022d",
-      "content_hash": "47c26b6c5cd048ec1e0ed1a66eea6b5c103ef23117c8b3e542b97e4e761d450a",
+      "source_version": "78cbd052",
+      "content_hash": "adf7b4dbdcb00233d7e35e9f7b7cc84d3c83a44630eedf62bb2db9dde58afeab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:58:31.442Z"
+      "persisted_at": "2026-12-05T02:55:23.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost",
@@ -405019,10 +405029,10 @@
       "relative_path": "08_VERIFICATION/zacharee-bifrost-verification-protocol-empirical-defect-shield-for-zacharee-bifr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zacharee/Bifrost",
       "repository": "zacharee/Bifrost",
-      "source_version": "e070022d",
-      "content_hash": "bc9a98d20b2a68eaa355e881a6c33f3c925f0679b6adbdd9cf3e03e264d7f1f8",
+      "source_version": "78cbd052",
+      "content_hash": "41489efe9c813ad6d0aad87670c7abc90789a383ab96b85f7657fb8b53598ccc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:58:31.744Z"
+      "persisted_at": "2026-12-05T02:55:23.837Z"
     },
     "rule-11796": {
       "learning_id": "rule-11796",
@@ -405058,9 +405068,9 @@
       "title": "Architecture Intelligence: zacharee-bifrost-learnings Core Invariants",
       "repository": "zacharee-bifrost-learnings",
       "source_version": "HEAD",
-      "content_hash": "91dec7b3b950782e2b22fdbbb2d19ec804e3a929172aacb55c12df96ab1bde36",
+      "content_hash": "c100e718a35ed1a247c42c9a3bd6eab4525ab01ec7ede580addc4c710295c367",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:58:44.017Z"
+      "persisted_at": "2026-12-05T02:55:36.248Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost-learnings",
@@ -405070,9 +405080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zacharee-bifrost-learnings",
       "repository": "zacharee-bifrost-learnings",
       "source_version": "HEAD",
-      "content_hash": "046479b0c5b828abc65180adc55e2923c53a35fb2e15e5b2f11e5d805315b77e",
+      "content_hash": "8fe70d88c2f6b97ccc10ca18bdec708136bacf3ae84ef58bb149e26849d86032",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:58:44.331Z"
+      "persisted_at": "2026-12-05T02:55:36.490Z"
     },
     "candidate_directive-all-fix-problems-found-by-running-vet-and-staticcheck-everywhere": {
       "item_id": "candidate_directive-all-fix-problems-found-by-running-vet-and-staticcheck-everywhere",
@@ -425623,6 +425633,70 @@
       "content_hash": "e20a8a23cb319e63b8c10e8c33cca6e77b41ca02cb60059ccebdc9b25d2d12b6",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T02:35:40.013Z"
+    },
+    "rule-12346": {
+      "learning_id": "rule-12346",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12346,
+      "title": "Empirical Invariant Guard in tacs.csv",
+      "source_url": "https://github.com/zacharee/Bifrost",
+      "source_version": "78cbd052",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:55:22.731Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-tacs-csv": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-tacs-csv",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LIXX-empirical-invariant-guard-in-tacs-csv.md",
+      "title": "Empirical Invariant Guard in tacs.csv",
+      "repository": "zacharee-bifrost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c3f75ac7996d70482c116de77ed6e358a5b9aba0620daedc72f1265f186942c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T02:55:35.974Z"
+    },
+    "rule-12347": {
+      "learning_id": "rule-12347",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12347,
+      "title": "Skip the default graph conversion when no database exists",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "351fc327",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:55:30.961Z"
+    },
+    "candidate_directive-skip-the-default-graph-conversion-when-no-database-exists": {
+      "item_id": "candidate_directive-skip-the-default-graph-conversion-when-no-database-exists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFJ7-skip-the-default-graph-conversion-when-no-database-exists.md",
+      "title": "Skip the default graph conversion when no database exists",
+      "repository": "topoteretes/cognee",
+      "source_version": "351fc327",
+      "content_hash": "a96da303923c7bbf85be5fe9b2dc2881a511bc8aed6cfc54a83375399edad73d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T02:55:31.559Z"
+    },
+    "candidate_directive-migrations-skip-the-default-graph-conversion-when-no-database-exists": {
+      "item_id": "candidate_directive-migrations-skip-the-default-graph-conversion-when-no-database-exists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LJXQ-migrations-skip-the-default-graph-conversion-when-no-database-exists.md",
+      "title": "migrations): Skip the default graph conversion when no database exists",
+      "repository": "topoteretes-cognee-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e92103b9a07ba03c0a1f104a70271c3c4b4ff0753619882d38b3d273b2c01918",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T02:55:37.265Z"
     }
   },
   "ai-builder-brain": {

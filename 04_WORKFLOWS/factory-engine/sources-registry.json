@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T02:45:37.985Z",
-    "lastVerified": "2026-12-05T02:45:37.985Z",
+    "lastChecked": "2026-12-05T02:55:34.803Z",
+    "lastVerified": "2026-12-05T02:55:34.803Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T02:14:53.248Z",
-    "lastVerified": "2026-12-05T02:14:53.248Z",
+    "lastChecked": "2026-12-05T02:55:27.831Z",
+    "lastVerified": "2026-12-05T02:55:27.831Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -465,9 +465,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-04T21:59:52.260Z",
+    "lastChecked": "2026-12-05T02:55:22.871Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-04T21:59:52.260Z"
+    "lastVerified": "2026-12-05T02:55:22.871Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -751,11 +751,21 @@
     "revisionIdentifier": "eb8bbd61"
   },
   "topoteretes-cognee": {
-    "name": "cognee",
+    "name": "topoteretes/cognee",
     "officialUrl": "https://github.com/topoteretes/cognee",
-    "lastChecked": "2026-12-04T01:28:23.422Z",
-    "revisionIdentifier": "f63e43e4",
-    "lastVerified": "2026-12-04T01:28:23.422Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-05T02:55:29.810Z",
+    "lastVerified": "2026-12-05T02:55:29.810Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -1563,12 +1573,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cachix-devenv": {
-    "name": "cachix/devenv",
+    "name": "devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T18:57:24.471Z",
-    "lastVerified": "2026-12-03T18:57:24.471Z",
+    "lastChecked": "2026-12-05T02:55:12.913Z",
+    "lastVerified": "2026-12-05T02:55:12.913Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
@@ -1577,7 +1587,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a025877b"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
     "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -3193,9 +3204,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-04T03:03:01.054Z",
+    "lastChecked": "2026-12-05T02:55:20.577Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-04T03:03:01.054Z"
+    "lastVerified": "2026-12-05T02:55:20.577Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -9351,12 +9362,12 @@
     "officialUrl": "https://github.com/zacharee/Bifrost",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T14:58:29.003Z",
-    "lastVerified": "2026-12-02T14:58:29.003Z",
+    "lastChecked": "2026-12-05T02:55:21.589Z",
+    "lastVerified": "2026-12-05T02:55:21.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zacharee-bifrost",
-    "contentHash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+    "contentHash": "c3ac648c9aec3778c8714bba97ea78b439499602182d4705a24b0b0ccf9ffb7e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -15458,6 +15469,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
     "contentHash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ai-sage-gigachat4-708b-a41b": {
+    "name": "ai-sage/GigaChat4-708B-A41B",
+    "officialUrl": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T02:55:15.678Z",
+    "lastVerified": "2026-12-05T02:55:15.678Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
+    "contentHash": "1c05e88b9e27561dccbdb4eef891d553ab19264cb480546bb81d581824c03b51",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

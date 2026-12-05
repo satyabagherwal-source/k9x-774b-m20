@@ -16285,3 +16285,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T02:35:26.266Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `4a81670f` | Multi-dimensional audit evidence | 2026-12-05T02:35:32.709Z |
 | `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-05T02:45:26.860Z |
+| `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-05T02:55:16.518Z |
+| `learn-github-zacharee-bifrost` | `https://github.com/zacharee/Bifrost` | `78cbd052` | Multi-dimensional audit evidence | 2026-12-05T02:55:23.038Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `351fc327` | Multi-dimensional audit evidence | 2026-12-05T02:55:31.267Z |

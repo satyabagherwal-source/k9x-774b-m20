@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:45:41.810Z",
+  "last_updated": "2026-12-05T02:55:37.973Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -3178,7 +3178,7 @@
       "staged_for_review": 1
     },
     "topoteretes-cognee-learnings.md": {
-      "processed_at": "2026-11-29T05:28:39.037Z",
+      "processed_at": "2026-12-05T02:55:36.739Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4043,8 +4043,8 @@
       "staged_for_review": 1
     },
     "hf-ai-sage-gigachat4-708b-a41b-learnings.md": {
-      "processed_at": "2026-11-27T17:32:58.211Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T02:55:34.993Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-openuncensored-inkling-2-mini-uncensored-learnings.md": {
@@ -4258,7 +4258,7 @@
       "staged_for_review": 1
     },
     "zacharee-bifrost-learnings.md": {
-      "processed_at": "2026-12-02T14:58:43.108Z",
+      "processed_at": "2026-12-05T02:55:35.613Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7830,
+  "total_dossiers_evaluated": 7833,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5879
+  "total_staged_for_review": 5881
 }

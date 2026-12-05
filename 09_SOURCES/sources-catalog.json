@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "f63e43e4",
+    "sourceVersion": "351fc327",
     "license": "Apache-2.0",
-    "contentHash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
-    "lastHarvestedAt": "2026-11-29T05:28:34.881Z",
+    "contentHash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
+    "lastHarvestedAt": "2026-12-05T02:55:31.267Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -8173,10 +8173,10 @@
     "repository": "zacharee/Bifrost",
     "platform": "github",
     "sourceUrl": "https://github.com/zacharee/Bifrost",
-    "sourceVersion": "e070022d",
+    "sourceVersion": "78cbd052",
     "license": "MIT",
-    "contentHash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
-    "lastHarvestedAt": "2026-12-02T14:58:30.755Z",
+    "contentHash": "c3ac648c9aec3778c8714bba97ea78b439499602182d4705a24b0b0ccf9ffb7e",
+    "lastHarvestedAt": "2026-12-05T02:55:23.038Z",
     "learningId": "learn-github-zacharee-bifrost"
   },
   "vinceglb-filekit": {
@@ -13635,8 +13635,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
     "sourceVersion": "hf-ai-sage-gigachat4-708b-a41b",
     "license": "Open-Source",
-    "contentHash": "d6417b48a2c18e925b831796244419d54a4f9b35e78d9d61230136dce87409fa",
-    "lastHarvestedAt": "2026-11-27T17:32:04.980Z",
+    "contentHash": "1c05e88b9e27561dccbdb4eef891d553ab19264cb480546bb81d581824c03b51",
+    "lastHarvestedAt": "2026-12-05T02:55:16.518Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b"
   },
   "hf-openuncensored-inkling-2-mini-uncensored": {

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:45:26.866Z",
-  "total_cycles_completed": 15389,
-  "total_learnings_persisted": 15389,
-  "total_rules_promoted": 13371,
+  "last_updated": "2026-12-05T02:55:31.273Z",
+  "total_cycles_completed": 15392,
+  "total_learnings_persisted": 15392,
+  "total_rules_promoted": 13373,
   "history": [
-    {
-      "timestamp": "2026-12-04T12:30:58.183Z",
-      "repository": "kotest/kotest",
-      "learningId": "learn-github-kotest-kotest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T12:45:30.281Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T12:45:34.030Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T12:48:23.935Z",
       "repository": "deepseek-ai/DeepSeek-V3.2",
@@ -1403,6 +1382,27 @@
       "repository": "inclusionAI/Ming-Image-0.2-Design",
       "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:55:16.524Z",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:55:23.044Z",
+      "repository": "zacharee/Bifrost",
+      "learningId": "learn-github-zacharee-bifrost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:55:31.273Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
