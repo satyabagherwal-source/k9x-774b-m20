@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
-    "lastHarvestedAt": "2026-12-02T00:16:10.479Z",
+    "contentHash": "af1c6eeaf154bfb95b3583293ea8c3216ce0dffee684b156d28f457635df1e63",
+    "lastHarvestedAt": "2026-12-05T22:01:27.433Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {

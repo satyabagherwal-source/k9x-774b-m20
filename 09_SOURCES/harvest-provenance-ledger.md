@@ -16532,3 +16532,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-05T21:50:21.319Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `77590941` | Multi-dimensional audit evidence | 2026-12-05T21:50:29.182Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ea67c861` | Multi-dimensional audit evidence | 2026-12-05T21:50:37.243Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-05T22:01:27.433Z |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T21:50:37.249Z",
-  "total_cycles_completed": 15614,
-  "total_learnings_persisted": 15614,
+  "last_updated": "2026-12-05T22:01:27.438Z",
+  "total_cycles_completed": 15615,
+  "total_learnings_persisted": 15615,
   "total_rules_promoted": 13524,
   "history": [
-    {
-      "timestamp": "2026-12-05T04:31:18.745Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T04:41:22.241Z",
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
@@ -1403,6 +1396,13 @@
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:01:27.438Z",
+      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T21:50:37.253Z",
+  "last_updated": "2026-12-05T22:01:27.441Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
-      "verified_at": "2026-12-02T00:16:10.490Z",
+      "content_hash": "af1c6eeaf154bfb95b3583293ea8c3216ce0dffee684b156d28f457635df1e63",
+      "verified_at": "2026-12-05T22:01:27.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:16:10.490Z"
+      "last_updated": "2026-12-05T22:01:27.441Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",

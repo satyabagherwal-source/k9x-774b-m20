@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T21:50:44.373Z",
+  "last_updated": "2026-12-05T22:01:43.425Z",
   "total_records": 3452,
   "domains": {
     "A": {
@@ -15679,8 +15679,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "a280ed9beef51b46923c45d8373dfb94dd211500b1fb26846db3137d14dfbaae",
-      "created_at": "2026-12-02T00:16:10.828Z"
+      "content_hash": "752ea2a53606831c554dc1b177207b185f7d9c29b60f707bccc6415adf778d33",
+      "created_at": "2026-12-05T22:01:27.713Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -15739,8 +15739,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "36962592313a54cf90cc40f4b963ef724e4e618149372a312ace066abad812f5",
-      "created_at": "2026-12-02T00:16:31.356Z"
+      "content_hash": "e6fcc69c2d7556930b3e55cd24fa7ebda5da05156ebc77dd6b0ff2cce9f64da6",
+      "created_at": "2026-12-05T22:01:39.594Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -19102,8 +19102,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0ea211568ac42576ecf4c2fb7d0d1a585941ab39e34c866eb6f7915880eef24b",
-      "created_at": "2026-12-05T20:00:43.845Z"
+      "content_hash": "6552999eef1cf45ca8dde55ae2f66c5b984ef5defe3bb1466218ff149c59bc5b",
+      "created_at": "2026-12-05T22:01:43.425Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24623,8 +24623,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8d6d9e40745c6df94f6a26132706a4a097dec458d99b3c785542ff7f2901a4dc",
-      "created_at": "2026-12-05T18:19:53.630Z"
+      "content_hash": "eea369e0edbb281bb00d2680a0948ae37529afa7d4b7e4d9450f05db07eaa57f",
+      "created_at": "2026-12-05T22:01:41.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

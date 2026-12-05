@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T21:18:18.456Z",
+    "lastChecked": "2026-12-05T22:01:39.094Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T21:18:18.456Z"
+    "lastVerified": "2026-12-05T22:01:39.094Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T21:50:41.044Z",
-    "lastVerified": "2026-12-05T21:50:41.044Z",
+    "lastChecked": "2026-12-05T22:01:39.104Z",
+    "lastVerified": "2026-12-05T22:01:39.104Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2527,8 +2527,8 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T00:56:28.967Z",
-    "lastVerified": "2026-12-05T00:56:28.967Z",
+    "lastChecked": "2026-12-05T22:01:31.593Z",
+    "lastVerified": "2026-12-05T22:01:31.593Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
@@ -5567,12 +5567,12 @@
     "officialUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T00:16:09.545Z",
-    "lastVerified": "2026-12-02T00:16:09.545Z",
+    "lastChecked": "2026-12-05T22:01:26.648Z",
+    "lastVerified": "2026-12-05T22:01:26.648Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
+    "contentHash": "af1c6eeaf154bfb95b3583293ea8c3216ce0dffee684b156d28f457635df1e63",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7141,9 +7141,9 @@
   "libsql-libsql": {
     "name": "libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-04T23:24:53.118Z",
+    "lastChecked": "2026-12-05T22:01:36.605Z",
     "revisionIdentifier": "a1d031cb",
-    "lastVerified": "2026-12-04T23:24:53.118Z"
+    "lastVerified": "2026-12-05T22:01:36.605Z"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -7749,8 +7749,8 @@
     "officialUrl": "https://github.com/str4d/rage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T15:41:40.370Z",
-    "lastVerified": "2026-12-04T15:41:40.370Z",
+    "lastChecked": "2026-12-05T22:01:24.094Z",
+    "lastVerified": "2026-12-05T22:01:24.094Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-str4d-rage",
@@ -11296,12 +11296,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mikelikesdesign-swiftui-experiments": {
-    "name": "mikelikesdesign/SwiftUI-experiments",
+    "name": "SwiftUI-experiments",
     "officialUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T07:26:57.727Z",
-    "lastVerified": "2026-12-03T07:26:57.727Z",
+    "lastChecked": "2026-12-05T22:01:29.245Z",
+    "lastVerified": "2026-12-05T22:01:29.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
@@ -11310,7 +11310,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3af0984d"
   },
   "google-closure-compiler": {
     "name": "google/closure-compiler",
@@ -14787,8 +14788,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:49:03.344Z",
-    "lastVerified": "2026-12-05T16:49:03.344Z",
+    "lastChecked": "2026-12-05T22:01:34.089Z",
+    "lastVerified": "2026-12-05T22:01:34.089Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
