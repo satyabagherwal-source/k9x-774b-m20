@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-C9A1",
-    "timestamp": "2026-12-04T04:24:41.977Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-OOZI",
-    "timestamp": "2026-12-04T04:34:22.206Z",
-    "repository": "microsoft/Florence-2-base",
-    "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-P0SU",
-    "timestamp": "2026-12-04T04:34:37.518Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-1G0Y",
     "timestamp": "2026-12-04T04:44:17.122Z",
     "repository": "webAI-Official/TwIL-8B",
@@ -7492,6 +7447,51 @@
     "contentHash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9LJ9",
+    "timestamp": "2026-12-05T22:22:03.333Z",
+    "repository": "NaiveAI/Naive-N0.5-Flash",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9MN9",
+    "timestamp": "2026-12-05T22:22:04.773Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9X8K",
+    "timestamp": "2026-12-05T22:22:18.500Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

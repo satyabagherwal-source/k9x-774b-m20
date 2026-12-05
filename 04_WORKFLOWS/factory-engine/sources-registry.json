@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T22:11:37.474Z",
-    "lastVerified": "2026-12-05T22:11:37.474Z",
+    "lastChecked": "2026-12-05T22:22:22.263Z",
+    "lastVerified": "2026-12-05T22:22:22.263Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T21:40:08.275Z",
+    "lastChecked": "2026-12-05T22:22:14.590Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T21:40:08.275Z"
+    "lastVerified": "2026-12-05T22:22:14.590Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1491,9 +1491,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-05T17:11:33.430Z",
+    "lastChecked": "2026-12-05T22:22:09.713Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-05T17:11:33.430Z"
+    "lastVerified": "2026-12-05T22:22:09.713Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2678,9 +2678,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-05T01:17:38.273Z",
+    "lastChecked": "2026-12-05T22:22:07.258Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-05T01:17:38.273Z"
+    "lastVerified": "2026-12-05T22:22:07.258Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -5707,12 +5707,12 @@
     "officialUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T00:36:07.499Z",
-    "lastVerified": "2026-12-02T00:36:07.499Z",
+    "lastChecked": "2026-12-05T22:22:02.505Z",
+    "lastVerified": "2026-12-05T22:22:02.505Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
-    "contentHash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
+    "contentHash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7284,14 +7284,14 @@
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T23:45:05.545Z",
-    "lastVerified": "2026-12-04T23:45:05.545Z",
+    "lastChecked": "2026-12-05T22:22:17.067Z",
+    "lastVerified": "2026-12-05T22:22:17.067Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
+    "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7842,14 +7842,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T16:17:47.639Z",
-    "lastVerified": "2026-12-04T16:17:47.639Z",
+    "lastChecked": "2026-12-05T22:22:03.260Z",
+    "lastVerified": "2026-12-05T22:22:03.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
+    "contentHash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11357,9 +11357,9 @@
   "dodo-reach-hermes-desktop": {
     "name": "hermes-desktop",
     "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
-    "lastChecked": "2026-12-03T07:45:27.149Z",
+    "lastChecked": "2026-12-05T22:22:04.742Z",
     "revisionIdentifier": "3b772afa",
-    "lastVerified": "2026-12-03T07:45:27.149Z"
+    "lastVerified": "2026-12-05T22:22:04.742Z"
   },
   "solidjs-solid": {
     "name": "solidjs/solid",

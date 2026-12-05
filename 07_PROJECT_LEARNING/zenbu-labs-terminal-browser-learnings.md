@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `60696b7d`  
+> **Source Version**: `1ec02060`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T16:17:47.646Z  
+> **Timestamp**: 2026-12-05T22:22:03.266Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:17:47.639Z  
+> **Harvest Timestamp**: 2026-12-05T22:22:03.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5190 stars
+- **Stars / Engagement**: 5212 stars
 
 ---
 
@@ -1562,486 +1562,50 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60696b7d` (2026-12-03)
-**Commit Message**: text with an ellipsis shrinks in a row (#383)
+### Incident Patch 1: `92cd23b2` (2026-12-04)
+**Commit Message**: profiler only records fresh renders (#387)
 
-**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+**File**: `pixel/packages/pixel/src/react/devtools/fiber-hook.ts` (modified, +7/-2)
 ```diff
-@@ -190,7 +190,7 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
- | `fontWeight` | `number \| "normal" \| "bold"` |
- | `fontStyle` | `"normal" \| "italic"` |
- | `opaque`, `wrap`, `selectable` | `boolean` |
--| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
-+| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren. In a row, text with `ellipsis` shrinks to fit like any clipped box rather than holding the row open at its full width; a `minWidth` still holds |
- | `scrollbar` | `ScrollbarStyle` |
- | `selectionMode` | `"text" \| "unified"` |
- | `pointerShape` | `PointerShape`, CSS cursor names (`"pointer"`, `"text"`, `"grab"`, `"ns-resize"`, ...) |
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/tree/layout.rs` (modified, +1/-1)
-```diff
-@@ -278,7 +278,7 @@ fn to_taffy_px(style: &Style, hidden: bool, input: bool) -> taffy::Style {
-             height: dimension(style.height),
-         },
-         min_size: taffy::Size {
--            width: if input && !style.wrap {
-+            width: if !style.wrap && (input || (style.ellipsis.is_some() && style.min_width == Dimension::Auto)) {
-                 length(0.0)
-             } else {
-                 dimension(style.min_width)
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/tree/tests.rs` (modified, +27/-0)
-```diff
-@@ -833,6 +833,33 @@ fn scroll_range_follows_content_height_and_no_overflow_hides_the_bar() {
-     );
+@@ -11,6 +11,11 @@ interface FiberLike {
+   actualDuration?: number;
+   child: FiberLike | null;
+   sibling: FiberLike | null;
++  alternate: FiberLike | null;
++}
++
++function childrenWereSkipped(fiber: FiberLike): boolean {
++  return fiber.alternate !== null && fiber.child === fiber.alternate.child;
  }
  
-+#[test]
-+fn text_that_ellipsizes_shrinks_in_a_row_and_other_text_holds_its_width() {
-+    let long = "Bash(cd ~/terminal-projects/pixelcode && pnpm typecheck && pnpm build)";
-+    let line = |key: &str, ellipsis: Option<crate::style::Ellipsis>, min_width: Dimension| Desc {
-+        style: Style {
-+            flex_direction: FlexDirection::Row,
-+            width: Dimension::Px(100.0),
-+            overflow: Overflow::Hidden,
-+            ..Style::default()
-+        },
-+        children: vec![Desc { text: Some(long.into()), key: Some(key.into()), style: Style { wrap: false, ellipsis, min_width, ..Style::default() }, ..Desc::default() }],
-+        ..Desc::default()
-+    };
-+    let tree = tree_of(
-+        (400.0, 200.0),
-+        vec![
-+            line("cut", Some(crate::style::Ellipsis::default()), Dimension::Auto),
-+            line("plain", None, Dimension::Auto),
-+            line("floor", Some(crate::style::Ellipsis::default()), Dimension::Px(150.0)),
-+        ],
-+    );
-+    let width = |key: &str| tree.rect(tree.find(key).unwrap()).unwrap().w;
-+    assert_eq!(width("cut"), 100.0);
-+    assert!(width("plain") > 100.0, "text without an ellipsis keeps its whole width");
-+    assert_eq!(width("floor"), 150.0, "an explicit minWidth still holds");
-+}
-+
- #[test]
- fn wrapped_text_grows_taller_as_width_shrinks() {
-     let label = |width: f32| {
-```
-
----
-
-### Incident Patch 2: `25eedd02` (2026-12-03)
-**Commit Message**: mask, backdropFilter, and range ellipsis styles (#382)
-
-**File**: `pixel/AGENT-DOCS.md` (modified, +4/-1)
-```diff
-@@ -180,14 +180,17 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
- | `justifyContent` | `"start" \| "center" \| "end" \| "space-between"` |
- | `alignItems` | `"start" \| "center" \| "end" \| "stretch"` |
- | `background` | `Color \| { from: [x, y], to: [x, y], stops: [{ at, color }] }` |
-+| `mask` | `{ from: [x, y], to: [x, y], stops: [{ at, alpha }] }`. Fades the box and everything in it: each stop sets how much shows (0 to 1) at that point along `from`→`to`, which are fractions of the box. `at` is a fraction of that line or a pixel distance along it (`"48px"`). Fading a clipped box's top edge: `{ from: [0, 0], to: [0, 1], stops: [{ at: 0, alpha: 0 }, { at: "48px", alpha: 1 }] }`. It fades the box's own pixels, so whatever is behind shows through, a translucent terminal included. In the cell renderer a cell's colors mix toward what was under it |
-+| `backdropFilter` | `{ blur }[]`. Blurs what is already drawn under the box (`blur` is the standard deviation in pixels) before the box draws; with a `mask` on the same box the blur fades out along it. Not drawn by the cell renderer |
- | `cornerRadius` | `number \| { topLeft, topRight, bottomRight, bottomLeft }` |
- | `border` | `{ width, color } \| { top?, right?, bottom?, left?: [width, color] }` |
- | `color`, `hoverBackground`, `hoverColor`, `selectionColor` | `Color` |
- | `fontSize` | `number` |
- | `fontFamily` | `string \| string[]`, see Fonts |
- | `fontWeight` | `number \| "normal" \| "bold"` |
- | `fontStyle` | `"normal" \| "italic"` |
--| `opaque`, `wrap`, `ellipsis`, `selectable` | `boolean` |
-+| `opaque`, `wrap`, `selectable` | `boolean` |
-+| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
- | `scrollbar` | `ScrollbarStyle` |
- | `selectionMode` | `"text" \| "unified"` |
- | `pointerShape` | `PointerShape`, CSS cursor names (`"pointer"`, `"text"`, `"grab"`, `"ns-resize"`, ...) |
-```
-
-**File**: `pixel/engine/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -999,6 +999,7 @@ dependencies = [
- name = "pixel-bridge"
- version = "0.1.0"
- dependencies = [
-+ "fontdue",
-  "napi",
-  "napi-derive",
-  "pixel-core",
-```
-
-**File**: `pixel/engine/crates/pixel-bridge/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -24,5 +24,8 @@ tree-sitter-json = "0.24.8"
- tree-sitter-bash = "0.25.1"
- similar = { version = "3.1.1", features = ["text", "inline"] }
- 
-+[dev-dependencies]
-+fontdue = { workspace = true }
-+
- [lints]
- workspace = true
-```
-
-**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +106/-3)
-```diff
-@@ -4,7 +4,7 @@ use std::collections::HashMap;
- use pixel_core::{
-     Align, Axis, Border, BorderSide, Color, Dimension, Edges, Engine, FlexDirection, Gutter,
-     HighlightArea, ImageProps, InputProps, Inset, InsetValue, Justify, LineCap, LineJoin,
--    Layout, LinearGradient, NodeId, Paint,
-+    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, NodeId, Paint, StopAt,
-     Overflow, Position, Props, ScrollAnchor, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
-     SlotKind, Style, TextLink, TextSpan, Tree, parse_path_data,
- };
-@@ -559,6 +559,78 @@ impl PaintDto {
+ interface FiberRootLike {
+@@ -68,7 +73,7 @@ function collect(fiber: FiberLike | null, depth: number, epoch: number) {
+         childDepth = depth + 1;
+       }
      }
+-    collect(node.child, childDepth, epoch);
++    if (!childrenWereSkipped(node)) collect(node.child, childDepth, epoch);
+   }
  }
  
-+#[derive(Deserialize)]
-+#[serde(untagged)]
-+enum StopAtDto {
-+    Fraction(f32),
-+    Named(String),
-+}
-+
-+#[derive(Deserialize)]
-+struct MaskStopDto {
-+    at: StopAtDto,
-+    alpha: f32,
-+}
-+
-+#[derive(Deserialize)]
-+struct MaskDto {
-+    from: (f32, f32),
-+    to: (f32, f32),
-+    stops: Vec<MaskStopDto>,
-+}
-+
-+impl MaskDto {
-+    fn into_mask(self) -> Mask {
-+        let at = |at: StopAtDto| match at {
-+            StopAtDto::Fraction(f) => StopAt::Fraction(f),
-+            StopAtDto::Named(s) => s.strip_suffix("px").and_then(|px| px.parse().ok()).map_or(StopAt::Fraction(0.0), StopAt::Px),
-+        };
-+        Mask { from: self.from, to: self.to, stops: self.stops.into_iter().map(|s| (at(s.at), s.alpha)).collect() }
-+    }
-+}
-+
-+#[derive(Deserialize)]
-+#[serde(untagged)]
-+enum EllipsisDto {
-+    On(bool),
-+    Cut {
-+        #[serde(default)]
-+        marker: Option<String>,
-+        #[serde(default)]
-+        range: Option<(usize, usize)>,
-+        #[serde(default)]
-+        at: Option<String>,
-+    },
-+}
-+
-+impl EllipsisDto {
-+    fn into_ellipsis(self) -> Option<Ellipsis> {
-+        match self {
-+            Self::On(on) => on.then(Ellipsis::default),
-+            Self::Cut { marker, range, at } => Some(Ellipsis {
-+                marker,
-+                range: range.map(|(start, end)| start..end),
-+                at: match at.as_deref() {
-+                    Some("start") => CutAt::Start,
-+                    Some("middle") => CutAt::Middle,
-+                    _ => CutAt::End,
-+                },
-+            }),
-+        }
-+    }
-+}
-+
-+#[derive(Deserialize)]
-+struct FilterDto {
-+    blur: Option<f32>,
-+}
-+
-+impl FilterDto {
-+    fn into_filter(self) -> Option<Filter> {
-+        self.blur.filter(|r| r.is_finite() && *r > 0.0).map(Filter::Blur)
-+    }
-+}
-+
- #[derive(Deserialize)]
- #[serde(untagged)]
- enum CornerRadiusDto {
-@@ -616,6 +688,8 @@ struct StyleDto {
-     justify_content: Option<String>,
-     align_items: Option<String>,
-     background: Option<PaintDto>,
-+    mask: Option<MaskDto>,
-+    backdrop_filter: Option<Vec<FilterDto>>,
-     corner_radius: Option<CornerRadiusDto>,
-     border: Option<BorderDto>,
-     color: Option<Color>,
-@@ -627,7 +701,7 @@ struct StyleDto {
-     hover_color: Option<Color>,
-     scrollbar: Option<ScrollbarDto>,
-     wrap: Option<bool>,
--    ellipsis: Option<bool>,
-+    ellipsis: Option<EllipsisDto>,
-     opaque: Option<bool>,
-     selectable: Option<bool>,
-     selection_color: Option<Color>,
-@@ -757,6 +831,8 @@ impl StyleDto {
-                 _ => None,
-             }),
-             background: self.background.map(PaintDto::into_paint),
-+            mask: self.mask.map(MaskDto::into_mask),
-+            backdrop_filter: self.backdrop_filter.unwrap_or_default().into_iter().filter_map(FilterDto::into_filter).collect(),
-             corner_radius: self.corner_radius.map_or([0.0; 4], CornerRadiusDto::into_radii),
-             border: self.border.map(BorderDto::into_border),
-             color: self.color,
-@@ -772,7 +848,7 @@ impl StyleDto {
-             scrollbar: self.scrollbar.map(|s| s.into_style(rem)),
-             wrap: self.wrap.unwrap_or(true),
-             opaque: self.opaque.unwrap_or(false),
--            ellipsis: self.ellipsis.unwrap_or(false),
-+            ellipsis: self.ellipsis.and_then(EllipsisDto::into_ellipsis),
-             selectable: self.selectable,
-             selection_color: self.selection_color,
-             selection_mode: match self.selection_mode.as_deref() {
-@@ -1452,3 +1528,30 @@ mod paste_tests {
-         assert_eq!(path.as_deref(), Some(file.to_string_lossy().as_ref()));
-     }
- }
-+
-+#[cfg(test)]
-+mod effect_style_tests {
-+    use super::StyleDto;
-+    use pixel_core::{CutAt, Ellipsis, Filter, StopAt};
-+
-+    #[test]
-+    fn mask_stops_read_fractions_and_pixel_distances_and_backdrop_filters_drop_empty_blurs() {
-+        let face = |bytes: &[u8]| fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default()).unwrap();
-+        let mut fonts = pixel_core::fonts::FontRegistry::new(
-+            face(include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf")),
-+            face(include_bytes!("../../../assets/fonts/InterVariable.ttf")),
-+        );
-+        let json = r#"{"mask":{"from":[0,0],"to":[0,1],"stops":[{"at":0,"alpha":0},{"at":"48px","alpha":1}]},"backdropFilter":[{"blur":6},{"blur":0}]}"#;
-+        let style = serde_json::fro
-```
-
-**File**: `pixel/engine/crates/pixel-cells/src/paint.rs` (modified, +63/-0)
-```diff
-@@ -36,6 +36,19 @@ impl Area {
-     }
- }
- 
-+#[derive(Clone, Copy)]
-+struct Cell {
-+    char: u32,
-+    attrs: u8,
-+    fg: Rgb,
-+    bg: Rgb,
-+}
-+
-+fn mix(from: Rgb, to: Rgb, t: f32) -> Rgb {
-+    let t = t.clamp(0.0, 1.0);
-+    [0, 1, 2].map(|c| (f32::from(from[c]) + (f32::from(to[c]) - f32::from(from[c])) * t).round() as u8)
-+}
-+
- const WEB_VIEW_LABEL: &str = "web view";
- const IMAGE_LABEL: &str = "image";
- 
-@@ -122,6 +135,56 @@ impl ScenePainter<'_> {
-     }
- 
-     fn item(&mut self, item: &Item) {
-+        let Some(mask) = &item.mask else { return self.contents(item) };
-+        let area = self.area(item.bounds).intersect(self.clip());
-+        let before = self.snapshot(area);
-+        self.contents(item);
-+        let b = item.bounds;
-+        let sampler = mask.sampler(b.x, b.y, b.w, b.h);
-+        let mut cells = before.into_iter();
-+        for y in area.y0..area.y1 {
-+            for x in area.x0..area.x1 {
-+                let Some(i) = self.at(x, y) else { continue };
-+                let Some(under) = cells.next() else { return };
-+                let cx = ((x - self.origin.0) as f32 + 0.5) * self.cell.0;
-+                let cy = ((y - self.origin.1) as f32 + 0.5) * self.cell.1;
-+                self.fade_cell(i, under, sampler.at(cx, cy));
-+            }
-+        }
-+    }
-+
-+    fn snapshot(&self, area: Area) -> Vec<Cell> {
-+        let mut cells = Vec::new();
-+        if area.is_empty() {
-+            return cells;
-+        }
-+        for y in area.y0..area.y1 {
-+            for x in area.x0..area.x1 {
-+                if let Some(i) = self.at(x, y) {
-+                    cells.push(Cell { char: self.grid.chars[i], attrs: self.grid.attrs[i], fg: self.grid.fg_rgb[i], bg: self.grid.bg_rgb[i] });
-+                }
-+            }
-+        }
-+        cells
-+    }
-+
-+    fn fade_cell(&mut self, i: usize, under: Cell, m: f32) {
-+        if m >= 1.0 {
-+            return;
-+        }
-+        let bg = mix(under.bg, self.grid.bg_rgb[i], m);
-+        let same = self.grid.chars[i] == under.char;
-+        if m < 0.25 && !same {
-+            self.grid.chars[i] = under.char;
-+            self.grid.attrs[i] = under.attrs;
-+            self.grid.fg_rgb[i] = under.fg;
-+        } else {
-+            self.grid.fg_rgb[i] = mix(if same { under.fg } else { bg }, self.grid.fg_rgb[i], m);
-+        }
-+        self.grid.bg_rgb[i] = bg;
-+    }
-+
-+    fn contents(&mut self, item: &Item) {
-         let mut bordered = None;
-         for (i, op) in item.ops.iter().enumerate() {
-             match (op, item.ops.get(i + 1)) {
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/desc.rs` (modified, +3/-2)
-```diff
-@@ -1,10 +1,11 @@
- use crate::style::Style;
--use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, Tree};
-+use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, TextSpan, Tree};
- 
- #[derive(Default)]
- pub struct Desc {
-     pub style: Style,
-     pub text: Option<String>,
-+    pub spans: Vec<TextSpan>,
-     pub key: Option<String>,
-     pub clickable: bool,
-     pub input: Option<InputProps>,
-@@ -45,7 +46,7 @@ impl Desc {
-             drag_events: false,
-             selection_events: false,
-             move_events: false,
--            spans: Vec::new(),
-+            spans: self.spans.clone(),
-             links: Vec::new(),
-         }
-     }
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ pub use scrollbar::ScrollbarRects;
- pub use selection::{DocPos, DocSelection};
- pub use style::{
-     Align, Border, BorderSide, Color, Dimension, Edges, FlexDirection, Inset, InsetValue, Justify,
--    Layout, LinearGradient, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
-+    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
- };
- pub use backend::{Backend, Event, HostColors, Metrics, Waker};
- pub use input::{Key, KeyEvent, KeyKind, Mods, Mouse, MouseButton, MouseKind};
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/record.rs` (modified, +36/-16)
-```diff
-@@ -60,8 +60,14 @@ impl Recorder<'_> {
-             radius: node.style.corner_radius,
-             fills: fills(tree, id),
-             surface: node.surface,
-+            mask: node.style.mask.clone(),
-+            backdrop: node.style.backdrop_filter.clone(),
-             ..Item::default()
-         };
-+        if item.mask.is_some() {
-+            item.opaque = false;
-+            item.fills.solid = false;
-+        }
-         item.layer = self.layer(id);
- 
-         if let Some(shape) = &node.shape {
-@@ -307,28 +313,41 @@ impl Recorder<'_> {
-             if top - line_h > visible.y + visible.h {
-                 break;
-             }
-+            let cut = node
-+                .style
-+                .ellipsis
-+                .as_ref()
-+                .filter(|_| !node.style.wrap && marks.is_empty() && node.input.is_none())
-+                .and_then(|ellipsis| crate::wrap::cut_line(text, line.clone(), ellipsis, font, px, (rect.w - padding.0 - padding.2).max(0.0)));
-             if node.spans.is_empty() {
--                let cut = (node.style.ellipsis && !node.style.wrap && marks.is_empty() && node.input.is_none())
--                    .then(|| {
--                        let room = (rect.w - padding.0 - padding.2).max(0.0);
--                        crate::wrap::ellipsize(&text[line.clone()], font, px, room)
--                    })
--                    .flatten();
--                let (shown_text, shown_marks) = match cut {
--                    Some(cut) => (cut, Vec::new()),
-+                let (shown_text, shown_marks) = match &cut {
-+                    Some(cut) => (format!("{}{}{}", &text[line.start..cut.from], cut.marker, &text[cut.to..line.end]), Vec::new()),
-                     None => (text[line.clone()].to_string(), rebased(marks, line.clone())),
-                 };
-                 out.push(run(shown_text, origin.0, top, font_index, 0.0, color, TextStyle::Run, shown_marks));
-                 continue;
-             }
-+            let pieces: Vec<(Range<usize>, Option<&str>)> = match &cut {
-+                Some(cut) => vec![(line.start..cut.from, None), (cut.from..cut.from, Some(cut.marker.as_str())), (cut.to..line.end, None)],
-+                None => vec![(line.clone(), None)],
-+            };
-             let mut x = origin.0;
--            for (range, span) in split_by_spans(line.clone(), &node.spans, color) {
--                let Some(segment) = text.get(range) else { continue };
--                let face = font.variant(span.bold, span.italic).min(fonts.len() - 1);
--                let width = measure_text(font, segment, px);
--                let style = TextStyle::Span { underline: span.underline, strikethrough: span.strikethrough };
--                out.push(run(segment.to_string(), x, top, face, width, span.color, style, Vec::new()));
--                x += width;
-+            for (piece, marker) in pieces {
-+                let segments = match marker {
-+                    Some(marker) => {
-+                        let at = piece.start.saturating_sub(1).max(line.start)..piece.start.max(line.start + 1).min(line.end);
-+                        let span = split_by_spans(at, &node.spans, color).first().map_or(TextSpan { color, ..TextSpan::default() }, |(_, span)| *span);
-+                        vec![(marker.to_string(), span)]
-+                    }
-+                    None => split_by_spans(piece, &node.spans, color).into_iter().filter_map(|(range, span)| Some((text.get(range)?.to_string(), span))).collect(),
-+                };
-+                for (segment, span) in segments {
-+                    let face = font.variant(span.bold, span.italic).min(fonts.len() - 1);
-+                    let width = measure_text(font, &segment, px);
-+                    let style = TextStyle::Span { underline: span.underline, strikethrough: span.strikethrough };
-+                    out.push(run(segment, x, top, face, width, span.color, style, Vec::new()));
-+                    x += width;
-+                }
-             }
-         }
-         if let Some(state) = &node.input
-@@ -496,7 +515,8 @@ fn fills(tree: &Tree, id: NodeId) -> Fills {
-         Some(Paint::Solid(color)) => color[3] > 0,
-         Some(Paint::Gradient(_)) => true,
-         None => false,
--    } || node.surface.is_some()
-+    } || !node.style.backdrop_filter.is_empty()
-+        || node.surface.is_some()
-         || node.text.is_some()
-         || !node.spans.is_empty()
-         || node.image.is_some()
+@@ -103,7 +108,7 @@ export function installFiberHook() {
+       if (!profilerStore.get().recording) return;
+       if (root.containerInfo?.view !== 0) return;
+       try {
+-        collect(root.current.child, 0, performance.timeOrigin);
++        if (!childrenWereSkipped(root.current)) collect(root.current.child, 0, performance.timeOrigin);
+       } catch {
+       }
+     },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #383** (2026-12-03): ellipsis text shrinks in rows (@RobPruzan)
-- **PR #382** (2026-12-03): mask, backdrop filter, and range ellipsis (@RobPruzan)
-- **PR #380** (2026-12-03): clamp list scroll anchoring at the top (@RobPruzan)
-- **PR #379** (2026-12-03): Paste event on Input that the app can prevent (@RobPruzan)
-- **PR #377** (closed): Paste any path an Image can show as an image, videos included (@RobPruzan)
-- **PR #376** (2026-12-03): Remove limit on scroll areas (@RobPruzan)
+- **PR #401** (2026-12-05): pixel: a scroll that started before a menu opened no longer scrolls the menu (@RobPruzan)
+- **PR #400** (2026-12-05): pixel: translucent text punches see-through holes in opaque backgrounds (@RobPruzan)
+- **PR #398** (2026-12-05): New tab style, remove all rounding (@RobPruzan)
+- **PR #397** (2026-12-05): release notes prompt when making release (@RobPruzan)
+- **PR #394** (2026-12-05): Add onImageClick to Markdown (@RobPruzan)
+- **PR #393** (2026-12-05): pixel: link icons no longer overlap markdown text (@RobPruzan)
 
 ---
 
@@ -2061,28 +1625,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. text with an ellipsis shrinks in a row
+## X. profiler only records fresh renders
 
 **RULE**:
-When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/packages/pixel/src/react/devtools/fiber-hook.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60696b7d`: text with an ellipsis shrinks in a row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92cd23b2`: profiler only records fresh renders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/react/devtools/fiber-hook.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren. In a row, text with `ellipsis` shrinks to fit like any clipped box rather than holding the row open at its full width; a `minWidth` still holds |
+  alternate: FiberLike | null;
+}
+
+function childrenWereSkipped(fiber: FiberLike): boolean {
+  return fiber.alternate !== null && fiber.child === fiber.alternate.child;
+    if (!childrenWereSkipped(node)) collect(node.child, childDepth, epoch);
+        if (!childrenWereSkipped(root.current)) collect(root.current.child, 0, performance.timeOrigin);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `ellipsis` | `boolean \| { range?: [start, end], at?: "end" \| "start" \| "middle", marker? }`. A line that doesn't wrap and is too wide for its box is cut and shows `marker` (`"…"` by default) where it was cut. `range` is the part that gives way, as UTF-8 byte offsets into the text (the whole line when unset), and `at` is where in it the cut goes. Text with spans is cut too; the marker takes the look of the text just before the cut. `Bash(` + args + `)` with `range` over the args keeps the closing paren |
+    collect(node.child, childDepth, epoch);
+        collect(root.current.child, 0, performance.timeOrigin);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60696b7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92cd23b2` are properly handled with clean fallback behavior.

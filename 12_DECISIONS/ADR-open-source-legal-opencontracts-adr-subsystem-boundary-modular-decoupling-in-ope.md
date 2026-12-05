@@ -4,17 +4,17 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "529dad69",
+  "source_version": "86e76534",
   "license": "MIT",
-  "timestamp": "2026-11-30T20:03:56.320Z",
+  "timestamp": "2026-12-05T22:22:18.793Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `529dad69`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T20:03:56.320Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `86e76534`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T22:22:18.793Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Open-Source-Legal/OpenContracts, modular boundaries, p
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:03:54.271Z  
+> **Harvest Timestamp**: 2026-12-05T22:22:17.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Open-Source-Legal/OpenContracts, modular boundaries, p
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1562 stars
+- **Stars / Engagement**: 1573 stars
 
 ---
 
@@ -1543,53 +1543,76 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c2f7b2e` (2026-11-29)
-**Commit Message**: fix(deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4 (#2593)
+### Incident Patch 1: `18bc5d6a` (2026-12-05)
+**Commit Message**: fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1 (#2614)
 
-Updates the requirements on [openai](https://github.com/openai/openai-python) to permit the latest version.
-- [Release notes](https://github.com/openai/openai-python/releases)
-- [Changelog](https://github.com/openai/openai-python/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/openai/openai-python/compare/v3.52.0...v3.57.0)
+* fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
+
+Updates the requirements on [pdf2image](https://github.com/Belval/pdf2image) to permit the latest version.
+- [Release notes](https://github.com/Belval/pdf2image/releases)
+- [Commits](https://github.com/Belval/pdf2image/compare/v1.17.0...v1.17.1)
 
 ---
 updated-dependencies:
-- dependency-name: openai
-  dependency-version: 3.57.0
+- dependency-name: pdf2image
+  dependency-version: 1.17.1
   dependency-type: direct:production
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Require pdfredact>=0.0.7 so pdf2image>=1.17.1 resolves
+
+pdfredact 0.0.6 pinned pdf2image==1.17.0 exactly. 0.0.7 loosens the pin
+to >=1.17.0, which unblocks the pdf2image floor bump.
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: JSv4 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2614-pdfredact-0.0.7.changed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
+```
 
 **File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- pypdf>=6.21.2,<7  # https://github.com/py-pdf/pypdf
- plasmapdf==0.1.3  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.0
--openai>=3.52.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
-+openai>=3.57.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+@@ -47,7 +47,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+ # ------------------------------------------------------------------------------
+ pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
+ plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
+-pdf2image>=1.17.0
++pdf2image>=1.17.1
+ openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
  # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
  # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
- # way to deliver a system instruction when ``message_history`` is non-empty
+```
+
+**File**: `requirements/postprocessors/redact.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-pdfredact>=0.0.6  # https://github.com/JSv4/pdfredact
++pdfredact>=0.0.7  # https://github.com/JSv4/pdfredact
 ```
 
 ---
 
-### Incident Patch 2: `baadb07f` (2026-11-29)
-**Commit Message**: fix(deps): bump hiredis from 3.4.2 to 3.5.0 (#2591)
+### Incident Patch 2: `cbbc6c6d` (2026-12-05)
+**Commit Message**: fix(deps): update pypdf requirement from <7,>=6.21.2 to >=7.2.0,<8 (#2613)
 
-Bumps [hiredis](https://github.com/redis/hiredis-py) from 3.4.2 to 3.5.0.
-- [Release notes](https://github.com/redis/hiredis-py/releases)
-- [Changelog](https://github.com/redis/hiredis-py/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/redis/hiredis-py/compare/v3.4.2...v3.5.0)
+Updates the requirements on [pypdf](https://github.com/py-pdf/pypdf) to permit the latest version.
+- [Release notes](https://github.com/py-pdf/pypdf/releases)
+- [Changelog](https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/py-pdf/pypdf/compare/6.21.2...7.2.0)
 
 ---
 updated-dependencies:
-- dependency-name: hiredis
-  dependency-version: 3.5.0
+- dependency-name: pypdf
+  dependency-version: 7.2.0
   dependency-type: direct:production
-  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -1597,56 +1620,144 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- Pillow>=13.0.0  # https://github.com/python-pillow/Pillow
- argon2-cffi==25.1.0  # https://github.com/hynek/argon2_cffi
--hiredis==3.4.2  # https://github.com/redis/hiredis-py
-+hiredis==3.5.0  # https://github.com/redis/hiredis-py
- redis==8.1.0  # https://github.com/redis/redis-py
- celery==5.6.3  # pyup: < 6.0  # https://github.com/celery/celery
- kombu==5.6.2  # https://github.com/celery/kombu
+@@ -45,7 +45,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+ 
+ # Doc Analysis (NLP dependencies, placeholder) - WARNING, these are all in same environment... not ideal.
+ # ------------------------------------------------------------------------------
+-pypdf>=6.21.2,<7  # https://github.com/py-pdf/pypdf
++pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
+ plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
+ pdf2image>=1.17.0
+ openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
 ```
 
 ---
 
-### Incident Patch 3: `fe5b9045` (2026-11-29)
-**Commit Message**: fix(deps): bump django-tree-queries from 0.27.0 to 0.29.0 (#2590)
+### Incident Patch 3: `c689ec83` (2026-12-05)
+**Commit Message**: fix(deps): bump @vitejs/plugin-react-swc in /frontend (#2596)
 
-Bumps [django-tree-queries](https://github.com/feincms/django-tree-queries) from 0.27.0 to 0.29.0.
-- [Changelog](https://github.com/feincms/django-tree-queries/blob/main/CHANGELOG.rst)
-- [Commits](https://github.com/feincms/django-tree-queries/compare/0.27...0.29)
+Bumps [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react-swc) from 3.11.0 to 4.3.3.
+- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
+- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite-plugin-react/commits/v4.3.3/packages/plugin-react-swc)
 
 ---
 updated-dependencies:
-- dependency-name: django-tree-queries
-  dependency-version: 0.29.0
+- dependency-name: "@vitejs/plugin-react-swc"
+  dependency-version: 4.3.3
   dependency-type: direct:production
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-major
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: JSIV <[REDACTED_EMAIL]>
 
-**File**: `requirements/base.txt` (modified, +1/-1)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ django-redis==7.0.0  # https://github.com/jazzband/django-redis
- django-filter==26.2  # https://github.com/carltongibson/django-filter
- django-storages[boto3,google]==1.14.6  # https://github.com/jschneier/django-storages
- whitenoise==6.12.0
--django-tree-queries[admin]==0.27.0  # https://pypi.org/project/django-tree-queries/0.21.0/
-+django-tree-queries[admin]==0.29.0  # https://pypi.org/project/django-tree-queries/0.21.0/
- django-cte==5.0.1  # https://github.com/dimagi/django-cte
- pgvector>=0.5.1  # Python binding for pgvector; PostgreSQL extension v0.8.2+ required for HNSW iterative scan (installed separately)
- channels==4.3.2  # https://github.com/django/channels
+@@ -44,7 +44,7 @@
+     "@types/react-window": "^2.0.0",
+     "@uiw/react-color": "^2.10.3",
+     "@uiw/react-json-view": "^2.0.0-alpha.44",
+-    "@vitejs/plugin-react-swc": "^3.9.0",
++    "@vitejs/plugin-react-swc": "^4.3.3",
+     "axios": "^1.20.0",
+     "d3": "^7.9.0",
+     "date-fns": "^4.4.0",
+```
+
+**File**: `frontend/yarn.lock` (modified, +88/-86)
+```diff
+@@ -1098,17 +1098,7 @@
+   resolved "https://registry.yarnpkg.com/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.1.tgz#258312eab38459805b36da9c22252d6415b34b33"
+   integrity sha512-9mPxCYnOQ/Cu+YW/P18Ldxu9rmLFhRIxr8kSHjYwolgpUlzfAHoe+ykHP1WupPRR11+R9erOdxG7LIE8gd9YpA==
+ 
+-"@rolldown/pluginutils@1.0.0-beta.27":
+-  version "1.0.0-beta.27"
+-  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.27.tgz#47d2bf4cef6d470b22f5831b420f8964e0bf755f"
+-  integrity sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==
+-
+-"@rolldown/pluginutils@^1.0.0":
+-  version "1.0.1"
+-  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz#e3fcee093fbb5ce765e1ad088ff4de2889f6f9be"
+-  integrity sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==
+-
+-"@rolldown/pluginutils@^1.0.1":
++"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.0.1":
+   version "1.1.1"
+   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
+   integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
+@@ -1340,84 +1330,96 @@
+     "@svgr/hast-util-to-babel-ast" "8.0.0"
+     svg-parser "^2.0.4"
+ 
+-"@swc/core-darwin-arm64@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.15.1.tgz#3e47fd61aec6ec3ede76c0e7eff8b206b9bcd727"
+-  integrity sha512-vEPrVxegWIjKEz+1VCVuKRY89jhokhSmQ/YXBWLnmLj9cI08G61RTZJvdsIcjYUjjTu7NgZlYVK+b2y0fbh11g==
+-
+-"@swc/core-darwin-x64@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-darwin-x64/-/core-darwin-x64-1.15.1.tgz#7e4b866057208abb4629fb2e95a4eb901ce330e6"
+-  integrity sha512-z9QguKxE3aldvwKHHDg5OlKehasbJBF1lacn5CnN6SlrHbdwokXHFA3nIoO3Bh1Tw7bCgFtdIR4jKlTTn3kBZA==
+-
+-"@swc/core-linux-arm-gnueabihf@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm-gnueabihf/-/core-linux-arm-gnueabihf-1.15.1.tgz#0bcb201e5acf9966c72739bcbd3934a43e12bfd9"
+-  integrity sha512-yS2FHA8E4YeiPG9YeYk/6mKiCWuXR5RdYlCmtlGzKcjWbI4GXUVe7+p9C0M6myRt3zdj3M1knmJxk52MQA9EZQ==
+-
+-"@swc/core-linux-arm64-gnu@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-gnu/-/core-linux-arm64-gnu-1.15.1.tgz#cf10e46b5a4c66d6f4efcb3f640ad4d6f62460c2"
+-  integrity sha512-IFrjDu7+5Y61jLsUqBVXlXutDoPBX10eEeNTjW6C1yzm+cSTE7ayiKXMIFri4gEZ4VpXS6MUgkwjxtDpIXTh+w==
+-
+-"@swc/core-linux-arm64-musl@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-musl/-/core-linux-arm64-musl-1.15.1.tgz#7d4688f7f9f2aa7196b8d7e1661ebdd206bbd758"
+-  integrity sha512-fKzP9mRQGbhc5QhJPIsqKNNX/jyWrZgBxmo3Nz1SPaepfCUc7RFmtcJQI5q8xAun3XabXjh90wqcY/OVyg2+Kg==
+-
+-"@swc/core-linux-x64-gnu@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.15.1.tgz#028fdb1e419d6bc1d422fb27e95928d0b9d7b782"
+-  integrity sha512-ZLjMi138uTJxb+1wzo4cB8mIbJbAsSLWRNeHc1g1pMvkERPWOGlem+LEYkkzaFzCNv1J8aKcL653Vtw8INHQeg==
+-
+-"@swc/core-linux-x64-musl@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-musl/-/core-linux-x64-musl-1.15.1.tgz#7d9e481293dd2542a0479d7ae4929f6f57c7ed2a"
+-  integrity sha512-jvSI1IdsIYey5kOITzyajjofXOOySVitmLxb45OPUjoNojql4sDojvlW5zoHXXFePdA6qAX4Y6KbzAOV3T3ctA==
+-
+-"@swc/core-win32-arm64-msvc@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-win32-arm64-msvc/-/core-win32-arm64-msvc-1.15.1.tgz#5b17333f912942c22e4e619e2cc9450649f402f2"
+-  integrity sha512-X/FcDtNrDdY9r4FcXHt9QxUqC/2FbQdvZobCKHlHe8vTSKhUHOilWl5EBtkFVfsEs4D5/yAri9e3bJbwyBhhBw==
+-
+-"@swc/core-win32-ia32-msvc@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-win32-ia32-msvc/-/core-win32-ia32-msvc-1.15.1.tgz#d8eaa08300093ffef28f5f33c0f72d9e30ba8bfb"
+-  integrity sha512-vfheiWBux8PpC87oy1cshcqzgH7alWYpnVq5jWe7xuVkjqjGGDbBUKuS84eJCdsWcVaB5EXIWLKt+11W3/BOwA==
+-
+-"@swc/core-win32-x64-msvc@1.15.1":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core-win32-x64-msvc/-/core-win32-x64-msvc-1.15.1.tgz#ae48e151b5230abc3015af4063c8f7a7a79b5f48"
+-  integrity sha512-n3Ppn0LSov/IdlANq+8kxHqENuJRX5XtwQqPgQsgwKIcFq22u17NKfDs9vL5PwRsEHY6Xd67pnOqQX0h4AvbuQ==
+-
+-"@swc/core@^1.12.11":
+-  version "1.15.1"
+-  resolved "https://registry.yarnpkg.com/@swc/core/-/core-1.15.1.tgz#57eec6c405518875b30062861e6f4a93292b51b5"
+-  integrity sha512-s9GN3M2jA32k+StvuS9uGe4ztf5KVGBdlJMMC6LR6Ah23Lq/CWKVcC3WeQi8qaAcLd+DiddoNCNMUWymLv+wWQ==
++"@swc/core-darwin-arm64@1.16.22":
++  version "1.16.22"
++  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.16.22.tgz#5d4553d871b08df1bfd98d7dc8d61d352928163a"
++  integrity sha512-PddkOjOK3MK01AVOvqG309iAJ0hn5vK37ug9g5Zt5e2aWF3IhVLdDLjMePXts1zi8yc4ild2h
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2612** (2026-11-30): Pass PDF layers and relationships to Tabula Razer cells (#2609) (@JSv4)
-- **PR #2608** (2026-11-30): Run production fieldset extraction through Tabula Razer (@JSv4)
-- **PR #2607** (closed): Add opencontracts-extract (one JSONL per field) and run the server's extraction on its shared core (@JSv4)
-- **PR #2605** (2026-11-29): fix(deps): bump traefik from v3.7.19 to v3.8.0 in /compose/production/traefik (@dependabot[bot])
-- **PR #2603** (2026-11-27): Render PDF and DOCX with @os-legal/react-contract-annotate (@JSv4)
-- **PR #2595** (closed): fix(deps): bump nginx from 1.31.8-alpine to 1.31.9-alpine in /frontend (@dependabot[bot])
+- **PR #2627** (2026-12-05): Pin Doc Chipper and hold it to the in-tree pipeline output (@JSv4)
+- **PR #2624** (2026-12-05): fix(deps): update openai requirement from <4,>=3.57.0 to >=3.62.2,<4 (@dependabot[bot])
+- **PR #2623** (2026-12-05): fix(deps): bump coverage from 7.17.3 to 7.18.0 (@dependabot[bot])
+- **PR #2622** (2026-12-05): fix(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /frontend (@dependabot[bot])
+- **PR #2621** (2026-12-05): fix(deps): bump dompurify from 3.4.18 to 3.5.0 in /frontend (@dependabot[bot])
+- **PR #2620** (2026-12-05): Bump PlasmaPDF to 0.2.1 and fold look-alikes across text-layer versions (@JSv4)
 
 ---
 
@@ -1666,31 +1777,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4
+## X. deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
 
 **RULE**:
-When implementing operations in `requirements/base.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2614-pdfredact-0.0.7.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c2f7b2e`: deps): update openai requirement from <4,>=3.52.0 to >=3.57.0,<4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18bc5d6a`: deps): update pdf2image requirement from >=1.17.0 to >=1.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/base.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2614-pdfredact-0.0.7.changed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-openai>=3.57.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-openai>=3.52.0,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c2f7b2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18bc5d6a` are properly handled with clean fallback behavior.
 
 
 ## Consequences

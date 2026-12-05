@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T22:11:34.412Z",
+  "last_updated": "2026-12-05T22:22:18.514Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
-      "verified_at": "2026-12-04T23:45:07.067Z",
+      "content_hash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
+      "verified_at": "2026-12-05T22:22:18.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:45:07.067Z"
+      "last_updated": "2026-12-05T22:22:18.513Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
-      "verified_at": "2026-12-02T00:36:08.357Z",
+      "content_hash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
+      "verified_at": "2026-12-05T22:22:03.348Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:36:08.357Z"
+      "last_updated": "2026-12-05T22:22:03.348Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
-      "verified_at": "2026-12-04T16:17:49.406Z",
+      "content_hash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
+      "verified_at": "2026-12-05T22:22:04.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:17:49.406Z"
+      "last_updated": "2026-12-05T22:22:04.787Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

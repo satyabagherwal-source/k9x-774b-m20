@@ -1085,8 +1085,8 @@
     "sourceUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
     "sourceVersion": "hf-naiveai-naive-n0.5-flash",
     "license": "Open-Source",
-    "contentHash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
-    "lastHarvestedAt": "2026-12-02T00:36:08.348Z",
+    "contentHash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
+    "lastHarvestedAt": "2026-12-05T22:22:03.339Z",
     "learningId": "learn-huggingface-naiveai-naive-n0-5-flash"
   },
   "hf-openai-clip-vit-base-patch32": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "536960f7",
+    "sourceVersion": "86e76534",
     "license": "MIT",
-    "contentHash": "c3648333e16577b2c67e1d4c75ea5e36f3187ba4e745a23658586cc38b55b871",
-    "lastHarvestedAt": "2026-12-04T23:45:07.057Z",
+    "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
+    "lastHarvestedAt": "2026-12-05T22:22:18.505Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "60696b7d",
+    "sourceVersion": "1ec02060",
     "license": "MIT",
-    "contentHash": "7245985c003ee6c8ac8cf2e6a7b36295041fd5002b979147562a11228c8dd285",
-    "lastHarvestedAt": "2026-12-04T16:17:49.396Z",
+    "contentHash": "56c4d4b20a6eb92a35622b8bdc7f2287bc876cc2d8f140e45c767336d9961f69",
+    "lastHarvestedAt": "2026-12-05T22:22:04.778Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {

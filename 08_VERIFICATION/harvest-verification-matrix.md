@@ -16503,3 +16503,6 @@
 | `CYCLE-20261205-VSK6` | `2026-12-05T22:11:19.254Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`6a223df7...`) |
 | `CYCLE-20261205-W48T` | `2026-12-05T22:11:34.397Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | Yes (`9e5f6565...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T22:12:10.111Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-78509536` [Domain D] | Yes (`18e9e36e...`) |
+| `CYCLE-20261205-9LJ9` | `2026-12-05T22:22:03.333Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`f6f1ab9c...`) |
+| `CYCLE-20261205-9MN9` | `2026-12-05T22:22:04.773Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12486` | Yes (`56c4d4b2...`) |
+| `CYCLE-20261205-9X8K` | `2026-12-05T22:22:18.500Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12487` | Yes (`4b7f56aa...`) |

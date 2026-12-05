@@ -16536,3 +16536,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-05T22:11:19.260Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `0cda97cf` | Multi-dimensional audit evidence | 2026-12-05T22:11:34.403Z |
 | `learn-dom-d-78509536` | `project://tursodatabase-limbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-05T22:12:10.111Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-05T22:22:03.339Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `1ec02060` | Multi-dimensional audit evidence | 2026-12-05T22:22:04.778Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `86e76534` | Multi-dimensional audit evidence | 2026-12-05T22:22:18.505Z |
