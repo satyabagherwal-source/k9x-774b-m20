@@ -16412,3 +16412,4 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T14:26:45.852Z` | `hf-strata-engine-qwen4-35b-a3b-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1463628E` [Domain D] | Yes (`274844f1...`) |
 | `CYCLE-20261205-NNYM` | `2026-12-05T14:37:06.190Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`f45e9133...`) |
 | `CYCLE-20261205-NVFJ` | `2026-12-05T14:37:15.871Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12448` | Yes (`6129af9b...`) |
+| `CYCLE-20261205-5W6Z` | `2026-12-05T14:51:16.667Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`e8d0c3c2...`) |

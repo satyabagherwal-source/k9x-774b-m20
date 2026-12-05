@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-FZBP",
-    "timestamp": "2026-12-03T23:19:39.925Z",
-    "repository": "datalevin/datalevin",
-    "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-G59L",
     "timestamp": "2026-12-03T23:19:47.625Z",
     "repository": "loft-sh/vcluster",
@@ -7492,6 +7477,21 @@
     "contentHash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-5W6Z",
+    "timestamp": "2026-12-05T14:51:16.667Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "e8d0c3c274a8398e84f5e79c7f6c8e8361ded0a818dcf90de76bcc03f27223ea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

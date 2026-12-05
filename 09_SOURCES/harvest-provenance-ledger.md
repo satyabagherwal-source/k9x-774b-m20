@@ -16445,3 +16445,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-1463628e` | `project://hf-strata-engine-qwen4-35b-a3b-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | 2026-12-05T14:26:45.852Z |
 | `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-05T14:37:06.196Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `65d412d0` | Multi-dimensional audit evidence | 2026-12-05T14:37:15.877Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-05T14:51:16.671Z |

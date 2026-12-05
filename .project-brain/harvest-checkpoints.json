@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T14:37:15.886Z",
+  "last_updated": "2026-12-05T14:51:16.680Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -860,14 +860,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef",
-      "content_hash": "8703166695f56bd97150fc2d9f61a77a7f2ad96f4fdbcb7ada254932f909a349",
-      "verified_at": "2026-12-01T18:22:04.788Z",
+      "content_hash": "e8d0c3c274a8398e84f5e79c7f6c8e8361ded0a818dcf90de76bcc03f27223ea",
+      "verified_at": "2026-12-05T14:51:16.679Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:22:04.789Z"
+      "last_updated": "2026-12-05T14:51:16.679Z"
     },
     "Cloudflare/clef-flash": {
       "repository": "Cloudflare/clef-flash",
