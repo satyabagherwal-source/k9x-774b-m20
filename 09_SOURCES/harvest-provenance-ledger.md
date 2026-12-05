@@ -16262,3 +16262,6 @@ Every entry in this ledger must capture:
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `0c4e78ad` | Multi-dimensional audit evidence | 2026-12-05T01:08:07.196Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `440232a3` | Multi-dimensional audit evidence | 2026-12-05T01:08:18.225Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `5762f54e` | Multi-dimensional audit evidence | 2026-12-05T01:08:18.234Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-05T01:17:33.972Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `ac59226a` | Multi-dimensional audit evidence | 2026-12-05T01:17:36.849Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ac52459b` | Multi-dimensional audit evidence | 2026-12-05T01:17:49.829Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T01:08:28.125Z",
-  "total_records": 3372,
+  "last_updated": "2026-12-05T01:17:56.430Z",
+  "total_records": 3374,
   "domains": {
     "A": {
       "total": 34,
@@ -1329,7 +1329,7 @@
       ]
     },
     "F": {
-      "total": 146,
+      "total": 148,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1476,7 +1476,9 @@
         "DOM-F-AC60EF3F",
         "DOM-F-76A6A9B7",
         "DOM-F-08093351",
-        "DOM-F-D00A1EA3"
+        "DOM-F-D00A1EA3",
+        "domain_intelligence-design-intelligence-automattic-harper-core-invariants",
+        "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants"
       ]
     },
     "G": {
@@ -24135,8 +24137,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "914cdadfc335b2019303e7de1d7f515387cc300138ef2b8dc7471a08effbc57c",
-      "created_at": "2026-12-03T23:48:55.571Z"
+      "content_hash": "066e6797d247210bbd0a579cb119fddb74022bd8f6b0f852c7d7bf3cd4e9e4d8",
+      "created_at": "2026-12-05T01:17:50.340Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -24162,8 +24164,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "2b6bf4366a4e73f6bb9644ac34e19f8a9998835d3d2de491457e23899a25682d",
-      "created_at": "2026-12-03T23:49:29.125Z"
+      "content_hash": "c43b3e183b9521550e215658bcd8bea71a06f74830615b794e559d06a754b80f",
+      "created_at": "2026-12-05T01:17:56.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -45216,8 +45218,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-research-knowledge-intelligence-inclusionai-.md",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "content_hash": "66eba2e86b12507dbbcd5224e842f25d0bb840fb61506c2cbfccf20271f3dfc2",
-      "created_at": "2026-11-28T23:01:13.241Z"
+      "content_hash": "1dfe43870eb1c1801d9b5b9e2ad0328a665f42287331988c9d7fc70e4edbc933",
+      "created_at": "2026-12-05T01:17:34.239Z"
     },
     "DOM-D-51CE07E9": {
       "record_id": "DOM-D-51CE07E9",
@@ -45267,8 +45269,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
-      "content_hash": "3c85eef1ca7445b2cd59e6dce168f36f2eab7b4909fb12d33716484314784e73",
-      "created_at": "2026-11-28T23:01:26.439Z"
+      "content_hash": "bcc6d75c1643ec00760d4bb68550a48c61384565138e9374170f43e33db23633",
+      "created_at": "2026-12-05T01:17:54.976Z"
     },
     "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -58313,6 +58315,24 @@
       "repository": "hf-ai-coustics-quail-voice-focus-learnings",
       "content_hash": "2aee91f881e249cc17afac4d9b4f9e58aada7214ffaacade9b2444f53f6b1c95",
       "created_at": "2026-12-05T00:46:40.770Z"
+    },
+    "domain_intelligence-design-intelligence-automattic-harper-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-automattic-harper-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: Automattic/harper Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-automattic-harper-design-intelligence-automattic-harper-core-invariants.md",
+      "repository": "Automattic/harper",
+      "content_hash": "d44c639e718e557638e6dcedbabaf14729de1a88d4013fb815912868ddea4345",
+      "created_at": "2026-12-05T01:17:37.328Z"
+    },
+    "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: automattic-harper-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-automattic-harper-learnings-design-intelligence-automattic-harper-learnings-core.md",
+      "repository": "automattic-harper-learnings",
+      "content_hash": "963f79b132a056c5287f205e5f6e17cdc6d1c9d0e92633f2e71ce8b22263d649",
+      "created_at": "2026-12-05T01:17:54.241Z"
     }
   }
 }

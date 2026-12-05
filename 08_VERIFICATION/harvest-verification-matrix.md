@@ -16229,3 +16229,6 @@
 | `CYCLE-20261205-RB12` | `2026-12-05T01:08:07.190Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12333` | Yes (`e21b4e56...`) |
 | `CYCLE-20261205-RJJF` | `2026-12-05T01:08:18.219Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`31c9d32e...`) |
 | `CYCLE-20261205-RJJO` | `2026-12-05T01:08:18.228Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12334` | Yes (`23587211...`) |
+| `CYCLE-20261205-3GCX` | `2026-12-05T01:17:33.969Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`5db4f2e7...`) |
+| `CYCLE-20261205-3IKT` | `2026-12-05T01:17:36.845Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12335` | Yes (`74951660...`) |
+| `CYCLE-20261205-3SLD` | `2026-12-05T01:17:49.825Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12336` | Yes (`89d1dbf4...`) |

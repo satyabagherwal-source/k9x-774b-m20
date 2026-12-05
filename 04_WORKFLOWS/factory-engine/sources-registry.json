@@ -4,14 +4,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-03T23:48:53.791Z",
-    "lastVerified": "2026-12-03T23:48:53.791Z",
+    "lastChecked": "2026-12-05T01:17:48.648Z",
+    "lastVerified": "2026-12-05T01:17:48.648Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
+    "contentHash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T00:36:17.552Z",
+    "lastChecked": "2026-12-05T01:17:45.544Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T00:36:17.552Z"
+    "lastVerified": "2026-12-05T01:17:45.544Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T01:08:22.281Z",
-    "lastVerified": "2026-12-05T01:08:22.281Z",
+    "lastChecked": "2026-12-05T01:17:53.304Z",
+    "lastVerified": "2026-12-05T01:17:53.304Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -760,14 +760,14 @@
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T17:24:03.044Z",
-    "lastVerified": "2026-12-03T17:24:03.044Z",
+    "lastChecked": "2026-12-05T01:17:35.658Z",
+    "lastVerified": "2026-12-05T01:17:35.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
+    "contentHash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1981,12 +1981,12 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T19:55:18.713Z",
-    "lastVerified": "2026-12-04T19:55:18.713Z",
+    "lastChecked": "2026-12-05T01:17:40.639Z",
+    "lastVerified": "2026-12-05T01:17:40.639Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -1995,7 +1995,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a716951f"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2651,9 +2652,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-04T01:28:18.119Z",
+    "lastChecked": "2026-12-05T01:17:38.273Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-04T01:28:18.119Z"
+    "lastVerified": "2026-12-05T01:17:38.273Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -9191,9 +9192,9 @@
   "amosgyamfi-open-swiftui-animations": {
     "name": "open-swiftui-animations",
     "officialUrl": "https://github.com/amosgyamfi/open-swiftui-animations",
-    "lastChecked": "2026-12-02T13:24:20.467Z",
+    "lastChecked": "2026-12-05T01:17:35.620Z",
     "revisionIdentifier": "abc1d4ce",
-    "lastVerified": "2026-12-02T13:24:20.467Z"
+    "lastVerified": "2026-12-05T01:17:35.620Z"
   },
   "davo20019-seo-analysis": {
     "name": "seo-analysis",
@@ -15290,6 +15291,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
     "contentHash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-lingsante-3.1-air-vl": {
+    "name": "inclusionAI/LingSante-3.1-air-VL",
+    "officialUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T01:17:33.220Z",
+    "lastVerified": "2026-12-05T01:17:33.220Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+    "contentHash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

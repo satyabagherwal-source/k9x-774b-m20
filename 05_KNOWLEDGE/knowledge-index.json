@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T01:08:28.484Z",
+  "last_updated": "2026-12-05T01:17:56.642Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30661,
+  "total_items": 30668,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244571,8 +244571,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "f5ba4023",
-      "content_hash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
+      "source_version": "ac59226a",
+      "content_hash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -244650,6 +244650,11 @@
           "number": 12053,
           "title": "ci(docs): publish the docs when a release is published",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12335,
+          "title": "keep suggestion panels within monitor bounds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244657,7 +244662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:24:04.593Z",
+      "verified_at": "2026-12-05T01:17:36.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244711,10 +244716,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "f5ba4023",
-      "content_hash": "7323101d912dbb1688a0e091e337eeb96c38fabf51312b5a743b2f21094e74c0",
+      "source_version": "ac59226a",
+      "content_hash": "58826b5af4a00a82c35abda6fc228d32190e2f5564b7a4b05c107b7101e59f35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:24:06.229Z"
+      "persisted_at": "2026-12-05T01:17:37.535Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -245035,9 +245040,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "e723795c06d560bb9a831fece5c95236f65e24fbb632eefdbf4cb735826bf0bf",
+      "content_hash": "cce526208f114a898823766d1abe08d651c86948341334a4c62ef8810671be93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:24:19.137Z"
+      "persisted_at": "2026-12-05T01:17:54.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -261396,8 +261401,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "e407bdd6",
-      "content_hash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
+      "source_version": "ac52459b",
+      "content_hash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -261490,6 +261495,11 @@
           "number": 12134,
           "title": "Log final JVM options during Proxy startup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12336,
+          "title": "false positive of table metadata consistency check",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261497,7 +261507,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:48:54.743Z",
+      "verified_at": "2026-12-05T01:17:49.535Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261539,10 +261549,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "e407bdd6",
-      "content_hash": "914cdadfc335b2019303e7de1d7f515387cc300138ef2b8dc7471a08effbc57c",
+      "source_version": "ac52459b",
+      "content_hash": "066e6797d247210bbd0a579cb119fddb74022bd8f6b0f852c7d7bf3cd4e9e4d8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:48:55.571Z"
+      "persisted_at": "2026-12-05T01:17:50.340Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -261551,10 +261561,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "e407bdd6",
-      "content_hash": "1c2aa582b721314950ef0d9f8c8a852002d77f940767f5e6449056970278004b",
+      "source_version": "ac52459b",
+      "content_hash": "a54b7832573828c1db38c52be34ec44595a618904d38d4d229d35ef54feeae30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:48:55.783Z"
+      "persisted_at": "2026-12-05T01:17:50.543Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -261624,9 +261634,9 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b6bf4366a4e73f6bb9644ac34e19f8a9998835d3d2de491457e23899a25682d",
+      "content_hash": "c43b3e183b9521550e215658bcd8bea71a06f74830615b794e559d06a754b80f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:49:29.125Z"
+      "persisted_at": "2026-12-05T01:17:56.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning",
@@ -261636,9 +261646,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "49be1a8460dde76da1247bd639f49c3eb95ce02aef457f5015aef9c8fbc46830",
+      "content_hash": "f7bd9fa71921c87e0467b4e1b7e4ac4e6fc3ed02718fec1c189160a76d282dcc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:49:29.363Z"
+      "persisted_at": "2026-12-05T01:17:56.642Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -355492,7 +355502,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
       "source_version": "hf-inclusionai-lingsante-3.1-air-vl",
-      "content_hash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
+      "content_hash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
       "promoted_rules": [],
@@ -355501,7 +355511,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:01:12.539Z",
+      "verified_at": "2026-12-05T01:17:33.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -355518,9 +355528,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
       "source_version": "hf-inclusionai-lingsante-3.1-air-vl",
-      "content_hash": "66eba2e86b12507dbbcd5224e842f25d0bb840fb61506c2cbfccf20271f3dfc2",
+      "content_hash": "1dfe43870eb1c1801d9b5b9e2ad0328a665f42287331988c9d7fc70e4edbc933",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:01:13.241Z"
+      "persisted_at": "2026-12-05T01:17:34.239Z"
     },
     "rule-10493": {
       "learning_id": "rule-10493",
@@ -355556,9 +355566,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c85eef1ca7445b2cd59e6dce168f36f2eab7b4909fb12d33716484314784e73",
+      "content_hash": "bcc6d75c1643ec00760d4bb68550a48c61384565138e9374170f43e33db23633",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:01:26.439Z"
+      "persisted_at": "2026-12-05T01:17:54.976Z"
     },
     "candidate_directive-ddl-fix-hypothetical-expression-index-creation": {
       "item_id": "candidate_directive-ddl-fix-hypothetical-expression-index-creation",
@@ -425129,6 +425139,94 @@
       "content_hash": "f735cab2caf4290b00b81a23449d90a5de63c52affc64db0d3aca4a05ae7017f",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T01:08:27.771Z"
+    },
+    "rule-12335": {
+      "learning_id": "rule-12335",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12335,
+      "title": "keep suggestion panels within monitor bounds",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "ac59226a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:17:36.582Z"
+    },
+    "candidate_directive-keep-suggestion-panels-within-monitor-bounds": {
+      "item_id": "candidate_directive-keep-suggestion-panels-within-monitor-bounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ISC-keep-suggestion-panels-within-monitor-bounds.md",
+      "title": "keep suggestion panels within monitor bounds",
+      "repository": "Automattic/harper",
+      "source_version": "ac59226a",
+      "content_hash": "f72088517c118fdcdedad6ca4e440ba8b0843f471d7f8ca374896885dca87e08",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-05T01:17:37.123Z"
+    },
+    "domain_intelligence-design-intelligence-automattic-harper-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-automattic-harper-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-automattic-harper-design-intelligence-automattic-harper-core-invariants.md",
+      "title": "Design Intelligence: Automattic/harper Core Invariants",
+      "repository": "Automattic/harper",
+      "source_version": "ac59226a",
+      "content_hash": "d44c639e718e557638e6dcedbabaf14729de1a88d4013fb815912868ddea4345",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-05T01:17:37.328Z"
+    },
+    "rule-12336": {
+      "learning_id": "rule-12336",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12336,
+      "title": "false positive of table metadata consistency check",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "ac52459b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:17:49.535Z"
+    },
+    "candidate_directive-false-positive-of-table-metadata-consistency-check": {
+      "item_id": "candidate_directive-false-positive-of-table-metadata-consistency-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3XHF-false-positive-of-table-metadata-consistency-check.md",
+      "title": "false positive of table metadata consistency check",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7dbbf4c53e9b0bae5e9cadc626992adf7a8ebff8dc46c4cbe07cad92332ce7a8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T01:17:56.169Z"
+    },
+    "candidate_directive-desktop-keep-suggestion-panels-within-monitor-bounds": {
+      "item_id": "candidate_directive-desktop-keep-suggestion-panels-within-monitor-bounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3VS3-desktop-keep-suggestion-panels-within-monitor-bounds.md",
+      "title": "desktop): keep suggestion panels within monitor bounds",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4575f75a7e50b9966d62be12993b1e868617dbe0140113c7c6dd5cfb431711f7",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-05T01:17:53.961Z"
+    },
+    "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-automattic-harper-learnings-design-intelligence-automattic-harper-learnings-core.md",
+      "title": "Design Intelligence: automattic-harper-learnings Core Invariants",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "963f79b132a056c5287f205e5f6e17cdc6d1c9d0e92633f2e71ce8b22263d649",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-05T01:17:54.241Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T01:08:18.248Z",
+  "last_updated": "2026-12-05T01:17:49.836Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
-      "verified_at": "2026-12-03T17:24:05.078Z",
+      "content_hash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
+      "verified_at": "2026-12-05T01:17:36.856Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:24:05.078Z"
+      "last_updated": "2026-12-05T01:17:36.856Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
-      "verified_at": "2026-12-03T23:48:55.064Z",
+      "content_hash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
+      "verified_at": "2026-12-05T01:17:49.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:48:55.064Z"
+      "last_updated": "2026-12-05T01:17:49.835Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -20286,14 +20286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "content_hash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
-      "verified_at": "2026-11-28T23:01:12.917Z",
+      "content_hash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
+      "verified_at": "2026-12-05T01:17:33.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:01:12.917Z"
+      "last_updated": "2026-12-05T01:17:33.979Z"
     },
     "thinkingmachines/TML-d24-varloop-research": {
       "repository": "thinkingmachines/TML-d24-varloop-research",

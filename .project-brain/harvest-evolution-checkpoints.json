@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T01:08:28.791Z",
+  "last_updated": "2026-12-05T01:17:56.824Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -288,7 +288,7 @@
       "staged_for_review": 1
     },
     "automattic-harper-learnings.md": {
-      "processed_at": "2026-12-03T17:24:16.961Z",
+      "processed_at": "2026-12-05T01:17:53.472Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -708,7 +708,7 @@
       "staged_for_review": 1
     },
     "apache-shardingsphere-learnings.md": {
-      "processed_at": "2026-12-03T23:49:28.264Z",
+      "processed_at": "2026-12-05T01:17:55.223Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3918,7 +3918,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-lingsante-3.1-air-vl-learnings.md": {
-      "processed_at": "2026-11-28T23:01:26.099Z",
+      "processed_at": "2026-12-05T01:17:54.707Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4413,7 +4413,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7803,
+  "total_dossiers_evaluated": 7806,
   "total_canonical_promoted": 736,
-  "total_staged_for_review": 5862
+  "total_staged_for_review": 5864
 }

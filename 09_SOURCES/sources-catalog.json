@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "f5ba4023",
+    "sourceVersion": "ac59226a",
     "license": "Apache-2.0",
-    "contentHash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
-    "lastHarvestedAt": "2026-12-03T17:24:05.065Z",
+    "contentHash": "74951660fb1b9b482f6b9f4f43f86ea25bc5720c0333934178f2304fd3f65da5",
+    "lastHarvestedAt": "2026-12-05T01:17:36.849Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "e407bdd6",
+    "sourceVersion": "ac52459b",
     "license": "Apache-2.0",
-    "contentHash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
-    "lastHarvestedAt": "2026-12-03T23:48:55.057Z",
+    "contentHash": "89d1dbf4843e6e9ee27368e37b4a153acba4a3bdabe40014358aa42a1c956fd2",
+    "lastHarvestedAt": "2026-12-05T01:17:49.829Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -13445,8 +13445,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-air-vl",
     "license": "Open-Source",
-    "contentHash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
-    "lastHarvestedAt": "2026-11-28T23:01:12.906Z",
+    "contentHash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
+    "lastHarvestedAt": "2026-12-05T01:17:33.972Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl"
   },
   "hf-thinkingmachines-tml-d24-varloop-research": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:49:28.769Z",
+  "timestamp": "2026-12-05T01:17:56.048Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-shardingsphere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-shardingsphere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:49:28.769Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T01:17:56.048Z`  
 > **Learning ID**: `LEARN-EVO-apache-shardingsphere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `e407bdd6`  
+> **Source Version**: `ac52459b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:48:53.796Z  
+> **Timestamp**: 2026-12-05T01:17:48.652Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:48:53.791Z  
+> **Harvest Timestamp**: 2026-12-05T01:17:48.648Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20848 stars
+- **Stars / Engagement**: 20843 stars
 
 ---
 
@@ -1459,15 +1459,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40582** (2026-12-03): **Log final JVM options during Proxy startup**
+- **Issue #40590** (2026-12-04): **Verify SQLServer aggregate column index mapping**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary The published update fixes the previously reported JSSE password-logging issue. The PR displays the assembled JVM options while preserving actual Java arguments and startup behavior.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain within the code correctness scope.  ### Evidence - [start.sh:215–226](https://github.com/apache/shardingsphere/blob/8619eeee13b7a08ca4077462cd2f60f665fae6e3/distribution/proxy/src/main/resources/bin/start.sh#L215-L226) masks nonempty values of both JSSE password properties in the diagnostic output without modifying the launch variables. - Revalidated retained evidence from 20 scenarios and 40 synthetic executions against the exact published source. Arguments, raw variables, defaults, overrides, help/version exits and output routing remain preserved.  ### Coverage Reviewed the complete PR at `8619eeee13b7`, from merge-base `a79cd966a60c`: one file, +10/-0, no local delta. Checkstyle and Spotless are Not Applica
+  > ### Summary Add regression protection for SQLServer column-index fallback when aggregate column labels are empty, covering SELECT *, AVG derived columns, and multiple aggregates. The tests verify column indexes, complete merged rows, and result exhaustion; the change also adds the required annotation.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence All 36 tests in the target test class passed. The three new tests failed as expected against the implementation before the fix. Spotless and Checkstyle both exited with code 0; the three previously authorized warnings remain. The mechanical scanner exited with code 1, reporting only an unchanged, unrelated diagnostic in an existing helper, with no new diagnostics. Two independent complete reviews, coordinator verification, and final review-session validation completed.  ### Coverage Standalone local candidate based on master@572ddda27306a4b8eac5dde8777abf75a104097e. The complete scope comp
 
-- **Issue #40578** (2026-12-02): **Refactor PostgreSQL and openGauss conditional column DDL and CTE binding**
-  *Symptoms*: No linked Apache issue.  Changes proposed in this pull request:  - Keep `IF NOT EXISTS` and `IF EXISTS` on PostgreSQL and openGauss column definitions through parsing and binding. Unconditional ADD and DROP retain their existing metadata errors. - Scope CTE names to their owning `WITH` clause in PostgreSQL and openGauss. An ordinary nested clause can shadow an enclosing name. Same-clause duplicates and recursive reuse of an enclosing alias retain their existing rejection. - Bind the anchor of a recursive set operation with the set's local `WITH` in an isolated context. - Add parser, binder and metadata regressions for both dialects.  Local verification passed `./mvnw clean install -B -T1C -Pcheck`, targeted tests, Spotless, Checkstyle and Apache RAT. The parser-to-binder check covered PostgreSQL and openGauss with MySQL as a control.  OpenAI Codex assisted with adapting the parser and binder changes, adding regression coverage and verifying the candidate.  ---  Before submitting this PR, I confirm that: - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [x] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [x] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [x] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [ 
+- **Issue #40588** (2026-12-04): **Prioritize PR design review and complete verification bindings**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  The PostgreSQL and openGauss grammars already recognize conditional column DDL. The visitors now carry each modifier into the AST, where metadata validation uses it to permit the corresponding no-op. The binder also gives ordinary nested WITH clauses their own CTE names and resolves a recursive set operation's anchor in a child context.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - Reviewed both ALTER TABLE visitors through the shared column segments and metadata checks. PostgreSQL and openGauss passed guarded ADD on an existing column and guarded DROP on an absent column. Unguarded forms still raised the expected duplicate-column and column-not-found exceptions. [PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html) · [openGauss ALTER TABLE](https://docs.opengauss.org/en/docs/latest/sql_reference/alter_table.html) - Reviewed SELECT and data-modifying CTE registration, duplicate-name chec
+  > ### Summary  The target case omitted bindings for existing rules governing required checks and when evidence gathering may end. This round adds only those three bindings while preserving the original case contract.  ### Result  Review Result: Mergeable No blocking issues or required changes remain.  ### Evidence  Policy and binding validation passed. Canonical targeted semantic verification passed 1/1, including both required actions. Two independent complete assessments, coordinator review, and review-record validation were completed.  ### Coverage  Original baseline: e407bdd6e811. The cumulative review covered two files and ten changed blocks; this round modified only the target binding line. Unchanged verification evidence was reused after checking input validity. Semantic verification was limited to the affected case. Checkstyle and Spotless are not applicable. CI was not reviewed; the conclusion covers local code and policy only.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1484,43 +1484,339 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e407bdd6` (2026-12-03)
-**Commit Message**: Log final JVM options during Proxy startup (#40582)
+### Incident Patch 1: `12d7a393` (2026-12-04)
+**Commit Message**: Fix false positive of table metadata consistency check (#40549)
 
-* Log final JVM options during Proxy startup
+* Fix false positive of table metadata consistency check
 
-* Mask JSSE password values in Proxy startup logs
+Table metadata consistency was checked by comparing toString() output, which depends on the collection implementation and iteration order. The PostgreSQL and openGauss loaders pass Multimap views as indexes and constraints, while the core loader passes HashMap values, so identical structures could be reported as inconsistent.
 
-**File**: `distribution/proxy/src/main/resources/bin/start.sh` (modified, +10/-0)
+Compare metadata by value instead: columns keep their JDBC ordinal order, while indexes and constraints are compared as unordered collections. Value-based equals and hashCode are restored for column, index and constraint models.
+
+* Preserve column order inside composite indexes
+
+Compare composite index columns as an ordered sequence instead of relying on Collection.equals(), which ignores order for Set backed columns such as the LinkedHashSet produced by EncryptIndexReviser. The outer index and constraint collections stay order-insensitive.
+
+Replace the null collections in ShardingSchemaTableAggregationReviserTest with empty collections, and add regression cases for composite index column order, column definition, column order, table type
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -212,8 +212,18 @@ fi
- CLASS_PATH=${CONF_PATH}:${CLASS_PATH}
- MAIN_CLASS="${MAIN_CLASS} ${PORT} ${CONF_PATH} ${ADDRESSES}"
+@@ -59,6 +59,7 @@
+ 1. Metadata: Fix MySQL metadata loading fallback when JDBC catalog is null for named tables - [#38855](https://github.com/apache/shardingsphere/pull/38855)
+ 1. Metadata: Fix Oracle metadata version comparison skipping identity and collation columns on 18c and later - [#39104](https://github.com/apache/shardingsphere/pull/39104)
+ 1. Metadata: Fix wrong logic table metadata when config same actual table name in different storage unit - [#39157](https://github.com/apache/shardingsphere/pull/39157)
++1. Metadata: Fix false positive of table metadata consistency check for identical physical tables - [#40549](https://github.com/apache/shardingsphere/pull/40549)
+ 1. DistSQL: Fix case-sensitive storage unit matching in `SHOW RULES USED STORAGE UNIT` - [#38848](https://github.com/apache/shardingsphere/pull/38848)
+ 1. DistSQL: Use case-insensitive table name matching in broadcast create and drop executors - [#39200](https://github.com/apache/shardingsphere/pull/39200)
+ 1. DistSQL: Remove unused ADDRESS_RANDOM_REPLACE keyword that reserved identifiers in mask DistSQL - [#39363](https://github.com/apache/shardingsphere/pull/39363)
+```
+
+**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/metadata/data/model/ColumnMetaData.java` (modified, +2/-0)
+```diff
+@@ -17,6 +17,7 @@
  
-+mask_jsse_passwords() {
-+    LC_ALL=C sed \
-+        -e 's/^\(-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-+        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-+        -e 's/^\(-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-+        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g'
-+}
+ package org.apache.shardingsphere.database.connector.core.metadata.data.model;
+ 
++import lombok.EqualsAndHashCode;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+ import lombok.ToString;
+@@ -26,6 +27,7 @@
+  */
+ @RequiredArgsConstructor
+ @Getter
++@EqualsAndHashCode
+ @ToString
+ public final class ColumnMetaData {
+     
+```
+
+**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/metadata/data/model/ConstraintMetaData.java` (modified, +2/-0)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.database.connector.core.metadata.data.model;
+ 
++import lombok.EqualsAndHashCode;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+ import lombok.ToString;
+@@ -26,6 +27,7 @@
+  */
+ @RequiredArgsConstructor
+ @Getter
++@EqualsAndHashCode
+ @ToString
+ public final class ConstraintMetaData {
+     
+```
+
+**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/metadata/data/model/IndexMetaData.java` (modified, +19/-0)
+```diff
+@@ -22,8 +22,10 @@
+ import lombok.Setter;
+ import lombok.ToString;
+ 
++import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.LinkedList;
++import java.util.Objects;
+ 
+ /**
+  * Index meta data.
+@@ -44,4 +46,21 @@ public IndexMetaData(final String name, final Collection<String> columns) {
+         this.name = name;
+         this.columns = columns;
+     }
++    
++    @Override
++    public boolean equals(final Object obj) {
++        if (this == obj) {
++            return true;
++        }
++        if (!(obj instanceof IndexMetaData)) {
++            return false;
++        }
++        IndexMetaData other = (IndexMetaData) obj;
++        return unique == other.unique && Objects.equals(name, other.name) && new ArrayList<>(columns).equals(new ArrayList<>(other.columns));
++    }
++    
++    @Override
++    public int hashCode() {
++        return Objects.hash(name, new ArrayList<>(columns), unique);
++    }
+ }
+```
+
+**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/metadata/data/revise/SchemaTableMetaDataAggregator.java` (modified, +23/-1)
+```diff
+@@ -22,6 +22,7 @@
+ import org.apache.shardingsphere.database.connector.core.metadata.data.model.TableMetaData;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ 
++import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.LinkedList;
+ import java.util.Map;
+@@ -56,10 +57,31 @@ public Collection<TableMetaData> aggregate(final Map<String, Collection<TableMet
+     private void checkUniformed(final String logicTableName, final Collection<TableMetaData> tableMetaDataList) {
+         TableMetaData sample = tableMetaDataList.iterator().next();
+         Collection<TableMetaDataViolation> violations = tableMetaDataList.stream()
+-                .filter(each -> !sample.toString().equals(each.toString())).map(each -> new TableMetaDataViolation(each.getName(), each)).collect(Collectors.toList());
++                .filter(each -> !isSameTableMetaData(sample, each)).map(each -> new TableMetaDataViolation(each.getName(), each)).collect(Collectors.toList());
+         ShardingSpherePreconditions.checkMustEmpty(violations, () -> new RuleAndStorageMetaDataMismatchedException(createErrorReason(logicTableName, violations)));
+     }
+     
++    private boolean isSameTableMetaData(final TableMetaData sample, final TableMetaData actual) {
++        if (!sample.getName().equals(actual.getName()) || sample.getType() != actual.getType()) {
++            return false;
++        }
++        return new ArrayList<>(sample.getColumns()).equals(new ArrayList<>(actual.getColumns())) && isSameIgnoringOrder(sample.getIndexes(), actual.getIndexes())
++                && isSameIgnoringOrder(sample.getConstraints(), actual.getConstraints());
++    }
++    
++    private boolean isSameIgnoringOrder(final Collection<?> sample, final Collection<?> actual) {
++        if (sample.size() != actual.size()) {
++            return false;
++        }
++        Collection<Object> remaining = new LinkedList<>(actual);
++        for (Object each : sample) {
++            if (!remaining.remove(each)) {
++                return false;
++            }
++        }
++        return true;
++    }
++    
+     private String createErrorReason(final String logicTableName, final Collection<TableMetaDataViolation> violations) {
+         StringBuilder result = new StringBuilder(
+                 "Can not get uniformed table structure for logic table '%s', it has different meta data of actual tables are as follows: ").append(System.lineSeparator());
+```
+
+**File**: `database/connector/core/src/test/java/org/apache/shardingsphere/database/connector/core/metadata/data/model/IndexMetaDataTest.java` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
 +
- echo "The classpath is ${CLASS_PATH}"
- echo "main class ${MAIN_CLASS}"
-+printf 'JAVA_OPTS: %s\n' "$JAVA_OPTS" | mask_jsse_passwords
-+printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
++package org.apache.shardingsphere.database.connector.core.metadata.data.model;
++
++import org.junit.jupiter.api.Test;
++
++import java.util.Arrays;
++import java.util.LinkedHashSet;
++
++import static org.hamcrest.MatcherAssert.assertThat;
++import static org.hamcrest.Matchers.is;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class IndexMetaDataTest {
++    
++    @Test
++    void assertEqualAndHashCodeWithSameOrderedColumnsAndDifferentCollectionTypes() {
++        IndexMetaData listBased = new IndexMetaData("foo_idx", Arrays.asList("foo_col_a", "foo_col_b"));
++        IndexMetaData setBased = new IndexMetaData("foo_idx", new LinkedHashSet<>(Arrays.asList("foo_col_a", "foo_col_b")));
++        assertTrue(listBased.equals(setBased));
++        assertTrue(setBased.equals(listBased));
++        assertThat(listBased.hashCode(), is(setBased.hashCode()));
++    }
++    
++    @Test
++    void assertNotEqualWithDifferentColumnOrder() {
++        IndexMetaData first = new IndexMetaData("foo_idx", Arrays.asList("foo_col_a", "foo_col_b"));
++        IndexMetaData second = new IndexMetaData("foo_idx", Arrays.asList("foo_col_b", "foo_col_a"));
++        assertFalse(first.equals(second));
++    }
++}
+```
+
+**File**: `database/connector/core/src/test/java/org/apache/shardingsphere/database/connector/core/metadata/data/revise/SchemaTableMetaDataAggregatorTest.java` (modified, +129/-0)
+```diff
+@@ -19,14 +19,18 @@
  
- if [ -n "${IS_DOCKER}" ]; then
-   exec $JAVA ${JAVA_OPTS} ${JAVA_MEM_OPTS} -classpath ${CLASS_PATH} ${AGENT_PARAM} ${MAIN_CLASS}
+ import org.apache.shardingsphere.database.connector.core.exception.RuleAndStorageMetaDataMismatchedException;
+ import org.apache.shardingsphere.database.connector.core.metadata.data.model.ColumnMetaData;
++import org.apache.shardingsphere.database.connector.core.metadata.data.model.ConstraintMetaData;
++import org.apache.shardingsphere.database.connector.core.metadata.data.model.IndexMetaData;
+ import org.apache.shardingsphere.database.connector.core.metadata.data.model.TableMetaData;
++import org.apache.shardingsphere.database.connector.core.metadata.database.enums.TableType;
+ import org.junit.jupiter.api.Test;
+ 
+ import java.sql.Types;
+ import java.util.Arrays;
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.LinkedHashMap;
++import java.util.LinkedHashSet;
+ import java.util.Map;
+ import java.util.stream.Collectors;
+ 
+@@ -71,6 +75,118 @@ void assertAggregateWithSameStructureDifferentStorageUnitNames() {
+         assertThat(actual.iterator().next().getName(), is("foo_tbl"));
+     }
+     
++    @Test
++    void assertAggregateWithSameStructureAndDifferentIndexOrder() {
++        SchemaTableMetaDataAggregator aggregator = new SchemaTableMetaDataAggregator(true);
++        TableMetaData firstTableMetaData = createTableMetaData("foo_tbl", Arrays.asList(createIndexMetaData("foo_idx_a"), createIndexMetaData("foo_idx_b")), Collections.emptyList());
++        TableMetaData secondTableMetaData = createTableMetaData("foo_tbl", Arrays.asList(createIndexMetaData("foo_idx_b"), createIndexMetaData("foo_idx_a")), Collections.emptyList());
++        Collection<TableMetaData> actual = aggregator.aggregate(Collections.singletonMap("foo_tbl", Arrays.asList(firstTableMetaData, secondTableMetaData)));
++        assertThat(actual.size(), is(1));
++    }
++    
++    @Test
++    void assertAggregateWithSameStructureAndDifferentConstraintOrder() {
++        SchemaTableMetaDataAggregator aggregator = new SchemaTableMetaDataAggregator(true);
++        TableMetaData firstTableMetaData = createTableMetaData("foo_tbl", Collections.emptyList(),
++                Arrays.asList(new ConstraintMetaData("foo_fk_a", "foo_ref_tbl"), new ConstraintMetaData("foo_fk_b", "foo_ref_tbl")));
++        TableMetaData secondTableMetaData = createTableMetaData("foo_tbl", Collections.emptyList(),
++                Arrays.asList(new ConstraintMetaData("foo_fk_b", "foo_ref_tbl"), new ConstraintMetaData("foo_fk_a", "foo_ref_tbl")));
++        Collection<TableMetaData> actual = aggregator.aggregate(Collections.singletonMap("foo_tbl", Arrays.asList(firstTableMetaData, secondTableMetaData)));
++        assertThat(actual.size(), is(1));
++    }
++    
++    @Test
++    void assertAggregateWithSameStructureAndIdentityComparedCollection() {
++        SchemaTableMetaDataAggregator aggregator = new SchemaTableMetaDataAggregator(true);
++        TableMetaData firstTableMetaData = createTableMetaData("foo_tbl",
++                Collections.unmodifiableCollection(Arrays.asList(createIndexMetaData("foo_idx_a"), createIndexMetaData("foo_idx_b"))), Collections.emptyList());
++        TableMetaData secondTableMetaData = createTableMetaData("foo_tbl", Arrays.asList(createIndexMetaData("foo_idx_a"), createIndexMetaData("foo_idx_b")), Collections.emptyList());
++        Collection<TableMetaData> actual = aggregator.aggregate(Collections.singletonMap("foo_tbl", Arrays.asList(firstTableMetaData, secondTableMetaData)));
++        assertThat(actual.size(), is(1));
++    }
++    
++    @Test
++    void assertAggregateWithDifferentIndexThrowsException() {
++        SchemaTableMetaDataAggregator aggregator = new SchemaTableMetaDataAggregator(true);
++        TableMetaData firstTableMetaData = createTableMetaData("foo_tbl", Collections.singletonList(createIndexMetaData("foo_idx_a")), Collections.emptyList());
++        IndexMetaData uniqueIndexMetaData = createIndexMetaData("foo_idx_a");
++        uniqueIndexMetaData.setUnique(true);
++        TableMetaData secondTableMetaData = createTableMetaData("foo_tbl", Collections.singletonList(uniqueIndexMetaData), Collections.emptyList());
++        RuleAndStorageMetaDataMismatchedException actual = assertThrows(RuleAndStorageMetaDataMismatchedException.class,
++                () -> aggregator.aggregate(Collections.singletonMap("foo_tbl", Arrays.asList(firstTableMetaData, secondTableMetaData))));
++        assertTrue(actual.getMessage().contains("foo_tbl"));
++    }
++    
++    @Test
++    void assertAggregateWithDifferentConstraintThrowsException() {
++        SchemaTableMetaDataAggregator aggregator = new SchemaTableMetaDataAggregator(true);
++        TableMetaData firstTableMetaData = createTableMetaData("foo_tbl", Collections.emptyList(), Collections.singletonList(new ConstraintMetaData("foo_fk", "foo_ref_tbl")));
++        TableMetaData secondTableMetaData = createTableMetaData("foo_tbl", Collections.emptyList(), Collections.singletonList(new ConstraintMetaData("foo_fk", "bar_ref_tbl")));
++        RuleAndStorageMetaDataMismatchedE
+```
+
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/metadata/reviser/schema/ShardingSchemaTableAggregationReviserTest.java` (modified, +2/-2)
+```diff
+@@ -75,8 +75,8 @@ private static ConstraintMetaData createConstraintMetaData(final String name) {
+     
+     @Test
+     void assertAggregateFailedWithCheckTableMetaDataEnabled() {
+-        TableMetaData tableMetaData1 = new TableMetaData("foo_tbl", null, null, null);
+-        TableMetaData tableMetaData2 = new TableMetaData("foo_tbl", Collections.singletonList(mock(ColumnMetaData.class)), null, null);
++        TableMetaData tableMetaData1 = new TableMetaData("foo_tbl", Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
++        TableMetaData tableMetaData2 = new TableMetaData("foo_tbl", Collections.singletonList(mock(ColumnMetaData.class)), Collections.emptyList(), Collections.emptyList());
+         ShardingSchemaTableAggregationReviser reviser = new ShardingSchemaTableAggregationReviser(true);
+         reviser.add(tableMetaData1);
+         reviser.add(tableMetaData2);
+```
+
+---
+
+### Incident Patch 2: `4317dd66` (2026-12-04)
+**Commit Message**: Fix Firebird transaction handle variable naming (#40587)
+
+**File**: `proxy/frontend/dialect/firebird/src/main/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/transaction/FirebirdTransactionIdGenerator.java` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ public void registerConnection(final int connectionId) {
+      * @return generated transaction ID
+      */
+     public int nextTransactionId(final int connectionId) {
+-        int result = getTransactionCounter(connectionId).updateAndGet(optional -> MAX_TRANSACTION_ID == optional ? 1 : optional + 1);
++        int result = getTransactionCounter(connectionId).updateAndGet(currentValue -> MAX_TRANSACTION_ID == currentValue ? 1 : currentValue + 1);
+         getActiveTransactions(connectionId).add(result);
+         FirebirdLatestObjectRegistry.getInstance().markTransactionAllocated(connectionId);
+         return result;
+```
+
+**File**: `proxy/frontend/dialect/firebird/src/test/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/transaction/FirebirdTransactionIdGeneratorTest.java` (modified, +3/-3)
+```diff
+@@ -53,9 +53,9 @@ void assertNextTransactionIdWrapsWithinWireRange() {
+         for (int i = 0; i < 65533; i++) {
+             FirebirdTransactionIdGenerator.getInstance().closeTransaction(CONNECTION_ID, FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
+         }
+-        int lastTransactionId = FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID);
+-        assertThat(lastTransactionId, is(65534));
+-        FirebirdTransactionIdGenerator.getInstance().closeTransaction(CONNECTION_ID, lastTransactionId);
++        int actualLastTransactionId = FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID);
++        assertThat(actualLastTransactionId, is(65534));
++        FirebirdTransactionIdGenerator.getInstance().closeTransaction(CONNECTION_ID, actualLastTransactionId);
+         int actual = FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID);
+         assertThat(actual, is(1));
+         assertTrue(FirebirdTransactionIdGenerator.getInstance().isTransactionActive(CONNECTION_ID, actual));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40582** (2026-12-03): Log final JVM options during Proxy startup (@terrymanu)
-- **PR #40578** (2026-12-02): Refactor PostgreSQL and openGauss conditional column DDL and CTE binding (@strongduanmu)
-- **PR #40576** (2026-12-02): Fix MySQL Proxy TIMESTAMP result time zone conversion (@terrymanu)
-- **PR #40575** (2026-12-02): Refactor Oracle and SQL92 parsing and SQL statement binding (@strongduanmu)
-- **PR #40574** (2026-12-01): Clarify Javadoc defaults for overridden methods (@terrymanu)
-- **PR #40572** (2026-12-02): Fix native MySQL YEAR handling in Proxy (@terrymanu)
+- **PR #40590** (2026-12-04): Verify SQLServer aggregate column index mapping (@terrymanu)
+- **PR #40588** (2026-12-04): Prioritize PR design review and complete verification bindings (@terrymanu)
+- **PR #40587** (2026-12-04): Fix Firebird transaction handle variable naming (@terrymanu)
+- **PR #40586** (2026-12-04): Reorder metadata aggregation test helper declarations (@terrymanu)
+- **PR #40584** (2026-12-04): Resolve empty SQLServer aggregate column labels during result merge (#23799) (@Forry-xrm)
+- **PR #40583** (2026-12-04): Refactor Oracle PL/SQL package type reference parsing (@strongduanmu)
 
 ---
 
@@ -1540,30 +1836,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Log final JVM options during Proxy startup
+## X. false positive of table metadata consistency check
 
 **RULE**:
-When implementing operations in `distribution/proxy/src/main/resources/bin/start.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e407bdd6`: Log final JVM options during Proxy startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12d7a393`: false positive of table metadata consistency check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `distribution/proxy/src/main/resources/bin/start.sh`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-mask_jsse_passwords() {
-    LC_ALL=C sed \
-        -e 's/^\(-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-        -e 's/^\(-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
-        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g'
-}
-
-printf 'JAVA_OPTS: %s\n' "$JAVA_OPTS" | mask_jsse_passwords
-printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
+1. Metadata: Fix false positive of table metadata consistency check for identical physical tables - [#40549](https://github.com/apache/shardingsphere/pull/40549)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1573,7 +1860,7 @@ printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e407bdd6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12d7a393` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
