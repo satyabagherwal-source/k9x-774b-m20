@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T13:02:21.251Z",
-    "lastVerified": "2026-12-05T13:02:21.251Z",
+    "lastChecked": "2026-12-05T13:15:15.815Z",
+    "lastVerified": "2026-12-05T13:15:15.815Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,8 +108,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T07:14:11.692Z",
-    "lastVerified": "2026-12-05T07:14:11.692Z",
+    "lastChecked": "2026-12-05T13:15:10.875Z",
+    "lastVerified": "2026-12-05T13:15:10.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:29:14.794Z",
-    "lastVerified": "2026-12-05T12:29:14.794Z",
+    "lastChecked": "2026-12-05T13:15:15.805Z",
+    "lastVerified": "2026-12-05T13:15:15.805Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -3096,12 +3096,12 @@
     "officialUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T17:31:49.763Z",
-    "lastVerified": "2026-12-01T17:31:49.763Z",
+    "lastChecked": "2026-12-05T13:15:03.565Z",
+    "lastVerified": "2026-12-05T13:15:03.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-psrben-visionhope",
-    "contentHash": "15fcabc5598975c77c03be05de8f7b1b2b293f09111508ac4e6d34570fc3c8ad",
+    "contentHash": "c78ef73391085a82ad003e593d6203e796e37c7d681758d4468cbb50aee9bcc9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4401,12 +4401,12 @@
     "revisionIdentifier": "30c5765c"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbaseio/trailbase",
+    "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:21:43.564Z",
-    "lastVerified": "2026-12-04T13:21:43.564Z",
+    "lastChecked": "2026-12-05T13:15:13.255Z",
+    "lastVerified": "2026-12-05T13:15:13.255Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
@@ -4415,7 +4415,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b818849a"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -5033,9 +5034,9 @@
   "webrtc-rs-webrtc": {
     "name": "webrtc",
     "officialUrl": "https://github.com/webrtc-rs/webrtc",
-    "lastChecked": "2026-12-04T04:34:18.277Z",
+    "lastChecked": "2026-12-05T13:15:00.898Z",
     "revisionIdentifier": "fe614f00",
-    "lastVerified": "2026-12-04T04:34:18.277Z"
+    "lastVerified": "2026-12-05T13:15:00.898Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6470,12 +6471,12 @@
     "lastVerified": "2026-12-04T11:12:37.826Z"
   },
   "juicedata-juicefs": {
-    "name": "juicedata/juicefs",
+    "name": "juicefs",
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T16:06:33.054Z",
-    "lastVerified": "2026-12-04T16:06:33.054Z",
+    "lastChecked": "2026-12-05T13:15:08.312Z",
+    "lastVerified": "2026-12-05T13:15:08.312Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
@@ -6484,7 +6485,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "983abf6e"
   },
   "startrail-org-leann": {
     "name": "LEANN",
@@ -10361,9 +10363,9 @@
   "damascenorafael-reminders-menubar": {
     "name": "reminders-menubar",
     "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
-    "lastChecked": "2026-12-02T23:57:57.424Z",
+    "lastChecked": "2026-12-05T13:15:05.919Z",
     "revisionIdentifier": "f5330cb5",
-    "lastVerified": "2026-12-02T23:57:57.424Z"
+    "lastVerified": "2026-12-05T13:15:05.919Z"
   },
   "santifer-santifer-irepair": {
     "name": "santifer-irepair",

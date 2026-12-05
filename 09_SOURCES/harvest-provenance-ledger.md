@@ -16432,3 +16432,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-05T13:02:03.842Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `cc0332b8` | Multi-dimensional audit evidence | 2026-12-05T13:02:12.384Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `603f2576` | Multi-dimensional audit evidence | 2026-12-05T13:02:17.763Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-05T13:15:04.350Z |

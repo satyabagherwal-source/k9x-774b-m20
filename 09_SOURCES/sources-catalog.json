@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "15fcabc5598975c77c03be05de8f7b1b2b293f09111508ac4e6d34570fc3c8ad",
-    "lastHarvestedAt": "2026-12-01T17:31:50.522Z",
+    "contentHash": "c78ef73391085a82ad003e593d6203e796e37c7d681758d4468cbb50aee9bcc9",
+    "lastHarvestedAt": "2026-12-05T13:15:04.350Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
