@@ -16469,3 +16469,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T16:34:52.732Z |
 | `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `772c4337` | Multi-dimensional audit evidence | 2026-12-05T16:35:02.083Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `739dcaee` | Multi-dimensional audit evidence | 2026-12-05T16:35:06.588Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-05T16:48:57.009Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `d76ebf0c` | Multi-dimensional audit evidence | 2026-12-05T16:48:58.414Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `2123441a` | Multi-dimensional audit evidence | 2026-12-05T16:49:04.065Z |

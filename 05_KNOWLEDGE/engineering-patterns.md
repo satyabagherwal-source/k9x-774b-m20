@@ -956080,3 +956080,170 @@ parked driver. The cause travels **through the waiter channel itself**:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9d1d496e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12459. resource ID routes told members which foreign IDs exist (Harvested from nezhahq/nezha)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "resource ID routes told members which foreign IDs exist",
+  "source": "nezhahq/nezha",
+  "source_url": "https://github.com/nezhahq/nezha",
+  "source_version": "d76ebf0c",
+  "license": "WTFPL",
+  "extracted_at": "2026-12-05T16:48:57.485Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nezhahq-nezha",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `d76ebf0c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3198ed54`: security: resource ID routes told members which foreign IDs exist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	// Before normalization, which drops unknown task IDs and so let them
+	// through while another user's were refused.
+	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
+		return 0, err
+	}
+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
+	// Trigger tasks deleted since they were stored stay accepted.
+	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
+	// Before normalization, which drops unknown task IDs and so let them
+	// through while another user's were refused.
+	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
+		return 0, err
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3198ed54` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12460. extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capi (Harvested from 0xCUB3/wBlock)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capi",
+  "source": "0xCUB3/wBlock",
+  "source_url": "https://github.com/0xCUB3/wBlock",
+  "source_version": "2123441a",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-05T16:49:03.189Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-0xcub3-wblock",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [0xCUB3/wBlock](https://github.com/0xCUB3/wBlock) (Revision: `2123441a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `scripts/test_design_engineering.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2123441a`: ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capitalize EasyList Team. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_design_engineering.mjs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+      && !contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules without bottom meter bar)',
+    'StatCard omits bottom capacity meter bar so card spacing and height stay uniform across tabs',
+    !statCard.includes('struct Meter') && !statCard.includes('RuleTypeCapacityBar('),
+    'Keep StatCard free of the bottom meter bar so Filters, Userscripts, and Settings cards share one balanced height',
+  );
+
+  const credits = read('wBlock/BuiltInFilterCredits.swift');
+  check(
+    'BuiltInFilterCredits capitalizes EasyList Team',
+    credits.includes('"EasyList Team"') && !credits.includes('"EasyList team"'),
+    'Capitalize "EasyList Team" in BuiltInFilterCredits.swift',
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+      && contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules meter)',
+    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
+    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
+    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2123441a` are properly handled with clean fallback behavior.

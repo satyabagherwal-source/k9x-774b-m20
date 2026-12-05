@@ -16436,3 +16436,6 @@
 | `CYCLE-20261205-V4JB` | `2026-12-05T16:34:52.727Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`32b34bc8...`) |
 | `CYCLE-20261205-VBR1` | `2026-12-05T16:35:02.077Z` | `stakater/Reloader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`4ddb0c39...`) |
 | `CYCLE-20261205-VF86` | `2026-12-05T16:35:06.582Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11152` | Yes (`65c8dd25...`) |
+| `CYCLE-20261205-D7ZE` | `2026-12-05T16:48:57.002Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`58173c50...`) |
+| `CYCLE-20261205-D92E` | `2026-12-05T16:48:58.406Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12459` | Yes (`09d5e2a0...`) |
+| `CYCLE-20261205-DDFG` | `2026-12-05T16:49:04.060Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12460` | Yes (`907a59c6...`) |

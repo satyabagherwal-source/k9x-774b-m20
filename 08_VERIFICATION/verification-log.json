@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-GNBY",
-    "timestamp": "2026-12-04T00:44:09.886Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-GQNI",
-    "timestamp": "2026-12-04T00:44:14.190Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "1838a23a7ca5050c6000e0f087f8d56a090810ebfd14053640fb82a1a1ae280f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-GSIO",
-    "timestamp": "2026-12-04T00:44:16.608Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-UKYT",
     "timestamp": "2026-12-04T00:55:00.005Z",
     "repository": "google/medgemma-2-26B-A4B-it",
@@ -7490,6 +7445,51 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-D7ZE",
+    "timestamp": "2026-12-05T16:48:57.002Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "58173c50f14390dd59023946cb8c3c0e8fdd1116a9fb3639ee26b4e85b892472",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-D92E",
+    "timestamp": "2026-12-05T16:48:58.406Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "09d5e2a02cef98117925c21365c0ff3613e363f325d3f761e339d2d814c7b7dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DDFG",
+    "timestamp": "2026-12-05T16:49:04.060Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

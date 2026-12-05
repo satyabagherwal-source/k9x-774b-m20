@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T16:35:06.597Z",
+  "last_updated": "2026-12-05T16:49:04.078Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1025,14 +1025,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-chronos-2",
-      "content_hash": "46706652712e205f4bc4533d1abb3e0aff35fc678718ca655d54a0073ce38e44",
-      "verified_at": "2026-12-01T19:39:41.294Z",
+      "content_hash": "58173c50f14390dd59023946cb8c3c0e8fdd1116a9fb3639ee26b4e85b892472",
+      "verified_at": "2026-12-05T16:48:57.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:39:41.294Z"
+      "last_updated": "2026-12-05T16:48:57.021Z"
     },
     "CompVis/stable-diffusion-v1-4": {
       "repository": "CompVis/stable-diffusion-v1-4",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "27106da10acd9bb64e2643b8dab42c4e196fda93627e1d0e77fffa68655f46e7",
-      "verified_at": "2026-12-02T01:40:23.933Z",
+      "content_hash": "09d5e2a02cef98117925c21365c0ff3613e363f325d3f761e339d2d814c7b7dc",
+      "verified_at": "2026-12-05T16:48:58.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:40:23.933Z"
+      "last_updated": "2026-12-05T16:48:58.430Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
-      "verified_at": "2026-12-03T02:41:40.535Z",
+      "content_hash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
+      "verified_at": "2026-12-05T16:49:04.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:41:40.535Z"
+      "last_updated": "2026-12-05T16:49:04.077Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",

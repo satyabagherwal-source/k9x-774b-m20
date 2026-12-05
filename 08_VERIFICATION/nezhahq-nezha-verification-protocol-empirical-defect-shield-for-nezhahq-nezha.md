@@ -4,22 +4,22 @@
 {
   "source_repository": "nezhahq/nezha",
   "source_url": "https://github.com/nezhahq/nezha",
-  "source_version": "abd6e301",
+  "source_version": "d76ebf0c",
   "license": "WTFPL",
-  "timestamp": "2026-11-30T15:44:04.711Z",
+  "timestamp": "2026-12-05T16:48:58.955Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nezhahq-nezha",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `abd6e301`).  
-> **License**: WTFPL | **Timestamp**: `2026-11-30T15:44:04.711Z`  
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `d76ebf0c`).  
+> **License**: WTFPL | **Timestamp**: `2026-12-05T16:48:58.955Z`  
 > **Learning ID**: `learn-github-nezhahq-nezha`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nezhahq/nezha` (Commit: `abd6e301`)
+- **Target Repository**: `nezhahq/nezha` (Commit: `d76ebf0c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:44:02.985Z  
+> **Harvest Timestamp**: 2026-12-05T16:48:56.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10443 stars
+- **Stars / Engagement**: 10452 stars
 
 ---
 
@@ -969,11 +969,11 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1255** (2026-11-29): **fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示**
-  *Symptoms*: 关联 PR：文档 nezhahq/nezhahq.github.io#178  ## 背景 从 v2.6.0 起，密码登录会检查浏览器请求的 `Origin` 是否与面板收到的 `Host` 一致。如果反向代理、CDN 或隧道改写了 Host，或者丢掉了端口（例如 Nginx 的 `$host` 遇到非标准端口），即使密码正确也无法登录。接口返回的却是通用的 `ApiErrorUnauthorized`，管理后台显示「用户名或密码错误」，用户会误以为是密码问题，进而重置密码或反复尝试。  ## 改动 - 新增 `loginSameOrigin()`，只用于密码登录：Origin 所用 scheme 的默认端口视为不带端口，`https` 时 `example.com:443` 等同于 `example.com`，`http` 时 `:80` 同理。scheme 只取自 Origin，其他端口或 scheme 组合不会因此被放行。Debug 模式下 WebSocket 使用的 `checkSameOrigin()` 不变，仍按 host:port 精确比较。 - `authenticator()` 中，登录只因 Origin 与 Host 不一致被拒时，返回专用错误并在请求上下文中做标记；`unauthorized()` 识别到标记后，返回一条可翻译的提示，指向反向代理的 Host 转发。以下情况仍返回 `ApiErrorUnauthorized`：密码错误、用户不存在、禁止密码登录、`Sec-Fetch-Site: cross-site`。 - 服务端日志只记录 Origin 和 Host 的 host 部分：用 `%q` 输出，各自截断到 255 字节，不含路径和凭据。登录接口无需认证即可访问，所以这条日志全局限流，每分钟最多一行。 - 翻译：`template.pot` 追加新的 msgid；en_US、zh_CN、zh_TW 追加译文并重新编译 `.mo`，其他语言在翻译前显示英文原文。只追加这一条，没有整体重新生成模板，以免带入大量与本 PR 无关的变动。  管理后台中的新提示（截图使用演示账号和地址，通过一个把 Host 改写为上游地址的代理复现）：  ![登录被同源检查拒绝时的新提示](https://raw.githubusercontent.com/AkkiaS7/nezha/571f2b6dee3178d00f55a15dd45cfeea03abec5e/login-origin-mismatch/zh-CN.png)  ## 兼容性 - HTTP 状态码不变，仍为 200 + `success: false`。登录成功路径、跨站拒绝、密码校验和 WAF 计数都不变；Origin 不一致原本就不计入 WAF，现在仍不计入。 - 前端无需改动：管理后台登录时，只有收到 `ApiErrorUnauthorized` 或 `Unauthorized` 才显示「用户名或密码错误」，其他错误文案直接 toast 显示，因此现有管理后台即可显示新提示。展示页前端不调用登录接口。  ## 测试 新增 `cmd/dashboard/controller/login_origin_test.go`： - `TestLoginHandlerResponses`：取 `jwt.New(initParams())` 的 `LoginHandler`，按 `routers()` 的方式挂在 `/api/v1` 请求体限长之后发送 HTTP 请求，覆盖 1
+- **Issue #1259** (2026-12-05): **feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间**
+  *Symptoms*: 关联 PR：管理后台 nezhahq/admin-frontend#231，文档 nezhahq/nezhahq.github.io#181。  本 PR 基于最新的 `master`（#1257 合并之后），共 20 个提交，见下文“提交与阅读顺序”。  ## 改动内容  本 PR 改进 SQLite 模式（未启用 TSDB）下服务监控历史的存储与维护，包含五部分：  ### 1. 按需增量回收空间，不再每周整库 VACUUM - 整库 `VACUUM` 在整个执行期间持有 SQLite 排他锁，大库上会让请求卡住数秒、会话看起来像被登出、Agent 上报丢失。每周定期维护与 `POST /maintenance` 改为同一套策略：空闲页很少（低于 10% 且低于 64 MiB）时不处理；增量 `auto_vacuum` 模式的库用 `PRAGMA incremental_vacuum` 分小批归还空闲页，批次之间其他请求照常执行；其他库只在预计 3 秒内完成、且磁盘空间足够时才在线整库 `VACUUM`，否则跳过并记录日志，由 `GET /database/usage` 返回 `vacuum_recommended` 建议管理员在重启时压缩。 - 这套策略取代了 #1257 合并时加入的每周 `VACUUM` 保护：磁盘空间检查保留；“预计锁库过久时跳过”从只对每周维护生效，改为对每周维护和 `POST /maintenance` 都生效。手动维护不再执行超过 3 秒的整库 `VACUUM`，较长的压缩改由数据库页的“重启时压缩”完成。 - 新建的数据库默认使用增量模式；历史清理与新接口的压缩会把已有数据库转为增量模式，因此每个库最多还需要一次整库 `VACUUM`。 - 新增 `POST /database/compact`：只压缩（现场或重启时），不删除任何记录，与历史清理共用维护互斥锁；`GET /database/usage` 返回 `compact_available: true` 供客户端判断。选择重启时压缩时，已知磁盘空间不足会直接报错，不会白白重启一次。 - 会话的 `last_used_at` 至多每分钟写一次，减少每个请求对写锁的争用；吊销、过期与 `token_version` 仍在每次请求时检查。  ### 2. 图表查询索引 - 新增 `(service_id, created_at)`、`(server_id, created_at)` 索引，7 天/30 天服务图表按索引范围查找（`SEARCH ... USING INDEX`），只读取该服务或服务器在时段内的行，不再扫描整张表。按时间桶分组时，SQLite 仍要用一个临时 B-tree（`USE TEMP B-TREE FOR GROUP BY`），因为分桶键是计算出来的，索引给不出它的顺序。删除原四列复合索引 `idx_server_id_created_at_service_id_avg_delay`。 - 单列 `created_at` 索引保留，用于清理和估算时按时间范围查询（#1257 因为四列索引以 `created_at` 开头而删掉了它；本 PR 改为删掉四列索引，保留单列索引）。  ### 3. 图表在 SQL 端降采样 - 未启用 TSDB 时，服务图表在 SQL 中按 TSDB 对应时段的粒度（`QueryPeriod.DownsampleInterval`）分桶，每个桶、每台服务器（或每个服务）返回一个平均点，不再把时段内所有行读入内存
 
-- **Issue #1254** (2026-11-28): **fix: omit blank probe errors from service notifications**
-  *Symptoms*: Addresses the empty Error field reported in #1239.  Service notifications now use a separate localized message when the probe returns no error text. Reports carrying a diagnostic still keep the original message, including when the aggregate service state is Good. The notification conditions and status calculation are unaffected.  ### Verification  - The new English and Chinese recovery assertions failed on the original source and passed with the patch. A probe diagnostic still appears in the notification. - Verified the updated compiled catalogs retain their previous translations and include the new message. - Ran the full Windows Go package suite with CGO enabled and built the dashboard.
+- **Issue #1258** (2026-12-05): **test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移**
+  *Symptoms*: ## 问题 `TestStressPRFullEightAgentExactlyOnce` 偶发报 `stress process resource count drifted`：面板在基线窗口和结束窗口的前 4 个样本 FD 数一致，只有结束窗口最后一个样本多出 1 个 FD，重跑即通过。  ## 根因 压测期间面板有周期性的后台 SQLite 写入（在线 agent 上报触发的 `online_sessions.last_active_at` 更新，以及每 30 秒一次的 `SweepOnlineSessions`）。SQLite 回滚日志模式下，每个写事务都会短暂打开 `-journal` 文件，带来瞬时 +1 FD。`EvaluateStressResource` 用每个窗口的最后一个样本比较 FD 等计数，这个瞬时句柄恰好落在结束窗口最后一个样本上时就会误报漂移。采样前排空 journal 无法避免采样窗口中途发生的后台写入。  ## 改动 - `stress_resource.go`：新增确认采样。先按原约定采集 5 个样本；只有最后一个样本的非标准 FD 数高于窗口内前面样本的最小值时，才按原采样间隔向后滑动复采，最多 4 次，窗口始终是 5 个连续的原始样本。瞬时句柄关闭后计数回落，复采即停止；持续增长、后出现的持久泄漏和稳态泄漏在复采期间不会回落，仍报 `ErrStressResourceDrift`。 - 复采时在窗口级字段 `PeakRSSBytes` 记录所有已观测样本的 RSS 峰值，并纳入 RSS 预算判断，不会因移出早期样本而漏报 `ErrStressRSSLimit`；单条样本的 `rss_bytes` 保持原始观测值。 - `EvaluateStressResource` 的判定规则没有放宽。 - `stress_real_e2e_test.go`：面板和 agent 的资源采样改用确认采样。 - `stress_resource_test.go`：新增单元测试，覆盖最后一个样本瞬时 +1 FD 回落不误报、连续瞬时抖动回落不误报、持续增长仍报错、后出现的持久泄漏仍报错、稳态泄漏不触发复采，以及复采后基线窗口和结束窗口的 RSS 峰值保留、样本原值不变。  ## 已知限制 如果某次非泄漏的瞬时 FD 持续超过 4 个采样间隔仍未回落，仍会报漂移。这是有意保守的取舍，避免掩盖真实的 FD 泄漏。  ## 阅读顺序 1. `integration/agentcompat/internal/process/sampler.go` 2. `integration/agentcompat/internal/scenario/stress_resource.go` 3. `integration/agentcompat/internal/scenario/stress_real_e2e_test.go` 4. `integration/agentcompat/internal/scenario/stress_resource_test.go`  只修改 `integration/agentcompat` 下的测试代码，不影响面板代码和构建产物。  ---  ## Problem `TestStressPRFullEightAgentExactlyOnce` occasionally fails with `stress process resource count drifted`: the dashboard's FD c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -990,402 +990,204 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a41a983` (2026-11-29)
-**Commit Message**: fix(auth): explain logins refused by the same-origin check (#1255)
+### Incident Patch 1: `3198ed54` (2026-12-05)
+**Commit Message**: security: resource ID routes told members which foreign IDs exist
 
-- Return a translatable hint pointing at the reverse proxy's Host forwarding when a password login is refused only because Origin and Host differ; wrong passwords, cross-site requests and opaque Origins keep ApiErrorUnauthorized.
-- Treat the default port of the Origin's scheme as absent in checkSameOrigin, which now guards both the password login and the WebSocket upgrade.
-- Log the host parts of Origin and Host, throttled to one line per minute.
+Update routes for crons (including the manual run), services,
+notifications, alert rules, server groups, notification groups, DDNS and
+NAT profiles, and the notification group named on a new cron or service,
+looked the ID up before checking ownership, so an unknown ID answered
+"does not exist" and another user's "permission denied". Unknown trigger
+tasks on a service or alert rule were dropped and saved while another
+user's were refused. MCP tools taking a server_id answered "agent
+offline" for an unknown server. Members now get "permission denied" for
+unknown and foreign IDs alike; administrators keep the precise errors.
+Trigger tasks a record already stored stay accepted, since deleting a cron
+leaves its ID behind.
 
-Co-authored-by: naiba <[REDACTED_EMAIL]>
+Reported by @adityasunny06help-coder (GHSA-xv92-r6x5-v8w5,
+GHSA-r3hh-m973-rcrj).
+
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/jwt.go` (modified, +9/-2)
+**File**: `cmd/dashboard/controller/alertrule.go` (modified, +13/-1)
 ```diff
-@@ -212,9 +212,12 @@ func jwtSessionStillLive(tx *gorm.DB, keyID string, userID uint64) bool {
- func authenticator() func(c *gin.Context) (any, error) {
- 	return func(c *gin.Context) (any, error) {
- 		var loginVals model.LoginRequest
--		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-+		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
- 			return nil, jwt.ErrFailedAuthentication
- 		}
-+		if !checkSameOrigin(c.Request) {
-+			return nil, refuseLoginOriginMismatch(c)
-+		}
- 		if c.ContentType() != "application/json" {
- 			return nil, jwt.ErrMissingLoginValues
- 		}
-@@ -262,9 +265,13 @@ func authorizator() func(data any, c *gin.Context) bool {
+@@ -65,6 +65,11 @@ func createAlertRule(c *gin.Context) (uint64, error) {
+ 	r.TriggerMode = arf.TriggerMode
+ 	r.Enable = &enable
  
- func unauthorized() func(c *gin.Context, code int, message string) {
- 	return func(c *gin.Context, code int, message string) {
-+		errMsg := "ApiErrorUnauthorized"
-+		if c.GetBool(ctxKeyLoginOriginMismatch) {
-+			errMsg = loginOriginMismatchMessage()
-+		}
- 		c.JSON(http.StatusOK, model.CommonResponse[any]{
- 			Success: false,
--			Error:   "ApiErrorUnauthorized",
-+			Error:   errMsg,
- 		})
++	// Before normalization, which drops unknown task IDs and so let them
++	// through while another user's were refused.
++	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
++		return 0, err
++	}
+ 	if err := validateRule(c, &r); err != nil {
+ 		return 0, err
  	}
- }
+@@ -103,12 +108,14 @@ func updateAlertRule(c *gin.Context) (any, error) {
+ 
+ 	var r model.AlertRule
+ 	if err := singleton.DB.First(&r, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
+ 	}
+ 
+ 	if !r.HasPermission(c) {
+ 		return nil, singleton.Localizer.ErrorT("permission denied")
+ 	}
++	// Trigger tasks deleted since they were stored stay accepted.
++	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
+ 
+ 	r.Name = arf.Name
+ 	r.Rules = arf.Rules
+@@ -119,6 +126,11 @@ func updateAlertRule(c *gin.Context) (any, error) {
+ 	r.TriggerMode = arf.TriggerMode
+ 	r.Enable = &enable
+ 
++	// Before normalization, which drops unknown task IDs and so let them
++	// through while another user's were refused.
++	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
++		return 0, err
++	}
+ 	if err := validateRule(c, &r); err != nil {
+ 		return 0, err
+ 	}
 ```
 
-**File**: `cmd/dashboard/controller/login_origin.go` (added, +84/-0)
+**File**: `cmd/dashboard/controller/cron.go` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,84 @@
+@@ -158,7 +158,7 @@ func updateCron(c *gin.Context) (any, error) {
+ 
+ 	var cr model.Cron
+ 	if err := singleton.DB.First(&cr, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
+ 	}
+ 
+ 	if !cr.HasPermission(c) {
+@@ -236,7 +236,7 @@ func manualTriggerCron(c *gin.Context) (any, error) {
+ 
+ 	cr, ok := singleton.CronShared.Get(id)
+ 	if !ok {
+-		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
+ 	}
+ 
+ 	if !cr.HasPermission(c) {
+```
+
+**File**: `cmd/dashboard/controller/ddns.go` (modified, +1/-1)
+```diff
+@@ -137,7 +137,7 @@ func updateDDNS(c *gin.Context) (any, error) {
+ 
+ 	var p model.DDNSProfile
+ 	if err = singleton.DB.First(&p, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
+ 	}
+ 
+ 	if !p.HasPermission(c) {
+```
+
+**File**: `cmd/dashboard/controller/mcp.go` (modified, +6/-0)
+```diff
+@@ -597,6 +597,12 @@ func requireServerAccess(c *gin.Context, serverID uint64) (*model.Server, error)
+ 	}
+ 	server, _ := singleton.ServerShared.Get(serverID)
+ 	if server == nil {
++		// Members get the answer they get for another user's server: "agent
++		// offline" for an unknown ID told them which server IDs exist
++		// (GHSA-r3hh-m973-rcrj). Administrators see every server.
++		if !callerIsAdmin(c) {
++			return nil, errMCPPermDenied
++		}
+ 		return nil, errMCPServerOffline
+ 	}
+ 	if !server.HasPermission(c) || (!callerIsAdmin(c) && singleton.ServerControlTransitioning(serverID)) {
+```
+
+**File**: `cmd/dashboard/controller/mcp_server_id_oracle_test.go` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
 +package controller
 +
 +import (
 +	"errors"
-+	"log"
-+	"net/http"
-+	"net/url"
-+	"sync/atomic"
-+	"time"
-+
-+	jwt "github.com/appleboy/gin-jwt/v2"
-+	"github.com/gin-gonic/gin"
-+
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+// errLoginOriginMismatch is returned by the authenticator when the browser's
-+// Origin does not name the Host the dashboard received. That is almost always
-+// a reverse proxy that rewrites Host (or drops its port), not a wrong
-+// password, so the login response says so instead of "incorrect password".
-+var errLoginOriginMismatch = errors.New("login request origin does not match host")
-+
-+// ctxKeyLoginOriginMismatch marks a login refused by the same-origin check, so
-+// that unauthorized() can tell it apart from a failed credential check.
-+const ctxKeyLoginOriginMismatch = "nz-login-origin-mismatch"
-+
-+const (
-+	loginOriginLogInterval = time.Minute
-+	loginOriginLogMaxHost  = 255
-+)
-+
-+// lastLoginOriginLog throttles the server log line: the login route is
-+// reachable without authentication, so every refused request must not write
-+// one.
-+var lastLoginOriginLog atomic.Int64
-+
-+func loginOriginMismatchMessage() string {
-+	return singleton.Localizer.T("Login was refused because the request Origin does not match the Host received by the dashboard. If you use a reverse proxy, make sure it forwards the original Host header, including the port.")
-+}
-+
-+func originHost(r *http.Request) string {
-+	origin := r.Header["Origin"]
-+	if len(origin) == 0 {
-+		return ""
-+	}
-+	u, err := url.Parse(origin[0])
-+	if err != nil {
-+		return ""
-+	}
-+	return u.Host
-+}
-+
-+func boundedLogHost(host string) string {
-+	if len(host) > loginOriginLogMaxHost {
-+		return host[:loginOriginLogMaxHost] + "..."
-+	}
-+	return host
-+}
-+
-+// logLoginOriginMismatch writes the host parts of Origin and Host, at most once
-+// per loginOriginLogInterval. Neither carries credentials.
-+func logLoginOriginMismatch(r *http.Request) {
-+	now := time.Now().UnixNano()
-+	last := lastLoginOriginLog.Load()
-+	if now-last < int64(loginOriginLogInterval) || !lastLoginOriginLog.CompareAndSwap(last, now) {
-+		return
-+	}
-+	// #nosec G706 -- both values are printed with %q, which escapes CR/LF and
-+	// other control characters, and are length-bounded by boundedLogHost.
-+	log.Printf("NEZHA>> login refused: request Origin host %q does not match Host %q; check that the reverse proxy forwards the original Host header, including the port",
-+		boundedLogHost(originHost(r)), boundedLogHost(r.Host))
-+}
-+
-+func refuseLoginOriginMismatch(c *gin.Context) error {
-+	// An opaque Origin such as "null" (sandboxed frames, some privacy tools)
-+	// names no host, so it cannot be a proxy rewriting Host; the reverse-proxy
-+	// hint would mislead, so keep the generic error for it.
-+	if originHost(c.Request) == "" {
-+		return jwt.ErrFailedAuthentication
-+	}
-+	c.Set(ctxKeyLoginOriginMismatch, true)
-+	logLoginOriginMismatch(c.Request)
-+	return errLoginOriginMismatch
-+}
-```
-
-**File**: `cmd/dashboard/controller/login_origin_test.go` (added, +280/-0)
-```diff
-@@ -0,0 +1,280 @@
-+package controller
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"log"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
++	"path/filepath"
 +	"testing"
 +
-+	jwt "github.com/appleboy/gin-jwt/v2"
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
-+	"golang.org/x/crypto/bcrypt"
 +
 +	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/pkg/i18n"
-+	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+func TestCheckSameOriginDefaultPorts(t *testing.T) {
-+	cases := []struct {
-+		host, origin string
-+		want         bool
-+	}{
-+		{"panel.example.com", "", true},
-+		{"panel.example.com", "https://panel.example.com", true},
-+		{"PANEL.example.com", "https://panel.EXAMPLE.com", true},
-+		{"panel.example.com:443", "https://panel.example.com", true},
-+		{"panel.example.com", "https://panel.example.com:443", true},
-+		{"panel.example.com:80", "http://panel.example.com", true},
-+		{"panel.example.com", "http://panel.example.com:80", true},
-+		{"[2001:db8::1]:443", "https://[2001:db8::1]", true},
-+		{"panel.example.com:8443", "https://panel.example.com:8443", true},
-+		// The default port belongs to the Origin's scheme only.
-+		{"panel.example.com:80", "https://panel.example.com", false},
-+		{"panel.example.com:443", "http://panel.example.com", false},
-+		{"panel.example.com", "https://panel.example.com:8443", false},
-+		{"127.0.0.1:8008", "https://panel.example.com", false},
-+		{"panel.example.com", "https://other.example.com", false},
-+		{"panel.example.com", "null", false},
-+	}
-+	for _, tc := range cases {
-+		r := httptest.NewRequest(http.MethodPost, "/api/v1/login", nil)
-+		r.Host = tc.host
-+		if tc.origin != "" {
-+			r.Header.Set("Origin", tc.origin)
-+		}
-+		assert.Equal(t, tc.want, checkSameOrigin(r), "Host %q, Origin %q", tc.host, tc.origin)
-+	}
-+}
-+
-+// The WebSocket upgrade must accept exactly the origins the password login
-+// accepts; otherwise a Host with the default port logs in but every live-data,
-+// terminal and file-manager connection is refused with 403.
-+func TestWebSocketOriginMatchesLogin(t *testing.T) {
-+	cleanup := setupJWTSessionTest(t)
++// Every MCP tool that takes a server_id resolves it through
++// requireServerAccess. A member must get the same error for another user's
++// server and for an unknown ID: an unknown ID answered "agent offline",
++// which told members which server IDs exist (GHSA-r3hh-m973-rcrj).
++func TestRequireServerAccessDoesNotRevealForeignServers(t *testing.T) {
++	cleanup, owner := setupMCPTestWithDatabase(t, filepath.Join(t.TempDir(), "sqlite.db"))
 +	defer cleanup()
-+	oldDebug := singleton.Conf.Debug
-+	// Restore before cleanup() resets singleton.Conf (defers run in reverse).
-+	defer func() { singleton.Conf.Debug = oldDebug; InitUpgrader() }()
++	require.Equal(t, uint64(100), owner) // owns server 7
 +
-+	cases := []struct {
-+		host, origin string
-+		want         bool
-+	}{
-+		{"panel.example.com", "https://panel.example.com", true},
-+		{"panel.example.com:443", "https://panel.example.com", true},
-+		{"panel.example.com", "https://panel.example.com:443", true},
-+		{"panel.example.com:80", "https://panel.example.com", false},
-+		{"panel.example.com", "https://other.example.com", false},
-+		{"panel.example.com", "null", false},
-+	}
-+	for _, debug := range []bool{false, true} {
-+		singleton.Conf.Debug = debug
-+		InitUpgrader()
-+		for _, tc := range cases {
-+			r := httptest.NewRequest(http.MethodGet, "/api/v1/ws/server", nil)
-+			r.Host = tc.host
-+			r.Header.Set("Origin", tc.origin)
-+			r.Header.Set("Connection", "Upgrade")
-+			r.Header.Set("Upgrade", "websocket")
-+			r.Header.Set("Sec-WebSocket-Version", "13")
-+			r.Header.Set("Sec-WebSocket-Key", "dGhlIHNhbXBsZSBub25jZQ==")
-+			w := httptest.NewRecorder()
-+			_, err := upgrader.Upgrade(w, r, nil)
-+			require.Error(t, err, "the recorder cannot be hijacked")
-+			originAllowed := w.Code != http.StatusForbidden
-+			assert.Equal(t, tc.want, originAllowed, "debug %v, Host %q, Origin %q", debug, tc.host, tc.origin)
-+			assert.Equal(t, tc.want, checkSameOrigin(r), "the password login applies the same rule")
-+		}
-+	}
++	member := ctxAs(300, model.RoleMember)
++	_, foreign := requireServerAccess(member, 7)
++	_, unknown := requireServerAccess(member, 9999)
++	require.ErrorIs(t, foreign, errMCPPermDenied)
++	require.ErrorIs(t, unknown, errMCPPermDenied, "an unknown server answers differently from another user's")
++
++	// Administrators see every server and keep the distinct answer.
++	_, adminUnknown := requireServerAccess(ctxAs(1, model.RoleAdmin), 9999)
++	require.True(t, errors.Is(adminUnknown, errMCPServerOffline), "got %v", adminUnknown)
 +}
-+
-+func TestHostWithoutDefaultPort(t *testing.T) {
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com:443"))
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("HTTP", "example.com:80"))
-+	assert.Equal(t, "example.com:80", hostWithoutDefaultPort("https", "example.com:80"))
-+	assert.Equal(t, "[::1]", hostWithoutDefaultPort("https", "[::1]:443"))
-+	assert.Equal(t, "example.com:443", hostWithoutDefaultPort("ws", "example.com:443"))
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com"))
-+}
-+
-+type loginAttempt struct {
-+	host, origin, secFetchSite, password string
-+}
-+
-+// newLoginRouter registers the login route the way routers() does: the
-+// LoginHandler of the JWT middleware built from initParams(), behind the
-+// /api/v1 body limit. The real-IP middleware is replaced by a fixed address.
-+func newLoginRouter(t *testing.T) *gin.Engine {
-+	t.Helper()
-+	singleton.Conf.JWTSecretKey = jwtSessionTestMasterKey
-+	pw, err := bcrypt.GenerateFromPassword([]byte("correct horse"), bcrypt.MinCost)
-+	require.NoError(t, err)
-+	require.NoError(t, singleton.DB.Model(&model.User{}).Where("id = ?", 100).Update("password", string(pw)).Error)
-+
-+	mw, err := jwt.New(initParams())
-+	require.NoError(t, err)
-+	gin.SetMode(gin.TestMode)
-+	r := gin.New()
-+	api := r.Group("api/v1", func(c *gin.Context) {
-+		c.Set(model.CtxKeyRealIPS
 ```
 
-**File**: `cmd/dashboard/controller/ws.go` (modified, +33/-2)
+**File**: `cmd/dashboard/controller/nat.go` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,11 @@ import (
- var upgrader *websocket.Upgrader
+@@ -150,7 +150,7 @@ func updateNAT(c *gin.Context) (any, error) {
  
- func InitUpgrader() {
--	var checkOrigin func(r *http.Request) bool
-+	// Use checkSameOrigin instead of gorilla's built-in exact host:port check,
-+	// so WebSocket accepts exactly the origins the password login accepts;
-+	// otherwise a Host carrying the default port could log in while every
-+	// live-data, terminal and file-manager connection got 403.
-+	checkOrigin := checkSameOrigin
- 
- 	// Allow CORS from loopback addresses in debug mode
- 	if singleton.Conf.Debug {
-@@ -85,6 +89,33 @@ func equalASCIIFold(s, t string) bool {
- 	return s == t
- }
- 
-+// hostWithoutDefaultPort drops the port from host when it is the default port
-+// of scheme, so "example.com:443" and "example.com" compare equal for https.
-+// The scheme always comes from the Origin, so this never matches a different
-+// scheme or a non-default port.
-+func hostWithoutDefaultPort(scheme, host string) string {
-+	var defaultPort string
-+	switch strings.ToLower(scheme) {
-+	case "https":
-+		defaultPort = "443"
-+	case "http":
-+		defaultPort = "80"
-+	default:
-+		return host
-+	}
-+	h, port, err := net.SplitHostPort(host)
-+	if err != nil || port != defaultPort {
-+		return host
-+	}
-+	if strings.Contains(h, ":") {
-+		return "[" + h + "]"
-+	}
-+	return h
-+}
-+
-+// checkSameOrigin guards both the password login and the WebSocket upgrade.
-+// It treats the default port of the Origin's scheme as absent on both sides,
-+// so Host "example.com:443" matches Origin "https://example.com".
- func checkSameOrigin(r *http.Request) bool {
- 	origin := r.Header["Origin"]
- 	if len(origin) == 0 {
-@@ -94,7 +125,7 @@ func checkSameOrigin(r *http.Request) bool {
- 	if err != nil {
- 		return false
+ 	var n model.NAT
+ 	if err = singleton.DB.First(&n, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
  	}
--	return equalASCIIFold(u.Host, r.Host)
-+	return equalASCIIFold(hostWithoutDefaultPort(u.Scheme, u.Host), hostWithoutDefaultPort(u.Scheme, r.Host))
- }
  
- // Websocket server stream
+ 	if !n.HasPermission(c) {
 ```
 
-**File**: `pkg/i18n/template.pot` (modified, +7/-0)
+**File**: `cmd/dashboard/controller/notification.go` (modified, +1/-1)
 ```diff
-@@ -315,3 +315,10 @@ msgstr ""
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr ""
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
+@@ -118,7 +118,7 @@ func updateNotification(c *gin.Context) (any, error) {
+ 
+ 	var n model.Notification
+ 	if err := singleton.DB.First(&n, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("notification id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("notification id %d does not exist", id))
+ 	}
+ 
+ 	if !n.HasPermission(c) {
 ```
 
-**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +10/-0)
+**File**: `cmd/dashboard/controller/notification_group.go` (modified, +1/-1)
 ```diff
-@@ -320,3 +320,13 @@ msgstr "Down"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "user id not specified"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-```
-
-**File**: `pkg/i18n/translations/zh_CN/LC_MESSAGES/nezha.po` (modified, +9/-0)
-```diff
-@@ -318,3 +318,12 @@ msgstr "故障"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "用户 ID 未指定"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"登录被拒绝：请求的 Origin 与面板收到的 Host 不一致。如果使用了反向代理，请确"
-+"认它原样转发了浏览器的 Host 请求头（包括端口）。"
-```
-
-**File**: `pkg/i18n/translations/zh_TW/LC_MESSAGES/nezha.po` (modified, +9/-0)
-```diff
-@@ -318,3 +318,12 @@ msgstr "故障"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "使用者 ID 未指定"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"登入被拒絕：請求的 Origin 與面板收到的 Host 不一致。如果使用了反向代理，請確"
-+"認它原樣轉發了瀏覽器的 Host 請求標頭（包括連接埠）。"
+@@ -153,7 +153,7 @@ func updateNotificationGroup(c *gin.Context) (any, error) {
+ 
+ 	var ngDB model.NotificationGroup
+ 	if err := singleton.DB.First(&ngDB, id).Error; err != nil {
+-		return nil, singleton.Localizer.ErrorT("group id %d does not exist", id)
++		return nil, missingResourceError(c, singleton.Localizer.ErrorT("group id %d does not exist", id))
+ 	}
+ 
+ 	if !ngDB.HasPermission(c) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1259** (2026-12-05): feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间 (@AkkiaS7)
+- **PR #1258** (2026-12-05): test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移 (@AkkiaS7)
+- **PR #1257** (2026-12-05): feat(database,backup): manual service history cleanup, configurable backup size limit, and Chinese translations / 手动清理服务监控历史、备份大小上限可配置并补齐中文译文 (@AkkiaS7)
 - **PR #1255** (2026-11-29): fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示 (@AkkiaS7)
 - **PR #1254** (2026-11-28): fix: omit blank probe errors from service notifications (@lanqing431)
 - **PR #1252** (2026-11-27): feat(backup): encrypted dashboard backups to S3-compatible storage, with restore / 面板加密备份到 S3 兼容存储，并支持恢复 (@AkkiaS7)
-- **PR #1245** (closed): perf(dashboard): 压缩并缓存静态资源，为轮询接口增加 ETag (@CyL-Cly)
-- **PR #1243** (2026-10-16): feat(server): online session history with configurable stats window (7-3650 days) (@Sam5440)
-- **PR #1242** (2026-10-01): fix(alerts): evaluate fresh reports and order notification delivery (@cantoblanco)
 
 ---
 
@@ -1405,40 +1207,43 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. auth): explain logins refused by the same-origin check
+## X. security: resource ID routes told members which foreign IDs exist
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/jwt.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a41a983`: auth): explain logins refused by the same-origin check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3198ed54`: security: resource ID routes told members which foreign IDs exist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/jwt.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-		if !checkSameOrigin(c.Request) {
-			return nil, refuseLoginOriginMismatch(c)
-		}
-		errMsg := "ApiErrorUnauthorized"
-		if c.GetBool(ctxKeyLoginOriginMismatch) {
-			errMsg = loginOriginMismatchMessage()
-		}
-			Error:   errMsg,
+	// Before normalization, which drops unknown task IDs and so let them
+	// through while another user's were refused.
+	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
+		return 0, err
+	}
+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
+	// Trigger tasks deleted since they were stored stay accepted.
+	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
+	// Before normalization, which drops unknown task IDs and so let them
+	// through while another user's were refused.
+	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
+		return 0, err
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-			Error:   "ApiErrorUnauthorized",
+		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a41a983` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3198ed54` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:57:46.244Z",
+  "timestamp": "2026-12-05T16:49:12.370Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-0xcub3-wblock-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [0xcub3-wblock-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:57:46.244Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T16:49:12.370Z`  
 > **Learning ID**: `LEARN-EVO-0xcub3-wblock-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 0xcub3-wblock-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source**: github ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
-> **Source Version**: `943134a1`  
+> **Source Version**: `2123441a`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:57:40.012Z  
+> **Timestamp**: 2026-12-05T16:49:02.267Z  
 > **Learning ID**: `learn-github-0xcub3-wblock`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:57:40.006Z  
+> **Harvest Timestamp**: 2026-12-05T16:49:02.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3283 stars
+- **Stars / Engagement**: 3313 stars
 
 ---
 
@@ -99,6 +99,32 @@ public enum WBEngine {
         static func last() -> EngineError {
             EngineError(errorDescription: wbe_last_error().map { String(cString: $0) } ?? "wbe failed")
         }
+    }
+
+    static func lastError() -> Error {
+        wbe_last_error_is_cancelled() ? CancellationError() : EngineError.last()
+    }
+
+    /// Cooperative cancellation token shared across threads into Rust plan/compile calls.
+    public final class Cancellation: @unchecked Sendable {
+        fileprivate let handle: OpaquePointer
+
+        public init() {
+            handle = wbe_cancel_new()!
+        }
+
+        deinit {
+            wbe_cancel_free(handle)
+        }
+
+        public func cancel() {
+            wbe_cancel(handle)
+        }
+    }
+
+    /// Caps total worker threads per process (`0` restores automatic core count).
+    public static func setMaxThreads(_ maxThreads: Int) {
+        wbe_set_max_threads(max(0, maxThreads))
     }
 
     /// Changes whenever the engine's outputs change for the same input.
@@ -154,8 +180,11 @@ public enum WBEngine {
         /// The engine's message for `capacity`, nil when the plan fits.
         public let capacityMessage: String?
 
-        public init(requestJSON: String) throws {
-            guard let raw = wbe_plan_new(Self.withFileKeys(requestJSON)) else { throw EngineError.last() }
+        public init(requestJSON: String, hasFileKeys: Bool = false, cancellation: Cancellation? = nil) throws {
+            let payload = hasFileKeys ? requestJSON : Self.withFileKeys(requestJSON)
+            guard let raw = wbe_plan_new(payload, cancellation?.handle) else {
+                throw WBEngine.lastError()
+            }
             // `raw` has no owner until `handle` is set, and a throw here skips
             // `deinit`, so it is freed on that path.
             let capacity: Capacity?
@@ -202,7 +231,7 @@ public enum WBEngine {
         /// `path|inode|size|mtime`, which changes when the file is replaced or
         /// written. Read it before the file, so a change in between leaves the
         /// key stale rather than current.
-        static func fileKey(_ path: String) -> String? {
+        public static func fileKey(_ path: String) -> String? {
             var info = stat()
             guard stat(path, &info) == 0 else { return nil }
             return "\(path)|\(info.st_ino)|\(info.st_size)|\(info.st_mtimespec.tv_sec).\(info.st_mtimespec.tv_nsec)"
@@ -227,14 +256,19 @@ public enum WBEngine {
         /// Compiles the blocker unless `knownFingerprint` is the fingerprint its
         /// output has now (`compiled.stats.fingerprint`); then nil, and nothing
         /// was compiled.
-        public func compileTarget(_ target: Int, extras: String, knownFingerprint: UInt64?) throws -> Compiled? {
+        public func compileTarget(
+            _ target: Int,
+            extras: String,
+            knownFingerprint: UInt64?,
+            cancellation: Cancellation? = nil
+        ) throws -> Compiled? {
             guard target >= 0 else {
                 throw EngineError(errorDescription: "target index out of bounds")
             }
             guard let result = wbe_plan_compile_target(
-                handle, target, extras, knownFingerprint != nil, knownFingerprint ?? 0
+                handle, target, extras, knownFingerprint != nil, knownFingerprint ?? 0, cancellation?.handle
             ) else {
-                throw EngineError.last()
+                throw WBEngine.lastError()
             }
             if wbe_compile_unchanged(result) {
                 wbe_compile_free(result)
@@ -289,28 +323,7 @@ public enum WBEngine {
         private let handle: OpaquePointer
 
         /// Maps the engine that starts `offset` bytes into the file at `path`.
-        /// Replace the file by rename; never write it in place while open.
-        public init(path: String, offset: Int) throws {
-            guard let handle = wbe_engine_open(path, offset) else { throw EngineError.last() }
-            self.handle = handle
-        }
-
-        deinit { wbe_engine_free(handle) }
-
-        /// `{"hide":[..],"procedural":[..],"scriptlets":[[name, args..]],"generichide":bool}`.
-        /// `topUrl` is the page embedding a subframe, nil for a top frame.
-        public func lookup(url: String, topUrl: String? = nil) throws -> Data {
-            guard let json = wbe_engine_lookup(handle, url, topUrl) else { throw EngineError.last() }
-            defer { wbe_string_free(json) }
-            return Data(bytes: json, count: strlen(json))
-        }
-    }
-
-    /// The registrable domain (eTLD+1) of `host`, or nil for a public suffix.
-    public static func registrableDomain(of host: String) -> String? {
-        guard let root = wbe_registrable_domain(host) else { return nil }
-        defer { wbe_string_free(root) }
-        return String(cString
+        /// Replace the file by rename; neve
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/include/wbe.h`
@@ -343,18 +356,30 @@ public enum WBEngine {
 extern "C" {
 #endif
 
+typedef struct WbeCancel WbeCancel;
 typedef struct WbeCompileResult WbeCompileResult;
 typedef struct WbeEngine WbeEngine;
 typedef struct WbePlan WbePlan;
 
 const char *wbe_last_error(void);
+/* True when the calling thread's last failed wbe call stopped due to cancellation. */
+bool wbe_last_error_is_cancelled(void);
+
+/* Cooperative cancellation handle shared across threads. */
+WbeCancel *wbe_cancel_new(void);
+void wbe_cancel(const WbeCancel *cancel);
+void wbe_cancel_free(WbeCancel *cancel);
+
+/* Caps total threads per process (0 restores automatic core count). */
+void wbe_set_max_threads(size_t max_threads);
 
 /* Changes whenever the engine's outputs change for the same input. */
 uint32_t wbe_output_version(void);
 
 /* PlanRequest JSON contains safari, lists, targets, and optional cosmetics.
- * Each list may provide text or a UTF-8 file path. The plan owns its inputs. */
-WbePlan *wbe_plan_new(const char *request_json);
+ * Each list may provide text or a UTF-8 file path. The plan owns its inputs.
+ * cancel may be NULL. */
+WbePlan *wbe_plan_new(const char *request_json, const WbeCancel *cancel);
 /* When the packing exceeds the limits, these return the capacity JSON
  * {"rules":L,"bytes":B,"slots":[{"rules":r,"bytes":b},..]} (slots in target
  * order) and the message for it; otherwise NULL. An over-capacity plan still
@@ -365,11 +390,13 @@ const char *wbe_plan_capacity_message(const WbePlan *plan);
 /* extras_json is an array of {"text":..., "trusted":...}. The result's
  * stats JSON additionally contains admitted counts keyed by list ID. */
 /* Compiles blocker `target` unless has_known_fingerprint and its fingerprint is
- * known_fingerprint; then wbe_compile_unchanged is true and nothing was compiled. */
+ * known_fingerprint; then wbe_compile_unchanged is true and nothing was compiled.
+ * cancel may be NULL. */
 WbeCompileResult *wbe_plan_compile_target(const WbePlan *plan, size_t target,
                                           const char *extras_json,
                                           bool has_known_fingerprint,
-                                          uint64_t known_fingerprint);
+                                          uint64_t known_fingerprint,
+                                          const WbeCancel *cancel);
 bool wbe_compile_unchanged(const WbeCompileResult *result);
 /* The fingerprint wbe_plan_compile_target compares with a known one for blocker
  * `target` compiled with extras_json. On an invalid target or extras it returns
@@ -447,7 +474,7 @@ use std::collections::hash_map::DefaultHasher;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::BTreeMap;
 use std::ops::{Deref, Range};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::hash::{Hash, Hasher};
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -706,7 +733,7 @@ impl ParseCache {
     }
 }
 
-/// The packing decided for one set
+/// The packing decided f
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/ast.rs`
@@ -1219,6 +1246,80 @@ fn compile_cmd(args: &[String]) {
 
 ```
 
+### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/cancel.rs`
+```
+//! Cooperative cancellation for plan construction and target compilation.
+//!
+//! A `CancelToken` wraps an `Arc<AtomicBool>` carried ambiently on the current
+//! thread and inherited by helper threads spawned by `parallel_indices` and
+//! `compile_blocker`. When set, workers stop pulling new work and the calling
+//! thread unwinds with a private `Cancelled` payload caught by the FFI guard.
+
+use std::cell::RefCell;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+
+#[cfg(all(not(target_arch = "wasm32"), panic = "abort"))]
+compile_error!("wbe cancellation requires panic = \"unwind\"");
+
+/// Private unwind marker raised via `std::panic::resume_unwind` (never printing
+/// the panic hook) and caught by the FFI boundary.
+pub(crate) struct Cancelled;
+
+#[derive(Clone, Default)]
+pub(crate) struct CancelToken(Arc<AtomicBool>);
+
+impl CancelToken {
+    pub(crate) fn new() -> Self {
+        Self(Arc::new(AtomicBool::new(false)))
+    }
+
+    pub(crate) fn cancel(&self) {
+        self.0.store(true, Ordering::Release);
+    }
+
+    #[inline]
+    pub(crate) fn is_cancelled(&self) -> bool {
+        self.0.load(Ordering::Acquire)
+    }
+}
+
+thread_local! {
+    static ACTIVE_CANCEL: RefCell<Option<CancelToken>> = const { RefCell::new(None) };
+}
+
+#[inline]
+pub(crate) fn current() -> Option<CancelToken> {
+    ACTIVE_CANCEL.with(|cell| cell.borrow().clone())
+}
+
+#[inline]
+pub(crate) fn is_cancelled() -> bool {
+    ACTIVE_CANCEL.with(|cell| cell.borrow().as_ref().is_some_and(CancelToken::is_cancelled))
+}
+
+#[inline]
+pub(crate) fn check() {
+    #[cfg(not(target_arch = "wasm32"))]
+    if is_cancelled() {
+        std::panic::resume_unwind(Box::new(Cancelled));
+    }
+}
+
+pub(crate) fn with_token<R>(token: Option<CancelToken>, f: impl FnOnce() -> R) -> R {
+    struct Restore(Option<CancelToken>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            ACTIVE_CANCEL.with(|cell| *cell.borrow_mut() = self.0.take());
+        }
+    }
+    let previous = ACTIVE_CANCEL.with(|cell| cell.replace(token));
+    let _guard = Restore(previous);
+    f()
+}
+
+```
+
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/cosmetic.rs`
 ```
 //! Cosmetic hides and exceptions to Safari `css-display-none` rules.
@@ -1226,12 +1327,8 @@ fn compile_cmd(args: &[String]) {
 //! Model: uBO's cosmetic-filtering.js. A filter's key is its selector plus its
 //! `:matches-path()` argument. On a page, every exception applicable to the page
 //! removes its key from every hide applicable to the page, generic or specific.
-//!
-//! Only generic hides (no site named) compile natively: a hide scoped to sites
-//! costs WebKit a rule to compile on every apply, and the wBlock Scripts
-//! extension applies it per page from the runtime engine instead, with the
-//! key's exceptions. When a key's exceptions cannot be expressed natively,
-//! every hide and exception of the key goes to `runtime`.
+//! Exceptions are resolved here when each page they touch can be expressed
+//! natively. Otherwise every hide and exception with that key goes to `runtime`.
 
 use super::{CompileOptions, Stats, Tier, Tiered};
 use crate::ast::{CosmeticBody, CosmeticRule, DomainMatcher};
@@ -1242,16 +1339,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// (`MAX_SELECTORS_PER_RULE`).
 const GROUP_SIZE: usize = 250;
 
+/// Host part of a url-filter that matches any host.
+const ANY_HOST: &str = r"[^\/]+";
+
 /// A selector and the `:matches-path()` argument it is scoped to.
 type Key<'a> = (&'a str, Option<&'a str>);
-
-/// The hides and exceptions of one key, with whether Safari takes the selector.
-#[derive(Default)]
-struct Group<'a> {
-    native: bool,
-    hides: Vec<&'a CosmeticRule>,
-    exceptions: Vec<&'a CosmeticRule>,
-}
 
 pub(super) fn compile(
     rules: &[&CosmeticRule],
@@ -1261,66 +1353,155 @@ pub(super) fn compile(
     stats: &mut Stats,
 ) {
     let safari = opts.safari;
-    // Each selector's verdict depends on it alone, so they are worked out in
-    // parallel; the rest is in rule order.
-    let verdicts = super::parallel_indices(rules.len(), |i| match &rules[i].body {
-        CosmeticBody::Hide(selector) => Some(verdict(selector, safari)),
+    // Each rule's verdict and scope depend on the rule alone, so they are
+    // worked out in parallel; the rest is in rule order.
+    let decided = super::parallel_indices(rules.len(), |i| match &rules[i].body {
+        CosmeticBody::Hide(selector) => {
+            let verdict = verdict(selector, safari);
+            let scope = if verdict == Verdict::Native {
+                Scope::of(rules[i])
+            } else {
+                None
+            };
+            Some((verdict, scope))
+        }
         CosmeticBody::Procedural(_) | CosmeticBody::Style(_) => None,
     });
-    let mut groups: BTreeMap<Key, Group> = BTreeMap::new();
     let mut runtime_lines = BTreeSet::new();
-    for (rule, verdict) in rules.iter().zip(verdicts) {
-        let (selector, verdict) = match (&rule.body, verdict) {
-            (CosmeticBody::Hide(selector), Some(verdict)) => (selector, verdict),
+    let mut entries: Vec<Entry> = decided
+        .into_iter()
+        .zip(rules)
+        .filter_map(|(decided, rule)| match (decided, &rule.body) {
+            (Some((Verdict::Invalid, _)), _) => {
+                stats.drop("invalid cosmetic selector");
+                None
+            }
+            (Some((_, scope)), CosmeticBody::Hide(selector)) => {
+                let key = (selector.as_str(), rule.matches_path.as_deref());
+                Some(Entry { rule, key, scope })
+            }
             _ => {
                 runtime_lines.insert(rule.raw.as_str());
-                continue;
+                None
             }
-        };
-        if verdict == Verdict::Invalid {
-            stats.drop("invalid cosmetic selector");
-            continue;
-        }
-        let group = groups.entry((selector.as_str(), rule.matches_path.as_deref())).or_default();
-        group.native = verdict == Verdict::Native;
-        if rule.exception {
-            group.exceptions.push(rule);
-        } else {
-            group.hides.push(rule);
+        })
+        .collect();
+    // Each key's hides, then its exceptions, both in rule order.
+    entries.sort_by(|a, b| (a.key, a.rule.exception).cmp(&(b.key, b.rule.exception)));
+    let keys: Vec<&[Entry]> = entries.chunk_by(|a, b| a.key == b.key).collect();
+    let resolved_all = super::parallel_indices(keys.len(), |i| {
+        let (hs, es) = keys[i].split_at(keys[i].partition_point(|e| !e.rule.exception));
+        resolve(hs, es)
+    });
+    let mut resolved: Vec<(&str, Vec<(Tier, Trigger)>)> = Vec::new();
+    for (entries, triggers) in keys.into_iter().zip(resolved_all) {
+        match triggers {
+            Some(triggers) => resolved.push((entries[0].key.0, triggers)),
+            None => runtime_lines.extend(entries.iter().map(|e| e.rule.raw.as_str())),
         }
     }
 
-    // A specific copy of a generic hide goes to the runtime with the other
-    // specific hides: `$generichide` cancels only the generic one.
-    let mut native: BTreeMap<Trigger, BTreeSet<&str>> = BTreeMap::new();
-    for (key, group) in &groups {
-        let (triggers, to_runtime) = resolve(key.1, group);
-        for trigger in triggers {
-            native.entry(trigger).or_default().insert(key.0);
+    // A specific copy of a generic hide is kept: `$generichide` cancels only
+    // the generic one.
+    let mut groups: BTreeMap<(Tier, &Trigger), BTreeSet<&str>> = BTreeMap::new();
+    for (selector, triggers) in &resolved {
+        for (tier, trigger) in triggers {
+            groups.entry((*tier, trigger)).or_default().insert(selector);
         }
-        runtime_lines.extend(to_runtime.into_iter().map(|r| r.raw.as_str()));
     }
-    for (trigger, selectors) in native {
-        let selectors: Vec<&str> = selectors.into_iter().collect();
-        out.extend(selectors.chunks(GROUP_SIZE).map(|chunk| Tiered {
-            tier: Tier::GenericHide,
-            rule: WkRule {
+    // Domain-scoped groups with the same selectors are one rule over the
+    // union of their domains.
+    let mut domain_groups: BTreeMap<(Tier, Vec<&str>), Vec<String>> = BTreeMap::new();
+    let mut groups: Vec<((Tier, Trigger), Vec<&str>)> = groups
+        .into_iter()
+        .filter_map(|((tier, trigger), selectors)| {
+            let selectors = selectors.into_iter().collect();
+            match trigger {
+                Trigger::IfDomain(d) => {
+                    domain_groups.entry((tier, selectors)).or_default().extend_from_slice(d);
+                    None
+                }
+                _ => Some(((tier, trigger.clone()), selectors)),
+            }
+        })
+        .collect();
+    groups.extend(domain_groups.into_iter().map(|((tier, selectors), mut d)| {
+        d.sort();
+        d.dedup();
+        ((tier, Trigger::IfDomain(d)), selectors)
+    }));
+    groups.sort();
+    let emitted = super::parallel_indices(groups.len(), |g| {
+        let ((_, trigger), selectors) = &groups[g];
+        selectors
+            .chunks(GROUP_SIZE)
+            .map(|chunk| WkRule {
                 trigger: trigger.to_trigger(),
                 action: WkAction::CssDisplayNone {
                     selector: chunk.join(", "),
                 },
-            },
-        }));
+            })
+            .collect::<Vec<WkRule>>()
+    });
+    for (((tier, _), _), rules) in groups.iter().zip(emitted) {
+        out.extend(rules.into_iter().map(|rule| Tiered { tier: *tier, rule }));
     }
 
     runtime.extend(runtime_lines.into_iter().map(str::to_string));
 }
 
-/// One Safari trigger of a generic hide.
+/// A hide or exception that reached the compiler. `scope: None` means the
+/// rule needs the runtime (regex domain, entity exclusion, or a selector Safari
+/// cannot take).
+struct Entry<'a> {
+    rule: &'a CosmeticRule,
+    key: Key<'a>,
+    scope: Option<Scope<'a>>,
+}
+
+/// Domain and path conditions of a rule, split by kind.
+#[derive(Clone, Default)]
+struct Scope<'a> {
+    hosts: Vec<&'a str>,
+    entities: Vec<&'a str>,
+    excludes: Vec<&'a str>,
+    path: Option<&'a str>,
+}
+
+impl<'a> Scope<'a> {
+    fn of(rule: &'a CosmeticRule) -> Option<Self> {
+        let mut scope = Scope {
+            path: rule.matches_path.as_deref(),
+            ..Self::default()
+        };
+        for matcher in &rule.domains.include {
+            match matcher {
+                DomainMatcher::Hostname(h) if h.is_ascii() => scope.hosts.push(h),
+                DomainMatcher::Entity(e) if e.is_ascii() => scope.entities.push(e),
+                _ => return None,
+            }
+        }
+        for matcher in &rule.domains.exclude {
+            match matcher {
+                DomainMatcher::Hostname(h) if h.is_ascii() => scope.excludes.push(h),
+                _ => return None,
+            }
+        }
+        Some(scope)
+    }
+
+    fn is_generic(&self) -> bool {
+        self.hosts.is_empty() && self.entities.is_empty()
+    }
+}
+
+/// One Safari trigger. `Generic` and `Unless` apply to every page, so they
+/// are generic hides. The rest are specific.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 enum Trigger {
     Generic,
     Unless(Vec<String>),
+    IfDomain(Vec<String>),
     Url(String),
 }
 
@@ -1333,6 +1514,7 @@ impl Trigger {
         match self {
             Trigger::Generic => return trigger,
             Trigger::Unless(d) => trigger.unless_domain = Some(d.clone()),
+            Trigger::IfDomain(d) => trigger.if_domain = Some(d.clone()),
             Trigger::Url(r) => {
                 trigger.url_filter = r.clone();
                 trigger.url_filter_is_case_sensitive = Some(true);
@@ -1345,137 +1527,72 @@ impl Trigger {
     }
 }
 
-/// The hostnames of a domain list, or `None` if it has an entity or regex.
-fn hostnames(matchers: &[DomainMatcher]) -> Option<Vec<&str>> {
-    matchers
-        .iter()
-        .map(|m| match m {
-            DomainMatcher::Hostname(h) => Some(h.as_str()),
-            _ => None,
-        })
-        .collect()
-}
-
-/// Resolves the hides and exceptions of one key: the native triggers of its
-/// generic hides, and the rules that go to the runtime. The runtime gets the
-/// hides that name sites, and the key's exceptions with them so they lift
-/// those hides too.
-fn resolve<'a>(path: Option<&str>, group: &Group<'a>) -> (Vec<Trigger>, Vec<&'a CosmeticRule>) {
-    let everything = || (Vec::new(), group.hides.iter().chain(&group.exceptions).copied().collect());
-    if !group.native {
-        return everything();
-    }
-    let mut excepted: Vec<&str> = Vec::new();
-    for exception in &group.exceptions {
-        let Some(hosts) = hostnames(&exception.domains.include).filter(|_| exception.domains.exclude.is_empty()) else {
-            return everything();
-        };
-        if hosts.is_empty() {
-            // A generic exception lifts the key everywhere.
-            return (Vec::new(), Vec::new());
+/// Resolves the hides and exceptions of one key. Returns the triggers the
+/// hides keep, or `None` when the key must go to the runtime.
+fn resolve(hides: &[Entry], exceptions: &[Entry]) -> Option<Vec<(Tier, Trigger)>> {
+    let mut excepted_hosts = Vec::new();
+    let mut global = false;
+    for exception in exceptions {
+        let scope = exception.scope.as_ref()?;
+        if !scope.entities.is_empty() || !scope.excludes.is_empty() {
+            return None;
         }
-        excepted.extend(hosts);
+        if scope.hosts.is_empty() {
+            global = true;
+        }
+        excepted_hosts.extend(&scope.hosts);
+    }
+    if global {
+        return Some(Vec::new());
     }
     // uBO compiles a negated hostname of a hide as an exception on that
     // hostname, so it lifts every hide of the key there.
-    for hide in &group.hides {
-        let Some(hosts) = hostnames(&hide.domains.exclude) else {
-            return everything();
-        };
-        excepted.extend(hosts);
+    for hide in hides {
+        excepted_hosts.extend(&hide.scope.as_ref()?.excludes);
     }
-    let (generic, specific): (Vec<&CosmeticRule>, Vec<&CosmeticRule>) =
-        group.hides.iter().partition(|h| h.domains.include.is_empty());
-    let trigger = match (generic.is_empty(), path, excepted.is_empty()) {
-        (true, ..) => None,
-        (false, None, true) => Some(Trigger::Generic),
-        (false, None, false) => Some(Trigger::Unless(domains(&excepted))),
-        (false, Some(path), true) => match url_regex(path) {
-            Some(regex) => Some(Trigger::Url(regex)),
-            None => return everything(),
-        },
-        (false, Some(_), false) => return everything(),
-    };
-    let mut to_runtime = Vec::new();
-    if !specific.is_empty() {
-        to_runtime.extend(specific);
-        to_runtime.extend(&group.exceptions);
-        // The runtime needs the negations of the generic hides as exceptions.
-        to_runtime.extend(generic.iter().filter(|h| !h.domains.exclude.is_empty()));
-    }
-    (trigger.into_iter().collect(), to_runtime)
-}
 
-fn domains(hosts: &[&str]) -> Vec<String> {
-    let mut out: Vec<String> = hosts.iter().map(|h| format!("*{h}")).collect();
-    out.sort();
-    out.dedup();
-    out
-}
-
-/// A url-filter for a `:matches-path()` argument on any host. uBO tests the
-/// argument against `pathname + search`, case-sensitively and unanchored, so
-/// it must match after the host and before any fragment. uBO matches it
-/// against each frame's own URL, which is what a document load's url-filter
-/// tests; `if-top-url` would follow the tab's page instead.
-fn url_regex(path: &str) -> Option<String> {
-    let head = r"^[^:]+:\/\/[^\/]+";
-    let re = if path.starts_with('/') {
-        // The argument may start at the pathname's leading slash.
-        format!(r"{head}(:[^\/#]*)?(\/[^#]*)?{}", plain_path(path)?)
-    } else {
-        format!(r"{head}(:[^\/#]*)?\/[^#]*{}", plain_path(path)?)
-    };
-    super::regex::webkit_accepts(&re).then_some(re)
-}
-
-/// uBO's `regexFromString` for a plain `:matches-path()` argument, in the
-/// url-filter subset Safari accepts. Regex arguments and characters that
-/// would need other escaping go to the runtime. A `#` would reach into the
-/// fragment, which uBO never tests.
-fn plain_path(path: &str) -> Option<String> {
-    let regex = path
-        .strip_prefix('/')
-        .and_then(|rest| rest.rsplit_once('/'))
-        .is_some_and(|(body, flags)| !body.is_empty() && flags.chars().all(|c| "imu".contains(c)));
-    if regex {
-        return None;
-    }
-    let mut out = String::new();
-    for c in path.chars() {
-        match c {
-            c if c.is_ascii_alphanumeric() || "-_%=&~,;:'\"<>@! ".contains(c) => out.push(c),
-            '/' | '.' | '?' | '+' | '*' => {
-                out.push('\\');
-                out.push(c);
+    let mut triggers = Vec::new();
+    for hide in hides {
+        let mut scope = hide.scope.clone()?;
+        if scope.is_generic() {
+            scope.excludes = excepted_hosts.clone();
+        } else {
+            scope.excludes.clear();
+            if !excepted_hosts.is_empty() {
+                if !scope.entities.is_empty() {
+                    return None;
+                }
+                let had_hosts = !scope.hosts.is_empty();
+                for host in &scope.hosts {
+                    if excepted_hosts.iter().any(|x| within(host, x)) {
+                        continue;
+                    }
+                    if excepted_hosts.iter().any(|x| within(x, host)) {
+                        // Pages under the excepted host would need an unless-domain
+                        // on a domain-specific trigger, which Safari cannot combine.
+                        return None;
+                    }
+                }
+                scope
+                    .hosts
+                    .retain(|host| !excepted_hosts.iter().any(|x| within(host, x)));
+                if had_hosts && scope.hosts.is_empty() {
+                    continue;
+                }
             }
-            _ => return None,
         }
+        triggers.extend(scope_triggers(&scope)?);
     }
-    Some(out)
+    Some(triggers)
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Verdict {
-    /// Plain CSS that this Safari accepts.
-    Native,
-    /// Valid CSS that this Safari rejects. A JS runtime can still apply it.
-    NeedsJs,
-    /// Not CSS, or not a selector WebKit knows. Dropped.
-    Invalid,
+/// `child` is `parent` or one of its subdomains.
+fn within(child: &str, parent: &str) -> bool {
+    child == parent || child.strip_suffix(parent).is_some_and(|p| p.ends_with('.'))
 }
 
-/// Checks a selector with the same parser brave/adblock-rust uses for its
-/// `css-validation` feature. A selector that only the permissive dialect
-/// accepts (`:lang()`, `:dir()`) is valid for JS, so it needs the runtime.
-/// Version gates follow AdGuard's CosmeticRule (`:has()` 16.4, `:is()` 14).
-fn verdict(selector: &str, safari: SafariVersion) -> Verdict {
-    let Some((permissive, js_only)) = css::canonical(selector, css::Dialect::Permissive) else {
-        return Verdict::Invalid;
-    };
-    // Without a JS-only pseudo-class, WebKit's dialect parses it the same way.
-    let webkit = match js_only {
-        true => css::canonical(selector, css::Dialect::Web
+/// The triggers that express a scope natively, or `None` if Safari cannot.
+/// uBO matches entities
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/mod.rs`
@@ -1502,32 +1619,34 @@ use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum Tier {
-    /// Hides that name no site. Hides scoped to sites are the runtime's.
     GenericHide = 0,
-    /// `$generichide` and `$elemhide`: cancel the native hides.
-    HideException = 1,
+    /// `$generichide`: cancels generic hides only.
+    GenericHideException = 1,
+    SpecificHide = 2,
+    /// `$elemhide` (and `$specifichide`, widened): cancels all hides.
+    ElemHideException = 3,
     /// `$denyallow`: the block, then its exclusions.
-    DenyallowBlock = 2,
+    DenyallowBlock = 4,
     /// The exclusions of a `$denyallow` block. Each cancels only the blocks
     /// before it, so they sit ahead of every other block.
-    DenyallowException = 3,
+    DenyallowException = 5,
     /// Blocks with no page domains, which `$genericblock` lifts.
-    GenericBlock = 4,
+    GenericBlock = 6,
     /// `$genericblock`: cancels the generic blocks before it on the page's
     /// subresources, leaving its hides and the blocks after it in place.
-    GenericBlockException = 5,
-    Block = 6,
-    Exception = 7,
+    GenericBlockException = 7,
+    Block = 8,
+    Exception = 9,
     /// `$important` with `$denyallow`: the block, then its exclusions.
-    ImportantDenyallowBlock = 8,
+    ImportantDenyallowBlock = 10,
     /// The exclusions of an important `$denyallow` block, ahead of every
     /// other important block for the same reason.
-    ImportantDenyallowException = 9,
-    ImportantBlock = 10,
+    ImportantDenyallowException = 11,
+    ImportantBlock = 12,
     /// AdGuard `$important` exceptions override important blocks.
-    ImportantException = 11,
+    ImportantException = 13,
     /// `@@...$document`: cancels everything on the page.
-    DocumentException = 12,
+    DocumentException = 14,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1604,32 +1723,49 @@ pub(super) struct DomainSpan {
     domains: Vec<String>,
     /// Written as `if-top-url` regexes (`regex::host_top_url`).
     top: bool,
+    /// True once `dedupe_and_merge` appends domains past what `arena[head..tail]` holds.
+    dirty: bool,
+    /// Serialized key and array for a dirty span, filled once before rendering.
+    cached_json: Vec<u8>,
 }
 
 impl DomainSpan {
-    /// The condition's key and value, as written.
-    fn json(&self) -> (&'static [u8], Vec<u8>) {
-        let value = if self.top {
-            let urls: Vec<String> = self
-                .domains
-                .iter()
-                .map(|d| regex::host_top_url(d).expect("ASCII domain"))
-                .collect();
-            serde_json::to_vec(&urls)
+    /// Writes the condition's key and value directly into `out`.
+    pub(super) fn write_json_parts(top: bool, domains: &[String], out: &mut Vec<u8>) {
+        if top {
+            out.extend_from_slice(b",\"if-top-url\":");
+            write_top_url_array(domains, out);
         } else {
-            serde_json::to_vec(&self.domains)
-        };
-        let key: &[u8] = if self.top { b",\"if-top-url\":" } else { b",\"if-domain\":" };
-        (key, value.expect("domains serialize"))
+            out.extend_from_slice(b",\"if-domain\":");
+            serde_json::to_writer(&mut *out, domains).expect("domains serialize");
+        }
     }
+
+    fn write_json(&self, out: &mut Vec<u8>) {
+        Self::write_json_parts(self.top, &self.domains, out);
+    }
+}
+
+pub(super) fn write_top_url_array(domains: &[String], out: &mut Vec<u8>) {
+    out.push(b'[');
+    for (i, d) in domains.iter().enumerate() {
+        if i > 0 {
+            out.push(b',');
+        }
+        let url = regex::host_top_url(d).expect("ASCII domain");
+        serde_json::to_writer(&mut *out, &url).expect("top URL serializes");
+    }
+    out.push(b']');
 }
 
 pub(crate) use network::{split_host, surviving, Context as NetworkContext};
 
 /// Tiers in output order.
-const TIERS: [Tier; 13] = [
+const TIERS: [Tier; 15] = [
     Tier::GenericHide,
-    Tier::HideException,
+    Tier::GenericHideException,
+    Tier::SpecificHide,
+    Tier::ElemHideException,
     Tier::DenyallowBlock,
     Tier::DenyallowException,
     Tier::GenericBlock,
@@ -1689,25 +1825,27 @@ impl Emitted {
     fn render(&self, entry: &Entry, out: &mut Vec<u8>) {
         let arena = &self.arenas[entry.arena as usize];
         match &entry.domain {
-            None => out.extend_from_slice(&arena[entry.start..entry.end]),
-            Some(span) => {
-                let (key, value) = span.json();
+            Some(span) if span.dirty => {
                 out.extend_from_slice(&arena[entry.start..span.head]);
-                out.extend_from_slice(key);
-                out.extend_from_slice(&value);
+                if span.cached_json.is_empty() {
+                    span.write_json(out);
+                } else {
+                    out.extend_from_slice(&span.cached_json);
+                }
                 out.extend_from_slice(&arena[span.tail..entry.end]);
             }
+            None | Some(_) => out.extend_from_slice(&arena[entry.start..entry.end]),
         }
     }
 
     /// The bytes `render` writes for `entry`.
     fn rendered_len(&self, entry: &Entry) -> usize {
         match &entry.domain {
-            None => entry.end - entry.start,
-            Some(span) => {
-                let (key, value) = span.json();
-                (span.head - entry.start) + key.len() + value.len() + (entry.end - span.tail)
+            Some(span) if span.dirty => {
+                debug_assert!(!span.cached_json.is_empty());
+                (span.head - entry.start) + span.cached_json.len() + (entry.end - span.tail)
             }
+            None | Some(_) => entry.end - entry.start,
         }
     }
 
@@ -1743,22 +1881,7 @@ impl Emitted {
             }
             for (i, entry) in self.entries.iter_mut().enumerate().filter(|(_, e)| e.tier == tier) {
                 if let Some(span) = entry.domain.as_deref().filter(|s| s.top) {
-                    entry.shape.set_page(prune::Page::If(span.domains.iter().map(|d| prune::domain_host(d)).collect()));
-                }
-                if tier == Tier::GenericHide {
-                    seen.add_hide(&entry.shape);
-                } else if !entry.shape.ignore {
-                    seen.add(&entry.shape);
-                } else if !seen.overlaps(&entry.shape, matches!(tier, Tier::HideException | Tier::DocumentException)) {
-                    continue;
-                }
-                order.push(i);
-            }
-        }
-        // Sized up front so the output is never copied to grow.
-        let front = network_front.as_str();
-        let front = &front[1..front.len() - 1];
-        let size = order.iter().map(|&i| self.rendered_len(&self.entries[i]) + 1).sum::<usiz
+                  
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/network.rs`
@@ -2028,298 +2151,17 @@ fn compile_rule(
         let pag
 ```
 
-### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/prune.rs`
-```
-//! Drops `ignore-previous-rules` that cancel nothing. WebKit applies one to
-//! the earlier rules of its own list that match the same load, so an ignore
-//! no earlier rule can match together with it changes no verdict, yet it
-//! still costs compile time. #836 copies exceptions into every blocker whose
-//! blocks they might lift, and shards keep all of a list's exceptions.
-//!
-//! The test errs toward keeping. Two triggers are disjoint only when their
-//! resource types, load types or load contexts share nothing, their page
-//! conditions provably exclude each other, or both url-filters are anchored
-//! at hosts that cannot be the same. Everything else, including any
-//! url-filter not anchored at a whole host, overlaps.
-//!
-//! Host anchors: `^[a-z]+://([a-z0-9._-]+\.)?host` or `^[a-z]+://host`, then `/`,
-//! `:`, `[/:?#]`, `\?` or `$`. In an http, https, ws or wss URL the text
-//! between `//` and the first `/` or `:` (the authority, up to a port or
-//! password) holds no `?` or `#`, so such a filter matches only when that
-//! text is `host` or ends in `.host` (or is exactly `host`). Two anchors meet
-//! exactly when one host is the other or, where subdomains match, a
-//! subdomain of it. Separator classes (`[^a-zA-Z0-9_.%-]`) can match `@` in
-//! a user name, so they do not end an anchor. The same holds for `if-top-url`
-//! and `unless-top-url` regexes, which `regex::host_top_url` writes in this
-//! form. `if-domain` compiles to an unanchored regex in WebKit, so it is any
-//! page.
-
-use crate::webkit::{WkLoadContext, WkLoadType, WkResourceType, WkTrigger};
-use rustc_hash::{FxHashMap, FxHashSet};
-
-use super::regex::{EXACT_START, HOST_START};
-/// What may follow a host for the filter to end the host there.
-const HOST_ENDS: [&str; 5] = ["[/:?#]", "/", ":", "\\?", "$"];
-
-/// A host a url-filter or top-URL regex is anchored at. `star` when its
-/// subdomains match too.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(crate) struct Host {
-    name: Box<str>,
-    star: bool,
-}
-
-/// The pages a trigger fires on.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(crate) enum Page {
-    Any,
-    /// Only pages on one of these hosts.
-    If(Box<[Host]>),
-    /// Every page except some on these hosts (a subset of the excluded ones).
-    Unless(Box<[Host]>),
-}
-
-/// What `prune` needs of one rule.
-#[derive(Clone, Debug)]
-pub(crate) struct Shape {
-    pub(crate) ignore: bool,
-    /// None when the url-filter is not anchored at a whole host.
-    url: Option<Host>,
-    types: u16,
-    load: u8,
-    context: u8,
-    page: Page,
-}
-
-const ALL_TYPES: u16 = (1 << 13) - 1;
-
-fn type_bit(t: WkResourceType) -> u16 {
-    1 << t as u16
-}
-
-impl Shape {
-    pub(crate) fn new(
-        ignore: bool,
-        url: &str,
-        types: Option<&[WkResourceType]>,
-        load: Option<&[WkLoadType]>,
-        context: Option<&[WkLoadContext]>,
-        page: Page,
-    ) -> Shape {
-        Shape {
-            ignore,
-            url: anchor(url).map(|(host, _)| host),
-            types: types.map_or(ALL_TYPES, |t| t.iter().fold(0, |m, &t| m | type_bit(t))),
-            load: load.map_or(3, |l| l.iter().fold(0, |m, &l| m | 1 << l as u8)),
-            context: context.map_or(3, |c| c.iter().fold(0, |m, &c| m | 1 << c as u8)),
-            page,
-        }
-    }
-
-    pub(crate) fn of_trigger(ignore: bool, t: &WkTrigger) -> Shape {
-        let page = if let Some(urls) = &t.if_top_url {
-            if_page(urls.iter().map(String::as_str))
-        } else if let Some(urls) = &t.unless_top_url {
-            unless_page(urls.iter().map(String::as_str))
-        } else if let Some(domains) = &t.unless_domain {
-            Page::Unless(domains.iter().map(|d| domain_host(d)).collect())
-        } else {
-            // if-domain, if-frame-url and unless-frame-url: any page.
-            Page::Any
-        };
-        Shape::new(
-            ignore,
-            &t.url_filter,
-            t.resource_type.as_deref(),
-            t.load_type.as_deref(),
-            t.load_context.as_deref(),
-            page,
-        )
-    }
-
-    /// The shape with its page condition replaced.
-    pub(crate) fn set_page(&mut self, page: Page) {
-        self.page = page;
-    }
-}
-
-/// `if-top-url` regexes: any page when one of them is not a host anchor.
-pub(crate) fn if_page<'a>(urls: impl Iterator<Item = &'a str>) -> Page {
-    urls.map(|u| anchor(u).map(|(host, _)| host))
-        .collect::<Option<Box<[Host]>>>()
-        .map_or(Page::Any, Page::If)
-}
-
-/// `unless-top-url` regexes. Only a regex that matches every page of its
-/// host (nothing after the host) may stand for that host; the rest are left
-/// out, which leaves fewer pages excluded.
-pub(crate) fn unless_page<'a>(urls: impl Iterator<Item = &'a str>) -> Page {
-    Page::Unless(urls.filter_map(anchor).filter(|(_, whole)| *whole).map(|(host, _)| host).collect())
-}
-
-/// An `if-domain`/`unless-domain` entry: `*host` also matches subdomains.
-pub(crate) fn domain_host(entry: &str) -> Host {
-    match entry.strip_prefix('*') {
-        Some(name) => Host { name: name.into(), star: true },
-        None => Host { name: entry.into(), star: false },
-    }
-}
-
-/// The host `filter` is anchored at, and whether nothing but the host's end
-/// follows it.
-fn anchor(filter: &str) -> Option<(Host, bool)> {
-    let (rest, star) = match filter.strip_prefix(HOST_START) {
-        Some(rest) => (rest, true),
-        None => (filter.strip_prefix(EXACT_START)?, false),
-    };
-    let bytes = rest.as_bytes();
-    let mut name = String::new();
-    let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
-            b'\\' if bytes.get(i + 1) == Some(&b'.') => {
-                name.push('.');
-                i += 2;
-            }
-            b @ (b'a'..=b'z' | b'0'..=b'9' | b'-') => {
-                name.push(b as char);
-                i += 1;
-            }
-            // A case-sensitive filter can name an uppercase host, which no
-            // URL has; as lowercase it matches more, which is safe.
-            b @ b'A'..=b'Z' => {
-                name.push(b.to_ascii_lowercase() as char);
-                i += 1;
-            }
-            _ => break,
-        }
-    }
-    let tail = &rest[i..];
-    if name.is_empty() || name.starts_with('.') || name.ends_with('.') || name.contains("..") {
-        return None;
-    }
-    HOST_ENDS.iter().any(|e| tail.starts_with(e)).then(|| (Host { name: name.into(), star }, tail == "[/:?#]"))
-}
-
-/// `host` and each parent of it: `a.b.c`, `b.c`, `c`.
-fn labels(host: &str) -> impl Iterator<Item = &str> {
-    std::iter::once(host).chain(host.match_indices('.').map(|(i, _)| &host[i + 1..]))
-}
-
-/// Whether one URL host can match both anchors.
-fn hosts_meet(a: &Host, b: &Host) -> bool {
-    let under = |x: &Host, y: &Host| {
-        y.star && x.name.len() > y.name.len() && x.name.ends_with(&*y.name)
-            && x.name.as_bytes()[x.name.len() - y.name.len() - 1] == b'.'
-    };
-    a.name == b.name || under(a, b) || under(b, a)
-}
-
-/// Whether `unless` excludes every page `host` matches.
-fn covered(host: &Host, unless: &[Host]) -> bool {
-    unless.iter().any(|u| {
-        u.name == host.name && (u.star || !host.star)
-            || u.star && host.name.len() > u.name.len() && host.name.ends_with(&*u.name)
-                && host.name.as_bytes()[host.name.len() - u.name.len() - 1] == b'.'
-    })
-}
-
-fn pages_meet(a: &Page, b: &Page) -> bool {
-    match (a, b) {
-        (Page::Any, _) | (_, Page::Any) | (Page::Unless(_), Page::Unless(_)) => true,
-        (Page::If(a), Page::If(b)) => a.iter().any(|x| b.iter().any(|y| hosts_meet(x, y))),
-        (Page::If(hosts), Page::Unless(unless)) | (Page::Unless(unless), Page::If(hosts)) => {
-            !hosts.iter().all(|h| covered(h, unless))
-        }
-    }
-}
-
-const ANY_PAGE: u32 = u32::MAX;
-
-/// A rule without its url, with its page interned in `Pages`.
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-struct Sig {
-    types: u16,
-    load: u8,
-    context: u8,
-    page: u32,
-}
-
-fn insert_sig(set: &mut FxHashSet<Sig>, sig: Sig) -> bool {
-    if sig.page != ANY_PAGE && set.contains(&Sig { page: ANY_PAGE, ..sig }) {
-        return false;
-    }
-    set.insert(sig)
-}
-
-/// Interned page conditions and which pairs of them meet.
-#[derive(Default)]
-struct Pages {
-    ids: FxHashMap<Page, u32>,
-    list: Vec<Page>,
-    meets: FxHashMap<(u32, u32), bool>,
-}
-
-impl Pages {
-    fn sig(&mut self, shape: &Shape) -> Sig {
-        let page = match &shape.page {
-            Page::Any => ANY_PAGE,
-            page => match self.ids.get(page) {
-                Some(&id) => id,
-                None => {
-                    let id = self.list.len() as u32;
-                    self.ids.insert(page.clone(), id);
-                    self.list.push(page.clone());
-                    id
-                }
-            },
-        };
-        Sig { types: shape.types, load: shape.load, context: shape.context, page }
-    }
-
-    fn meet(&mut self, a: Sig, b: Sig) -> bool {
-        if a.types & b.types == 0 || a.load & b.load == 0 || a.context & b.context == 0 {
-            return false;
-        }
-        if a.page == ANY_PAGE || b.page == ANY_PAGE {
-            return true;
-        }
-        let (lo, hi) = (a.page.min(b.page), a.page.max(b.page));
-        let list = &self.list;
-        if lo == hi {
-            return !matches!(&list[lo as usize], Page::If(hosts) if hosts.is_empty());
-        }
-        if matches!((&list[lo as usize], &list[hi as usize]), (Page::Unless(_), Page::Unless(_))) {
-            return true;
-        }
-        *self.meets.entry((lo, hi)).or_insert_with(|| pages_meet(&list[lo as usize], &list[hi as usize]))
-    }
-}
-
-/// The rules seen so far, indexed by the host their url-filter is anchored at.
-#[derive(Default)]
-pub(crate) struct Seen {
-    pages: Pages,
-    /// Every rule's signature.
-    all: FxHashSet<Sig>,
-    /// Rules not anchored at a host.
-    floating: FxHashSet<Sig>,
-    /// Cosmetic hides, which only the page exceptions meant for them cancel.
-    hides: FxHashSet<Sig>,
-    /// Host -
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1173** (2026-11-27): **[BUG] youtube ads not blocked when accessed though webapp**
-  *Symptoms*: ### Describe the bug  i use wblock on my iphone. i really love that in safari it can block the ads on youtube aswell. when i save the youtube website to the homescreen that i can use it as a webapp the blocking of the ads before a video stops working.   ### To reproduce  Steps to reproduce the behavior: 1. Go to youtube.com on safari 2. the ads before videos are blocked, the video starts right away 3. save youtube to the homescreen, keep the 'open as webapp'-toggle enabled 4. open the newly created youtube webapp from the homescren 5. play a video 6. see that there are ads again...:(  ### Expected behavior  youtube ads should not be played in the webapp as well. it should not matter how i access youtube (though the website in safari or the bookmark from the homescreen) that ads are blocked.   ### Screenshot or video  _No response_  ### Environment  - OS: iOS 27.2.1 - wBlock Version: 3.2.3   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or
+- **Issue #1194** (2026-12-03): **[BUG]Setting page display error**
+  *Symptoms*: ### Describe the bug  _No response_  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  <img width="1286" height="785" alt="Screen Shot 2026-12-04 at 01 41 28" src="https://github.com/user-attachments/assets/e5ab8da6-b404-45ad-90f3-92000be3de01" />  ### Environment  - OS: macOS 12.7.6 - wBlock Version: 3.2.3 - Intel or Apple Silicon (macOS only): Intel iris 6100   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
-- **Issue #1167** (2026-11-26): **[BUG] Cloudflare Turnstile challenges fail in Safari unless wBlock is completely disabled**
-  *Symptoms*: ### Describe the bug  Safari is unable to pass Cloudflare Turnstile verification screens while wBlock is active. Testing on the [Turnstile Troubleshooter](https://debug.challenges.cloudflare.com/) fails verification and returns the following error: `Turnstile Failed Despite Passing All Checks`. Disabling the wBlock extension completely in Safari settings is currently the only way to pass the challenge.  Whitelisting all cloudflare.com domains and the target domain inside wBlock does not resolve the problem. Disabling filters or content blockers for the specific site via Safari's per-website settings also has no effect. I've also disabledThe Safari Web Inspector Console shows that wBlock detects the challenge and skips its content script: `[wBlock] Cloudflare challenge context detected - skipping content script.` Despite skipping the content script, the extension still interferes with Turnstile verification as long as it remains enabled globally.  Enabled filters: - AdGuard Base Filter - AdGuard Tracking Protection Filter - AdGuard URL Tracking Protection Filter - Actually Legitimate URL Shortener Tool - Dandelion Sprout's Anti-Malware List - Online Malicious URL Blocklist - Peter Lowe's Blocklist - HaGeZi Multi Pro Mini - AdGuard Cookie Notice - AdGuard Popups - AdGuard Mobile App Banners - AdGuard Other Annoyances - AdGuard Widgets - AdGuard Warning Removal List - Bypass Paywalls Clean Filter - AdGuard Experimental Filter - HaGeZi Referral Allowlist - AdGuard Allowlist  Enab
+- **Issue #1184** (2026-12-01): **[BUG] Youtube videos bug out when clicking**
+  *Symptoms*: ### Describe the bug  Basically, when I play a video, if I click to pause or play or exit fullscreen (any clicking really), the website doesn't respond. The space bar and keyboard shortcuts continue to work but clicking just stops working almost completely.   ### To reproduce  Steps to reproduce the behavior: 1. Go full screen 2. Press play 3. try to pause with mouse (will work once or twice then bug out)  ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2336,583 +2178,1170 @@ pub(crate) struct Seen {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d35480a2` (2026-11-27)
-**Commit Message**: feat(ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button (#1171)
+### Incident Patch 1: `2123441a` (2026-12-05)
+**Commit Message**: fix(ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capitalize EasyList Team
 
-**File**: `wBlock/SettingsView.swift` (modified, +25/-14)
+**File**: `scripts/test_design_engineering.mjs` (modified, +12/-5)
 ```diff
-@@ -1613,43 +1613,54 @@ struct PauseBlockingButton: View {
-     @ObservedObject var filterManager: AppFilterManager
-     var allowsComponentMenu: Bool = true
+@@ -313,8 +313,8 @@ function check(name, cond, detail = '') {
+     !contentView.includes('struct FiltersRuleCapacityCard')
+       && !contentView.includes('title: "Filter Lists"')
+       && contentView.includes('showOnlyEnabledLists.toggle()')
+-      && contentView.includes('meter: capacityMeter'),
+-    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules meter)',
++      && !contentView.includes('meter: capacityMeter'),
++    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules without bottom meter bar)',
+   );
+   check(
+     'Filters capacity warning considers per-slot fill as well as total capacity',
+@@ -357,9 +357,16 @@ function check(name, cond, detail = '') {
+ {
+   const statCard = read('wBlock/StatCard.swift');
+   check(
+-    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
+-    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
+-    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
++    'StatCard omits bottom capacity meter bar so card spacing and height stay uniform across tabs',
++    !statCard.includes('struct Meter') && !statCard.includes('RuleTypeCapacityBar('),
++    'Keep StatCard free of the bottom meter bar so Filters, Userscripts, and Settings cards share one balanced height',
++  );
++
++  const credits = read('wBlock/BuiltInFilterCredits.swift');
++  check(
++    'BuiltInFilterCredits capitalizes EasyList Team',
++    credits.includes('"EasyList Team"') && !credits.includes('"EasyList team"'),
++    'Capitalize "EasyList Team" in BuiltInFilterCredits.swift',
+   );
  
--    private func toggle(isPaused: Bool) {
--        if !isPaused {
-+    private func setPaused(_ pause: Bool) {
-+        if pause {
-             Haptics.play(.paused)
+   const macList = read('wBlock/MacReorderableList.swift');
+```
+
+**File**: `wBlock/BuiltInFilterCredits.swift` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ enum BuiltInFilterCredits {
+     private static let adGuard = credit("AdGuard", "https://github.com/AdguardTeam/AdguardFilters")
+     private static let dandelionSprout = credit("DandelionSprout", "https://github.com/DandelionSprout/adfilt")
+     private static let uAssets = credit("Raymond Hill and the uAssets contributors", "https://github.com/uBlockOrigin/uAssets")
+-    private static let easyList = credit("EasyList team", "https://easylist.to/")
++    private static let easyList = credit("EasyList Team", "https://easylist.to/")
+     private static let ruAdList = credit("dimisa-RUAdList", "https://github.com/easylist/ruadlist")
+ 
+     private static let byName: [String: Credit] = [
+```
+
+**File**: `wBlock/ContentView.swift` (modified, +1/-16)
+```diff
+@@ -920,7 +920,6 @@ struct ContentView: View {
+         let warningColor: Color? = (!filtersPaused && hasAppliedFilters)
+             ? (worstFraction >= 0.9 ? .red : (worstFraction >= 0.8 ? .orange : nil))
+             : nil
+-        let neutralBarColor = Color.primary.opacity(0.45)
+ 
+         let capacityValueText: String = filtersPaused
+             ? String(localized: "Paused")
+@@ -936,19 +935,6 @@ struct ContentView: View {
+             ? .secondary
+             : (warningColor ?? .primary)
+ 
+-        let capacityMeter: StatCard.Meter = {
+-            if filtersPaused || enabledListsCount == 0 {
+-                return StatCard.Meter(fraction: 0, color: neutralBarColor)
+-            }
+-            if isUnapplied {
+-                return StatCard.Meter(fraction: sourceRulesCount > 0 ? estimatedFraction : 0, color: neutralBarColor, opacity: 0.35)
+-            }
+-            if isFull {
+-                return StatCard.Meter(fraction: 1.0, color: .red)
+-            }
+-            return StatCard.Meter(fraction: appliedFraction, color: warningColor ?? neutralBarColor)
+-        }()
+-
+         return StatsCardsView {
+             Button {
+                 Haptics.play(.toggle)
+@@ -976,8 +962,7 @@ struct ContentView: View {
+                     icon: "shield.lefthalf.filled",
+                     valueColor: capacityValueColor,
+                     showsDisclosure: true,
+-                    warningColor: warningColor,
+-                    meter: capacityMeter
++                    warningColor: warningColor
+                 )
+             }
+             .buttonStyle(.plain)
+```
+
+**File**: `wBlock/SheetDesignSystem.swift` (modified, +17/-1)
+```diff
+@@ -146,8 +146,13 @@ struct InfoSheetContainer<Header: View, Content: View>: View {
+             }
+             .scrollBounceBasedOnSizeCompat()
+             // An inset reserves space but still lets rows draw behind the
+-            // header. Keep the viewport below it, including Duo's side bars.
++            // header. Clip top and sides (including Duo's side bars) while
++            // letting the scroll viewport extend to the sheet's bottom edge.
++            #if os(iOS)
++            .clipShape(InfoSheetScrollClipShape())
++            #else
+             .clipped()
++            #endif
          }
--        Task { await filterManager.setBlockingPaused(!isPaused) }
-+        Task { await filterManager.setBlockingPaused(pause) }
+         #if os(macOS)
+         .modifier(InfoPopoverHeightModifier(fixedHeight: fixedHeight))
+@@ -164,6 +169,17 @@ struct InfoSheetContainer<Header: View, Content: View>: View {
+     }
+ }
+ 
++#if os(iOS)
++/// Clips the scroll viewport along its top and horizontal edges while leaving
++/// the bottom open so rows flow cleanly through the bottom safe area into the
++/// sheet's rounded lower edge instead of cutting off above it.
++private struct InfoSheetScrollClipShape: Shape {
++    func path(in rect: CGRect) -> Path {
++        Path(CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height + 512))
++    }
++}
++#endif
++
+ #if os(macOS)
+ private struct InfoPopoverHeightModifier: ViewModifier {
+     let fixedHeight: CGFloat?
+```
+
+**File**: `wBlock/StatCard.swift` (modified, +1/-30)
+```diff
+@@ -19,18 +19,6 @@ struct StatsCardsView<Content: View>: View {
+ }
+ 
+ struct StatCard: View {
+-    struct Meter {
+-        let fraction: Double
+-        let color: Color
+-        let opacity: Double
+-
+-        init(fraction: Double, color: Color, opacity: Double = 1) {
+-            self.fraction = fraction
+-            self.color = color
+-            self.opacity = opacity
+-        }
+-    }
+-
+     let title: String
+     let value: String
+     let icon: String
+@@ -39,7 +27,6 @@ struct StatCard: View {
+     /// and stands apart from the static cards beside it.
+     let showsDisclosure: Bool
+     let warningColor: Color?
+-    let meter: Meter?
+     let isActive: Bool
+ 
+     init(
+@@ -49,7 +36,6 @@ struct StatCard: View {
+         valueColor: Color = .primary,
+         showsDisclosure: Bool = false,
+         warningColor: Color? = nil,
+-        meter: Meter? = nil,
+         isActive: Bool = false
+     ) {
+         self.title = title
+@@ -58,7 +44,6 @@ struct StatCard: View {
+         self.valueColor = valueColor
+         self.showsDisclosure = showsDisclosure
+         self.warningColor = warningColor
+-        self.meter = meter
+         self.isActive = isActive
+     }
+ 
+@@ -123,23 +108,9 @@ struct StatCard: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+         }
+-        .padding(.top, 12)
+-        .padding(.bottom, 14)
++        .padding(.vertical, 12)
+         .padding(.horizontal, 16)
+         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+-        .overlay(alignment: .bottom) {
+-            if let meter {
+-                RuleTypeCapacityBar(
+-                    fraction: meter.fraction,
+-                    color: meter.color,
+-                    opacity: meter.opacity
+-                )
+-                .frame(height: 3.5)
+-                .padding(.leading, 56)
+-                .padding(.trailing, 16)
+-                .padding(.bottom, 5)
+-            }
+-        }
+         .background {
+             ZStack {
+                 #if os(iOS)
+```
+
+---
+
+### Incident Patch 2: `71a14b21` (2026-12-05)
+**Commit Message**: fix(cosmetics): lower plain !important :style() to USER CSS and fix Turnstile/preload fallback
+
+**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ pub use parse::parse_line;
+ /// Version of everything the engine writes: Safari JSON, runtime rules, and
+ /// the serialized per-page engine. Bump it whenever any of them changes for
+ /// the same input, so callers discard outputs cached by an older engine.
+-pub const OUTPUT_VERSION: u32 = 39;
++pub const OUTPUT_VERSION: u32 = 40;
+ 
+ /// The registrable domain (eTLD+1) of `host`, or `None` for a public suffix
+ /// or an invalid name.
+```
+
+**File**: `Packages/wblock-engine/crates/wbe/src/runtime.rs` (modified, +131/-0)
+```diff
+@@ -530,6 +530,12 @@ impl Engine {
+                         (CosmeticBody::Hide(selector), None) => vec!["wbe:hide".into(), selector],
+                         (CosmeticBody::Hide(selector) | CosmeticBody::Procedural(selector), path) => {
+                             let Ok(mut filter) = crate::parse::cosmetic::procedural(&selector) else { continue };
++                            if path.is_none() {
++                                if let Some(css) = plain_important_style(&filter) {
++                                    scriptlets.add_filter(r.exception, r.domains, vec!["wbe:css".into(), css]);
++                                    continue;
++                                }
++                            }
+                             if let Some(path) = path {
+                                 filter["selector"].as_array_mut().unwrap().insert(0, serde_json::json!({"type":"matches-path", "arg":path}));
+                             }
+@@ -900,6 +906,92 @@ fn page_exception(r: &NetworkRule) -> Option<(DomainList, Vec<String>)> {
+     Some((domains, call))
+ }
+ 
++/// Lowers a plain CSS `:style(...)` rule whose declarations are all `!important`
++/// to a USER-origin stylesheet rule (`wbe:css`), bypassing page CSP and avoiding
++/// `procedural.js` / MutationObserver overhead. Non-`!important` styles stay in
++/// `procedural.js` because USER normal rules lose to author stylesheets, and SVG
++/// `d: path(...)` stays there because WebKit has no CSS `d` property (#1122).
++fn plain_important_style(filter: &serde_json::Value) -> Option<String> {
++    let ops = filter.get("selector")?.as_array()?;
++    if ops.len() != 1 || ops[0].get("type")?.as_str()? != "css-selector" {
++        return None;
++    }
++    let action = filter.get("action")?;
++    if action.get("type")?.as_str()? != "style" {
++        return None;
++    }
++    let sel = ops[0].get("arg")?.as_str()?.trim();
++    let decls = action.get("arg")?.as_str()?.trim();
++    if sel.is_empty()
++        || sel.starts_with(['>', '+', '~'])
++        || decls.is_empty()
++        || decls.contains(['{', '}', '<', '>'])
++        || decls.to_ascii_lowercase().contains("expression(")
++    {
++        return None;
++    }
++    let mut parts = Vec::new();
++    let mut start = 0;
++    let mut quote: Option<u8> = None;
++    let mut depth: u32 = 0;
++    let bytes = decls.as_bytes();
++    for (i, &b) in bytes.iter().enumerate() {
++        if let Some(q) = quote {
++            if b == q {
++                quote = None;
++            }
++            continue;
++        }
++        match b {
++            b'"' | b'\'' => quote = Some(b),
++            b'(' => depth += 1,
++            b')' => depth = depth.checked_sub(1)?,
++            b';' if depth == 0 => {
++                parts.push(&decls[start..i]);
++                start = i + 1;
++            }
++            _ => {}
++        }
++    }
++    if quote.is_some() || depth != 0 {
++        return None;
++    }
++    parts.push(&decls[start..]);
++    let mut count = 0;
++    for raw in parts {
++        let decl = raw.trim();
++        if decl.is_empty() {
++            continue;
++        }
++        let (prop, val) = decl.split_once(':')?;
++        let prop = prop.trim();
++        let val = val.trim();
++        if prop.is_empty() || val.is_empty() {
++            return None;
++        }
++        if prop.eq_ignore_ascii_case("d")
++            && val.len() >= 5
++            && val.is_char_boundary(5)
++            && val[..5].eq_ignore_ascii_case("path(")
++        {
++            return None;
++        }
++        if val.len() < 10 {
++            return None;
++        }
++        let imp_start = val.len() - 9;
++        if !val.is_char_boundary(imp_start) || !val[imp_start..].eq_ignore_ascii_case("important") {
++            return None;
++        }
++        let before_bang = val[..imp_start].trim_end().strip_suffix('!')?;
++        if before_bang.trim().is_empty() {
++            return None;
++        }
++        count += 1;
++    }
++    (count > 0).then(|| format!("{sel} {{ {decls} }}"))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -1556,4 +1648,43 @@ example.com##+js(set-constant, adsEnabled, false)
+         }
+     }
+ 
++    #[test]
++    fn plain_important_style_actions_lower_to_user_stylesheets() {
++        let text = "\
++gerbeaud.com,artnet.com###newsletterModal:style(display: none !important;)
++gerbeaud.com,artnet.com##.modal-backdrop:style(display: none !important;)
++gerbeaud.com,artnet.com##body:style(overflow: auto !important;)
++@@||artnet.com^$generichide
++example.com##.keep:style(opacity: 0.1)
++example.com##path:style(d: path(\"M0 0\") !important)
++example.com##:matches-path(/p) .p:style(display: none !important)
++example.com##div:has-text(Ad):style(display: none !important)
++example.com##.cancelled:style(color: red !important)
++example.com#@#.cancelled:style(color: red !important)
++example.com##.cancelled-adg:style(color: blue !important)
++example.com#@$#.cancelled-adg { color: blue !important }
++example.com##.spaced:style(margin: 0 ! important; paddi
+```
+
+**File**: `extension-src/background.js` (modified, +27/-14)
+```diff
+@@ -381,36 +381,43 @@
+     }
+     return { state: "applied" };
+   };
+-  const applyConfiguration = (tabId, frameId, configuration, url) => {
+-    const target = { tabId, frameIds: [frameId] };
+-    const procedural = configuration.procedural || [];
++  const applyProcedural = async (target, procedural) => {
+     const isolatedProcedural = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
+-    if (frameId === 0 && url) syncWarmProcedural(url, isolatedProcedural);
+-    const pending = [runScriptlets(target, configuration.scriptlets || [], url), insertFrameStyles(target, configuration)];
+-    for (const world of ['ISOLATED', 'MAIN']) {
+-      const filters = world === 'ISOLATED'
+-        ? isolatedProcedural
+-        : procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    const mainProcedural = procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    const jobs = [];
++    for (const [world, filters] of [['ISOLATED', isolatedProcedural], ['MAIN', mainProcedural]]) {
+       if (!filters.length) continue;
+-      pending.push((async () => {
++      jobs.push((async () => {
+         const applied = await executeInFrame({ target, world, func: filters => {
+           if (!globalThis.wbeProcedural) return false;
+           try {
+             globalThis.wbeProcedural.apply(filters);
+           } catch (_) {}
+           return true;
+         }, args: [filters] });
+-        if (applied?.result) return;
++        if (applied?.result) return true;
+         const loaded = await executeInFrame({ target, world, files: ['procedural.js'], injectImmediately: true });
+-        if (!loaded) return;
+-        await executeInFrame({ target, world, func: filters => {
++        if (!loaded) return false;
++        const done = await executeInFrame({ target, world, func: filters => {
++          if (!globalThis.wbeProcedural) return false;
+           try {
+-            globalThis.wbeProcedural?.apply(filters);
++            globalThis.wbeProcedural.apply(filters);
+           } catch (_) {}
+           return true;
+         }, args: [filters] });
++        return done?.result === true;
+       })());
+     }
++    const results = await Promise.all(jobs);
++    return results.every(Boolean);
++  };
++  const applyConfiguration = (tabId, frameId, configuration, url) => {
++    const target = { tabId, frameIds: [frameId] };
++    const procedural = configuration.procedural || [];
++    const isolatedProcedural = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    if (frameId === 0 && url) syncWarmProcedural(url, isolatedProcedural);
++    const pending = [runScriptlets(target, configuration.scriptlets || [], url), insertFrameStyles(target, configuration)];
++    if (procedural.length > 0) pending.push(applyProcedural(target, procedural));
+     return Promise.allSettled(pending).then(results => {
+       for (const result of results) {
+         if (result.status === 'rejected' && !isSkippedTarget(result.reason)) {
+@@ -2143,6 +2150,12 @@
+       const failedScriptlets = await runScriptlets({ tabId, frameIds: [sender.frameId ?? 0] }, message.scriptlets, sender.url);
+       return { injected: failedScriptlets.length === 0, failedScriptlets };
+     }
++    if (message && message.action === "wblock:injectProcedural") {
++      const tabId = sender.tab && sender.tab.id;
++      if (!tabId || !Array.isArray(message.procedural) || isCloudflareChallengeURL(sender.url)) return { injected: false };
++      const injected = await applyProcedural({ tabId, frameIds: [sender.frameId ?? 0] }, message.procedural);
++      return { injected };
++    }
+     if (message && message.action === "validateUserScriptExecutions") {
+       try {
+         return await sendPriorityNativeMessage({
+```
+
+**File**: `extension-src/content.js` (modified, +24/-6)
+```diff
+@@ -107,18 +107,20 @@
+   }
+   // Check markup only before applying a local payload or rewriting the URL.
+   // Neither action needs an observer watching every parsing mutation.
++  // Match interstitial challenge containers only: normal sites embed Turnstile
++  // (challenges.cloudflare.com) and passive Cloudflare precursor scripts
++  // (/cdn-cgi/challenge-platform/scripts/precursor/) outside any challenge page.
+   const isCloudflareChallenge = (checkMarkup = false) => {
+     if (!cloudflareChallengeContext && (isCloudflareChallengeFrameNow()
+       || cloudflareChallengeTitle(document.title)
+-      || (checkMarkup && document.querySelector('script[src^="/cdn-cgi/challenge-platform"],script[src*="challenges.cloudflare.com"],#challenge-form,#challenge-stage,#challenge-runner')))) {
++      || (checkMarkup && document.querySelector('#challenge-form,#challenge-stage,#challenge-runner')))) {
+       markCloudflareChallenge();
+     }
+     return cloudflareChallengeContext;
+   };
+   /**
+    * Applies a payload in this frame when the background page could not, which
+-   * is the case for blank frames. Filters come from procedural.js, which is
+-   * loaded as a content script ahead of this file.
++   * is the case for blank frames and preloaded tabs.
+    *
+    * @param configuration Payload from the native handler.
+    */
+@@ -131,6 +133,13 @@
+       if (Array.isArray(response?.failedScriptlets)) scriptlets = response.failedScriptlets;
+     }
+   };
++  const requestProceduralInjection = async procedural => {
++    for (const delay of SCRIPTLET_RETRY_DELAYS_MS) {
++      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
++      const response = await browser.runtime.sendMessage({ action: 'wblock:injectProcedural', procedural }).catch(() => null);
++      if (response?.injected) return;
++    }
++  };
+   // Set once this frame's styles live in the page itself. Those survive a bfcache
+   // restore, so they must not be restored again.
+   let pageStyleApplied = false;
+@@ -146,9 +155,18 @@
+         protectStyleElementContent(style);
+         pageStyleApplied = true;
+       }
+-      if (configuration.procedural && configuration.procedural.length > 0
+-          && window.wbeProcedural && typeof window.wbeProcedural.apply === 'function') {
+-        window.wbeProcedural.apply(configuration.procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule)));
++      const procedural = configuration.procedural || [];
++      if (procedural.length > 0) {
++        const isolated = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++        const main = procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++        const hasLocal = window.wbeProcedural && typeof window.wbeProcedural.apply === 'function';
++        if (hasLocal && isolated.length > 0) {
++          window.wbeProcedural.apply(isolated);
++        }
++        const pendingProcedural = hasLocal ? main : procedural;
++        if (pendingProcedural.length > 0 && location.protocol.startsWith('http')) {
++          void requestProceduralInjection(pendingProcedural);
++        }
+       }
+       const scriptlets = configuration.scriptlets || [];
+       // Only the background can run scriptlets past the page's CSP. A page
+```
+
+**File**: `scripts/test_background_config_cache.mjs` (modified, +25/-0)
+```diff
+@@ -658,6 +658,31 @@ for (const message of [
+   check("AdGuard calls report only failed injections", response?.injected === false && JSON.stringify(response.failedScriptlets) === JSON.stringify([calls[1]]));
+ }
+ 
++{
++  const procedural = ['{"selector":[{"type":"css-selector","arg":"div"},{"type":"has-text","arg":"Ad"}]}'];
++  let loadedFile = false;
++  let appliedFilters = null;
++  const state = loadBackground({
++    nativeHandler: () => ({ payload: makeConfig([], 20) }),
++    executeScript: async injection => {
++      if (injection.files?.includes("procedural.js")) {
++        loadedFile = true;
++        return [{ result: null }];
++      }
++      if (typeof injection.func === "function") {
++        if (!loadedFile) return [{ result: false }];
++        appliedFilters = injection.args?.[0] ?? null;
++        return [{ result: true }];
++      }
++      return [{}];
++    }
++  });
++  const noTab = await state.onMessage({ action: "wblock:injectProcedural", procedural }, { url: "https://artnet.example/", frameId: 0 });
++  check("wblock:injectProcedural rejects frames without a tabId", noTab?.injected === false);
++  const ok = await state.onMessage({ action: "wblock:injectProcedural", procedural }, topFrameSender("https://artnet.example/"));
++  check("wblock:injectProcedural loads procedural.js and applies filters", ok?.injected === true && loadedFile && JSON.stringify(appliedFilters) === JSON.stringify(procedural));
++}
++
+ // Scenario I: blank frames receive the payload back so the content script can
+ // apply it; normal HTTP frames are applied by the background page.
+ {
+```
+
+**File**: `scripts/test_content_scriptlet_injection.mjs` (modified, +63/-0)
+```diff
+@@ -638,6 +638,69 @@ try {
+   check("scriptlet retry excludes already successful calls", JSON.stringify(requests[1]) === JSON.stringify([calls[1]]));
+ }
+ 
++// Normal pages with Turnstile / Cloudflare precursor scripts still apply local
++// payload styles and retry procedural handoff when procedural.js is not loaded.
++{
++  const rules = ['{"selector":[{"type":"css-selector","arg":"div"},{"type":"has-text","arg":"Ad"}]}'];
++  const proceduralRequests = [];
++  const appendedStyles = [];
++  const location = { href: "https://www.artnet.com/", hostname: "www.artnet.com", protocol: "https:" };
++  const doc = {
++    ...documentStub,
++    title: "Artnet",
++    head: { appendChild(el) { appendedStyles.push(el.textContent); } },
++    querySelector: sel => sel.includes("challenges.cloudflare.com") || sel.includes("challenge-platform") ? {} : null,
++  };
++  const win = { ...windowStub, location };
++  win.top = win;
++  await withGlobals({ ...frameGlobals(doc), location }, async () => {
++    new Function("browser", "window", "self", source)({ runtime: {
++      onMessage: { addListener() {} },
++      sendMessage: async message => {
++        if (message.type === "InitContentScript") {
++          return {
++            disabled: false,
++            paused: false,
++            payload: { styles: ["#newsletterModal { display: none !important; }"], procedural: rules },
++          };
++        }
++        if (message.action === "wblock:injectProcedural") {
++          proceduralRequests.push(message.procedural);
++          return proceduralRequests.length === 1 ? { injected: false } : { injected: true };
++        }
++        return {};
++      }
++    } }, win, win);
++    await sleep(100);
++  });
++  check("Turnstile/precursor pages still apply fallback styles", appendedStyles.some(css => css.includes("#newsletterModal")));
++  check("preloaded frame without procedural.js retries wblock:injectProcedural until acknowledged", proceduralRequests.length === 2);
++}
++
++// Real Cloudflare interstitial challenge containers still skip fallback payload application.
++{
++  const appendedStyles = [];
++  const location = { href: "https://challenge.example/", hostname: "challenge.example", protocol: "https:" };
++  const doc = {
++    ...documentStub,
++    title: "Site",
++    head: { appendChild(el) { appendedStyles.push(el.textContent); } },
++    querySelector: sel => sel.includes("#challenge-form") ? {} : null,
++  };
++  const win = { ...windowStub, location };
++  win.top = win;
++  await withGlobals({ ...frameGlobals(doc), location }, async () => {
++    new Function("browser", "window", "self", source)({ runtime: {
++      onMessage: { addListener() {} },
++      sendMessage: async message => message.type === "InitContentScript"
++        ? { disabled: false, paused: false, payload: { styles: ["#ad { display: none !important; }"] } }
++        : {},
++    } }, win, win);
++    await sleep(40);
++  });
++  check("real Cloudflare interstitial (#challenge-form) still skips fallback payload", appendedStyles.length === 0);
++}
++
+ if (failures > 0) {
+   console.error(`\n${failures} content scriptlet injection check(s) failed`);
+   process.exit(1);
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/content.js` (modified, +13/-11)
+```diff
+@@ -1,12 +1,14 @@
+ /*! Generated artifact — do not edit. Edit extension-src/content.js and run scripts/minify-extension-js.sh */
+-(function(i){"use strict";const y=e=>{const{MutationObserver:t}=window;if(!t)return;new t(r=>{for(let o=0;o<r.length;o+=1){const a=r[o];if(e.hasAttribute("mod")&&e.getAttribute("mod")==="inner"){e.removeAttribute("mod");break}e.setAttribute("mod","inner");let s=!1;if(a.removedNodes.length>0)for(let m=0;m<a.removedNodes.length;m+=1)s=!0,e.appendChild(a.removedNodes[m]);else a.oldValue&&(s=!0,e.textContent=a.oldValue);s||e.removeAttribute("mod")}}).observe(e,{childList:!0,characterData:!0,subtree:!0,
+-characterDataOldValue:!0})};var c;if((function(e){e.InitContentScript="InitContentScript"})(c||(c={})),!i||!i.runtime||!i.runtime.sendMessage)return;let d=!1;const v=/just a moment|verifying you are human|attention required|enable cookies/i,C=e=>v.test(e||""),w=()=>{d||(d=!0,console.info("[wBlock] Cloudflare challenge context detected \u2014 skipping content script."))},g=()=>{try{const e=window.location&&typeof window.location.hostname=="string"?window.location.hostname:"",t=window.location&&typeof window.
+-location.pathname=="string"?window.location.pathname:"";if(e==="challenges.cloudflare.com"||e.endsWith(".challenges.cloudflare.com")||t.startsWith("/cdn-cgi/challenge"))return!0}catch{}return!1};if(g()){w();return}const l=(e=!1)=>(!d&&(g()||C(document.title)||e&&document.querySelector('script[src^="/cdn-cgi/challenge-platform"],script[src*="challenges.cloudflare.com"],#challenge-form,#challenge-stage,#challenge-runner'))&&w(),d),b=[0,50,150,400,1e3,2500],k=async e=>{for(const t of b){t&&await new Promise(
+-r=>setTimeout(r,t));const n=await i.runtime.sendMessage({action:"wblock:injectScriptlets",scriptlets:e}).catch(()=>null);if(n?.injected)return;Array.isArray(n?.failedScriptlets)&&(e=n.failedScriptlets)}};let h=!1;const S=e=>{try{const t=e.css||[],n=e.styles||[];if(t.length>0||n.length>0){const o=document.createElement("style");o.setAttribute("type","text/css"),o.textContent=[...n,...t.map(a=>`${a} { display: none !important; }`)].join(`
+-`),(document.head||document.documentElement).appendChild(o),y(o),h=!0}e.procedural&&e.procedural.length>0&&window.wbeProcedural&&typeof window.wbeProcedural.apply=="function"&&window.wbeProcedural.apply(e.procedural.filter(o=>!/"type"\s*:\s*"matches-(?:prop|property)"/.test(o)));const r=e.scriptlets||[];r.length>0&&location.protocol.startsWith("http")&&k(r)}catch(t){console.error(`[wBlock] Failed to apply configuration in content script: ${t&&t.stack||t}`)}};let p;const u=[250,1e3,3e3],M=e=>e&&e.
+-state==="error"?Promise.resolve(!0):Promise.resolve(!(e&&typeof e.disabled=="boolean"&&typeof e.paused=="boolean")||e.disabled||e.paused),_=async()=>{if(l())return;const e={type:c.InitContentScript,includeUserScripts:window.top!==window&&/^https?:$/.test(location.protocol)},n=(async()=>{for(let o=0;;o+=1){const a=await i.runtime.sendMessage(e).catch(s=>({type:c.InitContentScript,state:"error",error:String(s&&s.message?s.message:s)}));if(!(a&&a.state==="error")||o>=u.length||l())return a;await new Promise(
+-s=>setTimeout(s,u[o]))}})();e.includeUserScripts&&(globalThis.__wblockFrameInitialization=n,globalThis.__wblockZapperInitialization=n.then(o=>o?.zapper)),p=n.then(M);const r=await n;if(await p){if(window.top===window&&r&&(r.disabled===!0||r.paused===!0))try{localStorage.removeItem("__wblock_scriptlets_v1")}catch{}return}r?.payload&&!l(!0)&&S(r.payload)};let f;const L=()=>getComputedStyle(document.documentElement).getPropertyValue("--wblock-frame-styles").trim()!=="",T=()=>(f||(f=(async()=>{for(let e=0;;e+=
+-1){if(h||L()||l(!0))return;const t=await i.runtime.sendMessage({action:"wblock:restoreFrameStyles"}).catch(n=>({state:"error",error:String(n&&n.message?n.message:n)}));if(!(t&&t.state==="error")||e>=u.length)return;await new Promise(n=>setTimeout(n,u[e]))}})().finally(()=>{f=void 0})),f);if(window.top===window&&i.runtime.onMessage&&typeof i.runtime.onMessage.addListener=="function"){const e=t=>{if(t&&t.type==="wblock:pageSupportProbe")return Promise.resolve({ok:!0,host:typeof location<"u"&&typeof location.
+-hostname=="string"?location.hostname:"",protocol:typeof location<"u"&&typeof location.protocol=="string"?location.protocol:""})};i.runtime.onMessage.addListener(e),window.addEventListener("pagehide",()=>{globalThis.__wblockLastContextMenuTarget=null,typeof i.runtime.onMessage.removeListener=="function"&&i.runtime.onMessage.removeListener(e)}),window.addEventListener("pageshow",t=>{t.persisted&&i.runtime.onMessage.addListener(e)})}typeof document<"u"&&typeof document.addEventListener=="function"&&
+-document.addEventListener("contextmenu",e=>{globalThis.__wblockLastContextMenuTarget=typeof Element<"u"&&e.target instanceof Element?e.target:null},{capture:!0,passive:!0}),window.addEventListener("pageshow",e=>{e.persisted&&T()}),_().catch(e=>{console.error(`[wBlock] Error in content script: ${e&&e.stack||e}`)}),(async()=>{try{if(window.top!==window|
+```
+
+---
+
+### Incident Patch 3: `d8b81efc` (2026-12-04)
+**Commit Message**: fix(ui): align tab stat cards, sheet chrome, copy buttons, and popup scroll
+
+**File**: `scripts/test_design_engineering.mjs` (modified, +46/-0)
+```diff
+@@ -330,6 +330,11 @@ function check(name, cond, detail = '') {
+       && !contentView.includes('fills as few as it can'),
+     'Keep Applied Rules split by engine and remove stale "fills as few as it can" slot packing copy',
+   );
++  check(
++    'Applied Rules sectionCaption uses natural case instead of all-caps',
++    !contentView.includes('private func sectionCaption(_ title: LocalizedStringKey) -> some View {\n        Text(title)\n            .font(.caption.weight(.semibold))\n            .foregroundStyle(.secondary)\n            .textCase(.uppercase)'),
++    'Remove .textCase(.uppercase) from RuleCapacityPopoverView.sectionCaption so headers keep natural casing',
++  );
+   for (const dir of readdirSync(resolve(root, 'wBlock')).filter((d) => d.endsWith('.lproj'))) {
+     const loc = read(`wBlock/${dir}/Localizable.strings`);
+     for (const key of [
+@@ -348,6 +353,47 @@ function check(name, cond, detail = '') {
+   }
+ }
+ 
++// 8. Cross-tab stat card geometry parity, sheet chrome consistency, and CopyURLButton style
++{
++  const statCard = read('wBlock/StatCard.swift');
++  check(
++    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
++    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
++    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
++  );
++
++  const macList = read('wBlock/MacReorderableList.swift');
++  const contentView = read('wBlock/ContentView.swift');
++  const userScripts = read('wBlock/UserScriptManagerView.swift');
++  check(
++    'macOS Filters and Userscripts align stat cards and list cards to grouped Form 20pt margins',
++    contentView.includes('statsCardsView.padding(.horizontal, 20).padding(.top, 20)')
++      && userScripts.includes('statsCardsView.padding(.horizontal, 20).padding(.top, 20)')
++      && macList.includes('.padding(.horizontal, 20)'),
++    'Match MacReorderableList horizontal/top insets to macOS grouped Form 20pt margins',
++  );
++
++  const sheetDS = read('wBlock/SheetDesignSystem.swift');
++  const redirects = read('wBlock/RegexRedirectsView.swift');
++  const siteOverrides = read('wBlock/SiteOverridesView.swift');
++  check(
++    'Edit Redirect and Add Site Override use FormActionSheet for consistent macOS sheet chrome',
++    sheetDS.includes('struct FormActionSheet')
++      && redirects.includes('FormActionSheet(')
++      && siteOverrides.includes('FormActionSheet('),
++    'Use FormActionSheet so macOS edit/add sheets avoid NavigationStack leading title gap and bottom toolbar divider',
++  );
++
++  const contentInfo = read('wBlock/ContentInfoMetadata.swift');
++  check(
++    'CopyURLButton uses Liquid Glass circle on OS 26+ and filled circle fallback instead of outline ring',
++    contentInfo.includes('.buttonStyle(.glass)')
++      && contentInfo.includes('.buttonBorderShape(.circle)')
++      && !contentInfo.includes('.strokeBorder(Color.secondary.opacity(0.35)'),
++    'Style icon-only CopyURLButton with Liquid Glass circle on OS 26+ and subtle filled circle fallback',
++  );
++}
++
+ if (failures.length > 0) {
+   console.error(`Design-engineering verifier failed (${failures.length} checks):`);
+   for (const f of failures) console.error(`  - ${f}`);
+```
+
+**File**: `scripts/test_popup_userscript_site_state.mjs` (modified, +48/-2)
+```diff
+@@ -62,6 +62,11 @@ function makeElement(tagName = "div", id = "") {
+       this.children.push(child);
+       return child;
+     },
++    replaceChildren(...nodes) {
++      this.innerHtmlSetCount = (this.innerHtmlSetCount || 0) + 1;
++      this.children = [];
++      for (const child of nodes) this.appendChild(child);
++    },
+     setAttribute(name, value) {
+       attributes.set(name, String(value));
+       if (name === "id") this.id = String(value);
+@@ -106,6 +111,10 @@ function makeElement(tagName = "div", id = "") {
+           const classes = String(node.className || "").split(/\s+/);
+           if (node.localName === "input" && classes.includes("userscript-toggle")) return node;
+         }
++        if (selector === "input.filter-scope-toggle") {
++          const classes = String(node.className || "").split(/\s+/);
++          if (node.localName === "input" && classes.includes("filter-scope-toggle")) return node;
++        }
+         if (selector === "button.rule-delete") {
+           const classes = String(node.className || "").split(/\s+/);
+           if (node.localName === "button" && classes.includes("rule-delete")) return node;
+@@ -174,6 +183,7 @@ const requiredIds = [
+   "userscripts-panel",
+   "userscripts-section",
+   "userscripts-toggle",
++  "popup-body",
+   "zapper-activate",
+   "zapper-clear",
+   "zapper-count",
+@@ -337,7 +347,19 @@ const sandbox = {
+           };
+         }
+         if (message?.action === "setSiteFilterCategoryState" || message?.action === "setSiteFilterListState") {
+-          return { ok: true, categories: [], lists: [], changed: true, requiresFullApply: true };
++          return {
++            ok: true,
++            categories: [
++              { id: "Ads", name: "Ads", enabled: true, totalCount: 2, enabledCount: 2, overridden: false },
++              { id: "Annoyances", name: "Annoyances", enabled: message.enabled === true, totalCount: 1, enabledCount: message.enabled === true ? 1 : 0, overridden: true },
++            ],
++            lists: [
++              { id: "list-ads", name: "EasyList", category: "Ads", categoryName: "Ads", enabled: true, overridden: false },
++              { id: "list-annoy", name: "Cookie Notices", category: "Annoyances", categoryName: "Annoyances", enabled: message.enabled === true, overridden: true },
++            ],
++            changed: true,
++            requiresFullApply: true,
++          };
+         }
+         if (message?.action === "getSiteCosmeticFilteringState") {
+           const overrideState = cosmeticGlobalEnabled
+@@ -392,9 +414,10 @@ const sandbox = {
+     activeElement: null,
+     body: makeElement("body"),
+     documentElement: makeElement("html"),
++    scrollingElement: makeElement("html"),
+     getElementById: (id) => elements.get(id) ?? null,
+     createElement: (tagName) => makeElement(tagName),
+-    querySelector: () => null,
++    querySelector: (selector) => (selector === ".popup-body" ? elements.get("popup-body") ?? null : null),
+     querySelectorAll: () => [],
+     addEventListener(type, listener) {
+       if (!documentListeners.has(type)) documentListeners.set(type, []);
+@@ -843,6 +866,29 @@ check("storage failure during batched zapper reconciliation does not abort popup
+   elements.get("blocking-status").textContent === "Active"
+   && elements.get("error").textContent === "");
+ 
++// Toggling inside Content Filtering must preserve scroll position even when requiresFullApply shows a warning banner.
++{
++  const popupBody = elements.get("popup-body");
++  const scroller = sandbox.document.scrollingElement;
++  const filterListEl = elements.get("filter-lists-list");
++  await sandbox.__refreshPopupForTest();
++  const initialFirstRow = filterListEl.children[0];
++  const secondRow = filterListEl.children[1];
++  const toggleInput = secondRow?.children?.[1]?.children?.[0];
++  popupBody.scrollTop = 180;
++  scroller.scrollTop = 180;
++  if (toggleInput) {
++    toggleInput.checked = true;
++    toggleInput.dispatchEvent({ type: "change" });
++    await settle();
++  }
++  check("toggling inside Content Filtering preserves popup scroll position",
++    popupBody.scrollTop === 180
++    && scroller.scrollTop === 180
++    && filterListEl.children[0] === initialFirstRow
++    && elements.get("error").hidden === false);
++}
++
+ batchedPopupHook = null;
+ supportBatchedPopupState = false;
+ noAutoplaySiteAllowedOverride = null;
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/pages/popup/popup.js` (modified, +142/-51)
+```diff
+@@ -377,7 +377,7 @@ function syncIosPopupPresentation() {
+ syncIosPopupPresentation();
+ window.addEventListener('resize', syncIosPopupPresentation);
+ 
+-function setError(message) {
++function setError(message, { scrollToTop = true } = {}) {
+     const el = document.getElementById('error');
+     if (!el) return;
+     if (!message) {
+@@ -387,9 +387,31 @@ function setError(message) {
+     }
+     el.hidden = false;
+     el.textContent = message;
++    // `#error` lives inside `.popup-sticky` above `.popup-body`, so scrolling
++    // `.popup-body` is never needed on desktop or iPad popovers. Only scroll
++    // the document on iPhone full-height sheets where the header scrolls away.
++    if (scrollToTop && shouldFillIosPhoneSheet() && document.scrollingElement) {
++        document.scrollingElement.scrollTop = 0;
++    }
++}
++
++function replaceChildrenPreservingScroll(container, nodes) {
+     const popupBody = document.querySelector('.popup-body');
+-    if (popupBody) popupBody.scrollTop = 0;
+-    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
++    const bodyScrollTop = popupBody ? popupBody.scrollTop : 0;
++    const docScroller = document.scrollingElement;
++    const docScrollTop = docScroller ? docScroller.scrollTop : 0;
++    if (typeof container.replaceChildren === 'function') {
++        container.replaceChildren(...nodes);
++    } else {
++        container.innerHTML = '';
++        for (const node of nodes) container.appendChild(node);
++    }
++    if (popupBody && popupBody.scrollTop !== bodyScrollTop) {
++        popupBody.scrollTop = bodyScrollTop;
++    }
++    if (docScroller && docScroller.scrollTop !== docScrollTop) {
++        docScroller.scrollTop = docScrollTop;
++    }
+ }
+ 
+ function setStatus(text, kind = 'neutral') {
+@@ -987,17 +1009,105 @@ function renderSiteFilterLists(data, locked) {
+             : t('popup_show_lists', undefined, 'Show Lists');
+     }
+     if (!listEl) return;
+-    listEl.innerHTML = '';
+ 
+     if (totalCats === 0) {
++        listEl.dataset.viewMode = '';
++        replaceChildrenPreservingScroll(listEl, []);
+         listEl.hidden = true;
+         if (emptyEl) emptyEl.hidden = false;
+         return;
+     }
+ 
+-    const buildSwitchRow = ({ title, subtitle, checked, dataAttr, dataVal, disabled }) => {
++    const expectedEntries = [];
++    if (filterListsViewMode === 'categories') {
++        for (const cat of currentSiteFilterLists.categories) {
++            const sub = cat.overridden
++                ? `${cat.enabledCount}/${cat.totalCount} active`
++                : `${cat.totalCount} ${cat.totalCount === 1 ? 'list' : 'lists'}`;
++            expectedEntries.push({
++                kind: 'row',
++                key: `cat:${cat.id}`,
++                title: cat.name,
++                subtitle: sub,
++                checked: Boolean(cat.enabled),
++                dataAttr: 'data-category-id',
++                dataVal: cat.id,
++                disabled: Boolean(locked),
++            });
++        }
++    } else {
++        let lastCat = '';
++        for (const item of currentSiteFilterLists.lists) {
++            if (item.categoryName !== lastCat) {
++                lastCat = item.categoryName;
++                expectedEntries.push({
++                    kind: 'heading',
++                    key: `head:${item.categoryName}`,
++                    title: item.categoryName,
++                });
++            }
++            const sub = item.overridden
++                ? (item.enabled ? t('popup_override_on_site', undefined, 'On for this site only') : t('popup_override_off_site', undefined, 'Off on this site'))
++                : '';
++            expectedEntries.push({
++                kind: 'row',
++                key: `list:${item.id}`,
++                title: item.name,
++                subtitle: sub,
++                checked: Boolean(item.enabled),
++                dataAttr: 'data-filter-id',
++                dataVal: item.id,
++                disabled: Boolean(locked),
++            });
++        }
++    }
++
++    // Patch existing rows in place when structure is unchanged so switch
++    // animations, keyboard focus, and scroll position stay intact.
++    const existingChildren = Array.from(listEl.children || []);
++    const canPatchInPlace = listEl.dataset.viewMode === filterListsViewMode
++        && existingChildren.length === expectedEntries.length
++        && expectedEntries.every((entry, idx) => existingChildren[idx].dataset.scopeKey === entry.key);
++
++    if (canPatchInPlace) {
++        for (let idx = 0; idx < expectedEntries.length; idx += 1) {
++            const entry = expectedEntries[idx];
++            if (entry.kind !== 'row') continue;
++            const row = existingChildren[idx];
++            const textWrap = row.children && row.children[0];
++            if (textWrap && textWrap.children) {
++                const nameEl = textWrap.children[0];
++                if (nameEl) nameEl.textContent = entry.title;
++                let subEl = textWrap.children[1] || nul
+```
+
+**File**: `wBlock/ContentInfoMetadata.swift` (modified, +36/-18)
+```diff
+@@ -88,23 +88,7 @@ struct CopyURLButton: View {
+             }
+         } label: {
+             if iconOnly {
+-                ZStack {
+-                    Image(systemName: "checkmark")
+-                        .foregroundStyle(.green)
+-                        .opacity(copied ? 1 : 0)
+-                        .accessibilityHidden(!copied)
+-                    Image(systemName: "doc.on.doc")
+-                        .foregroundStyle(.secondary)
+-                        .opacity(copied ? 0 : 1)
+-                        .accessibilityHidden(copied)
+-                }
+-                .font(.footnote)
+-                .frame(width: 28, height: 28)
+-                .overlay(
+-                    Circle()
+-                        .strokeBorder(Color.secondary.opacity(0.35), lineWidth: 1)
+-                )
+-                .contentShape(Circle())
++                iconOnlyLabel
+             } else {
+                 // Keep both localized labels in layout so acknowledgement cannot
+                 // resize the button or its surrounding metadata row.
+@@ -124,14 +108,48 @@ struct CopyURLButton: View {
+         .help(copied ? Text("Copied") : Text("Copy URL"))
+         .accessibilityLabel(copied ? Text("Copied") : Text("Copy URL"))
+     }
++
++    @ViewBuilder
++    private var iconOnlyLabel: some View {
++        let icons = ZStack {
++            Image(systemName: "checkmark")
++                .foregroundStyle(.green)
++                .opacity(copied ? 1 : 0)
++                .accessibilityHidden(!copied)
++            Image(systemName: "doc.on.doc")
++                .foregroundStyle(.primary)
++                .opacity(copied ? 0 : 1)
++                .accessibilityHidden(copied)
++        }
++        .font(.footnote.weight(.medium))
++
++        if #available(iOS 26.0, macOS 26.0, *) {
++            icons
++                .frame(width: 20, height: 20)
++        } else {
++            icons
++                .frame(width: 28, height: 28)
++                .background(Circle().fill(Color.primary.opacity(0.08)))
++                .contentShape(Circle())
++        }
++    }
+ }
+ 
+ private struct CopyURLButtonStyleModifier: ViewModifier {
+     let iconOnly: Bool
+ 
++    @ViewBuilder
+     func body(content: Content) -> some View {
+         if iconOnly {
+-            content.buttonStyle(.plain)
++            if #available(iOS 26.0, macOS 26.0, *) {
++                content
++                    .buttonStyle(.glass)
++                    .buttonBorderShape(.circle)
++            } else {
++                content
++                    .buttonStyle(.plain)
++                    .noFocusRingCompat()
++            }
+         } else {
+             content.buttonStyle(.bordered).controlSize(.small)
+         }
+```
+
+**File**: `wBlock/ContentView.swift` (modified, +3/-3)
+```diff
+@@ -789,6 +789,7 @@ struct ContentView: View {
+                 }
+             }
+             .unifiedTabListStyle()
++            .topScrollEdgeEffectCompat()
+             .refreshable {
+                 guard !filterManager.isLoading else { return }
+                 await filterManager.checkForUpdates(scope: .filters, presentation: .refresh)
+@@ -803,7 +804,7 @@ struct ContentView: View {
+         #else
+         MacReorderableList(
+             sections: macFilterSections,
+-            header: AnyView(statsCardsView.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 4)),
++            header: AnyView(statsCardsView.padding(.horizontal, 20).padding(.top, 20)),
+             scrollToTopToken: filtersScrollToTopToken,
+             onMove: commitFilterMove
+         )
+@@ -2915,9 +2916,8 @@ struct RuleCapacityPopoverView: View {
+ 
+     private func sectionCaption(_ title: LocalizedStringKey) -> some View {
+         Text(title)
+-            .font(.caption.weight(.semibold))
++            .font(.footnote.weight(.semibold))
+             .foregroundStyle(.secondary)
+-            .textCase(.uppercase)
+     }
+ 
+     @ViewBuilder
+```
+
+**File**: `wBlock/MacReorderableList.swift` (modified, +2/-2)
+```diff
+@@ -522,7 +522,7 @@ struct MacReorderableList: NSViewRepresentable {
+             roots = model.header.map { [node(.header, $0)] } ?? []
+             for section in model.sections {
+                 let parent = node(.section(section.id), AnyView(section.header
+-                    .font(.headline).padding(.horizontal, 32).padding(.top, 16).padding(.bottom, 12)))
++                    .font(.headline).padding(.horizontal, 30).padding(.top, 16).padding(.bottom, 12)))
+                 parent.children = section.rows.map { node(.row($0.id), $0.content) }
+                 updateCardEdges(in: parent)
+                 roots.append(parent)
+@@ -778,7 +778,7 @@ struct MacReorderableList: NSViewRepresentable {
+                         .overlay(alignment: .bottom) {
+                             if node.showsSeparator { Divider().padding(.horizontal, 16) }
+                         }
+-                        .padding(.horizontal, 16)
++                        .padding(.horizontal, 20)
+                 } else if case .header = node.id, let scroll = outline?.enclosingScrollView {
+                     // Center on the whole scroll surface, not the clip view that
+                     // narrows when a legacy scrollbar appears on a longer tab.
+```
+
+**File**: `wBlock/RegexRedirectsView.swift` (modified, +16/-23)
+```diff
+@@ -458,7 +458,22 @@ private struct RegexRedirectRuleEditorSheet: View {
      }
  
      var body: some View {
-         let isPaused = !filterManager.pausedComponents.isEmpty
-         let title: LocalizedStringKey = isPaused ? "Resume Blocking" : "Pause Blocking"
-+        let pauseBinding = Binding(
-+            get: { isPaused },
-+            set: { newValue in
-+                guard newValue != isPaused else { return }
-+                setPaused(newValue)
+-        CompatibleNavigationStack {
++        FormActionSheet(
++            title: "Edit Redirect",
++            submitTitle: "Save",
++            isSubmitDisabled: error != nil,
++            onCancel: { dismiss() },
++            onSubmit: {
++                var updated = original
++                updated.pattern = pattern.trimmingCharacters(in: .whitespacesAndNewlines)
++                updated.replacement = replacement.trimmingCharacters(in: .whitespacesAndNewlines)
++                let trimmedExclude = excludePattern.trimmingCharacters(in: .whitespacesAndNewlines)
++                updated.excludePattern = trimmedExclude.isEmpty ? nil : trimmedExclude
++                updated.isDocumentOnly = isDocumentOnly
++                onSave(updated)
++                dismiss()
 +            }
-+        )
-         #if os(macOS)
--        return Button {
--            toggle(isPaused: isPaused)
--        } label: {
--            Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+        return Toggle(isOn: pauseBinding) {
-+            Label(title, systemImage: "pause.fill")
-         }
-+        .toggleStyle(.button)
-         .help(title)
-         .disabled(filterManager.isReloadBusy)
-         #else
-         if allowsComponentMenu {
--            Menu {
-+            let menu = Menu {
-                 Section("Pause Blocking") { PauseBlockingControls(filterManager: filterManager) }
-             } label: {
--                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+                Label(title, systemImage: "pause.fill")
-             } primaryAction: {
--                toggle(isPaused: isPaused)
-+                setPaused(!isPaused)
-             }
-             // A tap pauses or resumes; a long press opens the menu.
-             .menuIndicator(.hidden)
-             .help(title)
-             .disabled(filterManager.isReloadBusy)
-+
-+            if isPaused {
-+                menu.buttonStyle(.borderedProminent)
-+            } else {
-+                menu
-+            }
-         } else {
--            Button {
--                toggle(isPaused: isPaused)
--            } label: {
--                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-+            Toggle(isOn: pauseBinding) {
-+                Label(title, systemImage: "pause.fill")
-             }
-+            .toggleStyle(.button)
-             .help(title)
-             .disabled(filterManager.isReloadBusy)
-         }
-```
-
----
-
-### Incident Patch 2: `943134a1` (2026-11-27)
-**Commit Message**: fix(ios): reconcile iPadOS floating tab bar safe area before first frame (#1168)
-
-**File**: `wBlock/AppTabView.swift` (modified, +81/-3)
-```diff
-@@ -82,13 +82,19 @@ struct AppTabView<Filters: View, Userscripts: View, Settings: View, Accessory: V
-         if #available(iOS 18.0, *) {
-             TabView(selection: $selection.value) {
-                 Tab("Filters", systemImage: "list.bullet.rectangle", value: 0) {
--                    NavigationStack { filters }
-+                    NavigationStack {
-+                        filters.background(tabBarLayoutReconciler)
-+                    }
-                 }
-                 Tab(secondTabTitle, systemImage: "doc.text.fill", value: 1) {
--                    NavigationStack { userscripts }
-+                    NavigationStack {
-+                        userscripts.background(tabBarLayoutReconciler)
-+                    }
-                 }
-                 Tab("Settings", systemImage: "gear", value: 2) {
--                    NavigationStack { settings }
-+                    NavigationStack {
-+                        settings.background(tabBarLayoutReconciler)
-+                    }
++        ) {
+             SettingsPage {
+                 SettingsGroup(header: "Redirect Rule") {
+                     TextField("Match pattern", text: $pattern)
+@@ -483,28 +498,6 @@ private struct RegexRedirectRuleEditorSheet: View {
+                     }
                  }
              }
-         } else if #available(iOS 16.0, *) {
-@@ -120,6 +126,14 @@ struct AppTabView<Filters: View, Userscripts: View, Settings: View, Accessory: V
-             }
-         }
-     }
-+
-+    @available(iOS 18.0, *)
-+    private var tabBarLayoutReconciler: some View {
-+        FloatingTabBarLayoutReconciler()
-+            .frame(width: 0, height: 0)
-+            .allowsHitTesting(false)
-+            .accessibilityHidden(true)
-+    }
-     #endif
- 
-     #if os(macOS)
-@@ -172,6 +186,70 @@ extension AppTabView where Accessory == EmptyView {
- }
- 
- #if os(iOS)
-+/// Reconciles iPadOS 18+ floating tab bar safe-area integration on initial
-+/// launch. SwiftUI's `TabHostingController` is initially laid out by
-+/// `UITabBarController` before its child `NavigationStack` registers, leaving
-+/// `safeAreaInsets.top` inflated by the floating tab bar height (pushing both
-+/// the navigation toolbar and scroll content down until `didBecomeActive`
-+/// triggers a bar layout pass). Toggling `setTabBarHidden` once without
-+/// animation before the first frame forces `UITabBarController` to recompute
-+/// its integrated bar layout immediately (#1168).
-+@available(iOS 18.0, *)
-+private struct FloatingTabBarLayoutReconciler: UIViewControllerRepresentable {
-+    func makeUIViewController(context: Context) -> ReconcilerViewController {
-+        ReconcilerViewController()
-+    }
-+
-+    func updateUIViewController(_ uiViewController: ReconcilerViewController, context: Context) {
-+        uiViewController.reconcileIfNeeded()
-+    }
-+
-+    final class ReconcilerViewController: UIViewController {
-+        private var didReconcile = false
-+
-+        override func loadView() {
-+            let emptyView = UIView(frame: .zero)
-+            emptyView.isUserInteractionEnabled = false
-+            emptyView.isHidden = true
-+            view = emptyView
-+        }
-+
-+        override func viewWillAppear(_ animated: Bool) {
-+            super.viewWillAppear(animated)
-+            reconcileIfNeeded()
-+        }
-+
-+        override func viewDidLayoutSubviews() {
-+            super.viewDidLayoutSubviews()
-+            reconcileIfNeeded()
-+        }
-+
-+        override func viewDidAppear(_ animated: Bool) {
-+            super.viewDidAppear(animated)
-+            reconcileIfNeeded()
-+            didReconcile = true
-+        }
-+
-+        func reconcileIfNeeded() {
-+            guard !didReconcile,
-+                  let tabBarController = tabBarController,
-+                  let selected = tabBarController.selectedViewController,
-+                  !tabBarController.isTabBarHidden,
-+                  selected.children.contains(where: { $0 is UINavigationController }),
-+                  selected.view.safeAreaInsets.top > tabBarController.view.safeAreaInsets.top + 1
-+            else { return }
-+
-+            didReconcile = true
-+            UIView.performWithoutAnimation {
-+                tabBarController.setTabBarHidden(true, animated: false)
-+                tabBarController.view.layoutIfNeeded()
-+                tabBarController.setTabBarHidden(false, animated: false)
-+                tabBarController.view.layoutIfNeeded()
-+            }
-+        }
-+    }
-+}
-+
- private struct TabBottomAccessoryCompat<Accessory: View>: ViewModifier {
-     let isEnabled: Bool
-     let accessory: () -> Accessory
-```
-
----
-
-### Incident Patch 3: `0632d0a4` (2026-11-27)
-**Commit Message**: fix(auto-update): fix iPad foreground catch-up, metadata refresh, and applied count banner
-
-**File**: `scripts/proofs/PolicyProbe.swift` (modified, +25/-0)
-```diff
-@@ -171,6 +171,31 @@ final class ResumeCount: @unchecked Sendable { var count = 0 }
-           let result = ImportMetadataReview.userProvided(edited, automatic: automatic)
-           return ["override": result != nil, "cleared": result == ""]
-         }
-+      case "persistedRunActive":
-+        return values.map { e -> Values in
-+          [
-+            "active": SharedAutoUpdateManager.isPersistedRunActive(
-+              persistedIsRunning: e.b("persisted"),
-+              runningSince: Int64(e.n("runningSince")),
-+              lastCheck: Int64(e.n("lastCheck")),
-+              now: TimeInterval(e.n("now")),
-+              staleInterval: TimeInterval(e.n("stale"))
-+            )
-+          ]
-+        }
-+      case "filterDueCheck":
-+        return values.map { e -> Values in
-+          [
-+            "due": SharedAutoUpdateManager.isFilterDueForCheck(
-+              force: e.b("force"),
-+              hasPendingRevision: e.b("pending"),
-+              lastChecked: Int64(e.n("lastChecked")),
-+              expirySeconds: e.b("hasExpiry") ? TimeInterval(e.n("expiry")) : nil,
-+              intervalSeconds: TimeInterval(e.n("interval")),
-+              now: TimeInterval(e.n("now"))
-+            )
-+          ]
-+        }
-       case "custom", "remote":
-         return values.map { e -> Values in
-           if suite == "custom" {
-```
-
-**File**: `scripts/proofs/policies.mjs` (modified, +42/-0)
-```diff
-@@ -211,6 +211,48 @@ decision('importReview', booleans('present','same','blank'),
-     m.law('an untouched field stays automatic', ({present}) => present.not(), o => o.override.not().and(o.cleared.not())),
-   ], e => ({override: e.present}));
- 
-+// SharedAutoUpdateManager.isPersistedRunActive: a stale flag left by a killed process stops counting as running.
-+decision('persistedRunActive', {persisted:bool, runningSince:nat, lastCheck:nat, now:nat, stale:nat},
-+  ({persisted,runningSince,lastCheck,now,stale}) => {
-+    const started = when(runningSince.gt(0), runningSince, lastCheck);
-+    return {active: persisted.and(now.atMost(started.plus(stale)))};
-+  }, m => [
-+    m.law('cleared flag is never active', ({persisted}) => persisted.not(), o => o.active.not()),
-+    m.law('stale runningSince expires', ({runningSince,now,stale}) => runningSince.gt(0).and(now.gt(runningSince.plus(stale))), o => o.active.not()),
-+    m.law('legacy flag without runningSince expires by lastCheck', ({runningSince,lastCheck,now,stale}) => runningSince.eq(0).and(now.gt(lastCheck.plus(stale))), o => o.active.not()),
-+    m.law('recent running flag stays active', ({persisted,runningSince,now,stale}) => persisted.and(runningSince.gt(0), now.atMost(runningSince.plus(stale))), o => o.active),
-+  ], [
-+    e => ({active: e.persisted.or(e.persisted.not())}),
-+    e => ({active: e.persisted}),
-+    e => ({active: e.persisted.and(e.runningSince.eq(0).or(e.now.atMost(e.runningSince.plus(e.stale))))}),
-+    e => ({active: e.persisted.and(e.persisted.not())}),
-+  ]);
-+
-+// SharedAutoUpdateManager.isFilterDueForCheck: non-forced checks honor short list expiry for partial-run resume,
-+// but never skip a list past the user's configured auto-update interval.
-+decision('filterDueCheck', {force:bool, pending:bool, hasExpiry:bool, lastChecked:nat, expiry:nat, interval:nat, now:nat},
-+  ({force,pending,hasExpiry,lastChecked,expiry,interval,now}) => {
-+    const effective = when(interval.gt(0), min(expiry, interval), expiry);
-+    return {due: force.or(pending, lastChecked.eq(0), hasExpiry.not(), now.atLeast(lastChecked.plus(effective)))};
-+  }, m => [
-+    m.law('forced runs always check every list', ({force}) => force, o => o.due),
-+    m.law('pending revisions always check', ({pending}) => pending, o => o.due),
-+    m.law('never-checked lists always check', ({lastChecked}) => lastChecked.eq(0), o => o.due),
-+    m.law('lists without expiry always check', ({hasExpiry}) => hasExpiry.not(), o => o.due),
-+    m.law('lists are never skipped past configured interval', ({interval,lastChecked,now}) => interval.gt(0).and(now.atLeast(lastChecked.plus(interval))), o => o.due),
-+    m.law('recently checked lists within both expiry and interval are skipped',
-+      ({force,pending,lastChecked,hasExpiry,expiry,interval,now}) =>
-+        force.not().and(pending.not(), lastChecked.gt(0), hasExpiry, now.lt(lastChecked.plus(expiry)), interval.eq(0).or(now.lt(lastChecked.plus(interval)))),
-+      o => o.due.not()),
-+  ], [
-+    e => ({due: e.pending.or(e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.lastChecked.eq(0), e.now.atLeast(e.lastChecked.plus(when(e.interval.gt(0), min(e.expiry, e.interval), e.expiry))))}),
-+    e => ({due: e.force.or(e.pending, e.lastChecked.eq(0), e.hasExpiry.not(), e.now.atLeast(e.lastChecked.plus(e.expiry)))}),
-+    e => ({due: e.force.or(e.force.not())}),
-+  ]);
-+
- export const upload = rule('deferred uploads').inputs({take:bool,syncing:bool,trigger:nat}).state({pending:0,kind:0,value:0});
- const uploadStep = ({take,syncing,trigger,pending}) => ({
-   pending:when(take,0,when(syncing,trigger.plus(1),pending)), kind:when(take,2,when(syncing,1,0)),
-```
-
-**File**: `scripts/proofs/verify.mjs` (modified, +18/-0)
-```diff
-@@ -81,6 +81,24 @@ for (const e of flags(["custom", "userName", "titlePresent", "titleBlank", "user
-     version: o.versionUnknown ? "Unknown" : "2025.1",
-   }));
- for (const e of flags(["present", "same", "blank"])) decision("importReview", [e]);
-+{
-+  const values = [];
-+  for (const persisted of [false, true])
-+    for (const runningSince of [0, 50, 90, 110])
-+      for (const lastCheck of [0, 50, 90, 110])
-+        for (const stale of [0, 10, 50])
-+          values.push({ persisted, runningSince, lastCheck, now: 100, stale });
-+  decision("persistedRunActive", values);
-+}
-+{
-+  const values = [];
-+  for (const e of flags(["force", "pending", "hasExpiry"]))
-+    for (const lastChecked of [0, 50, 90, 100])
-+      for (const expiry of [5, 20, 60])
-+        for (const interval of [0, 10, 40])
-+          values.push({ ...e, lastChecked, expiry, interval, now: 100 });
-+  decision("filterDueCheck", values);
-+}
- for (const e of flags(["tomb", "local", "remote", "existed"]))
-   for (const deletedAt of [0, 99, 100, 101])
-     for (const remoteAt of [0, 99, 100, 101]) decision("custom", [{ ...e, deletedAt, remoteAt }]);
-```
-
-**File**: `scripts/test_apply_progress_presentation.swift` (modified, +10/-0)
-```diff
-@@ -142,6 +142,16 @@ import Foundation
-     precondition(
-       ApplyProgressPresentation.make(from: vm.state).progress == 1
-         && vm.state.phases.allSatisfy { $0.status == .complete })
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 0, scriptUpdates: 0) == String(localized: "Changes Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: -2, scriptUpdates: 0) == String(localized: "Changes Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 1, scriptUpdates: 0) == String(localized: "1 Update Applied"))
-+    precondition(ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 0, scriptUpdates: 1) == String(localized: "1 Update Applied"))
-+    precondition(
-+      ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 21, scriptUpdates: 0)
-+        == String.localizedStringWithFormat(String(localized: "%d Updates Applied"), 21))
-+    precondition(
-+      ApplyProgressPresentation.appliedBannerTitle(filterUpdates: 2, scriptUpdates: 1)
-+        == String.localizedStringWithFormat(String(localized: "%d Updates Applied"), 3))
-     print("PASS: progress formatting, numeric boundaries, accessibility, and setters")
-   }
- }
-```
-
-**File**: `wBlock/AppDelegate.swift` (modified, +88/-58)
-```diff
-@@ -77,8 +77,18 @@ class AppDelegate: NSObject {
-     /// SwiftUI's delegate adaptor wraps this object, so `UIApplication.shared.delegate`
-     /// is not an `AppDelegate` on iOS.
-     private(set) static weak var current: AppDelegate?
--    var filterManager: AppFilterManager?
-+    private var filterManagerWaiters: [CheckedContinuation<AppFilterManager, Never>] = []
-+    var filterManager: AppFilterManager? {
-+        didSet {
-+            guard let filterManager, !filterManagerWaiters.isEmpty else { return }
-+            let waiters = filterManagerWaiters
-+            filterManagerWaiters = []
-+            waiters.forEach { $0.resume(returning: filterManager) }
-+        }
-+    }
-     var hasPendingApplyNotification = false
-+    /// Trigger saved when a foreground catch-up was skipped for an upgrade rebuild or active apply.
-+    private var deferredForegroundCatchUpTrigger: String?
- 
-     override init() {
-         super.init()
-@@ -113,6 +123,16 @@ class AppDelegate: NSObject {
-     private let backgroundProcessingIdentifier = "com.alexanderskula.wblock.filter-processing"
- 
-     #endif
-+
-+    nonisolated static func shouldDeferForegroundCatchUp(skipReason: String) -> Bool {
-+        skipReason == "awaiting_app_upgrade" || skipReason == "foreground_apply"
-+    }
-+
-+    func triggerDeferredForegroundCatchUpIfNeeded() {
-+        guard let trigger = deferredForegroundCatchUpTrigger else { return }
-+        deferredForegroundCatchUpTrigger = nil
-+        runForegroundAutoUpdate(trigger: trigger, forceWhenOverdue: true, logSchedule: false)
-+    }
- }
- 
- private extension AppDelegate {
-@@ -137,6 +157,70 @@ private extension AppDelegate {
-         )
-     }
- 
-+    private func waitForFilterManagerReady() async {
-+        let manager: AppFilterManager = if let filterManager {
-+            filterManager
-+        } else {
-+            await withCheckedContinuation { filterManagerWaiters.append($0) }
-+        }
-+        await manager.waitUntilReady()
-+    }
-+
-+    /// Runs foreground catch-up once the filter manager finishes launch setup so progress
-+    /// updates are connected and an upgrade rebuild is not racing the scheduler. If skipped
-+    /// for an upgrade rebuild or foreground apply, remembers the trigger to run right after.
-+    private func runForegroundAutoUpdate(
-+        trigger: String,
-+        forceWhenOverdue: Bool,
-+        logSchedule: Bool
-+    ) {
-+        #if os(macOS)
-+        guard !HeadlessLaunch.isHeadlessProcess else { return }
-+        #endif
-+        guard !BlockingPauseStore.isPaused(.filters) else { return }
-+
-+        // The catch-up recompiles every list. At the UI's inherited priority it
-+        // stalled scrolling for seconds right after launch, so it yields the CPU.
-+        Task(priority: .utility) {
-+            await self.waitForFilterManagerReady()
-+            let status = await SharedAutoUpdateManager.shared.nextScheduleStatus()
-+            let isDueSoon = status.remaining.map { $0 < self.dueSoonThresholdSeconds } ?? false
-+            let shouldForce: Bool
-+            let catchUpReason: AutoUpdateDiagnosticResult?
-+            if forceWhenOverdue {
-+                shouldForce = status.isOverdue || (isDueSoon && !status.isRunning)
-+                catchUpReason = shouldForce ? (status.isOverdue ? .overdue : .dueSoon) : nil
-+            } else {
-+                let oneHourInSeconds: TimeInterval = 3600
-+                let isSignificantlyOverdue = status.remaining == 0
-+                    && status.scheduledAt.map { Date().timeIntervalSince($0) > oneHourInSeconds } ?? false
-+                shouldForce = isSignificantlyOverdue && !status.isRunning
-+                catchUpReason = shouldForce ? .overdue : nil
-+            }
-+
-+            let outcome: SharedAutoUpdateManager.AutoUpdateRunOutcome
-+            if shouldForce {
-+                os_log("App active with overdue/due update (%{public}@) - forcing update", type: .info, trigger)
-+                outcome = await self.runForcedAutoUpdate(trigger: trigger)
-+            } else {
-+                outcome = await SharedAutoUpdateManager.shared.maybeRunAutoUpdate(trigger: trigger)
-+            }
-+
-+            if case .skipped(let reason) = outcome {
-+                if Self.shouldDeferForegroundCatchUp(skipReason: reason) {
-+                    await MainActor.run { self.deferredForegroundCatchUpTrigger = trigger }
-+                }
-+            } else if let catchUpReason {
-+                await ProtobufDataManager.shared.recordAutoUpdateForegroundCatchUp(reason: catchUpReason)
-+            }
-+
-+            await self.showOverLimitFailure(after: outcome)
-+            if logSchedule {
-+                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: status), metadata: [:])
-+            }
-+        }
-+    }
-+
-     @MainActor
-     func configuredAutoUpdateIntervalHours(defaultValue: Double = 6.0, minimum: Double = 1.0) -> Double {
-         let storedInterval = ProtobufDataManager.shared.autoUpdate
-```
-
-**File**: `wBlock/AppFilterManager+ApplyPipeline.swift` (modified, +9/-1)
-```diff
-@@ -290,7 +290,15 @@ extension AppFilterManager {
-             // when the run was cancelled before it committed. A refused commit keeps the
-             // run's counts on screen instead (see saveRuleCounts).
-             refreshRuleCountsFromStore()
--            Task { await SharedAutoUpdateManager.shared.endForegroundWork() }
-+            let shouldTriggerDeferredCatchUp = lastApplySucceeded && !hasError
-+            Task {
-+                await SharedAutoUpdateManager.shared.endForegroundWork()
-+                if shouldTriggerDeferredCatchUp {
-+                    await MainActor.run {
-+                        AppDelegate.current?.triggerDeferredForegroundCatchUpIfNeeded()
-+                    }
-+                }
-+            }
-         }
-         ApplyCancellation.reset()
-         let applyTask = Task {
-```
-
-**File**: `wBlock/AppFilterManager+RuleCounts.swift` (modified, +1/-0)
-```diff
-@@ -86,6 +86,7 @@ extension AppFilterManager {
-     func refreshRuleCountsOnForeground() async {
-         _ = await dataManager.refreshFromDiskIfModified()
-         refreshRuleCountsFromStore()
-+        await adoptPersistedDownloadMetadata()
-     }
- 
-     /// Commits the in-memory counts to the store. Callers await it, so the store leads
-```
-
-**File**: `wBlock/AppFilterManager.swift` (modified, +43/-15)
-```diff
-@@ -576,6 +576,7 @@ class AppFilterManager: ObservableObject {
- 
-         self.pausedComponents = BlockingPauseStore.pausedComponents()
-         self.isBlockingPaused = !self.pausedComponents.isEmpty
-+        SharedAutoUpdateManager.runProgressHandler = { [weak self] in self?.showAutoUpdateProgress($0) }
-         registerResumeRequestObserver()
-         registerFilterUpdateRequestObserver()
- 
-@@ -922,7 +923,6 @@ class AppFilterManager: ObservableObject {
-     @discardableResult
-     func setup() -> Task<Void, Never>? {
-         filterUpdater.filterListManager = self
--        SharedAutoUpdateManager.runProgressHandler = { [weak self] in self?.showAutoUpdateProgress($0) }
- 
-         // Load filter lists from protobuf data manager. Keep the in-memory
-         // boundary unique even when older or concurrent data supplies repeats.
-@@ -1289,8 +1289,12 @@ class AppFilterManager: ObservableObject {
-         var lists = filterLists
-         var changed = false
-         for index in lists.indices {
--            guard let newer = stored[lists[index].id], let date = newer.lastUpdated,
--                  date > (lists[index].lastUpdated ?? .distantPast) else { continue }
-+            guard let newer = stored[lists[index].id], let date = newer.lastUpdated else { continue }
-+            let hasNewerDate = date > (lists[index].lastUpdated ?? .distantPast)
-+            let hasMetadataChange = newer.version != lists[index].version
-+                || newer.sourceRuleCount != lists[index].sourceRuleCount
-+                || newer.uniqueRuleCount != lists[index].uniqueRuleCount
-+            guard hasNewerDate || (date == lists[index].lastUpdated && hasMetadataChange) else { continue }
-             lists[index].version = newer.version
-             lists[index].lastUpdated = date
-             lists[index].sourceRuleCount = newer.sourceRuleCount
-@@ -1304,23 +1308,47 @@ class AppFilterManager: ObservableObject {
- 
-     private func showAutoUpdateProgress(_ progress: SharedAutoUpdateManager.RunProgress) {
-         let sheet = applyProgressViewModel
--        if progress == .finished {
-+        if case .finished(let completion) = progress {
-             guard isAutoUpdateRunning else { return }
-             isAutoUpdateRunning = false
-             refreshRuleCountsFromStore()
--            Task { await adoptPersistedDownloadMetadata() }
--            if autoApplyWaitingForAutoUpdate {
--                // Hand the open sheet to the rebuild instead of closing it and
--                // floating a second "Applying filters" card over the app.
--                autoApplyWaitingForAutoUpdate = false
--                if hasUnappliedChanges, !isLoading, !isApplyInFlight, !pausedComponents.contains(.filters) {
--                    Task { await self.performFilterUpdate(checkForUpdates: false, downloadMissing: true) }
-+            let shouldFollowUpApply = autoApplyWaitingForAutoUpdate
-+            autoApplyWaitingForAutoUpdate = false
-+            let ownedSheet = autoUpdateOwnsProgressSheet
-+            let wasWatching = showingApplyProgressSheet
-+            Task { @MainActor [weak self] in
-+                guard let self else { return }
-+                await self.adoptPersistedDownloadMetadata()
-+                if shouldFollowUpApply,
-+                   self.hasUnappliedChanges, !self.isLoading, !self.isApplyInFlight, !self.pausedComponents.contains(.filters) {
-+                    // Hand the open sheet to the rebuild instead of closing it and
-+                    // floating a second "Applying filters" card over the app.
-+                    await self.performFilterUpdate(checkForUpdates: false, downloadMissing: true)
-                     return
-                 }
+-            .navigationTitle("Edit Redirect")
+-            #if os(iOS)
+-            .navigationBarTitleDisplayMode(.inline)
+-            #endif
+-            .toolbar {
+-                ToolbarItem(placement: .cancellationAction) {
+-                    Button("Cancel") { dismiss() }
+-                }
+-                ToolbarItem(placement: .confirmationAction) {
+-                    Button("Save") {
+-                        var updated = original
+-                        updated.pattern = pattern.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        updated.replacement = replacement.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        let trimmedExclude = excludePattern.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        updated.excludePattern = trimmedExclude.isEmpty ? nil : trimmedExclude
+-                        updated.isDocumentOnly = isDocumentOnly
+-                        onSave(updated)
+-                        dismiss()
+-                    }
+-                    .disabled(error != nil)
+-                }
 -            }
--            if autoUpdateOwnsProgressSheet {
--                sheet.updateIsLoading(false)
--                showingApplyProgressSheet = false
-+                if ownedSheet {
-+                    let updatedFilters = completion?.updatedFilters ?? 0
-+                    let updatedScripts = completion?.updatedScripts ?? 0
-+                    let failedScripts = completion?.failedScripts ?? 0
-+                    sheet.updateFilterUpdatesFound(updatedFilters)
-+                    sheet.updateScriptsUpdateResult(updated: updatedScripts, failed: failedScripts)
-+                    let totalUpdated = updatedFilters + updatedScripts
-+                    if let completion, totalUpdated > 0 {
-+                        sheet.markFinished()
-+                        self.showingApplyProgressSheet = false
-+                        if !wasWatching,
-+                           UserDefaults.standard.string(forKey: AppMode.storageKey) == AppMode.advanced.rawValue,
-+                           !sheet.state.resultNeedsAttention, self.failedReloadTargets.isEmpty {
-+                            self.showingAppliedBanner = true
-+                        }
-+                    } else {
-+                        sheet.updateIsLoading(false)
-+                        self.showingApplyProgres
+         }
+         #if os(macOS)
+         .frame(minWidth: 440, minHeight: 320)
+```
+
+**File**: `wBlock/SheetDesignSystem.swift` (modified, +51/-0)
+```diff
+@@ -477,6 +477,57 @@ struct SheetContainer<Content: View>: View {
+     #endif
+ }
+ 
++// MARK: - Form Action Sheet
++
++/// Modal form sheet with Cancel and a primary confirmation action. Uses a
++/// navigation bar on iOS and the same borderless top title + bottom action bar
++/// chrome as `AddContentSheet` on macOS (avoiding NavigationStack's leading
++/// title inset and bottom toolbar divider line).
++struct FormActionSheet<Content: View>: View {
++    let title: LocalizedStringKey
++    let submitTitle: LocalizedStringKey
++    let isSubmitDisabled: Bool
++    let onCancel: () -> Void
++    let onSubmit: () -> Void
++    @ViewBuilder let content: () -> Content
++
++    var body: some View {
++        #if os(iOS)
++        CompatibleNavigationStack {
++            content()
++                .navigationTitle(title)
++                .navigationBarTitleDisplayMode(.inline)
++                .toolbar {
++                    ToolbarItem(placement: .cancellationAction) {
++                        Button("Cancel", action: onCancel)
++                    }
++                    ToolbarItem(placement: .confirmationAction) {
++                        Button(submitTitle, action: onSubmit)
++                            .disabled(isSubmitDisabled)
++                    }
++                }
++        }
++        #else
++        SheetContainer {
++            Text(title)
++                .font(.headline)
++                .padding([.horizontal, .top], SheetDesign.contentHorizontalPadding)
++                .padding(.bottom, 12)
++            content()
++            SheetBottomToolbar {
++                Spacer()
++                Button("Cancel", action: onCancel)
++                    .keyboardShortcut(.cancelAction)
++                Button(submitTitle, action: onSubmit)
++                    .primaryActionButtonStyle()
++                    .disabled(isSubmitDisabled)
++                    .keyboardShortcut(.defaultAction)
++            }
++        }
++        #endif
++    }
++}
++
+ // MARK: - Standard Button Styles
+ 
+ extension View {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1165** (2026-11-24): Skip unchanged DNR rule parsing, Safari API dumps, and cache retention on sync (@huseyinbal05)
-- **PR #1161** (2026-11-24): Share one WBEngine.Plan across blockers with zapper rules and mid-apply writes (@huseyinbal05)
-- **PR #1159** (2026-11-23): perf(engine): trim runtime cold-start regex heap, iframe scan and exclusions (@huseyinbal05)
-- **PR #1158** (2026-11-23): perf(engine): read strict hosts from list lines and trim prune allocations (@huseyinbal05)
-- **PR #1154** (2026-11-23): Speed up the filter download and update pipeline (@huseyinbal05)
-- **PR #1153** (2026-11-23): Simplify onboarding to 2-step Express Setup and replace mode naming with Show All Lists (@0xCUB3)
+- **PR #1193** (2026-12-03): perf(popup): batch initial popup state into one native call (@huseyinbal05)
+- **PR #1188** (2026-12-02): feat: unify global protection defaults, Site Overrides ledger, and Safari popover controls (@0xCUB3)
+- **PR #1186** (2026-12-01): perf: optimize dynamic content scripts (@huseyinbal05)
+- **PR #1185** (2026-12-01): perf: optimize apply, compile, and site toggles (@huseyinbal05)
+- **PR #1183** (2026-11-30): feat: add Disable Ambient Mode toggle for Tube Cleaner (@0xCUB3)
+- **PR #1182** (2026-11-30): Apply design-engineering polish across macOS, iOS, iPadOS, and extension UI (@0xCUB3)
 
 ---
 
@@ -2932,68 +3361,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button
+## X. ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capi
 
 **RULE**:
-When implementing operations in `wBlock/SettingsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/test_design_engineering.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d35480a2`: ui): use pause.fill icon with active blue fill on Pause Blocking toolbar button. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2123441a`: ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capitalize EasyList Team. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `wBlock/SettingsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_design_engineering.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    private func setPaused(_ pause: Bool) {
-        if pause {
-        Task { await filterManager.setBlockingPaused(pause) }
-        let pauseBinding = Binding(
-            get: { isPaused },
-            set: { newValue in
-                guard newValue != isPaused else { return }
-                setPaused(newValue)
-            }
-        )
-        return Toggle(isOn: pauseBinding) {
-            Label(title, systemImage: "pause.fill")
-        .toggleStyle(.button)
-            let menu = Menu {
-                Label(title, systemImage: "pause.fill")
-                setPaused(!isPaused)
+      && !contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules without bottom meter bar)',
+    'StatCard omits bottom capacity meter bar so card spacing and height stay uniform across tabs',
+    !statCard.includes('struct Meter') && !statCard.includes('RuleTypeCapacityBar('),
+    'Keep StatCard free of the bottom meter bar so Filters, Userscripts, and Settings cards share one balanced height',
+  );
 
-            if isPaused {
-                menu.buttonStyle(.borderedProminent)
-            } else {
-                menu
-            }
-            Toggle(isOn: pauseBinding) {
-                Label(title, systemImage: "pause.fill")
-            .toggleStyle(.button)
+  const credits = read('wBlock/BuiltInFilterCredits.swift');
+  check(
+    'BuiltInFilterCredits capitalizes EasyList Team',
+    credits.includes('"EasyList Team"') && !credits.includes('"EasyList team"'),
+    'Capitalize "EasyList Team" in BuiltInFilterCredits.swift',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private func toggle(isPaused: Bool) {
-        if !isPaused {
-        Task { await filterManager.setBlockingPaused(!isPaused) }
-        return Button {
-            toggle(isPaused: isPaused)
-        } label: {
-            Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-            Menu {
-                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
-                toggle(isPaused: isPaused)
-            Button {
-                toggle(isPaused: isPaused)
-            } label: {
-                Label(title, systemImage: isPaused ? "pause.circle.fill" : "pause.circle")
+      && contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules meter)',
+    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
+    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
+    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d35480a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2123441a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

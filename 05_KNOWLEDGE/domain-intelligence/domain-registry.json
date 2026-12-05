@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T16:35:12.953Z",
+  "last_updated": "2026-12-05T16:49:12.918Z",
   "total_records": 3440,
   "domains": {
     "A": {
@@ -12543,8 +12543,8 @@
       "title": "Research & Knowledge Intelligence: amazon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-research-knowledge-intelligence-amazon-chronos-2-core-invari.md",
       "repository": "amazon/chronos-2",
-      "content_hash": "250d028e556d9612c85cd47c6510f8b1e594bf4120bb1928c25c1db764e346c9",
-      "created_at": "2026-12-01T19:39:41.537Z"
+      "content_hash": "fcbaa3f126cbb134a07a38637d78a5c0f0cba75a2b209e5955109196847305c1",
+      "created_at": "2026-12-05T16:48:57.421Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -12603,8 +12603,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-learnings-research-knowledge-intelligence-hf-amazon-chronos-.md",
       "repository": "hf-amazon-chronos-2-learnings",
-      "content_hash": "d9323385e8b9cd3fba9c4c0476ea153ce79e487ba42a92c7bee229112efd7834",
-      "created_at": "2026-12-01T19:39:58.174Z"
+      "content_hash": "8da5079c503b32a38be0dd538d7266240f385090f3fe442b2738af1a58217699",
+      "created_at": "2026-12-05T16:49:10.550Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings",
@@ -25406,8 +25406,8 @@
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "ee3a6d369d1ff358d82e7c6a36cc7f2a63046035547539961da0332f39c78e24",
-      "created_at": "2026-11-28T04:57:41.728Z"
+      "content_hash": "0bc3c2e077eebd5cc00d7e5a0c78631d1eda2959261cc8691f5fe3399c14fe5c",
+      "created_at": "2026-12-05T16:49:04.819Z"
     },
     "DOM-L-497D3321": {
       "record_id": "DOM-L-497D3321",
@@ -25458,8 +25458,8 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-learnings-technical-construction-intelligence-0xcub3-wblock-learni.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "b1d81722850174661078317e54ef113f9202082f1cd4f3e0b074f07f73cc060b",
-      "created_at": "2026-11-28T04:57:46.597Z"
+      "content_hash": "94d00018e10dbe4782ef298ed0085b6d92de83ed1bec9b4c0ffeba5837b1b796",
+      "created_at": "2026-12-05T16:49:12.918Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants",
@@ -33847,8 +33847,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "33c8d5f427b524ded89bad73da46d4bdf4f9fe1bc44e7fe43268641289174d81",
-      "created_at": "2026-12-02T01:40:24.198Z"
+      "content_hash": "bab5a87b06230448b192d728a4c0b1342a4642d582a635c54cd277efc6acffc1",
+      "created_at": "2026-12-05T16:48:59.338Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -33856,8 +33856,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "b7d45398f049bb89f7999df27b48b139378f8f6ff7d8de4e43130388bdf5791a",
-      "created_at": "2026-12-02T01:41:19.314Z"
+      "content_hash": "51ca446cb837085426cb07be48e2e98bf53f95d6bc1c7b338c0654762d9e85a0",
+      "created_at": "2026-12-05T16:49:09.468Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",

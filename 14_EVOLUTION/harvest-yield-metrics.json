@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:35:06.593Z",
-  "total_cycles_completed": 15554,
-  "total_learnings_persisted": 15554,
-  "total_rules_promoted": 13496,
+  "last_updated": "2026-12-05T16:49:04.073Z",
+  "total_cycles_completed": 15557,
+  "total_learnings_persisted": 15557,
+  "total_rules_promoted": 13498,
   "history": [
-    {
-      "timestamp": "2026-12-05T00:36:06.087Z",
-      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:36:14.033Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:36:16.735Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:45:55.483Z",
       "repository": "ai-coustics/quail-voice-focus",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T16:35:06.593Z",
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:48:57.016Z",
+      "repository": "amazon/chronos-2",
+      "learningId": "learn-huggingface-amazon-chronos-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:48:58.425Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:49:04.073Z",
+      "repository": "0xCUB3/wBlock",
+      "learningId": "learn-github-0xcub3-wblock",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source**: github ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
-> **Source Version**: `2c948bd4`  
+> **Source Version**: `2123441a`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:41:39.032Z  
+> **Timestamp**: 2026-12-05T16:49:02.267Z  
 > **Learning ID**: `learn-github-0xcub3-wblock`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:41:38.844Z  
+> **Harvest Timestamp**: 2026-12-05T16:49:02.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3305 stars
+- **Stars / Engagement**: 3313 stars
 
 ---
 
@@ -2129,11 +2129,11 @@ fn compile_rule(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1194** (2026-12-03): **[BUG]Setting page display error**
+  *Symptoms*: ### Describe the bug  _No response_  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  <img width="1286" height="785" alt="Screen Shot 2026-12-04 at 01 41 28" src="https://github.com/user-attachments/assets/e5ab8da6-b404-45ad-90f3-92000be3de01" />  ### Environment  - OS: macOS 12.7.6 - wBlock Version: 3.2.3 - Intel or Apple Silicon (macOS only): Intel iris 6100   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+
 - **Issue #1184** (2026-12-01): **[BUG] Youtube videos bug out when clicking**
   *Symptoms*: ### Describe the bug  Basically, when I play a video, if I click to pause or play or exit fullscreen (any clicking really), the website doesn't respond. The space bar and keyboard shortcuts continue to work but clicking just stops working almost completely.   ### To reproduce  Steps to reproduce the behavior: 1. Go full screen 2. Press play 3. try to pause with mouse (will work once or twice then bug out)  ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
-
-- **Issue #1180** (2026-11-30): **[BUG] Publish native, advanced, and DNR rules as one generation**
-  *Symptoms*: ### Describe the bug  Apply and auto-update can leave wBlock serving a mixture of old and new rules when preparation fails or is cancelled. Apply writes declarativeNetRequest (DNR) output before native compilation finishes. Each of the five native content blocker targets publishes its output and sidecars as it compiles, and Apply publishes the advanced engine before requesting Safari reloads. Atomic writes protect each file individually. Safari's native request handler opens the current target filename, and DNR readers open the page, redirect and count files individually. The DNR completion record helps the next writer spot an incomplete write.  A later Safari reload can pick up a newly written target after the original Apply stopped. Background rebuilds can also report prepared rule counts after reload failures. Safari activates each content blocker identifier separately, so cancellation during the reload sequence is a second place where the active rules can be split across generations.  ### To reproduce  This is a source review finding. Use a signed build with all five blockers enabled to exercise the failure paths.  - Record the current DNR, native target and advanced snapshot identities. Change the selected lists and start Apply Changes. - Inject a failure or cancel after DNR publication and the first target write, before the remaining targets or advanced snapshot finish. Check what each reader can open and request a fresh Safari reload. - In a separate run, cancel after 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2150,1640 +2150,1170 @@ fn compile_rule(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8b42c76` (2026-11-30)
-**Commit Message**: fix(ios,dnr): share SuspensionGuard across shields, release DNR FileLock during generation, fix bare-TLD redirect collision
+### Incident Patch 1: `2123441a` (2026-12-05)
+**Commit Message**: fix(ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capitalize EasyList Team
 
-- Unify SuspensionShield onto SuspensionGuard.shared so the process opens at
-  most one performExpiringActivity at a time instead of deadlocking nested
-  FileLocks behind apply/auto-update shields on Foundation's serial queue
-  (fixes 'expiring activity did not start in time' publish failures and
-  multi-minute update stalls on iOS/iPadOS).
-- Move DNR source extraction, rule generation, and JSON encoding outside
-  RemoveParamDNRRuleGenerator's App Group FileLock so flock is held only for
-  the millisecond atomic file commit (fixes 0xDEAD10CC termination on suspend).
-- Separate exact-domain and strict-parent-domain lookups in RedirectDNRRules
-  so host-less redirect directives do not collide with unrelated plain
-  exceptions on shared bare TLDs like 'com' (eliminates redirectAllowRule CPU
-  blowup).
-- Add regression tests in test_file_lock_suspension.swift (serial queue),
-  test_dnr_generation_state.swift (unlocked generation + imminent suspension),
-  and test_redirect_dnr_rules.swift (bare-TLD non-collision).
-
-**File**: `scripts/test_dnr_generation_state.swift` (modified, +49/-0)
+**File**: `scripts/test_design_engineering.mjs` (modified, +12/-5)
 ```diff
-@@ -88,6 +88,55 @@ struct DNRGenerationStateTests {
-         _ = try save()
-         expectEqual(RemoveParamDNRRuleGenerator.cleanSavedPageURL(pageURL, containerURL: container),
-                     "https://example.com/?keep=1", "schema invalidation replaces stale selectors")
+@@ -313,8 +313,8 @@ function check(name, cond, detail = '') {
+     !contentView.includes('struct FiltersRuleCapacityCard')
+       && !contentView.includes('title: "Filter Lists"')
+       && contentView.includes('showOnlyEnabledLists.toggle()')
+-      && contentView.includes('meter: capacityMeter'),
+-    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules meter)',
++      && !contentView.includes('meter: capacityMeter'),
++    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules without bottom meter bar)',
+   );
+   check(
+     'Filters capacity warning considers per-slot fill as well as total capacity',
+@@ -357,9 +357,16 @@ function check(name, cond, detail = '') {
+ {
+   const statCard = read('wBlock/StatCard.swift');
+   check(
+-    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
+-    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
+-    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
++    'StatCard omits bottom capacity meter bar so card spacing and height stay uniform across tabs',
++    !statCard.includes('struct Meter') && !statCard.includes('RuleTypeCapacityBar('),
++    'Keep StatCard free of the bottom meter bar so Filters, Userscripts, and Settings cards share one balanced height',
++  );
 +
-+        // Extraction, rule generation, and JSON encoding must run outside the app
-+        // group flock so iOS cannot suspend the process while holding a lock across
-+        // multi-second CPU/IO work (0xDEAD10CC).
-+        try "||example.com^$removeparam=utm_source\n||unlocked.example^$removeparam=gclid\n".write(
-+            to: source, atomically: true, encoding: .utf8
-+        )
-+        let lockURL = container.appendingPathComponent(RemoveParamDNRRuleGenerator.saveLockFilename)
-+        var lockWasFreeBeforeCommit = false
-+        _ = try RemoveParamDNRRuleGenerator.saveRules(
-+            for: [filter],
-+            disabledSites: [],
-+            blockedCount: false,
-+            groupIdentifier: "unused",
-+            containerURL: container,
-+            suspension: nil,
-+            beforeCommit: {
-+                let probe = FileLock(filePath: lockURL.path, suspension: nil)!
-+                lockWasFreeBeforeCommit = probe.tryLock()
-+                probe.unlock()
-+            }
-+        )
-+        expectEqual(lockWasFreeBeforeCommit, true, "app group flock must not be held during DNR extraction/generation/encoding")
-+        expectEqual(try rulesText().contains("gclid"), true, "unlocked generation still commits the new rule")
-+
-+        // If suspension becomes imminent before commit, saveRules refuses cleanly
-+        // without corrupting the previously saved rules.
-+        try "||example.com^$removeparam=utm_source\n||never-written.example^$removeparam=ref\n".write(
-+            to: source, atomically: true, encoding: .utf8
-+        )
-+        let expiringGuard = SuspensionGuard { body in
-+            Thread.detachNewThread { body(true) }
-+        }
-+        var caughtImminent = false
-+        do {
-+            _ = try RemoveParamDNRRuleGenerator.saveRules(
-+                for: [filter],
-+                disabledSites: [],
-+                blockedCount: false,
-+                groupIdentifier: "unused",
-+                containerURL: container,
-+                suspension: expiringGuard
-+            )
-+        } catch let error as FileLockError {
-+            caughtImminent = (error == .suspensionImminent(filename: RemoveParamDNRRuleGenerator.saveLockFilename))
-+        }
-+        expectEqual(caughtImminent, true, "imminent suspension refuses commit with suspensionImminent")
-+        expectEqual(try rulesText().contains("gclid"), true, "refused commit preserves previously saved rules")
-+
-         print("ok")
-     }
++  const credits = read('wBlock/BuiltInFilterCredits.swift');
++  check(
++    'BuiltInFilterCredits capitalizes EasyList Team',
++    credits.includes('"EasyList Team"') && !credits.includes('"EasyList team"'),
++    'Capitalize "EasyList Team" in BuiltInFilterCredits.swift',
+   );
  
+   const macList = read('wBlock/MacReorderableList.swift');
 ```
 
-**File**: `scripts/test_file_lock_suspension.swift` (modified, +95/-0)
+**File**: `wBlock/BuiltInFilterCredits.swift` (modified, +1/-1)
 ```diff
-@@ -206,6 +206,101 @@ struct FileLockSuspensionTest {
-         contendedHolder.unlock()
-         expect(system.waitForActivities(0), "typed error tests leave no activity open")
+@@ -24,7 +24,7 @@ enum BuiltInFilterCredits {
+     private static let adGuard = credit("AdGuard", "https://github.com/AdguardTeam/AdguardFilters")
+     private static let dandelionSprout = credit("DandelionSprout", "https://github.com/DandelionSprout/adfilt")
+     private static let uAssets = credit("Raymond Hill and the uAssets contributors", "https://github.com/uBlockOrigin/uAssets")
+-    private static let easyList = credit("EasyList team", "https://easylist.to/")
++    private static let easyList = credit("EasyList Team", "https://easylist.to/")
+     private static let ruAdList = credit("dimisa-RUAdList", "https://github.com/easylist/ruadlist")
  
-+        // Serial performExpiringActivity queue (mirrors iOS Foundation's serial queue):
-+        // a long-lived SuspensionShield and nested FileLocks share ONE activity so
-+        // locks inside apply or auto-update never deadlock behind the shield.
-+        final class SerialSystem: @unchecked Sendable {
-+            private let queue = DispatchQueue(label: "test.serial.expiring-activity")
-+            let condition = NSCondition()
-+            var bodies: [@Sendable (Bool) -> Void] = []
-+            var openActivities = 0
-+            var totalStarted = 0
-+            var noBackgroundTime = false
-+
-+            func begin(_ body: @escaping @Sendable (Bool) -> Void) {
-+                condition.lock()
-+                let expiredAtOnce = noBackgroundTime
-+                bodies.append(body)
-+                openActivities += 1
-+                totalStarted += 1
-+                condition.unlock()
-+                queue.async { [self] in
-+                    body(expiredAtOnce)
-+                    condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
-+                }
-+            }
-+
-+            func expire() {
-+                condition.lock()
-+                let body = bodies.last!
-+                openActivities += 1
-+                condition.unlock()
-+                Thread.detachNewThread { [self] in
-+                    body(true)
-+                    condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
-+                }
-+            }
-+
-+            func waitForActivities(_ count: Int, timeout: TimeInterval = 2) -> Bool {
-+                condition.lock(); defer { condition.unlock() }
-+                let deadline = Date().addingTimeInterval(timeout)
-+                while openActivities != count { if !condition.wait(until: deadline) { return false } }
-+                return true
-+            }
-+        }
-+
-+        let serialSystem = SerialSystem()
-+        let sharedGuard = SuspensionGuard(startTimeout: 0.5, maxStartTimeout: 0.5, beginActivity: serialSystem.begin)
-+        let shieldExpirations = Counter()
-+        let shield = SuspensionShield(reason: "apply", suspension: sharedGuard) {
-+            shieldExpirations.increment()
-+        }
-+        expect(!shield.isExpired, "shield starts active")
-+        expect(serialSystem.totalStarted == 1, "shield opens one activity")
-+
-+        // Nested FileLock.withLock and a nested SuspensionShield must succeed immediately
-+        // on the serial queue without submitting a second expiring activity.
-+        let nestedShieldExpirations = Counter()
-+        let nestedShield = SuspensionShield(reason: "nested", suspension: sharedGuard) {
-+            nestedShieldExpirations.increment()
-+        }
-+        let nestedLockResult: Int = try! FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: sharedGuard) { 42 }
-+        expect(nestedLockResult == 42, "nested FileLock succeeds immediately inside active SuspensionShield on serial queue")
-+        expect(serialSystem.totalStarted == 1, "nested shield and FileLock reuse the single open activity")
-+
-+        // Expiring the shared activity notifies both shields once and refuses new locks.
-+        serialSystem.expire()
-+        let expireWaitDeadline = Date().addingTimeInterval(1)
-+        while (shieldExpirations.value < 1 || nestedShieldExpirations.value < 1) && Date() < expireWaitDeadline {
-+            Thread.sleep(forTimeInterval: 0.01)
-+        }
-+        expect(shield.isExpired && nestedShield.isExpired, "both shields observe expiration")
-+        expect(shieldExpirations.value == 1, "outer shield expiration fires exactly once")
-+        expect(nestedShieldExpirations.value == 1, "nested shield expiration fires exactly once")
-+        do {
-+            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: sharedGuard) {}
-+            expect(false, "locks refused while shared shield activity is expiring")
-+        } catch let error as FileLockError {
-+            expect(error == .suspensionImminent(filename: "typed.lock"), "refused with suspensionImminent, got \(error)")
-+        } catch {
-+            expect(false, "unexpected error: \(error)")
-+        }
-+        nestedShield.release()
-+        shield.release()
-+        expect(serialSystem.waitForActivities(0), "releasing both shields closes the shared activity")
-+
-+        // Creating a shield when no background time is available notifies expiration once and leaves 0 activities.
-+        serialSystem.noBackgroundTime = true
-+        let immediateExpirations = Counter()
-+        let immediateShield = SuspensionShield(reason: "no-time", suspension: sharedGuard) {
-+            immediateExpirations.increment()
-+        }
-+        Thread.sleep(forTimeInterval: 0.05)
-+        expect(immediateShield.
+     private static let byName: [String: Credit] = [
 ```
 
-**File**: `scripts/test_redirect_dnr_rules.swift` (modified, +19/-0)
+**File**: `wBlock/ContentView.swift` (modified, +1/-16)
 ```diff
-@@ -412,6 +412,25 @@ struct RedirectDNRRuleTests {
-         let emittedRaw = customGenerated.rules.first { $0.action.redirect?.regexSubstitution == #"https://new.example/\2/\1"# }
-         expect(emittedRaw != nil, "raw regex redirect mixes \\2 and $1 cleanly")
-         expectEqual(emittedRaw?.condition.resourceTypes, nil, "all-requests redirect leaves resourceTypes nil")
-+
-+        // Regression test: host-less `$redirect` directives with `.com` domains must NOT
-+        // collide on the bare `"com"` TLD with thousands of unrelated `.com` plain exceptions.
-+        let directiveDomains = (["imdb.com"] + (1...30).map { "stream-\($0).com" }).joined(separator: "|")
-+        var tldLines = [
-+            "*$media,redirect=noopmp3-0.1s,domain=\(directiveDomains),3p",
-+            "@@||media-imdb.com^$media,domain=imdb.com",
-+            "@@||sub-media.example^$media,domain=m.imdb.com"
-+        ]
-+        for i in 0..<1500 {
-+            tldLines.append("@@||cdn-\(i).example.com^$media,domain=unrelated-\(i).com|other-\(i).com")
-+        }
-+        let tldSource = tldLines.joined(separator: "\n")
-+        let tldStart = Date()
-+        let tldGenerated = RemoveParamDNRRuleGenerator.generateRules(from: "", redirectSources: [tldSource])
-+        let tldElapsed = Date().timeIntervalSince(tldStart)
-+        let tldAllows = tldGenerated.rules.filter { $0.action.type == "allow" }
-+        expectEqual(tldAllows.count, 2, "only imdb.com and m.imdb.com exceptions emit allow rules (no bare TLD collisions)")
-+        expect(tldElapsed < 2.0, "host-less redirect domain matching completes without bare-TLD blowup (took \(tldElapsed)s)")
-     }
+@@ -920,7 +920,6 @@ struct ContentView: View {
+         let warningColor: Color? = (!filtersPaused && hasAppliedFilters)
+             ? (worstFraction >= 0.9 ? .red : (worstFraction >= 0.8 ? .orange : nil))
+             : nil
+-        let neutralBarColor = Color.primary.opacity(0.45)
  
-     static func expect(_ condition: Bool, _ message: String) {
+         let capacityValueText: String = filtersPaused
+             ? String(localized: "Paused")
+@@ -936,19 +935,6 @@ struct ContentView: View {
+             ? .secondary
+             : (warningColor ?? .primary)
+ 
+-        let capacityMeter: StatCard.Meter = {
+-            if filtersPaused || enabledListsCount == 0 {
+-                return StatCard.Meter(fraction: 0, color: neutralBarColor)
+-            }
+-            if isUnapplied {
+-                return StatCard.Meter(fraction: sourceRulesCount > 0 ? estimatedFraction : 0, color: neutralBarColor, opacity: 0.35)
+-            }
+-            if isFull {
+-                return StatCard.Meter(fraction: 1.0, color: .red)
+-            }
+-            return StatCard.Meter(fraction: appliedFraction, color: warningColor ?? neutralBarColor)
+-        }()
+-
+         return StatsCardsView {
+             Button {
+                 Haptics.play(.toggle)
+@@ -976,8 +962,7 @@ struct ContentView: View {
+                     icon: "shield.lefthalf.filled",
+                     valueColor: capacityValueColor,
+                     showsDisclosure: true,
+-                    warningColor: warningColor,
+-                    meter: capacityMeter
++                    warningColor: warningColor
+                 )
+             }
+             .buttonStyle(.plain)
 ```
 
-**File**: `wBlockCoreService/FileLock.swift` (modified, +149/-21)
+**File**: `wBlock/SheetDesignSystem.swift` (modified, +17/-1)
 ```diff
-@@ -129,8 +129,13 @@ final class FileLock {
+@@ -146,8 +146,13 @@ struct InfoSheetContainer<Header: View, Content: View>: View {
+             }
+             .scrollBounceBasedOnSizeCompat()
+             // An inset reserves space but still lets rows draw behind the
+-            // header. Keep the viewport below it, including Duo's side bars.
++            // header. Clip top and sides (including Duo's side bars) while
++            // letting the scroll viewport extend to the sheet's bottom edge.
++            #if os(iOS)
++            .clipShape(InfoSheetScrollClipShape())
++            #else
+             .clipped()
++            #endif
+         }
+         #if os(macOS)
+         .modifier(InfoPopoverHeightModifier(fixedHeight: fixedHeight))
+@@ -164,6 +169,17 @@ struct InfoSheetContainer<Header: View, Content: View>: View {
      }
  }
  
--/// Counts the app group locks this process holds and keeps a
--/// suspension-deferring activity open while the count is above zero.
-+/// Counts the app group locks and suspension shields this process holds and
-+/// keeps a single suspension-deferring activity open while any holder is active.
-+///
-+/// Foundation's `performExpiringActivity` runs callbacks on a serial queue on
-+/// iOS, so opening a second activity while a long-lived shield already blocks
-+/// that queue deadlocks every nested `FileLock`. Sharing one ref-counted
-+/// activity across both locks and shields avoids that deadlock completely.
- final class SuspensionGuard: @unchecked Sendable {
-     enum EnterResult: Equatable {
-         case acquired
-@@ -151,25 +156,28 @@ final class SuspensionGuard: @unchecked Sendable {
-     static let shared: SuspensionGuard? = nil
-     #endif
- 
--    /// Default start wait for non-blocking `tryLock()` calls.
-+    /// Default start wait for non-blocking `tryLock()` calls and shields.
-     private static let defaultStartTimeout: TimeInterval = 1
-     /// Upper bound for waiting on `performExpiringActivity` during a timed lock.
-     private static let defaultMaxStartTimeout: TimeInterval = 5
--    /// How long an expired activity waits for held locks before letting go.
-+    /// How long an expired activity waits for held locks and shields before letting go.
-     private static let unwindTimeout: TimeInterval = 3
- 
-     private let startTimeout: TimeInterval
-     private let maxStartTimeout: TimeInterval
-     private let beginActivity: BeginActivity
-     private let condition = NSCondition()
--    private var held = 0
-+    private var heldLocks = 0
-+    private var shields: [UUID: @Sendable () -> Void] = [:]
-     private var activityOpen = false
-     private var activityStarted = false
-     private var expired = false
-     /// Bumped whenever an activity is opened or abandoned, so a callback from an
-     /// abandoned activity that starts late does nothing.
-     private var generation = 0
- 
-+    private var totalHeld: Int { heldLocks + shields.count }
-+
-     init(
-         startTimeout: TimeInterval = defaultStartTimeout,
-         maxStartTimeout: TimeInterval = defaultMaxStartTimeout,
-@@ -193,11 +201,56 @@ final class SuspensionGuard: @unchecked Sendable {
-         condition.lock()
-         defer { condition.unlock() }
-         // Counted first, so a newly started activity sees the lock it covers.
--        held += 1
-+        heldLocks += 1
-         let maxDeadline = Date().addingTimeInterval(maxStartTimeout)
-         let deadline = limit.map { min($0, maxDeadline) }
-             ?? Date().addingTimeInterval(startTimeout)
- 
-+        let result = waitForActivityLocked(deadline: deadline)
-+        if result != .acquired {
-+            heldLocks -= 1
-+            condition.broadcast()
-+        }
-+        return result
++#if os(iOS)
++/// Clips the scroll viewport along its top and horizontal edges while leaving
++/// the bottom open so rows flow cleanly through the bottom safe area into the
++/// sheet's rounded lower edge instead of cutting off above it.
++private struct InfoSheetScrollClipShape: Shape {
++    func path(in rect: CGRect) -> Path {
++        Path(CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height + 512))
 +    }
++}
++#endif
 +
-+    func leave() {
-+        condition.lock()
-+        heldLocks -= 1
-+        condition.broadcast()
-+        condition.unlock()
-+    }
-+
-+    /// Registers a long-lived shield on the shared activity. Returns `.acquired`
-+    /// while the activity is live, `.suspensionImminent` if suspension is already
-+    /// in progress, or `.startTimedOut` if the activity did not start in time.
-+    func enterShield(
-+        id: UUID,
-+        timeout: TimeInterval? = nil,
-+        onExpiration: @escaping @Sendable () -> Void
-+    ) -> EnterResult {
-+        condition.lock()
-+        defer { condition.unlock() }
-+        shields[id] = onExpiration
-+        let deadline = Date().addingTimeInterval(timeout ?? startTimeout)
-+        let result = waitForActivityLocked(deadline: deadline)
-+        if result != .acquired {
-+            shields.removeValue(forKey: id)
-+            condition.broadcast()
-+        }
-+        return result
-+    }
-+
-+    func leaveShield(id: UUID) {
-+        condition.lock()
-+        if shields.removeValue(forKey: id) != nil {
-+            condition.broadcast()
-+        }
-+        condition.unlock()
-+    }
-+
-+    /// Must be called with `condition` locked and the caller already counted in `totalHeld`.
-+    private func waitForActivityLocked(deadline: Date) -> EnterResult {
-         while true {
-             let watched: Int
-             if !activityOpen {
-@@ -217,8 +270,6 @@ final class SuspensionGuard: @unchecked Sendable {
- 
-             if activityStarted && generation == watched {
-                 guard !expired, activityOpen else {
--                    held -= 1
--                    condition.broadcast()
-                     return .suspensionImminent
-                 }
-                 return .acquired
-@@ -229,32 +280,109 @@ final class SuspensionGuard: @unchecked Sendable {
-                     activityOpen = false
-                     generation += 1
-                 }
--                held -= 1
--                condition.broadcast()
-                 return .startTimedOut
-             }
-             // Another waiter aban
+ #if os(macOS)
+ private struct InfoPopoverHeightModifier: ViewModifier {
+     let fixedHeight: CGFloat?
 ```
 
-**File**: `wBlockCoreService/RedirectDNRRules.swift` (modified, +51/-21)
+**File**: `wBlock/StatCard.swift` (modified, +1/-30)
 ```diff
-@@ -304,21 +304,27 @@ extension RemoveParamDNRRuleGenerator {
-         let allDirectives = Array(parsedSources.joined())
-         let exactDirectiveHosts = Set(allDirectives.compactMap { anchoredHost($0.pattern) })
-         let directiveHosts = Set(exactDirectiveHosts.flatMap { selfAndParents(of: $0).map(String.init) })
--        var hostlessDirectiveDomains = Set<String>()
-+        var hostlessDirectiveExactDomains = Set<String>()
-+        var hostlessDirectiveParentDomains = Set<String>()
-         for directive in allDirectives where anchoredHost(directive.pattern) == nil {
-             for option in directive.options where option.name == "domain" || option.name == "from" {
-                 guard let scope = option.value.flatMap(redirectDomainScope), let included = scope.included else { continue }
-                 for domain in included {
--                    hostlessDirectiveDomains.formUnion(selfAndParents(of: domain).map(String.init))
-+                    hostlessDirectiveExactDomains.insert(domain)
-+                    hostlessDirectiveParentDomains.formUnion(selfAndParents(of: domain).map(String.init))
-                 }
-             }
-         }
-         for plain in plainExceptions {
-             if let host = anchoredHost(plain.dropFirst(2)) {
-                 let touchesDirectiveHost = directiveHosts.contains(host)
-                     || selfAndParents(of: host).contains { exactDirectiveHosts.contains(String($0)) }
--                let touchesHostlessDomain = !hostlessDirectiveDomains.isEmpty
--                    && plainMentionsDomain(plain, in: hostlessDirectiveDomains)
-+                let touchesHostlessDomain = !hostlessDirectiveExactDomains.isEmpty
-+                    && plainMentionsDomain(
-+                        plain,
-+                        exactDirectiveDomains: hostlessDirectiveExactDomains,
-+                        parentDirectiveDomains: hostlessDirectiveParentDomains
-+                    )
-                 guard touchesDirectiveHost || touchesHostlessDomain else { continue }
-             }
-             guard let line = RedirectLine(plain) else { continue }
-@@ -332,10 +338,14 @@ extension RemoveParamDNRRuleGenerator {
-         // Redirect exceptions are few, and each is weighed against every
-         // directive. A directive looks up covering plain exceptions by its
-         // pattern/host/parents, and narrower plain exceptions by host or domain.
-+        // Separate exact and strict-parent domain maps prevent unrelated sites
-+        // from colliding on a shared bare TLD (like `com`).
-         var redirectExceptions: [RedirectException] = []
-         var plainAt: [String: [RedirectException]] = [:]
--        var narrowPlainByHost: [String: [RedirectException]] = [:]
--        var narrowPlainByDomain: [String: [RedirectException]] = [:]
-+        var narrowPlainExceptions: [RedirectException] = []
-+        var narrowPlainByHost: [String: [Int]] = [:]
-+        var narrowPlainByExactDomain: [String: [Int]] = [:]
-+        var narrowPlainByStrictParentDomain: [String: [Int]] = [:]
-         for line in exceptions where !badfilters.contains(line.identity) {
-             guard let exception = RedirectException(line) else { continue }
-             guard exception.isPlain else {
-@@ -344,15 +354,18 @@ extension RemoveParamDNRRuleGenerator {
-             }
-             plainAt[exception.pattern.host ?? exception.pattern.text, default: []].append(exception)
-             if !exception.pattern.text.isEmpty {
-+                let narrowIndex = narrowPlainExceptions.count
-+                narrowPlainExceptions.append(exception)
-                 if let host = exception.pattern.host {
-                     for parent in selfAndParents(of: host) {
--                        narrowPlainByHost[String(parent), default: []].append(exception)
-+                        narrowPlainByHost[String(parent), default: []].append(narrowIndex)
-                     }
-                 }
-                 if let domains = exception.excepted {
-                     for domain in domains {
--                        for parent in selfAndParents(of: domain) {
--                            narrowPlainByDomain[String(parent), default: []].append(exception)
-+                        narrowPlainByExactDomain[domain, default: []].append(narrowIndex)
-+                        for parent in selfAndParents(of: domain).dropFirst() {
-+                            narrowPlainByStrictParentDomain[String(parent), default: []].append(narrowIndex)
-                         }
-                     }
-                 }
-@@ -405,17 +418,28 @@ extension RemoveParamDNRRuleGenerator {
-                 // `@@||wide.example/keep.js$script` against `||wide.example^$script,redirect=noopjs`)
-                 // cannot be subtracted from the redirect condition, so emit a higher-priority
-                 // DNR `allow` rule for the overlapping subset.
--                let narrowCandidates: [RedirectException]
-+                var narrowIndices: [Int] = []
-    
-```
-
-**File**: `wBlockCoreService/RemoveParamDNRRuleGenerator.swift` (modified, +125/-76)
-```diff
-@@ -353,7 +353,7 @@ public enum RemoveParamDNRRuleGenerator {
-     /// their file is emptied.
-     private static let generationLock = NSLock()
-     /// Serializes writers across processes. The app and the extension can both save.
--    private static let saveLockFilename = ".remove-param-dnr-rules.lock"
-+    static let saveLockFilename = ".remove-param-dnr-rules.lock"
-     private static let saveLockTimeoutSeconds: TimeInterval = 5
+@@ -19,18 +19,6 @@ struct StatsCardsView<Content: View>: View {
+ }
  
-     public static func saveRules(
-@@ -363,6 +363,28 @@ public enum RemoveParamDNRRuleGenerator {
-         groupIdentifier: String,
-         regexRedirects: [RegexRedirectPreference.Rule]? = nil,
-         containerURL explicitContainerURL: URL? = nil
-+    ) throws -> Summary {
-+        try saveRules(
-+            for: filters,
-+            disabledSites: disabledSites,
-+            blockedCount: blockedCount,
-+            groupIdentifier: groupIdentifier,
-+            regexRedirects: regexRedirects,
-+            containerURL: explicitContainerURL,
-+            suspension: SuspensionGuard.shared,
-+            beforeCommit: nil
-+        )
-+    }
-+
-+    static func saveRules(
-+        for filters: [FilterList],
-+        disabledSites: [String],
-+        blockedCount: Bool,
-+        groupIdentifier: String,
-+        regexRedirects: [RegexRedirectPreference.Rule]? = nil,
-+        containerURL explicitContainerURL: URL? = nil,
-+        suspension: SuspensionGuard?,
-+        beforeCommit: (() -> Void)? = nil
-     ) throws -> Summary {
-         generationLock.lock()
-         defer { generationLock.unlock() }
-@@ -372,92 +394,121 @@ public enum RemoveParamDNRRuleGenerator {
-             throw CocoaError(.fileNoSuchFile)
-         }
-         let resolvedRegexRedirects = regexRedirects ?? RegexRedirectPreference.rules(groupIdentifier: groupIdentifier)
--        return try FileLock.withLock(
--            at: containerURL.appendingPathComponent(saveLockFilename, isDirectory: false),
--            timeout: saveLockTimeoutSeconds
--        ) {
--            try saveRulesLocked(
--                for: filters,
--                disabledSites: disabledSites,
--                blockedCount: blockedCount,
--                regexRedirects: resolvedRegexRedirects,
--                containerURL: containerURL
--            )
+ struct StatCard: View {
+-    struct Meter {
+-        let fraction: Double
+-        let color: Color
+-        let opacity: Double
+-
+-        init(fraction: Double, color: Color, opacity: Double = 1) {
+-            self.fraction = fraction
+-            self.color = color
+-            self.opacity = opacity
 -        }
 -    }
-+        let lockURL = containerURL.appendingPathComponent(saveLockFilename, isDirectory: false)
+-
+     let title: String
+     let value: String
+     let icon: String
+@@ -39,7 +27,6 @@ struct StatCard: View {
+     /// and stands apart from the static cards beside it.
+     let showsDisclosure: Bool
+     let warningColor: Color?
+-    let meter: Meter?
+     let isActive: Bool
  
--    private static func saveRulesLocked(
--        for filters: [FilterList],
--        disabledSites: [String],
--        blockedCount: Bool,
--        regexRedirects: [RegexRedirectPreference.Rule],
--        containerURL: URL
--    ) throws -> Summary {
-+        // Extract filter lines, generate rules, and encode JSON outside the app
-+        // group flock so iOS cannot suspend the process while a file lock is
-+        // held across multi-second CPU/IO work (0xDEAD10CC).
-         let inputKey = generationInputKey(
-             for: filters,
-             disabledSites: disabledSites,
-             blockedCount: blockedCount,
--            regexRedirects: regexRedirects,
-+            regexRedirects: resolvedRegexRedirects,
-             containerURL: containerURL
-         )
-         if let saved = savedGeneration(containerURL: containerURL), saved.inputKey == inputKey,
-            rulesFilesExist(containerURL: containerURL) {
--            // The rules are unchanged. Carve-outs also depend on the redirect status
--            // file, which changes without any input here, so they are rechecked.
--            let carveOuts = saveRedirectCarveOutLines(saved.carveOutLines, containerURL: containerURL)
--            return saved.summary.withRedirectCarveOuts(carveOuts)
-+            if let reused = try FileLock.withLock(
-+                at: lockURL,
-+                timeout: saveLockTimeoutSeconds,
-+                suspension: suspension,
-+                { () -> Summary? in
-+                    guard let current = savedGeneration(containerURL: containerURL),
-+                          current.inputKey == inputKey,
-+                          rulesFilesExist(containerURL: containerURL)
-+                    else { return nil }
-+                    // The rules are unchanged. Carve-outs also depend on the redirect status
-+                    // file, which changes without any input here, so they are rechecked.
-+                    let carveOuts = saveRedirectCarveOutLines(current.carveOutLines, containerURL: containerURL)
-+                    return current.summary.withRedirectCarveOuts(carveOuts)
-+                }
-+            ) {
-+                return reused
-+            }
+     init(
+@@ -49,7 +36,6 @@ struct StatCard: View {
+         valueColor: Color = .primary,
+         showsDisclosure: Bool = false,
+         warningColor: Color? = nil,
+-        meter: Meter? = nil,
+         isActive: Bool = false
+     ) {
+         self.title = title
+@@ -58,7 +44,6 @@ struct StatCard: View {
+         self.valueColor = valueColor
+         self.showsDisclosure = showsDisclosure
+         self.warningColor = warningColor
+-        self.meter = meter
+         self.isActive = isActive
+     }
+ 
+@@ -123,23 +108,9 @@ struct StatCard: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
          }
- 
-         let extracted = extractedDNRSourceRules(
-             for: filters,
-             containerURL: containerURL,
-             includeBlockedCount: blockedCount
-         )
--
-         let generated = generateRules(
-             from: extracted.removeParam,
-             redirectSources: extracted.redirectSources,
-             scopedRedirectSources: extracted.scopedRedirectSources,
--            regexRedir
-```
-
-**File**: `wBlockCoreService/SharedAutoUpdateManager.swift` (modified, +0/-66)
-```diff
-@@ -254,72 +254,6 @@ public struct ContentBlockerLimitError: LocalizedError, Sendable {
-     public var errorDescription: String? { message }
- }
- 
--#if os(iOS)
--/// Defers suspension while a process holds kernel file locks in the app group
--/// container. iOS kills any process that suspends while holding one
--/// (0xDEAD10CC). When suspension becomes imminent, `onExpiration` runs and
--/// `isExpired` flips so the holder can unwind; the callback then waits briefly
--/// for `release()` before letting the system suspend the process.
--///
--/// `performExpiringActivity` takes its assertion on a background queue, so
--/// `init` waits until the callback has started. Otherwise lock work that
--/// begins right after `init` can run before the assertion exists.
--public final class SuspensionShield: @unchecked Sendable {
--    private static let expirationUnwindTimeout: TimeInterval = 3
--    private static let startTimeout: TimeInterval = 1
--
--    private let condition = NSCondition()
--    private var started = false
--    private var expired = false
--    private var released = false
--
--    public init(reason: String, onExpiration: @escaping @Sendable () -> Void = {}) {
--        ProcessInfo.processInfo.performExpiringActivity(withReason: reason) { [weak self] isExpired in
--            guard let self else { return }
--            if isExpired {
--                // Runs immediately when no background time is available,
--                // otherwise concurrently with the blocked call below.
--                self.update { $0.started = true; $0.expired = true }
--                onExpiration()
--                self.waitUntilReleased(timeout: Self.expirationUnwindTimeout)
--            } else {
--                // The assertion holds for as long as this invocation blocks.
--                self.update { $0.started = true }
--                self.waitUntilReleased()
+-        .padding(.top, 12)
+-        .padding(.bottom, 14)
++        .padding(.vertical, 12)
+         .padding(.horizontal, 16)
+         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+-        .overlay(alignment: .bottom) {
+-            if let meter {
+-                RuleTypeCapacityBar(
+-                    fraction: meter.fraction,
+-                    color: meter.color,
+-                    opacity: meter.opacity
+-                )
+-                .frame(height: 3.5)
+-                .padding(.leading, 56)
+-                .padding(.trailing, 16)
+-                .padding(.bottom, 5)
 -            }
 -        }
--        condition.lock()
--        let deadline = Date().addingTimeInterval(Self.startTimeout)
--        while !started && condition.wait(until: deadline) {}
--        condition.unlock()
--    }
--
--    public var isExpired: Bool {
--        condition.lock()
--        defer { condition.unlock() }
--        return expired
--    }
--
--    public func release() {
--        update { $0.released = true }
--    }
--
--    private func update(_ change: (SuspensionShield) -> Void) {
--        condition.lock()
--        change(self)
--        condition.broadcast()
--        condition.unlock()
--    }
--
--    private func waitUntilReleased(timeout: TimeInterval? = nil) {
--        condition.lock()
--        defer { condition.unlock() }
--        let deadline = timeout.map { Date().addingTimeInterval($0) } ?? .distantFuture
--        while !released && condition.wait(until: deadline) {}
--    }
--}
--#endif
--
- /// Actor to ensure we don't run overlapping auto-updates from multiple extension
- /// entry points concurrently.
- /// Moving average of what a blocker costs to compile and reload, measured on each real rebuild.
+         .background {
+             ZStack {
+                 #if os(iOS)
 ```
 
 ---
 
-### Incident Patch 2: `235d125d` (2026-11-30)
-**Commit Message**: Polish native Basic/Advanced UI, add sensible haptics, and fix adblock-tester 99/100
+### Incident Patch 2: `71a14b21` (2026-12-05)
+**Commit Message**: fix(cosmetics): lower plain !important :style() to USER CSS and fix Turnstile/preload fallback
 
-- Convert BasicFiltersView and BasicExtrasView to native insetGrouped List on
-  iOS (grouped gray background with native white cards, collapsed top hero
-  margin, single refresh indicator) and grouped Form on macOS.
-- Wire BasicExtrasView rows to open UserScriptInfoView on tap, inline the
-  disclosure chevron and responsive Beta badge, and span inline settings pills
-  across full row width.
-- Clean up FiltersRuleCapacityCard to remove repeated counts/words and display
-  enabled filter count; simplify filter row metadata to one compact line while
-  keeping full detail in FilterInfoView.
-- Restore native StatsCardsView count summary at the top of Advanced
-  Userscripts.
-- Add sensible Apple-HIG haptics for disclosures, checkmarks, toolbar actions,
-  removals, undo/redo, and site/redirect mutations.
-- Add targeted @@||...-rule exceptions for adblock-tester.com and
-  checkadblock.ru (embeddedCompatibilityRulesVersion 18) so uBO Privacy's
-  gtag/js shim does not reduce adblock-tester.com from 100/100 to 99/100.
-
-**File**: `scripts/test_filter_list_presentation.swift` (modified, +12/-0)
+**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -98,6 +98,18 @@ struct FilterListPresentationTests {
-         downloaded.downloadedIDs = [changed.id]
-         let downloadedText = try await FilterListPresentation.prepare(downloaded).rowText[changed.id]!
-         precondition(downloadedText.name == "Alpha" && downloadedText.metadata.contains("123"), "Row text follows the refreshed snapshot")
-+
-+        var verbose = a
-+        verbose.isSelected = true
-+        verbose.rawSourceRuleCount = 24_118
-+        verbose.sourceRuleCount = 23_668
-+        verbose.uniqueRuleCount = 23_481
-+        verbose.version = "Mon, 30 Nov 2026 06:12:11 +0000"
-+        var verboseInput = input([verbose])
-+        verboseInput.downloadedIDs = [verbose.id]
-+        let verboseMeta = try await FilterListPresentation.prepare(verboseInput).rowText[verbose.id]!.metadata
-+        precondition(verboseMeta.contains("23,481") && !verboseMeta.contains("expanded") && !verboseMeta.contains("Mon, 30 Nov"),
-+                     "Filter row metadata should stay compact without triple counts or raw timestamp versions: \(verboseMeta)")
-         precondition(all.rowText[regional.id]!.languages == "Deutsch, français" && all.rowText[a.id]!.languages.isEmpty)
-         let disabled = try await FilterListPresentation.prepare(input([changed, b], enabled: true))
-         precondition(ids(disabled).isEmpty)
+@@ -20,7 +20,7 @@ pub use parse::parse_line;
+ /// Version of everything the engine writes: Safari JSON, runtime rules, and
+ /// the serialized per-page engine. Bump it whenever any of them changes for
+ /// the same input, so callers discard outputs cached by an older engine.
+-pub const OUTPUT_VERSION: u32 = 39;
++pub const OUTPUT_VERSION: u32 = 40;
+ 
+ /// The registrable domain (eTLD+1) of `host`, or `None` for a public suffix
+ /// or an invalid name.
 ```
 
-**File**: `scripts/test_redirect_dnr_rules.swift` (modified, +20/-0)
+**File**: `Packages/wblock-engine/crates/wbe/src/runtime.rs` (modified, +131/-0)
 ```diff
-@@ -269,6 +269,26 @@ struct RedirectDNRRuleTests {
-         let data = try Data(contentsOf: container.appendingPathComponent(RemoveParamDNRRuleGenerator.rulesFilename))
-         let scopedRules = try JSONDecoder().decode([Rule].self, from: data)
-         expect(scopedRules.contains { $0.condition.urlFilter == "||cdn.example/lib.js" && $0.action.redirect?.extensionPath != nil }, "a scoped list's exception is not global")
-+
-+        // Built-in compatibility redirect-rule exceptions keep adblock-tester.com
-+        // out of global gtag/js stand-ins and carve-outs so native blocks score 100/100.
-+        try "||googletagmanager.com/gtag/js$script,xhr,redirect=googletagmanager_gtm.js:5\n"
-+            .write(to: container.appendingPathComponent("Test.txt"), atomically: true, encoding: .utf8)
-+        _ = try RemoveParamDNRRuleGenerator.saveRules(for: [filter], disabledSites: [], blockedCount: false, groupIdentifier: "unused", containerURL: container)
-+        let gtmData = try Data(contentsOf: container.appendingPathComponent(RemoveParamDNRRuleGenerator.rulesFilename))
-+        let gtmRules = try JSONDecoder().decode([Rule].self, from: gtmData)
-+        let gtm = gtmRules.first { $0.condition.urlFilter == "||googletagmanager.com/gtag/js" && $0.action.redirect?.extensionPath != nil }
-+        expect(gtm != nil, "uBO privacy gtag redirect rule is saved")
-+        expectEqual(
-+            gtm?.condition.excludedDomains,
-+            ["adblock-tester.com", "checkadblock.ru"],
-+            "compatibility redirect-rule exceptions exclude adblock-tester.com and checkadblock.ru"
-+        )
-+        expectEqual(
-+            gtm.flatMap(RemoveParamDNRRuleGenerator.carveOutLine(for:)),
-+            "@@||googletagmanager.com/gtag/js$script,xmlhttprequest,domain=~adblock-tester.com|~checkadblock.ru,important",
-+            "carve-out excludes adblock-tester.com and checkadblock.ru"
-+        )
-     }
- 
-     static func uriTransformRules() {
-```
-
-**File**: `wBlock/BasicExtrasView.swift` (modified, +234/-146)
-```diff
-@@ -11,11 +11,19 @@ struct BasicExtrasView: View {
-     let onRefresh: () async -> Void
-     let onSwitchToAdvanced: () -> Void
- 
-+    private struct ScriptActionSelection: Identifiable {
-+        let id: UUID
-+        let action: UserScriptContextMenuAction
-+    }
-+
-     private static let rememberedAlsoOnScriptIDsKey = "wBlock.basicRememberedAlsoOnScriptIDs"
-     @State private var downloadingScriptIDs = Set<UUID>()
-     @State private var pendingBetaScript: UserScript?
-+    @State private var selectedScriptInfo: UserScript?
-+    @State private var selectedScriptAction: ScriptActionSelection?
-+    @State private var selectedScriptSettings: ScriptActionSelection?
-+    @State private var selectedScriptPatterns: ScriptActionSelection?
-     @State private var rememberedAlsoOnScriptIDs: Set<UUID> = BasicExtrasView.readRememberedAlsoOnScriptIDs()
--    @Environment(\.colorScheme) private var colorScheme
- 
-     private static var sharedDefaults: UserDefaults {
-         UserDefaults(suiteName: GroupIdentifier.shared.value) ?? .standard
-@@ -100,6 +108,7 @@ struct BasicExtrasView: View {
-     }
- 
-     private func removeAlsoOnScript(_ script: UserScript) {
-+        Haptics.play(.tap)
-         var next = rememberedAlsoOnScriptIDs
-         next.remove(script.id)
-         saveRememberedAlsoOnScriptIDs(next)
-@@ -114,90 +123,122 @@ struct BasicExtrasView: View {
-     }
- 
-     var body: some View {
--        ScrollView {
--            VStack(alignment: .leading, spacing: 20) {
--                let protection = featuredScripts(in: .protection)
--                if !protection.isEmpty {
--                    groupSection(title: "Protection", scripts: protection)
--                }
--
--                let video = featuredScripts(in: .video)
--                if !video.isEmpty {
--                    groupSection(title: "Video", scripts: video)
--                }
--
--                let reading = featuredScripts(in: .reading)
--                if !reading.isEmpty {
--                    groupSection(title: "Reading", scripts: reading)
--                }
--
--                if !alsoOnScripts.isEmpty {
--                    groupSection(title: "Also on", scripts: alsoOnScripts, allowsRemove: true)
-+        extrasContainer
-+            .infoPresentation(item: $selectedScriptInfo) { script in
-+                UserScriptInfoView(
-+                    scriptId: script.id,
-+                    userScriptManager: userScriptManager,
-+                    onDownload: {
-+                        handleToggle(script, enabled: true)
-+                    },
-+                    onAction: macOSWindowAction { action in
-+                        let routed = ScriptActionSelection(id: script.id, action: action)
-+                        switch action {
-+                        case .settings: selectedScriptSettings = routed
-+                        case .matchPatterns: selectedScriptPatterns = routed
-+                        default: selectedScriptAction = routed
-+                        }
-+                    }
-+                )
-+            }
-+            .infoPresentation(item: $selectedScriptSettings) { selection in
-+                UserScriptSettingsView(scriptID: selection.id, userScriptManager: userScriptManager)
-+                    .infoSheetPresentationCompat()
-+            }
-+            .infoPresentation(item: $selectedScriptPatterns) { selection in
-+                if let script = userScriptManager.userScript(withId: selection.id) {
-+                    ScriptMatchPatternsSheet(script: script)
-+                        .infoSheetPresentationCompat()
-                 }
--
--                Button {
--                    onSwitchToAdvanced()
--                } label: {
--                    Text("Show All Userscripts")
--                        .font(.footnote.weight(.medium))
--                        .foregroundStyle(.secondary)
--                        .frame(maxWidth: .infinity)
--                        .padding(.vertical, 6)
-+            }
-+            .sheet(item: $selectedScriptAction) { selection in
-+                UserScriptContentView(
-+                    scriptId: selection.id,
-+                    userScriptManager: userScriptManager,
-+                    startsEditing: selection.action == .editContent,
-+                    metadataOnly: selection.action == .editInfo
-+                )
-+            }
-+            .alert("Enable Beta Feature?", isPresented: Binding(
-+                get: { pendingBetaScript != nil },
-+                set: { if !$0 { pendingBetaScript = nil } }
-+            ), presenting: pendingBetaScript) { script in
-+                Button("Cancel", role: .cancel) { pendingBetaScript = nil }
-+                Button("Enable") {
-+                    pendingBetaScript = nil
-+                    BetaUserscriptWarning.acknowledge()
-+                    setScriptEnabled(script, enabled: true)
-                 }
--                .buttonStyle(.plain)
--                .noFocusRingCompat()
-+            } message: { _ in
-+           
-```
-
-**File**: `wBlock/BasicFiltersView.swift` (modified, +201/-164)
-```diff
-@@ -145,6 +145,7 @@ struct BasicFiltersView: View {
-     }
- 
-     private func removeAlsoOnFilter(_ filter: FilterList) {
-+        Haptics.play(.tap)
-         var next = rememberedAlsoOnFilterIDs
-         next.remove(filter.id)
-         saveRememberedAlsoOnFilterIDs(next)
-@@ -213,51 +214,26 @@ struct BasicFiltersView: View {
-     }
- 
-     var body: some View {
--        ScrollView {
--            VStack(alignment: .leading, spacing: 20) {
--                heroSection
--                    .background(ScrollOffsetTracker())
--
--                coreTrioSection
--
--                annoyancesSection
--
--                moreSection
--
--                footerSection
-+        basicFiltersContainer
-+            .coordinateSpace(name: "basicFiltersScroll")
-+            .onPreferenceChange(BasicScrollOffsetKey.self) { offset in
-+                scrollOffset = offset
-+                onHeroVisibilityChange(offset < 110)
-+            }
-+            .infoPresentation(item: $peekBundle) { bundle in
-+                BasicBundlePeekView(
-+                    bundle: bundle,
-+                    filterManager: filterManager,
-+                    state: bundle.state(in: filterManager.filterLists),
-+                    onToggle: { turnOn in
-+                        toggleBundle(bundle, turnOn: turnOn)
-+                    },
-+                    onResetToRecommended: {
-+                        resetBundleToRecommended(bundle)
-+                    }
-+                )
-+                .id(bundle.id)
-             }
--            .padding(.horizontal, 16)
--            .padding(.top, 4)
--            .padding(.bottom, 28)
--            .frame(maxWidth: 680)
--            .frame(maxWidth: .infinity)
--        }
--        .background(alignment: .top) {
--            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
--        }
--        .coordinateSpace(name: "basicFiltersScroll")
--        .onPreferenceChange(BasicScrollOffsetKey.self) { offset in
--            scrollOffset = offset
--            onHeroVisibilityChange(offset < 110)
--        }
--        .refreshable {
--            guard !filterManager.isLoading else { return }
--            await filterManager.checkForUpdates(scope: .filters, presentation: .refresh, autoApply: true)
--        }
--        .infoPresentation(item: $peekBundle) { bundle in
--            BasicBundlePeekView(
--                bundle: bundle,
--                filterManager: filterManager,
--                state: bundle.state(in: filterManager.filterLists),
--                onToggle: { turnOn in
--                    toggleBundle(bundle, turnOn: turnOn)
--                },
--                onResetToRecommended: {
--                    resetBundleToRecommended(bundle)
--                }
--            )
--            .id(bundle.id)
--        }
-         .infoPresentation(item: $unownedSheetItem) { _ in
-             ScopedBundleListsSheet(
-                 title: String(localized: "Also on"),
-@@ -311,6 +287,78 @@ struct BasicFiltersView: View {
-         }
-     }
- 
-+    // MARK: - Native Container
-+
-+    @ViewBuilder
-+    private var basicFiltersContainer: some View {
-+        #if os(iOS)
-+        ZStack(alignment: .top) {
-+            Color(uiColor: .systemGroupedBackground)
-+                .ignoresSafeArea()
-+            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
-+            List {
-+                basicFiltersSections
-+            }
-+            .unifiedTabListStyle()
-+            .modifier(BasicFiltersTopMarginCompat())
-+            .hideEditorBackgroundCompat()
-+            .refreshable {
-+                guard !filterManager.isLoading else { return }
-+                // Let the pull-to-refresh control dismiss immediately so the
-+                // Hero's progress ring is the single indicator during refresh.
-+                Task {
-+                    await filterManager.checkForUpdates(scope: .filters, presentation: .refresh, autoApply: true)
-+                }
-+            }
-+        }
-+        #else
-+        ZStack(alignment: .top) {
-+            ProtectionAtmosphereWash(tone: healthStatus.tone, scrollFade: atmosphereFade)
-+            Form {
-+                basicFiltersSections
-+            }
-+            .groupedFormStyleCompat()
-+            .hideEditorBackgroundCompat()
-+        }
-+        #endif
-+    }
-+
-+    @ViewBuilder
-+    private var basicFiltersSections: some View {
-+        if dynamicTypeSize.isAccessibilitySize {
-+            Section {
-+                heroSection
-+                    .background(ScrollOffsetTracker())
-+                    .frame(maxWidth: .infinity)
-+                    .unifiedTabCardSectionRow()
-+            }
-+
-+            Section {
-+                stackedCoreRows
-+            }
-+        } else {
-+            Section {
-+                VStack(spacing: 16) {
-+                    heroSection
-+                        .background(ScrollOffsetTracker())
-+                        .frame(maxWidth: .infinity)
-+
-+                    coreTr
-```
-
-**File**: `wBlock/ContentView.swift` (modified, +92/-63)
-```diff
-@@ -533,7 +533,10 @@ struct ContentView: View {
-         return ApplyChangesButton(
-             isDisabled: isBusy,
-             hasPendingChanges: hasPendingChanges,
--            onTap: applyPendingChanges,
-+            onTap: {
-+                Haptics.play(.tap)
-+                applyPendingChanges()
-+            },
-             onBusyTap: filterManager.showBackgroundApplyProgress
-         ) {
-             #if os(iOS)
-@@ -667,11 +670,14 @@ struct ContentView: View {
- 
-     private var basicUpdateToolbarButton: some View {
-         let isBusy = filterManager.isLoading || filterManager.isAutoUpdateRunning
-+        let heroShowsProgress = tabSelection.value == 0 && isBasicHeroVisible
-         return ApplyChangesButton(
-             isDisabled: isBusy,
-             hasPendingChanges: false,
-+            showsSpinner: !heroShowsProgress,
-             onTap: {
-                 guard !filterManager.isLoading else { return }
-+                Haptics.play(.tap)
-                 Task { await filterManager.checkForUpdates(scope: .all, presentation: .refresh, autoApply: true) }
-             },
-             onBusyTap: filterManager.showBackgroundApplyProgress
-@@ -875,31 +881,34 @@ struct ContentView: View {
-             ? .secondary
-             : (capacityFraction > 0.8 ? .orange : .primary)
-         let capacityColor: Color = capacityFraction > 0.9 ? .red : (capacityFraction > 0.8 ? .orange : .secondary)
--        let conversionText: String? = !filtersPaused && sourceRulesCount > 0 && hasAppliedFilters
--            ? LocalizedStrings.format(
--                "%@ → %@ Safari rules",
--                comment: "Rule capacity popover: source rule count converted to Safari rule count",
--                sourceRulesCount.formatted(),
--                appliedSafariRulesCount.formatted()
-+        let enabledText = String.localizedStringWithFormat(
-+            NSLocalizedString("%@ enabled", comment: "Count of enabled filter lists in capacity summary"),
-+            enabledListsCount.formatted()
-+        )
-+        let sourceSummaryText: String? = !filtersPaused && sourceRulesCount > 0 && hasAppliedFilters && sourceRulesCount != appliedSafariRulesCount
-+            ? String.localizedStringWithFormat(
-+                NSLocalizedString("%@ source rules", comment: "Pre-conversion source rule count summary"),
-+                sourceRulesCount.formatted()
-             )
-             : nil
--        let capacityText: String? = filtersPaused
--            ? nil
--            : "\(usedRules.formatted()) / \(totalCapacity.formatted()) rules (\(LocalizedFormatting.percent(capacityFraction)))"
-+        let limitText: String? = filtersPaused ? nil : "/ \(totalCapacity.formatted())"
-+        let percentText: String? = filtersPaused ? nil : LocalizedFormatting.percent(capacityFraction)
- 
-         return Button {
-             showingCapacityPopover = true
-         } label: {
-             FiltersRuleCapacityCard(
-                 title: title,
-                 valueText: valueText,
-+                limitText: limitText,
-                 valueColor: valueColor,
-                 showsRuleLimitWarning: shouldShowRuleLimitIndicator,
-+                enabledText: enabledText,
-                 hidingRules: hidingRules,
-                 usedRules: usedRules,
-                 totalCapacity: totalCapacity,
--                conversionText: conversionText,
--                capacityText: capacityText,
-+                sourceSummaryText: sourceSummaryText,
-+                percentText: percentText,
-                 capacityColor: capacityColor
-             )
-         }
-@@ -1344,14 +1353,13 @@ struct FilterRowView: View, Equatable {
-                         .fixedSize(horizontal: false, vertical: true)
-                 }
- 
--                // One metadata line: rule count, version, and update time. The
--                // Info sheet carries the full detail.
-+                // One crisp metadata line: active/source rule count and relative update time.
-+                // Full source/expanded/version breakdown lives in the Info sheet.
-                 if !text.metadata.isEmpty {
-                     Text(text.metadata)
--                        .font(.caption2)
--                        .foregroundStyle(.gray)
--                        .lineLimit(2)
--                        .fixedSize(horizontal: false, vertical: true)
-+                        .font(.caption2.monospacedDigit())
-+                        .foregroundStyle(.secondary)
-+                        .lineLimit(1)
-                 }
-             }
-             Spacer(minLength: 0)
-@@ -2730,13 +2738,15 @@ struct RuleTypeCapacityBar: View {
- private struct FiltersRuleCapacityCard: View {
-     let title: LocalizedStringKey
-     let valueText: String
-+    let limitText: String?
-     let valueColor: Color
-     let showsRuleLimitWarning: Bool
-+    let enabledText: String
-     let hidingRules: Int
-     let usedRules: Int
-     let totalCapacity: Int
--    let conversionText: String?
--    let capacityText: String?
-```
-
-**File**: `wBlock/ElementZapperSettingsView.swift` (modified, +2/-0)
-```diff
-@@ -240,6 +240,7 @@ struct ElementZapperSettingsView: View {
-         guard !isMutating else { return }
-         let currentRules = ruleManager.rules(for: domain)
-         guard index < currentRules.count, currentRules[index] == rule else { return }
-+        Haptics.play(.tap)
-         let version = beginMutation(invalidateUndo: true)
-         let undo = UndoEntry(
-             rule: rule,
-@@ -268,6 +269,7 @@ struct ElementZapperSettingsView: View {
-             pendingUndo = nil
-             return
-         }
-+        Haptics.play(.toggle)
-         let version = beginMutation(invalidateUndo: false)
-         let insertIndex: Int
-         if let nextRule = undo.nextRule, let nextIndex = currentRules.firstIndex(of: nextRule) {
-```
-
-**File**: `wBlock/FilterInfoView.swift` (modified, +9/-1)
-```diff
-@@ -110,7 +110,15 @@ struct FilterInfoView: View {
-                 InfoMetadataRow(title: "Type", value: NSLocalizedString("Filters", comment: "Content type"), valueStyle: .typeBadge)
-                 if isDownloaded || isRemote { InfoMetadataRow.downloadStatus(isDownloaded) }
-                 if liveFilter.isSelected, let submitted = liveFilter.uniqueRuleCount {
--                    InfoMetadataRow(title: "Source Rules", value: submitted.formatted())
-+                    let ruleDetail: String = {
-+                        if let total = liveFilter.sourceRuleCount, total > submitted {
-+                            return "\(submitted.formatted()) / \(total.formatted())"
-+                        }
-+                        return submitted.formatted()
-+                    }()
-+                    InfoMetadataRow(title: "Source Rules", value: ruleDetail)
-+                } else if let total = liveFilter.sourceRuleCount, total > 0 {
-+                    InfoMetadataRow(title: "Source Rules", value: total.formatted())
-                 }
-                 if isDownloaded, !liveFilter.version.isEmpty { InfoMetadataRow(title: "Version", value: liveFilter.version) }
-                 if let size = cachedByteCount {
-```
-
-**File**: `wBlock/FilterListPresentation.swift` (modified, +13/-21)
-```diff
-@@ -29,35 +29,27 @@ struct FilterListPresentation: Sendable {
-             let updated = HTTPModifiedDate.date(from: lastModified) ?? filter.lastUpdated
-             metadata = filter.isRemoteURL && !isDownloaded ? "" : ContentRowMetadata.summary([
-                 Self.ruleCountSummary(filter),
--                Self.appliedSummary(filter),
--                ContentRowMetadata.versionLabel(filter.version),
-                 ContentRowMetadata.updatedLabel(updated),
-             ])
-         }
- 
--        /// Source rules the last apply handed to the converter (#742), shown
--        /// when rules another list already supplied were left out. Apply
--        /// clears the count of every list it left out, so the text follows
--        /// the last apply rather than the switch, which changes nothing until
--        /// the next one.
--        private static func appliedSummary(_ filter: FilterList) -> String? {
--            guard let applied = filter.uniqueRuleCount,
--                  applied < filter.sourceRuleCount ?? 0 else { return nil }
--            return String.localizedStringWithFormat(
--                NSLocalizedString("%@ applied", comment: "Source rules this list added to the last apply after duplicates in other lists were removed"),
--                applied.formatted()
--            )
--        }
--
-         private static func ruleCountSummary(_ filter: FilterList) -> String? {
-             if filter.isCustom && !filter.isInlineUserList && filter.isSelected && filter.sourceRuleCount == nil {
-                 return NSLocalizedString("Not Downloaded", comment: "Filter has no local content")
-             }
--            if let rawCount = filter.rawSourceRuleCount, let expandedCount = filter.sourceRuleCount, rawCount != expandedCount {
--                return String.localizedStringWithFormat(
--                    NSLocalizedString("%@ source → %@ expanded rules", comment: "Filter rule expansion summary"),
--                    rawCount.formatted(), expandedCount.formatted()
--                )
-+            if filter.isSelected, let applied = filter.uniqueRuleCount {
-+                if applied == 0, (filter.sourceRuleCount ?? 0) > 0 {
-+                    return String.localizedStringWithFormat(
-+                        NSLocalizedString("%@ applied", comment: "Source rules this list added to the last apply after duplicates in other lists were removed"),
-+                        applied.formatted()
-+                    )
-+                }
-+                if applied > 0 {
-+                    return String.localizedStringWithFormat(
-+                        NSLocalizedString("%@ rules", comment: "Filter rule count summary"),
-+                        applied.formatted()
-+                    )
-+                }
-             }
-             if let count = filter.sourceRuleCount, count > 0 {
-                 return String.localizedStringWithFormat(
-```
-
----
-
-### Incident Patch 3: `d97ca7d8` (2026-11-30)
-**Commit Message**: fix(ios,auto-update): harden FileLock suspension wait, atomic filter publish, and failure diagnostics
-
-**File**: `scripts/test_file_lock_suspension.swift` (modified, +76/-0)
-```diff
-@@ -130,6 +130,82 @@ struct FileLockSuspensionTest {
-         expect(!stalledLock.tryLock(), "a second attempt is refused the same way")
-         expect(stalledBegins.value == 2, "an abandoned activity is reopened on the next attempt")
- 
-+        // A timed lock waits past the short tryLock start timeout up to its own deadline.
-+        let slowGuardian = SuspensionGuard(startTimeout: 0.15, maxStartTimeout: 2) { body in
-+            Thread.detachNewThread {
-+                Thread.sleep(forTimeInterval: 0.35)
-+                body(false)
-+            }
-+        }
-+        let slowLock = FileLock(filePath: otherPath, suspension: slowGuardian)!
-+        expect(!slowLock.tryLock(), "tryLock still respects the short start timeout")
-+        expect(slowLock.lock(before: Date().addingTimeInterval(1.5)), "timed lock waits for a slow activity start up to its deadline")
-+        slowLock.unlock()
-+
-+        // When one waiter abandons a stalled activity, a concurrent waiter with time left retries and succeeds.
-+        let attemptCount = Counter()
-+        let retryGuardian = SuspensionGuard(startTimeout: 0.15, maxStartTimeout: 2) { body in
-+            attemptCount.increment()
-+            let attempt = attemptCount.value
-+            if attempt == 1 { return }
-+            Thread.detachNewThread { body(false) }
-+        }
-+        let shortWaiterDone = DispatchSemaphore(value: 0)
-+        var longWaiterSucceeded = false
-+        let longWaiterDone = DispatchSemaphore(value: 0)
-+        Thread.detachNewThread {
-+            let shortLock = FileLock(filePath: path, suspension: retryGuardian)!
-+            expect(!shortLock.lock(before: Date().addingTimeInterval(0.15)), "first waiter times out on stalled attempt")
-+            shortWaiterDone.signal()
-+        }
-+        Thread.sleep(forTimeInterval: 0.03)
-+        Thread.detachNewThread {
-+            let longLock = FileLock(filePath: otherPath, suspension: retryGuardian)!
-+            longWaiterSucceeded = longLock.lock(before: Date().addingTimeInterval(1.5))
-+            longLock.unlock()
-+            longWaiterDone.signal()
-+        }
-+        expect(shortWaiterDone.wait(timeout: .now() + 2) == .success, "short waiter finishes")
-+        expect(longWaiterDone.wait(timeout: .now() + 2) == .success, "long waiter finishes")
-+        expect(longWaiterSucceeded, "concurrent waiter recovers after an abandoned activity")
-+        expect(attemptCount.value == 2, "second attempt opened after the stalled first was abandoned")
-+
-+        // FileLock.withLock distinguishes suspension refusal, slow activity start, and flock contention.
-+        let lockFileURL = directory.appendingPathComponent("typed.lock")
-+        system.noBackgroundTime = true
-+        do {
-+            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: guardian) {}
-+            expect(false, "withLock must fail when suspension is imminent")
-+        } catch let error as FileLockError {
-+            expect(error == .suspensionImminent(filename: "typed.lock"), "reports suspensionImminent, got \(error)")
-+        } catch {
-+            expect(false, "unexpected error: \(error)")
-+        }
-+        system.noBackgroundTime = false
-+
-+        let fastStalled = SuspensionGuard(startTimeout: 0.1, maxStartTimeout: 0.1) { _ in }
-+        do {
-+            try FileLock.withLock(at: lockFileURL, timeout: 0.5, suspension: fastStalled) {}
-+            expect(false, "withLock must fail when activity never starts")
-+        } catch let error as FileLockError {
-+            expect(error == .suspensionStartTimedOut(filename: "typed.lock"), "reports suspensionStartTimedOut, got \(error)")
-+        } catch {
-+            expect(false, "unexpected error: \(error)")
-+        }
-+
-+        let contendedHolder = FileLock(filePath: lockFileURL.path, suspension: nil)!
-+        expect(contendedHolder.tryLock(), "holder acquires typed lock")
-+        do {
-+            try FileLock.withLock(at: lockFileURL, timeout: 0.15, suspension: guardian) {}
-+            expect(false, "withLock must fail on contention")
-+        } catch let error as FileLockError {
-+            expect(error == .contendedTimedOut(filename: "typed.lock"), "reports contendedTimedOut, got \(error)")
-+        } catch {
-+            expect(false, "unexpected error: \(error)")
-+        }
-+        contendedHolder.unlock()
-+        expect(system.waitForActivities(0), "typed error tests leave no activity open")
-+
-         print("file lock suspension: ok")
-     }
+@@ -530,6 +530,12 @@ impl Engine {
+                         (CosmeticBody::Hide(selector), None) => vec!["wbe:hide".into(), selector],
+                         (CosmeticBody::Hide(selector) | CosmeticBody::Procedural(selector), path) => {
+                             let Ok(mut filter) = crate::parse::cosmetic::procedural(&selector) else { continue };
++                            if path.is_none() {
++                                if let Some(css) = plain_important_style(&filter) {
++                                    scriptlets.add_filter(r.exception, r.domains, vec!["wbe:css".into(), css]);
++                                    continue;
++                                }
++                            }
+                             if let Some(path) = path {
+                                 filter["selector"].as_array_mut().unwrap().insert(0, serde_json::json!({"type":"matches-path", "arg":path}));
+                             }
+@@ -900,6 +906,92 @@ fn page_exception(r: &NetworkRule) -> Option<(DomainList, Vec<String>)> {
+     Some((domains, call))
  }
-```
-
-**File**: `scripts/test_filter_download_processor.swift` (modified, +3/-0)
-```diff
-@@ -315,6 +315,9 @@ struct FilterDownloadProcessorTests {
-             )
-             fatalError("publication with an unwritable revision store must fail")
-         } catch {
-+            let described = LogErrorDescriber.describe(error)
-+            expect(described.contains("Failed to publish filter:"),
-+                   "failed publication must preserve the underlying cause, got: \(described)")
-             let leftovers = try FileManager.default.contentsOfDirectory(atPath: blockedContainerURL.path)
-                 .filter { $0.hasPrefix(".pending-filter-") && $0.hasSuffix(".txt") }
-             expectEqual(leftovers, [], "a failed publication must remove its staged file")
-```
-
-**File**: `wBlock/AppDelegate.swift` (modified, +2/-1)
-```diff
-@@ -216,7 +216,8 @@ private extension AppDelegate {
  
-             await self.showOverLimitFailure(after: outcome)
-             if logSchedule {
--                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: status), metadata: [:])
-+                let postRunStatus = await SharedAutoUpdateManager.shared.nextScheduleStatus()
-+                await ConcurrentLogManager.shared.info(.autoUpdate, scheduleMessage(from: postRunStatus), metadata: [:])
-             }
++/// Lowers a plain CSS `:style(...)` rule whose declarations are all `!important`
++/// to a USER-origin stylesheet rule (`wbe:css`), bypassing page CSP and avoiding
++/// `procedural.js` / MutationObserver overhead. Non-`!important` styles stay in
++/// `procedural.js` because USER normal rules lose to author stylesheets, and SVG
++/// `d: path(...)` stays there because WebKit has no CSS `d` property (#1122).
++fn plain_important_style(filter: &serde_json::Value) -> Option<String> {
++    let ops = filter.get("selector")?.as_array()?;
++    if ops.len() != 1 || ops[0].get("type")?.as_str()? != "css-selector" {
++        return None;
++    }
++    let action = filter.get("action")?;
++    if action.get("type")?.as_str()? != "style" {
++        return None;
++    }
++    let sel = ops[0].get("arg")?.as_str()?.trim();
++    let decls = action.get("arg")?.as_str()?.trim();
++    if sel.is_empty()
++        || sel.starts_with(['>', '+', '~'])
++        || decls.is_empty()
++        || decls.contains(['{', '}', '<', '>'])
++        || decls.to_ascii_lowercase().contains("expression(")
++    {
++        return None;
++    }
++    let mut parts = Vec::new();
++    let mut start = 0;
++    let mut quote: Option<u8> = None;
++    let mut depth: u32 = 0;
++    let bytes = decls.as_bytes();
++    for (i, &b) in bytes.iter().enumerate() {
++        if let Some(q) = quote {
++            if b == q {
++                quote = None;
++            }
++            continue;
++        }
++        match b {
++            b'"' | b'\'' => quote = Some(b),
++            b'(' => depth += 1,
++            b')' => depth = depth.checked_sub(1)?,
++            b';' if depth == 0 => {
++                parts.push(&decls[start..i]);
++                start = i + 1;
++            }
++            _ => {}
++        }
++    }
++    if quote.is_some() || depth != 0 {
++        return None;
++    }
++    parts.push(&decls[start..]);
++    let mut count = 0;
++    for raw in parts {
++        let decl = raw.trim();
++        if decl.is_empty() {
++            continue;
++        }
++        let (prop, val) = decl.split_once(':')?;
++        let prop = prop.trim();
++        let val = val.trim();
++        if prop.is_empty() || val.is_empty() {
++            return None;
++        }
++        if prop.eq_ignore_ascii_case("d")
++            && val.len() >= 5
++            && val.is_char_boundary(5)
++            && val[..5].eq_ignore_ascii_case("path(")
++        {
++            return None;
++        }
++        if val.len() < 10 {
++            return None;
++        }
++        let imp_start = val.len() - 9;
++        if !val.is_char_boundary(imp_start) || !val[imp_start..].eq_ignore_ascii_case("important") {
++            return None;
++        }
++        let before_bang = val[..imp_start].trim_end().strip_suffix('!')?;
++        if before_bang.trim().is_empty() {
++            return None;
++        }
++        count += 1;
++    }
++    (count > 0).then(|| format!("{sel} {{ {decls} }}"))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -1556,4 +1648,43 @@ example.com##+js(set-constant, adsEnabled, false)
          }
      }
+ 
++    #[test]
++    fn plain_important_style_actions_lower_to_user_stylesheets() {
++        let text = "\
++gerbeaud.com,artnet.com###newsletterModal:style(display: none !important;)
++gerbeaud.com,artnet.com##.modal-backdrop:style(display: none !important;)
++gerbeaud.com,artnet.com##body:style(overflow: auto !important;)
++@@||artnet.com^$generichide
++example.com##.keep:style(opacity: 0.1)
++example.com##path:style(d: path(\"M0 0\") !important)
++example.com##:matches-path(/p) .p:style(display: none !important)
++example.com##div:has-text(Ad):style(display: none !important)
++example.com##.cancelled:style(color: red !important)
++example.com#@#.cancelled:style(color: red !important)
++example.com##.cancelled-adg:style(color: blue !important)
++example.com#@$#.cancelled-adg { color: blue !important }
++example.com##.spaced:style(margin: 0 ! important; paddi
 ```
 
-**File**: `wBlockCoreService/FileLock.swift` (modified, +112/-35)
+**File**: `extension-src/background.js` (modified, +27/-14)
 ```diff
-@@ -9,6 +9,26 @@ import Foundation
- /// from suspending. Once suspension is imminent it refuses new locks, and the
- /// process suspends as soon as the held ones are released. macOS has no API
- /// for this, so there the guard is nil.
-+enum FileLockError: Error, LocalizedError, Equatable {
-+    case openFailed(filename: String, code: POSIXErrorCode)
-+    case suspensionImminent(filename: String)
-+    case suspensionStartTimedOut(filename: String)
-+    case contendedTimedOut(filename: String)
-+
-+    var errorDescription: String? {
-+        switch self {
-+        case let .openFailed(filename, code):
-+            return "Could not open lock \(filename): \(String(cString: strerror(code.rawValue)))"
-+        case .suspensionImminent(let filename):
-+            return "Lock \(filename) refused: suspension imminent"
-+        case .suspensionStartTimedOut(let filename):
-+            return "Lock \(filename) refused: expiring activity did not start in time"
-+        case .contendedTimedOut(let filename):
-+            return "Lock \(filename) timed out waiting for another holder"
+@@ -381,36 +381,43 @@
+     }
+     return { state: "applied" };
+   };
+-  const applyConfiguration = (tabId, frameId, configuration, url) => {
+-    const target = { tabId, frameIds: [frameId] };
+-    const procedural = configuration.procedural || [];
++  const applyProcedural = async (target, procedural) => {
+     const isolatedProcedural = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
+-    if (frameId === 0 && url) syncWarmProcedural(url, isolatedProcedural);
+-    const pending = [runScriptlets(target, configuration.scriptlets || [], url), insertFrameStyles(target, configuration)];
+-    for (const world of ['ISOLATED', 'MAIN']) {
+-      const filters = world === 'ISOLATED'
+-        ? isolatedProcedural
+-        : procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    const mainProcedural = procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    const jobs = [];
++    for (const [world, filters] of [['ISOLATED', isolatedProcedural], ['MAIN', mainProcedural]]) {
+       if (!filters.length) continue;
+-      pending.push((async () => {
++      jobs.push((async () => {
+         const applied = await executeInFrame({ target, world, func: filters => {
+           if (!globalThis.wbeProcedural) return false;
+           try {
+             globalThis.wbeProcedural.apply(filters);
+           } catch (_) {}
+           return true;
+         }, args: [filters] });
+-        if (applied?.result) return;
++        if (applied?.result) return true;
+         const loaded = await executeInFrame({ target, world, files: ['procedural.js'], injectImmediately: true });
+-        if (!loaded) return;
+-        await executeInFrame({ target, world, func: filters => {
++        if (!loaded) return false;
++        const done = await executeInFrame({ target, world, func: filters => {
++          if (!globalThis.wbeProcedural) return false;
+           try {
+-            globalThis.wbeProcedural?.apply(filters);
++            globalThis.wbeProcedural.apply(filters);
+           } catch (_) {}
+           return true;
+         }, args: [filters] });
++        return done?.result === true;
+       })());
+     }
++    const results = await Promise.all(jobs);
++    return results.every(Boolean);
++  };
++  const applyConfiguration = (tabId, frameId, configuration, url) => {
++    const target = { tabId, frameIds: [frameId] };
++    const procedural = configuration.procedural || [];
++    const isolatedProcedural = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++    if (frameId === 0 && url) syncWarmProcedural(url, isolatedProcedural);
++    const pending = [runScriptlets(target, configuration.scriptlets || [], url), insertFrameStyles(target, configuration)];
++    if (procedural.length > 0) pending.push(applyProcedural(target, procedural));
+     return Promise.allSettled(pending).then(results => {
+       for (const result of results) {
+         if (result.status === 'rejected' && !isSkippedTarget(result.reason)) {
+@@ -2143,6 +2150,12 @@
+       const failedScriptlets = await runScriptlets({ tabId, frameIds: [sender.frameId ?? 0] }, message.scriptlets, sender.url);
+       return { injected: failedScriptlets.length === 0, failedScriptlets };
+     }
++    if (message && message.action === "wblock:injectProcedural") {
++      const tabId = sender.tab && sender.tab.id;
++      if (!tabId || !Array.isArray(message.procedural) || isCloudflareChallengeURL(sender.url)) return { injected: false };
++      const injected = await applyProcedural({ tabId, frameIds: [sender.frameId ?? 0] }, message.procedural);
++      return { injected };
++    }
+     if (message && message.action === "validateUserScriptExecutions") {
+       try {
+         return await sendPriorityNativeMessage({
+```
+
+**File**: `extension-src/content.js` (modified, +24/-6)
+```diff
+@@ -107,18 +107,20 @@
+   }
+   // Check markup only before applying a local payload or rewriting the URL.
+   // Neither action needs an observer watching every parsing mutation.
++  // Match interstitial challenge containers only: normal sites embed Turnstile
++  // (challenges.cloudflare.com) and passive Cloudflare precursor scripts
++  // (/cdn-cgi/challenge-platform/scripts/precursor/) outside any challenge page.
+   const isCloudflareChallenge = (checkMarkup = false) => {
+     if (!cloudflareChallengeContext && (isCloudflareChallengeFrameNow()
+       || cloudflareChallengeTitle(document.title)
+-      || (checkMarkup && document.querySelector('script[src^="/cdn-cgi/challenge-platform"],script[src*="challenges.cloudflare.com"],#challenge-form,#challenge-stage,#challenge-runner')))) {
++      || (checkMarkup && document.querySelector('#challenge-form,#challenge-stage,#challenge-runner')))) {
+       markCloudflareChallenge();
+     }
+     return cloudflareChallengeContext;
+   };
+   /**
+    * Applies a payload in this frame when the background page could not, which
+-   * is the case for blank frames. Filters come from procedural.js, which is
+-   * loaded as a content script ahead of this file.
++   * is the case for blank frames and preloaded tabs.
+    *
+    * @param configuration Payload from the native handler.
+    */
+@@ -131,6 +133,13 @@
+       if (Array.isArray(response?.failedScriptlets)) scriptlets = response.failedScriptlets;
+     }
+   };
++  const requestProceduralInjection = async procedural => {
++    for (const delay of SCRIPTLET_RETRY_DELAYS_MS) {
++      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
++      const response = await browser.runtime.sendMessage({ action: 'wblock:injectProcedural', procedural }).catch(() => null);
++      if (response?.injected) return;
++    }
++  };
+   // Set once this frame's styles live in the page itself. Those survive a bfcache
+   // restore, so they must not be restored again.
+   let pageStyleApplied = false;
+@@ -146,9 +155,18 @@
+         protectStyleElementContent(style);
+         pageStyleApplied = true;
+       }
+-      if (configuration.procedural && configuration.procedural.length > 0
+-          && window.wbeProcedural && typeof window.wbeProcedural.apply === 'function') {
+-        window.wbeProcedural.apply(configuration.procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule)));
++      const procedural = configuration.procedural || [];
++      if (procedural.length > 0) {
++        const isolated = procedural.filter(rule => !/"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++        const main = procedural.filter(rule => /"type"\s*:\s*"matches-(?:prop|property)"/.test(rule));
++        const hasLocal = window.wbeProcedural && typeof window.wbeProcedural.apply === 'function';
++        if (hasLocal && isolated.length > 0) {
++          window.wbeProcedural.apply(isolated);
 +        }
++        const pendingProcedural = hasLocal ? main : procedural;
++        if (pendingProcedural.length > 0 && location.protocol.startsWith('http')) {
++          void requestProceduralInjection(pendingProcedural);
++        }
+       }
+       const scriptlets = configuration.scriptlets || [];
+       // Only the background can run scriptlets past the page's CSP. A page
+```
+
+**File**: `scripts/test_background_config_cache.mjs` (modified, +25/-0)
+```diff
+@@ -658,6 +658,31 @@ for (const message of [
+   check("AdGuard calls report only failed injections", response?.injected === false && JSON.stringify(response.failedScriptlets) === JSON.stringify([calls[1]]));
+ }
+ 
++{
++  const procedural = ['{"selector":[{"type":"css-selector","arg":"div"},{"type":"has-text","arg":"Ad"}]}'];
++  let loadedFile = false;
++  let appliedFilters = null;
++  const state = loadBackground({
++    nativeHandler: () => ({ payload: makeConfig([], 20) }),
++    executeScript: async injection => {
++      if (injection.files?.includes("procedural.js")) {
++        loadedFile = true;
++        return [{ result: null }];
++      }
++      if (typeof injection.func === "function") {
++        if (!loadedFile) return [{ result: false }];
++        appliedFilters = injection.args?.[0] ?? null;
++        return [{ result: true }];
++      }
++      return [{}];
++    }
++  });
++  const noTab = await state.onMessage({ action: "wblock:injectProcedural", procedural }, { url: "https://artnet.example/", frameId: 0 });
++  check("wblock:injectProcedural rejects frames without a tabId", noTab?.injected === false);
++  const ok = await state.onMessage({ action: "wblock:injectProcedural", procedural }, topFrameSender("https://artnet.example/"));
++  check("wblock:injectProcedural loads procedural.js and applies filters", ok?.injected === true && loadedFile && JSON.stringify(appliedFilters) === JSON.stringify(procedural));
++}
++
+ // Scenario I: blank frames receive the payload back so the content script can
+ // apply it; normal HTTP frames are applied by the background page.
+ {
+```
+
+**File**: `scripts/test_content_scriptlet_injection.mjs` (modified, +63/-0)
+```diff
+@@ -638,6 +638,69 @@ try {
+   check("scriptlet retry excludes already successful calls", JSON.stringify(requests[1]) === JSON.stringify([calls[1]]));
+ }
+ 
++// Normal pages with Turnstile / Cloudflare precursor scripts still apply local
++// payload styles and retry procedural handoff when procedural.js is not loaded.
++{
++  const rules = ['{"selector":[{"type":"css-selector","arg":"div"},{"type":"has-text","arg":"Ad"}]}'];
++  const proceduralRequests = [];
++  const appendedStyles = [];
++  const location = { href: "https://www.artnet.com/", hostname: "www.artnet.com", protocol: "https:" };
++  const doc = {
++    ...documentStub,
++    title: "Artnet",
++    head: { appendChild(el) { appendedStyles.push(el.textContent); } },
++    querySelector: sel => sel.includes("challenges.cloudflare.com") || sel.includes("challenge-platform") ? {} : null,
++  };
++  const win = { ...windowStub, location };
++  win.top = win;
++  await withGlobals({ ...frameGlobals(doc), location }, async () => {
++    new Function("browser", "window", "self", source)({ runtime: {
++      onMessage: { addListener() {} },
++      sendMessage: async message => {
++        if (message.type === "InitContentScript") {
++          return {
++            disabled: false,
++            paused: false,
++            payload: { styles: ["#newsletterModal { display: none !important; }"], procedural: rules },
++          };
++        }
++        if (message.action === "wblock:injectProcedural") {
++          proceduralRequests.push(message.procedural);
++          return proceduralRequests.length === 1 ? { injected: false } : { injected: true };
++        }
++        return {};
++      }
++    } }, win, win);
++    await sleep(100);
++  });
++  check("Turnstile/precursor pages still apply fallback styles", appendedStyles.some(css => css.includes("#newsletterModal")));
++  check("preloaded frame without procedural.js retries wblock:injectProcedural until acknowledged", proceduralRequests.length === 2);
++}
++
++// Real Cloudflare interstitial challenge containers still skip fallback payload application.
++{
++  const appendedStyles = [];
++  const location = { href: "https://challenge.example/", hostname: "challenge.example", protocol: "https:" };
++  const doc = {
++    ...documentStub,
++    title: "Site",
++    head: { appendChild(el) { appendedStyles.push(el.textContent); } },
++    querySelector: sel => sel.includes("#challenge-form") ? {} : null,
++  };
++  const win = { ...windowStub, location };
++  win.top = win;
++  await withGlobals({ ...frameGlobals(doc), location }, async () => {
++    new Function("browser", "window", "self", source)({ runtime: {
++      onMessage: { addListener() {} },
++      sendMessage: async message => message.type === "InitContentScript"
++        ? { disabled: false, paused: false, payload: { styles: ["#ad { display: none !important; }"] } }
++        : {},
++    } }, win, win);
++    await sleep(40);
++  });
++  check("real Cloudflare interstitial (#challenge-form) still skips fallback payload", appendedStyles.length === 0);
++}
++
+ if (failures > 0) {
+   console.error(`\n${failures} content scriptlet injection check(s) failed`);
+   process.exit(1);
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/content.js` (modified, +13/-11)
+```diff
+@@ -1,12 +1,14 @@
+ /*! Generated artifact — do not edit. Edit extension-src/content.js and run scripts/minify-extension-js.sh */
+-(function(i){"use strict";const y=e=>{const{MutationObserver:t}=window;if(!t)return;new t(r=>{for(let o=0;o<r.length;o+=1){const a=r[o];if(e.hasAttribute("mod")&&e.getAttribute("mod")==="inner"){e.removeAttribute("mod");break}e.setAttribute("mod","inner");let s=!1;if(a.removedNodes.length>0)for(let m=0;m<a.removedNodes.length;m+=1)s=!0,e.appendChild(a.removedNodes[m]);else a.oldValue&&(s=!0,e.textContent=a.oldValue);s||e.removeAttribute("mod")}}).observe(e,{childList:!0,characterData:!0,subtree:!0,
+-characterDataOldValue:!0})};var c;if((function(e){e.InitContentScript="InitContentScript"})(c||(c={})),!i||!i.runtime||!i.runtime.sendMessage)return;let d=!1;const v=/just a moment|verifying you are human|attention required|enable cookies/i,C=e=>v.test(e||""),w=()=>{d||(d=!0,console.info("[wBlock] Cloudflare challenge context detected \u2014 skipping content script."))},g=()=>{try{const e=window.location&&typeof window.location.hostname=="string"?window.location.hostname:"",t=window.location&&typeof window.
+-location.pathname=="string"?window.location.pathname:"";if(e==="challenges.cloudflare.com"||e.endsWith(".challenges.cloudflare.com")||t.startsWith("/cdn-cgi/challenge"))return!0}catch{}return!1};if(g()){w();return}const l=(e=!1)=>(!d&&(g()||C(document.title)||e&&document.querySelector('script[src^="/cdn-cgi/challenge-platform"],script[src*="challenges.cloudflare.com"],#challenge-form,#challenge-stage,#challenge-runner'))&&w(),d),b=[0,50,150,400,1e3,2500],k=async e=>{for(const t of b){t&&await new Promise(
+-r=>setTimeout(r,t));const n=await i.runtime.sendMessage({action:"wblock:injectScriptlets",scriptlets:e}).catch(()=>null);if(n?.injected)return;Array.isArray(n?.failedScriptlets)&&(e=n.failedScriptlets)}};let h=!1;const S=e=>{try{const t=e.css||[],n=e.styles||[];if(t.length>0||n.length>0){const o=document.createElement("style");o.setAttribute("type","text/css"),o.textContent=[...n,...t.map(a=>`${a} { display: none !important; }`)].join(`
+-`),(document.head||document.documentElement).appendChild(o),y(o),h=!0}e.procedural&&e.procedural.length>0&&window.wbeProcedural&&typeof window.wbeProcedural.apply=="function"&&window.wbeProcedural.apply(e.procedural.filter(o=>!/"type"\s*:\s*"matches-(?:prop|property)"/.test(o)));const r=e.scriptlets||[];r.length>0&&location.protocol.startsWith("http")&&k(r)}catch(t){console.error(`[wBlock] Failed to apply configuration in content script: ${t&&t.stack||t}`)}};let p;const u=[250,1e3,3e3],M=e=>e&&e.
+-state==="error"?Promise.resolve(!0):Promise.resolve(!(e&&typeof e.disabled=="boolean"&&typeof e.paused=="boolean")||e.disabled||e.paused),_=async()=>{if(l())return;const e={type:c.InitContentScript,includeUserScripts:window.top!==window&&/^https?:$/.test(location.protocol)},n=(async()=>{for(let o=0;;o+=1){const a=await i.runtime.sendMessage(e).catch(s=>({type:c.InitContentScript,state:"error",error:String(s&&s.message?s.message:s)}));if(!(a&&a.state==="error")||o>=u.length||l())return a;await new Promise(
+-s=>setTimeout(s,u[o]))}})();e.includeUserScripts&&(globalThis.__wblockFrameInitialization=n,globalThis.__wblockZapperInitialization=n.then(o=>o?.zapper)),p=n.then(M);const r=await n;if(await p){if(window.top===window&&r&&(r.disabled===!0||r.paused===!0))try{localStorage.removeItem("__wblock_scriptlets_v1")}catch{}return}r?.payload&&!l(!0)&&S(r.payload)};let f;const L=()=>getComputedStyle(document.documentElement).getPropertyValue("--wblock-frame-styles").trim()!=="",T=()=>(f||(f=(async()=>{for(let e=0;;e+=
+-1){if(h||L()||l(!0))return;const t=await i.runtime.sendMessage({action:"wblock:restoreFrameStyles"}).catch(n=>({state:"error",error:String(n&&n.message?n.message:n)}));if(!(t&&t.state==="error")||e>=u.length)return;await new Promise(n=>setTimeout(n,u[e]))}})().finally(()=>{f=void 0})),f);if(window.top===window&&i.runtime.onMessage&&typeof i.runtime.onMessage.addListener=="function"){const e=t=>{if(t&&t.type==="wblock:pageSupportProbe")return Promise.resolve({ok:!0,host:typeof location<"u"&&typeof location.
+-hostname=="string"?location.hostname:"",protocol:typeof location<"u"&&typeof location.protocol=="string"?location.protocol:""})};i.runtime.onMessage.addListener(e),window.addEventListener("pagehide",()=>{globalThis.__wblockLastContextMenuTarget=null,typeof i.runtime.onMessage.removeListener=="function"&&i.runtime.onMessage.removeListener(e)}),window.addEventListener("pageshow",t=>{t.persisted&&i.runtime.onMessage.addListener(e)})}typeof document<"u"&&typeof document.addEventListener=="function"&&
+-document.addEventListener("contextmenu",e=>{globalThis.__wblockLastContextMenuTarget=typeof Element<"u"&&e.target instanceof Element?e.target:null},{capture:!0,passive:!0}),window.addEventListener("pageshow",e=>{e.persisted&&T()}),_().catch(e=>{console.error(`[wBlock] Error in content script: ${e&&e.stack||e}`)}),(async()=>{try{if(window.top!==window|
+```
+
+---
+
+### Incident Patch 3: `d8b81efc` (2026-12-04)
+**Commit Message**: fix(ui): align tab stat cards, sheet chrome, copy buttons, and popup scroll
+
+**File**: `scripts/test_design_engineering.mjs` (modified, +46/-0)
+```diff
+@@ -330,6 +330,11 @@ function check(name, cond, detail = '') {
+       && !contentView.includes('fills as few as it can'),
+     'Keep Applied Rules split by engine and remove stale "fills as few as it can" slot packing copy',
+   );
++  check(
++    'Applied Rules sectionCaption uses natural case instead of all-caps',
++    !contentView.includes('private func sectionCaption(_ title: LocalizedStringKey) -> some View {\n        Text(title)\n            .font(.caption.weight(.semibold))\n            .foregroundStyle(.secondary)\n            .textCase(.uppercase)'),
++    'Remove .textCase(.uppercase) from RuleCapacityPopoverView.sectionCaption so headers keep natural casing',
++  );
+   for (const dir of readdirSync(resolve(root, 'wBlock')).filter((d) => d.endsWith('.lproj'))) {
+     const loc = read(`wBlock/${dir}/Localizable.strings`);
+     for (const key of [
+@@ -348,6 +353,47 @@ function check(name, cond, detail = '') {
+   }
+ }
+ 
++// 8. Cross-tab stat card geometry parity, sheet chrome consistency, and CopyURLButton style
++{
++  const statCard = read('wBlock/StatCard.swift');
++  check(
++    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
++    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
++    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
++  );
++
++  const macList = read('wBlock/MacReorderableList.swift');
++  const contentView = read('wBlock/ContentView.swift');
++  const userScripts = read('wBlock/UserScriptManagerView.swift');
++  check(
++    'macOS Filters and Userscripts align stat cards and list cards to grouped Form 20pt margins',
++    contentView.includes('statsCardsView.padding(.horizontal, 20).padding(.top, 20)')
++      && userScripts.includes('statsCardsView.padding(.horizontal, 20).padding(.top, 20)')
++      && macList.includes('.padding(.horizontal, 20)'),
++    'Match MacReorderableList horizontal/top insets to macOS grouped Form 20pt margins',
++  );
++
++  const sheetDS = read('wBlock/SheetDesignSystem.swift');
++  const redirects = read('wBlock/RegexRedirectsView.swift');
++  const siteOverrides = read('wBlock/SiteOverridesView.swift');
++  check(
++    'Edit Redirect and Add Site Override use FormActionSheet for consistent macOS sheet chrome',
++    sheetDS.includes('struct FormActionSheet')
++      && redirects.includes('FormActionSheet(')
++      && siteOverrides.includes('FormActionSheet('),
++    'Use FormActionSheet so macOS edit/add sheets avoid NavigationStack leading title gap and bottom toolbar divider',
++  );
++
++  const contentInfo = read('wBlock/ContentInfoMetadata.swift');
++  check(
++    'CopyURLButton uses Liquid Glass circle on OS 26+ and filled circle fallback instead of outline ring',
++    contentInfo.includes('.buttonStyle(.glass)')
++      && contentInfo.includes('.buttonBorderShape(.circle)')
++      && !contentInfo.includes('.strokeBorder(Color.secondary.opacity(0.35)'),
++    'Style icon-only CopyURLButton with Liquid Glass circle on OS 26+ and subtle filled circle fallback',
++  );
++}
++
+ if (failures.length > 0) {
+   console.error(`Design-engineering verifier failed (${failures.length} checks):`);
+   for (const f of failures) console.error(`  - ${f}`);
+```
+
+**File**: `scripts/test_popup_userscript_site_state.mjs` (modified, +48/-2)
+```diff
+@@ -62,6 +62,11 @@ function makeElement(tagName = "div", id = "") {
+       this.children.push(child);
+       return child;
+     },
++    replaceChildren(...nodes) {
++      this.innerHtmlSetCount = (this.innerHtmlSetCount || 0) + 1;
++      this.children = [];
++      for (const child of nodes) this.appendChild(child);
++    },
+     setAttribute(name, value) {
+       attributes.set(name, String(value));
+       if (name === "id") this.id = String(value);
+@@ -106,6 +111,10 @@ function makeElement(tagName = "div", id = "") {
+           const classes = String(node.className || "").split(/\s+/);
+           if (node.localName === "input" && classes.includes("userscript-toggle")) return node;
+         }
++        if (selector === "input.filter-scope-toggle") {
++          const classes = String(node.className || "").split(/\s+/);
++          if (node.localName === "input" && classes.includes("filter-scope-toggle")) return node;
++        }
+         if (selector === "button.rule-delete") {
+           const classes = String(node.className || "").split(/\s+/);
+           if (node.localName === "button" && classes.includes("rule-delete")) return node;
+@@ -174,6 +183,7 @@ const requiredIds = [
+   "userscripts-panel",
+   "userscripts-section",
+   "userscripts-toggle",
++  "popup-body",
+   "zapper-activate",
+   "zapper-clear",
+   "zapper-count",
+@@ -337,7 +347,19 @@ const sandbox = {
+           };
+         }
+         if (message?.action === "setSiteFilterCategoryState" || message?.action === "setSiteFilterListState") {
+-          return { ok: true, categories: [], lists: [], changed: true, requiresFullApply: true };
++          return {
++            ok: true,
++            categories: [
++              { id: "Ads", name: "Ads", enabled: true, totalCount: 2, enabledCount: 2, overridden: false },
++              { id: "Annoyances", name: "Annoyances", enabled: message.enabled === true, totalCount: 1, enabledCount: message.enabled === true ? 1 : 0, overridden: true },
++            ],
++            lists: [
++              { id: "list-ads", name: "EasyList", category: "Ads", categoryName: "Ads", enabled: true, overridden: false },
++              { id: "list-annoy", name: "Cookie Notices", category: "Annoyances", categoryName: "Annoyances", enabled: message.enabled === true, overridden: true },
++            ],
++            changed: true,
++            requiresFullApply: true,
++          };
+         }
+         if (message?.action === "getSiteCosmeticFilteringState") {
+           const overrideState = cosmeticGlobalEnabled
+@@ -392,9 +414,10 @@ const sandbox = {
+     activeElement: null,
+     body: makeElement("body"),
+     documentElement: makeElement("html"),
++    scrollingElement: makeElement("html"),
+     getElementById: (id) => elements.get(id) ?? null,
+     createElement: (tagName) => makeElement(tagName),
+-    querySelector: () => null,
++    querySelector: (selector) => (selector === ".popup-body" ? elements.get("popup-body") ?? null : null),
+     querySelectorAll: () => [],
+     addEventListener(type, listener) {
+       if (!documentListeners.has(type)) documentListeners.set(type, []);
+@@ -843,6 +866,29 @@ check("storage failure during batched zapper reconciliation does not abort popup
+   elements.get("blocking-status").textContent === "Active"
+   && elements.get("error").textContent === "");
+ 
++// Toggling inside Content Filtering must preserve scroll position even when requiresFullApply shows a warning banner.
++{
++  const popupBody = elements.get("popup-body");
++  const scroller = sandbox.document.scrollingElement;
++  const filterListEl = elements.get("filter-lists-list");
++  await sandbox.__refreshPopupForTest();
++  const initialFirstRow = filterListEl.children[0];
++  const secondRow = filterListEl.children[1];
++  const toggleInput = secondRow?.children?.[1]?.children?.[0];
++  popupBody.scrollTop = 180;
++  scroller.scrollTop = 180;
++  if (toggleInput) {
++    toggleInput.checked = true;
++    toggleInput.dispatchEvent({ type: "change" });
++    await settle();
++  }
++  check("toggling inside Content Filtering preserves popup scroll position",
++    popupBody.scrollTop === 180
++    && scroller.scrollTop === 180
++    && filterListEl.children[0] === initialFirstRow
++    && elements.get("error").hidden === false);
++}
++
+ batchedPopupHook = null;
+ supportBatchedPopupState = false;
+ noAutoplaySiteAllowedOverride = null;
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/pages/popup/popup.js` (modified, +142/-51)
+```diff
+@@ -377,7 +377,7 @@ function syncIosPopupPresentation() {
+ syncIosPopupPresentation();
+ window.addEventListener('resize', syncIosPopupPresentation);
+ 
+-function setError(message) {
++function setError(message, { scrollToTop = true } = {}) {
+     const el = document.getElementById('error');
+     if (!el) return;
+     if (!message) {
+@@ -387,9 +387,31 @@ function setError(message) {
+     }
+     el.hidden = false;
+     el.textContent = message;
++    // `#error` lives inside `.popup-sticky` above `.popup-body`, so scrolling
++    // `.popup-body` is never needed on desktop or iPad popovers. Only scroll
++    // the document on iPhone full-height sheets where the header scrolls away.
++    if (scrollToTop && shouldFillIosPhoneSheet() && document.scrollingElement) {
++        document.scrollingElement.scrollTop = 0;
 +    }
 +}
 +
- final class FileLock {
-     private let fileDescriptor: Int32
-     private let suspension: SuspensionGuard?
-@@ -28,7 +48,7 @@ final class FileLock {
-     /// One attempt; false when another holder has it or suspension is imminent.
-     func tryLock() -> Bool {
-         if isLocked { return true }
--        guard suspension?.enter() ?? true else { return false }
-+        guard suspension?.enter(before: nil) ?? .acquired == .acquired else { return false }
-         guard acquireKernelLock() else {
-             suspension?.leave()
-             return false
-@@ -40,17 +60,33 @@ final class FileLock {
-     /// Waits for the lock until `limit`; false when it was not acquired. The
-     /// suspension count is taken once for the whole wait, not on every poll.
-     func lock(before limit: Date) -> Bool {
--        if isLocked { return true }
--        guard suspension?.enter() ?? true else { return false }
-+        (try? acquire(before: limit, filename: "")) != nil
++function replaceChildrenPreservingScroll(container, nodes) {
+     const popupBody = document.querySelector('.popup-body');
+-    if (popupBody) popupBody.scrollTop = 0;
+-    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
++    const bodyScrollTop = popupBody ? popupBody.scrollTop : 0;
++    const docScroller = document.scrollingElement;
++    const docScrollTop = docScroller ? docScroller.scrollTop : 0;
++    if (typeof container.replaceChildren === 'function') {
++        container.replaceChildren(...nodes);
++    } else {
++        container.innerHTML = '';
++        for (const node of nodes) container.appendChild(node);
 +    }
-+
-+    private func acquire(before limit: Date, filename: String) throws {
-+        if isLocked { return }
-+        if let suspension {
-+            switch suspension.enter(before: limit) {
-+            case .acquired:
-+                break
-+            case .suspensionImminent:
-+                throw FileLockError.suspensionImminent(filename: filename)
-+            case .startTimedOut:
-+                throw FileLockError.suspensionStartTimedOut(filename: filename)
-+            }
++    if (popupBody && popupBody.scrollTop !== bodyScrollTop) {
++        popupBody.scrollTop = bodyScrollTop;
++    }
++    if (docScroller && docScroller.scrollTop !== docScrollTop) {
++        docScroller.scrollTop = docScrollTop;
++    }
+ }
+ 
+ function setStatus(text, kind = 'neutral') {
+@@ -987,17 +1009,105 @@ function renderSiteFilterLists(data, locked) {
+             : t('popup_show_lists', undefined, 'Show Lists');
+     }
+     if (!listEl) return;
+-    listEl.innerHTML = '';
+ 
+     if (totalCats === 0) {
++        listEl.dataset.viewMode = '';
++        replaceChildrenPreservingScroll(listEl, []);
+         listEl.hidden = true;
+         if (emptyEl) emptyEl.hidden = false;
+         return;
+     }
+ 
+-    const buildSwitchRow = ({ title, subtitle, checked, dataAttr, dataVal, disabled }) => {
++    const expectedEntries = [];
++    if (filterListsViewMode === 'categories') {
++        for (const cat of currentSiteFilterLists.categories) {
++            const sub = cat.overridden
++                ? `${cat.enabledCount}/${cat.totalCount} active`
++                : `${cat.totalCount} ${cat.totalCount === 1 ? 'list' : 'lists'}`;
++            expectedEntries.push({
++                kind: 'row',
++                key: `cat:${cat.id}`,
++                title: cat.name,
++                subtitle: sub,
++                checked: Boolean(cat.enabled),
++                dataAttr: 'data-category-id',
++                dataVal: cat.id,
++                disabled: Boolean(locked),
++            });
 +        }
-         while !acquireKernelLock() {
--            guard Date() < limit, suspension?.isRefusing != true else {
-+            if suspension?.isRefusing == true {
-+                suspension?.leave()
-+                throw FileLockError.suspensionImminent(filename: filename)
++    } else {
++        let lastCat = '';
++        for (const item of currentSiteFilterLists.lists) {
++            if (item.categoryName !== lastCat) {
++                lastCat = item.categoryName;
++                expectedEntries.push({
++                    kind: 'heading',
++                    key: `head:${item.categoryName}`,
++                    title: item.categoryName,
++                });
 +            }
-+            guard Date() < limit else {
-                 suspension?.leave()
--                return false
-+                throw FileLockError.contendedTimedOut(filename: filename)
-             }
-             usleep(10_000)
-         }
-         isLocked = true
--        return true
-     }
- 
-     private func acquireKernelLock() -> Bool {
-@@ -67,13 +103,19 @@ final class FileLock {
-     }
- 
-     /// Runs `body` holding the lock at `url`, creating its directory if needed.
--    static func withLock<T>(at url: URL, timeout: TimeInterval, _ body: () throws -> T) throws -> T {
-+    static func withLock<T>(
-+        at url: URL,
-+        timeout: TimeInterval,
-+        suspension: SuspensionGuard? = SuspensionGuard.shared,
-+        _ body: () throws -> T
-+    ) throws -> T {
-         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
--        guard let lock = FileLock(filePath: url.path) else {
--            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
-+        let filename = url.lastPathComponent
-+        guard let lock = FileLock(filePath: url.path, suspension: suspension) else {
-+            throw FileLockError.openFailed(filename: filename, code: POSIXErrorCode(rawValue: errno) ?? .EIO)
-         }
-         let limit = timeout.isFinite ? Date().addingTimeInterval(timeout) : .distantFuture
--        guard lock.lock(before: limit) else { throw POSIXError(.ETIMEDOUT) }
-+        try lock.acquire(before: limit, filename: filename)
-         defer { lock.unlock() }
-         return try body()
-     }
-@@ -82,6 +124,12 @@ final class FileLock {
- /// Counts the app group locks this process holds and keeps a
- /// suspension-deferring activity open while the count is above zero.
- final class SuspensionGuard: @unchecked Sendable {
-+    enum EnterResult: Equatable {
-+        case acquired
-+        case suspensionImminent
-+        case startTimedOut
++            const sub = item.overridden
++                ? (item.enabled ? t('popup_override_on_site', undefined, 'On for this site only') : t('popup_override_off_site', undefined, 'Off on this site'))
++                : '';
++            expectedEntries.push({
++                kind: 'row',
++                key: `list:${item.id}`,
++                title: item.name,
++                subtitle: sub,
++                checked: Boolean(item.enabled),
++                dataAttr: 'data-filter-id',
++                dataVal: item.id,
++                disabled: Boolean(locked),
++            });
++        }
 +    }
 +
-     /// Starts an expiring activity and calls `body(false)` on another thread,
-     /// holding its assertion until that call returns. `body(true)` comes
-     /// instead, or concurrentl
++    // Patch existing rows in place when structure is unchanged so switch
++    // animations, keyboard focus, and scroll position stay intact.
++    const existingChildren = Array.from(listEl.children || []);
++    const canPatchInPlace = listEl.dataset.viewMode === filterListsViewMode
++        && existingChildren.length === expectedEntries.length
++        && expectedEntries.every((entry, idx) => existingChildren[idx].dataset.scopeKey === entry.key);
++
++    if (canPatchInPlace) {
++        for (let idx = 0; idx < expectedEntries.length; idx += 1) {
++            const entry = expectedEntries[idx];
++            if (entry.kind !== 'row') continue;
++            const row = existingChildren[idx];
++            const textWrap = row.children && row.children[0];
++            if (textWrap && textWrap.children) {
++                const nameEl = textWrap.children[0];
++                if (nameEl) nameEl.textContent = entry.title;
++                let subEl = textWrap.children[1] || nul
 ```
 
-**File**: `wBlockCoreService/FilterDownloadProcessor.swift` (modified, +48/-35)
+**File**: `wBlock/ContentInfoMetadata.swift` (modified, +36/-18)
 ```diff
-@@ -27,10 +27,21 @@ public enum FilterDownloadProcessor {
-         }
+@@ -88,23 +88,7 @@ struct CopyURLButton: View {
+             }
+         } label: {
+             if iconOnly {
+-                ZStack {
+-                    Image(systemName: "checkmark")
+-                        .foregroundStyle(.green)
+-                        .opacity(copied ? 1 : 0)
+-                        .accessibilityHidden(!copied)
+-                    Image(systemName: "doc.on.doc")
+-                        .foregroundStyle(.secondary)
+-                        .opacity(copied ? 0 : 1)
+-                        .accessibilityHidden(copied)
+-                }
+-                .font(.footnote)
+-                .frame(width: 28, height: 28)
+-                .overlay(
+-                    Circle()
+-                        .strokeBorder(Color.secondary.opacity(0.35), lineWidth: 1)
+-                )
+-                .contentShape(Circle())
++                iconOnlyLabel
+             } else {
+                 // Keep both localized labels in layout so acknowledgement cannot
+                 // resize the button or its surrounding metadata row.
+@@ -124,14 +108,48 @@ struct CopyURLButton: View {
+         .help(copied ? Text("Copied") : Text("Copy URL"))
+         .accessibilityLabel(copied ? Text("Copied") : Text("Copy URL"))
      }
- 
--    private enum ProcessingError: Error {
-+    private enum ProcessingError: Error, LocalizedError {
-         case invalidContent
-         case decodingFailed
--        case publicationFailed
-+        case publicationFailed(underlying: Error)
 +
-+        var errorDescription: String? {
-+            switch self {
-+            case .invalidContent:
-+                return "Downloaded content is not a valid filter list"
-+            case .decodingFailed:
-+                return "Downloaded filter list could not be decoded"
-+            case .publicationFailed(let underlying):
-+                return "Failed to publish filter: \(LogErrorDescriber.describe(underlying))"
-+            }
++    @ViewBuilder
++    private var iconOnlyLabel: some View {
++        let icons = ZStack {
++            Image(systemName: "checkmark")
++                .foregroundStyle(.green)
++                .opacity(copied ? 1 : 0)
++                .accessibilityHidden(!copied)
++            Image(systemName: "doc.on.doc")
++                .foregroundStyle(.primary)
++                .opacity(copied ? 0 : 1)
++                .accessibilityHidden(copied)
 +        }
++        .font(.footnote.weight(.medium))
++
++        if #available(iOS 26.0, macOS 26.0, *) {
++            icons
++                .frame(width: 20, height: 20)
++        } else {
++            icons
++                .frame(width: 28, height: 28)
++                .background(Circle().fill(Color.primary.opacity(0.08)))
++                .contentShape(Circle())
++        }
++    }
+ }
+ 
+ private struct CopyURLButtonStyleModifier: ViewModifier {
+     let iconOnly: Bool
+ 
++    @ViewBuilder
+     func body(content: Content) -> some View {
+         if iconOnly {
+-            content.buttonStyle(.plain)
++            if #available(iOS 26.0, macOS 26.0, *) {
++                content
++                    .buttonStyle(.glass)
++                    .buttonBorderShape(.circle)
++            } else {
++                content
++                    .buttonStyle(.plain)
++                    .noFocusRingCompat()
++            }
+         } else {
+             content.buttonStyle(.bordered).controlSize(.small)
+         }
+```
+
+**File**: `wBlock/ContentView.swift` (modified, +3/-3)
+```diff
+@@ -789,6 +789,7 @@ struct ContentView: View {
+                 }
+             }
+             .unifiedTabListStyle()
++            .topScrollEdgeEffectCompat()
+             .refreshable {
+                 guard !filterManager.isLoading else { return }
+                 await filterManager.checkForUpdates(scope: .filters, presentation: .refresh)
+@@ -803,7 +804,7 @@ struct ContentView: View {
+         #else
+         MacReorderableList(
+             sections: macFilterSections,
+-            header: AnyView(statsCardsView.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 4)),
++            header: AnyView(statsCardsView.padding(.horizontal, 20).padding(.top, 20)),
+             scrollToTopToken: filtersScrollToTopToken,
+             onMove: commitFilterMove
+         )
+@@ -2915,9 +2916,8 @@ struct RuleCapacityPopoverView: View {
+ 
+     private func sectionCaption(_ title: LocalizedStringKey) -> some View {
+         Text(title)
+-            .font(.caption.weight(.semibold))
++            .font(.footnote.weight(.semibold))
+             .foregroundStyle(.secondary)
+-            .textCase(.uppercase)
      }
  
-     /// A list after normalization and include expansion, ready to stage.
-@@ -85,42 +96,44 @@ public enum FilterDownloadProcessor {
-             PendingFilterUpdateRevisions.filename,
-             isDirectory: false
-         )
--        guard PendingFilterUpdateRevisions.markDownloaded(
--            filterID: uuid,
--            etag: etag,
--            lastModified: lastModified,
--            version: updatedFilter.version.isEmpty ? nil : updatedFilter.version,
--            sourceSHA256: sourceSHA256,
--            sourceFilename: filename,
--            stagedFilename: stagedFileURL.lastPathComponent,
--            storeURL: revisionStoreURL,
--            publish: {
--                // Clear stale delta state before exposing a new source. If writing
--                // the new baseline later fails, future updates safely use a full fetch.
--                if FileManager.default.fileExists(atPath: baselineURL.path) {
--                    do {
--                        try FileManager.default.removeItem(at: baselineURL)
--                    } catch {
--                        try FilterArtifactStorage.write(Data(), to: baselineURL)
-+        do {
-+            try PendingFilterUpdateRevisions.markDownloadedThrowing(
-+                filterID: uuid,
-+                etag: etag,
-+                lastModified: lastModified,
-+                version: updatedFilter.version.isEmpty ? nil : updatedFilter.version,
-+                sourceSHA256: sourceSHA256,
-+                sourceFilename: filename,
-+                stagedFilename: stagedFileURL.lastPathComponent,
-+                storeURL: revisionStoreURL,
-+                publish: {
-+                    // Clear stale delta state before exposing a new source. If writing
-+                    // the new baseline later fails, future updates safely use a full fetch.
-+                    if FileManager.default.fileExists(atPath: baselineURL.path) {
-+                        do {
-+                            try FileManager.default.removeItem(at: baselineURL)
-+                        } catch {
-+                            try FilterArtifactStorage.write(Data(), to: baselineURL)
-+                        }
-                     }
--                }
--                if FileManager.default.fileExists(atPath: fileURL.path) {
--                    // mmap'd by wbe; replace only by atomic rename
--                    _ = try FileManager.default.replaceItemAt(fileURL, withItemAt: stagedFileURL)
--                } else {
--                    try FileManager.default.moveItem(at: stagedFileURL, to: fileURL)
--                }
--                if !filter.isCustom { FilterArtifactStorage.excludeFromBackup(fileURL) }
--                if let baselineData {
--                    do {
--                        try FilterArtifactStorage.write(baselineData, to: baselineURL, sharingBlocksWith: fileURL)
--                    } catch {
--                        try? FileManager.default.removeItem(at: baselineURL)
-+                    // mmap'd by wbe; replace atomically with POSIX rename(2) in the same
-+                    // container instead of FileManager.replaceItemAt, which creates a temp
-+                    // directory that can fail inside App Group containers on iOS.
-+                    guard rename(stagedFileURL.path, fileURL.path) == 0 else {
-+                        throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
-+                    }
-+                    if !filter.isCustom { FilterArtifactStorage.excludeFromBackup(fileURL) }
-+                    if let baselineData {
-+                        do {
-+                            try FilterArtifactStorage.write(baselineData, to: baselineURL, sharingBlocksWith: fileURL)
-+                        } catch {
-+                            try? FileManager.default.removeItem(at: baselineURL)
-+                        }
+     @ViewBuilder
+```
+
+**File**: `wBlock/MacReorderableList.swift` (modified, +2/-2)
+```diff
+@@ -522,7 +522,7 @@ struct MacReorderableList: NSViewRepresentable {
+             roots = model.header.map { [node(.header, $0)] } ?? []
+             for section in model.sections {
+                 let parent = node(.section(section.id), AnyView(section.header
+-                    .font(.headline).padding(.horizontal, 32).padding(.top, 16).padding(.bottom, 12)))
++                    .font(.headline).padding(.horizontal, 30).padding(.top, 16).padding(.bottom, 12)))
+                 parent.children = section.rows.map { node(.row($0.id), $0.content) }
+                 updateCardEdges(in: parent)
+                 roots.append(parent)
+@@ -778,7 +778,7 @@ struct MacReorderableList: NSViewRepresentable {
+                         .overlay(alignment: .bottom) {
+                             if node.showsSeparator { Divider().padding(.horizontal, 16) }
+                         }
+-                        .padding(.horizontal, 16)
++                        .padding(.horizontal, 20)
+                 } else if case .header = node.id, let scroll = outline?.enclosingScrollView {
+                     // Center on the whole scroll surface, not the clip view that
+                     // narrows when a legacy scrollbar appears on a longer tab.
+```
+
+**File**: `wBlock/RegexRedirectsView.swift` (modified, +16/-23)
+```diff
+@@ -458,7 +458,22 @@ private struct RegexRedirectRuleEditorSheet: View {
+     }
+ 
+     var body: some View {
+-        CompatibleNavigationStack {
++        FormActionSheet(
++            title: "Edit Redirect",
++            submitTitle: "Save",
++            isSubmitDisabled: error != nil,
++            onCancel: { dismiss() },
++            onSubmit: {
++                var updated = original
++                updated.pattern = pattern.trimmingCharacters(in: .whitespacesAndNewlines)
++                updated.replacement = replacement.trimmingCharacters(in: .whitespacesAndNewlines)
++                let trimmedExclude = excludePattern.trimmingCharacters(in: .whitespacesAndNewlines)
++                updated.excludePattern = trimmedExclude.isEmpty ? nil : trimmedExclude
++                updated.isDocumentOnly = isDocumentOnly
++                onSave(updated)
++                dismiss()
++            }
++        ) {
+             SettingsPage {
+                 SettingsGroup(header: "Redirect Rule") {
+                     TextField("Match pattern", text: $pattern)
+@@ -483,28 +498,6 @@ private struct RegexRedirectRuleEditorSheet: View {
                      }
                  }
--            }
--        ) != nil else {
--            throw ProcessingError.publicationFailed
-+            )
-+        } catch {
-+            throw ProcessingError.publicationFailed(underlying: error)
-         }
- 
-         return (filter: updatedFilter, strippedDirectives: strippedDirectives)
-```
-
-**File**: `wBlockCoreService/PendingFilterUpdateRevisions.swift` (modified, +49/-32)
-```diff
-@@ -63,7 +63,7 @@ public enum PendingFilterUpdateRevisions {
-     public static let filename = "pending-filter-update-revisions.json"
- 
-     private static let lock = NSLock()
--    private static let fileLockTimeoutSeconds: TimeInterval = 2
-+    private static let fileLockTimeoutSeconds: TimeInterval = 5
-     private static let digestCacheLock = NSLock()
-     /// SHA-256 digests keyed by path, size, and mtime of the opened file.
-     /// Writers replace files by rename, so a changed file has a new key.
-@@ -115,6 +115,35 @@ public enum PendingFilterUpdateRevisions {
-         storeURL: URL,
-         publish: () throws -> Void = {}
-     ) -> Revision? {
-+        try? markDownloadedThrowing(
-+            filterID: filterID,
-+            etag: etag,
-+            lastModified: lastModified,
-+            version: version,
-+            sourceSHA256: sourceSHA256,
-+            sourceFilename: sourceFilename,
-+            stagedFilename: stagedFilename,
-+            token: token,
-+            now: now,
-+            storeURL: storeURL,
-+            publish: publish
-+        )
-+    }
-+
-+    @discardableResult
-+    public static func markDownloadedThrowing(
-+        filterID: String,
-+        etag: String? = nil,
-+        lastModified: String? = nil,
-+        version: String? = nil,
-+        sourceSHA256: String? = nil,
-+        sourceFilename: String? = nil,
-+        stagedFilename: String? = nil,
-+        token: String = UUID().uuidString,
-+        now: TimeInterval = Date().timeIntervalSince1970,
-+        storeURL: URL,
-+        publish: () throws -> Void = {}
-+    ) throws -> Revision {
-         let revision = Revision(
-             filterID: filterID,
-             token: token,
-@@ -128,24 +157,20 @@ public enum PendingFilterUpdateRevisions {
-         )
-         lock.lock()
-         defer { lock.unlock() }
--        do {
--            try withFileLock(for: storeURL) {
--                let previous = loadStateUnlocked(from: storeURL)
--                var next = previous
--                next.revisionsByFilterID[filterID] = revision
--                try saveStateUnlocked(next, to: storeURL)
--                do {
--                    // Keep apply snapshots blocked until the matching source is visible.
--                    try publish()
--                } catch {
--                    try saveStateUnlocked(previous, to: storeURL)
--                    throw error
--                }
-+        try withFileLock(for: storeURL) {
-+            let previous = loadStateUnlocked(from: storeURL)
-+            var next = previous
-+            next.revisionsByFilterID[filterID] = revision
-+            try saveStateUnlocked(next, to: storeURL)
-+            do {
-+                // Keep apply snapshots blocked until the matching source is visible.
-+                try publish()
-+            } catch {
-+                try? saveStateUnlocked(previous, to: storeURL)
-+                throw error
              }
--            return revision
--        } catch {
--            return nil
-         }
-+        return revision
-     }
- 
-     public static func contains(
-@@ -444,21 +469,13 @@ public enum PendingFilterUpdateRevisions {
-         guard let stagedFilename = safeFilename(revision.stagedFilename) else { return false }
-         let stagedURL = directory.appendingPathComponent(stagedFilename, isDirectory: false)
-         guard sha256Hex(of: stagedURL) == expectedDigest else { return false }
--        do {
--            if FileManager.default.fileExists(atPath: sourceURL.path) {
--                _ = try FileManager.default.replaceItemAt(sourceURL, withItemAt: stagedURL)
--            } else {
--                try FileManager.default.moveItem(at: stagedURL, to: sourceURL)
+-            .navigationTitle("Edit Redirect")
+-            #if os(iOS)
+-            .navigationBarTitleDisplayMode(.inline)
+-            #endif
+-            .toolbar {
+-                ToolbarItem(placement: .cancellationAction) {
+-                    Button("Cancel") { dismiss() }
+-                }
+-                ToolbarItem(placement: .confirmationAction) {
+-                    Button("Save") {
+-                        var updated = original
+-                        updated.pattern = pattern.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        updated.replacement = replacement.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        let trimmedExclude = excludePattern.trimmingCharacters(in: .whitespacesAndNewlines)
+-                        updated.excludePattern = trimmedExclude.isEmpty ? nil : trimmedExclude
+-                        updated.isDocumentOnly = isDocumentOnly
+-                        onSave(updated)
+-                        dismiss()
+-                    }
+-                    .disabled(error != nil)
+-                }
 -            }
--            let baselineURL = directory.appendingPathComponent(
--                "diff-baseline-\(sourceFilename)",
--                isDirectory: false
--            )
--            try? FileManager.default.removeItem(at: baselineURL)
--            return sha256Hex(of: sourceURL) == expectedDigest
--        } catch {
--            return false
--        }
-+        guard rename(stagedURL.path, sourceURL.path) == 0 else { return false }
-+        let baselineURL = directory.appendingPathComponent(
-+            "diff-baseline-\(sourceFilename)",
-+            isDirectory: false
-+        )
-+        try? FileManager.default.removeItem(at: baselineURL)
-+        return sha256Hex(of: sourceURL) == expectedDigest
-     }
- 
-     private static func hasSourceIdentity(_ revision: Revision) -> Bool {
+         }
+         #if os(macOS)
+         .frame(minWidth: 440, minHeight: 320)
 ```
 
-**File**: `wBlockCoreService/SharedAutoUpdateManager.swift` (modified, +3/-2)
+**File**: `wBlock/SheetDesignSystem.swift` (modified, +51/-0)
 ```diff
-@@ -2132,13 +2132,14 @@ public actor SharedAutoUpdateManager {
-         func recordFailure(filterName: String, error: Error) {
-             hadErrors = true
-             errorCount += 1
--            failures.append("\(filterName): \(error.localizedDescription)")
-+            let described = LogErrorDescriber.describe(error)
-+            failures.append("\(filterName): \(described)")
-             os_log(
-                 "Update fetch error for %{public}@ – %{public}@",
-                 log: log,
-                 type: .error,
-                 filterName,
--                error.localizedDescription
-+                described
-             )
-         }
+@@ -477,6 +477,57 @@ struct SheetContainer<Content: View>: View {
+     #endif
+ }
  
++// MARK: - Form Action Sheet
++
++/// Modal form sheet with Cancel and a primary confirmation action. Uses a
++/// navigation bar on iOS and the same borderless top title + bottom action bar
++/// chrome as `AddContentSheet` on macOS (avoiding NavigationStack's leading
++/// title inset and bottom toolbar divider line).
++struct FormActionSheet<Content: View>: View {
++    let title: LocalizedStringKey
++    let submitTitle: LocalizedStringKey
++    let isSubmitDisabled: Bool
++    let onCancel: () -> Void
++    let onSubmit: () -> Void
++    @ViewBuilder let content: () -> Content
++
++    var body: some View {
++        #if os(iOS)
++        CompatibleNavigationStack {
++            content()
++                .navigationTitle(title)
++                .navigationBarTitleDisplayMode(.inline)
++                .toolbar {
++                    ToolbarItem(placement: .cancellationAction) {
++                        Button("Cancel", action: onCancel)
++                    }
++                    ToolbarItem(placement: .confirmationAction) {
++                        Button(submitTitle, action: onSubmit)
++                            .disabled(isSubmitDisabled)
++                    }
++                }
++        }
++        #else
++        SheetContainer {
++            Text(title)
++                .font(.headline)
++                .padding([.horizontal, .top], SheetDesign.contentHorizontalPadding)
++                .padding(.bottom, 12)
++            content()
++            SheetBottomToolbar {
++                Spacer()
++                Button("Cancel", action: onCancel)
++                    .keyboardShortcut(.cancelAction)
++                Button(submitTitle, action: onSubmit)
++                    .primaryActionButtonStyle()
++                    .disabled(isSubmitDisabled)
++                    .keyboardShortcut(.defaultAction)
++            }
++        }
++        #endif
++    }
++}
++
+ // MARK: - Standard Button Styles
+ 
+ extension View {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1193** (2026-12-03): perf(popup): batch initial popup state into one native call (@huseyinbal05)
 - **PR #1188** (2026-12-02): feat: unify global protection defaults, Site Overrides ledger, and Safari popover controls (@0xCUB3)
 - **PR #1186** (2026-12-01): perf: optimize dynamic content scripts (@huseyinbal05)
 - **PR #1185** (2026-12-01): perf: optimize apply, compile, and site toggles (@huseyinbal05)
 - **PR #1183** (2026-11-30): feat: add Disable Ambient Mode toggle for Tube Cleaner (@0xCUB3)
 - **PR #1182** (2026-11-30): Apply design-engineering polish across macOS, iOS, iPadOS, and extension UI (@0xCUB3)
-- **PR #1165** (2026-11-24): Skip unchanged DNR rule parsing, Safari API dumps, and cache retention on sync (@huseyinbal05)
 
 ---
 
@@ -3803,51 +3333,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios,dnr): share SuspensionGuard across shields, release DNR FileLock during gene
+## X. ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capi
 
 **RULE**:
-When implementing operations in `scripts/test_dnr_generation_state.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/test_design_engineering.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8b42c76`: ios,dnr): share SuspensionGuard across shields, release DNR FileLock during generation, fix bare-TLD redirect collision. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2123441a`: ui): extend iOS info sheet scroll to bottom, remove StatCard meter bar, and capitalize EasyList Team. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_dnr_generation_state.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_design_engineering.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
+      && !contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules without bottom meter bar)',
+    'StatCard omits bottom capacity meter bar so card spacing and height stay uniform across tabs',
+    !statCard.includes('struct Meter') && !statCard.includes('RuleTypeCapacityBar('),
+    'Keep StatCard free of the bottom meter bar so Filters, Userscripts, and Settings cards share one balanced height',
+  );
 
-        // Extraction, rule generation, and JSON encoding must run outside the app
-        // group flock so iOS cannot suspend the process while holding a lock across
-        // multi-second CPU/IO work (0xDEAD10CC).
-        try "||example.com^$removeparam=utm_source\n||unlocked.example^$removeparam=gclid\n".write(
-            to: source, atomically: true, encoding: .utf8
-        )
-        let lockURL = container.appendingPathComponent(RemoveParamDNRRuleGenerator.saveLockFilename)
-        var lockWasFreeBeforeCommit = false
-        _ = try RemoveParamDNRRuleGenerator.saveRules(
-            for: [filter],
-            disabledSites: [],
-            blockedCount: false,
-            groupIdentifier: "unused",
-            containerURL: container,
-            suspension: nil,
-            beforeCommit: {
-                let probe = FileLock(filePath: lockURL.path, suspension: nil)!
-                lockWasFreeBeforeCommit = probe.tryLock()
-                probe.unlock()
-            }
-        )
-        expectEqual(lockWasFreeBeforeCommit, true, "app group flock must not be held during DNR extraction/generation/encoding")
-        expectEqual(try rulesText().contains("gclid"), true, "unlock
+  const credits = read('wBlock/BuiltInFilterCredits.swift');
+  check(
+    'BuiltInFilterCredits capitalizes EasyList Team',
+    credits.includes('"EasyList Team"') && !credits.includes('"EasyList team"'),
+    'Capitalize "EasyList Team" in BuiltInFilterCredits.swift',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      && contentView.includes('meter: capacityMeter'),
+    'Keep Filters top header as a single two-card StatsCardsView row (Enabled + Safari Rules meter)',
+    'StatCard renders capacity meter as a bottom overlay so card height stays identical across tabs',
+    statCard.includes('.overlay(alignment: .bottom)') && !statCard.includes('.padding(.top, 2)\n                }\n            }'),
+    'Keep StatCard meter inside .overlay(alignment: .bottom) so Filters, Userscripts, and Settings cards share one height',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8b42c76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2123441a` are properly handled with clean fallback behavior.

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T15:48:01.902Z",
+    "lastChecked": "2026-12-05T16:49:08.347Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T15:48:01.902Z"
+    "lastVerified": "2026-12-05T16:49:08.347Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T16:35:10.078Z",
-    "lastVerified": "2026-12-05T16:35:10.078Z",
+    "lastChecked": "2026-12-05T16:49:08.360Z",
+    "lastVerified": "2026-12-05T16:49:08.360Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-04T19:31:08.963Z",
+    "lastChecked": "2026-12-05T16:49:01.069Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-04T19:31:08.963Z"
+    "lastVerified": "2026-12-05T16:49:01.069Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -3898,12 +3898,12 @@
     "officialUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T19:39:40.539Z",
-    "lastVerified": "2026-12-01T19:39:40.539Z",
+    "lastChecked": "2026-12-05T16:48:55.929Z",
+    "lastVerified": "2026-12-05T16:48:55.929Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "46706652712e205f4bc4533d1abb3e0aff35fc678718ca655d54a0073ce38e44",
+    "contentHash": "58173c50f14390dd59023946cb8c3c0e8fdd1116a9fb3639ee26b4e85b892472",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5343,12 +5343,12 @@
     "revisionIdentifier": "375ed1dc"
   },
   "etcd-io-etcd": {
-    "name": "etcd-io/etcd",
+    "name": "etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T17:11:42.319Z",
-    "lastVerified": "2026-12-04T17:11:42.319Z",
+    "lastChecked": "2026-12-05T16:49:06.064Z",
+    "lastVerified": "2026-12-05T16:49:06.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
@@ -5357,7 +5357,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ba12fade"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -6059,22 +6060,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
-    "name": "nezha",
+    "name": "nezhahq/nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:07:58.864Z",
-    "lastVerified": "2026-12-04T07:07:58.864Z",
+    "lastChecked": "2026-12-05T16:48:56.536Z",
+    "lastVerified": "2026-12-05T16:48:56.536Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "27106da10acd9bb64e2643b8dab42c4e196fda93627e1d0e77fffa68655f46e7",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "09d5e2a02cef98117925c21365c0ff3613e363f325d3f761e339d2d814c7b7dc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "741abd42"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -10704,14 +10704,14 @@
     "officialUrl": "https://github.com/0xCUB3/wBlock",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T02:41:38.844Z",
-    "lastVerified": "2026-12-03T02:41:38.844Z",
+    "lastChecked": "2026-12-05T16:49:02.259Z",
+    "lastVerified": "2026-12-05T16:49:02.259Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-0xcub3-wblock",
-    "contentHash": "68babadf18b2de5eeaa879cb90bfbce1bc7e531c26fe5c0c3a3d43c032b8cb55",
+    "contentHash": "907a59c6f24fae333ecbec16734a2d43388e87d849a412481003c2f04922c503",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14763,8 +14763,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T10:34:14.014Z",
-    "lastVerified": "2026-12-05T10:34:14.014Z",
+    "lastChecked": "2026-12-05T16:49:03.344Z",
+    "lastVerified": "2026-12-05T16:49:03.344Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
