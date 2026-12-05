@@ -16280,3 +16280,5 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `e6d20995` | Multi-dimensional audit evidence | 2026-12-05T02:14:43.782Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `feb11225` | Multi-dimensional audit evidence | 2026-12-05T02:14:54.042Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `f0b07f1f` | Multi-dimensional audit evidence | 2026-12-05T02:14:58.435Z |
+| `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2026-12-05T02:24:40.084Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `c5a140af` | Multi-dimensional audit evidence | 2026-12-05T02:24:42.967Z |

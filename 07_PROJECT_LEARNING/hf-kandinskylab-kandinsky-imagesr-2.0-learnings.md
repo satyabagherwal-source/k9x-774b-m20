@@ -3,7 +3,7 @@
 > **Source Version**: `hf-kandinsky`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T19:16:07.036Z  
+> **Timestamp**: 2026-12-05T02:24:39.404Z  
 > **Learning ID**: `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T19:16:06.917Z  
+> **Harvest Timestamp**: 2026-12-05T02:24:39.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4 downloads | 86 likes
+- **Stars / Engagement**: 8980 downloads | 722 likes
 
 ---
 

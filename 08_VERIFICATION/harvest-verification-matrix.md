@@ -16247,3 +16247,5 @@
 | `CYCLE-20261205-4YTC` | `2026-12-05T02:14:43.776Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`d8565036...`) |
 | `CYCLE-20261205-56QC` | `2026-12-05T02:14:54.036Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12342` | Yes (`9872c439...`) |
 | `CYCLE-20261205-5A4E` | `2026-12-05T02:14:58.430Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12343` | Yes (`6fa143b7...`) |
+| `CYCLE-20261205-HQXB` | `2026-12-05T02:24:40.079Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`cc466e74...`) |
+| `CYCLE-20261205-HT5E` | `2026-12-05T02:24:42.962Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12344` | Yes (`d2945747...`) |

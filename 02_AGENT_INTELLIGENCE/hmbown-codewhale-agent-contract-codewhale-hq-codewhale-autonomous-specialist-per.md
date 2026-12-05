@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/Hmbown/Codewhale",
-  "source_version": "5a62641b",
+  "source_version": "c5a140af",
   "license": "MIT",
-  "timestamp": "2026-12-03T18:26:44.747Z",
+  "timestamp": "2026-12-05T02:24:43.266Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `5a62641b`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T18:26:44.747Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `c5a140af`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T02:24:43.266Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:26:43.659Z  
+> **Harvest Timestamp**: 2026-12-05T02:24:41.548Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41209 stars
+- **Stars / Engagement**: 41211 stars
 
 ---
 
@@ -1907,1055 +1907,669 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17130de2` (2026-12-03)
-**Commit Message**: fix(engine,tui): bound usage replay fingerprints and add lossless journal archive retention (Refs #6842)
+### Incident Patch 1: `c5a140af` (2026-12-04)
+**Commit Message**: fix(engine): resolve integration review bugs in wake sweeper, thread origin, and test goldens
 
-Replace unbounded unordered usage replay sets with an insertion-ordered
-`OrderedFingerprintSet` (4,096 unpinned cap) across `SessionCostSnapshot`,
-`cost_status`, and the TUI while pinning active `.late-usage/` ledger entries,
-`accounted_usage_sources`, and synthetic unavailable/overflow sentinels
-(failing closed without eviction when a ledger is unreadable) so saved
-sessions stay bounded without double-counting spend on reload.
+Fix six issues caught by running the full 21,312-test workspace suite across
+all 12 integrated 0.10.5 Engine lanes:
+- Downgrade turn_accounting_origins in RuntimeThreadManager::weak_wake_manager
+  and probe SQLite pending wake mail before upgrading weak() in
+  spawn_agent_mail_wake_sweeper so idle background sweeps never pin
+  _process_owner_lock across synchronous RuntimeThreadManager drop.
+- Mark CreateThreadRequest.origin #[serde(skip_deserializing)] so untrusted
+  HTTP POST /v1/threads payloads cannot forge automation origin, keep user
+  conversation and forked thread origin as None (preserving parent_edge_kind
+  = Fork for ThreadGraphNodeKind::from_thread).
+- Use the explicit Google OpenAI-compatible base URL in client::chat OpenAI
+  thought-signature and parallel tool-call tests after L5 moved
+  DEFAULT_GOOGLE_BASE_URL to native generate-content.
+- Align active_session_owns_every_roster_and_control_resolution with L12
+  immediate next-step parent-message delivery (woke=true, queue_depth=0).
+- Update TUI plugin list and ExtensionsView tests for default-on bundled
+  agent-teams, and r
 
-Stream `.journal-archive/` reads line-by-line with a 16 MiB per-line safety
-bound across lossless compressed cold segments (`<id>.<seq>.jsonl.xz`, 0o600)
-and the hot `.jsonl` tail, add automatic lossless rotation and deduplication
-at 4 MiB, switch `/tree`, `trim_session_for_transport`, and runtime fork hints
-to streaming ID/summary scans, surface read-only archive stats and orphans in
-`codewhale doctor` (`--full` and `--json`), and add `codewhale sessions archive
-[list|compact|prune]` (dry-run by default, `--apply` gated by live-session
-locks and explicit prune selectors).
+**File**: `crates/engine/src/client/chat.rs` (modified, +3/-3)
+```diff
+@@ -8798,9 +8798,9 @@ mod google_thought_signature_tests {
+     use super::*;
+ 
+     // ── Google thought signatures (#v0.9.8 Google backend) ──────────────
+-    use codewhale_config::descriptors::defaults::{
+-        DEFAULT_GOOGLE_BASE_URL, DEFAULT_OPENAI_BASE_URL,
+-    };
++    use codewhale_config::descriptors::defaults::DEFAULT_OPENAI_BASE_URL;
++    const DEFAULT_GOOGLE_BASE_URL: &str =
++        "https://generativelanguage.googleapis.com/v1beta/openai/";
+ 
+     /// One signed tool turn. `paired` false is the restart shape: the process
+     /// died between the tool call and its result, so the terminal
+```
 
-Behaviour: Usage replay fingerprints in saved sessions and live TUI/cost
-state n
+**File**: `crates/engine/src/client/chat/tests/stream_decoder.rs` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ //! directly to verify each "class of stream failure" the engine relies on.
+ use super::*;
+ use crate::client::wire::{SseLineDecoder, SseLineError};
+-use codewhale_config::descriptors::defaults::DEFAULT_GOOGLE_BASE_URL;
++const DEFAULT_GOOGLE_BASE_URL: &str = "https://generativelanguage.googleapis.com/v1beta/openai/";
+ use codewhale_models::{ContentBlockStart, Delta, StreamEvent};
+ 
+ /// Decode a raw SSE-data JSON chunk into our internal events, mirroring
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +34/-6)
+```diff
+@@ -1660,7 +1660,7 @@ pub struct CreateThreadRequest {
+     pub parent_edge_kind: Option<super::ThreadEdgeKind>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub run_id: Option<String>,
+-    #[serde(default, skip_serializing_if = "Option::is_none")]
++    #[serde(default, skip_deserializing, skip_serializing_if = "Option::is_none")]
+     pub origin: Option<ThreadOrigin>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub executor: Option<CreateThreadExecutor>,
+@@ -7692,6 +7692,8 @@ impl RuntimeThreadManager {
+             return;
+         };
+         let weak = self.weak_wake_manager();
++        let store = self.store.clone();
++        let owner_id = self.store.owner_id.clone();
+         let cancel = self.cancel_token.clone();
+         let stop = self.event_pump_stop.clone();
+         handle.spawn(async move {
+@@ -7702,6 +7704,31 @@ impl RuntimeThreadManager {
+                     _ = stop.cancelled() => break,
+                     _ = tokio::time::sleep(Self::AGENT_MAIL_WAKE_SWEEP_INTERVAL) => {}
+                 }
++                if cancel.is_cancelled() || stop.is_cancelled() {
++                    break;
++                }
++                let probe_store = store.clone();
++                let probe_owner = owner_id.clone();
++                let pending = tokio::task::spawn_blocking(move || {
++                    probe_store
++                        .mail_store
++                        .list_pending_wake_thread_ids(&probe_owner)
++                })
++                .await;
++                let has_pending = match pending {
++                    Ok(Ok(ids)) => !ids.is_empty(),
++                    Ok(Err(error)) => {
++                        tracing::warn!(%error, "Agent Mail wake sweeper probe failed");
++                        false
++                    }
++                    Err(error) => {
++                        tracing::warn!(%error, "Agent Mail wake sweeper probe panicked");
++                        false
++                    }
++                };
++                if !has_pending || cancel.is_cancelled() || stop.is_cancelled() {
++                    continue;
++                }
+                 let Some(manager) = weak() else {
+                     break;
+                 };
+@@ -8001,7 +8028,7 @@ impl RuntimeThreadManager {
+         let config_admission = self.config_admission.clone();
+         let engine_load = self.engine_load.clone();
+         let shutdown_drain = self.shutdown_drain.clone();
+-        let turn_accounting_origins = self.turn_accounting_origins.clone();
++        let weak_turn_accounting_origins = Arc::downgrade(&self.turn_accounting_origins);
+         let engine_workers = self.engine_workers.clone();
+         let subagent_manager = self.subagent_manager.clone();
+         let turn_monitors = self.turn_monitors.clone();
+@@ -8054,6 +8081,7 @@ impl RuntimeThreadManager {
+             let process_owner_lock = weak_process_owner_lock.upgrade()?;
+             let event_pump_owner = weak_event_pump_owner.upgrade()?;
+             let active = weak_active.upgrade()?;
++            let turn_accounting_origins = weak_turn_accounting_origins.upgrade()?;
+             Some(RuntimeThreadManager {
+                 host_profile,
+                 owner_surface_attached,
+@@ -8085,7 +8113,7 @@ impl RuntimeThreadManager {
+                 task_execution_lease: task_execution_lease.clone(),
+                 automations: automations.clone(),
+                 pending_approvals: pending_approvals.clone(),
+-                turn_accounting_origins: turn_accounting_origins.clone(),
++                turn_accounting_origins,
+                 grants: grants.clone(),
+                 auto_review_blocks: auto_review_blocks.clone(),
+                 provider_health: provider_health.clone(),
+@@ -9279,7 +9307,7 @@ impl RuntimeThreadManager {
+         };
+         let disallowed_tools = crate::task_manager::normalize_deny_rules(req.disallowed_tools);
+         let mut thread = ThreadRecord {
+-            origin: origin.or(req.origin).or(Some(ThreadOrigin::Conversation)),
++            origin: origin.or(req.origin),
+             schema_version: super::required_thread_schema_version(
+                 &disallowed_tools,
+                 child_posture.is_some() || req.whale_id.is_some(),
+@@ -12945,7 +12973,7 @@ impl RuntimeThreadManager {
+         forked.archived = false;
+         forked.last_read = None;
+         forked.parent_thread_id = Some(source.id.clone());
+-        forked.origin = Some(ThreadOrigin::Fork);
++        forked.origin = None;
+         forked.parent_edge_kind = Some(super::ThreadEdgeKind::Fork);
+ 
+         let (source_turns, mut items_by_turn) = {
+@@ -13615,7 +13643,7 @@ impl RuntimeThreadManager {
+         forked.archived = false;
+         forked.last_read = None;
+         forked.parent_thread_id = Some(source.id.clone());
+-        forked.origin = Some(ThreadOrigin::Fork);
++        forked.origin = None;
+         forked.parent_edge_kind = Some(super::ThreadEdgeKi
+```
+
+**File**: `crates/engine/src/runtime_threads/thread_graph.rs` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ impl ThreadGraphNodeKind {
+             Some(ThreadOrigin::FleetCoordinator) => Self::FleetCoordinator,
+             Some(ThreadOrigin::FleetWorker) => Self::FleetWorker,
+             Some(ThreadOrigin::Subagent) => Self::Subagent,
++            None if thread.parent_edge_kind == Some(ThreadEdgeKind::Fork) => Self::Fork,
+             None => Self::Unknown,
+         }
+     }
+```
+
+**File**: `crates/engine/src/tools/subagent/tests.rs` (modified, +4/-2)
+```diff
+@@ -16989,14 +16989,16 @@ fn active_session_owns_every_roster_and_control_resolution() {
+         "a child must not cancel a sibling even within the same session"
+     );
+ 
+-    manager
++    let receipt = manager
+         .queue_running_parent_message_for_session(
+             "session-a",
+             &agent_a,
+             "same-session message".to_string(),
+         )
+         .expect("same-session message");
+-    assert_eq!(manager.queued_mail_depth(&agent_a), Some(1));
++    assert!(receipt.woke);
++    assert_eq!(receipt.queue_depth, 0);
++    assert_eq!(manager.queued_mail_depth(&agent_a), None);
+     manager
+         .cancel_agent_for_session("session-a", &agent_a)
+         .expect("same-session cancel");
+```
+
+**File**: `crates/tui/src/commands/groups/plugins/tests.rs` (modified, +2/-1)
+```diff
+@@ -224,7 +224,8 @@ fn list_show_validate_are_read_only_and_label_legacy_tools() {
+     let list = plugins_with_kimi_home_override(&mut app, Some("list"), None)
+         .message
+         .unwrap();
+-    assert!(list.contains("Plugin bundles (1)"), "{list}");
++    assert!(list.contains("Plugin bundles (2)"), "{list}");
++    assert!(list.contains(r"agent\-teams"), "{list}");
+     assert!(list.contains("workspace · not-reviewed"), "{list}");
+     assert!(list.contains("disabled"));
+     assert!(list.contains("Legacy plugin tools (1)"));
+```
+
+**File**: `crates/tui/src/tui/views/extensions.rs` (modified, +12/-1)
+```diff
+@@ -3415,10 +3415,21 @@ mod tests {
+             registry,
+         );
+         let mut view = ExtensionsView::new(&app, ExtensionsTab::Plugins);
++        assert_eq!(
++            view.selected_item().map(|item| item.label.as_str()),
++            Some("agent-teams"),
++            "the Plugins tab lists the bundled Agent Teams plugin first"
++        );
++        for _ in 0..4 {
++            if view.selected_item().map(|item| item.label.as_str()) == Some("computer-use") {
++                break;
++            }
++            let _ = view.handle_key(KeyEvent::new(KeyCode::Down, KeyModifiers::NONE));
++        }
+         assert_eq!(
+             view.selected_item().map(|item| item.label.as_str()),
+             Some("computer-use"),
+-            "the Plugins tab opens on the installed row"
++            "navigating down selects the installed row"
+         );
+         let action = view.handle_key(KeyEvent::new(KeyCode::Char(' '), KeyModifiers::NONE));
+         assert!(
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/plan_mode.golden.json` (modified, +4/-5)
+```diff
+@@ -2,11 +2,10 @@
+   "system_sha256": "69ac88e47bff0e07755266896860ad396110c87a4b2cbf3255b5b1dd50379cdb",
+   "system_bytes": 5977,
+   "system_blocks": 4,
+-  "tools_sha256": "e5d8dbde2d7a65b1579b11ed6a7e6c23fcacfa91953ec28312c613c4e81eec65",
+-  "tools_bytes": 14189,
+-  "tool_count": 12,
++  "tools_sha256": "03fbfcf79f8f48e6a88c6afc8f97c353acefe27f4daaec6d1191319d13f271fa",
++  "tools_bytes": 10964,
++  "tool_count": 11,
+   "tool_names": [
+-    "bash",
+     "create_goal",
+     "edit",
+     "file_search",
+@@ -19,7 +18,7 @@
+     "write",
+     "execute_tools"
+   ],
+-  "prefix_sha256": "1df04a091c5fe8eda468684dd1c3c9afeb50d39025eaf9a284f76f47ccead2bc",
++  "prefix_sha256": "b8653b525b8d7359f288dd7772b2e7c3b1614df8bce7592796b65c59596cca1d",
+   "masks": [
+     "<WORKSPACE>",
+     "<HOME>",
+```
+
+---
+
+### Incident Patch 2: `8ceb9887` (2026-12-04)
+**Commit Message**: feat(tui): add plain-click links, multi-click selection, and target-aware context menu
+
+Add double/triple-click transcript selection (full LineLink or token on
+double-click, line content on triple-click), plain left-click link
+dispatch with drag/modifier guards and symlink re-verification, and a
+column-accurate target-aware right-click context menu for workspace
+files, directories, URLs, selections, and fenced code blocks while
+keeping Paste primary in composer and empty space.
+
+Tests:
+- codewhale-tui mouse_ui: 56 passed, 0 failed
+- codewhale-tui context_menu::tests: 12 passed, 0 failed
+Mutations:
+- multi-file column lookup bypass: 0/1 passed (failed as expected)
+- plain-click dispatch bypass: 0/1 passed (failed as expected)
+Gates: fmt, clippy (4 crates), sync-changelog, check-facts, check-runtime-routes (271 paths) PASS.
+
+Co-Authored-By: Gemini 4 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -139,6 +139,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- ### Fixed
+@@ -21,6 +21,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - Before the first web search that would go to a third-party search service, an interactive session asks once: choose the provider agents use, or turn search off. The choice is saved as `[search] third_party` (`ask`, `on` or `off`); existing search setups count as on, and unattended runs never ask.
+ - `agent action=message` now reaches a running worker: the note is applied at the worker's next step without interrupting it, and the receipt says `delivered: "next_step"`. Previously the note sat queued until a later follow-up. A worker whose input channel has closed still gets the note queued.
+ - `agent action=peek` on one worker now shows its real recent work: the last 12 tool calls with input and result previews and error flags, its latest assistant text, and a work summary with per-tool counts, edit calls and last activity time. Oldest calls are dropped first to fit the peek budget, and a missing or unreadable transcript is reported without failing the peek.
++- Inline code paths, directories, and URLs in settled TUI transcript messages link to their workspace-verified targets on hover, plain left-click, double/triple-click selection, and target-aware right-click context menus.
+ - The `speech` tool can generate audio on the active MiniMax connection's standard `/v1` route. It defaults to `speech-2.8-hd` and WAV, accepts a MiniMax voice ID, and also writes MP3, FLAC or PCM. A provider error shows MiniMax's own message and leaves an existing output file untouched. Text whose WAV, PCM or FLAC audio could pass the 128 MiB response limit (about 10 KB of UTF-8, roughly 3,500 Chinese characters) is refused before it is sent; MP3 allows about four times as much. Thanks [@octo-patch](https://github.com/octo-patch) ([#7675](https://github.com/codewhale-hq/Codewhale/pull/7675)).
+ - Configure All, Selected, or None for a named connection’s worker models. Fleet and session children check the same saved pool before dispatching. Fleet pins the admitted provider and model when starting or restoring a governed worker.
  
- - Unified non-strict `list_dir` and the remaining single-file readers (`validate_data`, `rlm`, `fim_edit`, `pandoc_convert`, and `review`) onto the verified-handle read path (with confined directory/handle verification and extension-preserving staged input for `pandoc_convert`), and enabled zero-boilerplate `provider = "<id>"` resolution across CLI and runtime config loaders for bundled OpenAI-compatible descriptors (`prime`, `tinker`, `trustedrouter`, and siblings) without requiring a manual `[providers.<id>]` boilerplate table.
-+- Bounded usage replay fingerprints (`OrderedFingerprintSet`, 4,096 unpinned cap across `SessionCostSnapshot`, `cost_status`, and the TUI) while pinning live `.late-usage/` records, `accounted_usage_sources`, and synthetic gap sentinels (failing closed when a ledger is unreadable) so saved sessions cannot grow without bound or double-count spend on reload. Journal archives (`.journal-archive/`) now stream line-by-line with a 16 MiB per-line safety bound, rotate and deduplicate losslessly into owner-only `.jsonl.xz` segments at 4 MiB without deleting history, report read-only usage and orphans in `codewhale doctor` (`--full` and `--json`), and add `codewhale sessions archive [list|compact|prune]` (dry-run by default, `--apply` gated by live-session locks) ([#6842](https://github.com/codewhale-hq/Codewhale/issues/6842)).
- - Sub-agent durable state (`subagents.v3.json`) now serializes non-empty stores compactly, strips inline `checkpoint.messages` when non-continuable or backed by `subagent-transcripts/` (hydrating resume on demand), clears ephemeral `delivery_evidence.baseline` snapshots after verification and cancel preservation, ages out abandoned `WaitingForUser` and prior-session records by wall-clock timestamp, compacts automatically in four tiers before failing a terminal receipt write (syncing evictions back into live memory), and classifies unprunable store-limit errors as deterministic `ErrorCategory::State` (`subagent_store_limit_exceeded`) instead of retrying as transient. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX) ([#7641](https://github.com/codewhale-hq/Codewhale/issues/7641)).
- - Tightened `codewhale metrics` 16 MiB inspection cap handling: session metadata and `--since` filters now admit atomically before reading session bodies or tools, `RuntimeThreadStore` walks short-circuit immediately on cap hit, partial Fleet replay tasks are preserved and flagged, JSON and human headers report `retained_bytes`, `retention_limit_bytes`, `skipped_after_cap`, and legacy `receipt_inspection_exhausted`, and undated compaction audit rows no longer leak under `--since`. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX) ([#7578](https://github.com/codewhale-hq/Codewhale/issues/7578)).
- - Hardened verified file reads and permission diagnostics across platforms: Windows `\\?\` verbatim drive and UNC paths now match read deny-lists and opened-handle boundaries consistently, unlinked credential files behind symlinked `$CODEWHALE_HOME` directories stay blocked, `read_file` refuses outside-workspace hardlinks and reports workspace directories as execution errors, `read_media` reads through a single verified file handle, PDF byte staging runs off the async runtime and closes its write handle before `pdftotext` reads it, `permissions.toml` warnings now flag unreachable action-family rules (`rlm`, `tasks`, `automation`, `github`, `File`, `Git`, `Run`, `Web`) and surface through Runtime API listings, and `/permissions` and Simplified Chinese docs align `never` posture and root-only hook scope. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis) ([#7576](https://github.com/codewhale-hq/Codewhale/issues/7576)).
 ```
 
-**File**: `crates/app-server/src/runtime_api/thread_history.rs` (modified, +2/-3)
+**File**: `crates/localization/locales/ca.json` (modified, +9/-0)
 ```diff
-@@ -1499,9 +1499,8 @@ async fn mutate_in_owner(
-                             return Ok(false);
-                         };
-                         Ok(
--                            codewhale_engine::session_manager::load_journal_archive(&dir, &id)?
--                                .iter()
--                                .any(|archived| archived.id == entry),
-+                            codewhale_engine::session_manager::load_journal_archive_ids(&dir, &id)?
-+                                .contains(&entry),
-                         )
-                     })
-                     .await
+@@ -1113,6 +1113,15 @@
+   "CtxMenuCopyMessage": "Copia el missatge",
+   "CtxMenuCopyMessageDesc": "escriu la cel·la de transcripció clicada",
+   "CtxMenuOpenInEditor": "Obre a l'editor",
++  "CtxMenuOpenLink": "Obre l'enllaç",
++  "CtxMenuCopyLink": "Copia l'enllaç",
++  "CtxMenuOpenFolder": "Obre la carpeta",
++  "CtxMenuRevealInFinder": "Mostra al Finder",
++  "CtxMenuRevealInFileManager": "Mostra al gestor de fitxers",
++  "CtxMenuCopyPath": "Copia el camí",
++  "CtxMenuCopyCode": "Copia el codi",
++  "CtxMenuLinkOpened": "S'ha obert {target}",
++  "CtxMenuOpenFailed": "No s'ha pogut obrir {target}: {error}",
+   "CtxMenuShowCell": "Mostra la cel·la",
+   "CtxMenuShowCellDesc": "desamaga aquesta cel·la de transcripció",
+   "CtxMenuHideCell": "Amaga la cel·la",
 ```
 
-**File**: `crates/engine/src/cost_status.rs` (modified, +241/-5)
+**File**: `crates/localization/locales/de.json` (modified, +9/-0)
 ```diff
-@@ -1,7 +1,7 @@
- //! Usage projections and source attribution receipts.
- 
- use codewhale_runtime::safe_label::{safe_receipt_field, sanitize_persisted_route_label};
--use std::collections::{BTreeMap, BTreeSet, HashSet};
-+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
- use std::sync::{Arc, Mutex, OnceLock};
- 
- use chrono::{DateTime, Utc};
-@@ -11,6 +11,156 @@ use crate::route_billing::BillingPresentation;
- use codewhale_config::ProviderKind;
- use codewhale_models::Usage;
- 
-+pub const MAX_USAGE_SOURCE_FINGERPRINTS: usize = 4_096;
-+
-+#[derive(Debug, Clone, Default)]
-+pub struct OrderedFingerprintSet {
-+    order: VecDeque<String>,
-+    index: HashSet<String>,
-+}
-+
-+impl OrderedFingerprintSet {
-+    #[must_use]
-+    pub fn new() -> Self {
-+        Self::default()
-+    }
-+
-+    #[must_use]
-+    pub fn len(&self) -> usize {
-+        self.order.len()
-+    }
-+
-+    #[must_use]
-+    pub fn is_empty(&self) -> bool {
-+        self.order.is_empty()
-+    }
-+
-+    #[must_use]
-+    pub fn contains(&self, value: &str) -> bool {
-+        self.index.contains(value)
-+    }
-+
-+    pub fn insert(&mut self, value: String) -> bool {
-+        if self.index.insert(value.clone()) {
-+            self.order.push_back(value);
-+            true
-+        } else {
-+            false
-+        }
-+    }
-+
-+    pub fn clear(&mut self) {
-+        self.order.clear();
-+        self.index.clear();
-+    }
-+
-+    pub fn iter(&self) -> std::collections::vec_deque::Iter<'_, String> {
-+        self.order.iter()
-+    }
-+
-+    pub fn compact_keeping_pinned(
-+        &mut self,
-+        cap: usize,
-+        mut is_pinned: impl FnMut(&str) -> bool,
-+    ) -> usize {
-+        if self.order.len() <= cap {
-+            return 0;
-+        }
-+        let excess = self.order.len() - cap;
-+        let mut evicted = 0usize;
-+        let mut retained = VecDeque::with_capacity(self.order.len().min(cap));
-+        while let Some(fingerprint) = self.order.pop_front() {
-+            if evicted < excess && !is_pinned(&fingerprint) {
-+                self.index.remove(&fingerprint);
-+                evicted += 1;
-+            } else {
-+                retained.push_back(fingerprint);
-+            }
-+        }
-+        self.order = retained;
-+        evicted
-+    }
-+}
-+
-+impl PartialEq for OrderedFingerprintSet {
-+    fn eq(&self, other: &Self) -> bool {
-+        self.index == other.index
-+    }
-+}
-+
-+impl Eq for OrderedFingerprintSet {}
-+
-+impl Extend<String> for OrderedFingerprintSet {
-+    fn extend<T: IntoIterator<Item = String>>(&mut self, iter: T) {
-+        for item in iter {
-+            self.insert(item);
-+        }
-+    }
-+}
-+
-+impl FromIterator<String> for OrderedFingerprintSet {
-+    fn from_iter<T: IntoIterator<Item = String>>(iter: T) -> Self {
-+        let mut set = Self::new();
-+        set.extend(iter);
-+        set
-+    }
-+}
-+
-+impl IntoIterator for OrderedFingerprintSet {
-+    type Item = String;
-+    type IntoIter = std::collections::vec_deque::IntoIter<String>;
-+
-+    fn into_iter(self) -> Self::IntoIter {
-+        self.order.into_iter()
-+    }
-+}
-+
-+impl<'a> IntoIterator for &'a OrderedFingerprintSet {
-+    type Item = &'a String;
-+    type IntoIter = std::collections::vec_deque::Iter<'a, String>;
-+
-+    fn into_iter(self) -> Self::IntoIter {
-+        self.order.iter()
-+    }
-+}
-+
-+impl<const N: usize> From<[String; N]> for OrderedFingerprintSet {
-+    fn from(items: [String; N]) -> Self {
-+        items.into_iter().collect()
-+    }
-+}
-+
-+impl From<BTreeSet<String>> for OrderedFingerprintSet {
-+    fn from(items: BTreeSet<String>) -> Self {
-+        items.into_iter().collect()
-+    }
-+}
-+
-+impl From<Vec<String>> for OrderedFingerprintSet {
-+    fn from(items: Vec<String>) -> Self {
-+        items.into_iter().collect()
-+    }
-+}
-+
-+impl serde::Serialize for OrderedFingerprintSet {
-+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-+    where
-+        S: serde::Serializer,
-+    {
-+        self.order.serialize(serializer)
-+    }
-+}
-+
-+impl<'de> serde::Deserialize<'de> for OrderedFingerprintSet {
-+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-+    where
-+        D: serde::Deserializer<'de>,
-+    {
-+        let items = Vec::<String>::deserialize(deserializer)?;
-+        Ok(Self::from(items))
-+    }
-+}
-+
- /// Everything a drained background accrual needs to be explained.
- ///
- /// The money and the coverage/provenance that qualify it are drained together,
-@@ -53,6 +203,7 @@ pub struct PendingBackgroundCost {
-     /// batch. These travel with the money so a session snapshot can make a
-     /// replay idempotent after reload.
-     pub usage_source_fingerprints: BTreeSet<String>,
-+    pub pinned_usage_source_fingerprints: BTreeSet<String>,
-     /// Prompt-cache classes the background routes reported, through
-     /// [`crate::pricing::token_usage_for_pricing`] so they never exceed the
-     /// input they partition (#6565). `None` until a child reports cache
-@@ -1003,11 +1154,25 @@ impl PendingBackgroundCost 
+@@ -1113,6 +1113,15 @@
+   "CtxMenuCopyMessage": "Nachricht kopieren",
+   "CtxMenuCopyMessageDesc": "angeklickte Transkriptzelle kopieren",
+   "CtxMenuOpenInEditor": "Im Editor öffnen",
++  "CtxMenuOpenLink": "Link öffnen",
++  "CtxMenuCopyLink": "Link kopieren",
++  "CtxMenuOpenFolder": "Ordner öffnen",
++  "CtxMenuRevealInFinder": "Im Finder anzeigen",
++  "CtxMenuRevealInFileManager": "Im Dateimanager anzeigen",
++  "CtxMenuCopyPath": "Pfad kopieren",
++  "CtxMenuCopyCode": "Code kopieren",
++  "CtxMenuLinkOpened": "{target} geöffnet",
++  "CtxMenuOpenFailed": "{target} konnte nicht geöffnet werden: {error}",
+   "CtxMenuShowCell": "Zelle einblenden",
+   "CtxMenuShowCellDesc": "diese Transkriptzelle einblenden",
+   "CtxMenuHideCell": "Zelle ausblenden",
 ```
 
-**File**: `crates/engine/src/session_manager.rs` (modified, +1570/-105)
+**File**: `crates/localization/locales/en.json` (modified, +9/-0)
 ```diff
-@@ -53,9 +53,107 @@ pub const WORK_GRAPH_IMPORT_ARCHIVE_DIR: &str = ".work-graph-import-archive";
- /// Per-session JSONL sidecar holding journal entries a bounded save moved out
- /// of the session document (#6842): `<sessions>/.journal-archive/<id>.jsonl`.
- pub const JOURNAL_ARCHIVE_DIR: &str = ".journal-archive";
-+const JOURNAL_ARCHIVE_ROTATE_BYTES: u64 = 4 * 1024 * 1024;
-+const JOURNAL_ARCHIVE_XZ_LEVEL: u32 = 1;
-+pub const JOURNAL_ARCHIVE_DOCTOR_WARN_BYTES: u64 = 64 * 1024 * 1024;
-+const JOURNAL_ARCHIVE_SEGMENT_SUFFIX: &str = ".jsonl.xz";
- pub const DEFAULT_SESSION_TRIM_TARGET_BYTES: u64 = 7 * 1024 * 1024;
- pub const MIN_SESSION_TRIM_TARGET_BYTES: u64 = 512 * 1024;
- 
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-+pub struct JournalArchiveSummary {
-+    pub unique_entries: usize,
-+    pub duplicate_lines: usize,
-+    pub total_bytes: u64,
-+    pub raw_bytes: u64,
-+    pub compressed_bytes: u64,
-+    pub segment_count: usize,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-+#[serde(rename_all = "snake_case")]
-+pub enum JournalArchiveSessionStatus {
-+    Active,
-+    Archived,
-+    Orphaned,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-+pub struct JournalArchiveRecord {
-+    pub session_id: String,
-+    pub status: JournalArchiveSessionStatus,
-+    pub segment_count: usize,
-+    pub compressed_segments: usize,
-+    pub has_hot_tail: bool,
-+    pub raw_bytes: u64,
-+    pub compressed_bytes: u64,
-+    pub total_bytes: u64,
-+    pub modified_at: Option<DateTime<Utc>>,
-+}
-+
-+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-+pub struct JournalArchiveInventory {
-+    pub archive_dir: PathBuf,
-+    pub present: bool,
-+    pub sessions: Vec<JournalArchiveRecord>,
-+    pub total_bytes: u64,
-+    pub raw_bytes: u64,
-+    pub compressed_bytes: u64,
-+    pub compressed_segments: usize,
-+    pub orphaned_sessions: usize,
-+    pub orphaned_bytes: u64,
-+    pub unreadable: Vec<String>,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-+pub struct JournalArchiveCompactEntry {
-+    pub session_id: String,
-+    pub before_bytes: u64,
-+    pub after_bytes: u64,
-+    pub unique_entries: usize,
-+    pub duplicate_lines_removed: usize,
-+    pub before_segments: usize,
-+    pub after_segments: usize,
-+    pub applied: bool,
-+    pub session_is_live: bool,
-+}
-+
-+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-+pub struct JournalArchiveCompactReport {
-+    pub applied: bool,
-+    pub entries: Vec<JournalArchiveCompactEntry>,
-+    pub before_bytes: u64,
-+    pub after_bytes: u64,
-+    pub duplicate_lines_removed: usize,
-+}
-+
-+#[derive(Debug, Clone, Default)]
-+pub struct JournalArchivePruneOptions {
-+    pub orphans_only: bool,
-+    pub session_id: Option<String>,
-+    pub older_than_days: Option<u64>,
-+    pub apply: bool,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-+pub struct JournalArchivePruneTarget {
-+    pub session_id: String,
-+    pub status: JournalArchiveSessionStatus,
-+    pub bytes: u64,
-+    pub segment_count: usize,
-+    pub modified_at: Option<DateTime<Utc>>,
-+    pub session_is_live: bool,
-+}
-+
-+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-+pub struct JournalArchivePruneReport {
-+    pub applied: bool,
-+    pub orphans_only: bool,
-+    pub targets: Vec<JournalArchivePruneTarget>,
-+    pub removed_bytes: u64,
-+    pub removed_files: usize,
-+}
-+
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct SessionTrimReport {
-     pub session_id: String,
-@@ -1419,13 +1517,13 @@ pub struct SessionCostSnapshot {
-     pub route_receipts: BTreeSet<String>,
-     /// Redacted provider-response identities already settled by their owning
-     /// parent or routed projection. Worker records persist the same fingerprints.
--    ///
--    /// Known limit (#6842): unbounded, ~70 bytes per background call. It is
--    /// the replay-idempotency set for money (late-usage overlay and restored
--    /// dedupe), so it is never capped; oversized metadata is refused without
--    /// changing these receipts or reading the full transcript.
--    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
--    pub usage_source_fingerprints: BTreeSet<String>,
-+    #[serde(
-+        default,
-+        skip_serializing_if = "crate::cost_status::OrderedFingerprintSet::is_empty"
-+    )]
-+    pub usage_source_fingerprints: crate::cost_status::OrderedFingerprintSet,
-+    #[serde(skip)]
-+    pub pinned_late_usage_fingerprints: std::collections::HashSet<String>,
-     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-     pub accounted_usage_sources: BTreeMap<String, crate::cost_status::UsageSourceContribution>,
-     /// Written by builds that track coverage, so a reader can tell "this session
-@@ -2377,13 +2475,22 @@ pub fn take_archived_journal_ids(session_id: &str) -> std::collections::HashSet<
-         .unwrap_or_default()
- }
- 
-+#[derive(Deserialize)]
-+struct ArchiveEntryId {
-+    id: String,
-+}
-+
-+fn is_valid_journal_archive_session_id(id: &str) -> bool {
-+    if id
+@@ -1132,6 +1132,15 @@
+   "CtxMenuCopyMessage": "Copy message",
+   "CtxMenuCopyMessageDesc": "write clicked transcript cell",
+   "CtxMenuOpenInEditor": "Open in editor",
++  "CtxMenuOpenLink": "Open link",
++  "CtxMenuCopyLink": "Copy link",
++  "CtxMenuOpenFolder": "Open folder",
++  "CtxMenuRevealInFinder": "Reveal in Finder",
++  "CtxMenuRevealInFileManager": "Reveal in file manager",
++  "CtxMenuCopyPath": "Copy path",
++  "CtxMenuCopyCode": "Copy code",
++  "CtxMenuLinkOpened": "Opened {target}",
++  "CtxMenuOpenFailed": "Could not open {target}: {error}",
+   "CtxMenuShowCell": "Show cell",
+   "CtxMenuShowCellDesc": "unhide this transcript cell",
+   "CtxMenuHideCell": "Hide cell",
 ```
 
-**File**: `crates/engine/src/session_manager/test_cases_01.rs` (modified, +157/-0)
+**File**: `crates/localization/locales/es-419.json` (modified, +9/-0)
 ```diff
-@@ -1492,6 +1492,7 @@
-                 .to_string()]
-             .into(),
-             usage_source_fingerprints: ["response-fingerprint".to_string()].into(),
-+            pinned_late_usage_fingerprints: std::collections::HashSet::new(),
-             coverage_recorded: true,
-         };
-         let json = serde_json::to_string(&full).expect("serialize");
-@@ -2097,3 +2098,159 @@
-                 .contains(LATE_USAGE_UNAVAILABLE_REASON)
-         );
-     }
-+
-+    #[test]
-+    fn save_session_bounds_usage_source_fingerprints_while_pinning_live_late_usage_ledger() {
-+        let tmp = tempdir().expect("tempdir");
-+        let manager = SessionManager::new(tmp.path().join("sessions")).expect("manager");
-+        let session_id = "bounded-late-usage-pins";
-+        save_late_usage_test_session(&manager, session_id);
-+
-+        let early_source = "late-usage-pinned-source-0";
-+        let second_source = "late-usage-pinned-source-1";
-+        let early_fp = crate::cost_status::usage_source_fingerprint(early_source);
-+        let second_fp = crate::cost_status::usage_source_fingerprint(second_source);
-+        let overflow_fp = SessionManager::late_usage_overflow_fingerprint(session_id);
-+
-+        manager
-+            .persist_late_runtime_usage(session_id, "turn-0", &late_usage_test_record(early_source))
-+            .expect("persist early late usage");
-+        manager
-+            .persist_late_runtime_usage(
-+                session_id,
-+                "turn-1",
-+                &late_usage_test_record(second_source),
-+            )
-+            .expect("persist second late usage");
-+
-+        let (late_path, _) = manager
-+            .ensure_late_usage_paths(session_id)
-+            .expect("late usage path");
-+        let mut ledger = SessionManager::load_late_usage_unlocked(&late_path).expect("load ledger");
-+        ledger.overflowed = true;
-+        SessionManager::write_late_usage_ledger(&late_path, &ledger).expect("write overflow");
-+
-+        let mut loaded = manager
-+            .load_session_snapshot(session_id)
-+            .expect("initial load with late usage");
-+        assert!(loaded.metadata.cost.usage_source_fingerprints.contains(&early_fp));
-+        assert!(loaded.metadata.cost.usage_source_fingerprints.contains(&second_fp));
-+        assert!(loaded.metadata.cost.usage_source_fingerprints.contains(&overflow_fp));
-+        let expected_tokens = loaded.metadata.total_tokens;
-+        let expected_subagent_cost = loaded.metadata.cost.subagent_cost_usd;
-+        let expected_priced = loaded.metadata.cost.priced_turns;
-+        let expected_unpriced = loaded.metadata.cost.unpriced_turns;
-+
-+        let extra_count = crate::cost_status::MAX_USAGE_SOURCE_FINGERPRINTS + 500;
-+        for index in 0..extra_count {
-+            loaded.metadata.cost.usage_source_fingerprints.insert(
-+                crate::cost_status::usage_source_fingerprint(&format!("legacy-call-{index}")),
-+            );
-+        }
-+        manager.save_session(&loaded).expect("bounded save");
-+
-+        let first_reload = manager
-+            .load_session_snapshot(session_id)
-+            .expect("first reload");
-+        assert_eq!(
-+            first_reload.metadata.cost.usage_source_fingerprints.len(),
-+            crate::cost_status::MAX_USAGE_SOURCE_FINGERPRINTS
-+        );
-+        assert!(
-+            first_reload
-+                .metadata
-+                .cost
-+                .usage_source_fingerprints
-+                .contains(&early_fp)
-+        );
-+        assert!(
-+            first_reload
-+                .metadata
-+                .cost
-+                .usage_source_fingerprints
-+                .contains(&second_fp)
-+        );
-+        assert!(
-+            first_reload
-+                .metadata
-+                .cost
-+                .usage_source_fingerprints
-+                .contains(&overflow_fp)
-+        );
-+        assert!(
-+            !first_reload
-+                .metadata
-+                .cost
-+                .usage_source_fingerprints
-+                .contains(&crate::cost_status::usage_source_fingerprint(
-+                    "legacy-call-0"
-+                ))
-+        );
-+        assert!(
-+            first_reload
-+                .metadata
-+                .cost
-+                .usage_source_fingerprints
-+                .contains(&crate::cost_status::usage_source_fingerprint(&format!(
-+                    "legacy-call-{}",
-+                    extra_count - 1
-+                )))
-+        );
-+        assert_eq!(first_reload.metadata.total_tokens, expected_tokens);
-+        assert!(
-+            (first_reload.metadata.cost.subagent_cost_usd - expected_subagent_cost).abs()
-+                < 1e-12
-+        );
-+        assert_eq!(first_reload.metadata.cost.priced_turns, expected_priced);
-+        assert_eq!(first_reload.metadata.cost.unpriced_turns, expected_unpriced);
-+
-+        let second_reload = manager
-+            .load_session_snapshot(session_id)
-+            .expect("second re
+@@ -1132,6 +1132,15 @@
+   "CtxMenuCopyMessage": "Copiar mensaje",
+   "CtxMenuCopyMessageDesc": "copiar celda de transcripción seleccionada",
+   "CtxMenuOpenInEditor": "Abrir en editor",
++  "CtxMenuOpenLink": "Abrir enlace",
++  "CtxMenuCopyLink": "Copiar enlace",
++  "CtxMenuOpenFolder": "Abrir carpeta",
++  "CtxMenuRevealInFinder": "Mostrar en Finder",
++  "CtxMenuRevealInFileManager": "Mostrar en el gestor de archivos",
++  "CtxMenuCopyPath": "Copiar ruta",
++  "CtxMenuCopyCode": "Copiar código",
++  "CtxMenuLinkOpened": "Se abrió {target}",
++  "CtxMenuOpenFailed": "No se pudo abrir {target}: {error}",
+   "CtxMenuShowCell": "Mostrar celda",
+   "CtxMenuShowCellDesc": "volver a mostrar esta celda de transcripción",
+   "CtxMenuHideCell": "Ocultar celda",
 ```
 
-**File**: `crates/engine/src/usage_persistence.rs` (modified, +21/-7)
+**File**: `crates/localization/locales/fr.json` (modified, +9/-0)
 ```diff
-@@ -1,7 +1,8 @@
- use crate::cost_status::{
-     CostScopeToken, EffectiveRouteEnvelope, EffectiveRouteUsage, RuntimeUsageDropRecord,
-     RuntimeUsageMissingReason, RuntimeUsageRecord, mark_retired_usage_source,
--    record_interactive_runtime_usage, record_interactive_runtime_usage_drop,
-+    pin_usage_source_fingerprint, record_interactive_runtime_usage,
-+    record_interactive_runtime_usage_drop,
- };
- use codewhale_models::Usage;
- 
-@@ -21,6 +22,7 @@ pub(crate) fn report_runtime_usage_record_for_origin_with_manager(
-             return false;
-         }
-         let _ = record_interactive_runtime_usage(scope, record.clone());
-+        pin_usage_source_fingerprint(scope, &record.source_id);
-         true
-     })?;
-     publication?;
-@@ -49,8 +51,12 @@ pub fn report_effective_route_for_interactive_origin_with_manager(
-     let mut durability = Ok(true);
-     match manager.with_live_session_origin(session_id, || {
-         durability = manager.persist_legacy_usage_admitted(session_id, turn_id, &record);
--        durability.as_ref().is_ok_and(|handled| *handled)
--            && record_interactive_runtime_usage(scope, record.clone())
-+        let persisted = durability.as_ref().is_ok_and(|handled| *handled);
-+        let recorded = persisted && record_interactive_runtime_usage(scope, record.clone());
-+        if persisted {
-+            pin_usage_source_fingerprint(scope, source_id);
-+        }
-+        recorded
-     }) {
-         Ok(None) => {
-             mark_retired_usage_source(scope, source_id);
-@@ -64,9 +70,13 @@ pub fn report_effective_route_for_interactive_origin_with_manager(
-         }
-         Err(_) => return false,
-     }
--    manager
-+    let persisted = manager
-         .persist_late_runtime_usage(session_id, turn_id, &record)
--        .unwrap_or(false)
-+        .unwrap_or(false);
-+    if persisted {
-+        pin_usage_source_fingerprint(scope, source_id);
-+    }
-+    persisted
- }
- 
- pub fn report_unreceipted_for_interactive_origin(
-@@ -152,7 +162,11 @@ pub fn report_missing_usage_for_interactive_origin_with_manager(
-         Ok(Some(false)) => {}
-         Err(_) => return false,
-     }
--    manager
-+    let persisted = manager
-         .persist_late_runtime_drop(session_id, turn_id, &record)
--        .unwrap_or(false)
-+        .unwrap_or(false);
-+    if persisted {
-+        pin_usage_source_fingerprint(scope, source_id);
-+    }
-+    persisted
- }
+@@ -1113,6 +1113,15 @@
+   "CtxMenuCopyMessage": "Copier le message",
+   "CtxMenuCopyMessageDesc": "copier la cellule de transcription cliquée",
+   "CtxMenuOpenInEditor": "Ouvrir dans l'éditeur",
++  "CtxMenuOpenLink": "Ouvrir le lien",
++  "CtxMenuCopyLink": "Copier le lien",
++  "CtxMenuOpenFolder": "Ouvrir le dossier",
++  "CtxMenuRevealInFinder": "Afficher dans le Finder",
++  "CtxMenuRevealInFileManager": "Afficher dans le gestionnaire de fichiers",
++  "CtxMenuCopyPath": "Copier le chemin",
++  "CtxMenuCopyCode": "Copier le code",
++  "CtxMenuLinkOpened": "Ouvert : {target}",
++  "CtxMenuOpenFailed": "Impossible d'ouvrir {target} : {error}",
+   "CtxMenuShowCell": "Afficher la cellule",
+   "CtxMenuShowCellDesc": "réafficher cette cellule de transcription",
+   "CtxMenuHideCell": "Masquer la cellule",
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/localization/locales/hi.json` (modified, +9/-0)
 ```diff
-@@ -139,6 +139,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- ### Fixed
- 
- - Unified non-strict `list_dir` and the remaining single-file readers (`validate_data`, `rlm`, `fim_edit`, `pandoc_convert`, and `review`) onto the verified-handle read path (with confined directory/handle verification and extension-preserving staged input for `pandoc_convert`), and enabled zero-boilerplate `provider = "<id>"` resolution across CLI and runtime config loaders for bundled OpenAI-compatible descriptors (`prime`, `tinker`, `trustedrouter`, and siblings) without requiring a manual `[providers.<id>]` boilerplate table.
-+- Bounded usage replay fingerprints (`OrderedFingerprintSet`, 4,096 unpinned cap across `SessionCostSnapshot`, `cost_status`, and the TUI) while pinning live `.late-usage/` records, `accounted_usage_sources`, and synthetic gap sentinels (failing closed when a ledger is unreadable) so saved sessions cannot grow without bound or double-count spend on reload. Journal archives (`.journal-archive/`) now stream line-by-line with a 16 MiB per-line safety bound, rotate and deduplicate losslessly into owner-only `.jsonl.xz` segments at 4 MiB without deleting history, report read-only usage and orphans in `codewhale doctor` (`--full` and `--json`), and add `codewhale sessions archive [list|compact|prune]` (dry-run by default, `--apply` gated by live-session locks) ([#6842](https://github.com/codewhale-hq/Codewhale/issues/6842)).
- - Sub-agent durable state (`subagents.v3.json`) now serializes non-empty stores compactly, strips inline `checkpoint.messages` when non-continuable or backed by `subagent-transcripts/` (hydrating resume on demand), clears ephemeral `delivery_evidence.baseline` snapshots after verification and cancel preservation, ages out abandoned `WaitingForUser` and prior-session records by wall-clock timestamp, compacts automatically in four tiers before failing a terminal receipt write (syncing evictions back into live memory), and classifies unprunable store-limit errors as deterministic `ErrorCategory::State` (`subagent_store_limit_exceeded`) instead of retrying as transient. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX) ([#7641](https://github.com/codewhale-hq/Codewhale/issues/7641)).
- - Tightened `codewhale metrics` 16 MiB inspection cap handling: session metadata and `--since` filters now admit atomically before reading session bodies or tools, `RuntimeThreadStore` walks short-circuit immediately on cap hit, partial Fleet replay tasks are preserved and flagged, JSON and human headers report `retained_bytes`, `retention_limit_bytes`, `skipped_after_cap`, and legacy `receipt_inspection_exhausted`, and undated compaction audit rows no longer leak under `--since`. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX) ([#7578](https://github.com/codewhale-hq/Codewhale/issues/7578)).
- - Hardened verified file reads and permission diagnostics across platforms: Windows `\\?\` verbatim drive and UNC paths now match read deny-lists and opened-handle boundaries consistently, unlinked credential files behind symlinked `$CODEWHALE_HOME` directories stay blocked, `read_file` refuses outside-workspace hardlinks and reports workspace directories as execution errors, `read_media` reads through a single verified file handle, PDF byte staging runs off the async runtime and closes its write handle before `pdftotext` reads it, `permissions.toml` warnings now flag unreachable action-family rules (`rlm`, `tasks`, `automation`, `github`, `File`, `Git`, `Run`, `Web`) and surface through Runtime API listings, and `/permissions` and Simplified Chinese docs align `never` posture and root-only hook scope. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis) ([#7576](https://github.com/codewhale-hq/Codewhale/issues/7576)).
+@@ -1113,6 +1113,15 @@
+   "CtxMenuCopyMessage": "संदेश कॉपी करें",
+   "CtxMenuCopyMessageDesc": "क्लिक किया ट्रांसक्रिप्ट सेल लिखें",
+   "CtxMenuOpenInEditor": "एडिटर में खोलें",
++  "CtxMenuOpenLink": "लिंक खोलें",
++  "CtxMenuCopyLink": "लिंक कॉपी करें",
++  "CtxMenuOpenFolder": "फ़ोल्डर खोलें",
++  "CtxMenuRevealInFinder": "Finder में दिखाएं",
++  "CtxMenuRevealInFileManager": "फ़ाइल प्रबंधक में दिखाएं",
++  "CtxMenuCopyPath": "पाथ कॉपी करें",
++  "CtxMenuCopyCode": "कोड कॉपी करें",
++  "CtxMenuLinkOpened": "{target} खोला गया",
++  "CtxMenuOpenFailed": "{target} नहीं खुल सका: {error}",
+   "CtxMenuShowCell": "सेल दिखाएँ",
+   "CtxMenuShowCellDesc": "यह ट्रांसक्रिप्ट सेल दिखाएँ",
+   "CtxMenuHideCell": "सेल छिपाएँ",
 ```
 
-**File**: `crates/tui/src/commands/contract.rs` (modified, +12/-6)
+**File**: `crates/localization/locales/id.json` (modified, +9/-0)
 ```diff
-@@ -473,14 +473,20 @@ impl CommandSessionLifecycleContext for SessionLifecycleAdapter<'_> {
-                     return Ok(None);
-                 };
-                 let mut rendered = codewhale_runtime::session_tree::render_tree(journal);
--                match manager.load_journal_archive(&session_id) {
--                    Ok(archived) if !archived.is_empty() => {
-+                match manager.journal_archive_summary(&session_id) {
-+                    Ok(Some(summary)) if summary.unique_entries > 0 => {
-+                        let size = if summary.total_bytes >= 1_048_576 {
-+                            format!("{:.1} MiB", summary.total_bytes as f64 / 1_048_576.0)
-+                        } else if summary.total_bytes >= 1_024 {
-+                            format!("{:.1} KiB", summary.total_bytes as f64 / 1_024.0)
-+                        } else {
-+                            format!("{} B", summary.total_bytes)
-+                        };
-                         rendered.push_str(&format!(
--                            "{} older off-branch entries are archived in {}/{}.jsonl \
--                                 (not drawn); `/branch <id>` restores one.\n",
--                            archived.len(),
-+                            "{} archived entries are stored in {}/ ({size}, {} segment(s), not drawn); `/branch <id>` restores one.\n",
-+                            summary.unique_entries,
-                             codewhale_engine::session_manager::JOURNAL_ARCHIVE_DIR,
--                            session_id,
-+                            summary.segment_count,
-                         ));
-                     }
-                     Ok(_) => {}
+@@ -1113,6 +1113,15 @@
+   "CtxMenuCopyMessage": "Salin pesan",
+   "CtxMenuCopyMessageDesc": "tulis sel transkrip yang diklik",
+   "CtxMenuOpenInEditor": "Buka di editor",
++  "CtxMenuOpenLink": "Buka tautan",
++  "CtxMenuCopyLink": "Salin tautan",
++  "CtxMenuOpenFolder": "Buka folder",
++  "CtxMenuRevealInFinder": "Tampilkan di Finder",
++  "CtxMenuRevealInFileManager": "Tampilkan di pengelola file",
++  "CtxMenuCopyPath": "Salin jalur",
++  "CtxMenuCopyCode": "Salin kode",
++  "CtxMenuLinkOpened": "Membuka {target}",
++  "CtxMenuOpenFailed": "Tidak dapat membuka {target}: {error}",
+   "CtxMenuShowCell": "Tampilkan sel",
+   "CtxMenuShowCellDesc": "tampilkan lagi sel transkrip ini",
+   "CtxMenuHideCell": "Sembunyikan sel",
 ```
 
 ---
 
-### Incident Patch 2: `2d30bf25` (2026-12-03)
-**Commit Message**: chore: tidy repo root, consolidate security policy, and scrub personal paths
+### Incident Patch 3: `4e1cc83c` (2026-12-04)
+**Commit Message**: fix(engine): hide shell tools in Plan execute_tools discovery and credit #7652
 
-Remove six top-level clutter entries (53 -> 47 tracked root entries) by
-deleting stray plugins/, duplicate .winget/, and duplicate root SECURITY.md,
-moving nix/package.nix into packaging/nix/, and moving checked-in fleets/
-and workflows/ into .codewhale/{fleets,workflows}/ while preserving legacy
-runtime root discovery for external user repositories.
+Behaviour: Plan mode hid shell tools from requests and tool_search, but execute_tools discovery (tools.list, tools.search, tools.describe, tools.load) could still inspect or admit them and mode_visible_catalog referenced the removed refresh_tool_search_description helper -> Plan mode now filters execute_tools discovery and deferred-toolbox receipts through mode_visible_catalog while preserving the Work activation cache for switching back.
 
-Delete dead/personal scripts and unreferenced design artifacts, consolidate
-loose scripts/ohos-* into scripts/ohos/, merge docs/images/ into
-docs/assets/windows/, move seven internal loose docs into docs/{design,architecture}/,
-link orphaned user docs in docs/README.md, fix the broken Indonesian install
-anchor and check-links exclusions, fix stale web/scripts/gt-site.mjs and
-.gitignore paths (0 shadowed tracked files), consolidate security reporting
-onto .github/SECURITY.md with [REDACTED_EMAIL], and scrub personal
-emails and machine paths across scripts, docs, and test fixtures.
+Kept: contributor commits 43371be2840 and 80599d10d91 intact.
+Adapted: dropped the stale refresh_tool_search_description call after main removed tool_search prose listing; routed load_tools_for_program and describe_tools_for_program through mode_visible_catalog; threaded Option<&[Tool]> visibility into admit_deferred_tools so Plan mode filters active_deferred_tools and evictions without mutating the Work cache; added regression coverage in plan_program_load_hides_shell_and_work_load_restores_it across tools.load, Plan-after-Work cache hiding, tools.list, tools.search, and tools.describe; updated EN/zh_hans MODES and TOOL_SURFACE docs, CHANGELOG.md, crates/tui/CHANGELO
 
-Behaviour: Repository layout drops from 53 to 47 top-level tracked entries, security policy consolidates to .github/SECURITY.md with [REDACTED_EMAIL], and personal emails/paths are
-
-**File**: `.codewhale/fleets/stopship.toml` (renamed, +2/-1)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -6,7 +6,8 @@
- #
- # Load path (when wired by workflow run --fleet):
- #   1. $CODEWHALE_HOME/fleets/stopship.toml
--#   2. <workspace>/fleets/stopship.toml  (this file)
-+#   2. <workspace>/.codewhale/fleets/stopship.toml  (this file)
-+#   3. <workspace>/fleets/stopship.toml  (legacy workspace root fallback)
- #
- # Values use the canonical Codewhale role vocabulary (explore, implement,
- # reviewer, test, advisor); keys are the workflow's own step names.
-```
-
-**File**: `.codewhale/workflows/operate_best_of_n.workflow.js` (renamed, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
-  * Workflow recipe, not a new mode or scheduler. Runtime-owned command gates
-  * and clean-baseline scoring use the optional verified candidate host seam.
-  *
-- * Run: /workflow run workflows/operate_best_of_n.workflow.js
-+ * Run: /workflow run .codewhale/workflows/operate_best_of_n.workflow.js
-  * Args: { brief, n?, strategy?, rubric?, model?, thinking?, targetFiles?, writeRoots?, evaluator? }
-  */
- export default async function (args) {
-```
-
-**File**: `.codewhale/workflows/operate_parallel_scout.workflow.js` (renamed, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-  * Operate starter — parallel scout with partial-failure synthesis.
-  *
-  * Dogfood source: docs/examples/dogfood-automatic/wf_a3_partial_failure_synthesis.workflow.js
-- * Run: /workflow run workflows/operate_parallel_scout.workflow.js
-+ * Run: /workflow run .codewhale/workflows/operate_parallel_scout.workflow.js
-  */
- export default async function () {
-   phase("Parallel scouts");
-```
-
-**File**: `.codewhale/workflows/operate_read_audit.workflow.js` (renamed, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-  * Operate starter — read-only parallel audit (scouts → synthesizer).
-  *
-  * Dogfood source: docs/examples/dogfood-automatic/wf_a1_read_only_audit.workflow.js
-- * Run: /workflow run workflows/operate_read_audit.workflow.js
-+ * Run: /workflow run .codewhale/workflows/operate_read_audit.workflow.js
-  */
- export default async function (args) {
-   phase("Scout");
-```
-
-**File**: `.codewhale/workflows/operate_staged_fix.workflow.js` (renamed, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-  * Operate starter — staged bugfix (worktree implementer → verifier).
-  *
-  * Dogfood source: docs/examples/dogfood-automatic/wf_a2_staged_bugfix.workflow.js
-- * Run: /workflow run workflows/operate_staged_fix.workflow.js
-+ * Run: /workflow run .codewhale/workflows/operate_staged_fix.workflow.js
-  */
- export default async function (args) {
-   const target = args?.target ?? "docs/AUTOMATIC_WORKFLOWS.md";
-```
-
-**File**: `.codewhale/workflows/stopship.workflow.js` (renamed, +6/-6)
-```diff
-@@ -66,12 +66,12 @@ export default workflow({
-           {
-             "agent": {
-               "id": "explore-runtime",
--              "prompt": "Verify the runtime release-orchestration owners using only the five files in scope. The host's typed run_started receipt already owns the compiled Workflow id and source path; do not re-verify the Workflow alias. `grep_files` is available directly on your surface; call it without any activation step. Use `grep_files` with `path` set to `.`, `include` set exactly to [`fleets/stopship.toml`, `crates/cli/src/lib.rs`, `crates/workflow/src/role_resolve.rs`, `crates/engine/src/tools/workflow/mod.rs`, `crates/lane/src/runtime.rs`], and `pattern` set to this high-signal alternation: `name = \"stopship\"|load_named_fleet|start_lane|resolve_workflow_agent|record_task_started|WorkflowUiEventKind::GateUpdated|WorkflowUiEventKind::RunCompleted|terminal_completed_receipt|process_exit_receipt|lane_reconciled|tmux_reconcile_folds_detached_process_exit_into_lane_status|stopship_acceptance_fixture_emits_role_gate_and_terminal_receipts`. Set `max_results` to 80 and `context_lines` to 2. Matches outside that exact include list do not count. Do not add generic field names such as `resolved_profile` or `exit_code` to the pattern. Read and search these files as needed to establish each owner before returning your verdict. Treat an exact match naming a call site, typed event constructor, reconciliation branch, or test assertion in a scoped file as source-owner evidence. Apply this decision rule literally: if you can populate all seven required SOURCE EVIDENCE entries from the search result, return APPROVE; never return BLOCK after citing all seven. Return BLOCK only when at least one named owner has no matching citation, and identify each missing owner as MISSING. The first non-empty line of your response must be exactly APPROVE or exactly BLOCK. Do not put any words before that verdict: no confirmation, summary, heading, or phrase such as `Here is the verdict`. After the verdict, include a `SOURCE EVIDENCE` section with concise `path: symbol` evidence for named Fleet loading, role-to-profile resolution, tmux Lane launch, typed task_started, gate_updated, terminal run_completed, and tmux process-exit reconciliation receipts. The terminal run_completed entry must carry both the `WorkflowUiEventKind::RunCompleted` constructor and the `terminal_completed_receipt` integration assertion. A bare verdict is invalid. Do not edit files, create branches, run shell commands, access GitHub, or infer success where source evidence is absent.",
-+              "prompt": "Verify the runtime release-orchestration owners using only the five files in scope. The host's typed run_started receipt already owns the compiled Workflow id and source path; do not re-verify the Workflow alias. `grep_files` is available directly on your surface; call it without any activation step. Use `grep_files` with `path` set to `.`, `include` set exactly to [`.codewhale/fleets/stopship.toml`, `crates/cli/src/lib.rs`, `crates/workflow/src/role_resolve.rs`, `crates/engine/src/tools/workflow/mod.rs`, `crates/lane/src/runtime.rs`], and `pattern` set to this high-signal alternation: `name = \"stopship\"|load_named_fleet|start_lane|resolve_workflow_agent|record_task_started|WorkflowUiEventKind::GateUpdated|WorkflowUiEventKind::RunCompleted|terminal_completed_receipt|process_exit_receipt|lane_reconciled|tmux_reconcile_folds_detached_process_exit_into_lane_status|stopship_acceptance_fixture_emits_role_gate_and_terminal_receipts`. Set `max_results` to 80 and `context_lines` to 2. Matches outside that exact include list do not count. Do not add generic field names such as `resolved_profile` or `exit_code` to the pattern. Read and search these files as needed to establish each owner before returning your verdict. Treat an exact match naming a call site, typed event constructor, reconciliation branch, or test assertion in a scoped file as source-owner evidence. Apply this decision rule literally: if you can populate all seven required SOURCE EVIDENCE entries from the search result, return APPROVE; never return BLOCK after citing all seven. Return BLOCK only when at least one named owner has no matching citation, and identify each missing owner as MISSING. The first non-empty line of your response must be exactly APPROVE or exactly BLOCK. Do not put any words before that verdict: no confirmation, summary, heading, or phrase such as `Here is the verdict`. After the verdict, include a `SOURCE EVIDENCE` section with concise `path: symbol` evidence for named Fleet loading, role-to-profile resolution, tmux Lane launch, typed task_started, gate_updated, terminal run_completed, and tmux process-exit reconciliation receipts. The terminal run_completed entry must carry both the `WorkflowUiEventKind::RunCompleted` constructor and the `terminal_completed_receipt` integration assertion. A bare verdict is invalid. Do not edit files, create branches, r
-```
-
-**File**: `.gitattributes` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@ crates/tui/tests/fixtures/conformance/** text eol=lf
- crates/*/assets/**/*.json text eol=lf
- crates/*/assets/**/*.md text eol=lf
- crates/*/locales/*.json text eol=lf
--workflows/*.js text eol=lf
-+.codewhale/workflows/*.js text eol=lf
- # Executable documentation: the Fleet tutorial's JSON fence is parsed by the
- # task-spec contract test, so its bytes must agree on Windows and Unix.
- docs/FLEET_WORKFLOW_TUTORIAL.md text eol=lf
-```
-
-**File**: `.github/AUTHOR_MAP` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
- # machine email seen in older history.
+@@ -212,6 +212,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
+ - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
+ - The memory guide now describes `~/.codewhale/memory/store.sqlite3` as the authoritative store, lists the bare `/memory` subcommands (`native` is an alias), and says `#` quick-add and the `remember` tool save candidates for review in Context Lens. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7677](https://github.com/codewhale-hq/Codewhale/pull/7677)).
++- Plan no longer offers shell tools such as `bash` to the model. They are left out of Plan requests, `tool_search` results and `execute_tools` discovery (`tools.list`, `tools.search`, `tools.describe`, `tools.load`), and a shell call that still arrives is refused as before. Switching back to Work offers the same tools again. Thanks [@zhuowp](https://github.com/zhuowp) ([#7652](https://github.com/codewhale-hq/Codewhale/pull/7652)).
+ - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
+ - Fixed TUI session window re-root attribution, context-pressure parity, and settled usage revision schemas: `session.window.rerooted` now attributes engine projections, empty-path transitions, and rollbacks cleanly; context-pressure meters and warnings no longer treat cumulative turn input totals as active context or fabricate `window/window` 100% critical toasts, resetting stale sticky pressure warnings across shrinks, rollbacks, and model/profile switches; and settled `UsageSourceRevision` records omit `reason` for reported/non-missing outcomes while normalizing legacy JSON records cleanly without metrics conflicts ([#7142](https://github.com/codewhale-hq/Codewhale/issues/7142)).
+ - Unified non-strict `list_dir` and the remaining single-file readers (`validate_data`, `rlm`, `fim_edit`, `pandoc_convert`, and `review`) onto the verified-handle read path (with confined directory/handle verification and extension-preserving staged input for `pandoc_convert`), and enabled zero-boilerplate `provider = "<id>"` resolution across CLI and runtime config loaders for bundled OpenAI-compatible descriptors (`prime`, `tinker`, `trustedrouter`, and siblings) without requiring a manual `[providers.<id>]` boilerplate table.
+@@ -398,6 +399,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ Thanks to [@laozidabo](https://github.com/laozidabo) for seven release, schema, metrics, import, Feishu and queued-input fixes, [@SparkofSpike](https://github.com/SparkofSpike) for the skill override report, and [@vanderberghenry-oss](https://github.com/vanderberghenry-oss) for the session window investigation. Their reports and fixes are recorded in the [0.10.5 contributor guide](https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONTRIBUTORS.md).
  
- hmbown = Hmbown <101357273+Hmbown@users.noreply.github.com>
--hmbown@gmail.com = Hmbown <101357273+Hmbown@users.noreply.github.com>
-+hunter@shannonlabs.dev = Hmbown <101357273+Hmbown@users.noreply.github.com>
- fleitz = Fred Leitz <345780+fleitz@users.noreply.github.com>
- fred.leitz@gmail.com = Fred Leitz <345780+fleitz@users.noreply.github.com>
- fleitzo@gmail.com = Fred Leitz <345780+fleitz@users.noreply.github.com>
+ Thanks to [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX), [@axobase001](https://github.com/axobase001), [@chuenchen309](https://github.com/chuenchen309), [@deosiree](https://github.com/deosiree), [@divya0795](https://github.com/divya0795), [@donglovejava](https://github.com/donglovejava), [@EddieMurphy89](https://github.com/EddieMurphy89), [@gaord](https://github.com/gaord), [@Goldloli](https://github.com/Goldloli), [@jepharaujo](https://github.com/jepharaujo), [@jperla](https://github.com/jperla), [@kevinWangSheng](https://github.com/kevinWangSheng), [@Lanqiao-Luca](https://github.com/Lanqiao-Luca), [@luochen211](https://github.com/luochen211), [@NieZhuZhu](https://github.com/NieZhuZhu), [@octo-patch](https://github.com/octo-patch), [@ruanchaves](https://github.com/ruanchaves), [@SamhandsomeLee](https://github.com/SamhandsomeLee), [@Serendo](https://github.com/Serendo), [@SparkofSpike](https://github.com/SparkofSpike), [@WTFitsmemyself](https://github.com/WTFitsmemyself), and [@ZainnQureshii](https://github.com/ZainnQureshii) for their contrib
 ```
 
----
-
-### Incident Patch 3: `d685eb78` (2026-12-03)
-**Commit Message**: chore: retire npm/deepseek-tui, organize scripts subdirs, and wire 3 CI tests
-
-Retire the deprecated private npm/deepseek-tui/ compatibility package
-(4 files) and remove its workspace/lockfile entries while keeping the
-defensive check-versions.sh guard intact.
-
-Move 17 loose zero-trap scripts out of scripts/ root (87 -> 70 loose files):
-- scripts/ci/: ci-apt-install.sh, prepare-linux-test-sandbox.sh,
-  prepare-ubuntu-build-headroom.sh, ratchet-gate.sh,
-  compiled-host-native-receipt.py, compiled-host-native-receipt.test.js
-- scripts/e2e/: concentrate-selftest.sh, concentrate-stub.py,
-  external-agent-e2e.sh, mobile-smoke.sh, verified-candidate-native-e2e.py,
-  review-eval.mjs
-- scripts/release/: contributor-wall.py
-- scripts/dsh-plugin-acceptance/: convert-plugin.py, test_convert_plugin.py
-- scripts/catalog/: catalog_models_dev.py, catalog_models_dev_test.py
-
-Update every internal repo-root path, workflow caller, test, README + 18
-README translations, and re-rendered models_dev.bundled.json metadata line.
-Wire 3 previously unwired test suites into ci.yml (compiled-host-native-receipt.test.js,
-test_ci_migration_wiring.py, test_check_command_session_proof.py) and fix
-the stale -p cod
-
-**File**: `.github/scripts/release-workflows.test.js` (modified, +2/-2)
+**File**: `crates/engine/src/core/engine/tool_catalog.rs` (modified, +107/-7)
 ```diff
-@@ -102,7 +102,7 @@ for (const name of ["Run tests", "Run native containment tests", "Run doctests"]
+@@ -984,15 +984,14 @@ pub(super) fn mode_visible_catalog(
+     if mode != AppMode::Plan {
+         return std::borrow::Cow::Borrowed(catalog);
+     }
+-    let mut visible: Vec<_> = catalog
++    let visible: Vec<_> = catalog
+         .iter()
+         .filter(|tool| {
+             !is_shell_tool_name(&tool.name)
+                 && !super::turn_loop::mode_blocks_command_execution(mode, &tool.name)
+         })
+         .cloned()
+         .collect();
+-    refresh_tool_search_description(&mut visible);
+     std::borrow::Cow::Owned(visible)
  }
- assert.match(ciSuite, /RUST_MIN_STACK: '16777216'/);
  
--const receiptScript = read("scripts/compiled-host-native-receipt.py");
-+const receiptScript = read("scripts/ci/compiled-host-native-receipt.py");
- const receiptNames = [
-   receiptScript.match(/^COMPILED = "([^"]+)"$/m)[1],
-   receiptScript.match(/^MEMORY = "([^"]+)"$/m)[1],
-@@ -112,7 +112,7 @@ const nativeFilter = ciSuite.match(/NATIVE_FILTER: >-\n([\s\S]*?)\n    steps:/)[
- assert.deepEqual(
-   [...nativeFilter.matchAll(/test\(=([^)]+)\)/g)].map((m) => m[1]).sort(),
-   receiptNames.sort(),
--  "NATIVE_FILTER must list exactly the tests scripts/compiled-host-native-receipt.py requires",
-+  "NATIVE_FILTER must list exactly the tests scripts/ci/compiled-host-native-receipt.py requires",
- );
+@@ -2336,6 +2335,7 @@ fn execute_tool_search_inner(
+     let (payload, metadata) = admit_deferred_tools(
+         Admission::Search,
+         catalog,
++        (mode == AppMode::Plan).then_some(&*visible),
+         active_tools,
+         cache,
+         measure,
+@@ -2382,6 +2382,7 @@ impl Admission {
+ fn admit_deferred_tools(
+     admission: Admission,
+     catalog: &[Tool],
++    visible: Option<&[Tool]>,
+     active_tools: &mut HashSet<String>,
+     cache: Option<&mut crate::core::session::ToolActivationCache>,
+     measure: &mut crate::core::session::ToolActivationMeasurer<'_>,
+@@ -2395,7 +2396,7 @@ fn admit_deferred_tools(
+     if let Some(cache) = cache {
+         if discovered.is_empty() {
+             toolbox = Some(json!({
+-                "active_deferred_tools": cache.names().filter(|name| mode != AppMode::Plan || catalog_contains_tool(&visible, name)).collect::<Vec<_>>(),
++                "active_deferred_tools": cache.names().filter(|name| visible.is_none_or(|visible| catalog_contains_tool(visible, name))).collect::<Vec<_>>(),
+                 "added_wire_schema_bytes": Value::Null,
+                 "soft_name_target": crate::core::session::TOOL_ACTIVATION_CACHE_MAX_NAMES,
+                 "soft_wire_byte_target": crate::core::session::TOOL_ACTIVATION_CACHE_MAX_SCHEMA_BYTES,
+@@ -2405,7 +2406,7 @@ fn admit_deferred_tools(
+         } else {
+             let delta = cache.activate_measured(catalog, &discovered, measure)?;
+             toolbox = Some(json!({
+-                "active_deferred_tools": cache.names().filter(|name| mode != AppMode::Plan || catalog_contains_tool(&visible, name)).collect::<Vec<_>>(),
++                "active_deferred_tools": cache.names().filter(|name| visible.is_none_or(|visible| catalog_contains_tool(visible, name))).collect::<Vec<_>>(),
+                 "added_wire_schema_bytes": delta.schema_bytes,
+                 "soft_name_target": crate::core::session::TOOL_ACTIVATION_CACHE_MAX_NAMES,
+                 "soft_wire_byte_target": crate::core::session::TOOL_ACTIVATION_CACHE_MAX_SCHEMA_BYTES,
+@@ -2418,7 +2419,7 @@ fn admit_deferred_tools(
+                 .into_iter()
+                 .filter(|name| {
+                     !active_tools.contains(name)
+-                        && (mode != AppMode::Plan || catalog_contains_tool(&visible, name))
++                        && visible.is_none_or(|visible| catalog_contains_tool(visible, name))
+                 })
+                 .collect();
+             cache_rejected = delta.rejected;
+@@ -2492,13 +2493,15 @@ fn admission_result(payload: &Value, metadata: Value) -> ToolResult {
+ pub(super) fn load_tools_for_program(
+     input: &Value,
+     catalog: &[Tool],
++    mode: AppMode,
+     active_tools: &mut HashSet<String>,
+     cache: &mut crate::core::session::ToolActivationCache,
+     measure: &mut crate::core::session::ToolActivationMeasurer<'_>,
+ ) -> Result<ToolResult, ToolError> {
+     let ProgramDiscovery::Load { names } = ProgramDiscovery::parse(input)? else {
+         return Err(ToolError::invalid_input("expected a tools.load request"));
+     };
++    let visible = mode_visible_catalog(catalog, mode);
+     let mut seen = HashSet::new();
+     let mut deferred = Vec::new();
+     let mut already_available = Vec::new();
+@@ -2507,11 +2510,11 @@ pub(super) fn load_tools_for_program(
+         if !seen.insert(name) {
+             continue;
+         }
+-        match catalog.iter().find(|tool| tool.name == name) {
++        match visible.iter().find(|tool| tool.name == name) {
+             None => unavailable.push(json!({
+                 "type": "unavailable_tool_reference",
+                 "tool_name": name,
+-                "reason": unknown_program_tool_message(catalog, name),
++                "reason": unknown_program_tool_message(&visible, name),
+             })),
+             Some(tool) if is_eager_wire_tool(tool, active_tools, Some(&*cache)) => {
+                 already_available.push(name.to_string());
+@@ -2522,6 +2525,7 @@ pub(super) fn load_tools_for_program(
+     let (mut payload, mut metadata) = admit_deferred_tools(
+         Admission::ProgramLoad,
+         catalog,
++        (mode == AppMode::Plan).then_some(&*visible),
+         active_tools,
+         Some(cache),
+         measure,
+@@ -3234,3 +3238,99 @@ fn plan_visibility_keeps_work_catalog_available() {
+     let request = active_tools_for_request(&work, &active, true).expect("Work tools");
+     assert!(request.iter().any(|tool| tool.n
+```
+
+**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +5/-1)
+```diff
+@@ -5616,6 +5616,7 @@ impl Engine {
+                 let loaded = super::tool_catalog::load_tools_for_program(
+                     &plan.input,
+                     tool_catalog,
++                    mode,
+                     active_tool_names,
+                     &mut self.session.tool_activation_cache,
+                     &mut |names| {
+@@ -5634,7 +5635,10 @@ impl Engine {
+                 }
+                 loaded
+             } else {
+-                super::tool_catalog::describe_tools_for_program(&plan.input, tool_catalog)
++                super::tool_catalog::describe_tools_for_program(
++                    &plan.input,
++                    &super::tool_catalog::mode_visible_catalog(tool_catalog, mode),
++                )
+             };
+             activity
+                 .complete(crate::tools::activity::operation_outcome(
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -212,6 +212,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
+ - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
+ - The memory guide now describes `~/.codewhale/memory/store.sqlite3` as the authoritative store, lists the bare `/memory` subcommands (`native` is an alias), and says `#` quick-add and the `remember` tool save candidates for review in Context Lens. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7677](https://github.com/codewhale-hq/Codewhale/pull/7677)).
++- Plan no longer offers shell tools such as `bash` to the model. They are left out of Plan requests, `tool_search` results and `execute_tools` discovery (`tools.list`, `tools.search`, `tools.describe`, `tools.load`), and a shell call that still arrives is refused as before. Switching back to Work offers the same tools again. Thanks [@zhuowp](https://github.com/zhuowp) ([#7652](https://github.com/codewhale-hq/Codewhale/pull/7652)).
+ - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
+ - Fixed TUI session window re-root attribution, context-pressure parity, and settled usage revision schemas: `session.window.rerooted` now attributes engine projections, empty-path transitions, and rollbacks cleanly; context-pressure meters and warnings no longer treat cumulative turn input totals as active context or fabricate `window/window` 100% critical toasts, resetting stale sticky pressure warnings across shrinks, rollbacks, and model/profile switches; and settled `UsageSourceRevision` records omit `reason` for reported/non-missing outcomes while normalizing legacy JSON records cleanly without metrics conflicts ([#7142](https://github.com/codewhale-hq/Codewhale/issues/7142)).
+ - Unified non-strict `list_dir` and the remaining single-file readers (`validate_data`, `rlm`, `fim_edit`, `pandoc_convert`, and `review`) onto the verified-handle read path (with confined directory/handle verification and extension-preserving staged input for `pandoc_convert`), and enabled zero-boilerplate `provider = "<id>"` resolution across CLI and runtime config loaders for bundled OpenAI-compatible descriptors (`prime`, `tinker`, `trustedrouter`, and siblings) without requiring a manual `[providers.<id>]` boilerplate table.
+@@ -398,6 +399,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ Thanks to [@laozidabo](https://github.com/laozidabo) for seven release, schema, metrics, import, Feishu and queued-input fixes, [@SparkofSpike](https://github.com/SparkofSpike) for the skill override report, and [@vanderberghenry-oss](https://github.com/vanderberghenry-oss) for the session window investigation. Their reports and fixes are recorded in the [0.10.5 contributor guide](https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONTRIBUTORS.md).
  
- const suiteCallers = {};
+ Thanks to [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX), [@axobase001](https://github.com/axobase001), [@chuenchen309](https://github.com/chuenchen309), [@deosiree](https://github.com/deosiree), [@divya0795](https://github.com/divya0795), [@donglovejava](https://github.com/donglovejava), [@EddieMurphy89](https://github.com/EddieMurphy89), [@gaord](https://github.com/gaord), [@Goldloli](https://github.com/Goldloli), [@jepharaujo](https://github.com/jepharaujo), [@jperla](https://github.com/jperla), [@kevinWangSheng](https://github.com/kevinWangSheng), [@Lanqiao-Luca](https://github.com/Lanqiao-Luca), [@luochen211](https://github.com/luochen211), [@NieZhuZhu](https://github.com/NieZhuZhu), [@octo-patch](https://github.com/octo-patch), [@ruanchaves](https://github.com/ruanchaves), [@SamhandsomeLee](https://github.com/SamhandsomeLee), [@Serendo](https://github.com/Serendo), [@SparkofSpike](https://github.com/SparkofSpike), [@WTFitsmemyself](https://github.com/WTFitsmemyself), and [@ZainnQureshii](https://github.com/ZainnQureshii) for their contrib
 ```
 
-**File**: `.github/workflows/catalog-refresh.yml` (modified, +8/-8)
+**File**: `docs/CONTRIBUTORS.md` (modified, +1/-0)
 ```diff
-@@ -47,7 +47,7 @@ jobs:
-       - name: Decide whether the pin is due
-         id: pin
-         run: |
--          if python3 scripts/catalog_models_dev.py seed age --max-days 7; then
-+          if python3 scripts/catalog/catalog_models_dev.py seed age --max-days 7; then
-             echo "due=false" >> "$GITHUB_OUTPUT"
-           else
-             echo "due=true" >> "$GITHUB_OUTPUT"
-@@ -56,9 +56,9 @@ jobs:
-         env:
-           CODEWHALE_MODELS_DEV_PATH: ${{ runner.temp }}/models-dev-catalog.json
-         run: |
--          python3 scripts/catalog_models_dev.py seed discover --write --snapshot "$CODEWHALE_MODELS_DEV_PATH" | tee "$RUNNER_TEMP/discover.txt"
--          python3 scripts/catalog_models_dev.py seed lock > "$RUNNER_TEMP/lock-report.txt"
--          python3 scripts/catalog_models_dev.py seed render
-+          python3 scripts/catalog/catalog_models_dev.py seed discover --write --snapshot "$CODEWHALE_MODELS_DEV_PATH" | tee "$RUNNER_TEMP/discover.txt"
-+          python3 scripts/catalog/catalog_models_dev.py seed lock > "$RUNNER_TEMP/lock-report.txt"
-+          python3 scripts/catalog/catalog_models_dev.py seed render
-           (cd web && node scripts/derive-facts.mjs)
-       - name: Decide whether anything material changed
-         id: change
-@@ -80,9 +80,9 @@ jobs:
-         run: |
-           status=0
-           {
--            python3 scripts/catalog_models_dev.py seed render --check || status=1
--            python3 scripts/catalog_models_dev.py seed age --max-days 30 || status=1
--            python3 -m unittest scripts/catalog_models_dev_test.py || status=1
-+            python3 scripts/catalog/catalog_models_dev.py seed render --check || status=1
-+            python3 scripts/catalog/catalog_models_dev.py seed age --max-days 30 || status=1
-+            python3 -m unittest scripts/catalog/catalog_models_dev_test.py || status=1
-             (cd web && node scripts/check-facts.mjs) || status=1
-           } > "$RUNNER_TEMP/checks.txt" 2>&1
-           if [ "$status" -eq 0 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
-@@ -123,7 +123,7 @@ jobs:
-             cat "$RUNNER_TEMP/discover.txt"
-             echo '```'
-             echo
--            echo "Checks run in the job: \`seed render --check\`, \`seed age --max-days 30\`, \`scripts/catalog_models_dev_test.py\`, \`web/scripts/check-facts.mjs\`: $([ "$CHECKS_OK" = true ] && echo passed || echo FAILED, see the job log; this PR is a draft)."
-+            echo "Checks run in the job: \`seed render --check\`, \`seed age --max-days 30\`, \`scripts/catalog/catalog_models_dev_test.py\`, \`web/scripts/check-facts.mjs\`: $([ "$CHECKS_OK" = true ] && echo passed || echo FAILED, see the job log; this PR is a draft)."
-             echo
-             echo "To stop proposing a model, add its id to \`[discover].skip\` in \`scripts/catalog/models_dev_seed.toml\`."
-           } > "$RUNNER_TEMP/pr-body.md"
-```
-
-**File**: `.github/workflows/ci-test-suite.yml` (modified, +7/-7)
-```diff
-@@ -138,14 +138,14 @@ jobs:
-       - name: Install Linux system dependencies
-         if: inputs.os == 'ubuntu-latest'
-         run: |
--          bash scripts/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
--          sh scripts/prepare-linux-test-sandbox.sh
-+          bash scripts/ci/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
-+          sh scripts/ci/prepare-linux-test-sandbox.sh
-       - name: Ubuntu build headroom
-         # Reuse the same fixed hosted-runner provisioning as Safety and Lint.
-         # Exit 143 is a shutdown observation, not proof of OOM or timeout.
-         if: inputs.os == 'ubuntu-latest'
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - uses: Swatinem/rust-cache@v2
-         if: runner.environment != 'self-hosted'
-         with:
-@@ -282,7 +282,7 @@ jobs:
-       # on the shared-process step above and in scripts/dev-cargo.sh.
-       RUST_MIN_STACK: '16777216'
-       # The exact-image Native containment tests (and, on Windows, the LPAC
--      # owner and profile tests) that scripts/compiled-host-native-receipt.py
-+      # owner and profile tests) that scripts/ci/compiled-host-native-receipt.py
-       # requires in ONE JUnit report. Shard 1 runs them in their own nextest
-       # invocation and every shard excludes them from its partition, so each
-       # still runs exactly once. release-workflows.test.js keeps this list equal
-@@ -323,8 +323,8 @@ jobs:
-       - name: Install Linux system dependencies
-         if: inputs.os == 'ubuntu-latest'
-         run: |
--          bash scripts/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
--          sh scripts/prepare-linux-test-sandbox.sh
-+          bash scripts/ci/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
-+          sh scripts/ci/prepare-linux-test-sandbox.sh
-       - uses: taiki-e/install-action@b6620ca104fb7b50dafa1109be9622abc1fdd381
-         with:
-           tool: cargo-nextest@0.9.151
-@@ -438,7 +438,7 @@ jobs:
-           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-           git diff --exit-code
-           git diff --cached --exit-code
--          python3 scripts/compiled-host-native-receipt.py \
-+          python3 scripts/ci/compiled-host-native-receipt.py \
-             --junit "$RUNNER_TEMP/native-junit.xml" \
-             --compiled-image "$CODEWHALE_COMPILED_HOST_TEST_BINARY" \
-             --bundle crates/engine/extension-host/dist/codewhale-extension-host.mjs \
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +30/-27)
-```diff
-@@ -218,6 +218,9 @@ jobs:
-           node --test .github/scripts/d8-executable.test.js
-           node --test scripts/release/assemble-release-assets.test.js
-           node --test scripts/release/ensure-release-assets-absent.test.js
-+          python3 -B scripts/test_ci_migration_wiring.py
-+          python3 -B -m unittest scripts/test_check_command_session_proof.py
-+          node --test scripts/ci/compiled-host-native-receipt.test.js
-           node --test scripts/release/verify-release-inventory.test.js
-       - name: Run runtime web client tests
-         # crates/app-server/tests/runtime_web_client.test.mjs exercises the embedded
-@@ -243,7 +246,7 @@ jobs:
-       - name: Check offline plugin conversion
-         # Pinned upstream YAML is data only; only our synthetic Node fixtures run.
-         # Always on: scripts and fixture changes must not depend on Rust CI filters.
--        run: python3 -B scripts/test_convert_plugin.py -v
-+        run: python3 -B scripts/dsh-plugin-acceptance/test_convert_plugin.py -v
+@@ -65,6 +65,7 @@ visible credit in commits, the changelog or release notes, and this contributor
+ - **[kevinWangSheng](https://github.com/kevinWangSheng)** — first contribution: corrected the English and Simplified Chinese keybinding guides to describe how a legacy `tui.toml` is folded into `settings.toml` ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)), and rewrote both memory guides around the authoritative `store.sqlite3` and candidate captures ([#7677](https://github.com/codewhale-hq/Codewhale/pull/7677)).
+ - **[octo-patch](https://github.com/octo-patch)** — added MiniMax HTTP speech synthesis to the `speech` tool, with MiniMax models, voice IDs and MP3, WAV, FLAC and PCM output in both the native and bundled-host paths ([#7675](https://github.com/codewhale-hq/Codewhale/pull/7675)).
+ - **[ruanchaves](https://github.com/ruanchaves)** — filled Fleet role usage and USD/CNY cost in `codewhale metrics --roles` from the session each worker's receipt links ([#7678](https://github.com/codewhale-hq/Codewhale/pull/7678)).
++- **[zhuowp](https://github.com/zhuowp)** (git author `z27014`) — stopped Plan from offering shell tools to the model while keeping the Work toolbox intact for the switch back ([#7652](https://github.com/codewhale-hq/Codewhale/pull/7652)).
  
-   integrations:
-     name: Integrations
-@@ -406,11 +409,11 @@ jobs:
-           echo "SCCACHE_IDLE_TIMEOUT=0" >> "${GITHUB_ENV}"
-       - name: Install Linux system dependencies
-         run: |
--          bash scripts/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
--          sh scripts/prepare-linux-test-sandbox.sh
-+          bash scripts/ci/ci-apt-install.sh libdbus-1-dev pkg-config bubblewrap apparmor-profiles
-+          sh scripts/ci/prepare-linux-test-sandbox.sh
-       - name: Ubuntu build headroom
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - uses: Swatinem/rust-cache@v2
-         with:
-           cache-bin: false
-@@ -473,10 +476,10 @@ jobs:
-           echo "SCCACHE_IDLE_TIMEOUT=0" >> "${GITHUB_ENV}"
-       - name: Install Linux system dependencies
-         run: |
--          bash scripts/ci-apt-install.sh libdbus-1-dev pkg-config
-+          bash scripts/ci/ci-apt-install.sh libdbus-1-dev pkg-config
-       - name: Ubuntu build headroom
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - uses: Swatinem/rust-cache@v2
-         with:
-           cache-bin: false
-@@ -528,9 +531,9 @@ jobs:
-         # check fails a pin that has silently rotted: render --check only proves
-         # the asset matches the lock, never that the lock is recent.
-         run: |
--          python3 scripts/catalog_models_dev.py seed render --check
--          python3 scripts/catalog_models_dev.py seed age --max-days 30
--          python3 -m unittest scripts/catalog_models_dev_test.py
-+          python3 scripts/catalog/catalog_models_dev.py seed render --check
-+          python3 scripts/catalog/catalog_models_dev.py seed age --max-days 30
-+          python3 -m unittest scripts/catalog/catalog_models_dev_test.py
-       - name: Check command-contract prototype boundary
-         run: |
-           python3 scripts/test_check_command_crate_boundaries.py
-@@ -559,24 +562,24 @@ jobs:
-           python3 scripts/test_check_blocking_calls_budget.py
-       # The four budget ratchets below (dead-code, blocking-calls,
-       # runtime-contract, persistence-backlog) assert whole-repo properties.
--      # scripts/ratchet-gate.sh blocks on a failure and prints the `--update`
-+      # scripts/ci/ratchet-gate.sh blocks on a failure and prints the `--update`
-       # receipt command that lands the fix.
-       - name: Check dead-code budget
-         run: >-
--          bash scripts/ratchet-gate.sh --name dead-code
-+          bash scripts/ci/ratchet-gate.sh --name dead-code
-           --update "python3 scripts/check-dead-code-budget.py --update"
-           -- python3 scripts/check-dead-code-budget.py
-       # Ratchet for blocking calls that could park Tokio workers: any new
-       # thread::sleep/std::fs site outside spawn_blocking, dedicated-thread,
-       # or test scopes must be isolated or budgeted (#6149).
-       - name: Check blocking-calls budget
-         run: >-
--          bash scripts/ratchet-gate.sh --name blocking-calls
-+          bash scripts/ci/ratchet-gate.sh --name blocking-calls
-           --update "python3 scripts/check-blocking-calls-budget.py --update"
-           -- python3 scripts/check-blocking-calls-budget.py
-       - name: Check swallowed-errors budget
-         run: >-
--          bash scripts/ratchet-gate.sh --name swallowed-errors
-+          bash scripts/ci/ratchet-gate.sh --name swallowed-errors
-           --update "python3 scripts/check-swallowed-errors-budget.py --update"
-           -- python3 scripts/check-swallowed-errors-budget.py
-       - name: Test runtime-contract measurement harness
-@@ -597,7 +600,7 @@ jobs:
-       # the measurement script runs only locked, ignored Rust metric tests.
-       - name: Check runtime-contract budget
-         run: >-
--          bash scripts/ratchet-gate.sh --name r
+ For 0.10.5, [@laozidabo](https://github.com/laozidabo) contributed fixes in #7658–#7664, [@SparkofSpike](https://github.com/SparkofSpike) reported the skill override issue in #7666, and [@vanderberghenry-oss](https://github.com/vanderberghenry-oss) documented session window changes in #7142.
+ 
 ```
 
-**File**: `.github/workflows/release-parity.yml` (modified, +2/-2)
+**File**: `docs/MODES.md` (modified, +1/-1)
 ```diff
-@@ -59,7 +59,7 @@ jobs:
-             sleep 15
-           done
-           sudo apt-get install -y libdbus-1-dev pkg-config bubblewrap apparmor-profiles
--          sh scripts/prepare-linux-test-sandbox.sh
-+          sh scripts/ci/prepare-linux-test-sandbox.sh
-       # Restore after the trusted lockfile is on disk. Key is OS + arch +
-       # explicit stable toolchain + rust-cache's Cargo.lock / rust-toolchain
-       # hash. Never interpolate github.event, github.ref, github.sha, or inputs.
-@@ -90,7 +90,7 @@ jobs:
-         # Same fixed ephemeral-runner provisioning as CI Safety, Lint, and Test.
-         # Resource headroom is preventive; a shutdown alone does not prove OOM.
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - name: Build canonical executable for acceptance tests
-         run: cargo build -p codewhale-cli --bin codewhale --all-features --locked
-       - name: Workspace tests
+@@ -22,7 +22,7 @@ Before assigning steps, query `agent(action="roster")` for the saved Fleet
+ models and roles. A plan child can select a listed model with `model`, or use
+ the saved `role`/`profile` assignment. An Exact Fleet fixes each member's route.
+ 
+-Plan omits command execution tools from interactive request definitions and available tool-search results. Calls carried in history remain subject to the execution permission check.
++Plan omits command execution tools from interactive request definitions, available tool-search results and `execute_tools` discovery. Calls carried in history remain subject to the execution permission check.
+ 
+ ## TUI Modes
+ 
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
+**File**: `docs/TOOL_SURFACE.md` (modified, +1/-1)
 ```diff
-@@ -566,7 +566,7 @@ jobs:
-           sudo apt-get install -y libdbus-1-dev pkg-config
-       - name: Ubuntu build headroom
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - name: Require the clean release tag checkout before crates.io publish
-         env:
-           VERSION: ${{ needs.resolve.outputs.version }}
+@@ -77,7 +77,7 @@ The direct schemas deliberately stay small:
+ | `tool_search` | `query`, optional matching controls | Discover policy-allowed deferred tools and add selected schemas to this conversation's toolbox. Offered only where `execute_tools` is not eager. |
+ 
+ Tools keep their names across modes. Plan omits shell tools such as `bash` from
+-model requests and tool search, and refuses shell calls and file mutations.
++model requests, tool search and `execute_tools` discovery, and refuses shell calls and file mutations.
+ Work routes those calls through approval, sandbox, trusted-path,
+ repository-law, and managed-policy gates. Full Access changes
+ ordinary approval behavior but does not bypass hard safety or repository law.
 ```
 
-**File**: `.github/workflows/toolchain-drift.yml` (modified, +2/-2)
+**File**: `docs/zh_hans/MODES.md` (modified, +1/-1)
 ```diff
-@@ -29,10 +29,10 @@ jobs:
-           toolchain: stable
-           components: clippy
-       - name: Install Linux system dependencies
--        run: bash scripts/ci-apt-install.sh libdbus-1-dev pkg-config
-+        run: bash scripts/ci/ci-apt-install.sh libdbus-1-dev pkg-config
-       - name: Ubuntu build headroom
-         shell: bash
--        run: bash scripts/prepare-ubuntu-build-headroom.sh
-+        run: bash scripts/ci/prepare-ubuntu-build-headroom.sh
-       - name: Toolchain versions
-         run: rustc +stable --version && cargo +stable --version
-       - name: cargo +stable clippy
-```
-
-**File**: `.github/workflows/triage.yml` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ jobs:
-                 [/^(crates\/(app-server|app-server-protocol)|npm\/runtime-sdk)\//, 'area:runtime-api'],
-                 [/^crates\/models\//, 'area:providers'],
-                 [/^(crates\/localization|docs\/zh_hans)\//, 'area:localization'],
--                [/^(npm\/(codewhale|deepseek-tui)|scripts\/release)\//, 'area:install'],
-+                [/^(npm\/codewhale|scripts\/release)\//, 'area:install'],
-                 [/^(\.github|scripts\/ci)\//, 'area:ci'],
-                 [/^apps\/desktop\//, 'area:desktop'],
-                 [/^(apps\/web|web)\//, 'area:web'],
+@@ -33,7 +33,7 @@ Workflow 通过同一个子智能体运行时执行命名步骤；Fleet 管理
+ |:---|:---:|:---:|
+ | `read` 与策略允许的延迟研究工具 | 是 | 是 |
+ | `write` 和 `edit` | 可见名称；执行被拒绝 | 受审批与策略门控 |
+-| `bash` | 可见名称；执行被拒绝 | 受审批与策略门控；并行或隔离有帮助时优先委托 |
++| `bash` | 不出现在工具定义、工具搜索和 `execute_tools` 发现结果中；执行被拒绝 | 受审批与策略门控；并行或隔离有帮助时优先委托 |
+ | `agent` | 可以，受子智能体深度权限约束 | 可以，受子智能体深度权限约束 |
+ | 延迟的原生、MCP 与插件工具 | 策略允许时可在 `execute_tools` 内发现或按名称直接调用（`code_mode = false` 时通过 `tool_search`） | 相同 |
+ | 付费或外部服务工具 | 遵循权限姿态 | 遵循权限姿态 |
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7675** (closed): Add MiniMax HTTP synthesis to the speech tool (@octo-patch)
+- **PR #7674** (closed): docs(keybindings): say tui.toml is folded into settings.toml, not a pending keymap store (@kevinWangSheng)
 - **PR #7643** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #7642** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /crates/engine/extension-host in the npm_and_yarn group across 1 directory (@dependabot[bot])
 - **PR #7639** (2026-12-01): fix(wecom): finish the open preview on observation timeout (@NieZhuZhu)
 - **PR #7638** (2026-12-01): fix(runtime-sdk): honor the last SSE event and valid ID (@NieZhuZhu)
-- **PR #7637** (2026-12-01): Preserve triple backticks inside Telegram code blocks (@NieZhuZhu)
-- **PR #7636** (2026-12-01): docs(bridges): give the Feishu and WeCom group prefix as /ds, not /cw (@divya0795)
 
 ---
 
@@ -2975,31 +2589,35 @@ the stale -p cod
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine,tui): bound usage replay fingerprints and add lossless journal archive re
+## X. engine): resolve integration review bugs in wake sweeper, thread origin, and tes
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/client/chat.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17130de2`: engine,tui): bound usage replay fingerprints and add lossless journal archive retention (Refs #6842). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5a140af`: engine): resolve integration review bugs in wake sweeper, thread origin, and test goldens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/client/chat.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Bounded usage replay fingerprints (`OrderedFingerprintSet`, 4,096 unpinned cap across `SessionCostSnapshot`, `cost_status`, and the TUI) while pinning live `.late-usage/` records, `accounted_usage_sources`, and synthetic gap sentinels (failing closed when a ledger is unreadable) so saved sessions cannot grow without bound or double-count spend on reload. Journal archives (`.journal-archive/`) now stream line-by-line with a 16 MiB per-line safety bound, rotate and deduplicate losslessly into owner-only `.jsonl.xz` segments at 4 MiB without deleting history, report read-only usage and orphans in `codewhale doctor` (`--full` and `--json`), and add `codewhale sessions archive [list|compact|prune]` (dry-run by default, `--apply` gated by live-session locks) ([#6842](https://github.com/codewhale-hq/Codewhale/issues/6842)).
+    use codewhale_config::descriptors::defaults::DEFAULT_OPENAI_BASE_URL;
+    const DEFAULT_GOOGLE_BASE_URL: &str =
+        "https://generativelanguage.googleapis.com/v1beta/openai/";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    use codewhale_config::descriptors::defaults::{
+        DEFAULT_GOOGLE_BASE_URL, DEFAULT_OPENAI_BASE_URL,
+    };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17130de2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5a140af` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

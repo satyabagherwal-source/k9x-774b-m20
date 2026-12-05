@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-IOSR",
-    "timestamp": "2026-12-03T15:25:52.779Z",
-    "repository": "MetrolistGroup/Metrolist",
-    "learningId": "learn-github-metrolistgroup-metrolist",
-    "contentHash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-IS6E",
-    "timestamp": "2026-12-03T15:25:57.158Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-VI5H",
     "timestamp": "2026-12-03T15:35:50.693Z",
     "repository": "Comfy-Org/MOSS-Image",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "6fa143b77e3996cbf606acffc05cd2d96a63e67eee813843bed9c1be47f09950",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HQXB",
+    "timestamp": "2026-12-05T02:24:40.079Z",
+    "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+    "contentHash": "cc466e74d7168d2c1807f170d21ca33cf2b6bcd3511ab7e788a09ef1cb11c8ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HT5E",
+    "timestamp": "2026-12-05T02:24:42.962Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

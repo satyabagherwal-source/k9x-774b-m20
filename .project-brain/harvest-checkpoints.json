@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T02:14:58.448Z",
+  "last_updated": "2026-12-05T02:24:42.977Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
-      "verified_at": "2026-12-04T17:52:13.377Z",
+      "content_hash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
+      "verified_at": "2026-12-05T02:24:42.976Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:52:13.377Z"
+      "last_updated": "2026-12-05T02:24:42.976Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -20481,14 +20481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-      "content_hash": "ff57166043015aedef0e9f1c8ab2f6a9dcc5671b48b84ba7e24e8f5c85ea06b6",
-      "verified_at": "2026-11-26T19:16:07.584Z",
+      "content_hash": "cc466e74d7168d2c1807f170d21ca33cf2b6bcd3511ab7e788a09ef1cb11c8ca",
+      "verified_at": "2026-12-05T02:24:40.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T19:16:07.584Z"
+      "last_updated": "2026-12-05T02:24:40.093Z"
     },
     "arxhr007/Aliens_eye": {
       "repository": "arxhr007/Aliens_eye",

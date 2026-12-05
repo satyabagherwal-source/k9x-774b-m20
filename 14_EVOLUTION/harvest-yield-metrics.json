@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:14:58.443Z",
-  "total_cycles_completed": 15384,
-  "total_learnings_persisted": 15384,
-  "total_rules_promoted": 13369,
+  "last_updated": "2026-12-05T02:24:42.973Z",
+  "total_cycles_completed": 15386,
+  "total_learnings_persisted": 15386,
+  "total_rules_promoted": 13370,
   "history": [
-    {
-      "timestamp": "2026-12-04T11:49:39.070Z",
-      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T11:49:44.420Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T12:12:51.202Z",
       "repository": "laion/clap-htsat-fused",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T02:14:58.443Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:24:40.090Z",
+      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:24:42.973Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

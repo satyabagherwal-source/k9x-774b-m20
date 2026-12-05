@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T02:15:06.226Z",
+  "last_updated": "2026-12-05T02:24:57.059Z",
   "total_records": 3375,
   "domains": {
     "A": {
@@ -12766,8 +12766,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "0f9d0e10abb5fe9a8ed8582c277ad0ef213b805d1cf535273e6e657ecadbc5a2",
-      "created_at": "2026-12-04T22:43:32.135Z"
+      "content_hash": "5d9f7f44e0daa16c86b5946af72d789fc87cfefcee586eac23c26a01efa7bce2",
+      "created_at": "2026-12-05T02:24:57.059Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17214,10 +17214,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "0a227d845bc0e17e48496f4d4e3cbd1bf7a3dc68955cd3833f40b6542bdb5a63",
-      "created_at": "2026-12-04T17:52:13.898Z"
+      "content_hash": "0c44757754ccaa5d3db038be6d9615c4c37040efb4306a8293f63948676195c2",
+      "created_at": "2026-12-05T02:24:43.510Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19707,8 +19707,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "b4c370a7ed92f08519c5422e5f8ea56eaa6ac8d639f3df5497b9ffe1716be17f",
-      "created_at": "2026-12-03T18:27:02.254Z"
+      "content_hash": "c69c7d785b14f0bada9fb727c096117eef79c278c29a266bb1a23b2a0c98fcba",
+      "created_at": "2026-12-05T02:24:55.117Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -47349,8 +47349,8 @@
       "title": "Research & Knowledge Intelligence: kandinskylab/Kandinsky-ImageSR-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-research-knowledge-intelligence-kandinskyl.md",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "content_hash": "c73c04c53a105d6b61b57439f0a95671f3e3267a060f0723cd25c19ce0c0cbda",
-      "created_at": "2026-11-26T19:16:07.798Z"
+      "content_hash": "ff7f10c9259285fe9a37bb5d7e8d2659d58eda5e0dedaffe52ba3b69cf2adb9c",
+      "created_at": "2026-12-05T02:24:40.367Z"
     },
     "DOM-D-95F35A51": {
       "record_id": "DOM-D-95F35A51",
@@ -47400,8 +47400,8 @@
       "title": "Research & Knowledge Intelligence: hf-kandinskylab-kandinsky-imagesr-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
-      "content_hash": "ab7808d35a244d27783a7136eb32baef9b9c5c7ccfd86214d5fef99333179c31",
-      "created_at": "2026-11-26T19:16:48.623Z"
+      "content_hash": "af7cc9b13c280baf788b595fdf51543fa946422746506f9f63b35eb244b004e0",
+      "created_at": "2026-12-05T02:24:56.108Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants",
