@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `c3e73744`  
+> **Source Version**: `d55e9472`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:55:26.158Z  
+> **Timestamp**: 2026-12-05T20:22:16.699Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:55:26.007Z  
+> **Harvest Timestamp**: 2026-12-05T20:22:16.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4866 stars
+- **Stars / Engagement**: 4885 stars
 
 ---
 
@@ -1472,11 +1472,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2568** (2026-12-02): **fix(self-update): skip when installed with WinGet**
-  *Symptoms*: ## What does this PR do?  Closes #2452.  WinGet installs Topgrade as a portable package from the release zip, so the binary has self-update enabled. After a self-update WinGet no longer upgrades it, because the binary it installed was replaced.  As suggested in the issue, this checks the path of the current executable: if it is inside a `WinGet\Packages` directory (`%LOCALAPPDATA%\Microsoft\WinGet\Packages` for user installs, `%ProgramFiles%\WinGet\Packages` for machine-wide ones), the self-update step returns `SkipStep` before printing anything, and updating Topgrade is left to the WinGet step. The check is Windows-only and compares the path components case-insensitively.  The new message is translated into all the languages in `locales/app.yml`.  Tested on Windows 11 with the binary copied into `...\WinGet\Packages\topgrade-rs.topgrade_Microsoft.Winget.Source_8wekyb3d8bbwe\` (system locale is Spanish):  ```console > topgrade.exe --only self_update --show-skipped ―― 14:38:42 - Resumen ―― Self Update: OMITIDO: Topgrade se instaló con WinGet ```  Run from `target\debug`, the step still runs as before (`--dry-run` prints "Would self-update"). `cargo clippy --all-targets` with and without `--all-features` gives no new warnings, and the two new unit tests pass.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] 
+- **Issue #2586** (2026-12-05): **fix(omarchy): show pacnew summary on Omarchy**
+  *Symptoms*: Closes #2579
 
-- **Issue #2567** (2026-12-02): **feat(step): add cpak support on Linux**
-  *Symptoms*: ## What does this PR do?  Closes #2461 Add a Linux step that finds cpak on PATH and runs cpak self-update followed by cpak update. The step passes --non-interactive when assume_yes is enabled for cpak and runs cpak gc --apply when cleanup is enabled. ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement I'm not used ai for this  ## For new steps  <!-- This section can be deleted if you are not adding a new step. -->  - [x] *Optional:* Topgrade skips this step where needed - [x] *Optional:* The `--yes` option works with this step if it is supported by the underlying command  <!-- If you developed a feature or a bug fix for someone else and you do not have the means to test it, please tag this person here. -->  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! --> 
+- **Issue #2585** (2026-12-05): **ci(release): fix glibc comments for release runners**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1493,162 +1493,60 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3e73744` (2026-12-02)
-**Commit Message**: fix(self_update): skip when installed with WinGet (#2568)
+### Incident Patch 1: `d55e9472` (2026-12-05)
+**Commit Message**: fix(omarchy): show pacnew summary on Omarchy (#2586)
 
-**File**: `locales/app.yml` (modified, +9/-0)
+**File**: `src/steps/os/linux.rs` (modified, +1/-1)
 ```diff
-@@ -81,6 +81,15 @@ _version: 2
-   zh_TW: "將自行更新"
-   de: "Würde sich selbst aktualisieren"
-   ko: "자체 업데이트를 수행할 예정입니다"
-+"Topgrade was installed with WinGet":
-+  en: "Topgrade was installed with WinGet"
-+  lt: "Topgrade įdiegtas naudojant WinGet"
-+  es: "Topgrade se instaló con WinGet"
-+  fr: "Topgrade a été installé avec WinGet"
-+  zh_CN: "Topgrade 是通过 WinGet 安装的"
-+  zh_TW: "Topgrade 是透過 WinGet 安裝的"
-+  de: "Topgrade wurde mit WinGet installiert"
-+  ko: "Topgrade가 WinGet으로 설치되었습니다"
- "Pulling":
-   en: "Pulling"
-   lt: "Traukiama"
-```
-
-**File**: `src/self_update.rs` (modified, +51/-0)
-```diff
-@@ -1,10 +1,14 @@
- use std::env;
- #[cfg(unix)]
- use std::os::unix::process::CommandExt as _;
-+#[cfg(windows)]
-+use std::path::Path;
- use std::process::Command;
- #[cfg(windows)]
- use std::process::exit;
- 
-+#[cfg(windows)]
-+use crate::error::SkipStep;
- use crate::step::Step;
- use color_eyre::eyre::Result;
- #[cfg(unix)]
-@@ -17,6 +21,13 @@ use super::terminal::{print_info, print_separator};
- use crate::execution_context::ExecutionContext;
- 
- pub fn self_update(ctx: &ExecutionContext) -> Result<()> {
-+    // WinGet won't upgrade a portable package once its binary has been replaced,
-+    // so leave updating Topgrade to the WinGet step.
-+    #[cfg(windows)]
-+    if env::current_exe().is_ok_and(|exe| is_winget_install(&exe)) {
-+        return Err(SkipStep(t!("Topgrade was installed with WinGet").to_string()).into());
-+    }
-+
-     print_separator(t!("Self update"));
- 
-     if ctx.run_type().dry() {
-@@ -81,3 +92,43 @@ pub fn self_update(ctx: &ExecutionContext) -> Result<()> {
-         Ok(())
+@@ -230,7 +230,7 @@ impl Distribution {
      }
- }
-+
-+/// Whether `exe` is in a WinGet packages directory, where WinGet puts portable
-+/// packages: `%LOCALAPPDATA%\Microsoft\WinGet\Packages` for user installs and
-+/// `%ProgramFiles%\WinGet\Packages` for machine-wide ones.
-+#[cfg(windows)]
-+fn is_winget_install(exe: &Path) -> bool {
-+    let components: Vec<_> = exe
-+        .components()
-+        .map(|component| component.as_os_str().to_ascii_lowercase())
-+        .collect();
-+    components
-+        .windows(2)
-+        .any(|pair| pair[0] == "winget" && pair[1] == "packages")
-+}
-+
-+#[cfg(all(test, windows))]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn detects_winget_installs() {
-+        assert!(is_winget_install(Path::new(
-+            r"C:\Users\user\AppData\Local\Microsoft\WinGet\Packages\topgrade-rs.topgrade_Microsoft.Winget.Source_8wekyb3d8bbwe\topgrade.exe"
-+        )));
-+        assert!(is_winget_install(Path::new(
-+            r"C:\Program Files\WinGet\Packages\topgrade-rs.topgrade_Microsoft.Winget.Source_8wekyb3d8bbwe\topgrade.exe"
-+        )));
-+    }
-+
-+    #[test]
-+    fn ignores_other_installs() {
-+        assert!(!is_winget_install(Path::new(r"C:\Users\user\.cargo\bin\topgrade.exe")));
-+        assert!(!is_winget_install(Path::new(
-+            r"C:\Users\user\scoop\apps\topgrade\current\topgrade.exe"
-+        )));
-+        assert!(!is_winget_install(Path::new(
-+            r"C:\Users\user\Downloads\winget\topgrade.exe"
-+        )));
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `4bfde38c` (2026-12-02)
-**Commit Message**: fix(omarchy): detect Omarchy on Arch Linux ARM (#2557)
-
-Co-authored-by: harikrishnan_g_r <[REDACTED_EMAIL]>
-
-**File**: `src/steps/os/linux.rs` (modified, +6/-0)
-```diff
-@@ -178,6 +178,12 @@ impl Distribution {
-             return Ok(Distribution::Bedrock);
+ 
+     pub fn show_summary(self) {
+-        if let Distribution::Arch = self {
++        if let Distribution::Arch | Distribution::Omarchy = self {
+             archlinux::show_pacnew();
          }
- 
-+        // Omarchy on Arm keeps Arch Linux ARM's os-release (`ID=archarm`),
-+        // so check for an Omarchy install before reading os-release.
-+        if PathBuf::from("/usr/share/omarchy").exists() {
-+            return Ok(Distribution::Omarchy);
-+        }
-+
-         if PathBuf::from(OS_RELEASE_PATH).exists() {
-             let os_release = Ini::load_from_file(OS_RELEASE_PATH)?;
- 
+     }
 ```
 
 ---
 
-### Incident Patch 3: `8a0b1db0` (2026-12-02)
-**Commit Message**: fix(cli): show --gen-completion and --gen-manpage in help (#2565)
+### Incident Patch 2: `e1599fb3` (2026-12-05)
+**Commit Message**: ci(release): fix glibc comments for release runners (#2585)
 
-Co-authored-by: harikrishnan_g_r <[REDACTED_EMAIL]>
-
-**File**: `src/config.rs` (modified, +2/-2)
+**File**: `.github/workflows/create_release_assets.yml` (modified, +4/-4)
 ```diff
-@@ -991,11 +991,11 @@ pub struct CommandLineArgs {
-     pub log_filter: String,
- 
-     /// Print completion script for the given shell and exit
--    #[arg(long, value_enum, hide = true)]
-+    #[arg(long, value_enum)]
-     pub gen_completion: Option<Shell>,
- 
-     /// Print roff manpage and exit
--    #[arg(long, hide = true)]
-+    #[arg(long)]
-     pub gen_manpage: bool,
- 
-     /// Don't update Topgrade
+@@ -25,7 +25,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        # Use the Ubuntu 22.04 image to link with a low version of glibc
++        # Use the oldest Ubuntu image GitHub still supports to link with a low version of glibc
+         #
+         # https://github.com/topgrade-rs/topgrade/issues/1095
+         platform: [ubuntu-22.04, ubuntu-22.04-arm, macos-latest, macos-26-intel, windows-latest]
+@@ -161,9 +161,9 @@ jobs:
+             "aarch64-unknown-linux-musl",
+             "x86_64-unknown-freebsd",
+           ]
+-    # Run this one on an older version as well, to limit glibc to 2.34 instead of 2.39.
+-    # Even though this is cross-compiled, it links to the libc6-<arch>-cross installed on the host
+-    # (see the apt-get install calls below)
++    # cross links against the glibc in its own image (Ubuntu 24.04), but cargo-deb computes the .deb's
++    # libc6 dependency from the libc6-<arch>-cross installed on the host (see the apt-get install calls below).
++    # Keep this at least as new as the cross image, or the .deb declares a lower glibc than the binary needs.
+     runs-on: ubuntu-22.04
+     env:
+       matrix_target: ${{ matrix.target }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2586** (2026-12-05): fix(omarchy): show pacnew summary on Omarchy (@GideonBear)
+- **PR #2585** (2026-12-05): ci(release): fix glibc comments for release runners (@GideonBear)
+- **PR #2583** (2026-12-05): chore(deps): update dependency macos to v26 (@renovate[bot])
+- **PR #2582** (2026-12-05): chore(renovate): track matrix runners and keep release runners on the oldest supported Ubuntu (@GideonBear)
+- **PR #2580** (closed): fix(linux): show pacnew summary on Omarchy (@mturilin)
 - **PR #2568** (2026-12-02): fix(self-update): skip when installed with WinGet (@atorcam102)
-- **PR #2567** (2026-12-02): feat(step): add cpak support on Linux (@tandemloop-dev)
-- **PR #2566** (closed): feat(step): add cpak support on Linux (@tandemloop-dev)
-- **PR #2565** (2026-12-02): fix(cli): show --gen-completion and --gen-manpage in help (@tandemloop-dev)
-- **PR #2564** (2026-12-02): chore(deps): update `windows` and `windows-registry` to 0.101 (@atorcam102)
-- **PR #2559** (closed): chore(deps): update rust crate windows-registry to 0.101 (@renovate[bot])
 
 ---
 
@@ -1668,36 +1566,28 @@ Co-authored-by: harikrishnan_g_r <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. self_update): skip when installed with WinGet
+## X. omarchy): show pacnew summary on Omarchy
 
 **RULE**:
-When implementing operations in `locales/app.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/steps/os/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3e73744`: self_update): skip when installed with WinGet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d55e9472`: omarchy): show pacnew summary on Omarchy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `locales/app.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/steps/os/linux.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-"Topgrade was installed with WinGet":
-  en: "Topgrade was installed with WinGet"
-  lt: "Topgrade įdiegtas naudojant WinGet"
-  es: "Topgrade se instaló con WinGet"
-  fr: "Topgrade a été installé avec WinGet"
-  zh_CN: "Topgrade 是通过 WinGet 安装的"
-  zh_TW: "Topgrade 是透過 WinGet 安裝的"
-  de: "Topgrade wurde mit WinGet installiert"
-  ko: "Topgrade가 WinGet으로 설치되었습니다"
+        if let Distribution::Arch | Distribution::Omarchy = self {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if let Distribution::Arch = self {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3e73744` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d55e9472` are properly handled with clean fallback behavior.

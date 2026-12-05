@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:10:33.000Z",
-  "total_cycles_completed": 15593,
-  "total_learnings_persisted": 15593,
-  "total_rules_promoted": 13512,
+  "last_updated": "2026-12-05T20:22:25.971Z",
+  "total_cycles_completed": 15596,
+  "total_learnings_persisted": 15596,
+  "total_rules_promoted": 13514,
   "history": [
-    {
-      "timestamp": "2026-12-05T03:15:06.571Z",
-      "repository": "ai-sage/GigaChat4-37B-A4B",
-      "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:15:15.526Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:15:20.880Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:25:02.002Z",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
@@ -1403,6 +1382,27 @@
       "repository": "domcyrus/rustnet",
       "learningId": "learn-github-domcyrus-rustnet",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:22:13.557Z",
+      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:22:18.596Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:22:25.971Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

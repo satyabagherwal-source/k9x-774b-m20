@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:10:46.879Z",
+  "last_updated": "2026-12-05T20:22:33.313Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111153,6 +111153,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8C58F2-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-ZM32",
+      "directive_title": "show pacnew summary on Omarchy",
+      "source_repo": "topgrade-rs/topgrade",
+      "source_commit": "d55e9472",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZM32-show-pacnew-summary-on-omarchy.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZX40",
+      "directive_title": "finalize CPU partitioning",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZX40-finalize-cpu-partitioning.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZVAH",
+      "directive_title": "omarchy): show pacnew summary on Omarchy",
+      "source_repo": "topgrade-rs-topgrade-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZVAH-omarchy-show-pacnew-summary-on-omarchy.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4B55F1",
+      "directive_title": "finalize CPU partitioning",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4B55F1-finalize-cpu-partitioning.md",
       "staged_date": "2026-12-05"
     }
   ]

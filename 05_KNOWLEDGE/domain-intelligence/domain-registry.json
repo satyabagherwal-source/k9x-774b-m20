@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T20:10:47.160Z",
+  "last_updated": "2026-12-05T20:22:33.669Z",
   "total_records": 3446,
   "domains": {
     "A": {
@@ -14151,8 +14151,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "e3b8ef27e1ae8b3eae1da6d31e4d76d70453067344a278cfcfd8378f344a581f",
-      "created_at": "2026-12-04T23:24:55.322Z"
+      "content_hash": "551230b00f521bcd5e7eb31854ccc04a3e6e01970bf16b873e3bc1c15ed4565e",
+      "created_at": "2026-12-05T20:22:26.751Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14273,8 +14273,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "504f8c249a303501e644c44baa840488288acf0d3427bd2dfc32a571abf73944",
-      "created_at": "2026-12-04T23:25:00.994Z"
+      "content_hash": "ae858f2a373e69569693416881ea51c3c9298dda80e83874579c4a0a88259a7c",
+      "created_at": "2026-12-05T20:22:33.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -14558,8 +14558,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "a320a26d5df30a4775d2c00c233e100c07315ede5c4ce35a6c79a49174b4db87",
-      "created_at": "2026-12-01T22:52:35.975Z"
+      "content_hash": "6b6a78530a259d13c5181be06854ad638154ae1565a7eaea421fe7a210ae61dc",
+      "created_at": "2026-12-05T20:22:13.961Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -14636,8 +14636,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "03ac1765f39a8e8d28e2967deca5534a27c97c83e620568ad5d0b87ae031e83f",
-      "created_at": "2026-12-01T22:52:47.369Z"
+      "content_hash": "b46ad541c264338ae08a1be280d5b16b7355e48ce691561409df1c60ec252568",
+      "created_at": "2026-12-05T20:22:32.396Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
@@ -24413,8 +24413,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "787977f219cee34a400ff68075ea5bc60dc4597d93ba890ab10a6ebcb6f5a1b5",
-      "created_at": "2026-12-03T06:55:28.727Z"
+      "content_hash": "46fdfe0a364180df706ffc4a3913f6958d69fb333f96fac4e7a8fd51a4f2f161",
+      "created_at": "2026-12-05T20:22:19.361Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -24422,8 +24422,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "7b2db5ced97ab9ae0fa81e899799735dfeb001dc6441f96761123b7f778634bc",
-      "created_at": "2026-12-03T06:55:42.274Z"
+      "content_hash": "752191765af12b98c86cc433cda0974199b158218f4f2bb91212437c34ab4e3c",
+      "created_at": "2026-12-05T20:22:31.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",

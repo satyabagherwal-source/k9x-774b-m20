@@ -16509,3 +16509,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-05T20:00:30.232Z |
 | `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T20:10:31.491Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `2fe99248` | Multi-dimensional audit evidence | 2026-12-05T20:10:32.930Z |
+| `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-05T20:22:13.550Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `d55e9472` | Multi-dimensional audit evidence | 2026-12-05T20:22:18.588Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `a9a472f9` | Multi-dimensional audit evidence | 2026-12-05T20:22:25.964Z |

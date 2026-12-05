@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:10:33.003Z",
+  "last_updated": "2026-12-05T20:22:25.976Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1295,14 +1295,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "content_hash": "888e33bcb616d4a4bbfa7e70abed5b9ab5e975fc71d0dd3388d664f2cfdf9e3d",
-      "verified_at": "2026-12-01T22:52:35.629Z",
+      "content_hash": "43374e3563b49550dcdb800bcc07bbb93ee1ace203fd28b8e043f4f56c0716ab",
+      "verified_at": "2026-12-05T20:22:13.561Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:52:35.629Z"
+      "last_updated": "2026-12-05T20:22:13.561Z"
     },
     "deepseek-ai/DeepSeek-V3": {
       "repository": "deepseek-ai/DeepSeek-V3",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "3d47e2f27aa778ffffefb3117f1d6a420f8b786b6ebfa6487e57ab7b594f3978",
-      "verified_at": "2026-12-03T06:55:27.981Z",
+      "content_hash": "6f7cf672eb656bf3b0cc96c53a3448e14087aa1e2345fe6b7d74d61e2573d55c",
+      "verified_at": "2026-12-05T20:22:18.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:55:27.982Z"
+      "last_updated": "2026-12-05T20:22:18.599Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "0a98010e05328fd12e252207fe60afafe36257e4c5f387a48d0aa82e9b90db10",
-      "verified_at": "2026-12-04T23:24:54.760Z",
+      "content_hash": "4f529d9d0a859aba31b2fda3e80bfea18b1f3c7c2aa56c6b9394447aec9a57ec",
+      "verified_at": "2026-12-05T20:22:25.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:24:54.760Z"
+      "last_updated": "2026-12-05T20:22:25.975Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",

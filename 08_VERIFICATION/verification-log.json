@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-F2RQ",
-    "timestamp": "2026-12-04T03:02:54.662Z",
-    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-    "contentHash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-F4SA",
-    "timestamp": "2026-12-04T03:02:57.274Z",
-    "repository": "microsoft/Mage-VL-Cowork",
-    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-SJMW",
-    "timestamp": "2026-12-04T03:13:23.048Z",
-    "repository": "Qwen/Qwen3-Embedding-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "527924c0f0579d5949f8f982b6aa1c94b4eb96efad01da505f65c9bfcc5c84f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SUBH",
     "timestamp": "2026-12-04T03:13:36.893Z",
     "repository": "SeaQL/sea-orm",
@@ -7492,6 +7447,51 @@
     "contentHash": "d119bce32e531b324a2e7c8a65da44e2e081561ba7910915c9c9c501d14b8a91",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZHUW",
+    "timestamp": "2026-12-05T20:22:13.544Z",
+    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "43374e3563b49550dcdb800bcc07bbb93ee1ace203fd28b8e043f4f56c0716ab",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZLQU",
+    "timestamp": "2026-12-05T20:22:18.582Z",
+    "repository": "topgrade-rs/topgrade",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "6f7cf672eb656bf3b0cc96c53a3448e14087aa1e2345fe6b7d74d61e2573d55c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZRFQ",
+    "timestamp": "2026-12-05T20:22:25.958Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "4f529d9d0a859aba31b2fda3e80bfea18b1f3c7c2aa56c6b9394447aec9a57ec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

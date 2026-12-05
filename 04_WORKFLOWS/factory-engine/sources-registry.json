@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T20:10:42.838Z",
-    "lastVerified": "2026-12-05T20:10:42.838Z",
+    "lastChecked": "2026-12-05T20:22:29.909Z",
+    "lastVerified": "2026-12-05T20:22:29.909Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T19:40:39.505Z",
-    "lastVerified": "2026-12-05T19:40:39.505Z",
+    "lastChecked": "2026-12-05T20:22:23.543Z",
+    "lastVerified": "2026-12-05T20:22:23.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -642,9 +642,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-05T14:51:23.301Z",
+    "lastChecked": "2026-12-05T20:22:18.779Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-05T14:51:23.301Z"
+    "lastVerified": "2026-12-05T20:22:18.779Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1800,14 +1800,14 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T23:24:53.292Z",
-    "lastVerified": "2026-12-04T23:24:53.292Z",
+    "lastChecked": "2026-12-05T20:22:24.106Z",
+    "lastVerified": "2026-12-05T20:22:24.106Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "0a98010e05328fd12e252207fe60afafe36257e4c5f387a48d0aa82e9b90db10",
+    "contentHash": "4f529d9d0a859aba31b2fda3e80bfea18b1f3c7c2aa56c6b9394447aec9a57ec",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5051,12 +5051,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T22:52:34.677Z",
-    "lastVerified": "2026-12-01T22:52:34.677Z",
+    "lastChecked": "2026-12-05T20:22:11.829Z",
+    "lastVerified": "2026-12-05T20:22:11.829Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "888e33bcb616d4a4bbfa7e70abed5b9ab5e975fc71d0dd3388d664f2cfdf9e3d",
+    "contentHash": "43374e3563b49550dcdb800bcc07bbb93ee1ace203fd28b8e043f4f56c0716ab",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6569,9 +6569,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-04T21:49:59.765Z",
+    "lastChecked": "2026-12-05T20:22:21.437Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-04T21:49:59.765Z"
+    "lastVerified": "2026-12-05T20:22:21.437Z"
   },
   "sentrux-sentrux": {
     "name": "sentrux",
@@ -7220,22 +7220,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "topgrade-rs-topgrade": {
-    "name": "topgrade",
+    "name": "topgrade-rs/topgrade",
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:06:22.470Z",
-    "lastVerified": "2026-12-04T13:06:22.470Z",
+    "lastChecked": "2026-12-05T20:22:16.693Z",
+    "lastVerified": "2026-12-05T20:22:16.693Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "3d47e2f27aa778ffffefb3117f1d6a420f8b786b6ebfa6487e57ab7b594f3978",
+    "contentHash": "6f7cf672eb656bf3b0cc96c53a3448e14087aa1e2345fe6b7d74d61e2573d55c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c3e73744"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-autotrust-gev-26b-decide": {
     "name": "autotrust/GEV-26B-Decide",
@@ -11109,9 +11108,9 @@
   "elai950-alerttoast": {
     "name": "AlertToast",
     "officialUrl": "https://github.com/elai950/AlertToast",
-    "lastChecked": "2026-12-03T05:54:32.292Z",
+    "lastChecked": "2026-12-05T20:22:13.605Z",
     "revisionIdentifier": "76a1c179",
-    "lastVerified": "2026-12-03T05:54:32.292Z"
+    "lastVerified": "2026-12-05T20:22:13.605Z"
   },
   "rdflib-pyshacl": {
     "name": "pySHACL",
