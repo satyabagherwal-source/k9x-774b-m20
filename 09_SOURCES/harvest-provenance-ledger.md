@@ -16330,3 +16330,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T06:08:45.539Z |
 | `learn-github-asciinema-asciinema` | `https://github.com/asciinema/asciinema` | `563c3a05` | Multi-dimensional audit evidence | 2026-12-05T06:08:47.802Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `21b33749` | Multi-dimensional audit evidence | 2026-12-05T06:09:00.719Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-05T06:20:31.343Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `20d964dd` | Multi-dimensional audit evidence | 2026-12-05T06:20:46.727Z |

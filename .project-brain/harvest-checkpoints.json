@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T06:09:00.728Z",
+  "last_updated": "2026-12-05T06:20:46.739Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -230,14 +230,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
-      "content_hash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
-      "verified_at": "2026-12-01T12:03:45.593Z",
+      "content_hash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
+      "verified_at": "2026-12-05T06:20:31.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:03:45.593Z"
+      "last_updated": "2026-12-05T06:20:31.354Z"
     },
     "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF": {
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
-      "verified_at": "2026-12-04T04:44:31.592Z",
+      "content_hash": "cdf5d982d0bff5dddecc9dd99358d8a294d326526fe82d409218b26bd53678dc",
+      "verified_at": "2026-12-05T06:20:46.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:44:31.592Z"
+      "last_updated": "2026-12-05T06:20:46.738Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",

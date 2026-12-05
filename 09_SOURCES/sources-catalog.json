@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
-    "lastHarvestedAt": "2026-12-01T12:03:45.585Z",
+    "contentHash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
+    "lastHarvestedAt": "2026-12-05T06:20:31.343Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "645462bf",
+    "sourceVersion": "20d964dd",
     "license": "AGPL-3.0",
-    "contentHash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
-    "lastHarvestedAt": "2026-12-04T04:44:31.583Z",
+    "contentHash": "cdf5d982d0bff5dddecc9dd99358d8a294d326526fe82d409218b26bd53678dc",
+    "lastHarvestedAt": "2026-12-05T06:20:46.727Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

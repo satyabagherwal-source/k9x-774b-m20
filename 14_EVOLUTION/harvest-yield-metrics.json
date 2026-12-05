@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T06:09:00.725Z",
-  "total_cycles_completed": 15434,
-  "total_learnings_persisted": 15434,
-  "total_rules_promoted": 13395,
+  "last_updated": "2026-12-05T06:20:46.735Z",
+  "total_cycles_completed": 15436,
+  "total_learnings_persisted": 15436,
+  "total_rules_promoted": 13396,
   "history": [
-    {
-      "timestamp": "2026-12-04T17:11:36.336Z",
-      "repository": "NativeScript/NativeScript",
-      "learningId": "learn-github-nativescript-nativescript",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:11:38.179Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T17:11:43.645Z",
       "repository": "etcd-io/etcd",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T06:09:00.725Z",
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:20:31.351Z",
+      "repository": "black-forest-labs/FLUX.1-dev",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:20:46.735Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

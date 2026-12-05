@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T06:09:07.191Z",
+  "last_updated": "2026-12-05T06:20:57.874Z",
   "total_records": 3379,
   "domains": {
     "A": {
@@ -12770,8 +12770,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b216b19dcad747021879d95fc90faabf5b5730e343881d8f227196c61ace7bb8",
-      "created_at": "2026-12-05T04:54:06.046Z"
+      "content_hash": "93852986851e0019bd967ac20d4f9d4b7fb5f6c1f0d56a0ef5c3e51eb6f7ccab",
+      "created_at": "2026-12-05T06:20:57.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -22195,8 +22195,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "150fccb767abf65f3cb3d3d5ebb2ff17752562eb156615b950ee2b8fc4b8ea1c",
-      "created_at": "2026-12-03T07:36:50.610Z"
+      "content_hash": "a19bddf1cda7213b256f907ed708e7476ce56f4f98ddb5e74151248b648b7f17",
+      "created_at": "2026-12-05T06:20:47.510Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -25967,8 +25967,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "46a57f2a847c59ece877945f009ed07bce66a63bc3ee44a38578f1a80a5e95c6",
-      "created_at": "2026-12-02T11:34:54.311Z"
+      "content_hash": "2eab2cf2373edf6f5108985ffe305dac3d97be659b0636d83493477ca4ac8399",
+      "created_at": "2026-12-05T06:20:56.184Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -30365,8 +30365,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "266dc195046579205bb30612314a3d1f791ff6fbb8a2f225eadef9821f19f333",
-      "created_at": "2026-12-01T12:03:45.838Z"
+      "content_hash": "a7b9b6942d8c7b8d7cca397dbd9cefa111357df8eaaa029534b5be9ae6b6c71e",
+      "created_at": "2026-12-05T06:20:31.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -30374,8 +30374,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "0ee0ba1f7e85dcf07bc5b4ddeb4433954bc9488191eee3a524fecb2a316f4935",
-      "created_at": "2026-12-01T12:04:00.955Z"
+      "content_hash": "05168796e56d78e0501b145dcce7b29e5ef44bb791e466fd57a7c6cf2355aca3",
+      "created_at": "2026-12-05T06:20:51.398Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",

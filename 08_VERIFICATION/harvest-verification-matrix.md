@@ -16297,3 +16297,5 @@
 | `CYCLE-20261205-HXI5` | `2026-12-05T06:08:45.533Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`bae88d55...`) |
 | `CYCLE-20261205-HZ90` | `2026-12-05T06:08:47.796Z` | `asciinema/asciinema` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12366` | Yes (`b660ddb3...`) |
 | `CYCLE-20261205-I97T` | `2026-12-05T06:09:00.713Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12367` | Yes (`be385327...`) |
+| `CYCLE-20261205-X23T` | `2026-12-05T06:20:31.337Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`31414595...`) |
+| `CYCLE-20261205-XDZ4` | `2026-12-05T06:20:46.720Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12368` | Yes (`cdf5d982...`) |
