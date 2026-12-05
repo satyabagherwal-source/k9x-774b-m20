@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T14:26:49.344Z",
+  "last_updated": "2026-12-05T14:37:23.405Z",
   "total_records": 3434,
   "domains": {
     "A": {
@@ -11598,8 +11598,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "65a14cffa08104fc277310aa5871f3837c092ec7a237d2817728788ce9bec96f",
-      "created_at": "2026-12-04T16:57:38.164Z"
+      "content_hash": "3cc8fd3c7e26678cf74ef430b2d17ded7a706d2fe29ef69f6f9d95ef7aa882ff",
+      "created_at": "2026-12-05T14:37:16.409Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -11658,8 +11658,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "34c19bb1f65f9120433557ae6954b885e3b6e7d9ef0a61447a5c719c9e324bf8",
-      "created_at": "2026-12-04T16:57:46.013Z"
+      "content_hash": "7e9c6d5f38827e89c27c93c2ccf1171c880b3cd8e261ea7c14f295f139660646",
+      "created_at": "2026-12-05T14:37:21.435Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -19084,8 +19084,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e7e35f2614e27b0ecf8b6c5f7f308f81a5b72a4619f69b8bd419e3cf08f6d1bf",
-      "created_at": "2026-12-05T13:36:22.109Z"
+      "content_hash": "d63a7a7302865460d1f7cc5fd4e17c0ab46585731591cee451175ad097aa5702",
+      "created_at": "2026-12-05T14:37:23.405Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -53590,8 +53590,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
       "repository": "ibm-granite/granite-docling-v2-500m",
-      "content_hash": "23ec172500e94046294fcb4e5b400a3884bbd4fe3104631336f901ffb439a9bb",
-      "created_at": "2026-12-01T18:22:02.343Z"
+      "content_hash": "dc2cf90cd9706a7166744adef65c7ab7ff82f2623af6bb73807d0bb11ef0a27c",
+      "created_at": "2026-12-05T14:37:06.474Z"
     },
     "DOM-D-9EC401BC": {
       "record_id": "DOM-D-9EC401BC",
@@ -53641,8 +53641,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
-      "content_hash": "749c7f05bb41527b6a975c52e246dc2be727e0b06e9dbcf9269b687253382922",
-      "created_at": "2026-12-01T18:23:05.368Z"
+      "content_hash": "f5c060099db51e8b00b67a1633c49805b2bd8e378c8fd650b2fc2b3b2e4f8053",
+      "created_at": "2026-12-05T14:37:19.883Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",

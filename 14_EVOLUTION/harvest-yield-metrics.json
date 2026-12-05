@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:26:09.710Z",
-  "total_cycles_completed": 15530,
-  "total_learnings_persisted": 15530,
-  "total_rules_promoted": 13483,
+  "last_updated": "2026-12-05T14:37:15.882Z",
+  "total_cycles_completed": 15532,
+  "total_learnings_persisted": 15532,
+  "total_rules_promoted": 13484,
   "history": [
-    {
-      "timestamp": "2026-12-04T23:14:45.211Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:14:52.862Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T23:14:59.322Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T14:26:09.710Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T14:37:06.202Z",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T14:37:15.882Z",
+      "repository": "linkerd/linkerd2",
+      "learningId": "learn-github-linkerd-linkerd2",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

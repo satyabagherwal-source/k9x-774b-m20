@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-1B4Z",
-    "timestamp": "2026-12-03T23:08:15.395Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-FX5N",
-    "timestamp": "2026-12-03T23:19:37.115Z",
-    "repository": "Pika-Labs/Pika-H3-Flex",
-    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "90eae709cfa00432cf28d5da6f3a885befd6327d828f3f2892750817e8f5adfa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-FZBP",
     "timestamp": "2026-12-03T23:19:39.925Z",
     "repository": "datalevin/datalevin",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-NNYM",
+    "timestamp": "2026-12-05T14:37:06.190Z",
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+    "contentHash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-NVFJ",
+    "timestamp": "2026-12-05T14:37:15.871Z",
+    "repository": "linkerd/linkerd2",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

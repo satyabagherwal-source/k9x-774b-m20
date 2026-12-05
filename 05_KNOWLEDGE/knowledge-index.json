@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T14:26:49.623Z",
+  "last_updated": "2026-12-05T14:37:23.405Z",
   "total_verified_learnings": 9228,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31009,
+  "total_items": 31011,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215622,8 +215622,8 @@
       "slug": "linkerd-linkerd2",
       "platform": "github",
       "source_url": "https://github.com/linkerd/linkerd2",
-      "source_version": "3c13004c",
-      "content_hash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
+      "source_version": "65d412d0",
+      "content_hash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
       "dossier_path": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "promoted_rules": [
@@ -215686,6 +215686,11 @@
           "number": 12249,
           "title": "optimize local discovery and cleanup. Fixed typo and updated comments.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12448,
+          "title": "bump gateway api to 1.6.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215693,7 +215698,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:57:37.380Z",
+      "verified_at": "2026-12-05T14:37:15.583Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215735,10 +215740,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "repository": "linkerd/linkerd2",
-      "source_version": "3c13004c",
-      "content_hash": "65a14cffa08104fc277310aa5871f3837c092ec7a237d2817728788ce9bec96f",
+      "source_version": "65d412d0",
+      "content_hash": "3cc8fd3c7e26678cf74ef430b2d17ded7a706d2fe29ef69f6f9d95ef7aa882ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T16:57:38.164Z"
+      "persisted_at": "2026-12-05T14:37:16.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2",
@@ -215747,10 +215752,10 @@
       "relative_path": "08_VERIFICATION/linkerd-linkerd2-verification-protocol-empirical-defect-shield-for-linkerd-linke.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkerd/linkerd2",
       "repository": "linkerd/linkerd2",
-      "source_version": "3c13004c",
-      "content_hash": "b8b97806b9e2dea534cd1f73cb13052c535f184f5dadcce0067a8775dbb8d0da",
+      "source_version": "65d412d0",
+      "content_hash": "ddeed1a59fc2fcbeea58317ee19d79e93adfa4e73ef961ed1366f8275fdefc80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:57:38.377Z"
+      "persisted_at": "2026-12-05T14:37:16.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants",
@@ -215784,9 +215789,9 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "34c19bb1f65f9120433557ae6954b885e3b6e7d9ef0a61447a5c719c9e324bf8",
+      "content_hash": "7e9c6d5f38827e89c27c93c2ccf1171c880b3cd8e261ea7c14f295f139660646",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T16:57:46.013Z"
+      "persisted_at": "2026-12-05T14:37:21.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2-learnings",
@@ -215796,9 +215801,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkerd-linkerd2-learnings",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "452057cf422a75693381fb6814a7d061990ced12a395a8d6c387c8268929054c",
+      "content_hash": "e3a3d803d5e1c955c13e57640de38c3029c67aa6966674936b89bbd06a51a11a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:57:46.235Z"
+      "persisted_at": "2026-12-05T14:37:21.673Z"
     },
     "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug",
@@ -243744,9 +243749,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7e35f2614e27b0ecf8b6c5f7f308f81a5b72a4619f69b8bd419e3cf08f6d1bf",
+      "content_hash": "d63a7a7302865460d1f7cc5fd4e17c0ab46585731591cee451175ad097aa5702",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T13:36:22.109Z"
+      "persisted_at": "2026-12-05T14:37:23.405Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -398840,7 +398845,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+      "content_hash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "promoted_rules": [],
@@ -398849,7 +398854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:22:01.540Z",
+      "verified_at": "2026-12-05T14:37:05.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -398866,9 +398871,9 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "repository": "ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "23ec172500e94046294fcb4e5b400a3884bbd4fe3104631336f901ffb439a9bb",
+      "content_hash": "dc2cf90cd9706a7166744adef65c7ab7ff82f2623af6bb73807d0bb11ef0a27c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:22:02.343Z"
+      "persisted_at": "2026-12-05T14:37:06.474Z"
     },
     "candidate_directive-update-vulnerable-dependencies": {
       "item_id": "candidate_directive-update-vulnerable-dependencies",
@@ -398916,9 +398921,9 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
       "source_version": "HEAD",
-      "content_hash": "749c7f05bb41527b6a975c52e246dc2be727e0b06e9dbcf9269b687253382922",
+      "content_hash": "f5c060099db51e8b00b67a1633c49805b2bd8e378c8fd650b2fc2b3b2e4f8053",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:23:05.368Z"
+      "persisted_at": "2026-12-05T14:37:19.883Z"
     },
     "rule-11620": {
       "learning_id": "rule-11620",
@@ -430204,6 +430209,32 @@
       "content_hash": "4df78969c4116214acbf936f063e460316eedc7c7826273dcd5b2909a06e52ad",
       "domain_letter": "D",
       "persisted_at": "2026-12-05T14:26:46.298Z"
+    },
+    "rule-12448": {
+      "learning_id": "rule-12448",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12448,
+      "title": "bump gateway api to 1.6.3",
+      "source_url": "https://github.com/linkerd/linkerd2",
+      "source_version": "65d412d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T14:37:15.583Z"
+    },
+    "candidate_directive-bump-gateway-api-to-1-6-3": {
+      "item_id": "candidate_directive-bump-gateway-api-to-1-6-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NZIL-bump-gateway-api-to-1-6-3.md",
+      "title": "bump gateway api to 1.6.3",
+      "repository": "linkerd-linkerd2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7797aa59d7df574dc2543b61cc6d73068a68958db98fb9b80c415e72e1455361",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T14:37:21.166Z"
     }
   },
   "ai-builder-brain": {

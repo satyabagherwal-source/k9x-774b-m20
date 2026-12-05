@@ -16410,3 +16410,5 @@
 | `CYCLE-20261205-97R5` | `2026-12-05T14:25:52.001Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`ff9c1b34...`) |
 | `CYCLE-20261205-9LEQ` | `2026-12-05T14:26:09.698Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12447` | Yes (`b25c47a3...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T14:26:45.852Z` | `hf-strata-engine-qwen4-35b-a3b-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1463628E` [Domain D] | Yes (`274844f1...`) |
+| `CYCLE-20261205-NNYM` | `2026-12-05T14:37:06.190Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`f45e9133...`) |
+| `CYCLE-20261205-NVFJ` | `2026-12-05T14:37:15.871Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12448` | Yes (`6129af9b...`) |

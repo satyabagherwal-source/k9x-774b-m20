@@ -16443,3 +16443,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-05T14:25:52.007Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `41361bd3` | Multi-dimensional audit evidence | 2026-12-05T14:26:09.703Z |
 | `learn-dom-d-1463628e` | `project://hf-strata-engine-qwen4-35b-a3b-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | 2026-12-05T14:26:45.852Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-05T14:37:06.196Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `65d412d0` | Multi-dimensional audit evidence | 2026-12-05T14:37:15.877Z |

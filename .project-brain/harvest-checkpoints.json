@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T14:26:09.713Z",
+  "last_updated": "2026-12-05T14:37:15.886Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
-      "verified_at": "2026-12-04T16:57:37.666Z",
+      "content_hash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
+      "verified_at": "2026-12-05T14:37:15.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:57:37.666Z"
+      "last_updated": "2026-12-05T14:37:15.885Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",
@@ -20931,14 +20931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
-      "verified_at": "2026-12-01T18:22:01.981Z",
+      "content_hash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
+      "verified_at": "2026-12-05T14:37:06.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:22:01.981Z"
+      "last_updated": "2026-12-05T14:37:06.205Z"
     },
     "Amazon-FMR/Ergo": {
       "repository": "Amazon-FMR/Ergo",

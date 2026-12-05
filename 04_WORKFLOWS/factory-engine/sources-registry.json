@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T14:26:13.256Z",
-    "lastVerified": "2026-12-05T14:26:13.256Z",
+    "lastChecked": "2026-12-05T14:37:19.384Z",
+    "lastVerified": "2026-12-05T14:37:19.384Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -222,9 +222,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T13:36:12.374Z",
+    "lastChecked": "2026-12-05T14:37:17.588Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T13:36:12.374Z"
+    "lastVerified": "2026-12-05T14:37:17.588Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -548,8 +548,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T08:10:53.662Z",
-    "lastVerified": "2026-12-05T08:10:53.662Z",
+    "lastChecked": "2026-12-05T14:37:12.425Z",
+    "lastVerified": "2026-12-05T14:37:12.425Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -3375,12 +3375,12 @@
     "officialUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T18:22:00.937Z",
-    "lastVerified": "2026-12-01T18:22:00.937Z",
+    "lastChecked": "2026-12-05T14:37:05.299Z",
+    "lastVerified": "2026-12-05T14:37:05.299Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-    "contentHash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+    "contentHash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4690,9 +4690,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-04T14:50:51.810Z",
+    "lastChecked": "2026-12-05T14:37:14.911Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-04T14:50:51.810Z"
+    "lastVerified": "2026-12-05T14:37:14.911Z"
   },
   "transact-rs-sqlx": {
     "name": "transact-rs/sqlx",
@@ -5362,9 +5362,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-04T05:15:40.609Z",
+    "lastChecked": "2026-12-05T14:37:02.447Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-04T05:15:40.609Z"
+    "lastVerified": "2026-12-05T14:37:02.447Z"
   },
   "hf-fermionresearch-phonon-2": {
     "name": "FermionResearch/Phonon-2",
@@ -6772,14 +6772,14 @@
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T16:57:36.297Z",
-    "lastVerified": "2026-12-04T16:57:36.297Z",
+    "lastChecked": "2026-12-05T14:37:14.405Z",
+    "lastVerified": "2026-12-05T14:37:14.405Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
+    "contentHash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10460,9 +10460,9 @@
   "shubham0812-swiftui-animations": {
     "name": "SwiftUI-Animations",
     "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
-    "lastChecked": "2026-12-03T00:54:26.138Z",
+    "lastChecked": "2026-12-05T14:37:07.538Z",
     "revisionIdentifier": "494a3635",
-    "lastVerified": "2026-12-03T00:54:26.138Z"
+    "lastVerified": "2026-12-05T14:37:07.538Z"
   },
   "scrapy-plugins-scrapy-deltafetch": {
     "name": "scrapy-deltafetch",

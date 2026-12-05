@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "3c13004c",
+    "sourceVersion": "65d412d0",
     "license": "Apache-2.0",
-    "contentHash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
-    "lastHarvestedAt": "2026-12-04T16:57:37.657Z",
+    "contentHash": "6129af9b3b57e9a1a24070911f645c6379d3cf97b19da95cd9fd07a66ddefe41",
+    "lastHarvestedAt": "2026-12-05T14:37:15.877Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -13845,8 +13845,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-500m",
     "license": "Open-Source",
-    "contentHash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
-    "lastHarvestedAt": "2026-12-01T18:22:01.969Z",
+    "contentHash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
+    "lastHarvestedAt": "2026-12-05T14:37:06.196Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
   },
   "hf-amazon-fmr-ergo": {
