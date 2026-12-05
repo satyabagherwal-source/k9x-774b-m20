@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "b8097bb4",
+    "sourceVersion": "066e43e0",
     "license": "MIT",
-    "contentHash": "4216c0ae49236a8111191284d934976d2fbb8b1ef3b73588afd33bf1081d695f",
-    "lastHarvestedAt": "2026-12-01T03:14:02.257Z",
+    "contentHash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
+    "lastHarvestedAt": "2026-12-05T00:56:30.963Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
@@ -13415,8 +13415,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "3141d971f2d26668bd5c128133526f9ccfcc3a0986b3580a08479b01a0351212",
-    "lastHarvestedAt": "2026-11-28T07:49:28.472Z",
+    "contentHash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
+    "lastHarvestedAt": "2026-12-05T00:56:24.774Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf"
   },
   "hf-memtensor-memt-1.0-pro": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "97584275",
+    "sourceVersion": "382af66f",
     "license": "AGPL-3.0",
-    "contentHash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
-    "lastHarvestedAt": "2026-12-03T23:29:59.286Z",
+    "contentHash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
+    "lastHarvestedAt": "2026-12-05T00:56:39.764Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

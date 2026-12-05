@@ -16255,3 +16255,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf` | `https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T00:45:57.964Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `27ccb85d` | Multi-dimensional audit evidence | 2026-12-05T00:46:09.545Z |
 | `learn-dom-e-2813242a` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-05T00:46:40.360Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-05T00:56:24.774Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `066e43e0` | Multi-dimensional audit evidence | 2026-12-05T00:56:30.963Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `382af66f` | Multi-dimensional audit evidence | 2026-12-05T00:56:39.764Z |

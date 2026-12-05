@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T02:28:24.197Z",
+  "timestamp": "2026-12-05T00:56:45.715Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T02:28:24.197Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T00:56:45.715Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `5e993c45`  
+> **Source Version**: `382af66f`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:28:19.035Z  
+> **Timestamp**: 2026-12-05T00:56:38.294Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:28:18.916Z  
+> **Harvest Timestamp**: 2026-12-05T00:56:38.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1818 stars
+- **Stars / Engagement**: 1991 stars
 
 ---
 
@@ -1555,676 +1555,1332 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eefac534` (2026-12-02)
-**Commit Message**: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (#1122)
+### Incident Patch 1: `3764de79` (2026-12-04)
+**Commit Message**: Regression gate: machines, suite 38, instruction counts, eviction soak, probabilistic types (#1129)
 
-`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count:
+Completes the 1.3.0 regression gate: every suite is judged on the machine it was recorded on, every suite has recorded rows or is judged within its own session, and the documented claims outside the gate now have suites.
 
-- Up to as many picks as the key has elements are made under the shard's read lock.
-- More picks than that are made from a copy of the elements, each encoded as it appears in the reply, after the lock is released. Writers to the shard wait only for the copy.
-- The reply is checked as it grows against the hard `client-output-buffer-limit` of normal clients, or 512 MB when that limit is 0. A reply that would pass it gets `ERR the reply would be larger than N bytes`. When the shortest element times the count already passes the ceiling, the command answers at once.
-- Inside a script or `MULTI` the same ceiling applies to each command's reply.
-- Replies within the ceiling match Redis 8.10: the same RESP2 and RESP3 encoding, and each pick uniform over the elements.
+**Suites 04, 19, 31 and 56**
+- They were recorded on a Standard_D8s_v5 and now declare `min_cpus=8`, so the D8s_v5 leg runs them.
+- A D8s_v5 run of the four judges all 186 rows (`results/gategaps-minc-check-d8s_v5`).
+- `lib/test_baseline_machines.py`, run by CI, keeps declared and recorded machines in step.
 
-The shared code is in `src/commands/random_picks.rs`.
+**Suite 38**
+- Recorded on a D8s_v5 with master 21c21724 built by rustc 1.100.0, against the v1.2.2 binaries and Redis 8.10.2: 20 rows.
+- A second run judged against them is ok.
 
-Tests in `tests/random_sample.rs`:
-- a huge negative count on one-element keys while another client writes to them;
-- the configured limit through `CONFIG SET`;
-- repeated picks past t
+**Suite 29**
+- Judged within its own session against v1.2.2, so it has no recorded rows (README, "Recorded run, suite 29").
 
-**File**: `CHANGELOG.md` (modified, +10/-0)
+**New suites**
+- `60-instruction-counts`: callgrind counts of the shipped binaries for key-access-tracking, #867, #889, #894, the set/hash/zset/list commands and the search clock.
+  - 124 rows, 19 minutes.
+  - Thresholds: 3 % per row, 5 % for 1 KB values and sort
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -798,6 +798,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -96,7 +96,7 @@ jobs:
+           set -euo pipefail
+           for d in benchmarks/*/regressions; do
+             [ -f "$d/lib/test_compare.py" ] || continue
+-            (cd "$d/lib" && python3 -m unittest -v test_compare $( [ -f test_suite25.py ] && echo test_suite25 ))
++            (cd "$d/lib" && python3 -m unittest -v test_compare $( [ -f test_suite25.py ] && echo test_suite25 ) $( [ -f test_baseline_machines.py ] && echo test_baseline_machines ))
+             for f in "$d"/suites/[0-9][0-9]-*.py; do python3 "$f" --configs > /dev/null; done
+             bash -n "$d/run-all.sh"
+           done
+```
+
+**File**: `.github/workflows/regression-suite.yml` (modified, +10/-6)
+```diff
+@@ -254,9 +254,11 @@ jobs:
+       matrix:
+         machine: ${{ fromJSON(needs.plan.outputs.machines) }}
+     runs-on: ubuntu-latest
+-    # Two builds (default and lua,tls; fat LTO on 4 vCPUs) + the suites
+-    # (about 13 minutes, 21 with `full`, plus suite 25's scripts).
+-    timeout-minutes: 180
++    # Two builds (default and lua,tls; fat LTO on 4 vCPUs, about 25 minutes) + the suites:
++    # the D4s_v5 leg's 42 suites take about 3.5 hours with `full` (the callgrind suite 60 19
++    # minutes, the eviction soak 61 26), the D8s_v5 leg's 20 about 5 hours: the longest a
++    # GitHub-hosted job may run is 360 minutes.
++    timeout-minutes: 355
+     env:
+       HOST: ${{ matrix.machine == 'big' && needs.create_big.outputs.host || needs.create.outputs.host }}
+       SSH_OPTS: -o StrictHostKeyChecking=no -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=10
+@@ -338,9 +340,11 @@ jobs:
+           git -C cand -c core.autocrlf=false archive --format=tar HEAD > cand.tar
+           # The suite and the harnesses next to it that suites run:
+           # 09-vector-sets runs <suite>/../vector-sets/bench.py, 10-redisvl
+-          # runs benchmarks/redisvl-compat (without them both fail, INVALID).
++          # runs benchmarks/redisvl-compat (without them both fail, INVALID);
++          # 60-instruction-counts runs scripts/perf/measure.sh and
++          # <suite>/../search-clock, 61-eviction-soak <suite>/../eviction-soak.
+           extra=()
+-          for d in "$(dirname "$DIR")/vector-sets" benchmarks/redisvl-compat; do
++          for d in "$(dirname "$DIR")/vector-sets" benchmarks/redisvl-compat scripts/perf                    "$(dirname "$DIR")/search-clock" "$(dirname "$DIR")/eviction-soak"; do
+             [[ -d "harness/$d" ]] && extra+=("$d")
+           done
+           tar -C harness -cf harness.tar "$DIR" "${extra[@]}"
+@@ -367,7 +371,7 @@ jobs:
+             code=125
+           fi
+           dead=0
+-          for i in $(seq 1 170); do
++          for i in $(seq 1 345); do
+             [[ -z "$code" ]] || break
+             sleep 60
+             # [r] keeps pgrep from matching this very command line. No run.exit
+```
+
+**File**: `benchmarks/1.3.0/eviction-soak/soak.sh` (modified, +2/-1)
+```diff
+@@ -13,6 +13,7 @@
+ #   POLICY=allkeys-lfu  or allkeys-lru
+ #   REPLICA=1           a replica with AOF on (0: none)
+ #   PORT=7400           master; the replica is PORT+1
++#   THREADS=            --threads of the master and the replica (default: the server's own)
+ #   OUT=./soak-<label>  logs, samples and the result line
+ #
+ # Needs memtier_benchmark, redis-cli and redis-benchmark on the PATH. Prints
+@@ -47,7 +48,7 @@ trap cleanup EXIT
+ start() { # dir port extra...
+   local dir=$1 port=$2; shift 2
+   (cd "$dir" && exec "$BIN" --port "$port" --bind 127.0.0.1 --protected-mode no \
+-    --aof --appendfsync everysec "$@" > server.log 2>&1) &
++    --aof --appendfsync everysec ${THREADS:+--threads "$THREADS"} "$@" > server.log 2>&1) &
+   pids+=($!)
+   for _ in $(seq 100); do redis-cli -p "$port" ping 2>/dev/null | grep -q PONG && return; sleep 0.2; done
+   echo "server on $port did not start" >&2; tail -5 "$dir/server.log" >&2; exit 1
+```
+
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +111/-8)
+```diff
+@@ -20,7 +20,7 @@ and why.
+ | `01-scan-match` | #751 / #769 | full `SCAN` iterations over 2,002,000 keys (`MATCH schedule:*`, no `MATCH`, `*:1*`, `COUNT 10000`), `KEYS schedule:*`; `HSCAN`/`SSCAN`/`ZSCAN` of 200k-element collections as guard rows for #770 |
+ | `02-growth-ping` | #752 / #780 | worst `PING` while 8M keys are loaded in 2,000-`SET` pipelines; Tokio, and io_uring with `--threads 1`; `FULL=1` adds 17.5M keys with `EX` |
+ | `03-give-back` | #753 / #763 | RSS 1.5, 5 and 15 s after deleting a 3M-field hash, `HDEL` of 1M fields, and a mixed churn |
+-| `04-long-commands` | #754 / #757, #762 | `KEYS` over 2M keys, `SCAN COUNT 2000000`, `DEL` of a 3M-field hash, each with 4 `PING` probes; Tokio and io_uring (`--threads 2`), and io_uring with one ring (`uring1`, `--threads 1`: every probe on the command's thread), which also runs `DEL` of the hash and another key (the command gate held alone) and `HGETALL` of a 1M-field hash, with `GET` and `SET` probes on random keys beside the `PING`s |
++| `04-long-commands` | #754 / #757, #762 | `KEYS` over 2M keys, `SCAN COUNT 2000000`, `DEL` of a 3M-field hash, each with 4 `PING` probes; Tokio and io_uring (`--threads 2`), and io_uring with one ring (`uring1`, `--threads 1`: every probe on the command's thread), which also runs `DEL` of the hash and another key (the command gate held alone) and `HGETALL` of a 1M-field hash, with `GET` and `SET` probes on random keys beside the `PING`s; `min_cpus=8`, recorded on a `Standard_D8s_v5`: runs with `--min-cpus-only` on one (the D4s_v5 run does not run it) |
+ | `05-stream-memory` | #639 / #683 (#713) | `used_memory` per stream entry: 1M one-field entries (and RSS), 200k entries of five shared fields, five unique fields, one 200-byte value; `XADD`/`XRANGE` rates as cost guards |
+ | `06-stream-consumers` | #637 / #736 | 200k pending over 50 consumers: `XINFO CONSUMERS`, `XPENDING` summary and per consumer, `XREADGROUP` history; `XADD` rate while `XINFO CONSUMERS` is polled every 50 ms; bytes per pending entry |
+ | `07-save-ping` | #605 / #696 | worst `PING` during a `SAVE` of 1.5M keys, Tokio `--threads 1` |
+@@ -35,7 +35,7 @@ and why.
+ | `16-random-sample` | #839 | `ZRANDMEMBER` / `HRANDFIELD` of a sorted set / hash of 100, 10,000 and 1,000,000 members, with no count, 1, 10, -1, -10, `WITHSCORES` / `WITHVALUES`: microseconds a call (mean of 150-3,000 calls, median of 3 rounds) and the replies checked (length, distinct for a positive count) |
+ | `17-set-memory` | #297 (step 1), #764 (step 2) | `used_memory` per set member, 1,000,000 members in sets of 10, 100, 1,000 and 100,000, and one set each of 1M, 3M, 3,211,264 and 3,211,265 members (either side of a doubling of the table): 14-byte strings (`membr:<i>`) and integers (`0`..`n-1`); `OBJECT ENCODING` of each size recorded exactly |
+ | `18-mastodon-feed-fanout` | #849 | Mastodon's home-feed fan-out (FeedManager mix: `ZADD`, `ZREMRANGEBYRANK 0 -801`, `ZREVRANGE 40 40 WITHSCORES`, `ZSCORE`, `EXISTS`, `ZREVRANGEBYSCORE ... LIMIT 0 20`, `ZRANGEBYSCORE`) over 20,000 feeds of 800 members with memtier_benchmark at 200 and 500 connections: ops/s and the timeline read's p50 against Redis and v1.2.2, p99 shown beside them; the same mix paced at 200k requests a second, its read p50 against v1.2.2; `used_memory` and bytes per member; recorded on a `Standard_D8s_v5` (see [the run](#recorded-run-suite-18)) |
+-| `19-hash-memory` | collection storage step 2, #764 (step 3) | `used_memory` per hash field, 1,000,000 fields in hashes of 10, 100, 1,000 and 100,000, and one hash each of 3M, 3,211,264 and 3,211,265 fields (either side of a doubling of the table): 14-byte fields (`field:<i>`) with 32-byte values, plain and with one field TTL a hash; `OBJECT ENCODING` of each size recorded exactly (`listpack`, `listpackex`, `hashtable`); `small-table`: 200,000 hashes of six fields with one 1,822-byte value (the long value forces a hash table at six fields), `used_memory` and RSS a hash (`used_per_key_small_table` 1 %, `rss_per_key_small_table` 10 %) and its encoding recorded exactly; recorded on a D8s_v5 with the default-features (glibc) candidate and the v1.2.2 and Redis 8.10.2 binaries (`results/s19-b510-d8s_v5`; the `small-table` case and a re-record of the rest in `results/pr-1067-19-record`) |
++| `19-hash-memory` | collection storage step 2, #764 (step 3) | `used_memory` per hash field, 1,000,000 fields in hashes of 10, 100, 1,000 and 100,000, and one hash each of 3M, 3,211,264 and 3,211,265 fields (either side of a doubling of the table): 14-byte fields (`field:<i>`) with 32-byte values, plain and with one field TTL a hash; `OBJECT ENCODING` of each size recorded exactly (`listpack`, `listpackex`, `hashtable`); `small-table`: 200,000 hashes of six fields with one 1,822-byte value (the long value forces a hash table at six fields), `used_memory` and RSS a hash (`used_per_key_small_table` 1 %, `rss_per_key_small_table` 10 %) and its encoding recorded exactly; recorded on a D8s_v5 with the default
+```
+
+**File**: `benchmarks/1.3.0/regressions/lib/test_baseline_machines.py` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""The machine a suite's baseline was recorded on and the machine its run is
++routed to agree.
++
++`compare.py` marks a run INVALID when a metric was recorded on another VM size
++than the run's. run-all.sh runs a suite that declares `min_cpus` only with
++`--min-cpus-only` on the big machine, and every other suite on the small one,
++so a suite recorded on a Standard_D8s_v5 must declare `min_cpus=8` (else the
++D4s_v5 run of the release gate is INVALID), and one that declares it must be
++recorded there. Every suite must also have recorded rows, unless all its gates
++are judged in the session (suite 29, see the README).
++"""
++import glob
++import json
++import os
++import re
++import unittest
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.join(HERE, "..")
++D4, D8 = "Standard_D4s_v5", "Standard_D8s_v5"
++# Judged only against v1.2.2 in the same session on purpose (README: "Recorded run, suite 29").
++SESSION_ONLY = {"29-unpipelined-commands"}
++
++
++def declared_min_cpus(path):
++    text = open(path, encoding="utf-8").read()
++    m = re.search(r"^\s*(?:S\s*=\s*)?Suite\(.*?min_cpus\s*=\s*(\d+)", text, re.S | re.M)
++    return int(m.group(1)) if m else 0
++
++
++class BaselineMachines(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.baseline = json.load(open(os.path.join(ROOT, "baseline.json")))
++        cls.suites = sorted(glob.glob(os.path.join(ROOT, "suites", "[0-9][0-9]-*.py")))
++        cls.vms = {}
++        for m in cls.baseline["metrics"].values():
++            cls.vms.setdefault(m["suite"], set()).add(m["recorded"].get("vm"))
++
++    def test_every_suite_is_recorded_on_the_machine_it_runs_on(self):
++        mismatched = []
++        for path in self.suites:
++            name = os.path.basename(path)[:-3]
++            vms = self.vms.get(name)
++            if not vms:
++                continue
++            need = declared_min_cpus(path)
++            want = D8 if need >= 8 else D4
++            if vms != {want}:
++                mismatched.append("%s declares min_cpus=%d (runs on a %s) but was recorded on %s"
++                             % (name, need, want, sorted(str(v) for v in vms)))
++        self.assertEqual(mismatched, [])
++
++    def test_every_suite_has_recorded_values_or_is_session_only(self):
++        unrecorded = [os.path.basename(p)[:-3] for p in self.suites
++                   if os.path.basename(p)[:-3] not in self.vms and os.path.basename(p)[:-3] not in SESSION_ONLY]
++        self.assertEqual(unrecorded, [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/gategaps-38-d8s_v5/env.json` (added, +90/-0)
+```diff
+@@ -0,0 +1,90 @@
++{
++ "label": "gategaps-38-d8s_v5",
++ "date": "2026-12-02",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 94.2,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "21c21724",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "38-centrifuge-history": 724
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "38",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "38-centrifuge-history",
++   "config": "threads4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "38-centrifuge-history",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/t100/release/kividb",
++   "sha256": "440b96293def6634e99e3955fc24922de245a2564f812befc507453b3c6e5fd9",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/azureuser/t100full/release/kividb",
++   "sha256": "c6eba5385a17c997c4ba5a01d2acab9f4bc0e411b6337aed75d26707a0ebda6c",
++   "version": "kividb 1.2.1 (full build: Lua, TLS)",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "38-centrifuge-history": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false
++}
+\ No newline at end of file
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/gategaps-38-d8s_v5/summary.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"label":"gategaps-38-d8s_v5","env":{"label":"gategaps-38-d8s_v5","date":"2026-12-02","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":94.2,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"21c21724","candidate_allocator":"glibc","suite_seconds":{"38-centrifuge-history":724},"scale":"1","full":"0","only":"38","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"38-centrifuge-history","config":"threads4","engines":["v1_2_2","candidate","redis"]},{"suite":"38-centrifuge-history","config":"default","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/t100/release/kividb","sha256":"440b96293def6634e99e3955fc24922de245a2564f812befc507453b3c6e5fd9","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/t100full/release/kividb","sha256":"c6eba5385a17c997c4ba5a01d2acab9f4bc0e411b6337aed75d26707a0ebda6c","version":"kividb 1.2.1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"38-centrifuge-history":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"38-centrifuge-history/default/list_add_many_per_s","suite":"38-centrifuge-history","config":"default","metric":"list_add_many_per_s","unit":"calls/s","better":"higher","values":{"v1_2_2":44463.6006,"candidate":64365.032,"redis":58777.6703},"samples":{"v1_2_2":[44526.1099,44401.0914],"candidate":[64536.899,64193.165],"redis":[58557.153,58998.1876]},"recorded_candidate":null,"host":{"mode":"none","speed":1.0,"own":null,"group":null},"gates":[{"gate":{"kind":"rel","pct":10},"status":"new","limit":"rel 10%: nothing recorded"}],"status":"new"},{"key":"38-centrifuge-history/default/list_add_one_per_s","suite":"38-centrifuge-history","config":"default","metric":"list_add_one_per_s","unit":"calls/s","better":"higher","values":{"v1_2_2":44815.0786,"candidate":64932.5066,"redis":59365.1262},"samples":{"v1_2_2":[44770.9631,44859.1941],"candidate":[65481.749,64383.2642],"redis":[59411.0904,59319.1621]},"recorded_candidate":null,"host":{"mode":"none","speed":1.0,"own":null,"group":null},"gates":[{"gate":{"kind":"rel","pct":10},"status":"new","limit":"rel 10%: nothing recorded"}],"status":"new"},{"key":"38-centrifuge-history/default/list_read_many_per_s","suite":"38-centrifuge-history","config":"default","metric":"list_read_many_per_s","unit":"calls/s","better":"higher","values":{"v1_2_2":52752.6049,"candidate":89763.4727,"redis":68972.1544},"samples":{"v1_2_2":[52615.8002,52889.4096],"candidate":[89503.3502,90023.5952],"redis":[69467.4472,68476.8616]},"recorded_candidate":null,"host":{"mode":"none","speed":1.0,"own":null,"group":null},"gates":[{"gate":{"kind":"rel","pct":10},"status":"new","limit":"rel 10%: nothing recorded"}],"status":"new"},{"key":"38-centrifuge-history/default/list_read_one_per_s","suite":"38-centrifuge-history","config":"default","metric":"list_read_one_per_s","unit":"calls/s","better":"higher","values":{"v1_2_2":52533.5974,"candidate":90646.3994,"redis":69741.3772},"samples":{"v1_2_2":[52846.2825,52220.9123],"candidate":[90269.8194,91022.9794],"redis":[69955.6259,69527.1285]},"recorded_candidate":null,"host":{"mode":"none","speed":1.0,"own":null,"group":null},"gates":[{"gate":{"kind":"rel","pct":10},"status":"new","limit":"rel 10%: nothing recorded"}],"status":"new"},{"key":"38-centrifuge-history/default/stream_add_many_per_s","suite":"38-centrifuge-history","config":"default","metric":"stream_add_many_per_s","unit":"calls/s","better":"higher","values":{"v1_2_2":42336.6597,"candidate":60590.0289,"redis":47295.4155},"samples":{"v1_2_2":[42304.6944,42368.625],"candidate":[60942.01,60238.0477],"redis":[47298.2065,47292.6245]},"recorded_candidate":null,"host":{"mode":"none","speed":1.0,"own":null,"group":null},"gates":[{"gate":{"kind":"rel","pct":10},"status":"new","limit":"rel 10%: nothing recorded"}],"status":"new"},{"key":"38-centrifuge-history/default/stream_add_one_per_s","suite":"38-centrifuge-history","config":"default","metric":"stream_add_one_per_s","unit":"calls/s","better":"higher","values
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/gategaps-38-verify-d8s_v5/env.json` (added, +90/-0)
+```diff
+@@ -0,0 +1,90 @@
++{
++ "label": "gategaps-38-verify-d8s_v5",
++ "date": "2026-12-02",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 101.5,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "21c21724",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "38-centrifuge-history": 724
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "38",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "38-centrifuge-history",
++   "config": "threads4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "38-centrifuge-history",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/t100/release/kividb",
++   "sha256": "440b96293def6634e99e3955fc24922de245a2564f812befc507453b3c6e5fd9",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/azureuser/t100full/release/kividb",
++   "sha256": "c6eba5385a17c997c4ba5a01d2acab9f4bc0e411b6337aed75d26707a0ebda6c",
++   "version": "kividb 1.2.1 (full build: Lua, TLS)",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "38-centrifuge-history": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false
++}
+\ No newline at end of file
+```
+
+---
+
+### Incident Patch 2: `382af66f` (2026-12-04)
+**Commit Message**: Suite 61 recorded on master (#1132)
+
+Suite 61 recorded on a91d24c0 (D4s_v5, rustc 1.100.0): allkeys-lfu and allkeys-lru, 0 OOM replies, oom_other 0; judged run passes against the new rows.
+
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +12/-9)
+```diff
+@@ -2095,20 +2095,23 @@ rest under 0.65 %.
+ **Suite 61** (a `Standard_D4s_v5`, `--threads 2`, 13 minutes a policy, ten minutes of load after
+ the limit is set; the candidate only):
+ 
+-| policy | run | OOM replies | evicted | writes | guard lines | `peak_over_held` |
+-|---|---|---:|---:|---:|---:|---:|
+-| `allkeys-lfu` | recorded (`results/gategaps-61-d4s_v5`) | **2** | 34.9M | 55.1M | 0 | 0.20 MB |
+-| `allkeys-lfu` | again (`results/gategaps-61-run2-d4s_v5`) | **3** | 35.5M | 57.6M | 0 | 0.18 MB |
+-| `allkeys-lru` | recorded | 0 | 37.8M | 63.1M | 0 | 0.10 MB |
+-| `allkeys-lru` | again | 0 | 36.1M | 61.1M | 0 | 0.29 MB |
++| policy | run | writes | evicted | OOM replies | `oom_queues_behind` | `oom_other` (gate) | guard lines | `peak_over_held` |
++|---|---|---:|---:|---:|---:|---:|---:|---:|
++| `allkeys-lfu` | recorded (`results/s61-rec-d4s_v5`) | 54.8M | 34.6M | 0 | 0 | **0** | 0 | 0.24 MB |
++| `allkeys-lfu` | judged (`results/s61-judge-d4s_v5`) | 60.4M | 35.9M | 0 | 0 | **0** | 0 | 0.87 MB |
++| `allkeys-lru` | recorded | 57.3M | 33.6M | 0 | 0 | **0** | 0 | 0.18 MB |
++| `allkeys-lru` | judged | 59.0M | 34.9M | 0 | 0 | **0** | 0 | 0.21 MB |
++
++Both runs are of master `a91d24c0`, built by rustc 1.100.0; the judged run passed every gate
++against the recorded rows. The counters are reset just before the limit is set, so the
++rows hold every OOM reply from that moment on, and the `oom_other` and `oom_queues_behind` rows
++are recorded for both policies.
+ 
+ The gate is `oom_other`, exactly 0 for both policies, whatever the recorded row holds: the release
+ gate passes only when the build under test refuses no write that eviction could have made room for.
+ Writes refused while the AOF or replication is more than its cap behind (`oom_queues_behind`, from
+ `oom_refused_queues_behind`) are shown, not gated: in this soak the disk can fall that far behind
+-while the dataset grows with no limit, and those refusals come as the limit is set. The rows above
+-were recorded before the counters were reset ahead of the limit and before the split; the
+-`allkeys-lfu` rows are recorded again on master.
++while the dataset grows with no limit, and those refusals come as the limit is set.
+ 
+ **Suite 62** (a `Standard_D4s_v5`, 8 rows, 6.5 minutes a run, the candidate with `--threads 2`, Redis
+ with `redisbloom.so` from the `redis:8.10.2` image): commands a second of one command at a time on
+```
+
+**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +142/-56)
+```diff
+@@ -44585,15 +44585,14 @@
+       "better": "higher",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 34938901.0,
++        "candidate": 34554346.0,
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44615,11 +44614,10 @@
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44636,15 +44634,14 @@
+       "better": "lower",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 2.0,
++        "candidate": 0.0,
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44653,6 +44650,31 @@
+         }
+       ]
+     },
++    "61-eviction-soak/allkeys-lfu/oom_other": {
++      "suite": "61-eviction-soak",
++      "config": "allkeys-lfu",
++      "metric": "oom_other",
++      "unit": "replies",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 0.0,
++        "redis": null,
++        "vm": "Standard_D4s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
++        "rustc": "1.100.0",
++        "nproc": 4
++      },
++      "gate": [
++        {
++          "kind": "bound",
++          "max": 0
++        }
++      ]
++    },
+     "61-eviction-soak/allkeys-lfu/oom_per_million": {
+       "suite": "61-eviction-soak",
+       "config": "allkeys-lfu",
+@@ -44661,15 +44683,38 @@
+       "better": "lower",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 0.036,
++        "candidate": 0.0,
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
++        "rustc": "1.100.0",
++        "nproc": 4
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "61-eviction-soak/allkeys-lfu/oom_queues_behind": {
++      "suite": "61-eviction-soak",
++      "config": "allkeys-lfu",
++      "metric": "oom_queues_behind",
++      "unit": "replies",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 0.0,
++        "redis": null,
++        "vm": "Standard_D4s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44686,15 +44731,14 @@
+       "better": "lower",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 203803.0,
++        "candidate": 243311.0,
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44711,15 +44755,14 @@
+       "better": "higher",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 55090866.0,
++        "candidate": 54797888.0,
+         "redis": null,
+         "vm": "Standard_D4s_v5",
+         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+-        "date": "2026-12-02",
+-        "commit": "21c21724",
+-        "label": "g61-rec",
++        "date": "2026-12-04",
++        "commit": "a91d24c0",
++        "label": "s61-rec-d4s_v5",
+         "rustc": "1.100.0",
+-        "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+@@ -44737,15 +44780,14 @@
+       "better": "higher",
+       "recorded": {
+         "v1_2_2": null,
+-        "candidate": 37794818.0,
++        "candidate": 336
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/s61-judge-d4s_v5/env.json` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++{
++ "label": "s61-judge-d4s_v5",
++ "date": "2026-12-04",
++ "vm": "Standard_D4s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 4,
++ "cpu_count": 4,
++ "calib_ms": 96.5,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "a91d24c0",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "61-eviction-soak": 1354
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "61",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "61-eviction-soak",
++   "config": "allkeys-lfu",
++   "engines": [
++    "candidate"
++   ]
++  },
++  {
++   "suite": "61-eviction-soak",
++   "config": "allkeys-lru",
++   "engines": [
++    "candidate"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb/target/release/kividb",
++   "sha256": "17ac74d8aa0345aae7a6ef3435943a857e1ed0ae36d662af4275ace5253ce0da",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {},
++ "min_cpus_only": false,
++ "run_failed": false
++}
+\ No newline at end of file
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/s61-judge-d4s_v5/summary.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"label":"s61-judge-d4s_v5","env":{"label":"s61-judge-d4s_v5","date":"2026-12-04","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":96.5,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"a91d24c0","candidate_allocator":"glibc","suite_seconds":{"61-eviction-soak":1354},"scale":"1","full":"0","only":"61","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"61-eviction-soak","config":"allkeys-lfu","engines":["candidate"]},{"suite":"61-eviction-soak","config":"allkeys-lru","engines":["candidate"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb/target/release/kividb","sha256":"17ac74d8aa0345aae7a6ef3435943a857e1ed0ae36d662af4275ace5253ce0da","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"61-eviction-soak/allkeys-lfu/evicted","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"evicted","unit":"keys","better":"higher","values":{"candidate":35935039.0},"samples":{},"recorded_candidate":34554346.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1},"status":"pass","limit":">= 1"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lfu/fruitless_logs","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"fruitless_logs","unit":"lines","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom_other","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_other","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"bound","max":0},"status":"pass","limit":"<= 0"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lfu/oom_per_million","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_per_million","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom_queues_behind","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_queues_behind","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/peak_over_held","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"peak_over_held","unit":"bytes","better":"lower","values":{"candidate":868205.0},"samples":{},"recorded_candidate":243311.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/writes","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"writes","unit":"writes","better":"higher","values":{"candidate":60397005.0},"samples":{},"recorded_candidate":54797888.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1000000},"status":"pass","limit":">= 1,000,000"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lru/evicted","suite":"61-eviction-soak","config":"allkeys-lru","metric":"evicted","unit":"keys","better":"higher","values":{"candidate":34882408.0},"samples":{},"recorded_candidate":33642602.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1},"status":"pass","limit":">= 1"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lru/fruitless_logs","suite":"61-eviction-soak","config":"allkeys-lru","metric":"fruitless_logs","unit":"lines","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/s61-rec-d4s_v5/env.json` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++{
++ "label": "s61-rec-d4s_v5",
++ "date": "2026-12-04",
++ "vm": "Standard_D4s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 4,
++ "cpu_count": 4,
++ "calib_ms": 103.2,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "a91d24c0",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "61-eviction-soak": 1364
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "61",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "61-eviction-soak",
++   "config": "allkeys-lfu",
++   "engines": [
++    "candidate"
++   ]
++  },
++  {
++   "suite": "61-eviction-soak",
++   "config": "allkeys-lru",
++   "engines": [
++    "candidate"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb/target/release/kividb",
++   "sha256": "17ac74d8aa0345aae7a6ef3435943a857e1ed0ae36d662af4275ace5253ce0da",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {},
++ "min_cpus_only": false,
++ "run_failed": false
++}
+\ No newline at end of file
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/s61-rec-d4s_v5/summary.json` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"label":"s61-rec-d4s_v5","env":{"label":"s61-rec-d4s_v5","date":"2026-12-04","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":103.2,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"a91d24c0","candidate_allocator":"glibc","suite_seconds":{"61-eviction-soak":1364},"scale":"1","full":"0","only":"61","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"61-eviction-soak","config":"allkeys-lfu","engines":["candidate"]},{"suite":"61-eviction-soak","config":"allkeys-lru","engines":["candidate"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb/target/release/kividb","sha256":"17ac74d8aa0345aae7a6ef3435943a857e1ed0ae36d662af4275ace5253ce0da","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"61-eviction-soak/allkeys-lfu/evicted","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"evicted","unit":"keys","better":"higher","values":{"candidate":34554346.0},"samples":{},"recorded_candidate":34938901.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1},"status":"pass","limit":">= 1"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lfu/fruitless_logs","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"fruitless_logs","unit":"lines","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":2.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom_other","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_other","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":null,"host":null,"gates":[{"gate":{"kind":"bound","max":0},"status":"pass","limit":"<= 0"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lfu/oom_per_million","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_per_million","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.036,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/oom_queues_behind","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"oom_queues_behind","unit":"replies","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":null,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/peak_over_held","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"peak_over_held","unit":"bytes","better":"lower","values":{"candidate":243311.0},"samples":{},"recorded_candidate":203803.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"61-eviction-soak/allkeys-lfu/writes","suite":"61-eviction-soak","config":"allkeys-lfu","metric":"writes","unit":"writes","better":"higher","values":{"candidate":54797888.0},"samples":{},"recorded_candidate":55090866.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1000000},"status":"pass","limit":">= 1,000,000"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lru/evicted","suite":"61-eviction-soak","config":"allkeys-lru","metric":"evicted","unit":"keys","better":"higher","values":{"candidate":33642602.0},"samples":{},"recorded_candidate":37794818.0,"host":null,"gates":[{"gate":{"kind":"bound","min":1},"status":"pass","limit":">= 1"}],"status":"pass"},{"key":"61-eviction-soak/allkeys-lru/fruitless_logs","suite":"61-eviction-soak","config":"allkeys-lru","metric":"fruitless_logs","unit":"lines","better":"lower","values":{"candidate":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key"
+```
+
+---
+
+### Incident Patch 3: `7cebe61c` (2026-12-04)
+**Commit Message**: Eviction: writes in flight to the AOF and replicas are not counted; scripts and EXEC look at memory once (#1128)
+
+Writes in flight to the AOF and to the replication hub are not counted against maxmemory, up to a cap of max(64 MB, maxmemory/8); the replication backlog's allocation is not counted; a replica leaves eviction to its master; scripts and EXEC look at memory once when they start, as Redis 8.10 does, and nothing is evicted while they run. Tests in tests/eviction.rs and tests/sketch_room.rs.
+
+**File**: `CHANGELOG.md` (modified, +32/-0)
+```diff
+@@ -803,6 +803,38 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
  ### Changed
  
-+- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-+  outside the key lock and respect the output limit.** With a negative
-+  count, up to as many picks as the key has elements are made under the
-+  shard's read lock; more picks than that are made from a copy of the
-+  elements once the lock is released, so writers to the shard wait for the
-+  copy only. The reply is checked as it grows against the hard
-+  `client-output-buffer-limit` of normal clients, or 512 MB when that
-+  limit is 0, and a reply that would pass it is answered with an error.
-+  Inside a script or `MULTI` the same ceiling applies to each command's
-+  reply. Replies within it are the same as Redis's.
- - **`ZREMRANGEBYLEX` on a sorted set whose members all have one score finds
-   its range through the set's index (#1111, reported by
-   @Parikalp-Bhardwaj).** The range's two ends are ranks, each found by a walk
++- **maxmemory: what is on its way to the AOF and the replication hub is not
++  counted, as in Redis.** Records queued for the AOF writer, and the buffers
++  writes are copied into for the replication hub, are left out of what
++  `maxmemory` is measured against, up to a cap of an eighth of `maxmemory`
++  (64 MB at least, half of `maxmemory` under 128 MB). The `DEL` of an
++  evicted key adds nothing to what is counted. Past the cap, writes that
++  find memory over the limit are refused with OOM rather than keys evicted,
++  until the AOF or replication catches up. `mem_aof_buffer` reports the AOF
++  queue; both are part of `mem_not_counted_for_evict`.
++- **maxmemory: the replication backlog is not counted.** What the backlog
++  has allocated (bounded by `repl-backlog-size`, 64 MB by default) is left
++  out of what `maxmemory` is measured against, with what is queued for
++  replicas, and is part of `mem_not_counted_for_evict`; `used_memory`
++  includes it. `mem_replication_backlog` reports what the backlog has
++  allocated, as Redis's does. Redis counts its backlog, which is 1 MB by
++  default.
++- **Scripts and `MULTI`/`EXEC` look at memory once, when they start, as in
++  Redis 8.10.** Room is made before a script or an `EXEC` runs, and nothing
++  is evicted while it runs. A write inside a script is refused for memory
++  only if memory was over the limit when the script started and the script
++  has had no write let through yet; a script with a first line, or a
++  function, needs `allow-oom` or `no-writes` to run then. An `EXEC` that
++  can make no room, with a queued command that may add to memory (a write,
++  `FUNCTION LOAD`, or a script or function whose flags do not allow it),
++  is refused whole with `EXECABORT`, as in Redis. A command that sizes what
++  it allocates from its arguments (`BF.RESERVE`, `CF.RESERVE`, `CMS.INITBYDIM`
++  and the like) makes no room inside a script or an `EXEC`: it runs if what
++  it allocates fits, and is refused with `OOM` if not.
++- **Replicas ignore `maxmemory`, as Redis's do (`replica-ignore-maxmemory
++  yes`).** A replica applies its master's deletes and evicts nothing
++  itself, `CONFIG SET maxmemory` included; its `maxmemory` and policy apply
++  once it is promoted, from its next command.
+ - **A master that resumes from its saved replication point takes a new
+   replication ID**, with the saved one as `master_replid2` up to the saved
+   offset: a replica stopped at that point continues, and one further along
 ```
 
-**File**: `src/commands/hash.rs` (modified, +116/-73)
+**File**: `docs/CONFIGURATION.md` (modified, +1/-1)
 ```diff
-@@ -576,91 +576,134 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-             let now = expire_before(ctx, key);
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
--                    // Get a borrow into the field map regardless of variant.
--                    let plain_guard;
--                    let ex_guard;
--                    let ex_view;
--                    let inner: &crate::types::HashFields = match v {
--                        ValueRef::Hash(h) => {
--                            plain_guard = h.read();
--                            &plain_guard
--                        }
--                        ValueRef::HashEx(hx) => {
--                            ex_guard = hx.read();
--                            ex_view = visible(ctx, &ex_guard, now);
--                            &ex_view
-+            let ceiling = crate::commands::random_picks::ceiling(ctx);
-+
-+            // Everything is answered under the lock but more picks than the
-+            // hash has fields: those are made from a copy of its fields,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks, entries) = 'locked: {
-+                let map = read_lock!(shard);
-+
-+                match map.get(key) {
-+                    Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
-+                        // Get a borrow into the field map regardless of variant.
-+                        let plain_guard;
-+                        let ex_guard;
-+                        let ex_view;
-+                        let inner: &crate::types::HashFields = match v {
-+                            ValueRef::Hash(h) => {
-+                                plain_guard = h.read();
-+                                &plain_guard
-+                            }
-+                            ValueRef::HashEx(hx) => {
-+                                ex_guard = hx.read();
-+                                ex_view = visible(ctx, &ex_guard, now);
-+                                &ex_view
-+                            }
-+                            _ => unreachable!(),
-+                        };
-+                        crate::stats::record_hit();
-+                        if inner.is_empty() {
-+                            return Some(none);
-                         }
--                        _ => unreachable!(),
--                    };
--                    crate::stats::record_hit();
--                    if inner.is_empty() {
--                        return Some(none);
--                    }
+@@ -125,7 +125,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--databases` | `16` | Number of databases |
+ | `--dir <path>` | start directory | Where `dump.kdb`, `appendonly.aof` and `nodes.conf` live |
+ | `--aof` | off | Append-only file persistence |
+-| `--maxmemory <bytes>` | `0` (unlimited) | Memory limit |
++| `--maxmemory <bytes>` | `0` (unlimited) | Memory limit, on what the process has allocated (`used_memory`) less `mem_not_counted_for_evict`. As in Redis, the replicas' output queues are not counted (they are bounded by `repl-replica-max-backlog-bytes`). Unlike Redis, the replication backlog is not counted either (it is bounded by `repl-backlog-size`, 64 MB by default where Redis's is 1 MB, and deleting keys gives none of it back): both are in `mem_not_counted_for_evict`, and in `used_memory`. Nor are writes on their way to the AOF (`mem_aof_buffer`) and to the replication hub, up to a cap of an eighth of `maxmemory`, 64 MB at least (half of `maxmemory` when it is under 128 MB); past the cap the rest is counted, and writes that find memory over the limit are refused with OOM rather than keys evicted, until the AOF or replication catches up. Scripts and `MULTI`/`EXEC` look at memory once, when they start, as in Redis: one that starts under the limit is not refused for memory part-way, and nothing is evicted while it runs. In all, memory in use can reach `maxmemory` plus the replication backlog (`repl-backlog-size`), plus what is queued for the AOF and replication up to its cap, plus the replicas' queues and what a snapshot being written holds: size a container for that. A replica leaves eviction to its master, as Redis's replicas do (`replica-ignore-maxmemory yes`) |
+ | `--maxmemory-policy` | `noeviction` | What happens at the limit: `noeviction`, or the `allkeys-*` / `volatile-*` eviction policies (`kividb --help` lists them) |
+ | `--key-access-tracking <yes\|no>` | `no` | `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.0 to 1.5% more instructions on a pipelined `GET` or `SET`, 0.5 to 1.5% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET` |
+ | `--disable-thp <yes\|no>` | `yes` | Transparent huge pages off for the process, as in Redis; startup only (see [Resident memory](#resident-memory)) |
+```
+
+**File**: `src/aof.rs` (modified, +94/-12)
+```diff
+@@ -1263,6 +1263,69 @@ pub(crate) fn dump_saved_without_log() {
+     LOG_SUPERSEDED.store(true, Ordering::Relaxed);
+ }
  
--                    // No count arg — return single random field name
--                    let mut rng = rand::thread_rng();
--                    let Some(count) = count else {
--                        let (field, _) = inner.random(&mut rng).expect("not empty");
--                        return Some(resp_bulk(field));
--                    };
--                    let push =
--                        |result: &mut Vec<Vec<u8>>, f: &[u8], v: crate::hash_fields::Value<'_>| {
--                            if pairs {
--                                result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
--                            } else {
--                                result.push(resp_bulk(f));
-+                        // No count arg — return single random field name
-+                        let mut rng = rand::thread_rng();
-+                        let Some(count) = count else {
-+                            let (field, _) = inner.random(&mut rng).expect("not empty");
-+                            return Some(resp_bulk(field));
-+                        };
-+                        let push =
-+                            |result: &mut Vec<Vec<u8>>,
-+                             f: &[u8],
-+                             v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
-+                                } else {
-+                                    result.push(resp_bulk(f));
-+                                    if with_values {
-+                                        result.push(resp_bulk(&v));
-+                                    }
-+                                }
-+                            };
-+                        // One pick of a negative count, as `push` writes it.
-+                        let encode =
-+                            |out: &mut Vec<u8>, f: &[u8], v: crate::hash_fields::Value<'_>| {
-+                                if pairs {
-+                                    out.extend_from_slice(b"*2\r\n");
-+                                }
-+                                crate::commands::random_picks::push_bulk(out, f);
-                                 if with_value
-```
-
-**File**: `src/commands/mod.rs` (modified, +1/-0)
-```diff
-@@ -76,6 +76,7 @@ mod lua {
- pub(crate) mod memory;
- pub(crate) mod memory_layout;
- mod pubsub;
-+mod random_picks;
- pub(crate) mod search;
- pub(crate) mod search_tools;
- pub mod server;
-```
-
-**File**: `src/commands/random_picks.rs` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+//! Replies of picks made with replacement: `SRANDMEMBER`, `HRANDFIELD` and
-+//! `ZRANDMEMBER` with a negative count, where an element may come up more
-+//! than once and the count is not bounded by the size of the key.
-+//!
-+//! - Up to as many picks as the key has elements are made where the key is
-+//!   stored, under its shard's read lock: work bounded by the key's size, as
-+//!   `SMEMBERS` is.
-+//! - For more picks than that, each element's encoded reply is copied out
-+//!   under the lock (again bounded by the key's size), and the picks are
-+//!   made from the copy once the lock is let go: writers to the shard wait
-+//!   for the copy only.
-+//!
-+//! Either way the reply is built up to a ceiling, checked after each pick:
-+//! the `normal` class's hard `client-output-buffer-limit` when it is set,
-+//! else [`DEFAULT_CEILING`]. A reply that would go past it is answered with
-+//! an error instead, and nothing more of it is built.
-+
-+use crate::commands::ctx::Ctx;
-+use crate::resp::write::{push_header, resp_error};
-+use rand::Rng;
-+
-+/// The ceiling of a reply of repeated picks when the `normal` class has no
-+/// hard `client-output-buffer-limit`: 512 MB.
-+pub const DEFAULT_CEILING: usize = 512 << 20;
-+
-+/// The most bytes a reply of repeated picks is built to, for this client.
-+pub fn ceiling(ctx: &Ctx) -> usize {
-+    let hard = ctx
-+        .pubsub
-+        .limits()
-+        .get(crate::output_limits::Class::Normal)
-+        .hard;
-+    if hard == 0 {
-+        DEFAULT_CEILING
-+    } else {
-+        usize::try_from(hard).unwrap_or(usize::MAX)
-+    }
-+}
-+
-+/// The answer to picks whose reply would be larger than `ceiling`.
-+pub fn over(ceiling: usize) -> Vec<u8> {
-+    resp_error(&format!(
-+        "ERR the reply would be larger than {ceiling} bytes"
-+    ))
-+}
-+
-+/// Whether `count` picks from `len` elements are made from a copy, after the
-+/// lock is let go: when there are more picks than elements.
++/// What `item` takes while it is queued for the writer: its bytes, and its
++/// slot in the queue, taken as the size of a `Vec` (24 bytes). The queue's
++/// own node is larger, so `mem_aof_buffer` is an approximation, a little
++/// under what the queue holds.
 +#[inline]
-+pub fn from_copy(count: u64, len: usize) -> bool {
-+    count > len as u64
++fn queued_size(item: &Vec<u8>) -> isize {
++    (item.capacity() + std::mem::size_of::<Vec<u8>>()) as isize
 +}
 +
-+/// An array header for `entries` elements, with room for the first picks.
-+pub fn start(entries: u64) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(16 + entries.min(1 << 12) as usize * 16);
-+    push_header(&mut out, b'*', entries as usize);
-+    out
-+}
-+
-+/// One bulk string, appended to `out`.
++/// `bytes` put on the writer's queue (taken off, if negative): not counted
++/// against `maxmemory` while there, as Redis does not count its AOF buffer
++/// (see `memory_use::in_flight`). Everything put on the queue is counted
++/// as it is sent ([`AofTx`]), and taken off as it is taken ([`drain_into`]):
++/// records, barriers and turn-over marks alike.
 +#[inline]
-+pub fn push_bulk(out: &mut Vec<u8>, bytes: &[u8]) {
-+    push_header(out, b'$', bytes.len());
-+    out.extend_from_slice(bytes);
-+    out.extend_from_slice(b"\r\n");
++fn queued_for_writer(bytes: isize) {
++    crate::memory_use::in_flight(crate::memory_use::Queue::Aof, bytes);
 +}
 +
-+/// `count` picks, each appended to `out` by `pick`: the reply, or the error
-+/// of [`over`] once it would be larger than `ceiling`.
-+pub fn build(
-+    mut out: Vec<u8>,
-+    count: u64,
-+    ceiling: usize,
-+    mut pick: impl FnMut(&mut Vec<u8>),
-+) -> Vec<u8> {
-+    for _ in 0..count {
-+        pick(&mut out);
-+        if out.len() > ceiling {
-+            return over(ceiling);
-+        }
-+    }
-+    out
++/// The sending end of the AOF writer's queue. The only way onto the queue:
++/// what it sends is counted as queued ([`queued_for_writer`]) until
++/// [`drain_into`] takes it, so a sender cannot put a record on the queue
++/// without it.
++#[derive(Clone, Debug)]
++pub struct AofTx(mpsc::UnboundedSender<Vec<u8>>);
++
++/// The AOF writer's queue: [`AofTx`] for the connections, the receiver for
++/// [`start_aof_writer`].
++pub fn queue() -> (AofTx, mpsc::UnboundedReceiver<Vec<u8>>) {
++    let (tx, rx) = mpsc::unbounded_channel();
++    (AofTx(tx), rx)
 +}
 +
-+/// A key's elements as their replies, copied out under the lock: one buffer,
-+/// where each element ends in it, and the shortest element's length.
-+#[derive(Debug)]
-+pub struct Elements {
-+    bytes: Vec<u8>,
-+    ends: Vec<usize>,
-+    shortest: usize,
-+}
-+
-+impl Elements {
-+    pub fn with_capacity(len: usize) -> Self {
-+        Elements {
-+            bytes: Vec::new(),
-+            ends: Vec::with_capacity(len),
-+            shortest: usize::MAX,
-+        }
-+    }
-+
-+    /// One element, written by `encode` as it is to appear in the reply.
++impl AofTx {
++    /// Put `item` on the queue, counted as queued. False if the writer is
++    /// gone, and `item` with it.
 +    #[inline]
-+    pub fn add(&mut self, encode: impl FnOnce(&mut Vec<u8>)) {
-+        let from = self.bytes.len();
-+        encode(&mut self.bytes);
-+        self.shortest = self.shortest.min(self.bytes.len() - from);
-+        self.ends.push(self.bytes.len());
-+    }
-+
-+    /// `count` picks, each element as likely as another, appended to `out`
-+    /// (its header written): the reply, or the error of [`over`]. A count
-+    /// of the shortest element alone past the ceiling is answered at once,
-+    /// with nothing picked.
-+    pub fn picks(&self, out: Vec<u8>, count: u64, ceiling: usize) -> Vec<u8> {
-+        if self.ends.is_empty() {
-+            return out;
++    fn send(&self, item: Vec<u8>) -> bool {
++        // Before it is sent: it may be taken off at once.
++        let queued = queued_size(&item);
++        queued_for_writer(queued);
++        if self.0.send(item).is_err() {
++            queued_for_writer(-queued);
++            return false;
 +        }
-+        let least = (self.shortest as u128) * (count as u128) + out.len() as u128;
-+        if least > ceiling as u128 {
-+            return over(ceiling);
-+        }
-+        let mut rng = rand::thread_rng();
-+        build(out, count, ceiling, |out| {
-+            let at = rng.gen_range(0..self.ends.len());
-+            let from = if at == 0 { 0 } else { self.ends[at - 1] };
-+            out.extend_from_slice(&self.bytes[from..self.ends[at]]);
-+        })
++        true
 +    }
 +}
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
++impl crate::commands::ctx::AofSender for AofTx {
++    fn send_aof(&self, data: Vec<u8>) {
++        if self.send(data) {
++            records_queued();
++        } else {
++            record_lost_aof_record();
++        }
++    }
 +
-+    #[test]
-+    fn picks_are_whole_elements_and_stop_at_the_ceiling() {
-+        let mut copy = Elements::with_capacity(2);
-+        copy.add(|out| push_bulk(out, b"a"));
-+        copy.add(|out| push_bulk(out, b"bc"));
-+        let reply = copy.picks(start(1000), 1000, DEFAULT_CEI
-```
-
-**File**: `src/commands/sets.rs` (modified, +65/-43)
-```diff
-@@ -1,5 +1,6 @@
- use crate::commands::ctx::Ctx;
- use crate::commands::helpers::{applying_stream, integer_arg, lazy_expire_on_read};
-+use crate::commands::random_picks;
- use crate::commands::set_card::{collect_set, diff_each, inter_each, sets_at, union_of};
- use crate::keyspace_events::{KS_SET, notify};
- use crate::member_set::{MemberSet, after_write};
-@@ -454,57 +455,78 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
- 
-             let db_ref = &ctx.store[*ctx.selected_db];
-             let shard = store::get_shard(db_ref, key);
--            let map = read_lock!(shard);
--
--            match map.get(key) {
--                None => match count {
-+            let ceiling = random_picks::ceiling(ctx);
++    fn try_send_aof(&self, data: Vec<u8>) -> bool {
++        self.send(data)
++    }
++}
 +
-+            // Everything is answered under the lock but more picks than the
-+            // set has members: those are made from a copy of its members,
-+            // once the lock is let go (`random_picks`).
-+            let (copy, picks) = {
-+                let map = read_lock!(shard);
-+                match map.get(key) {
-                     None => {
-                         crate::stats::record_miss();
--                        Some(resp_null_bulk())
--                    }
--                    Some(_) => {
--                        crate::stats::record_miss();
--                        Some(resp_array(vec![]))
--                    }
--                },
--                Some(ValueRef::Set(s)) => {
--                    let inner = s.read(); // read-only — no removal
--                    let mut rng = rand::thread_rng();
--                    crate::stats::record_hit();
--                    match count {
--                        None => Some(match inner.random(&mut rng) {
--                            Some(member) => resp_bulk(&member),
-+                        return Some(match count {
-                             None => resp_null_bulk(),
--                        }),
--                        // A count: that many distinct members, or all of them.
--                        Some(n) if n >= 0 => Some(resp_array(
--                            inner
--                                .random_distinct(n as usize, &mut rng)
--                                .iter()
--                                .map(|member| resp_bulk(member))
--                                .collect(),
--                        )),
--                        // A negative count: that many picks, each from the
--                        // whole set, so a member may come up more than once.
--                        Some(n) => {
--                            let mut items: Vec<Vec<u8>> = Vec::new();
--                            for _ in 0..n.unsigned_abs() {
--                                match inner.random(&mut rng) {
--                                    Some(member) => items.push(resp_bulk(&member)),
--                                    None => break,
-+                            Some(_) => resp_array(vec![]),
-+                        });
+ /// Wakes the writer thread: a record or a barrier has been queued. Kept as a
+ /// permit if it is busy, so nothing queued is left behind.
+ static QUEUED: std::sync::LazyLock<tokio::sync::Notify> =
+@@ -1460,7 +1523,7 @@ const ACK_WAIT_LIMIT: std::time::Duration = std::time::Duration::from_secs(5);
+ /// [`ACK_WAIT_LIMIT`] behind, a reply is late, not lost — and is sent
+ /// without its write, which a process killed then can lose. With the AOF
+ /// off, or no writer, nothing to wait for.
+-pub async fn written(tx: &tokio::sync::mpsc::UnboundedSender<Vec<u8>>) {
++pub async fn written(tx: &AofTx) {
+     if !acks_wait() || !WRITER_RUNNING.load(Ordering::Acquire) {
+         return;
+     }
+@@ -1469,7 +1532,7 @@ pub async fn written(tx: &tokio::sync::mpsc::UnboundedSender<Vec<u8>>) {
+     BARRIERS.lock().insert(id, done);
+     let mut mark = BARRIER_MARK.to_vec();
+     mark.extend_from_slice(&id.to_le_bytes());
+-    if tx.send(mark).is_err() {
++    if !tx.send(mark) {
+         BARRIERS.lock().remove(&id);
+         return;
+     }
+@@ -1932,6 +1995,10 @@ fn write_queued(
+     let mut released = false;
+     let mut barriers = Vec::new();
+     let mut drained = 0usize;
++    // `first` is not taken off what is queued here: only what
++    // `drain_into` takes from the queue is, once. From then on it is
++    // counted against `maxmemory` like any other allocation, until it is
++    // written and freed. (Every caller passes `None` today.)
+     loop {
+         let mut batch = Vec::new();
+         let mark = match first.take() {
+@@ -2400,17 +2467,30 @@ fn drain_into(
+     rx: &mut mpsc::UnboundedReceiver<Vec<u8>>,
+     barriers: &mut Vec<u64>,
+ ) -> Option<u64> {
++    // Taken off the queue: counted again (see [`queued_for_writer`]), once
++    // for the batch.
++    let mut taken = 0isize;
++    let mut mark = None;
+     while batch.len() < MAX_AOF_BATCH_BYTES {
+         match rx.try_recv() {
+-            Ok(more) => match (as_turn_over_mark(&more), as_barrier(&more)) {
+-                (Some(generation), _) => return Some(generation),
+-                (None, Some(id)) => barriers.push(id),
+-                (None, None) => batch.extend_from_slice(&more),
+-            },
++            Ok(more) => {
++                taken += queued_size(&more);
++                match (as_turn_over_mark(&more), as_barrier(&more)) {
++                    (Some(generation), _) => {
++                        mark = Some(generation);
++                        break;
 +                    }
-+                    Some(ValueRef::Set(s)) => {
-+                        let inner = s.read(); // read-only — no removal
-+                        let mut rng = rand::thread_rng();
-+                        crate::stats::record_hit();
-+                        match count {
-+                            None => {
-+                                return Some(match inner.random(&mut rng) {
-+                                    Some(member) => resp_bulk(&member),
-+                                    None => resp_null_bulk(),
-+                                });
-+                            }
-+                            // A count: that many distinct members, or all of them.
-+                            Some(n) if n >= 0 => {
-+                                return Some(resp_array(
-+                                    inner
-+                                        .random_distinct(n as usize, &mut rng)
-+                                        .iter()
-+                                        .map(|member| resp_bulk(member))
-+                                        .collect(),
-+                                ));
-+                            }
-+                            // A negative count: that many picks, each from the
-+                            // whole set, so a member may come up more than once.
-+                            Some(n) => {
-+                                let picks = n.unsigned_abs();
-+                                let len = inner.len();
-+                                if len == 0 {
-+                                    return Some(resp_array(vec![]));
-+                                }
-+                                if !random_picks::from_copy(picks, len) {
-+                                    return Some(random_picks::build(
-+                                        random_picks::start(picks),
-+                                        picks,
-+                                        ceiling,
-+                                        |out| {
-+                      
-```
-
-**File**: `src/commands/zset.rs` (modified, +96/-52)
-```diff
-@@ -2197,71 +2197,115 @@ fn zrandmember(ctx: &mut Ctx) -> Vec<u8> {
-     let resp = reply_resp(ctx);
-     let db_ref = &ctx.store[*ctx.selected_db];
-     let shard = store::get_shard(db_ref, key);
--    let map = read_lock!(shard);
--
--    match map.get(key) {
--        None => {
--            crate::stats::record_miss();
--            if cmd.len() > 2 {
--                resp_array(vec![])
--            } else {
--                resp_null_bulk()
--            }
--        }
--        Some(ValueRef::SortedSet(zs)) => {
--            crate::stats::record_hit();
--            let inner = zs.read();
--            let len = inner.len();
-+    let ceiling = crate::commands::random_picks::ceiling(ctx);
- 
--            if len == 0 {
-+    // Everything is answered under the lock but more picks than the set has
-+    // members: those are made from a copy of its members, once the lock is
-+    // let go (`random_picks`).
-+    let (copy, picks, out) = {
-+        let map = read_lock!(shard);
-+        match map.get(key) {
-+            None => {
-+                crate::stats::record_miss();
-                 return if cmd.len() > 2 {
-                     resp_array(vec![])
-                 } else {
-                     resp_null_bulk()
-                 };
-             }
-+            Some(ValueRef::SortedSet(zs)) => {
-+                crate::stats::record_hit();
-+                let inner = zs.read();
-+                match zrandmember_locked(&inner, count_arg, resp, with_scores, ceiling, cmd.len()) {
-+                    Ok(reply) => return reply,
-+                    Err(copied) => copied,
++                    (None, Some(id)) => barriers.push(id),
++                    (None, None) => batch.extend_from_slice(&more),
 +                }
 +            }
-+            Some(_) => {
-+                crate::stats::record_hit();
-+                return resp_error(
-+                    "WRONGTYPE Operation against a key holding the wrong kind of value",
-+                );
-+            }
-+        }
-+    };
-+    copy.picks(out, picks, ceiling)
-+}
- 
--            // Every member is picked by `random` / `random_distinct`: a
--            // block's by its index, the large form's by a random bucket of
--            // its table. The work is the count asked for, not the size of
--            // the set.
--            let mut rng = rand::thread_rng();
-+/// `ZRANDMEMBER` on the set it is asked of, under the shard's lock: its
-+/// reply, or, for more picks than the set has members, the members copied
-+/// out to be picked from once the lock is let go (with the count and the
-+/// reply's header).
-+fn zrandmember_locked(
-+    inner: &SortedSetInner,
-+    count_arg: Option<i64>,
-+    resp: u8,
-+    with_scores: bool,
-+    ceiling: usize,
-+    args: usize,
-+) -> Result<Vec<u8>, (crate::commands::random_picks::Elements, u64, Vec<u8>)> {
-+    let len = inner.len();
- 
--            // No count argument → return single random member as bulk string
--            let Some(count_arg) = count_arg else {
--                return match inner.random(&mut rng) {
--                    Some((member, _)) => resp_bulk(&member),
--                    None => resp_null_bulk(),
--                };
--            };
-+    if len == 0 {
-+        return Ok(if args > 2 {
-+            resp_array(vec![])
-+        } else {
-+            resp_null_bulk()
-+        });
-+    }
- 
--            if count_arg >= 0 && (count_arg as u64) >= len as u64 {
--                // As many as there are, or more: all of them, as Redis
--                // answers, from the highest score down.
--                let all: Vec<(Member<'_>, f64)> = inner.iter().rev().collect();
--                range_reply(&all, resp, with_scores)
--            } else if count_arg >= 0 {
--                // Distinct members, in a random order.
--                let picks = inner.random_distinct(count_arg as usize, &mut rng);
--                range_reply(&picks, resp, with_scores)
--            } else {
--                // Any members, each picked on its own: written as they are
--                // picked (a sparse table: the rest by one walk).
--                let count = count_arg.unsigned_abs() as usize;
--                let paired = with_scores && resp >= 3;
--                let mut out =
--                    Vec::with_capacity(16 + count.min(1 << 16) * if with_scores { 48 } else { 24 });
--                pairs_header(&mut out, count, with_scores, paired);
--                inner.random_each(count, &mut rng, |member, score| {
--                    push_pair(&mut out, &member, score, resp, with_scores, paired);
--                });
--                out
-+    // Every member is picked by `random` / `random_distinct`: a
-+    // block's by its index, the large form's by a random bucket of
-+    // its table. The work is the count asked for, not the size of
-+    // the set.
-+    let mut rng = rand::thread_rng();
-+
-+    // No count argument → return single random member as bulk string
-+    let Some(count_arg) = count_arg else {
-+        return Ok(match inner.random(&mut rng) {
-+            Some((member, _)) => resp_bulk(&member),
-+            None => resp_null_bulk(),
-+        })
+            
 ```
 
-**File**: `tests/random_sample.rs` (modified, +203/-0)
+**File**: `src/commands/arity.rs` (modified, +0/-5)
 ```diff
-@@ -1,3 +1,4 @@
-+#![allow(clippy::disallowed_methods)]
- // tests/random_sample.rs
- //
- // `ZRANDMEMBER` and `HRANDFIELD` with a count (#839). They copied the whole
-@@ -799,3 +800,205 @@ fn draining_a_big_sorted_set_does_not_stall_a_pop() {
-     let x = chi_square(&counts);
-     assert!(x < bound(99, 7.0), "chi-square {x}");
+@@ -350,11 +350,6 @@ pub fn fits_with_shape(name: &str, cmd: &[&[u8]]) -> Option<Option<crate::keyspe
+     }
  }
-+
-+/// More picks than the key has elements, with repeats: every pick is one of
-+/// them, each as likely as another, and carries its own score or value,
-+/// flat under RESP2 and a pair each under RESP3. `SRANDMEMBER` too.
-+#[test]
-+fn repeated_picks_past_the_size_carry_their_own_scores_and_values() {
-+    let server = Server::start();
-+    let mut c = server.conn();
-+    let n = 20;
-+    fill_zset(&mut c, "z", n);
-+    fill_hash(&mut c, "h", n);
-+    for i in 1..=n {
-+        assert_eq!(c.cmd(&["SADD", "s", &format!("m{i}")]), V::Int(1));
+ 
+-/// Whether `name` allocates as much as its arguments say (`sketch::room`).
+-pub fn allocates(name: &str) -> bool {
+-    ARITIES.rooms.contains_key(name)
+-}
+-
+ #[inline(always)]
+ fn check_as<const DISPATCH: bool>(name: &str, cmd: &[&[u8]]) -> Option<Vec<u8>> {
+     let arities = &*ARITIES;
+```
+
+**File**: `src/commands/ctx.rs` (modified, +5/-35)
+```diff
+@@ -22,8 +22,9 @@ pub fn with_no_touch(resp: u8, on: bool) -> u8 {
+     (resp & RESP_VERSION) | if on { RESP_NO_TOUCH } else { 0 }
+ }
+ 
+-/// Minimal trait so both the tokio and std AOF queues can be stored in Ctx
+-/// without making Ctx generic (which would infect every call site).
++/// Minimal trait so the AOF queue ([`crate::aof::AofTx`]) and its stand-ins
++/// can be stored in Ctx without making Ctx generic (which would infect every
++/// call site).
+ ///
+ /// **A record handed to this trait must not be dropped.** It used to be
+ /// `try_send_aof`, implemented as `let _ = self.try_send(data)` on a bounded
+@@ -32,15 +33,8 @@ pub fn with_no_touch(resp: u8, on: bool) -> u8 {
+ /// entries under exactly the load you would want it for is worse than none,
+ /// because it still looks like it is working.
+ ///
+-/// The two implementations differ because `Sync` is required here and
+-/// `std::sync::mpsc::Sender` is not `Sync`, so the std side cannot simply
+-/// become unbounded:
+-///
+-/// * tokio → unbounded; `send` cannot block or fail except on a closed channel.
+-/// * std → stays a bounded `SyncSender` but blocks instead of dropping. Its
+-///   consumer is a tight loop forwarding into the unbounded tokio queue, so it
+-///   drains at memory speed and this should never actually block; if it ever
+-///   does, throttling the writer is the correct answer for a durability log.
++/// The queue is unbounded: `send` cannot block or fail except on a closed
++/// channel.
+ ///
+ /// Either way the only unrecoverable case is a closed channel (shutdown), which
+ /// is counted in `aof::AOF_LOST_RECORDS` and logged once rather than ignored.
+@@ -54,30 +48,6 @@ pub trait AofSender: Send + Sync {
+     }
+ }
+ 
+-impl AofSender for tokio::sync::mpsc::UnboundedSender<Vec<u8>> {
+-    fn send_aof(&self, data: Vec<u8>) {
+-        if self.send(data).is_err() {
+-            crate::aof::record_lost_aof_record();
+-        } else {
+-            crate::aof::records_queued();
+-        }
+-    }
+-
+-    fn try_send_aof(&self, data: Vec<u8>) -> bool {
+-        self.send(data).is_ok()
+-    }
+-}
+-
+-impl AofSender for std::sync::mpsc::SyncSender<Vec<u8>> {
+-    fn send_aof(&self, data: Vec<u8>) {
+-        if self.send(data).is_err() {
+-            crate::aof::record_lost_aof_record();
+-        } else {
+-            crate::aof::records_queued();
+-        }
+-    }
+-}
+-
+ /// Sentinel for contexts that must never append — currently AOF replay, which
+ /// re-executes the log and would otherwise write every record straight back
+ /// into the file it is reading.
+```
+
+**File**: `src/commands/handler.rs` (modified, +74/-54)
+```diff
+@@ -202,6 +202,44 @@ fn replace_watch_end(ctx: &Ctx, watch: ReplaceWatch) {
+     crate::keyspace_events::replay(ctx.pubsub, held);
+ }
+ 
++/// Make room for an `EXEC` about to run, memory being over the limit
++/// (`eviction::exec_starts`): as a command makes it in [`run_command`],
++/// before its writes. Whether it was made.
++#[cold]
++#[inline(never)]
++pub fn make_room_for_exec(ctx: &mut Ctx) -> bool {
++    let _evicting = crate::write_gate::enter();
++    let limit = crate::RUNTIME_MAXMEMORY.load(std::sync::atomic::Ordering::Relaxed);
++    let made = limit == 0 || crate::eviction::make_room(ctx, limit, true);
++    if !made {
++        log_throttled!(
++            60,
++            crate::loglevel::WARN,
++            "maxmemory ({} bytes) reached and nothing more can be evicted under \
++             maxmemory-policy {}: write commands are refused with OOM. Raise maxmemory, \
++             use an evicting policy such as allkeys-lru, or delete data",
++            limit,
++            crate::eviction::policy().name()
++        );
 +    }
-+    let limit = bound(n - 1, 7.0);
++    made
++}
 +
-+    let picks = c.cmd(&["SRANDMEMBER", "s", "-40000"]);
-+    let mut counts = vec![0u64; n];
-+    for m in picks.arr() {
-+        counts[index_of(&m.text())] += 1;
++/// Whether the running script's writes are refused for memory: it started
++/// with memory over the limit and has had no write let through yet (see
++/// `lua::script_refuses_writes`).
++#[inline]
++fn script_refuses_writes() -> bool {
++    #[cfg(feature = "lua")]
++    {
++        crate::commands::lua::script_refuses_writes()
 +    }
-+    assert_eq!(counts.iter().sum::<u64>(), 40000);
-+    let x = chi_square(&counts);
-+    assert!(x < limit, "SRANDMEMBER -40000: chi-square {x}");
-+
-+    for resp in ["2", "3"] {
-+        c.cmd(&["HELLO", resp]);
-+        let z = c.cmd(&["ZRANDMEMBER", "z", "-30000", "WITHSCORES"]);
-+        let h = c.cmd(&["HRANDFIELD", "h", "-30000", "WITHVALUES"]);
-+        type Picks = Vec<(String, V)>;
-+        let (z, h): (Picks, Picks) = if resp == "2" {
-+            let flat = |r: &V| {
-+                r.arr()
-+                    .chunks(2)
-+                    .map(|p| (p[0].text(), p[1].clone()))
-+                    .collect::<Vec<_>>()
-+            };
-+            (flat(&z), flat(&h))
-+        } else {
-+            let paired = |r: &V| {
-+                r.arr()
-+                    .iter()
-+                    .map(|p| (p.arr()[0].text(), p.arr()[1].clone()))
-+                    .collect::<Vec<_>>()
-+            };
-+            (paired(&z), paired(&h))
-+        };
-+        assert_eq!((z.len(), h.len()), (30000, 30000), "RESP{resp}");
-+        let mut zc = vec![0u64; n];
-+        for (name, score) in &z {
-+            assert_eq!(score.num() as usize, index_of(name) + 1, "RESP{resp}");
-+            zc[index_of(name)] += 1;
-+        }
-+        let mut hc = vec![0u64; n];
-+        for (name, value) in &h {
-+            assert_eq!(value.text(), format!("v{}", &name[1..]), "RESP{resp}");
-+            hc[index_of(name)] += 1;
-+        }
-+        let x = chi_square(&zc);
-+        assert!(x < limit, "ZRANDMEMBER RESP{resp}: chi-square {x}");
-+        let x = chi_square(&hc);
-+        assert!(x < limit, "HRANDFIELD RESP{resp}: chi-square {x}");
++    #[cfg(not(feature = "lua"))]
++    {
++        false
 +    }
 +}
 +
-+/// `SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count far
-+/// past the size of a one-element key: the shortest element times the
-+/// count is past the ceiling (512 MB with no `client-output-buffer-limit`
-+/// for normal clients), so the command is refused at once, and another
-+/// client writing to the same key is answered meanwhile.
-+#[test]
-+fn a_huge_negative_count_is_refused_at_the_reply_ceiling_while_the_key_takes_writes() {
-+    let server = Server::start();
-+    let mut c = server.conn();
-+    assert_eq!(c.cmd(&["SADD", "s", "a"]), V::Int(1));
-+    assert_eq!(c.cmd(&["HSET", "h", "f", "v"]), V::Int(1));
-+    assert_eq!(c.cmd(&["ZADD", "z", "1", "m"]), V::Int(1));
-+    let huge = "-9223372036854775807";
-+    // The most a reply of pairs can count.
-+    let half = "-4611686018427387903";
-+    type Case<'a> = (&'a [&'a str], &'a [&'a str], &'a [&'a str], V);
-+    let cases: [Case; 5] = [
-+        (
-+            &["SRANDMEMBER", "s", huge],
-+            &["SADD", "s", "w1"],
-+            &["SISMEMBER", "s", "w1"],
-+            V::Int(1),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", huge],
-+            &["HSET", "h", "w1", "x"],
-+            &["HGET", "h", "w1"],
-+            V::Str(b"x".to_vec()),
-+        ),
-+        (
-+            &["HRANDFIELD", "h", half, "WITHVALUES"],
-+            &["HSET", "h", "w2", "y"],
-+            &["HGET", "h", "w2"],
-+            V::Str(b"y".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", huge],
-+            &["ZADD", "z", "2", "w1"],
-+            &["ZSCORE", "z", "w1"],
-+            V::Str(b"2".to_vec()),
-+        ),
-+        (
-+            &["ZRANDMEMBER", "z", half, "WITHSCORES"],
-+            &["ZADD", "z", "3", "w2"],
-+            &["ZSCORE", "z", "w2"],
-+            V::Str(b"3".to_vec()),
-+        ),
-+    ];
-+    for (picks, write, check, written) in cases {
-+        // Back to one element, so that the picks are past its size.
-+        c.cmd(&["DEL", "s", "h", "z"]);
-+        c.cmd(&["SADD", "s", "a"]);
-+        c.cmd(&["HSET", "h", "f", "v"]);
-+        c.cmd(&["ZADD", "z", "1", "m"]);
+ /// Run one Redis command from inside a Lua script (`redis.call` / `redis.pcall`).
+ /// `parts` are owned; switched into `ctx.cmd` for the duration of the call.
+ #[cfg_attr(not(feature = "lua"), allow(dead_code))]
+@@ -978,23 +1016,22 @@ fn run_from_script(ctx: &mut Ctx, read_only_script: bool) -> Vec<u8> {
+     #[cfg_attr(not(feature = "lua"), allow(unused_variables))]
+     let writes_data = inner_write && replication::writes_the_dataset(name2, ctx.cmd.as_slice());
+ 
+-    // Room for a command that allocates as much as its arguments say, as
+-    // for one from a client, where that can be made (`room_in_script`):
+-    // before the refusal of a write over the limit, which it may make room
+-    // for.
+-    if inner_write
+-        && !repl_is_slave
++    // No room is made for a command a script calls, as in Redis, which
++    // evicts before a script and never while it runs: one that allocates
++    // as much as its arguments say runs if that fits under `maxmemory`, and
++    // is refused with `OOM` if it does not.
 +
-+        let port = server.port;
-+        let owned: Vec<String> = picks.iter().map(|s| s.to_string()).collect();
++    // As in Redis (`scriptVerifyOOM`): a write that may add to memory is
++    // refused only if memory was over the limit when the script started,
++    // room made (`eviction::oom_at_start`), and the script has had no write
++    // let through yet. Started under the limit, it writes on, however far;
++    // and nothing is evicted while it runs. Not for what a master or the
++    // AOF sends.
++    let refuses = inner_write && script_refuses_writes();
++    if !repl_is_slave
+         && !ctx.apply_replication
+-        && !skip_mem
++        && refuses
+         && crate::RUNTIME_MAXMEMORY.load(std::sync::atomic::Ordering::Relaxed) != 0
+-        && let Some(refusal) = room_in_script(ctx, name2)
+-    {
+-        return refusal;
+-    }
+-
+-    if !repl_is_slave
+-        && check_memory_limit()
+-        && inner_write
+         && !crate::eviction::allowed_when_out_of_memory(name2)
+         && !skip_mem
+     {
+@@ -1044,6 +1081,15 @@ fn run_from_script(ctx: &mut Ctx, read_only_script: bool) -> Vec<u8> {
+     // What a script calls is shown to MONITOR as called by `lua`.
+     crate::monitor::feed(ctx.monitor_registry, &ctx.cmd, *ctx.selected_db, "lua");
+ 
++    // A write let through, after the checks of its permissions: the script
++    // has written, and its next writes are not refused for memory (Redis's
++    // `SCRIPT_WRITE_DIRTY`). Noted only where it can matter: its writes
++    // were being refused.
++    #[cfg(feature = "lua")]
++    if refuses && writes_data {
++        crate::commands::lua::script_mark_write_dirty();
++    }
++
+     // Unknown-command message must match Redis's wording (Tcl tests use glob `*Unknown Redis*`).
+     let started = std::time::Instant::now();
+     // A write takes the keys it names that are past their time as gone,
+@@ -1715,7 +1761,10 @@ fn make_room_or_refuse(ctx: &mut Ctx, in_order: bool, needs_room: bool) -> Optio
+     // command takes the order of its own keys.
+     let _evicting = crate::write_gate::enter();
+     let limit = crate::RUNTIME_MAXMEMORY.load(std::sync::atomic::Ordering::Relaxed);
+-    if limit != 0 && !crate::eviction::make_room(ctx, limit, in_order) && needs_room {
++    let made = limit == 0 || crate::eviction::make_room(ctx, limit, in_order);
++    // What a script this command starts is held to (`eviction::oom_at_start`).
++    crate::eviction::room_asked(made);
++    if !made && needs_room {
+         log_throttled!(
+             60,
+             crate::loglevel::WARN,
+@@ -1753,7 +1802,11 @@ fn make_room_or_refuse(ctx: &mu
+```
 
+**File**: `src/commands/lua.rs` (modified, +106/-11)
+```diff
+@@ -280,6 +280,60 @@ pub(crate) fn cached_script_declares_writes(sha: &[u8]) -> bool {
+ }
+ 
+ /// The same, of the cached script with this SHA1.
++/// Whether a script command, queued in a transaction, is one Redis refuses
++/// with memory over the limit (its `denyoom`, from the script's flags): a
++/// script with a first line that says neither `allow-oom` nor `no-writes`,
++/// a function registered with neither. One not known (no such script
++/// cached, no such function) is not: it is held to its flags when it runs.
++pub(crate) fn script_denies_oom(name: &str, cmd: &[&[u8]]) -> bool {
++    let Some(&first) = cmd.get(1) else {
++        return false;
++    };
++    match name {
++        "EVAL" => source_denies_oom(first),
++        "EVALSHA" => {
++            let sha = String::from_utf8_lossy(first).to_ascii_lowercase();
++            script_store()
++                .read()
++                .get(&sha)
++                .is_some_and(|source| source_denies_oom(source.as_bytes()))
++        }
++        "FCALL" => function_denies_oom(first),
++        _ => false,
++    }
++}
++
++fn source_denies_oom(source: &[u8]) -> bool {
++    let Ok(source) = std::str::from_utf8(source) else {
++        return false;
++    };
++    source.starts_with("#!")
++        && preprocess_eval_script(source)
++            .is_ok_and(|(_, flags)| !flags.allow_oom && !flags.no_writes)
++}
++
++fn function_denies_oom(name: &[u8]) -> bool {
++    let Ok(name) = std::str::from_utf8(name) else {
++        return false;
++    };
++    let Ok(canon_name) = resolve_registered_function_name(name) else {
++        return false;
++    };
++    let Some(library) = fn_name_to_library().read().get(&canon_name).cloned() else {
++        return false;
++    };
++    let store = function_store().read();
++    store
++        .get(&library)
++        .and_then(|library| library.registered.iter().find(|f| f.name == canon_name))
++        .is_some_and(|function| {
++            !function
++                .flags
++                .iter()
++                .any(|flag| flag == "allow-oom" || flag == "no-writes")
++        })
++}
++
+ pub(crate) fn cached_script_declares_no_writes(sha: &[u8]) -> bool {
+     let sha = String::from_utf8_lossy(sha).to_ascii_lowercase();
+     script_store()
+@@ -916,6 +970,7 @@ fn arguments_worth_releasing<A: AsRef<[u8]>>(keys: &[A], argv: &[A]) -> bool {
+ 
+ impl Drop for ClearScriptEval<'_> {
+     fn drop(&mut self) {
++        REFUSES_WRITES.with(|refuses| refuses.set(false));
+         SCRIPT_EVAL.with(|c| {
+             *c.borrow_mut() = None;
+         });
+@@ -1344,6 +1399,42 @@ pub(crate) fn lua_time_limit_ms_set(ms: u64) {
+     LUA_TIME_LIMIT_MS.store(ms, Ordering::Relaxed);
+ }
+ 
++/// Whether the running script's writes are refused for memory: it started
++/// with memory over the limit and has had none let through yet.
++#[inline]
++pub(crate) fn script_refuses_writes() -> bool {
++    REFUSES_WRITES.with(std::cell::Cell::get)
++}
++
++thread_local! {
++    /// The running script's writes are refused for memory: memory was over
++    /// the limit, room made, when it started (`eviction::oom_at_start`), and
++    /// no write of it has been let through yet (Redis's `SCRIPT_WRITE_DIRTY`
++    /// unset). Set as the script starts, cleared at its first write let
++    /// through and when it ends.
++    static REFUSES_WRITES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
++/// The running script's write was let through (see
++/// [`script_refuses_writes`]).
++#[inline]
++pub(crate) fn script_mark_write_dirty() {
++    REFUSES_WRITES.with(|refuses| refuses.set(false));
++}
++
++/// The refusal of a script that may write, started with memory over the
++/// limit (`eviction::oom_at_start`). As Redis answers it: with the plain
++/// OOM error where the script is the command, refused before it runs; with
++/// the flag named inside a transaction, where it is not.
++fn refused_for_memory() -> String {
++    if !crate::lazyfree::in_exec() {
++        "OOM command not allowed when used memory > 'maxmemory'.".into()
++    } else {
++        "OOM allow-oom flag is not set on the script, can not run it when used memory > 'maxmemory'"
++            .into()
++    }
++}
++
+ /// Called after a successful mutating command executed from `redis.call`.
+ pub(crate) fn script_note_successful_write() {
+     SCRIPT_EVAL.with(|c| {
+@@ -5204,17 +5295,17 @@ fn eval_script(
+     let effective_ro = read_only || sb.no_writes;
+     let allow_oom = sb.allow_oom || sb.no_writes;
+ 
+-    // Redis `script.c`: shebang (non-compat) scripts must set allow-oom or no-writes to run under maxmemory.
+-    if had_shebang && !allow_oom && crate::commands::handler::check_memory_limit() {
+-        return Err(
+-            "OOM allow-oom flag is not set on the script, can not run it when used memory > 'maxmemory'"
+-                .into(),
+-        );
++    // Redis `script.c`: shebang (non-compat) scripts must set allow-oom or
++    // no-writes to run with memory over the limit when they start.
++    let oom_at_start = crate::ev
+```
+
+**File**: `src/commands/mod.rs` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ pub(crate) use lua::{
+     busy_reply as script_busy_reply, cached_script_declares_no_writes,
+     cached_script_declares_writes, function_declares_no_writes, library_snapshot,
+     lua_command_runs_long_sync_vm, restore_library_snapshot, running_script_is_over_its_time_limit,
+-    script_declares_no_writes, script_declares_writes, script_keeps_to_its_keys,
++    script_declares_no_writes, script_declares_writes, script_denies_oom, script_keeps_to_its_keys,
+     take_last_vm_run_us, with_client_resp,
+ };
+ #[cfg(not(feature = "lua"))]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1132** (2026-12-04): Suite 61 (eviction soak): recorded on master a91d24c0 (@murtazayusuf)
+- **PR #1131** (2026-12-04): Writes refused while the AOF and replication queues are past their cap are logged and counted as such (@murtazayusuf)
+- **PR #1129** (2026-12-04): Regression gate: machines, suite 38, instruction counts, eviction soak, probabilistic types (@murtazayusuf)
+- **PR #1128** (2026-12-04): maxmemory: AOF and replication queues, the backlog, scripts, EXEC and replicas as in Redis 8.10 (@murtazayusuf)
+- **PR #1127** (2026-12-03): A full sync frees each laid-out piece before counting it against maxmemory again (@murtazayusuf)
 - **PR #1126** (2026-12-03): Eviction counts a collection's bytes as being freed before its key leaves the shard (@murtazayusuf)
-- **PR #1125** (2026-12-02): Collection tables free their entries read ahead when dropped (@murtazayusuf)
-- **PR #1124** (2026-12-02): A master resuming from its saved replication point takes a new replication ID (@murtazayusuf)
-- **PR #1122** (2026-12-02): SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (@murtazayusuf)
-- **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
-- **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
 
 ---
 
@@ -2244,40 +2900,31 @@ Tests in `tests/random_sample.rs`:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc
+## X. Regression gate: machines, suite 38, instruction counts, eviction soak, probabil
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eefac534`: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3764de79`: Regression gate: machines, suite 38, instruction counts, eviction soak, probabilistic types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
-  outside the key lock and respect the output limit.** With a negative
-  count, up to as many picks as the key has elements are made under the
-  shard's read lock; more picks than that are made from a copy of the
-  elements once the lock is released, so writers to the shard wait for the
-  copy only. The reply is checked as it grows against the hard
-  `client-output-buffer-limit` of normal clients, or 512 MB when that
-  limit is 0, and a reply that would pass it is answered with an error.
-  Inside a script or `MULTI` the same ceiling applies to each command's
-  reply. Replies within it are the same as Redis's.
+            (cd "$d/lib" && python3 -m unittest -v test_compare $( [ -f test_suite25.py ] && echo test_suite25 ) $( [ -f test_baseline_machines.py ] && echo test_baseline_machines ))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            (cd "$d/lib" && python3 -m unittest -v test_compare $( [ -f test_suite25.py ] && echo test_suite25 ))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eefac534` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3764de79` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

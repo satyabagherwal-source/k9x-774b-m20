@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T00:46:42.656Z",
+  "last_updated": "2026-12-05T00:56:46.393Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30653,
+  "total_items": 30656,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -257138,8 +257138,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "b8097bb4",
-      "content_hash": "4216c0ae49236a8111191284d934976d2fbb8b1ef3b73588afd33bf1081d695f",
+      "source_version": "066e43e0",
+      "content_hash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -257164,7 +257164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T03:14:01.912Z",
+      "verified_at": "2026-12-05T00:56:30.615Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257206,10 +257206,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "b8097bb4",
-      "content_hash": "723cc32c727bf61d3cdecd93b30d84cfad1e81de16f103c1a52040d1b7d4f669",
+      "source_version": "066e43e0",
+      "content_hash": "c25ff076cbc4073649e265e2ef5493914f70385f217ade43f9380c82eeed46ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:14:02.973Z"
+      "persisted_at": "2026-12-05T00:56:31.594Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch",
@@ -257218,10 +257218,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "b8097bb4",
-      "content_hash": "8c81a18038ec93374c6c27af09eebe05b49b6653a259de08c9cd6ee475ea4b4e",
+      "source_version": "066e43e0",
+      "content_hash": "96a0e4c0dd3039066cc85e8d6666039ddff54506b5661b169e8c4de24648681e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:14:03.262Z"
+      "persisted_at": "2026-12-05T00:56:31.843Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -257293,9 +257293,9 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "53b54ba1fb369575828e1288b7b4004a320cc2a90b2446a45f84c4a79b7879ab",
+      "content_hash": "b8982d585c122fcaa239f1fe234b2a4fe9b98c8f4468262f700e0c0908a2bf18",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:14:13.699Z"
+      "persisted_at": "2026-12-05T00:56:44.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin",
@@ -257305,9 +257305,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "24d0c1df6bfb83ab34b6c1e5c16ce53ae033e61940147a5628dfe9d4d04ff298",
+      "content_hash": "1a2dc6240dc26a3d6bf76153ac1f8a8527cf8b0fe752707ed27ce18c3dbeb0e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:14:14.018Z"
+      "persisted_at": "2026-12-05T00:56:45.111Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -350902,7 +350902,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
-      "content_hash": "3141d971f2d26668bd5c128133526f9ccfcc3a0986b3580a08479b01a0351212",
+      "content_hash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "promoted_rules": [],
@@ -350911,7 +350911,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:49:28.173Z",
+      "verified_at": "2026-12-05T00:56:24.433Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350928,9 +350928,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2.5-27B-GGUF Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
-      "content_hash": "571d168e916b7b6336fa4ed56936305477968cbf1a794e58a338f25b1737b29d",
+      "content_hash": "79479609571ea649f8de3c9a038e33e98e010fe9abce6c03313af535a6e30952",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T07:49:28.730Z"
+      "persisted_at": "2026-12-05T00:56:25.052Z"
     },
     "rule-10381": {
       "learning_id": "rule-10381",
@@ -351004,9 +351004,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ecac38ea516fe140f38117594ccfe490d4e7dbc0377a5e0047fa5b94f7e651a",
+      "content_hash": "3abcab203785bff0782c32bfd72362840ac0a85abf0673bb1686aceeba1b50f4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T07:49:42.395Z"
+      "persisted_at": "2026-12-05T00:56:43.869Z"
     },
     "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output": {
       "item_id": "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output",
@@ -362060,8 +362060,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "97584275",
-      "content_hash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
+      "source_version": "382af66f",
+      "content_hash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -362104,6 +362104,11 @@
           "number": 12131,
           "title": "A full sync frees each laid-out piece before counting it against maxmemory again",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12332,
+          "title": "Regression gate: machines, suite 38, instruction counts, eviction soak, probabil",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -362111,7 +362116,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:29:58.996Z",
+      "verified_at": "2026-12-05T00:56:39.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362165,10 +362170,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "97584275",
-      "content_hash": "0bbc964fb15751fbd87816b0e166bb1999192ac9fcf45a66c7dd493978fa15c6",
+      "source_version": "382af66f",
+      "content_hash": "0dd02454c1beb52ec7854f339e530a8bbe6518ff73ec937af6925ce90e590a54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:30:00.053Z"
+      "persisted_at": "2026-12-05T00:56:40.590Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -362266,9 +362271,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe7904a221db92a9ac60969f04b76b08beedd9670bbc605201e55df295d3ac24",
+      "content_hash": "356243bb1fd98fa72629bc7c6eb7ae84c570a639299a4cc466a52dd45efcda21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:28:24.774Z"
+      "persisted_at": "2026-12-05T00:56:46.393Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -369108,10 +369113,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "32ab9295",
-      "content_hash": "12c017137267ef2d1e796bb93f7f18d7cde94c8231fe45674a6c42f2f334091a",
+      "source_version": "382af66f",
+      "content_hash": "55576d5a676660887bf20525d2726e7e573ac52289f4cbe73c0484a54c78f197",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:34:00.567Z"
+      "persisted_at": "2026-12-05T00:56:40.349Z"
     },
     "candidate_directive-ios-inherit-text-fonts-for-inline-attachments": {
       "item_id": "candidate_directive-ios-inherit-text-fonts-for-inline-attachments",
@@ -369145,9 +369150,9 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "34a3fb87e7048f15aeee280d6cdbd50a2692f6d56b24c5fe184d080b3d149dc8",
+      "content_hash": "15ac617f6624696e2bdc1f29ea4e649752873796f23eb8db7184444943601dde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:34:33.473Z"
+      "persisted_at": "2026-12-05T00:56:46.134Z"
     },
     "rule-10833": {
       "learning_id": "rule-10833",
@@ -425012,6 +425017,44 @@
       "content_hash": "5a97c30e5583b650dcc5e08a5d9932770a0b14287ecc3b615a2d151507f1386e",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T00:46:42.137Z"
+    },
+    "candidate_directive-add-stream-deck-controls-and-widget-switch-states": {
+      "item_id": "candidate_directive-add-stream-deck-controls-and-widget-switch-states",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-COBY-add-stream-deck-controls-and-widget-switch-states.md",
+      "title": "Add Stream Deck controls and widget switch states",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6af6ca0bff4c523c12b3db11d8adabb5a3f900822710948f2c0ae80117c76ac6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T00:56:44.594Z"
+    },
+    "rule-12332": {
+      "learning_id": "rule-12332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12332,
+      "title": "Regression gate: machines, suite 38, instruction counts, eviction soak, probabil",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "382af66f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T00:56:39.459Z"
+    },
+    "candidate_directive-regression-gate-machines-suite-38-instruction-counts-eviction-soak-probabil": {
+      "item_id": "candidate_directive-regression-gate-machines-suite-38-instruction-counts-eviction-soak-probabil",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CPBT-regression-gate-machines-suite-38-instruction-counts-eviction-soak-probabil.md",
+      "title": "Regression gate: machines, suite 38, instruction counts, eviction soak, probabil",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "217fb42e8cde464fb58105719c0fe4754f9ec1f6d9e040acafd5f2e4033ea9d6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T00:56:45.885Z"
     }
   },
   "ai-builder-brain": {

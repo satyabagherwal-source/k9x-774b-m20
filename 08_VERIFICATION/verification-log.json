@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-G8BJ",
-    "timestamp": "2026-12-03T13:59:59.263Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-TAUC",
-    "timestamp": "2026-12-03T14:10:09.060Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-TCN1",
-    "timestamp": "2026-12-03T14:10:11.389Z",
-    "repository": "fastify/fastify",
-    "learningId": "learn-github-fastify-fastify",
-    "contentHash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-TEMC",
     "timestamp": "2026-12-03T14:10:13.956Z",
     "repository": "a2ui-project/a2ui",
@@ -7490,6 +7445,51 @@
     "repository": "zama-ai/tfhe-rs",
     "learningId": "learn-github-zama-ai-tfhe-rs",
     "contentHash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-C91C",
+    "timestamp": "2026-12-05T00:56:24.768Z",
+    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+    "contentHash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-CDTA",
+    "timestamp": "2026-12-05T00:56:30.958Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-CKLR",
+    "timestamp": "2026-12-05T00:56:39.759Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

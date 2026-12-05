@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:46:09.551Z",
-  "total_cycles_completed": 15360,
-  "total_learnings_persisted": 15360,
-  "total_rules_promoted": 13356,
+  "last_updated": "2026-12-05T00:56:39.772Z",
+  "total_cycles_completed": 15363,
+  "total_learnings_persisted": 15363,
+  "total_rules_promoted": 13357,
   "history": [
-    {
-      "timestamp": "2026-12-04T07:27:40.259Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:39:54.341Z",
-      "repository": "LoyalAI/Underdog-Woof",
-      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:39:56.153Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T07:40:05.683Z",
       "repository": "pulumi/pulumi",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T00:46:09.551Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:56:24.781Z",
+      "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:56:31.029Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:56:39.772Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

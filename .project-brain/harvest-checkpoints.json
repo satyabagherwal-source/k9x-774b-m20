@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:46:09.555Z",
+  "last_updated": "2026-12-05T00:56:39.775Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12126,14 +12126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jacklandrin-onlyswitch",
-      "content_hash": "4216c0ae49236a8111191284d934976d2fbb8b1ef3b73588afd33bf1081d695f",
-      "verified_at": "2026-12-01T03:14:02.269Z",
+      "content_hash": "71c9f56f2b3e5a97297ab6a8240b7a62f5c1a45ae4c276f933be5c8f864583cb",
+      "verified_at": "2026-12-05T00:56:31.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T03:14:02.269Z"
+      "last_updated": "2026-12-05T00:56:31.032Z"
     },
     "alin23/Lunar": {
       "repository": "alin23/Lunar",
@@ -20241,14 +20241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "content_hash": "3141d971f2d26668bd5c128133526f9ccfcc3a0986b3580a08479b01a0351212",
-      "verified_at": "2026-11-28T07:49:28.480Z",
+      "content_hash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
+      "verified_at": "2026-12-05T00:56:24.784Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:49:28.481Z"
+      "last_updated": "2026-12-05T00:56:24.784Z"
     },
     "MemTensor/MemT-1.0-Pro": {
       "repository": "MemTensor/MemT-1.0-Pro",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "da297503354639e9eb166ce4c7eb65ba5903785914bdb5a88253fdba8a17593e",
-      "verified_at": "2026-12-03T23:29:59.296Z",
+      "content_hash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
+      "verified_at": "2026-12-05T00:56:39.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:29:59.296Z"
+      "last_updated": "2026-12-05T00:56:39.774Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

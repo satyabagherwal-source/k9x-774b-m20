@@ -16222,3 +16222,6 @@
 | `CYCLE-20261205-YTDZ` | `2026-12-05T00:45:57.959Z` | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md` | Yes (`5fbb5a44...`) |
 | `CYCLE-20261205-Z2BP` | `2026-12-05T00:46:09.541Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12331` | Yes (`303ce8c3...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:46:40.360Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-E-2813242A` [Domain E] | Yes (`628ac886...`) |
+| `CYCLE-20261205-C91C` | `2026-12-05T00:56:24.768Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`57bd9fdb...`) |
+| `CYCLE-20261205-CDTA` | `2026-12-05T00:56:30.958Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md` | Yes (`71c9f56f...`) |
+| `CYCLE-20261205-CKLR` | `2026-12-05T00:56:39.759Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12332` | Yes (`29b31398...`) |
