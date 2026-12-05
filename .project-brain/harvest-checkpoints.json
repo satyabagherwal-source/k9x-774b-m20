@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T05:58:52.656Z",
+  "last_updated": "2026-12-05T06:09:00.728Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -215,14 +215,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
-      "content_hash": "99e68ab78e1500e2fd250029505509e097ffa0adde149ad6cc14277312c51db0",
-      "verified_at": "2026-12-01T11:54:04.821Z",
+      "content_hash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
+      "verified_at": "2026-12-05T06:08:45.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:54:04.821Z"
+      "last_updated": "2026-12-05T06:08:45.547Z"
     },
     "black-forest-labs/FLUX.1-dev": {
       "repository": "black-forest-labs/FLUX.1-dev",
@@ -5811,14 +5811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-asciinema-asciinema",
-      "content_hash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
-      "verified_at": "2026-11-28T22:08:39.812Z",
+      "content_hash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
+      "verified_at": "2026-12-05T06:08:47.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:08:39.812Z"
+      "last_updated": "2026-12-05T06:08:47.810Z"
     },
     "software-mansion/react-native-reanimated": {
       "repository": "software-mansion/react-native-reanimated",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
-      "verified_at": "2026-12-04T04:34:37.533Z",
+      "content_hash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
+      "verified_at": "2026-12-05T06:09:00.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:34:37.533Z"
+      "last_updated": "2026-12-05T06:09:00.727Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",

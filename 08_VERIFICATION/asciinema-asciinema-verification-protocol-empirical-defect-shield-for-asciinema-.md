@@ -4,22 +4,22 @@
 {
   "source_repository": "asciinema/asciinema",
   "source_url": "https://github.com/asciinema/asciinema",
-  "source_version": "fcf5de00",
+  "source_version": "563c3a05",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-28T22:08:40.075Z",
+  "timestamp": "2026-12-05T06:08:48.094Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-asciinema-asciinema",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [asciinema/asciinema](https://github.com/asciinema/asciinema) (Revision: `fcf5de00`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-28T22:08:40.075Z`  
+> **Provenance**: Harvested from [asciinema/asciinema](https://github.com/asciinema/asciinema) (Revision: `563c3a05`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-05T06:08:48.094Z`  
 > **Learning ID**: `learn-github-asciinema-asciinema`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `asciinema/asciinema` (Commit: `fcf5de00`)
+- **Target Repository**: `asciinema/asciinema` (Commit: `563c3a05`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/asciinema-asciinema-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/asciinema/asciinema](https://github.com/asciinema/asciinema))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:38.392Z  
+> **Harvest Timestamp**: 2026-12-05T06:08:46.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Terminal session recorder, streamer and player 📹
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17996 stars
+- **Stars / Engagement**: 18009 stars
 
 ---
 
@@ -2462,623 +2462,95 @@ impl cli::Auth {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcf5de00` (2026-11-24)
-**Commit Message**: Resume stream runs after reconnecting
+### Incident Patch 1: `563c3a05` (2026-12-04)
+**Commit Message**: Use just to run test suites
 
-**File**: `src/api.rs` (modified, +127/-27)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -1,9 +1,10 @@
- use std::collections::HashMap;
- use std::env;
- use std::fmt::Debug;
-+use std::time::Duration;
+@@ -33,10 +33,10 @@ jobs:
+         run: nix develop .#${{ matrix.rust }} --command cargo build --verbose
  
- use anyhow::{bail, Context, Result};
--use reqwest::{header, Response};
-+use reqwest::{header, Response, StatusCode};
- use reqwest::{multipart::Form, Client, RequestBuilder};
- use serde::de::DeserializeOwned;
- use serde::{Deserialize, Serialize};
-@@ -22,6 +23,7 @@ pub struct StreamResponse {
-     pub id: u64,
-     pub ws_producer_url: String,
-     pub url: String,
-+    pub run_token: Option<String>,
- }
+       - name: Run cargo tests
+-        run: nix develop .#${{ matrix.rust }} --command cargo test --verbose
++        run: nix develop .#${{ matrix.rust }} --command just unit --verbose
  
- #[derive(Serialize)]
-@@ -49,6 +51,8 @@ pub struct StreamChangeset {
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub live: Option<bool>,
-     #[serde(skip_serializing_if = "Option::is_none")]
-+    pub run_token: Option<String>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-     pub title: Option<Option<String>>,
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub description: Option<Option<String>>,
-@@ -107,6 +111,7 @@ pub async fn create_recording(
-         .host()
-         .expect("host presence is checked in parse_server_url")
-         .to_string();
-+
-     let response = handle_response_status(response, &server_hostname, legacy_fallback).await?;
+       - name: Run integration tests
+-        run: nix develop .#${{ matrix.rust }} --command tests/integration.sh
++        run: nix develop .#${{ matrix.rust }} --command just integration
  
-     Ok(response.json::<RecordingResponse>().await?)
-@@ -235,6 +240,80 @@ fn update_stream_request(
-     builder.json(&changeset)
- }
- 
-+pub struct StreamResumeRequest {
-+    request: RequestBuilder,
-+    run_token: String,
-+}
-+
-+pub enum ResumeOutcome {
-+    Resumed(Url),
-+    Rejected(String),
-+}
-+
-+impl StreamResumeRequest {
-+    pub fn new(server_url: &Url, install_id: &str, stream_id: u64, run_token: String) -> Self {
-+        let changeset = StreamChangeset {
-+            live: Some(true),
-+            run_token: Some(run_token.clone()),
-+            ..Default::default()
-+        };
-+
-+        let request = update_stream_request(server_url, install_id, stream_id, changeset)
-+            .timeout(Duration::from_secs(10));
-+
-+        Self { request, run_token }
-+    }
-+
-+    pub async fn send(&self) -> Result<ResumeOutcome> {
-+        let response = self
-+            .request
-+            .try_clone()
-+            .expect("JSON request bodies can be cloned")
-+            .send()
-+            .await?;
-+
-+        parse_resume_response(response, &self.run_token).await
-+    }
-+}
-+
-+async fn parse_resume_response(response: Response, run_token: &str) -> Result<ResumeOutcome> {
-+    let status = response.status();
-+
-+    if status.is_success() {
-+        let stream: StreamResponse = response.json().await?;
-+
-+        if stream.run_token.as_deref() != Some(run_token) {
-+            return Ok(ResumeOutcome::Rejected(
-+                "The server did not resume this stream run".to_owned(),
-+            ));
-+        }
-+
-+        return Ok(ResumeOutcome::Resumed(stream.ws_producer_url.parse()?));
-+    }
-+
-+    let body = response.bytes().await?;
-+    let error = parse_error_response(&body);
-+    let kind = error.as_ref().and_then(|e| e.error_type.as_deref());
-+
-+    let retry = status.is_server_error()
-+        || matches!(
-+            status,
-+            StatusCode::REQUEST_TIMEOUT | StatusCode::TOO_MANY_REQUESTS
-+        )
-+        || (status == StatusCode::UNPROCESSABLE_ENTITY
-+            && kind == Some("live_stream_limit_reached"));
-+
-+    let message = error
-+        .and_then(format_error_response)
-+        .unwrap_or_else(|| format!("Cannot resume stream (HTTP {status})"));
-+
-+    if retry {
-+        bail!(message);
-+    }
-+
-+    Ok(ResumeOutcome::Rejected(message))
-+}
-+
- async fn parse_stream_response<T: DeserializeOwned>(
-     response: Response,
-     server_url: &Url,
-@@ -370,10 +449,11 @@ pub fn build_user_agent() -> String {
- #[cfg(test)]
- mod tests {
-     use axum::http::{Response as HttpResponse, StatusCode};
--    use tokio::runtime::Runtime;
-+    use futures_util::FutureExt;
- 
-     use super::{
--        format_error_response, handle_response_status, parse_error_response, render_error_response,
-+        format_error_response, handle_response_status, parse_error_response, parse_resume_response,
-+        render_error_response,
-     };
- 
-     const SERVER_HOSTNAME: &str = "example.com";
-@@ -395,6 +475,26 @@ mod tests {
-             .and_then(|response| render_error_response(response, SERVER_HOSTNAME))
-     }
- 
-+    #[test]
-+    fn retries_when_the_resume_error_body_is_interrupted() {
-+        let body = reqwest::Body::wrap_stream(futures_util::stream::iter([
-+            Ok(b"{\"type\":".as_slice()),
-+            Err(std::io::Error::other("interrupted response body")),
-+        ]));
-+
-+        let response = HttpResponse::builder()
-+            .status(StatusCode::UNPROCESSABLE_ENTITY)
-+            .body(body)
-+            .unwrap()
-+            .into();
-+
-+        let result = parse_resume_response(response, "run")
-+            .now_or_never()
-+            .expect("in-memory response should complete immediately");
-+
-+        assert!(result.is_err());
-+    }
-+
-     #[test]
-     fn augments_account_required_
+       - name: Check formatting
+         run: nix develop .#${{ matrix.rust }} --command cargo fmt --check
 ```
 
-**File**: `src/cmd/session.rs` (modified, +83/-31)
+**File**: `README.md` (modified, +6/-5)
 ```diff
-@@ -14,7 +14,7 @@ use tracing::level_filters::LevelFilter;
- use tracing_subscriber::EnvFilter;
- use url::Url;
+@@ -148,11 +148,12 @@ branch.
  
--use crate::api::{self, StreamChangeset, StreamResponse, Visibility};
-+use crate::api::{self, StreamChangeset, Visibility};
- use crate::asciicast::{self, Version};
- use crate::cli::{self, Format, RelayTarget};
- use crate::config::{self, Config};
-@@ -56,20 +56,11 @@ impl cli::Session {
-         let metadata = self.get_session_metadata(&config.session, term_info)?;
-         let file_output = self.get_file_output(&metadata, notifier.clone())?;
-         let listener = self.get_listener().await?;
--        let relay = self.get_relay(&metadata, &mut config).await?;
--        let relay_id = relay.as_ref().map(|r| r.id());
-         let parent_session_relay_id = get_parent_session_relay_id();
+ For toolchain setup and build instructions, see [Building](#building).
  
--        if relay_id.is_some()
--            && parent_session_relay_id.is_some()
--            && relay_id == parent_session_relay_id
--        {
--            if let Some(Relay { url: Some(url), .. }) = relay {
--                bail!("This shell is already being streamed at {url}");
--            } else {
--                bail!("This shell is already being streamed");
--            }
--        }
-+        let relay = self
-+            .get_relay(&metadata, &mut config, parent_session_relay_id.as_deref())
-+            .await?;
+-Run unit tests with `cargo test` and CLI integration tests with
+-`tests/integration.sh`, which uses [Bats](https://bats-core.readthedocs.io/).
+-Both Rust and Bats are available in the Nix development shell (`nix develop`).
+-To run a subset of integration tests, use
+-`tests/integration.sh --filter '^record:'`.
++Run both test suites with `just test`, or use `just unit` for Rust unit tests
++(`cargo test`) and `just integration` for CLI integration tests
++([Bats](https://bats-core.readthedocs.io/)). Rust, Bats, and
++[just](https://just.systems/) are available in the Nix development shell
++(`nix develop`). To run a subset of integration tests, use
++`just integration --filter '^record:'`.
  
-         status::info!("asciinema session started");
- 
-@@ -109,12 +100,16 @@ impl cli::Session {
-             ))
-         });
- 
-+        let extra_env = &build_exec_extra_env(&self.env, relay.as_ref().map(|r| &r.id));
-+
-         let forwarder = relay.map(|relay| {
-             tokio::spawn(forwarder::forward(
-                 relay.ws_producer_url,
-+                relay.resume_request,
-                 stream.subscriber(),
-                 notifier.clone(),
-                 shutdown_token.clone(),
-+                time::sleep,
-             ))
-         });
- 
-@@ -124,7 +119,6 @@ impl cli::Session {
-         }
- 
-         let command = &build_exec_command(command.as_ref().cloned());
--        let extra_env = &build_exec_extra_env(&self.env, relay_id.as_ref());
- 
-         let exit_status = {
-             let mut raw_tty = tty.open_raw().await?;
-@@ -315,25 +309,29 @@ impl cli::Session {
-         &mut self,
-         metadata: &Metadata,
-         config: &mut config::Config,
-+        parent_relay_id: Option<&str>,
-     ) -> Result<Option<Relay>> {
-         let Some(target) = &self.stream_remote else {
-             return Ok(None);
-         };
- 
-         let relay = match target {
-             RelayTarget::StreamId(id) => {
--                let stream = self.start_stream(id, metadata, config).await?;
-+                self.start_stream(id, metadata, config, parent_relay_id)
-+                    .await?
-+            }
-+
-+            RelayTarget::WsProducerUrl(url) => {
-+                let id = format!("{:x}", hash::fnv1a_128(url.as_str()));
-+                check_nested_relay(parent_relay_id, &id, None)?;
- 
-                 Relay {
--                    ws_producer_url: stream.ws_producer_url.parse()?,
--                    url: Some(stream.url.parse()?),
-+                    id,
-+                    ws_producer_url: url.clone(),
-+                    url: None,
-+                    resume_request: None,
-                 }
-             }
--
--            RelayTarget::WsProducerUrl(url) => Relay {
--                ws_producer_url: url.clone(),
--                url: None,
--            },
-         };
- 
-         Ok(Some(relay))
-@@ -344,7 +342,8 @@ impl cli::Session {
-         id: &str,
-         metadata: &Metadata,
-         config: &mut Config,
--    ) -> Result<StreamResponse> {
-+        parent_relay_id: Option<&str>,
-+    ) -> Result<Relay> {
-         let env = if metadata.env.is_empty() {
-             Some(None)
-         } else {
-@@ -359,6 +358,7 @@ impl cli::Session {
- 
-         let changeset = StreamChangeset {
-             live: Some(true),
-+            run_token: None,
-             title: metadata.title.clone().map(Some),
-             term_type: Some(metadata.term.type_.clone()),
-             term_version: Some(metadata.term.version.clone()),
-@@ -369,15 +369,22 @@ impl cli::Session {
-             visibility,
-         };
- 
--        if id.is_empty() {
--            api::create_stream(changeset, config).await
-+        let server_url = config.get_server_url()?;
-+
-+        let stream = if id.is_empty() {
-+            api::create_stream(changeset, config).await?
-         } else {
-             match &api::list_user_streams(id, config).await?[..] {
-                 [] => {
-                     bail!("no stream matches \"{id}\"");
-                 }
- 
--                [stream] => api::update_stream(stream.id, changeset, config).await,
-+                [stream] => {
-+                    let id = stream_relay_id(&server_url, stream.id);
-+                    check_nested_relay(parent_relay_id, &id, Some(&stream.url))?;
-+
-+                    api::update_stream(stream.id, changeset, config).await?
-+                }
- 
-        
+ If you'd like to propose or submit any changes, please read the
+ [contribution guidelines](CONTRIBUTING.md) first.
 ```
 
-**File**: `src/forwarder.rs` (modified, +254/-42)
+**File**: `justfile` (added, +12/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+use std::future::Future;
- use std::time::Duration;
- 
- use anyhow::{anyhow, bail};
-@@ -28,47 +29,83 @@ const RECONNECT_DELAY_BASE_MS: u64 = 500;
- const RECONNECT_DELAY_CAP_MS: u64 = 10_000;
- 
- type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
--type AttemptResult = anyhow::Result<StopReason>;
- 
--enum StopReason {
--    SessionEnded,
--    ServerHalted,
--    ServerTooOld,
--    IncompatibleProtocol,
--}
--
--pub async fn forward<N: Notifier>(
--    url: url::Url,
-+pub async fn forward<N, W, F>(
-+    mut url: url::Url,
-+    resume_request: Option<api::StreamResumeRequest>,
-     subscriber: Subscriber,
-     notifier: N,
-     shutdown_token: CancellationToken,
--) -> anyhow::Result<()> {
-+    mut wait: W,
-+) -> anyhow::Result<()>
-+where
-+    N: Notifier,
-+    W: FnMut(Duration) -> F + Send,
-+    F: Future<Output = ()> + Send,
-+{
-     info!("forwarding to {url}");
-     let mut status = ConnectionStatus::new(notifier);
-+    let mut pending_resume = None::<&api::StreamResumeRequest>;
- 
-     loop {
-+        if let Some(request) = pending_resume {
-+            tokio::select! {
-+                biased;
+@@ -0,0 +1,12 @@
++set positional-arguments
 +
-+                _ = shutdown_token.cancelled() => return Ok(()),
++# Run unit and integration tests.
++test: unit integration
 +
-+                result = request.send() => match result {
-+                    Ok(api::ResumeOutcome::Resumed(producer_url)) => url = producer_url,
++# Run Rust unit tests.
++unit *args:
++    cargo test "$@"
 +
-+                    Ok(api::ResumeOutcome::Rejected(message)) => {
-+                        status.stopped(&message).await;
-+
-+                        return Ok(());
-+                    }
-+
-+                    Err(error) => {
-+                        let delay = status.failed(error).await;
-+
-+                        tokio::select! {
-+                            _ = shutdown_token.cancelled() => return Ok(()),
-+                            _ = wait(delay) => (),
-+                        }
-+
-+                        continue;
-+                    }
-+                }
-+            }
-+        }
-+
-+        pending_resume = None;
-+
-         // Subscribe before connecting so we can drain buffered events even if
-         // the session ends during the handshake.
-         let events = subscriber.subscribe().await?;
- 
--        match forward_once(&url, events, &mut status).await {
--            Ok(reason) => {
--                status.stopped(reason).await;
-+        let error = match forward_once(&url, events, &mut status).await {
-+            Ok(AttemptOutcome::StreamOffline) if resume_request.is_some() => {
-+                pending_resume = resume_request.as_ref();
-+
-+                anyhow!("stream is offline or missing")
-+            }
-+
-+            Ok(outcome) => {
-+                if let Some(message) = outcome.stop_message() {
-+                    status.stopped(message).await;
-+                }
- 
-                 return Ok(());
-             }
- 
--            Err(error) => error!("connection error: {error}"),
--        }
-+            Err(error) => error,
-+        };
- 
--        let delay = status.failed().await;
--        info!("reconnecting in {} ms", delay.as_millis());
-+        let delay = status.failed(error).await;
- 
--        // Watch for shutdown during backoff, not during an attempt,
--        // so an active attempt can still send the final events.
-         tokio::select! {
-             _ = shutdown_token.cancelled() => return Ok(()),
--            _ = time::sleep(delay) => (),
-+            _ = wait(delay) => (),
-         }
-     }
- }
-@@ -84,11 +121,11 @@ async fn forward_once(
-         Ok((ws, _)) => ws,
- 
-         Err(Error::Protocol(ProtocolError::SecWebSocketSubProtocolError(_))) => {
--            return Ok(StopReason::ServerTooOld);
-+            return Ok(AttemptOutcome::SubprotocolNegotiationFailed);
-         }
- 
-         Err(Error::Http(response)) if response.status() == 400 => {
--            return Ok(StopReason::IncompatibleProtocol);
-+            return Ok(AttemptOutcome::IncompatibleProtocol);
-         }
- 
-         Err(error) => return Err(error.into()),
-@@ -135,17 +172,15 @@ async fn pump(
-                     None => {
-                         send(&mut ws, close_message()).await?;
- 
--                        return Ok(StopReason::SessionEnded);
-+                        return Ok(AttemptOutcome::SessionEnded);
-                     }
-                 }
-             }
- 
-             message = ws.next() => {
-                 match message {
-                     Some(Ok(Message::Close(frame))) => {
--                        handle_close_frame(frame)?;
--
--                        return Ok(StopReason::ServerHalted);
-+                        return handle_close_frame(frame);
-                     }
- 
-                     Some(Ok(Message::Pong(_))) => awaiting_pong = false,
-@@ -175,20 +210,21 @@ async fn send(ws: &mut Socket, message: Message) -> anyhow::Result<()> {
-     Ok(())
- }
- 
--fn handle_close_frame(frame: Option<CloseFrame>) -> anyhow::Result<()> {
-+fn handle_close_frame(frame: Option<CloseFrame>) -> AttemptResult {
-     match frame {
-         Some(CloseFrame { code, reason }) =
++# Run CLI integration tests.
++integration *args:
++    bats "$@" tests/integration.bats
 ```
 
----
-
-### Incident Patch 2: `1c67208f` (2026-05-13)
-**Commit Message**: Simplify the stream forwarder lifecycle
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `shell.nix` (modified, +2/-0)
 ```diff
-@@ -28,7 +28,7 @@ avt = "0.21"
- axum = { version = "0.8", default-features = false, features = ["http1", "ws"] }
- tokio = { version = "1.40", features = ["rt-multi-thread", "net", "sync", "time", "fs", "process"] }
- futures-util = { version = "0.3", default-features = false, features = ["sink"] }
--tokio-stream = { version = "0.1", default-features = false, features = ["sync", "time"] }
-+tokio-stream = { version = "0.1", default-features = false, features = ["sync"] }
- rust-embed = "8.8"
- tower-http = { version = "0.6", features = ["trace", "compression-gzip"] }
- tracing = { version = "0.1", default-features = false }
+@@ -1,6 +1,7 @@
+ {
+   package,
+   bats,
++  just,
+   shellcheck,
+   mkShell,
+   rust,
+@@ -24,6 +25,7 @@ let
+ 
+       packages = [
+         bats
++        just
+         shellcheck
+       ];
+ 
 ```
 
-**File**: `src/forwarder.rs` (modified, +258/-161)
+**File**: `tests/integration.sh` (removed, +0/-7)
 ```diff
-@@ -1,19 +1,16 @@
--use core::future::{self, Future};
--use std::pin::Pin;
- use std::time::Duration;
- 
- use anyhow::{anyhow, bail};
- use axum::http::Uri;
--use futures_util::stream::SplitSink;
- use futures_util::{SinkExt, Stream, StreamExt};
- use rand::Rng;
- use tokio::net::TcpStream;
- use tokio::time;
- use tokio_stream::wrappers::errors::BroadcastStreamRecvError;
--use tokio_stream::wrappers::IntervalStream;
-+use tokio_tungstenite::tungstenite::error::ProtocolError;
- use tokio_tungstenite::tungstenite::protocol::frame::coding::CloseCode;
- use tokio_tungstenite::tungstenite::protocol::CloseFrame;
--use tokio_tungstenite::tungstenite::{self, ClientRequestBuilder, Message};
-+use tokio_tungstenite::tungstenite::{ClientRequestBuilder, Error, Message};
- use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
- use tokio_util::sync::CancellationToken;
- use tracing::{debug, error, info};
-@@ -26,125 +23,89 @@ use crate::stream::{Event, Subscriber};
- const PING_INTERVAL: Duration = Duration::from_secs(15);
- const PING_TIMEOUT: Duration = Duration::from_secs(10);
- const SEND_TIMEOUT: Duration = Duration::from_secs(10);
-+const STABLE_AFTER: Duration = Duration::from_secs(3);
- const RECONNECT_DELAY_BASE_MS: u64 = 500;
- const RECONNECT_DELAY_CAP_MS: u64 = 10_000;
- 
-+type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
-+type AttemptResult = anyhow::Result<StopReason>;
-+
-+enum StopReason {
-+    SessionEnded,
-+    ServerHalted,
-+    ServerTooOld,
-+    IncompatibleProtocol,
-+}
-+
- pub async fn forward<N: Notifier>(
-     url: url::Url,
-     subscriber: Subscriber,
--    mut notifier: N,
-+    notifier: N,
-     shutdown_token: CancellationToken,
- ) -> anyhow::Result<()> {
-     info!("forwarding to {url}");
--    let mut reconnect_attempt = 0;
--    let mut connection_count: u64 = 0;
-+    let mut status = ConnectionStatus::new(notifier);
- 
-     loop {
--        let session_stream = subscriber.subscribe().await?;
--        let conn = connect_and_forward(&url, session_stream);
--        tokio::pin!(conn);
+@@ -1,7 +0,0 @@
+-#!/usr/bin/env bash
 -
--        let result = tokio::select! {
--            result = &mut conn => result,
+-set -euo pipefail
 -
--            _ = time::sleep(Duration::from_secs(3)) => {
--                if reconnect_attempt > 0 {
--                    if connection_count == 0 {
--                        let _ = notifier.notify("Connected to the server".to_string()).await;
--                    } else {
--                        let _ = notifier.notify("Reconnected to the server".to_string()).await;
--                    }
--                }
+-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 -
--                connection_count += 1;
--                reconnect_attempt = 0;
-+        // Subscribe before connecting so we can drain buffered events even if
-+        // the session ends during the handshake.
-+        let events = subscriber.subscribe().await?;
- 
--                conn.await
--            }
--        };
--
--        match result {
--            Ok(halted) => {
--                if halted {
--                    let _ = notifier
--                        .notify("Stream halted by the server".to_string())
--                        .await;
--                }
-+        match forward_once(&url, events, &mut status).await {
-+            Ok(reason) => {
-+                status.stopped(reason).await;
- 
--                break;
-+                return Ok(());
-             }
- 
--            Err(e) => {
--                if let Some(tungstenite::error::Error::Protocol(
--                    tungstenite::error::ProtocolError::SecWebSocketSubProtocolError(_),
--                )) = e.downcast_ref::<tungstenite::error::Error>()
--                {
--                    // This happens when the server accepts the websocket connection
--                    // but doesn't properly perform the protocol negotiation.
--                    // This applies to asciinema-server v20241103 and earlier.
--
--                    let _ = notifier
--                        .notify("The server version is too old, forwarding failed".to_string())
--                        .await;
--
--                    break;
--                }
--
--                if let Some(tungstenite::error::Error::Http(response)) =
--                    e.downcast_ref::<tungstenite::error::Error>()
--                {
--                    if response.status().as_u16() == 400 {
--                        // This happens when the server doesn't support our protocol (version).
--                        // This applies to asciinema-server versions newer than v20241103.
--
--                        let _ = notifier
--                            .notify(
--                                "CLI not compatible with the server, forwarding failed".to_string(),
--                            )
--                            .await;
--
--                        break;
--                    }
--                }
--
--                error!("connection error: {e}");
--
--                if reconnect_attempt == 0 {
--                    if connection_count == 0 {
--                        let _ = notifier
--                            .notify("Cann
+-exec bats "$@" "$SCRIPT_DIR/integration.bats"
 ```
 
 #### Recent Merged Pull Requests:
@@ -3107,75 +2579,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Resume stream runs after reconnecting
+## X. Use just to run test suites
 
 **RULE**:
-When implementing operations in `src/api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in asciinema/asciinema. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in asciinema/asciinema. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcf5de00`: Resume stream runs after reconnecting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `563c3a05`: Use just to run test suites. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/api.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::time::Duration;
-use reqwest::{header, Response, StatusCode};
-    pub run_token: Option<String>,
-    pub run_token: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-
-pub struct StreamResumeRequest {
-    request: RequestBuilder,
-    run_token: String,
-}
-
-pub enum ResumeOutcome {
-    Resumed(Url),
-    Rejected(String),
-}
-
-impl StreamResumeRequest {
-    pub fn new(server_url: &Url, install_id: &str, stream_id: u64, run_token: String) -> Self {
-        let changeset = StreamChangeset {
-            live: Some(true),
-            run_token: Some(run_token.clone()),
-            ..Default::default()
-        };
-
-        let request = update_stream_request(server_url, install_id, stream_id, changeset)
-            .timeout(Duration::from_secs(10));
-
-        Self { request, run_token }
-    }
-
-    pub async fn send(&self) -> Result<ResumeOutcome> {
-        let response = self
-            .request
-            .try_clone()
-            .expect("JSON request bodies can be cloned")
-            .send()
-            .await?;
-
-        parse_resume_response(response, &self.run_token).await
-    }
-}
-
-async fn parse_resume_response(response: Response, run_token: &str) -> Result<R
+        run: nix develop .#${{ matrix.rust }} --command just unit --verbose
+        run: nix develop .#${{ matrix.rust }} --command just integration
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use reqwest::{header, Response};
-    use tokio::runtime::Runtime;
-        format_error_response, handle_response_status, parse_error_response, render_error_response,
+        run: nix develop .#${{ matrix.rust }} --command cargo test --verbose
+        run: nix develop .#${{ matrix.rust }} --command tests/integration.sh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcf5de00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `563c3a05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

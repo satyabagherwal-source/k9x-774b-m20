@@ -16327,3 +16327,6 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `702a0536` | Multi-dimensional audit evidence | 2026-12-05T05:47:38.365Z |
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-05T05:58:50.816Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `d744db9e` | Multi-dimensional audit evidence | 2026-12-05T05:58:52.643Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T06:08:45.539Z |
+| `learn-github-asciinema-asciinema` | `https://github.com/asciinema/asciinema` | `563c3a05` | Multi-dimensional audit evidence | 2026-12-05T06:08:47.802Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `21b33749` | Multi-dimensional audit evidence | 2026-12-05T06:09:00.719Z |

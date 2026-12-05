@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T05:59:06.308Z",
+  "last_updated": "2026-12-05T06:09:07.444Z",
   "total_verified_learnings": 9224,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30746,
+  "total_items": 30751,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219080,8 +219080,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "748c1af6",
-      "content_hash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
+      "source_version": "21b33749",
+      "content_hash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -219199,6 +219199,11 @@
           "number": 12172,
           "title": "pruned scans select the rows where the filter is true",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12367,
+          "title": "key planner and result caches by the query context values depend on",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219206,7 +219211,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:34:37.216Z",
+      "verified_at": "2026-12-05T06:09:00.424Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219248,10 +219253,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "748c1af6",
-      "content_hash": "cd6ab7a1f6a5180a572fea628ae097aa3a04a9beac0ae673aebf95bf3e763014",
+      "source_version": "21b33749",
+      "content_hash": "c4aac46fb1839a29146becfcf56b8e718a3a3ae16b11b14fbea8fea113949de7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:34:38.061Z"
+      "persisted_at": "2026-12-05T06:09:01.261Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -219260,10 +219265,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "748c1af6",
-      "content_hash": "156e3480b3db5768b42a04fb4abd655a0af3fb67aa3bb0cc38bbe61471208866",
+      "source_version": "21b33749",
+      "content_hash": "ed9703180e3096e8e51980e04e04fbbe284396a2ed8719822e30ed69d357fb1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:34:38.302Z"
+      "persisted_at": "2026-12-05T06:09:01.500Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -255044,9 +255049,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f656400aff5a4ab2c816695554bccfba577120ae0ba307fe5ac193c85fe9e31",
+      "content_hash": "c6fe9108a269373aeef76181a2c737e92c19951e652971462ebba28abd4b9b7e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:34:42.721Z"
+      "persisted_at": "2026-12-05T06:09:07.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -255056,9 +255061,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0a27996b7fac886ea8dd767f8374f3ae346efab84c4bdbd649d7dfa0b1b5dad",
+      "content_hash": "64466b46cfd8efba1254cf5db2a8f9da37b9b904fdc97a961ab8bd0aadc44eac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:34:42.986Z"
+      "persisted_at": "2026-12-05T06:09:07.444Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -291999,7 +292004,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "99e68ab78e1500e2fd250029505509e097ffa0adde149ad6cc14277312c51db0",
+      "content_hash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -292008,7 +292013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:54:04.349Z",
+      "verified_at": "2026-12-05T06:08:45.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292025,9 +292030,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "repository": "Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "8c5fdd58fcf27188b52cd5a629bfe986d6409522d3fd3e9237c0b269f47330f9",
+      "content_hash": "0c4a0ea60b2422fbba3b1d971ed9da5abacb53b0b1271c036da44b54538b6ef5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:54:05.140Z"
+      "persisted_at": "2026-12-05T06:08:45.823Z"
     },
     "rule-9071": {
       "learning_id": "rule-9071",
@@ -292127,9 +292132,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "64f9e01a1bb05155fa26a57a8c590e33eab75cde65ac7f3f883f563678a20102",
+      "content_hash": "eaa36f847a33165806614a3e0373fdfafcd298ed3bd73219a4791cb7d03a3216",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:54:24.451Z"
+      "persisted_at": "2026-12-05T06:09:06.169Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -297268,8 +297273,8 @@
       "slug": "asciinema-asciinema",
       "platform": "github",
       "source_url": "https://github.com/asciinema/asciinema",
-      "source_version": "fcf5de00",
-      "content_hash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
+      "source_version": "563c3a05",
+      "content_hash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
       "dossier_path": "07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
       "promoted_rules": [
@@ -297282,6 +297287,11 @@
           "number": 11156,
           "title": "Resume stream runs after reconnecting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12366,
+          "title": "Use just to run test suites",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297289,7 +297299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:08:39.506Z",
+      "verified_at": "2026-12-05T06:08:47.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297331,10 +297341,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-technical-construction-intelligence-asciinema-asciinema-core.md",
       "title": "Technical Construction Intelligence: asciinema/asciinema Core Invariants",
       "repository": "asciinema/asciinema",
-      "source_version": "fcf5de00",
-      "content_hash": "9ae7aa48d239175536495a8d382ab06ff17fdc3576e6b466ead0b262d2789a76",
+      "source_version": "563c3a05",
+      "content_hash": "f7c2c5a22bb0746c15840e4e4883e4f6b0ae179aac52db983d7516b0bc604332",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:08:40.307Z"
+      "persisted_at": "2026-12-05T06:08:48.368Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema",
@@ -297343,10 +297353,10 @@
       "relative_path": "08_VERIFICATION/asciinema-asciinema-verification-protocol-empirical-defect-shield-for-asciinema-.md",
       "title": "Verification Protocol: Empirical Defect Shield for asciinema/asciinema",
       "repository": "asciinema/asciinema",
-      "source_version": "fcf5de00",
-      "content_hash": "98b3fd011d9e486b9ce5a851c54c6f9c8257637c34db29cc122840685578fbf7",
+      "source_version": "563c3a05",
+      "content_hash": "c7673e1e4c7289b3c0b8f1a8f532e85b4337a20029216eee8f70603999ec472d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:08:40.539Z"
+      "persisted_at": "2026-12-05T06:08:48.612Z"
     },
     "learn-github-arkivanov-decompose": {
       "learning_id": "learn-github-arkivanov-decompose",
@@ -297437,9 +297447,9 @@
       "title": "Technical Construction Intelligence: asciinema-asciinema-learnings Core Invariants",
       "repository": "asciinema-asciinema-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a6d4359ad8e6c51e31ded8ff88d86f1ce258d6d47d732a8048241e6645110dd",
+      "content_hash": "a3b55ae469faf41ab34cdd70434461182255471452259eb4e8d371d198cddfa0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:08:58.870Z"
+      "persisted_at": "2026-12-05T06:09:05.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema-learnings",
@@ -297449,9 +297459,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for asciinema-asciinema-learnings",
       "repository": "asciinema-asciinema-learnings",
       "source_version": "HEAD",
-      "content_hash": "6855dda20bc0ed286c5a5430a6075b444c29e76efc25503a2db566dcd4b01c92",
+      "content_hash": "c17e4119b5dc5efa03bdf6478d0012a5bcd5c02f621ac37537c3552cf7c5c503",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:08:59.120Z"
+      "persisted_at": "2026-12-05T06:09:05.612Z"
     },
     "domain_intelligence-architecture-intelligence-arkivanov-decompose-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-arkivanov-decompose-learnings-core-invariants",
@@ -426402,6 +426412,70 @@
       "content_hash": "44db11059a43941e7174aadb3d46b0aea498fb1aaac566a30790621cc6689956",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T05:59:03.750Z"
+    },
+    "rule-12366": {
+      "learning_id": "rule-12366",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12366,
+      "title": "Use just to run test suites",
+      "source_url": "https://github.com/asciinema/asciinema",
+      "source_version": "563c3a05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T06:08:47.498Z"
+    },
+    "candidate_directive-use-just-to-run-test-suites": {
+      "item_id": "candidate_directive-use-just-to-run-test-suites",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ICLQ-use-just-to-run-test-suites.md",
+      "title": "Use just to run test suites",
+      "repository": "asciinema-asciinema-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73f51351e806f656a6cb0931eafc10ea16c2ee6c2d7556e5f5e0dbb346d61e4a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T06:09:05.107Z"
+    },
+    "rule-12367": {
+      "learning_id": "rule-12367",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12367,
+      "title": "key planner and result caches by the query context values depend on",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "21b33749",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T06:09:00.424Z"
+    },
+    "candidate_directive-key-planner-and-result-caches-by-the-query-context-values-depend-on": {
+      "item_id": "candidate_directive-key-planner-and-result-caches-by-the-query-context-values-depend-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I9G5-key-planner-and-result-caches-by-the-query-context-values-depend-on.md",
+      "title": "key planner and result caches by the query context values depend on",
+      "repository": "databendlabs/databend",
+      "source_version": "21b33749",
+      "content_hash": "e92d5b0d25fb89850814453579847d3bdb5fcbfc79f40e1337370c644440fecf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T06:09:01.018Z"
+    },
+    "candidate_directive-query-key-planner-and-result-caches-by-the-query-context-values-depend-on": {
+      "item_id": "candidate_directive-query-key-planner-and-result-caches-by-the-query-context-values-depend-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IE0M-query-key-planner-and-result-caches-by-the-query-context-values-depend-on.md",
+      "title": "query): key planner and result caches by the query context values depend on",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8d617f0eb2a53ff85b13c27c4eeafa66a6291c8198934c20f24310d87474706",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T06:09:06.937Z"
     }
   },
   "ai-builder-brain": {

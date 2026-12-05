@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T05:59:03.230Z",
+  "updated_at": "2026-12-05T06:09:04.757Z",
   "stats": {
-    "total_discovered": 14461,
-    "approved_pending_harvest": 13745,
+    "total_discovered": 14463,
+    "approved_pending_harvest": 13747,
     "harvested_count": 0,
     "rejected_count": 716,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13746,
-      "OFFICIAL_DOCUMENTATION": 414,
+      "COMMUNITY_AND_EXPERT": 13747,
+      "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 93,
@@ -313160,6 +313160,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
         "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-C114EDE46462": {
+      "id": "SRC-C114EDE46462",
+      "url": "https://bats-core.readthedocs.io/",
+      "title": "https://bats-core.readthedocs.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T06:09:04.640Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
+        "fileName": "asciinema-asciinema-learnings.md"
+      }
+    },
+    "SRC-51628860EE08": {
+      "id": "SRC-51628860EE08",
+      "url": "https://just.systems/",
+      "title": "https://just.systems/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T06:09:04.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
+        "fileName": "asciinema-asciinema-learnings.md"
       }
     }
   }

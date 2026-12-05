@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:59:05.966Z",
+  "last_updated": "2026-12-05T06:09:07.191Z",
   "total_records": 3379,
   "domains": {
     "A": {
@@ -12368,8 +12368,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "cd6ab7a1f6a5180a572fea628ae097aa3a04a9beac0ae673aebf95bf3e763014",
-      "created_at": "2026-12-04T04:34:38.061Z"
+      "content_hash": "c4aac46fb1839a29146becfcf56b8e718a3a3ae16b11b14fbea8fea113949de7",
+      "created_at": "2026-12-05T06:09:01.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -22159,8 +22159,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "9f656400aff5a4ab2c816695554bccfba577120ae0ba307fe5ac193c85fe9e31",
-      "created_at": "2026-12-04T04:34:42.721Z"
+      "content_hash": "c6fe9108a269373aeef76181a2c737e92c19951e652971462ebba28abd4b9b7e",
+      "created_at": "2026-12-05T06:09:07.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -30233,8 +30233,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "8c5fdd58fcf27188b52cd5a629bfe986d6409522d3fd3e9237c0b269f47330f9",
-      "created_at": "2026-12-01T11:54:05.140Z"
+      "content_hash": "0c4a0ea60b2422fbba3b1d971ed9da5abacb53b0b1271c036da44b54538b6ef5",
+      "created_at": "2026-12-05T06:08:45.823Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -30251,8 +30251,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "64f9e01a1bb05155fa26a57a8c590e33eab75cde65ac7f3f883f563678a20102",
-      "created_at": "2026-12-01T11:54:24.451Z"
+      "content_hash": "eaa36f847a33165806614a3e0373fdfafcd298ed3bd73219a4791cb7d03a3216",
+      "created_at": "2026-12-05T06:09:06.169Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -31374,8 +31374,8 @@
       "title": "Technical Construction Intelligence: asciinema/asciinema Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-technical-construction-intelligence-asciinema-asciinema-core.md",
       "repository": "asciinema/asciinema",
-      "content_hash": "9ae7aa48d239175536495a8d382ab06ff17fdc3576e6b466ead0b262d2789a76",
-      "created_at": "2026-11-28T22:08:40.307Z"
+      "content_hash": "f7c2c5a22bb0746c15840e4e4883e4f6b0ae179aac52db983d7516b0bc604332",
+      "created_at": "2026-12-05T06:08:48.368Z"
     },
     "domain_intelligence-architecture-intelligence-arkivanov-decompose-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-arkivanov-decompose-core-invariants",
@@ -31392,8 +31392,8 @@
       "title": "Technical Construction Intelligence: asciinema-asciinema-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-learnings-technical-construction-intelligence-asciinema-asci.md",
       "repository": "asciinema-asciinema-learnings",
-      "content_hash": "3a6d4359ad8e6c51e31ded8ff88d86f1ce258d6d47d732a8048241e6645110dd",
-      "created_at": "2026-11-28T22:08:58.870Z"
+      "content_hash": "a3b55ae469faf41ab34cdd70434461182255471452259eb4e8d371d198cddfa0",
+      "created_at": "2026-12-05T06:09:05.372Z"
     },
     "DOM-D-45D6F650": {
       "record_id": "DOM-D-45D6F650",

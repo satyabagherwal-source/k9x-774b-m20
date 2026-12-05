@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-7KTR",
-    "timestamp": "2026-12-03T18:05:12.111Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-IZC2",
-    "timestamp": "2026-12-03T18:14:04.130Z",
-    "repository": "Qwen/Qwen3-14B",
-    "learningId": "learn-huggingface-qwen-qwen3-14b",
-    "contentHash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-J1M6",
-    "timestamp": "2026-12-03T18:14:07.086Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-J769",
     "timestamp": "2026-12-03T18:14:14.289Z",
     "repository": "expo/expo",
@@ -7492,6 +7447,51 @@
     "contentHash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HXI5",
+    "timestamp": "2026-12-05T06:08:45.533Z",
+    "repository": "Qwen/Qwen3.8-27B",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HZ90",
+    "timestamp": "2026-12-05T06:08:47.796Z",
+    "repository": "asciinema/asciinema",
+    "learningId": "learn-github-asciinema-asciinema",
+    "contentHash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-I97T",
+    "timestamp": "2026-12-05T06:09:00.713Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

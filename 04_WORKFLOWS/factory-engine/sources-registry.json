@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T05:59:01.945Z",
-    "lastVerified": "2026-12-05T05:59:01.945Z",
+    "lastChecked": "2026-12-05T06:09:04.251Z",
+    "lastVerified": "2026-12-05T06:09:04.251Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T05:26:35.543Z",
-    "lastVerified": "2026-12-05T05:26:35.543Z",
+    "lastChecked": "2026-12-05T06:08:56.770Z",
+    "lastVerified": "2026-12-05T06:08:56.770Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -592,12 +592,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T11:54:03.768Z",
-    "lastVerified": "2026-12-01T11:54:03.768Z",
+    "lastChecked": "2026-12-05T06:08:44.634Z",
+    "lastVerified": "2026-12-05T06:08:44.634Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "99e68ab78e1500e2fd250029505509e097ffa0adde149ad6cc14277312c51db0",
+    "contentHash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1904,12 +1904,12 @@
     "revisionIdentifier": "fc4b6bb0"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T01:08:16.364Z",
-    "lastVerified": "2026-12-05T01:08:16.364Z",
+    "lastChecked": "2026-12-05T06:08:51.979Z",
+    "lastVerified": "2026-12-05T06:08:51.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1918,7 +1918,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5762f54e"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -2247,14 +2248,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T04:34:36.090Z",
-    "lastVerified": "2026-12-04T04:34:36.090Z",
+    "lastChecked": "2026-12-05T06:08:59.309Z",
+    "lastVerified": "2026-12-05T06:08:59.309Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
+    "contentHash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2954,11 +2955,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "asciinema-asciinema": {
-    "name": "asciinema",
+    "name": "asciinema/asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-03T22:27:52.965Z",
-    "revisionIdentifier": "fcf5de00",
-    "lastVerified": "2026-12-03T22:27:52.965Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-05T06:08:46.328Z",
+    "lastVerified": "2026-12-05T06:08:46.328Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-asciinema-asciinema",
+    "contentHash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -4289,9 +4300,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-04T06:04:52.978Z",
+    "lastChecked": "2026-12-05T06:08:49.435Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-04T06:04:52.978Z"
+    "lastVerified": "2026-12-05T06:08:49.435Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -9670,9 +9681,9 @@
   "sayaka-sh-spmp": {
     "name": "spmp",
     "officialUrl": "https://github.com/sayaka-sh/spmp",
-    "lastChecked": "2026-12-02T18:08:00.009Z",
+    "lastChecked": "2026-12-05T06:08:46.927Z",
     "revisionIdentifier": "2fb03e84",
-    "lastVerified": "2026-12-02T18:08:00.009Z"
+    "lastVerified": "2026-12-05T06:08:46.927Z"
   },
   "kaimodev-trivium": {
     "name": "trivium",

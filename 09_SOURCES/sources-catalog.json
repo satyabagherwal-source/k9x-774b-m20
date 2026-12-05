@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "99e68ab78e1500e2fd250029505509e097ffa0adde149ad6cc14277312c51db0",
-    "lastHarvestedAt": "2026-12-01T11:54:04.810Z",
+    "contentHash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
+    "lastHarvestedAt": "2026-12-05T06:08:45.539Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -3793,10 +3793,10 @@
     "repository": "asciinema/asciinema",
     "platform": "github",
     "sourceUrl": "https://github.com/asciinema/asciinema",
-    "sourceVersion": "fcf5de00",
+    "sourceVersion": "563c3a05",
     "license": "GPL-3.0",
-    "contentHash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
-    "lastHarvestedAt": "2026-11-28T22:08:39.802Z",
+    "contentHash": "b660ddb3f1997050f2686f81415c855637c09ead2ba48ef517fc5a2ba517a45b",
+    "lastHarvestedAt": "2026-12-05T06:08:47.802Z",
     "learningId": "learn-github-asciinema-asciinema"
   },
   "software-mansion-react-native-reanimated": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "748c1af6",
+    "sourceVersion": "21b33749",
     "license": "Apache-2.0",
-    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
-    "lastHarvestedAt": "2026-12-04T04:34:37.524Z",
+    "contentHash": "be385327177367f85e183aafb09c705e2882229f28b26d3a5fa4ba1dcf907ac6",
+    "lastHarvestedAt": "2026-12-05T06:09:00.719Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {

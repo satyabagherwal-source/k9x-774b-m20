@@ -16294,3 +16294,6 @@
 | `CYCLE-20261205-QRQV` | `2026-12-05T05:47:38.359Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12365` | Yes (`7f802a7b...`) |
 | `CYCLE-20261205-56M1` | `2026-12-05T05:58:50.810Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`3b3bbd2e...`) |
 | `CYCLE-20261205-580T` | `2026-12-05T05:58:52.637Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md` | Yes (`77cb94f4...`) |
+| `CYCLE-20261205-HXI5` | `2026-12-05T06:08:45.533Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`bae88d55...`) |
+| `CYCLE-20261205-HZ90` | `2026-12-05T06:08:47.796Z` | `asciinema/asciinema` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12366` | Yes (`b660ddb3...`) |
+| `CYCLE-20261205-I97T` | `2026-12-05T06:09:00.713Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12367` | Yes (`be385327...`) |
