@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T19:40:43.300Z",
+  "last_updated": "2026-12-05T19:50:43.814Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31083,
+  "total_items": 31085,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226405,7 +226405,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
+      "content_hash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -226414,7 +226414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:22:04.327Z",
+      "verified_at": "2026-12-05T19:50:21.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226431,9 +226431,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "5ff7d2b04dc2b651f77d35f85f5112f4d41b1eca893ea9fdd688962310410aec",
+      "content_hash": "6f4e8bcf2dba09dfaafb014761be78ba0fa5e0e6391b9532b385264a668cf87c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:22:04.953Z"
+      "persisted_at": "2026-12-05T19:50:22.294Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -226915,9 +226915,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "829b1c3e71ad7e04f95a616f56d49855ccb052e5edb60fa6dafda9998317fc7c",
+      "content_hash": "95d14b6e3788bd766e895f00c3396c23579c17223b6b648cfa9d3042e0594ec8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T22:22:22.876Z"
+      "persisted_at": "2026-12-05T19:50:41.419Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -232913,9 +232913,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ef779ca2605a4e46b2b8e0812d28d21575f3b14a61c76d8008d642ff8995254",
+      "content_hash": "65237bd011c216e796d3ba74ca293223e99b0834d8233233cf7c5fe800af6d29",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T19:40:43.051Z"
+      "persisted_at": "2026-12-05T19:50:43.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232925,9 +232925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c533ca4768208e6b127cb49435dfda86bcdfc79da8e11cc026dc6867ab861422",
+      "content_hash": "577588aa51fab044a866bcc43afc1716f26cd0b112c6c99d5d3c1acd38a0c45a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T19:40:43.300Z"
+      "persisted_at": "2026-12-05T19:50:43.814Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243239,8 +243239,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "8d53005c",
-      "content_hash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
+      "source_version": "ddb2d9f9",
+      "content_hash": "8777c3c531d89ce6464a771152b03f88f2e6c4af4c1d36c52d3a40d9cfb1c634",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -243338,6 +243338,11 @@
           "number": 12296,
           "title": "Retry RequestMemoryPressure in Python HTTP client",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12474,
+          "title": "Show the rendered pipeline spec diff before deployment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243345,7 +243350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:09:15.447Z",
+      "verified_at": "2026-12-05T19:50:37.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243399,10 +243404,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "8d53005c",
-      "content_hash": "f8b4c1d5d095e35911997f50ac53bb0d7b428718535e76d7e84321f0ab41be0a",
+      "source_version": "ddb2d9f9",
+      "content_hash": "9026d677a4d45c1cb36b8654999ae7d1bbd7a301c3fde169194f11d80d2c478e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:09:16.846Z"
+      "persisted_at": "2026-12-05T19:50:38.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -243460,9 +243465,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f988c13d7146bbad1355ac868d4c7985ab18b836d7d3c18e7c62193ed8257d5",
+      "content_hash": "a1b16beecb738b1c28cb757598437faac6d2a15180abda670cac06e745db5aeb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:57:15.990Z"
+      "persisted_at": "2026-12-05T19:50:42.617Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -264443,10 +264448,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "8d53005c",
-      "content_hash": "b4bdd3a0cce6622d5fa24bc50a20912b08570c5bda4b795d274e961ed678cc74",
+      "source_version": "ddb2d9f9",
+      "content_hash": "d7aefcfd70e9026b0d5ceb1e2b327a280fe0631bb430f92be8ddb88789d8439d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T21:09:16.532Z"
+      "persisted_at": "2026-12-05T19:50:38.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -264468,9 +264473,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "326cf21d984852418c178d2aef683a0373e09eefef4661d2ee468b3f39a2402e",
+      "content_hash": "0998a587f8b404293159286b1b7780fc1659147942a7ec358be1a0f0941d2d11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:57:15.682Z"
+      "persisted_at": "2026-12-05T19:50:42.406Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -357808,13 +357813,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I3YT-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZDQ-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ab72f86e0e3fb5ece1d9a775ac90594e5ffea11798d3fc6299c26879be18847",
+      "content_hash": "83ea0626333a327d68f7496b63db398374a291728510c9540f13598858f09ce8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T19:40:42.773Z"
+      "persisted_at": "2026-12-05T19:50:43.358Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -431325,6 +431330,32 @@
       "content_hash": "958a3a1ad0aed5477c9fa60f52ac0c90476efc65bed6c5a764cfc7bd61e14e06",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T19:16:30.146Z"
+    },
+    "rule-12474": {
+      "learning_id": "rule-12474",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12474,
+      "title": "Show the rendered pipeline spec diff before deployment",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "ddb2d9f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T19:50:37.244Z"
+    },
+    "candidate_directive-show-the-rendered-pipeline-spec-diff-before-deployment": {
+      "item_id": "candidate_directive-show-the-rendered-pipeline-spec-diff-before-deployment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UYH1-show-the-rendered-pipeline-spec-diff-before-deployment.md",
+      "title": "Show the rendered pipeline spec diff before deployment",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "494b5b75bdb38c60c3236f059b5ca9ec42ab0d80badda3981d2faf3e7f269625",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T19:50:42.181Z"
     }
   },
   "ai-builder-brain": {

@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
-    "lastHarvestedAt": "2026-12-01T22:22:04.657Z",
+    "contentHash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
+    "lastHarvestedAt": "2026-12-05T19:50:22.030Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "8d53005c",
+    "sourceVersion": "ddb2d9f9",
     "license": "Apache-2.0",
-    "contentHash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
-    "lastHarvestedAt": "2026-12-04T21:09:15.816Z",
+    "contentHash": "8777c3c531d89ce6464a771152b03f88f2e6c4af4c1d36c52d3a40d9cfb1c634",
+    "lastHarvestedAt": "2026-12-05T19:50:37.519Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {

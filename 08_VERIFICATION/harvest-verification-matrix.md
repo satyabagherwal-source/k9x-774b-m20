@@ -16471,3 +16471,5 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T19:16:27.746Z` | `hf-sliderforthewin-looped-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-62FDB942` [Domain D] | Yes (`ee0af3af...`) |
 | `CYCLE-20261205-539P` | `2026-12-05T19:30:35.342Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`e139472f...`) |
 | `CYCLE-20261205-HSRE` | `2026-12-05T19:40:28.250Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`9b203980...`) |
+| `CYCLE-20261205-UIX6` | `2026-12-05T19:50:22.026Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`55385af0...`) |
+| `CYCLE-20261205-UUVE` | `2026-12-05T19:50:37.514Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12474` | Yes (`8777c3c5...`) |

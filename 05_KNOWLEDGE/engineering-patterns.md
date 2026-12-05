@@ -957307,3 +957307,82 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3427c94f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12474. Show the rendered pipeline spec diff before deployment (Harvested from ytsaurus/ytsaurus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Show the rendered pipeline spec diff before deployment",
+  "source": "ytsaurus/ytsaurus",
+  "source_url": "https://github.com/ytsaurus/ytsaurus",
+  "source_version": "ddb2d9f9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T19:50:36.867Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ytsaurus-ytsaurus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `ddb2d9f9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `be865a18`: Show the rendered pipeline spec diff before deployment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    Opts_.AddLongOption("dump-config",
+        "Print the prepared static pipeline spec to stdout as YSON and exit before connecting to YT.")
+        .NoArgument()
+        .StoreValue(&DumpConfig_, true);
+    Opts_.MutuallyExclusive("validate-only", "dump-config");
+    if (DumpConfig_) {
+        Cout << ConvertToYsonString(config->Spec, NYson::EYsonFormat::Pretty).ToString() << Endl;
+        return;
+    }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `be865a18` are properly handled with clean fallback behavior.

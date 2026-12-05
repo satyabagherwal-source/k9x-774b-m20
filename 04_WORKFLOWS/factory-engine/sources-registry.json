@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T19:05:41.383Z",
+    "lastChecked": "2026-12-05T19:50:33.308Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T19:05:41.383Z"
+    "lastVerified": "2026-12-05T19:50:33.308Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T19:40:39.515Z",
-    "lastVerified": "2026-12-05T19:40:39.515Z",
+    "lastChecked": "2026-12-05T19:50:40.954Z",
+    "lastVerified": "2026-12-05T19:50:40.954Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -381,9 +381,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-05T14:10:12.603Z",
+    "lastChecked": "2026-12-05T19:50:28.362Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-05T14:10:12.603Z"
+    "lastVerified": "2026-12-05T19:50:28.362Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1534,12 +1534,12 @@
     "lastVerified": "2026-12-03T20:13:00.245Z"
   },
   "nats-io-nats-server": {
-    "name": "nats-io/nats-server",
+    "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T22:54:44.900Z",
-    "lastVerified": "2026-12-04T22:54:44.900Z",
+    "lastChecked": "2026-12-05T19:50:25.920Z",
+    "lastVerified": "2026-12-05T19:50:25.920Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
@@ -1548,7 +1548,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3ade0ac"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -4863,12 +4864,12 @@
     "officialUrl": "https://huggingface.co/bigscience/bloom",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T22:22:03.816Z",
-    "lastVerified": "2026-12-01T22:22:03.816Z",
+    "lastChecked": "2026-12-05T19:50:21.291Z",
+    "lastVerified": "2026-12-05T19:50:21.291Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-bigscience-bloom",
-    "contentHash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
+    "contentHash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6372,14 +6373,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T21:09:14.125Z",
-    "lastVerified": "2026-12-04T21:09:14.125Z",
+    "lastChecked": "2026-12-05T19:50:36.227Z",
+    "lastVerified": "2026-12-05T19:50:36.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
+    "contentHash": "8777c3c531d89ce6464a771152b03f88f2e6c4af4c1d36c52d3a40d9cfb1c634",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7022,9 +7023,9 @@
   "pauljuliusmartinez-jless": {
     "name": "jless",
     "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
-    "lastChecked": "2026-12-04T12:12:47.670Z",
+    "lastChecked": "2026-12-05T19:50:18.298Z",
     "revisionIdentifier": "e6cdef71",
-    "lastVerified": "2026-12-04T12:12:47.670Z"
+    "lastVerified": "2026-12-05T19:50:18.298Z"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
     "name": "mudler/locate-anything.cpp-gguf",
@@ -11046,9 +11047,9 @@
   "jasonjmcghee-rem": {
     "name": "rem",
     "officialUrl": "https://github.com/jasonjmcghee/rem",
-    "lastChecked": "2026-12-03T05:25:02.935Z",
+    "lastChecked": "2026-12-05T19:50:23.448Z",
     "revisionIdentifier": "f4f68049",
-    "lastVerified": "2026-12-03T05:25:02.935Z"
+    "lastVerified": "2026-12-05T19:50:23.448Z"
   },
   "digitalbazaar-jsonld.js": {
     "name": "jsonld.js",

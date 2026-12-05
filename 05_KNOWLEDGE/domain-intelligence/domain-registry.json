@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T19:40:43.051Z",
+  "last_updated": "2026-12-05T19:50:43.599Z",
   "total_records": 3446,
   "domains": {
     "A": {
@@ -14282,8 +14282,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "5ff7d2b04dc2b651f77d35f85f5112f4d41b1eca893ea9fdd688962310410aec",
-      "created_at": "2026-12-01T22:22:04.953Z"
+      "content_hash": "6f4e8bcf2dba09dfaafb014761be78ba0fa5e0e6391b9532b385264a668cf87c",
+      "created_at": "2026-12-05T19:50:22.294Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -14342,8 +14342,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "829b1c3e71ad7e04f95a616f56d49855ccb052e5edb60fa6dafda9998317fc7c",
-      "created_at": "2026-12-01T22:22:22.876Z"
+      "content_hash": "95d14b6e3788bd766e895f00c3396c23579c17223b6b648cfa9d3042e0594ec8",
+      "created_at": "2026-12-05T19:50:41.419Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -16237,8 +16237,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5ef779ca2605a4e46b2b8e0812d28d21575f3b14a61c76d8008d642ff8995254",
-      "created_at": "2026-12-05T19:40:43.051Z"
+      "content_hash": "65237bd011c216e796d3ba74ca293223e99b0834d8233233cf7c5fe800af6d29",
+      "created_at": "2026-12-05T19:50:43.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24705,8 +24705,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "b4bdd3a0cce6622d5fa24bc50a20912b08570c5bda4b795d274e961ed678cc74",
-      "created_at": "2026-12-04T21:09:16.532Z"
+      "content_hash": "d7aefcfd70e9026b0d5ceb1e2b327a280fe0631bb430f92be8ddb88789d8439d",
+      "created_at": "2026-12-05T19:50:38.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -24723,8 +24723,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "326cf21d984852418c178d2aef683a0373e09eefef4661d2ee468b3f39a2402e",
-      "created_at": "2026-12-02T22:57:15.682Z"
+      "content_hash": "0998a587f8b404293159286b1b7780fc1659147942a7ec358be1a0f0941d2d11",
+      "created_at": "2026-12-05T19:50:42.406Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",

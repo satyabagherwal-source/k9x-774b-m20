@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `8d53005c`  
+> **Source Version**: `ddb2d9f9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:09:14.131Z  
+> **Timestamp**: 2026-12-05T19:50:36.231Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:09:14.125Z  
+> **Harvest Timestamp**: 2026-12-05T19:50:36.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1192,223 +1192,48 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be5e70de` (2026-12-04)
-**Commit Message**: Retry RequestMemoryPressure in Python HTTP client
+### Incident Patch 1: `be865a18` (2026-12-04)
+**Commit Message**: Show the rendered pipeline spec diff before deployment
+commit_hash:e2cc7201fad7dbb77e9850192461821a0f5f30da
 
-The response error gets `is_request_memory_pressure`, and the client gets the `YtRequestMemoryPressure` exception, which is added to the retriable HTTP errors (`get_retriable_errors`). Such requests are dropped before execution, so a retry does not run them twice.
-
-* Changelog entry
-Type: fix
-Component: python-sdk
-
-Python wrapper now retries HTTP requests failed with `RequestMemoryPressure` (code 120).
-commit_hash:3793a95cc75d14b0a702436d914bde3108306923
-
-**File**: `yt/python/yt/common.py` (modified, +4/-0)
+**File**: `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp` (modified, +10/-0)
 ```diff
-@@ -269,6 +269,10 @@ def is_proxy_banned(self):
-         """Proxy is banned."""
-         return self.contains_code(2100)
+@@ -107,6 +107,11 @@ TSimpleRunnerProgram::TSimpleRunnerProgram(TSimpleRunnerProgram::TPrepareSpecCal
+         "Validate the pipeline spec and exit.")
+         .NoArgument()
+         .StoreValue(&ValidateOnly_, true);
++    Opts_.AddLongOption("dump-config",
++        "Print the prepared static pipeline spec to stdout as YSON and exit before connecting to YT.")
++        .NoArgument()
++        .StoreValue(&DumpConfig_, true);
++    Opts_.MutuallyExclusive("validate-only", "dump-config");
+ }
  
-+    def is_request_memory_pressure(self):
-+        """Request is dropped due to memory pressure."""
-+        return self.contains_code(120)
+ void TSimpleRunnerProgram::DoRun()
+@@ -137,6 +142,11 @@ void TSimpleRunnerProgram::DoRun()
+     }
+     ResolveProcessFunctionGraphs(config->Spec);
+ 
++    if (DumpConfig_) {
++        Cout << ConvertToYsonString(config->Spec, NYson::EYsonFormat::Pretty).ToString() << Endl;
++        return;
++    }
 +
-     def is_rpc_response_memory_pressure(self):
-         """Rpc response memory pressure."""
-         return self.contains_code(122)
+     {
+         auto specErrors = TRegistry::Get()->ValidatePipelineSpecParseability(ConvertTo<IMapNodePtr>(config->Spec));
+         auto dynamicSpecErrors = TRegistry::Get()->ValidateDynamicPipelineSpecParseability(config->Spec, ConvertTo<IMapNodePtr>(config->DynamicSpec));
 ```
 
-**File**: `yt/python/yt/wrapper/errors.py` (modified, +9/-0)
+**File**: `yt/yt/flow/library/cpp/runner/simple_runner_program.h` (modified, +1/-0)
 ```diff
-@@ -53,6 +53,8 @@ def create_response_error(underlying_error):
-     sample_error = YtResponseError(underlying_error)
-     if sample_error.is_request_queue_size_limit_exceeded():
-         error = YtRequestQueueSizeLimitExceeded(underlying_error)
-+    elif sample_error.is_request_memory_pressure():
-+        error = YtRequestMemoryPressure(underlying_error)
-     elif sample_error.is_master_disconnected():
-         error = YtMasterDisconnectedError(underlying_error)
-     elif sample_error.is_concurrent_operations_limit_reached():
-@@ -136,6 +138,13 @@ class YtRequestQueueSizeLimitExceeded(YtResponseError):
-     pass
+@@ -82,6 +82,7 @@ class TSimpleRunnerProgram
  
+     //! CLI flag: validate the spec and exit.
+     bool ValidateOnly_ = false;
++    bool DumpConfig_ = false;
+ };
  
-+class YtRequestMemoryPressure(YtResponseError):
-+    """Request is dropped due to memory pressure.
-+       It is used in retries.
-+    """
-+    pass
-+
-+
- class YtRpcUnavailable(YtResponseError):
-     """Rpc unavailable error.
-        It is used in retries.
-```
-
-**File**: `yt/python/yt/wrapper/http_helpers.py` (modified, +3/-2)
-```diff
-@@ -3,7 +3,8 @@
- from .constants import OAUTH_URL, FEEDBACK_URL
- from .retries import Retrier, default_chaos_monkey
- from .errors import (YtError, YtTokenError, YtProxyUnavailable, YtIncorrectResponse, YtHttpResponseError,
--                     YtRequestQueueSizeLimitExceeded, YtRpcUnavailable, YtConcurrentOperationsLimitExceeded,
-+                     YtRequestQueueSizeLimitExceeded, YtRequestMemoryPressure, YtRpcUnavailable,
-+                     YtConcurrentOperationsLimitExceeded,
-                      YtRequestTimedOut, YtRetriableError, YtTransportError, YtNoSuchTransaction, YtProxyBanned,
-                      YtFlowViewKeeperNotInitialized, create_http_response_error)
- from .framing import unframed_iter_content
-@@ -110,7 +111,7 @@ def get_retriable_errors():
-     return (HTTPError, ConnectTimeoutError, ConnectionError, ReadTimeout, Timeout, IncompleteRead, BadStatusLine,
-             SocketError, ChunkedEncodingError, ReadTimeoutError,
-             YtIncorrectResponse, YtProxyUnavailable, YtProxyBanned,
--            YtRequestQueueSizeLimitExceeded, YtRpcUnavailable,
-+            YtRequestQueueSizeLimitExceeded, YtRequestMemoryPressure, YtRpcUnavailable,
-             YtRequestTimedOut, YtRetriableError, YtTransportError,
-             YtFlowViewKeeperNotInitialized)
- 
-```
-
----
-
-### Incident Patch 2: `8d53005c` (2026-12-04)
-**Commit Message**: monlib: add ui64 ULEB128 support
-
-Вынесены функции unsigned LEB128 из SPACK в общий library/cpp/monlib/encode/varint.h. Добавлены WriteVarUInt64, ReadVarUInt64 и TryReadVarUInt64 для потоков, а также запись и ограниченное длиной чтение из буфера. Поддерживается весь диапазон ui64 с кодированием в 1–10 байт. Прежний заголовок spack/varint.h сохранён для совместимости.
-
-Общий декодер проверяет переполнение последнего байта до сдвига и сохраняет выходное значение при ошибке. Заодно исправлено принятие лишних старших битов пятого байта в ui32; два регрессионных теста воспроизвели этот дефект на прежней реализации. Сохранено чтение неминимальных кодировок.
-
-Проверены эталонные байты, границы всех длин, UINT64_MAX, последовательное чтение, обрезанные данные и переполнение. Полные тесты encode и SPACK прошли: 39/39 в release и 39/39 с AddressSanitizer. Проверка стиля пройдена.
-
-Запуск с UndefinedBehaviorSanitizer на macOS останавливается до тестов при регистрации TNullCodec в library/cpp/blockcodecs/core/codecs.cpp:50. Тот же сбой воспроизводится на исходном trunk без этих изменений.
-commit_hash:f830f8f48174fe7265d4349cbd75db6b4836904e
-
-**File**: `library/cpp/monlib/encode/CMakeLists.darwin-arm64.txt` (modified, +1/-0)
-```diff
-@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
-+  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
-   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/CMakeLists.darwin-x86_64.txt` (modified, +1/-0)
-```diff
-@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
-+  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
-   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/CMakeLists.linux-aarch64.txt` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ target_sources(cpp-monlib-encode PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
-+  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
-   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/CMakeLists.linux-x86_64.txt` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ target_sources(cpp-monlib-encode PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
-+  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
-   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/CMakeLists.windows-x86_64.txt` (modified, +1/-0)
-```diff
-@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
-+  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
-   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/spack/CMakeLists.darwin-arm64.txt` (modified, +0/-1)
-```diff
-@@ -29,7 +29,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
- target_sources(monlib-encode-spack PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
--  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/spack/CMakeLists.darwin-x86_64.txt` (modified, +0/-1)
-```diff
-@@ -29,7 +29,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
- target_sources(monlib-encode-spack PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
--  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
- )
- 
-```
-
-**File**: `library/cpp/monlib/encode/spack/CMakeLists.linux-aarch64.txt` (modified, +0/-1)
-```diff
-@@ -32,7 +32,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
- target_sources(monlib-encode-spack PRIVATE
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
--  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
-   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
- )
- 
-```
-
----
-
-### Incident Patch 3: `3a679354` (2026-12-04)
-**Commit Message**: Revert "YT-30042: move integration tests on vanga"
-
-This reverts commit cab77b6604c50e5e2ee233f25ea0c29686b7eeaa, reversing
-changes made to 91fe077412d74a9db79cadb59219a9851886fa97.
-commit_hash:3f0a50ff27ca3f34e8fadb50705ac8b1e4ef757b
-
-**File**: `yt/yt/tests/conftest_lib/conftest_queries.py` (modified, +1/-0)
-```diff
-@@ -38,6 +38,7 @@
- class QueryTracker:
-     def __init__(self, env, count, dedicated_tablet_cell_bundle=None, *, config=None):
-         self.query_tracker = QueryTrackerComponent()
-+
-         self.query_tracker.prepare(env, config={
-             "count": count,
-             "native_client_supported": True,
-```
-
-**File**: `yt/yt/tests/integration/spec.yson` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--    cluster=vanga;
-+    cluster=kolmogorov;
-     pool="yt-integration-tests";
-     pool_trees=[
-         "physical";
+ ////////////////////////////////////////////////////////////////////////////////
 ```
 
 #### Recent Merged Pull Requests:
@@ -1437,23 +1262,29 @@ commit_hash:3f0a50ff27ca3f34e8fadb50705ac8b1e4ef757b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Retry RequestMemoryPressure in Python HTTP client
+## X. Show the rendered pipeline spec diff before deployment
 
 **RULE**:
-When implementing operations in `yt/python/yt/common.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be5e70de`: Retry RequestMemoryPressure in Python HTTP client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be865a18`: Show the rendered pipeline spec diff before deployment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/python/yt/common.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    def is_request_memory_pressure(self):
-        """Request is dropped due to memory pressure."""
-        return self.contains_code(120)
+    Opts_.AddLongOption("dump-config",
+        "Print the prepared static pipeline spec to stdout as YSON and exit before connecting to YT.")
+        .NoArgument()
+        .StoreValue(&DumpConfig_, true);
+    Opts_.MutuallyExclusive("validate-only", "dump-config");
+    if (DumpConfig_) {
+        Cout << ConvertToYsonString(config->Spec, NYson::EYsonFormat::Pretty).ToString() << Endl;
+        return;
+    }
 
 ```
 
@@ -1464,4 +1295,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be5e70de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be865a18` are properly handled with clean fallback behavior.

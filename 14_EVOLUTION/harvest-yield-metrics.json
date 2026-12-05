@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T19:40:28.262Z",
-  "total_cycles_completed": 15588,
-  "total_learnings_persisted": 15588,
-  "total_rules_promoted": 13511,
+  "last_updated": "2026-12-05T19:50:37.525Z",
+  "total_cycles_completed": 15590,
+  "total_learnings_persisted": 15590,
+  "total_rules_promoted": 13512,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:45:26.866Z",
-      "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T02:55:16.524Z",
-      "repository": "ai-sage/GigaChat4-708B-A41B",
-      "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:55:23.044Z",
       "repository": "zacharee/Bifrost",
@@ -1403,6 +1389,20 @@
       "repository": "openai/gpt-oss-20b",
       "learningId": "learn-huggingface-openai-gpt-oss-20b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:50:22.036Z",
+      "repository": "bigscience/bloom",
+      "learningId": "learn-huggingface-bigscience-bloom",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:50:37.525Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
