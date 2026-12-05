@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-VS34",
-    "timestamp": "2026-12-03T15:36:03.568Z",
-    "repository": "Checkmarx/kics",
-    "learningId": "learn-github-checkmarx-kics",
-    "contentHash": "24be4cff8cd6f6f2e097943333ec80d397f1439472f60a5550dd66d229eade56",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-VVN4",
     "timestamp": "2026-12-03T15:36:08.176Z",
     "repository": "slatedb/slatedb",
@@ -7492,6 +7477,21 @@
     "contentHash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-8GXZ",
+    "timestamp": "2026-12-05T02:45:26.855Z",
+    "repository": "inclusionAI/Ming-Image-0.2-Design",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
+    "contentHash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

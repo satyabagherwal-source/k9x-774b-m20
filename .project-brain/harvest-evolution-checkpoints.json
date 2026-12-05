@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:35:42.491Z",
+  "last_updated": "2026-12-05T02:45:41.810Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-05T02:24:56.374Z",
+      "processed_at": "2026-12-05T02:45:40.421Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-05T01:51:49.458Z",
+      "processed_at": "2026-12-05T02:45:38.925Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4033,8 +4033,8 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-ming-image-0.2-design-learnings.md": {
-      "processed_at": "2026-11-27T08:58:55.784Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T02:45:38.176Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "serpapi-google-search-results-python-learnings.md": {
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7827,
+  "total_dossiers_evaluated": 7830,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5877
+  "total_staged_for_review": 5879
 }

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:35:32.716Z",
-  "total_cycles_completed": 15388,
-  "total_learnings_persisted": 15388,
+  "last_updated": "2026-12-05T02:45:26.866Z",
+  "total_cycles_completed": 15389,
+  "total_learnings_persisted": 15389,
   "total_rules_promoted": 13371,
   "history": [
-    {
-      "timestamp": "2026-12-04T12:30:51.308Z",
-      "repository": "adventists-ai/Sophon-Realtime-v1",
-      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T12:30:58.183Z",
       "repository": "kotest/kotest",
@@ -1403,6 +1396,13 @@
       "repository": "igorescodro/alkaa",
       "learningId": "learn-github-igorescodro-alkaa",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:45:26.866Z",
+      "repository": "inclusionAI/Ming-Image-0.2-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

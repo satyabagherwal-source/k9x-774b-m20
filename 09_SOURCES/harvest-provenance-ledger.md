@@ -16284,3 +16284,4 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `c5a140af` | Multi-dimensional audit evidence | 2026-12-05T02:24:42.967Z |
 | `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T02:35:26.266Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `4a81670f` | Multi-dimensional audit evidence | 2026-12-05T02:35:32.709Z |
+| `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-05T02:45:26.860Z |

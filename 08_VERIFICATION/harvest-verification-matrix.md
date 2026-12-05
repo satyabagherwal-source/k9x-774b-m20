@@ -16251,3 +16251,4 @@
 | `CYCLE-20261205-HT5E` | `2026-12-05T02:24:42.962Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12344` | Yes (`d2945747...`) |
 | `CYCLE-20261205-VLIT` | `2026-12-05T02:35:26.261Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | Yes (`f0852dac...`) |
 | `CYCLE-20261205-VQHS` | `2026-12-05T02:35:32.704Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12345` | Yes (`cbd9f170...`) |
+| `CYCLE-20261205-8GXZ` | `2026-12-05T02:45:26.855Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`60c29763...`) |
