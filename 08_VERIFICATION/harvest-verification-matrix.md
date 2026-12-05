@@ -16208,3 +16208,7 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T23:55:44.136Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-23C3CBB9` [Domain D] | Yes (`8721638e...`) |
 | `CYCLE-20261205-IV2U` | `2026-12-05T00:05:34.038Z` | `nari-labs/Qwen3.8-27B-NariQ-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md` | Yes (`be820872...`) |
 | `CYCLE-20261205-J2TQ` | `2026-12-05T00:05:44.078Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12325` | Yes (`5bcbfd3e...`) |
+| `CYCLE-20261205-UFGP` | `2026-12-05T00:14:33.673Z` | `Aleph-Alpha/Bienenelfe-1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md` | Yes (`11ec1ef2...`) |
+| `CYCLE-20261205-URCZ` | `2026-12-05T00:14:49.091Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12326` | Yes (`37f7effa...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:15:19.615Z` | `hf-aleph-alpha-kolibri-1.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3283F486` [Domain D] | Yes (`62b30e16...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:15:54.426Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-68059917` [Domain H] | Yes (`3192e43e...`) |

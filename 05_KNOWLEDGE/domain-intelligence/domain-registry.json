@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T00:05:52.734Z",
-  "total_records": 3366,
+  "last_updated": "2026-12-05T00:15:59.565Z",
+  "total_records": 3369,
   "domains": {
     "A": {
       "total": 34,
@@ -96,7 +96,7 @@
       ]
     },
     "D": {
-      "total": 1215,
+      "total": 1217,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1312,7 +1312,9 @@
         "DOM-D-30DE7831",
         "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-",
         "DOM-D-6C9D3464",
-        "DOM-D-23C3CBB9"
+        "DOM-D-23C3CBB9",
+        "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants",
+        "DOM-D-3283F486"
       ]
     },
     "E": {
@@ -2030,7 +2032,7 @@
       ]
     },
     "H": {
-      "total": 821,
+      "total": 822,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2852,7 +2854,8 @@
         "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants",
         "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria",
+        "DOM-H-68059917"
       ]
     },
     "I": {
@@ -9943,8 +9946,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "f7ac2e230cc8cbbf7b46658ac135000056cedfb869a597652c5b9ba7cc69af2c",
-      "created_at": "2026-12-03T01:57:32.365Z"
+      "content_hash": "532131fc7556f2cd6617a0e905763af9f7478fa63d13477cdcedc146ebcd7267",
+      "created_at": "2026-12-05T00:14:49.693Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -10012,8 +10015,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "e79aad5b69c42f67f03cff6a02ca5c58116b95bb84ae5628374e8f8f63c3b5d0",
-      "created_at": "2026-12-03T01:57:38.994Z"
+      "content_hash": "1365d649de5ef430480c59489b667ee32fb94adad58663eeb4d358ec12a9be06",
+      "created_at": "2026-12-05T00:15:55.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -19016,8 +19019,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "fdbfa7163fecf523479ffb67c6e4e5b8ee5aff727f62b348296f01cfbbc6aaf4",
-      "created_at": "2026-12-05T00:05:52.734Z"
+      "content_hash": "f1968b512b105e6a13f8ab26217b5c3b6f4a69043129fbedd6e55a0096c11e43",
+      "created_at": "2026-12-05T00:15:59.565Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -43670,8 +43673,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-learnings-research-knowledge-intelligence-hf-aleph-al.md",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
-      "content_hash": "f148eb7d8ed9152cfcc6a51502d6c90ef4b7918d797f14edf94a9f049c81a5b1",
-      "created_at": "2026-11-28T01:35:43.845Z"
+      "content_hash": "ac5c863b0a840dffedb10a1cbfeeb4cf775a7f51ed532009ac2eff12dddcacdf",
+      "created_at": "2026-12-05T00:15:20.039Z"
     },
     "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants",
@@ -58156,6 +58159,91 @@
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "content_hash": "114b990c116290fb59fa92f0e4d5014fd7e69f83c825393b278814c7bb4dffa1",
       "created_at": "2026-12-05T00:05:50.714Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-research-knowledge-intelligence-aleph-alpha-bienenelf.md",
+      "repository": "Aleph-Alpha/Bienenelfe-1.1",
+      "content_hash": "89f478ee3a013d16db9b5bd1d0ae5137a2c4455aa97cb368c31c482827fcbdf2",
+      "created_at": "2026-12-05T00:14:33.936Z"
+    },
+    "DOM-D-3283F486": {
+      "record_id": "DOM-D-3283F486",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Aleph-Alpha/Bienenelfe-1.1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Aleph-Alpha/Kolibri-1.1](https://huggingface.co/Aleph-Alpha/Kolibri-1.1))  \n> **Source Version**: `hf-aleph-alp`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "62b30e164fb41cdbd4fe03e4323d88362bc8ad4888f886780825762a43d67ec0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-aleph-alpha-kolibri-1.1/hf-aleph-alpha-kolibri-1.1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T00:14:52.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-aleph-alpha-kolibri-1.1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-aleph-alpha-kolibri-1.1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T00:15:19.562Z"
+    },
+    "DOM-H-68059917": {
+      "record_id": "DOM-H-68059917",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "`1800`: The server commits a session idle this long 0 for none and values under 300",
+      "content": "The server commits a session idle this long; `0` for none, and values under `300` count as `300`. Needs `memory.session_auto_commit.enabled` on the server",
+      "content_hash": "3192e43e24d2c54de3f49428e44b5e5fb419344e03cac3839d6df7bc7267768c",
+      "summary": "The server commits a session idle this long; `0` for none, and values under `300` count as `300`. Needs `memory.session_auto_commit.enabled` -> The server commits a session idle this long; `0` for none, and values under `300` count as `300`. Needs `memory.session_auto_commit.enabled`",
+      "provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`commitIdleSeconds`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of volcengine-openviking"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T00:15:54.380Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:05:44.093Z",
+  "last_updated": "2026-12-05T00:14:49.103Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
-      "verified_at": "2026-12-03T22:58:17.832Z",
+      "content_hash": "37f7effa5cb5366ebaeba28f1aea0656b1a70b0bab3ea847e1d8191eff5e8026",
+      "verified_at": "2026-12-05T00:14:49.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:58:17.832Z"
+      "last_updated": "2026-12-05T00:14:49.102Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -21449,6 +21449,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T22:22:34.232Z"
+    },
+    "Aleph-Alpha/Bienenelfe-1.1": {
+      "repository": "Aleph-Alpha/Bienenelfe-1.1",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-aleph-alpha-kolibri-1-1",
+      "content_hash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
+      "verified_at": "2026-12-05T00:14:33.685Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T00:14:33.685Z"
     }
   },
   "repos": {

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-aleph-alp`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:35:21.131Z  
+> **Timestamp**: 2026-12-05T00:14:33.100Z  
 > **Learning ID**: `learn-huggingface-aleph-alpha-kolibri-1-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,22 +12,22 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): Aleph-Alpha/Kolibri-1.1
+# Forensic Learning Record (Deep Inspection): Aleph-Alpha/Bienenelfe-1.1
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Aleph-Alpha/Kolibri-1.1](https://huggingface.co/Aleph-Alpha/Kolibri-1.1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:35:20.988Z  
+> **Harvest Timestamp**: 2026-12-05T00:14:32.979Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `Aleph-Alpha/Kolibri-1.1`
+- **Repository / Resource**: `Aleph-Alpha/Bienenelfe-1.1`
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1725 downloads | 219 likes
+- **Stars / Engagement**: 3781 downloads | 168 likes
 
 ---
 

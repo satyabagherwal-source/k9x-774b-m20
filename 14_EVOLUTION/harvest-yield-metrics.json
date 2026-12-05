@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:05:44.090Z",
-  "total_cycles_completed": 15349,
-  "total_learnings_persisted": 15349,
-  "total_rules_promoted": 13350,
+  "last_updated": "2026-12-05T00:14:49.099Z",
+  "total_cycles_completed": 15351,
+  "total_learnings_persisted": 15351,
+  "total_rules_promoted": 13351,
   "history": [
-    {
-      "timestamp": "2026-12-04T06:35:29.571Z",
-      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T06:45:53.405Z",
-      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T06:45:54.776Z",
       "repository": "Xudong-Huang/may",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T00:05:44.090Z",
       "repository": "chaos-mesh/chaos-mesh",
       "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:14:33.682Z",
+      "repository": "Aleph-Alpha/Bienenelfe-1.1",
+      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:14:49.099Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

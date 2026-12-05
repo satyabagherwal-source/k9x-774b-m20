@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "ed367d76",
+    "sourceVersion": "2b687402",
     "license": "AGPL-3.0",
-    "contentHash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
-    "lastHarvestedAt": "2026-12-03T22:58:17.823Z",
+    "contentHash": "37f7effa5cb5366ebaeba28f1aea0656b1a70b0bab3ea847e1d8191eff5e8026",
+    "lastHarvestedAt": "2026-12-05T00:14:49.095Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -13360,13 +13360,13 @@
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {
-    "repository": "Aleph-Alpha/Kolibri-1.1",
+    "repository": "Aleph-Alpha/Bienenelfe-1.1",
     "platform": "huggingface",
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1.1",
     "license": "Open-Source",
-    "contentHash": "30617ad994d0fc47c3873aa7d8eeba4acfbb93c421820e64250d26dc6305a182",
-    "lastHarvestedAt": "2026-11-28T01:35:21.746Z",
+    "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
+    "lastHarvestedAt": "2026-12-05T00:14:33.677Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1"
   },
   "hf-baidu-ernie-5.5-flash-preview": {

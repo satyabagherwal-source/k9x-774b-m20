@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T00:05:47.620Z",
-    "lastVerified": "2026-12-05T00:05:47.620Z",
+    "lastChecked": "2026-12-05T00:14:52.645Z",
+    "lastVerified": "2026-12-05T00:14:52.645Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -222,17 +222,17 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T23:34:48.619Z",
+    "lastChecked": "2026-12-05T00:14:44.808Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T23:34:48.619Z"
+    "lastVerified": "2026-12-05T00:14:44.808Z"
   },
   "sxyazi-yazi": {
-    "name": "sxyazi/yazi",
+    "name": "yazi",
     "officialUrl": "https://github.com/sxyazi/yazi",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T16:13:22.699Z",
-    "lastVerified": "2026-12-03T16:13:22.699Z",
+    "lastChecked": "2026-12-05T00:14:29.867Z",
+    "lastVerified": "2026-12-05T00:14:29.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sxyazi-yazi",
@@ -241,7 +241,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7edd4cc2"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1475,9 +1476,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-04T18:25:16.790Z",
+    "lastChecked": "2026-12-05T00:14:39.958Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-04T18:25:16.790Z"
+    "lastVerified": "2026-12-05T00:14:39.958Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2200,9 +2201,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-04T00:17:56.546Z",
+    "lastChecked": "2026-12-05T00:14:37.418Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-04T00:17:56.546Z"
+    "lastVerified": "2026-12-05T00:14:37.418Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy/mitmproxy",
@@ -7370,14 +7371,14 @@
     "officialUrl": "https://github.com/volcengine/OpenViking",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T22:58:16.405Z",
-    "lastVerified": "2026-12-03T22:58:16.405Z",
+    "lastChecked": "2026-12-05T00:14:47.794Z",
+    "lastVerified": "2026-12-05T00:14:47.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
+    "contentHash": "37f7effa5cb5366ebaeba28f1aea0656b1a70b0bab3ea847e1d8191eff5e8026",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8960,9 +8961,9 @@
   "siteline-swiftui-introspect": {
     "name": "swiftui-introspect",
     "officialUrl": "https://github.com/siteline/swiftui-introspect",
-    "lastChecked": "2026-12-02T12:22:08.001Z",
+    "lastChecked": "2026-12-05T00:14:34.927Z",
     "revisionIdentifier": "ddf68494",
-    "lastVerified": "2026-12-02T12:22:08.001Z"
+    "lastVerified": "2026-12-05T00:14:34.927Z"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {
     "name": "alesha-pro/Looped-Qwen3.8-Flash-Next",
@@ -15155,6 +15156,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
     "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-aleph-alpha-kolibri-1.1": {
+    "name": "Aleph-Alpha/Bienenelfe-1.1",
+    "officialUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T00:14:32.979Z",
+    "lastVerified": "2026-12-05T00:14:32.979Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
+    "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
