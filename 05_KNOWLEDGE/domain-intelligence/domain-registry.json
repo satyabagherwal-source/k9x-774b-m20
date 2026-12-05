@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T20:22:33.669Z",
+  "last_updated": "2026-12-05T20:32:42.051Z",
   "total_records": 3446,
   "domains": {
     "A": {
@@ -16237,8 +16237,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3fab367ed5d92196ce798b8c2a077676afe3220e4f629007f7dfb503040cf51e",
-      "created_at": "2026-12-05T20:10:47.160Z"
+      "content_hash": "7230fd405233215bcd621d0aec9cb4ad8e3840de53aef28e78acb944e9de7f8c",
+      "created_at": "2026-12-05T20:32:42.051Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -33565,8 +33565,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "c1390327503e84562b4897e38184645954e6c8a198c3d4dddb7cf45382ae7a10",
-      "created_at": "2026-12-01T23:03:09.469Z"
+      "content_hash": "b318e8d390f51c48755a3e2e2c4ebe12d9c372d7d2cc77ceedbbe8c9df69eb2c",
+      "created_at": "2026-12-05T20:32:26.826Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -33622,8 +33622,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "cdaee9939d165d0d84032b914ae67a55ae26cc44c80a81165226a9a48af409d5",
-      "created_at": "2026-12-01T23:03:20.943Z"
+      "content_hash": "cba82bb05590fed8699171e19079964164c7dd7890e473753b115d179e8a7ba4",
+      "created_at": "2026-12-05T20:32:38.786Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",
@@ -55373,8 +55373,8 @@
       "title": "Technical Construction Intelligence: iPlug2/iPlug2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iplug2-iplug2-technical-construction-intelligence-iplug2-iplug2-core-invariants.md",
       "repository": "iPlug2/iPlug2",
-      "content_hash": "13f1d027ca2bf0caa2068fe9a4ab273e73136a3091e0eb53dd71751535c8a80b",
-      "created_at": "2026-12-03T06:04:17.390Z"
+      "content_hash": "e490f218fb70d6e676713062b1e55b4e6390f7d43f8903e29e4a9c8e35b33843",
+      "created_at": "2026-12-05T20:32:35.306Z"
     },
     "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-iplug2-iplug2-learnings-core-invariants",
@@ -55382,8 +55382,8 @@
       "title": "Technical Construction Intelligence: iplug2-iplug2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iplug2-iplug2-learnings-technical-construction-intelligence-iplug2-iplug2-learni.md",
       "repository": "iplug2-iplug2-learnings",
-      "content_hash": "3330db8f3df040ca01d2974a99c2900619a529a9de3b0fe99d7e77bfaf9b9df2",
-      "created_at": "2026-12-03T06:04:23.601Z"
+      "content_hash": "866d21a653b1f4d5c734a02d46e41984ca4ff2141e1330bc3d2a9c1b701a2c3f",
+      "created_at": "2026-12-05T20:32:40.702Z"
     },
     "DOM-D-A9C40460": {
       "record_id": "DOM-D-A9C40460",

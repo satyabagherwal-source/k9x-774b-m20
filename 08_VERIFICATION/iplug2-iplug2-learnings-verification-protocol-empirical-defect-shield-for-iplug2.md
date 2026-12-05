@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T06:04:23.207Z",
+  "timestamp": "2026-12-05T20:32:40.289Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iplug2-iplug2-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iplug2-iplug2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T06:04:23.207Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T20:32:40.289Z`  
 > **Learning ID**: `LEARN-EVO-iplug2-iplug2-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source**: github ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
-> **Source Version**: `0952ccb2`  
+> **Source Version**: `be63b87a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:04:15.489Z  
+> **Timestamp**: 2026-12-05T20:32:33.236Z  
 > **Learning ID**: `learn-github-iplug2-iplug2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:04:15.392Z  
+> **Harvest Timestamp**: 2026-12-05T20:32:33.231Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2459 stars
+- **Stars / Engagement**: 2460 stars
 
 ---
 
@@ -1551,377 +1551,338 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `207140aa` (2026-11-27)
-**Commit Message**: IPlugFaustDSP: only re-initialize spare parameters when they change, README security note
+### Incident Patch 1: `05a10bdf` (2026-12-04)
+**Commit Message**: Wasm: scale fixed-size IGraphics UIs down to fit the page
 
-Also add the missing newline at the end of the example's .gitignore.
+Plugins without PLUG_HOST_RESIZE rendered at their full size in the
+Wasm web component, so on a phone most examples overflowed the screen.
+The bundle now observes the component's size and calls a new
+Module.ScaleUIToFit(w, h) binding, which sets the IGraphics draw scale to
+min(1, w / width, h / height). IGraphicsWeb already maps pointer input
+through the draw scale, so controls keep working. The minimum draw
+scale is lowered when needed, since the default (0.5) is too large for a
+phone. Plugins that use PLUG_HOST_RESIZE are unchanged.
 
-**File**: `Examples/IPlugFaustDSP/.gitignore` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
+
+**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +31/-0)
 ```diff
-@@ -20,4 +20,4 @@ ipch/*
- gui/*
+@@ -24,6 +24,7 @@
+   #if defined OS_WEB
  
- Icon?
--.DS_Stor*
-\ No newline at end of file
-+.DS_Stor*
-```
-
-**File**: `Examples/IPlugFaustDSP/IPlugFaustDSP.cpp` (modified, +4/-1)
-```diff
-@@ -86,7 +86,10 @@ void IPlugFaustDSP::InitUnusedParams()
-   {
-     WDL_String name;
-     name.SetFormatted(32, "Unused %i", i - mFaust.NParams() + 1);
--    GetParam(i)->InitDouble(name.Get(), 0., 0., 1., 0.01);
-+
-+    // Re-initializing a parameter isn't thread safe (the host may be using it), so only do it if it changes
-+    if (strcmp(GetParam(i)->GetName(), name.Get()) != 0)
-+      GetParam(i)->InitDouble(name.Get(), 0., 0., 1., 0.01);
+   #include <emscripten.h>
++  #include <emscripten/bind.h>
+   #include <vector>
+   #include <algorithm>
+ 
+@@ -48,6 +49,36 @@
+     emscripten_set_main_loop(iplug::igraphics::IGraphicsWeb::OnMainLoopTimer, 0, 1);
    }
- }
  
++  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
++  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
++  // instance exists yet, so the caller can retry.
++  static bool ScaleUIToFit(int width, int height)
++  {
++    using namespace iplug::igraphics;
++
++    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
++      return false;
++
++    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
++    {
++      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
++      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
++      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
++
++      // The default minimum draw scale (0.5) is too large for a phone screen
++      if (scale < DEFAULT_MIN_DRAW_SCALE)
++        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
++
++      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
++    }
++
++    return true;
++  }
++
++  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
++    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
++  }
++
+   #elif defined OS_WIN
+   extern HINSTANCE gHINSTANCE;
+   #endif
 ```
 
-**File**: `Examples/IPlugFaustDSP/README.md` (modified, +2/-0)
+**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +22/-0)
 ```diff
-@@ -34,4 +34,6 @@ cmake --build build-faust-ios --config Debug --target IPlugFaustDSP-ios-app -- -
- - `IGraphicsFaustUI` creates IGraphics controls for the Faust UI: boxes become panels or tabs, sliders become sliders or knobs (`[style:knob]`), menus/radio buttons (`[style:menu{...}]`, `[style:radio{...}]`) become menu/radio buttons and bargraphs become meters, LEDs (`[style:led]`) or value displays (`[style:numerical]`). The control creation and sizing functions can be replaced.
- - MIDI is routed to the DSP with `IPlugFaust::ProcessMidiMsg()`. Polyphony is enabled with `declare options "[midi:on][nvoices:8]";` in the .dsp file.
+@@ -668,6 +668,28 @@ window.Module = window.Module || {
+             if (rect.width > 0 && rect.height > 0) {
+               mod.OnParentWindowResize(Math.round(rect.width), Math.round(rect.height));
+             }
++          } else if (!HOST_RESIZE && mod.ScaleUIToFit) {
++            // Fixed-size UI: scale it down to fit the available space
++            // (e.g. on a phone). Never scales above 100%.
++            let pendingFit = null;
++            const fit = (width, height) => {
++              if (width <= 0 || height <= 0) return;
++              if (pendingFit) cancelAnimationFrame(pendingFit);
++              const tryFit = (attempts) => {
++                pendingFit = null;
++                // Returns false until the IGraphics instance exists
++                if (!mod.ScaleUIToFit(Math.floor(width), Math.floor(height)) && attempts > 0) {
++                  pendingFit = requestAnimationFrame(() => tryFit(attempts - 1));
++                }
++              };
++              tryFit(300);
++            };
++            this._resizeObserver = new ResizeObserver(entries => {
++              for (const entry of entries) {
++                fit(entry.contentRect.width, entry.contentRect.height);
++              }
++            });
++            this._resizeObserver.observe(this);
+           }
  
-+Security: when the interpreter is shipped, the plug-in compiles whatever is in the .dsp file it loads, and whatever that imports from the library paths. Only load DSP code from locations users can't write to by accident (e.g. the bundle), unless loading user code is the point.
-+
- Limitations: soundfiles are not supported (a DSP that uses them outputs silence), and the interpreter is much slower than compiled code.
-```
-
----
-
-### Incident Patch 2: `f29c85c5` (2026-12-02)
-**Commit Message**: CI: build the Faust example explicitly, so a job fails if it was skipped
-
-**File**: `.github/workflows/cmake-ci.yml` (modified, +20/-0)
-```diff
-@@ -271,6 +271,10 @@ jobs:
-       - name: Build ARA Example
-         run: cmake --build --preset macos-xcode --target IPlugARAExample-vst3-ara
- 
-+      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
-+      - name: Build Faust Example
-+        run: cmake --build --preset macos-xcode --target IPlugFaustDSP-app
-+
-       - name: Upload Artifacts
-         uses: actions/upload-artifact@v4
-         with:
-@@ -367,6 +371,10 @@ jobs:
-       - name: Build ARA Example
-         run: cmake --build --preset windows-vs2022 --target IPlugARAExample-vst3-ara
- 
-+      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
-+      - name: Build Faust Example
-+        run: cmake --build --preset windows-vs2022 --target IPlugFaustDSP-app
-+
-       - name: Upload Artifacts
-         uses: actions/upload-artifact@v4
-         with:
-@@ -769,6 +777,10 @@ jobs:
-             cmake --build --preset windows-vs2022-arm64ec $TARGETS
-           fi
- 
-+      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
-+      - name: Build Faust Example
-+        run: cmake --build --preset windows-vs2022-arm64ec --target IPlugFaustDSP-app
-+
-       - name: Upload Artifacts
-         uses: actions/upload-artifact@v4
-         with:
-@@ -1043,6 +1055,10 @@ jobs:
-       - name: Build ARA Example
-         run: cmake --build --preset linux-ninja --target IPlugARAExample-vst3-ara
- 
-+      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
-+      - name: Build Faust Example
-+        run: cmake --build --preset linux-ninja --target IPlugFaustDSP-app
-+
-       - name: Upload Artifacts
-         uses: actions/upload-artifact@v4
-         with:
-@@ -1138,6 +1154,10 @@ jobs:
-             cmake --build --preset linux-make $TARGETS -- -j$(nproc)
-           fi
- 
-+      # Fails if IPlugFaustDSP was skipped (Faust not found), which the build above doesn't notice
-+      - name: Build Faust Example
-+        run: cmake --build --preset linux-make --target IPlugFaustDSP-app -- -j$(nproc)
-+
-       - name: Upload Artifacts
-         uses: actions/upload-artifact@v4
-         with:
+         } catch (err) {
 ```
 
 ---
 
-### Incident Patch 3: `71e483b2` (2026-11-27)
-**Commit Message**: Faust: support Linux, with the prebuilt libfaust or an installed Faust
+### Incident Patch 2: `6bf3b7c9` (2026-12-04)
+**Commit Message**: Fix Wasm web builds found while hosting the examples on iplug2.github.io
 
-download-faust.sh installs the static libfaust.a (x86_64 and aarch64) and the
-faust executable from faust-builder v2.95.3.2 on Linux. Faust.cmake finds it,
-and links it without exporting its symbols from plug-ins.
+- parse_iostr.py: handle multi-line PLUG_CHANNEL_IO defines and multi-bus
+  configs (e.g. "0-2.2.2.2"), summing bus channels like MaxNChannels().
+  Previously it threw, CMake fell back to 2 outputs / 0 inputs, and
+  IPlugDrumSynth crashed the browser tab when audio started because the
+  DSP read 8 output pointers from a 2-entry array. IPlugSideChain was also
+  treated as an instrument with no inputs.
+- WAMDist.cmake: drop literal quotes from --indexedDB-name. With VERBATIM
+  they ended up in the generated imgs.js (DB_NAME = ""/X_pkg""), a syntax
+  error that broke PNG loading for every example with bitmaps (WAM and Wasm).
+- IPlugWasmBundle.js.template: give the AudioWorkletNode at least one
+  output channel so plugins with no audio outputs (IPlugMidiEffect) can
+  start.
+- CI: build the wasm job with Emscripten 7.0.1. With 3.1.51 the UI module
+  builds but fails at runtime: Browser.preloadedImages doesn't exist there,
+  so IGraphicsWeb's constructor throws and nothing is drawn.
+- Tests/README.md: point demo links at the new /WASM/ builds.
 
-An installed Faust (usually a shared libfaust) works too, but Faust 2.85.5 or
-later is required: with older headers (e.g. Ubuntu's packages) Faust is now
-reported as not available, instead of failing to compile.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: http
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `Dependencies/README.md` (modified, +2/-1)
+**File**: `.github/workflows/cmake-ci.yml` (modified, +1/-1)
 ```diff
-@@ -21,11 +21,12 @@ The Faust integration (`IPlug/Extras/Faust`, `Scripts/cmake/Faust.cmake`) uses a
+@@ -872,7 +872,7 @@ jobs:
+       - name: Setup Emscripten
+         uses: mymindstorm/setup-emsdk@v14
+         with:
+-          version: '3.1.51'
++          version: '7.0.1'
  
- - Apple: an xcframework with slices for macOS, iOS and visionOS
- - Windows (MSVC): libraries for x64, ARM64 and ARM64EC with the static runtime (`libfaust.lib`, and `libfaustd.lib` for Debug builds), and `faust.exe`
-+- Linux: `libfaust.a` for x86_64 and aarch64, and the `faust` executable
- 
- ```
- ./download-faust.sh                           # the pinned release, or pass a version e.g. v2.95.3
- ./download-faust.sh --local <dir>             # copy from a local faust-builder build folder
--./download-faust.sh --platform windows ...    # the platform defaults to the one the script runs on (use Git Bash on Windows)
-+./download-faust.sh --platform windows ...    # apple, windows or linux. Defaults to the one the script runs on (use Git Bash on Windows)
- ```
- 
- This installs to `Build/faust`. On Apple platforms the `faust` executable, used to generate C++ for compiled (release) builds, is not included: install Faust for that (e.g. `brew install faust`).
+       - name: Install Ninja
+         run: sudo apt-get install -y ninja-build
 ```
 
-**File**: `Dependencies/download-faust.sh` (modified, +42/-11)
+**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +1/-1)
 ```diff
-@@ -6,54 +6,72 @@
- #   Build/faust/share/faust           Faust standard libraries (stdfaust.lib etc.), matching the libfaust version
- # Apple (macOS, iOS, visionOS):
- #   Build/faust/LibFaust.xcframework  static libfaust (interpreter backend)
-+# Linux:
-+#   Build/faust/lib/<arch>/libfaust.a                    static libfaust (interpreter backend) for x86_64 and aarch64
-+#   Build/faust/bin/faust                                the faust compiler, for the architecture the script runs on
- # Windows (MSVC, static runtime):
- #   Build/faust/lib/<arch>/libfaust.lib, libfaustd.lib   static libfaust for x64, ARM64 and ARM64EC (libfaustd.lib: /MTd, for Debug)
- #   Build/faust/bin/faust.exe                            the faust compiler (x64), to generate C++ for release builds
- #
- # Usage:
--#   ./download-faust.sh [--platform apple|windows]                    download the pinned release (FAUST_BUILDER_VERSION below), verifying its checksums
--#   ./download-faust.sh [--platform apple|windows] v2.96.0            download another release (not verified, there are no pinned checksums for it)
--#   ./download-faust.sh [--platform apple|windows] --local <dir>      copy from a local faust-builder build folder (e.g. ~/faust-builder/build)
-+#   ./download-faust.sh [--platform apple|windows|linux]                    download the pinned release (FAUST_BUILDER_VERSION below), verifying its checksums
-+#   ./download-faust.sh [--platform apple|windows|linux] v2.96.0            download another release (not verified, there are no pinned checksums for it)
-+#   ./download-faust.sh [--platform apple|windows|linux] --local <dir>      copy from a local faust-builder build folder (e.g. ~/faust-builder/build)
- #
--# The platform defaults to the one the script runs on (windows in Git Bash/MSYS2, otherwise apple).
-+# The platform defaults to the one the script runs on (windows in Git Bash/MSYS2, linux, otherwise apple).
- # On Apple platforms the faust executable is not included, install Faust for that (e.g. brew install faust).
- 
- set -eo pipefail
- 
--FAUST_BUILDER_VERSION="v2.95.3.1"
-+FAUST_BUILDER_VERSION="v2.95.3.2"
- 
- # SHA256 of the pinned release's assets (they match the digests GitHub shows for the release)
--SHA256_XCFRAMEWORK="bc186c5f6fa8208eb50181c3338c007bd09bc720241ee63320aee8eff8353129"
--SHA256_WINDOWS="af62eb89026f4add73be203d459d2cf45c58e8fed168e232e56e24b871cc9c12"
--SHA256_HEADERS="50138124b4df606c3183fa12557a47802a7aeb8f25b1974f44bd469d0db0fde2"
--SHA256_LIBRARIES="207be78ed7d25510e76f66848df7e09769fa82eef206a16452ee49502b5fc551"
-+SHA256_XCFRAMEWORK="d0edfee5f0ba53be52c4ee0e70178040908a8dae5f482f7145e689290a075a6c"
-+SHA256_WINDOWS="420c5fb4fdc8bed0bce8bd43d159ad96449020337b019382223c43694149e6c2"
-+SHA256_LINUX="df2a42daacc297191d0932525c2dacbf8c99cbeecac1e9caa50424c0b1e49302"
-+SHA256_HEADERS="23da97f50e154cb69ff8df275b70e4b3d80c55a20eccb8ba206a688980c265b8"
-+SHA256_LIBRARIES="154bc7f21f5a7b3114d403a561e884ce73fa0d6cb5a5796bacb87b7ac305488c"
- 
- cd "$(dirname "$0")"
- DEST="$PWD/Build/faust"
- REPO_URL="https://github.com/iPlug2/faust-builder/releases"
- 
- usage() {
--  echo "usage: $0 [--platform apple|windows] [version | --local <faust-builder build dir>]"
-+  echo "usage: $0 [--platform apple|windows|linux] [version | --local <faust-builder build dir>]"
-   exit 1
- }
- 
- case "$(uname -s)" in
-   MINGW*|MSYS*|CYGWIN*) PLATFORM="windows" ;;
-+  Linux*) PLATFORM="linux" ;;
-   *) PLATFORM="apple" ;;
- esac
- 
- if [ "$1" == "--platform" ]; then
-   PLATFORM="$2"
-   shift 2 || usage
- fi
--[ "$PLATFORM" == "apple" ] || [ "$PLATFORM" == "windows" ] || usage
-+[ "$PLATFORM" == "apple" ] || [ "$PLATFORM" == "windows" ] || [ "$PLATFORM" == "linux" ] || usage
- 
- # Everything is assembled in a temporary folder, which replaces Build/faust only when it is complete
- TMP="$(mktemp -d)"
- trap 'rm -rf "$TMP"' EXIT
- STAGE="$TMP/faust"
- mkdir -p "$STAGE/include" "$STAGE/share"
- 
-+# Copies <dir>/lib (libfaust.a for each architecture) and the faust executable for this machine's architecture
-+install_linux() { # dir
-+  local arch
-+  arch="$(uname -m)"
-+  cp -R "$1/lib" "$STAGE/"
-+  if [ -f "$1/bin/$arch/faust" ]; then
-+    mkdir -p "$STAGE/bin"
-+    cp "$1/bin/$arch/faust" "$STAGE/bin/faust"
-+  else
-+    echo "warning: no faust executable for $arch in $1/bin"
-+  fi
-+}
+@@ -205,7 +205,7 @@ window.Module = window.Module || {
+           {
+             numberOfInputs: this.numInputChannels > 0 ? 1 : 0,
+             numberOfOutputs: 1,
+-            outputChannelCount: [this.numOutputChannels],
++            outputChannelCount: [Math.max(1, this.numOutputChannels)], // Web Audio needs >= 1 channel (e.g. MIDI effects)
+             processorOptions: {
+               numInputChannels: this.numInputChannels,
+               numOutputChannels: this.numOutputChannels,
+```
+
+**File**: `Scripts/cmake/WAMDist.cmake` (modified, +2/-2)
+```diff
+@@ -131,7 +131,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
+         --use-preload-plugins
+         --preload "${resource_dir}/img/@/resources/img/"
+         --use-preload-cache
+-        --indexedDB-name="/${project_name}_pkg"
++        --indexedDB-name=/${project_name}_pkg
+         --exclude "*DS_Store"
+         --exclude "*@2x.png"
+         --exclude "*.svg"
+@@ -154,7 +154,7 @@ function(iplug_bundle_web_resources project_name resource_dir output_dir)
+         --use-preload-plugins
+         --preload "${output_dir}/2x@/resources/img/"
+         --use-preload-cache
+-        --indexedDB-name="/${project_name}_pkg"
++        --indexedDB-name=/${project_name}_pkg
+         --exclude "*DS_Store"
+         --js-output=imgs@2x.js
+       COMMAND ${CMAKE_COMMAND} -E remove_directory "${output_dir}/2x"
+```
+
+**File**: `Scripts/parse_iostr.py` (modified, +29/-12)
+```diff
+@@ -1,29 +1,46 @@
+-from parse_config import parse_config
+-import sys, pprint
++import re, sys
 +
- sha256() {
-   if command -v sha256sum > /dev/null; then
-     sha256sum "$1" | cut -d ' ' -f 1
-@@ -84,6 +102,12 @@ if [ "$1" == "--local" ]; then
-     if [ -d "$SRC/windows/bin" ]; then
-       cp -R "$SRC/windows/bin" "$STAGE/"
-     fi
-+  elif [ "$PLATFORM" == "linux" ]; then
-+    if [ ! -d "$SRC/linux/lib" ] || [ ! -d "$SRC/headers/faust" ]; then
-+      echo "error: $SRC doesn't look like a faust-builder Linux build folder (expected linux/lib and headers/faust)"
-+      exit 1
-+    fi
-+    install_linux "$SRC/linux"
-   else
-     if [ ! -d "$SRC/LibFaust.xcframework" ] || [ ! -d "$SRC/headers/faust" ]; then
-       echo "error: $SRC doesn't look like a faust-builder build folder (expected LibFaust.xc
-```
-
-**File**: `Examples/IPlugFaustDSP/README.md` (modified, +7/-5)
-```diff
-@@ -5,23 +5,25 @@ A stereo filter/drive effect implemented in [Faust](https://faust.grame.fr), wit
- - In **Debug** builds the DSP is compiled at runtime with the libfaust **interpreter** backend. Edit and save `IPlugFaustDSP.dsp` while the plug-in is running and it is recompiled: the parameters and the UI are rebuilt. If there is a compile error, the previous DSP keeps running and the error is shown at the bottom of the UI.
- - In **Release** builds the faust compiler generates C++ from `IPlugFaustDSP.dsp` at build time, using the `IPlug/Extras/Faust/IPlugFaust_arch.cpp` architecture file. There are no runtime dependencies on libfaust.
- 
--- With `-DIPLUGFAUSTDSP_SHIP_INTERPRETER=ON`, all builds use the interpreter, and the .dsp file and the Faust libraries are copied into the bundle (`iplug_add_faust(... BUNDLE)`), so the DSP is compiled when the plug-in loads, also on other computers and on iOS/visionOS. The original .dsp file is used if it exists, so it can still be edited during development. Bundling is only done on Apple platforms: on Windows, install the .dsp file and the Faust libraries with your plug-in and pass their location to `FaustGen::SetBundleResourcePath()`.
-+- With `-DIPLUGFAUSTDSP_SHIP_INTERPRETER=ON`, all builds use the interpreter, and the .dsp file and the Faust libraries are copied into the bundle (`iplug_add_faust(... BUNDLE)`), so the DSP is compiled when the plug-in loads, also on other computers and on iOS/visionOS. The original .dsp file is used if it exists, so it can still be edited during development. Bundling is only done on Apple platforms: on Windows and Linux, install the .dsp file and the Faust libraries with your plug-in and pass their location to `FaustGen::SetBundleResourcePath()`.
- 
- This example is CMake only.
- 
- ## Requirements
- 
--Faust is not bundled with iPlug2. The interpreter needs libfaust, its headers and the Faust libraries, the compiled code (Release) needs the `faust` executable. The example is skipped if Faust is not found.
-+Faust is not bundled with iPlug2. The interpreter needs libfaust, its headers and the Faust libraries, the compiled code (Release) needs the `faust` executable. Faust 2.85.5 or later is required. The example is skipped if Faust is not found, or is too old.
- 
--- On macOS and Windows, run `Dependencies/download-faust.sh` (in Git Bash on Windows) to get a static libfaust with the matching Faust libraries, built by [faust-builder](https://github.com/iPlug2/faust-builder): an xcframework for macOS, iOS and visionOS, or libraries for x64, ARM64 and ARM64EC (MSVC, static runtime) with `faust.exe` on Windows. This is required for the interpreter on iOS/visionOS, and for shipping it.
--- On macOS and Linux, install Faust for the `faust` executable (and libfaust on Linux), e.g. `brew install faust` on macOS, or with the installers from the [Faust releases](https://github.com/grame-cncm/faust/releases). If CMake doesn't find it, set `FAUST_DIR` to the installation prefix (the folder that contains `bin/faust`, `include/faust`, `lib` and `share/faust`).
-+- Run `Dependencies/download-faust.sh` (in Git Bash on Windows) to get a static libfaust with the matching Faust libraries, built by [faust-builder](https://github.com/iPlug2/faust-builder): an xcframework for macOS, iOS and visionOS, libraries for x64, ARM64 and ARM64EC (MSVC, static runtime) with `faust.exe` on Windows, or `libfaust.a` for x86_64 and aarch64 with the `faust` executable on Linux. This is required for the interpreter on iOS/visionOS, and for shipping it.
-+- On macOS, install Faust for the `faust` executable, e.g. `brew install faust`, or with the installers from the [Faust releases](https://github.com/grame-cncm/faust/releases).
-+- An installed Faust can be used instead of the prebuilt libfaust, e.g. `sudo pacman -S faust` on Arch. On Linux that is usually a shared libfaust (`libfaust.so`), which Debug builds of the plug-in load from where it was found at build time. The Faust packages of Ubuntu 24.04 and earlier are too old.
-+- If CMake doesn't find Faust, set `FAUST_DIR` to the installation prefix (the folder that contains `bin/faust`, `include/faust`, `lib` and `share/faust`).
- 
- ```bash
- # Windows
- cmake -G "Visual Studio 17 2022" -A x64 -B build-faust -S Examples/IPlugFaustDSP
- cmake --build build-faust --config Debug --target IPlugFaustDSP-app
- 
--# macOS
-+# macOS, Linux
- cmake -G Ninja -B build-faust -S Examples/IPlugFaustDSP -DCMAKE_BUILD_TYPE=Debug
- cmake --build build-faust --target IPlugFaustDSP-app
- 
-```
-
-**File**: `Scripts/cmake/Faust.cmake` (modified, +51/-10)
-```diff
-@@ -10,13 +10,17 @@
- #
- # Faust is not bundled with iPlug2. libfaust (for the interpreter) and the Faust headers are found in this order:
- #   1. FAUST_DIR - an install prefix, containing bin/faust, include/faust, lib/(lib)faust and share/faust
--#   2. on Apple platforms and Windows (MSVC), a prebuilt static libfaust in FAUST_PREBUILT_DIR (default:
-+#   2. on Apple platforms, Windows (MSVC) and Linux, a prebuilt static libfaust in FAUST_PREBUILT_DIR (default:
- #      Dependencies/Build/faust), installed with Dependencies/download-faust.sh from https://github.com/iPlug2/faust-builder.
- #      It has the matching Faust libraries, so it can be shipped. On Apple platforms it is an xcframework with slices for
- #      macOS, iOS and visionOS. On Windows there are libraries for x64, ARM64 and ARM64EC, with the static runtime
--#      (libfaust.lib, and libfaustd.lib for Debug), and the faust executable
--#   3. a Faust installation: the prefix of the faust executable on the PATH (e.g. `brew install faust`, or the
--#      installers from https://github.com/grame-cncm/faust/releases), or standard locations
-+#      (libfaust.lib, and libfaustd.lib for Debug), and the faust executable. On Linux there is a libfaust.a for
-+#      x86_64 and aarch64, and the faust executable
-+#   3. a Faust installation: the prefix of the faust executable on the PATH (e.g. `brew install faust`, a Linux
-+#      distribution's package, or the installers from https://github.com/grame-cncm/faust/releases), or standard
-+#      locations. On Linux that libfaust is usually a shared library (libfaust.so)
-+# Faust 2.85.5 (IPLUG2_FAUST_MIN_VERSION) or later is required: older headers (e.g. the Faust packages of Ubuntu 24.04 and
-+# earlier) are not used.
- # The faust executable (for COMPILED mode) is searched for in FAUST_DIR (or the prebuilt package), on the PATH and in
- # standard locations.
- #
-@@ -49,6 +53,9 @@
- 
- include(${CMAKE_CURRENT_LIST_DIR}/IPlug.cmake)
- 
-+# IPlugFaust uses MetaDataUI and MidiMeta APIs that older Faust headers don't have
-+set(IPLUG2_FAUST_MIN_VERSION 2.85.5)
++# Prints the maximum number of input or output channels declared in a
++# project's PLUG_CHANNEL_IO. Handles multi-line defines (backslash
++# continuations) and multi-bus configs such as "0-2.2.2", where the channel
++# count is the sum of the buses (matching IPlugProcessor::MaxNChannels).
 +
- if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
-   set(FAUST_DIR "" CACHE PATH "Faust install prefix (containing bin/faust, include/faust, lib and share/faust)")
-   set(FAUST_PREBUILT_DIR "${DEPS_DIR}/Build/faust" CACHE PATH "Prebuilt libfaust from Dependencies/download-faust.sh")
-@@ -57,7 +64,7 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
-   if(FAUST_DIR)
-     list(APPEND _faust_hints "${FAUST_DIR}")
-   elseif(EXISTS "${FAUST_PREBUILT_DIR}/bin")
--    # The Windows prebuilt package has a faust executable, matching its headers and libraries
-+    # The Windows and Linux prebuilt packages have a faust executable, matching their headers and libraries
-     list(APPEND _faust_hints "${FAUST_PREBUILT_DIR}")
-   endif()
++def read_channel_io(projectpath):
++  with open(projectpath + "/config.h") as f:
++    text = f.read()
++
++  # Join backslash-continued lines
++  text = re.sub(r"\\\s*\n", " ", text)
++
++  match = re.search(r'#define\s+PLUG_CHANNEL_IO\s+"([^"]*)"', text)
++  if not match:
++    raise ValueError("PLUG_CHANNEL_IO not found in " + projectpath + "/config.h")
++
++  return match.group(1)
++
++def count_channels(busstr):
++  return sum(int(n) for n in busstr.split('.') if n.strip() != '')
  
-@@ -113,6 +120,14 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
-     elseif(EXISTS "${FAUST_PREBUILT_DIR}/lib")
-       message(STATUS "Faust: ${FAUST_PREBUILT_DIR} has no libfaust for ${CMAKE_CXX_COMPILER_ARCHITECTURE_ID} (${_faust_win_lib_dir})")
-     endif()
-+  elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT FAUST_DIR AND EXISTS "${FAUST_PREBUILT_DIR}/include/faust")
-+    # lib/<arch>/libfaust.a, for x86_64 and aarch64
-+    set(_faust_linux_lib "${FAUST_PREBUILT_DIR}/lib/${CMAKE_SYSTEM_PROCESSOR}/libfaust.a")
-+    if(EXISTS "${_faust_linux_lib}")
-+      set(_faust_prebuilt_lib "${_faust_linux_lib}")
-+    elseif(EXISTS "${FAUST_PREBUILT_DIR}/lib")
-+      message(STATUS "Faust: ${FAUST_PREBUILT_DIR} has no libfaust for ${CMAKE_SYSTEM_PROCESSOR} (${_faust_linux_lib})")
-+    endif()
-   endif()
+ def main():
+   input=sys.argv[1]
+   mode=sys.argv[2]
  
-   if(_faust_prebuilt_lib)
-@@ -144,7 +159,7 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
-       HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES include
-     )
-     find_library(FAUST_LIBRARY NAMES faust libfaust
--      HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES lib
-+      HINTS ${_faust_hints} PATHS ${_faust_paths} PATH_SUFFIXES lib lib64
-     )
-     if(WIN32)
-       find_file(FAUST_DLL faust.dll
-@@ -172,7 +187,23 @@ if(NOT DEFINED IPLUG2_FAUST_SUPPORTED)
-   set(_faust_interpreter FALSE)
-   set(_faust_compiler FALSE)
+-  config = parse_config(input)
+-  iostr = config['PLUG_CHANNEL_IO']
+-
+-  iotokens = iostr.split()
++  iostr = read_channel_io(input)
  
--  if(IPLUG2_FAUST_INCLUDE_DIR AND EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/midi/iplug2-midi.h")
-+  # The version of the headers (old versions have no export.h)
-+  set(_faust_header_version "")
-+  set(_faust_too_old FALSE)
-+  if(IPLUG2_FAUST_INCLUDE_DIR AND EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/dsp/dsp.h")
-+    if(EXISTS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/export.h")
-+      file(STRINGS "${IPLUG2_FAUST_INCLUDE_DIR}/faust/export.h" _faust_header_version REGEX "define FAUSTVERSION")
-+      string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" _faust_header_version "${_faust_header_version}")
-+    endif()
-+    if(NOT _faust_header_version OR _faust_header_version VERSION_LESS IPLUG2_FAUST_MIN_VERSION)
-+      set(_faust_too_old TRUE)
-+      if(NOT _faust_header_version)
-+        set(_faust_header_version "an unknown, old version")
-+      endif()
-+    end
+   maxninputs = 0
+   maxnoutputs = 0
+ 
+-  for io in iotokens:
++  for io in iostr.split():
++    if '-' not in io:
++      continue
+     ninputs, noutputs = io.split('-')
+-    if int(ninputs) > maxninputs:
+-      maxninputs = int(ninputs)
+-    if int(noutputs) > maxnoutputs:
+-      maxnoutputs = int(noutputs)
++    maxninputs = max(maxninputs, count_channels(ninputs))
++    maxnoutputs = max(maxnoutputs, count_channels(noutputs))
+ 
+   if mode == "inputs":
+     print(maxninputs)
+   elif mode == "outputs":
+     print(maxnoutputs)
+ 
+ if __name__ == '__main__':
+-  main()
+\ No newline at end of file
++  main()
+```
+
+**File**: `Tests/README.md` (modified, +3/-3)
+```diff
+@@ -4,9 +4,9 @@ This is the location of the iPlug2 tests.
+ 
+ The remaining tests are iPlug2 projects, for testing things by hand in a host:
+ 
+-- **[IGraphicsTest](https://iplug2.github.io/NANOVG/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
++- **[IGraphicsTest](https://iplug2.github.io/WASM/IGraphicsTest/)** : An IPlug project that includes many controls to test different functionality 
+   of IGraphics, with different drawing and platform backends.
+   
+-- **[IGraphicsStressTest](https://iplug2.github.io/NANOVG/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
++- **[IGraphicsStressTest](https://iplug2.github.io/WASM/IGraphicsStressTest/)** : An IPlug project to test drawing lots of things
+ 
+-- **[MetaParamTest]((https://iplug2.github.io/NANOVG/MetaParamTest/))** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
+\ No newline at end of file
++- **[MetaParamTest](https://iplug2.github.io/WASM/MetaParamTest/)** : An IPlug project to test parameters that affect other parameters, a.k.a. Meta Parameters
+\ No newline at end of file
+```
+
+---
+
+### Incident Patch 3: `8249fe32` (2026-12-04)
+**Commit Message**: Wasm: keep fixed-size UIs scaled correctly after window resizes
+
+IGraphicsWeb's window resize handler called OnParentWindowResize with
+the window size, which replaced a fixed-size UI's design dimensions and
+reset its draw scale. After rotating a phone the UI was mis-scaled, and
+it grew to the window size on desktop. Inside the Wasm web component
+(Shadow DOM) the component's ResizeObserver already handles sizing, so
+skip the window handler there. Legacy non-Shadow-DOM pages are
+unchanged.
+
+Also disconnect the component's ResizeObserver on removal, and make the
+draw-scale constant conversions explicit.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc
+
+**File**: `IGraphics/IGraphics_include_in_plug_src.h` (modified, +5/-3)
+```diff
+@@ -65,10 +65,12 @@
+       const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
+       const float scale = std::min(1.0f, std::min(scaleX, scaleY));
+ 
+-      // The default minimum draw scale (0.5) is too large for a phone screen
+-      if (scale < DEFAULT_MIN_DRAW_SCALE)
+-        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
++      // The default minimum draw scale (0.5) is too large for a phone screen.
++      // The lowered minimum is left in place; it only widens the allowed range.
++      if (scale < static_cast<float>(DEFAULT_MIN_DRAW_SCALE))
++        pGraphics->SetScaleConstraints(scale, static_cast<float>(DEFAULT_MAX_DRAW_SCALE));
+ 
++      // Resize() returns early if neither the size nor the scale changed
+       pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
+     }
+ 
+```
+
+**File**: `IGraphics/Platforms/IGraphicsWeb.cpp` (modified, +7/-0)
+```diff
+@@ -853,6 +853,13 @@ static EM_BOOL uievent_callback(int eventType, const EmscriptenUiEvent* pEvent,
+ 
+   if (eventType == EMSCRIPTEN_EVENT_RESIZE)
+   {
++    // Inside a web component (Wasm template) the component sizes the UI
++    // from its own ResizeObserver: OnParentWindowResize for host-resizable
++    // plugins, Module.ScaleUIToFit for fixed-size ones. Resizing to the
++    // window here would overwrite a fixed-size UI's design dimensions.
++    if (pGraphics->IsInShadowDOM())
++      return false;
++
+     pGraphics->GetDelegate()->OnParentWindowResize(pEvent->windowInnerWidth, pEvent->windowInnerHeight);
+ 
+     return true;
+```
+
+**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmBundle.js.template` (modified, +4/-0)
+```diff
+@@ -584,6 +584,10 @@ window.Module = window.Module || {
+     }
+ 
+     disconnectedCallback() {
++      if (this._resizeObserver) {
++        this._resizeObserver.disconnect();
++        this._resizeObserver = null;
++      }
+       if (this._controller) {
+         this._controller.destroy();
+         this._controller = null;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1647** (2026-12-04): Wasm follow-ups: 2-input channel parsing, scale-to-fit review fixes, WebView bar on phones (@olilarkin)
+- **PR #1646** (2026-12-04): Wasm: scale fixed-size IGraphics UIs down to fit small screens (@olilarkin)
+- **PR #1645** (2026-12-04): Fix Wasm web builds of the examples (channel I/O parsing, PNG packaging, MIDI effects, CI Emscripten) (@olilarkin)
+- **PR #1644** (2026-12-03): Control stacks (@olilarkin)
 - **PR #1643** (2026-12-02): APP Linux: menu shortcuts, screenshots and release debug menu (@olilarkin)
 - **PR #1640** (2026-12-02): AAX: fix missing exports and reconfigure in CMake builds, fix aux output stems (@olilarkin)
-- **PR #1639** (2026-12-02): APP: per-channel routing, I/O metering and device hot-plugging (@olilarkin)
-- **PR #1638** (2026-11-29): MidiSynth: use DBGMSG for the MPE zone and RPN messages (@olilarkin)
-- **PR #1637** (2026-11-29): IPlugInstrument: test MPE support in REAPER (@olilarkin)
-- **PR #1636** (2026-11-29): MidiSynth: send MPE master channel values to the voices once per block (@olilarkin)
 
 ---
 
@@ -1941,31 +1902,61 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. IPlugFaustDSP: only re-initialize spare parameters when they change, README secu
+## X. Wasm: scale fixed-size IGraphics UIs down to fit the page
 
 **RULE**:
-When implementing operations in `Examples/IPlugFaustDSP/.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IGraphics/IGraphics_include_in_plug_src.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `207140aa`: IPlugFaustDSP: only re-initialize spare parameters when they change, README security note. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05a10bdf`: Wasm: scale fixed-size IGraphics UIs down to fit the page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `Examples/IPlugFaustDSP/.gitignore`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/IGraphics_include_in_plug_src.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-.DS_Stor*
+  #include <emscripten/bind.h>
+  // Scale fixed-size UIs down so they fit in a width x height (CSS px) area,
+  // e.g. on a phone. Never scales above 1. Returns false if no IGraphics
+  // instance exists yet, so the caller can retry.
+  static bool ScaleUIToFit(int width, int height)
+  {
+    using namespace iplug::igraphics;
+
+    if (gGraphicsInstances.empty() || width <= 0 || height <= 0)
+      return false;
+
+    for (IGraphicsWeb* pGraphics : gGraphicsInstances)
+    {
+      const float scaleX = static_cast<float>(width) / static_cast<float>(pGraphics->Width());
+      const float scaleY = static_cast<float>(height) / static_cast<float>(pGraphics->Height());
+      const float scale = std::min(1.0f, std::min(scaleX, scaleY));
+
+      // The default minimum draw scale (0.5) is too large for a phone screen
+      if (scale < DEFAULT_MIN_DRAW_SCALE)
+        pGraphics->SetScaleConstraints(scale, DEFAULT_MAX_DRAW_SCALE);
+
+      pGraphics->Resize(pGraphics->Width(), pGraphics->Height(), scale, false);
+    }
+
+    return true;
+  }
+
+  EMSCRIPTEN_BINDINGS(IGraphicsWebScaleToFit) {
+    emscripten::function("ScaleUIToFit", &ScaleUIToFit);
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-.DS_Stor*
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `207140aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05a10bdf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

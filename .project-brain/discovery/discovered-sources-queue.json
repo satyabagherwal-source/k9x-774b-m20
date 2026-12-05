@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T20:22:30.440Z",
+  "updated_at": "2026-12-05T20:32:40.110Z",
   "stats": {
-    "total_discovered": 14611,
-    "approved_pending_harvest": 13886,
+    "total_discovered": 14618,
+    "approved_pending_harvest": 13893,
     "harvested_count": 0,
     "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13889,
+      "COMMUNITY_AND_EXPERT": 13896,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -316397,6 +316397,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
         "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-59C3FB412F3B": {
+      "id": "SRC-59C3FB412F3B",
+      "url": "https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc",
+      "title": "https://claude.ai/code/session_012EnMejH18XF9VBV9wBypjc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-A864AD0B13A3": {
+      "id": "SRC-A864AD0B13A3",
+      "url": "https://iplug2.github.io/NANOVG/IGraphicsTest",
+      "title": "https://iplug2.github.io/NANOVG/IGraphicsTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-6681EDA24B5F": {
+      "id": "SRC-6681EDA24B5F",
+      "url": "https://iplug2.github.io/WASM/IGraphicsTest",
+      "title": "https://iplug2.github.io/WASM/IGraphicsTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-64576D7DAF47": {
+      "id": "SRC-64576D7DAF47",
+      "url": "https://iplug2.github.io/NANOVG/IGraphicsStressTest",
+      "title": "https://iplug2.github.io/NANOVG/IGraphicsStressTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-C676E8273EC7": {
+      "id": "SRC-C676E8273EC7",
+      "url": "https://iplug2.github.io/WASM/IGraphicsStressTest",
+      "title": "https://iplug2.github.io/WASM/IGraphicsStressTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.873Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-62B92A1464DA": {
+      "id": "SRC-62B92A1464DA",
+      "url": "https://iplug2.github.io/NANOVG/MetaParamTest",
+      "title": "https://iplug2.github.io/NANOVG/MetaParamTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:39.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
+      }
+    },
+    "SRC-0F08B62ED310": {
+      "id": "SRC-0F08B62ED310",
+      "url": "https://iplug2.github.io/WASM/MetaParamTest",
+      "title": "https://iplug2.github.io/WASM/MetaParamTest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T20:32:40.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iplug2-iplug2-learnings.md",
+        "fileName": "iplug2-iplug2-learnings.md"
       }
     }
   }

@@ -16512,3 +16512,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-05T20:22:13.550Z |
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `d55e9472` | Multi-dimensional audit evidence | 2026-12-05T20:22:18.588Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `a9a472f9` | Multi-dimensional audit evidence | 2026-12-05T20:22:25.964Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T20:32:26.539Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `be63b87a` | Multi-dimensional audit evidence | 2026-12-05T20:32:34.730Z |

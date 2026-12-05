@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:22:25.976Z",
+  "last_updated": "2026-12-05T20:32:34.739Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1280,14 +1280,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
-      "content_hash": "2c4baba9c8051f3a53122924f59b6cc795711b530e2529ddfb3c66696595b03c",
-      "verified_at": "2026-12-01T23:03:09.112Z",
+      "content_hash": "69a092e28889dbdcd4d1f3036c3c98e7c8bece9ca2ee6cfb12502bda35f4d5ae",
+      "verified_at": "2026-12-05T20:32:26.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:03:09.112Z"
+      "last_updated": "2026-12-05T20:32:26.547Z"
     },
     "mistralai/Mixtral-8x7B-Instruct-v0.1": {
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -14571,14 +14571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iplug2-iplug2",
-      "content_hash": "8c811aee7297a0ebbe9d378f78952008fc49756d601e110e8aaab620b086e736",
-      "verified_at": "2026-12-03T06:04:16.877Z",
+      "content_hash": "8cde13c6d7fe8a51da11084478d067b187cf3db9b724153e3fc90dd9e2d0deac",
+      "verified_at": "2026-12-05T20:32:34.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:04:16.877Z"
+      "last_updated": "2026-12-05T20:32:34.739Z"
     },
     "digitalbazaar/jsonld.js": {
       "repository": "digitalbazaar/jsonld.js",

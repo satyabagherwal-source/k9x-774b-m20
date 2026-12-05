@@ -16479,3 +16479,5 @@
 | `CYCLE-20261205-ZHUW` | `2026-12-05T20:22:13.544Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`43374e35...`) |
 | `CYCLE-20261205-ZLQU` | `2026-12-05T20:22:18.582Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12475` | Yes (`6f7cf672...`) |
 | `CYCLE-20261205-ZRFQ` | `2026-12-05T20:22:25.958Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12476` | Yes (`4f529d9d...`) |
+| `CYCLE-20261205-CMUD` | `2026-12-05T20:32:26.533Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`69a092e2...`) |
+| `CYCLE-20261205-CT5W` | `2026-12-05T20:32:34.724Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12477` | Yes (`8cde13c6...`) |

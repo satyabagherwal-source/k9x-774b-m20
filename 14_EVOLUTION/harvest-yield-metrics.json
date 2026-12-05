@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:22:25.971Z",
-  "total_cycles_completed": 15596,
-  "total_learnings_persisted": 15596,
-  "total_rules_promoted": 13514,
+  "last_updated": "2026-12-05T20:32:34.736Z",
+  "total_cycles_completed": 15598,
+  "total_learnings_persisted": 15598,
+  "total_rules_promoted": 13515,
   "history": [
-    {
-      "timestamp": "2026-12-05T03:25:02.002Z",
-      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T03:25:08.850Z",
-      "repository": "modelcontextprotocol/kotlin-sdk",
-      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:34:50.425Z",
       "repository": "ai-sage/GigaAM-v4",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T20:22:25.971Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:32:26.545Z",
+      "repository": "meta-llama/Llama-2-7b",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:32:34.736Z",
+      "repository": "iPlug2/iPlug2",
+      "learningId": "learn-github-iplug2-iplug2",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

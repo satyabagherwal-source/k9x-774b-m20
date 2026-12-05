@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:22:33.313Z",
+  "last_updated": "2026-12-05T20:32:41.790Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-KS0V",
+      "id": "CD-CYM6",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KS0V-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CYM6-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111195,6 +111195,37 @@
       "source_repo": "siderolabs-talos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4B55F1-finalize-cpu-partitioning.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-CTEP",
+      "directive_title": "scale fixed-size IGraphics UIs down to fit the page",
+      "source_repo": "iPlug2/iPlug2",
+      "source_commit": "be63b87a",
+      "staged_file": "11_INBOX/candidate-directives/CD-CTEP-scale-fixed-size-igraphics-uis-down-to-fit-the-page.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CXKP",
+      "directive_title": "Wasm: scale fixed-size IGraphics UIs down to fit the page",
+      "source_repo": "iplug2-iplug2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CXKP-wasm-scale-fixed-size-igraphics-uis-down-to-fit-the-page.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4BC3DD",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4BC3DD-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]
