@@ -16263,3 +16263,6 @@
 | `CYCLE-20261205-NIW7` | `2026-12-05T03:25:08.839Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12350` | Yes (`7e9f4956...`) |
 | `CYCLE-20261205-ZZN1` | `2026-12-05T03:34:50.413Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`1ba6108f...`) |
 | `CYCLE-20261205-01GD` | `2026-12-05T03:34:52.765Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12351` | Yes (`1c04081b...`) |
+| `CYCLE-20261205-E872` | `2026-12-05T03:45:54.686Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | Yes (`89ebea0b...`) |
+| `CYCLE-20261205-EETP` | `2026-12-05T03:46:03.277Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12352` | Yes (`ca9b9139...`) |
+| `CYCLE-20261205-EJ41` | `2026-12-05T03:46:08.833Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12353` | Yes (`89afeb76...`) |

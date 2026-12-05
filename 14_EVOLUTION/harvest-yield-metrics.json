@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:34:52.775Z",
-  "total_cycles_completed": 15400,
-  "total_learnings_persisted": 15400,
-  "total_rules_promoted": 13377,
+  "last_updated": "2026-12-05T03:46:08.845Z",
+  "total_cycles_completed": 15403,
+  "total_learnings_persisted": 15403,
+  "total_rules_promoted": 13379,
   "history": [
-    {
-      "timestamp": "2026-12-04T13:36:00.988Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T13:56:46.198Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T13:56:50.388Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T14:18:40.019Z",
       "repository": "IFM/PAN2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T03:34:52.775Z",
       "repository": "metalbear-co/mirrord",
       "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:45:54.699Z",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:46:03.290Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:46:08.845Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

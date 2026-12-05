@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "a4119a35",
+    "sourceVersion": "eae2e09b",
     "license": "AGPL-3.0",
-    "contentHash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
-    "lastHarvestedAt": "2026-12-04T03:55:06.080Z",
+    "contentHash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
+    "lastHarvestedAt": "2026-12-05T03:46:03.283Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "ab5e6adb",
+    "sourceVersion": "2b1a6c49",
     "license": "NOASSERTION",
-    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
-    "lastHarvestedAt": "2026-12-04T02:23:05.946Z",
+    "contentHash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
+    "lastHarvestedAt": "2026-12-05T03:46:08.838Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -13705,8 +13705,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
     "sourceVersion": "hf-xingchen-agi-xing4.1-preview-nvfp4",
     "license": "Open-Source",
-    "contentHash": "a8a4475e91fd63db90f5b3542512d9758f644a318b388ff9a4c8600823fa3592",
-    "lastHarvestedAt": "2026-11-30T09:32:51.331Z",
+    "contentHash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
+    "lastHarvestedAt": "2026-12-05T03:45:54.691Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4"
   },
   "spree-spree": {

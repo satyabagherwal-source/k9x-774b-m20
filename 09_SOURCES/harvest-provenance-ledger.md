@@ -16296,3 +16296,6 @@ Every entry in this ledger must capture:
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `9e3a4eed` | Multi-dimensional audit evidence | 2026-12-05T03:25:08.844Z |
 | `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-05T03:34:50.418Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `71934bea` | Multi-dimensional audit evidence | 2026-12-05T03:34:52.770Z |
+| `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T03:45:54.691Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `eae2e09b` | Multi-dimensional audit evidence | 2026-12-05T03:46:03.283Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `2b1a6c49` | Multi-dimensional audit evidence | 2026-12-05T03:46:08.838Z |

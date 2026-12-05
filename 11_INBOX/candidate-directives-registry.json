@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:35:03.871Z",
+  "last_updated": "2026-12-05T03:46:16.235Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108360,6 +108360,48 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-172EA5-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-EF6A",
+      "directive_title": "classify mongodb code 50 MaxTimeMsExpired as recoverable",
+      "source_repo": "PeerDB-io/peerdb",
+      "source_commit": "eae2e09b",
+      "staged_file": "11_INBOX/candidate-directives/CD-EF6A-classify-mongodb-code-50-maxtimemsexpired-as-recoverable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EOTM",
+      "directive_title": "CI - Check macOS and aarch64 Linux builds",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EOTM-ci-check-macos-and-aarch64-linux-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ENBS",
+      "directive_title": "flow): classify mongodb code 50 MaxTimeMsExpired as recoverable",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ENBS-flow-classify-mongodb-code-50-maxtimemsexpired-as-recoverable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2CB55C",
+      "directive_title": "CI - Check macOS and aarch64 Linux builds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CB55C-ci-check-macos-and-aarch64-linux-builds.md",
       "staged_date": "2026-12-05"
     }
   ]

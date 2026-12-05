@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
   "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T09:32:51.653Z",
+  "timestamp": "2026-12-05T03:45:55.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [XingChen-AGI/Xing4.1-Preview-NVFP4](https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4) (Revision: `hf-xingche`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T09:32:51.653Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:45:55.070Z`  
 > **Learning ID**: `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4](https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T09:32:23.167Z  
+> **Harvest Timestamp**: 2026-12-05T03:45:53.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 241 downloads | 230 likes
+- **Stars / Engagement**: 10609 downloads | 283 likes
 
 ---
 

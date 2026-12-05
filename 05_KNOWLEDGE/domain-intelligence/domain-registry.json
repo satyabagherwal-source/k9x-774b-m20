@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:35:05.352Z",
+  "last_updated": "2026-12-05T03:46:16.575Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -29651,8 +29651,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "26e75e16d04900e95405c33f1c8e891e177b2056c968357e922bcb5c221f3420",
-      "created_at": "2026-12-02T08:33:45.745Z"
+      "content_hash": "b3537b515c3828bc3ce66190f7157d73f5706508af1e6a8ae322522b211e0803",
+      "created_at": "2026-12-05T03:46:09.548Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -29660,8 +29660,8 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-learnings-technical-construction-intelligence-clockwor.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "a4773156f2a3833223150bba689da0cf62febc4d029e23de8c307e444bbe8159",
-      "created_at": "2026-11-26T17:39:36.713Z"
+      "content_hash": "d9afa797c7935bf2e633ad7ce673d7aeb0cd20d28b77fe0999d64f4637a4b09c",
+      "created_at": "2026-12-05T03:46:16.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants",
@@ -30915,8 +30915,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "03e0778bdbf204c83dda6ae331a9ea8964f566981178962d10f5054bafce2eab",
-      "created_at": "2026-12-04T03:55:06.578Z"
+      "content_hash": "d0312e3d0ac13b3fbf7fcad656d64647f7f289f3da0569617cd0b7bd53cb51f1",
+      "created_at": "2026-12-05T03:46:04.083Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -30924,8 +30924,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "dc09e6fbe3817a4f1e86691d319a7a68c8e97b89436c59aba1f1a36de7a23b59",
-      "created_at": "2026-12-04T03:55:14.978Z"
+      "content_hash": "832144c8320ad906bd3d256f29ec257caaa8502b3ce0094faa70905c716c02f1",
+      "created_at": "2026-12-05T03:46:14.621Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -51592,8 +51592,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.1-Preview-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-1-preview-nvfp4-research-knowledge-intelligence-xingchen-a.md",
       "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "content_hash": "f5a80813e896bba366e098088ed3aa7457cfe2abf494571b2fdc6fe394fe2d25",
-      "created_at": "2026-11-30T09:32:51.653Z"
+      "content_hash": "8f70803566a7a48c3ede3b45710bf540444a3c4da41987106f2fb7649b0518a2",
+      "created_at": "2026-12-05T03:45:55.072Z"
     },
     "DOM-D-5C9992DA": {
       "record_id": "DOM-D-5C9992DA",
@@ -51643,8 +51643,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.1-preview-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
-      "content_hash": "1db423b5817ff309f4f67a05d8152c9cf80e567bc51444e3446cd16caacf519f",
-      "created_at": "2026-11-30T09:37:44.298Z"
+      "content_hash": "36c68348f52faf605a9c27fd8086be21345e1cf7803935da233e0bf645773681",
+      "created_at": "2026-12-05T03:46:13.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",

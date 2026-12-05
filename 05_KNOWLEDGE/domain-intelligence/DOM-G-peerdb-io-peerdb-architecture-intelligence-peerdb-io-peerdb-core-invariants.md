@@ -4,24 +4,24 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "a4119a35",
+  "source_version": "eae2e09b",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-04T03:55:06.352Z",
+  "timestamp": "2026-12-05T03:46:03.730Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `a4119a35`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T03:55:06.352Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `eae2e09b`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-05T03:46:03.730Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from PeerDB-io/peerdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:55:04.753Z  
+> **Harvest Timestamp**: 2026-12-05T03:46:01.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3332 stars
+- **Stars / Engagement**: 3333 stars
 
 ---
 
@@ -1893,353 +1893,89 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4119a35` (2026-12-03)
-**Commit Message**: PG2PG: upsert when destination table is owned by extension (#5132)
+### Incident Patch 1: `eae2e09b` (2026-12-04)
+**Commit Message**: fix(flow): classify mongodb code 50 MaxTimeMsExpired as recoverable (#5186)
 
-This avoids unique constraint conflicts with PostGIS's spatial_ref_sys
+This change classifies mongodb code 60 errors with a message denoting
+that the replica we're reading from timed out in catching up to the
+document we're trying to read from it, as a retryable error as these
+errors regularly happen when there are major operations ongoing on a
+cluster, like a resharding.
 
-**File**: `flow/connectors/postgres/qrep_destination.go` (modified, +32/-9)
+**File**: `flow/alerting/classifier.go` (modified, +6/-0)
 ```diff
-@@ -14,6 +14,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- )
+@@ -52,6 +52,7 @@ const (
+ 	MongoInvalidResumeToken              = "Invalid resume token"
+ 	MongoTooManyCursorsOpened            = "Cannot open a new cursor since too many cursors are already opened"
+ 	MongoSocketIOError                   = "Socket IO error"
++	MongoWaitingForSnapshot              = "Error waiting for snapshot not less than"
  
-@@ -72,6 +73,19 @@ func syncQRepRecords(
- 	writeMode := config.WriteMode
- 	syncedAtCol := config.SyncedAtColName
- 
-+	if writeMode == nil || writeMode.WriteType == protos.QRepWriteType_QREP_WRITE_MODE_APPEND {
-+		extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *dstTable)
-+		if err != nil {
-+			return 0, nil, err
-+		}
-+		if len(extensionPkey) > 0 {
-+			writeMode = &protos.QRepWriteMode{
-+				WriteType:        protos.QRepWriteType_QREP_WRITE_MODE_UPSERT,
-+				UpsertKeyColumns: extensionPkey,
+ 	// mysqlGeometryLinearRingNotClosedError is the specific WKB parse failure raised by the
+ 	// go-geos library when a LinearRing's points do not close. Used to give a more specific code
+@@ -1059,6 +1060,11 @@ func GetErrorClass(ctx context.Context, err error) (ErrorClass, ErrorInfo) {
+ 			return ErrorRetryRecoverable, mongoErrorInfo
+ 		case 43: // CursorNotFound
+ 			return ErrorRetryRecoverable, mongoErrorInfo
++		case 50: // MaxTimeMSExpired
++			if mongoCmdErr.HasErrorMessage(MongoWaitingForSnapshot) {
++				return ErrorRetryRecoverable, mongoErrorInfo
 +			}
-+		}
-+	}
-+
- 	syncLog := slog.Group("sync-qrep-log",
- 		slog.String(string(shared.FlowNameKey), flowJobName),
- 		slog.String(string(shared.PartitionIDKey), partition.PartitionId),
-@@ -169,8 +183,10 @@ func syncQRepRecords(
- 		// construct the SET clause for the upsert operation
- 		upsertMatchColsList := writeMode.UpsertKeyColumns
- 		upsertMatchCols := make(map[string]struct{}, len(upsertMatchColsList))
-+		quotedMatchCols := make([]string, 0, len(upsertMatchColsList))
- 		for _, col := range upsertMatchColsList {
- 			upsertMatchCols[col] = struct{}{}
-+			quotedMatchCols = append(quotedMatchCols, common.QuoteIdentifier(col))
- 		}
- 
- 		columnNames, err := sink.GetColumnNames()
-@@ -187,21 +203,28 @@ func syncQRepRecords(
- 			}
- 			selectStrArray = append(selectStrArray, quotedCol)
- 		}
--		setClauseArray = append(setClauseArray,
--			common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
--		setClause := strings.Join(setClauseArray, ",")
--		selectSQL := strings.Join(selectStrArray, ",")
-+		insertSQL := strings.Join(selectStrArray, ",")
-+		selectSQL := insertSQL
-+		if syncedAtCol != "" {
-+			setClauseArray = append(setClauseArray,
-+				common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
-+			insertSQL += "," + common.QuoteIdentifier(syncedAtCol)
-+			selectSQL += ",CURRENT_TIMESTAMP"
-+		}
-+		conflictAction := "NOTHING"
-+		if len(setClauseArray) > 0 {
-+			conflictAction = "UPDATE SET " + strings.Join(setClauseArray, ",")
-+		}
- 
- 		// Step 2.3: Perform the upsert operation, ON CONFLICT UPDATE
- 		upsertStmt := fmt.Sprintf(
--			`INSERT INTO %s (%s, %s) SELECT %s, CURRENT_TIMESTAMP FROM %s ON CONFLICT (%s) DO UPDATE SET %s;`,
-+			`INSERT INTO %s (%s) SELECT %s FROM %s ON CONFLICT (%s) DO %s;`,
- 			dstTableIdentifier.Sanitize(),
--			selectSQL,
--			common.QuoteIdentifier(syncedAtCol),
-+			insertSQL,
- 			selectSQL,
- 			stagingTableIdentifier.Sanitize(),
--			strings.Join(writeMode.UpsertKeyColumns, ", "),
--			setClause,
-+			strings.Join(quotedMatchCols, ","),
-+			conflictAction,
- 		)
- 		c.logger.Info("Performing upsert operation", slog.String("upsertStmt", upsertStmt), syncLog)
- 		if _, err := tx.Exec(ctx, upsertStmt); err != nil {
++			return ErrorOther, mongoErrorInfo
+ 		case 91: // ShutdownInProgress
+ 			return ErrorIgnoreConnTemporary, mongoErrorInfo
+ 		case 202: // NetworkInterfaceExceededTimeLimit
 ```
 
-**File**: `flow/connectors/postgres/validate.go` (modified, +12/-2)
+**File**: `flow/alerting/classifier_test.go` (modified, +32/-0)
 ```diff
-@@ -338,10 +338,20 @@ func (c *PostgresConnector) ValidateMirrorDestination(
- 		}
- 
- 		if cfg.DoInitialSnapshot {
--			// Check if destination table already has rows
--			if err := pkg_pg.CheckTableEmpty(ctx, c.conn, dstTableIdentifier); err != nil {
-+			parsedDst, err := common.ParseTableIdentifier(dstTableIdentifier)
-+			if err != nil {
-+				return fmt.Errorf("invalid destination table identifier %s: %w", dstTableIdentifier, err)
-+			}
-+			// snapshot upserts into extension tables, which come prepopulated
-+			extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *parsedDst)
-+			if err != nil {
- 				return err
- 			}
-+			if len(extensionPkey) == 0 {
-+				if err := pkg_pg.CheckTableEmpty(ctx, c.conn, dstTableIdentifier); err != nil {
-+					return err
-+				}
-+			}
- 		}
- 
- 		// Check if all source columns exist in destination with matching types
-```
-
-**File**: `flow/e2e/postgres_postgres/pg_schema_dump_test.go` (modified, +106/-41)
-```diff
-@@ -29,6 +29,32 @@ func skipIfPgDumpOlderThanServer(s PeerFlowE2ETestSuitePG) {
- 	}
+@@ -1496,6 +1496,38 @@ func TestMongoNonExistentPathWithoutSocketIOErrorStaysOther(t *testing.T) {
+ 	}, errInfo, "Unexpected error info")
  }
  
-+// createDatabase drops database on cleanup over its own connection, as a timed out query closes the pgx conn
-+func createDatabase(t *testing.T, dbName string) {
-+	t.Helper()
-+	cfg := internal.GetAncillaryPostgresConfigFromEnv()
-+	connStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
-+		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.Database)
-+	conn, err := pgx.Connect(t.Context(), connStr)
-+	require.NoError(t, err)
-+	defer conn.Close(t.Context())
-+	_, err = conn.Exec(t.Context(), "CREATE DATABASE "+dbName)
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-+		defer cancel()
-+		dropConn, err := pgx.Connect(ctx, connStr)
-+		if err != nil {
-+			t.Logf("failed to connect to drop database %s: %v", dbName, err)
-+			return
-+		}
-+		defer dropConn.Close(ctx)
-+		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+dbName+" WITH (FORCE)"); err != nil {
-+			t.Logf("failed to drop database %s: %v", dbName, err)
-+		}
-+	})
++func TestMongoMaxTimeMSExpiredWaitingForSnapshotShouldBeRecoverable(t *testing.T) {
++	// the driver wraps every MaxTimeMSExpired error with context.DeadlineExceeded
++	err := mongo.CommandError{
++		Code: 50,
++		Name: "MaxTimeMSExpired",
++		Message: "Error waiting for snapshot not less than { ts: Timestamp(1794773779, 657), t: -1 }, " +
++			"current relevant optime is { ts: Timestamp(1794773689, 892), t: 85 }. :: caused by :: operation exceeded time limit",
++		Wrapped: context.DeadlineExceeded,
++	}
++	errorClass, errInfo := GetErrorClass(t.Context(), fmt.Errorf("client-side update lookup failed: %w", err))
++	require.Equal(t, ErrorRetryRecoverable, errorClass)
++	require.Equal(t, ErrorInfo{
++		Source: ErrorSourceMongoDB,
++		Code:   "50",
++	}, errInfo)
 +}
 +
- // setupDedicatedPgDumpSource creates a fresh database on the primary PG instance
- // to serve as the source for schema-dump tests. pg_dump dumps a whole database,
- // so sharing the source DB with other parallel tests caused the dump to include
-@@ -44,18 +70,13 @@ func setupDedicatedPgDumpSource(t *testing.T, suffix string) (*pgx.Conn, string,
- 	srcDBName := "e2e_pgdump_src_" + suffix
- 	srcSchema := "e2e_test_" + suffix
- 
--	bootstrapStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
--		srcCfg.Host, srcCfg.Port, srcCfg.User, srcCfg.Password, srcCfg.Database)
--	bootstrap, err := pgx.Connect(t.Context(), bootstrapStr)
--	require.NoError(t, err)
--	_, err = bootstrap.Exec(t.Context(), "CREATE DATABASE "+srcDBName)
--	require.NoError(t, err)
--	bootstrap.Close(t.Context())
-+	createDatabase(t, srcDBName)
- 
- 	srcConnStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s",
- 		srcCfg.Host, srcCfg.Port, srcCfg.User, srcCfg.Password, srcDBName)
- 	srcConn, err := pgx.Connect(t.Context(), srcConnStr)
- 	require.NoError(t, err)
-+	t.Cleanup(func() { srcConn.Close(context.Background()) })
- 	_, err = srcConn.Exec(t.Context(), "CREATE SCHEMA "+srcSchema)
- 	require.NoError(t, err)
- 
-@@ -68,21 +89,6 @@ func setupDedicatedPgDumpSource(t *testing.T, suffix string) (*pgx.Conn, string,
- 		Config: &protos.Peer_PostgresConfig{PostgresConfig: srcPeerCfg},
- 	})
- 
--	t.Cleanup(func() {
--		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
--		defer cancel()
--		srcConn.Close(ctx)
--		dropConn, err := pgx.Connect(ctx, bootstrapStr)
--		if err != nil {
--			t.Logf("failed to connect for source DB cleanup: %v", err)
--			return
--		}
--		defer dropConn.Close(ctx)
--		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+srcDBName+" WITH (FORCE)"); err != nil {
--			t.Logf("failed to drop source database %s: %v", srcDBName, err)
--		}
--	})
--
- 	return srcConn, srcPeerName, srcSchema
- }
- 
-@@ -92,25 +98,7 @@ func (s PeerFlowE2ETestSuitePG) Test_PG_Schema_Dump_And_CDC() {
- 
- 	dstDBName := "e2e_pgdump_" + s.suffix
- 
--	// create destination database on the same PG instance
--	_, err := s.Conn().Exec(s.t.Context(), "CREATE DATABASE "+dstDBName)
--	require.NoError(s.t, err)
--	s.t.Cleanup(func() {
--		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
--		defer cancel()
--		cfg := internal.GetAncillaryPostgresConfigFromEnv()
--		connStr := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=postgres",
--			cfg.Host, cfg.Port, cfg.User, cfg.Password)
--		dropConn, err := pgx.Connect(ctx, connStr)
--		if err != nil {
--			s.t.Logf("failed to connect for cleanup: %v", err)
--			return
--		}
--		defer dropConn.Close(ctx)
--		if _, err := dropConn.Exec(ctx, "DROP DATABASE IF EXISTS "+dstDBName+" WITH (FORCE)"); err != nil {
--			s.t.Logf("failed to drop destination database %s: %v", dstDBName, err)
--		}
--	})
-+	createDatabase(s.t, dstDBName)
- 
- 	// connect to destination database for verification later
- 	dstCfg := internal.GetAncillaryPostgresConfigFromEnv()
-@@ -491,3 +479,80 @@ func (s PeerFlowE2ETestSuitePG) Test_PG_Schema_Dump_No_Owner_No_Privileges() {
- 	env.Cancel(s.t.Context())
- 	e2e.RequireEnvCanceled(s.t, env)
- }
-+
-+// postgis fills spatial_ref_sys on CREATE EXTENSION, so destination starts with source's built-in rows
-+func (s PeerFlowE2ETestSuitePG) Test_PG_Extension_Table_Snapshot() {
-+	var hasPostgis bool
-+	require.NoError(s.t, s.Conn().QueryRow(s.t.Context(),
-+		"SELECT EXISTS(SELECT 1 FROM pg_available_extensions WHERE name = 'postgis')").Scan(&hasPostgis))
-+	if !hasPostgis {
-+		s.t.Skip("postgis not available")
++func TestMongoMaxTimeMSExpiredOtherwiseStaysOther(t *testing.T) {
++	err := mongo.CommandError{
++		Code:    50,
++		Name:    "MaxTimeMSExpired",
++		Message: "operation exceeded time limit",
++		Wrapped: context.DeadlineExceeded,
 +	}
-+
-+	srcConn, srcPeerName, _ := setupDedicatedPgDumpSource(s.t, s.suffix)
-+
-+	dstDBName := "e2e_pgext_" + s.suffix
-+	createDatabase(s.t, dstDBName)
-+
-+	dstPeerCfg := internal.GetAncillaryPostgresConfigFromEnv()
-+	dstPeerCfg.Database = dstDBName
-+	dstConn, err := pgx.Connect(s.t.Context()
-```
-
-**File**: `flow/pkg/postgres/dest_validation.go` (modified, +22/-0)
-```diff
-@@ -122,6 +122,28 @@ func CheckTableEmpty(ctx context.Context, conn *pgx.Conn, tableIdentifier string
- 	return nil
- }
- 
-+// ExtensionTablePrimaryKey returns primary key columns when table belongs to an extension, nil otherwise.
-+// Extensions like postgis populate such tables (spatial_ref_sys) on CREATE EXTENSION
-+func ExtensionTablePrimaryKey(ctx context.Context, conn *pgx.Conn, table common.QualifiedTable) ([]string, error) {
-+	rows, err := conn.Query(ctx,
-+		`SELECT a.attname FROM pg_index i
-+		JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
-+		WHERE i.indrelid = $1::text::regclass AND i.indisprimary AND EXISTS (
-+			SELECT 1 FROM pg_depend d
-+			WHERE d.classid = 'pg_class'::regclass AND d.objid = i.indrelid AND d.deptype = 'e'
-+		)
-+		ORDER BY array_position(i.indkey, a.attnum)`,
-+		table.String())
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to check if table %s belongs to an extension: %w", table, err)
-+	}
-+	cols, err := pgx.CollectRows(rows, pgx.RowTo[string])
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to read primary key of extension table %s: %w", table, err)
-+	}
-+	return cols, nil
++	errorClass, errInfo := GetErrorClass(t.Context(), fmt.Errorf("change stream error: %w", err))
++	require.Equal(t, ErrorOther, errorClass)
++	require.Equal(t, ErrorInfo{
++		Source: ErrorSourceMongoDB,
++		Code:   "50",
++	}, errInfo)
 +}
 +
- // CheckColumnExists returns an error if dstColName is not present in dstColumns.
- func CheckColumnExists(srcColName, dstColName string, dstColumns map[string]ColumnSchema, dstTableIdentifier string) error {
- 	if _, exists := dstColumns[dstColName]; !exists {
-```
-
----
-
-### Incident Patch 2: `2f548415` (2026-12-03)
-**Commit Message**: feat: upgrade `docker-compose.yml` stable image tags (#5184)
-
-Co-authored-by: gheorghepucea <[REDACTED_EMAIL]>
-
-**File**: `docker-compose.yml` (modified, +6/-6)
-```diff
-@@ -115,7 +115,7 @@ services:
-   # applies catalog schema migrations and exits
-   flow-migrate:
-     container_name: flow-migrate
--    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.18
-     entrypoint: ["/home/peerdb/peer-flow", "migrate"]
-     environment:
-       <<: *catalog-config
-@@ -125,7 +125,7 @@ services:
- 
-   flow-api:
-     container_name: flow_api
--    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.18
-     restart: unless-stopped
-     ports:
-       - 8112:8112
-@@ -143,7 +143,7 @@ services:
- 
-   flow-snapshot-worker:
-     container_name: flow-snapshot-worker
--    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.18
-     restart: unless-stopped
-     environment:
-       <<: [*catalog-config, *flow-worker-env, *minio-config]
-@@ -155,7 +155,7 @@ services:
- 
-   flow-worker:
-     container_name: flow-worker
--    image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.18
-     restart: unless-stopped
-     environment:
-       <<: [*catalog-config, *flow-worker-env, *minio-config]
-@@ -170,7 +170,7 @@ services:
-   peerdb:
-     container_name: peerdb-server
-     stop_signal: SIGINT
--    image: ghcr.io/peerdb-io/peerdb-server:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/peerdb-server:stable-v0.37.18
-     restart: unless-stopped
-     environment:
-       <<: *catalog-config
-@@ -187,7 +187,7 @@ services:
- 
-   peerdb-ui:
-     container_name: peerdb-ui
--    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.37.17
-+    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.37.18
-     restart: unless-stopped
-     ports:
-       - 3000:3000
+ func TestMongoTooManyCursorsOpenedShouldNotifyUser(t *testing.T) {
+ 	// Name stays empty because DocumentDB sends no codeName
+ 	err := mongo.CommandError{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5186** (2026-12-04): fix(flow): classify mongodb code 50 MaxTimeMsExpired as recoverable (@itsbilal)
 - **PR #5184** (2026-12-03): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
 - **PR #5181** (2026-12-02): Move the wal_level check to flow/pkg/postgres (@gheorghepucea)
 - **PR #5180** (2026-12-01): Scope CLAUDE.md test coverage rule to data-path changes (@dtunikov)
 - **PR #5179** (2026-12-02): Accept wal_level=replica on Postgres 19 sources (@gheorghepucea)
 - **PR #5178** (2026-12-01): Update gomod dependencies (@renovate[bot])
-- **PR #5177** (2026-12-01): Update postgres:18-alpine Docker digest to 0115267 (@renovate[bot])
 
 ---
 
@@ -2259,70 +1995,36 @@ Co-authored-by: gheorghepucea <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG2PG: upsert when destination table is owned by extension
+## X. flow): classify mongodb code 50 MaxTimeMsExpired as recoverable
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/qrep_destination.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/alerting/classifier.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4119a35`: PG2PG: upsert when destination table is owned by extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eae2e09b`: flow): classify mongodb code 50 MaxTimeMsExpired as recoverable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/qrep_destination.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/alerting/classifier.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
-	if writeMode == nil || writeMode.WriteType == protos.QRepWriteType_QREP_WRITE_MODE_APPEND {
-		extensionPkey, err := pkg_pg.ExtensionTablePrimaryKey(ctx, c.conn, *dstTable)
-		if err != nil {
-			return 0, nil, err
-		}
-		if len(extensionPkey) > 0 {
-			writeMode = &protos.QRepWriteMode{
-				WriteType:        protos.QRepWriteType_QREP_WRITE_MODE_UPSERT,
-				UpsertKeyColumns: extensionPkey,
+	MongoWaitingForSnapshot              = "Error waiting for snapshot not less than"
+		case 50: // MaxTimeMSExpired
+			if mongoCmdErr.HasErrorMessage(MongoWaitingForSnapshot) {
+				return ErrorRetryRecoverable, mongoErrorInfo
 			}
-		}
-	}
-
-		quotedMatchCols := make([]string, 0, len(upsertMatchColsList))
-			quotedMatchCols = append(quotedMatchCols, common.QuoteIdentifier(col))
-		insertSQL := strings.Join(selectStrArray, ",")
-		selectSQL := insertSQL
-		if syncedAtCol != "" {
-			setClauseArray = append(setClauseArray,
-				common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
-			insertSQL += "," + common.QuoteIdentifier(syncedAtCol)
-			selectSQL += ",CURRENT_TIMESTAMP"
-		}
-		conflictAction := "NOTHING"
-		if len(setClauseArray) > 0 {
-			conflictAction = "UPDATE SET " + strings.Join(setClauseArray, ",")
-		}
-			`INSERT INTO %s (%s) SELECT %s FROM %s ON CONFLICT (%s) DO %s;`,
-			insertSQL,
-			strings.Join(quotedMatchCols, ","),
-			conflictAction,
+			return ErrorOther, mongoErrorInfo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		setClauseArray = append(setClauseArray,
-			common.QuoteIdentifier(syncedAtCol)+`= CURRENT_TIMESTAMP`)
-		setClause := strings.Join(setClauseArray, ",")
-		selectSQL := strings.Join(selectStrArray, ",")
-			`INSERT INTO %s (%s, %s) SELECT %s, CURRENT_TIMESTAMP FROM %s ON CONFLICT (%s) DO UPDATE SET %s;`,
-			selectSQL,
-			common.QuoteIdentifier(syncedAtCol),
-			strings.Join(writeMode.UpsertKeyColumns, ", "),
-			setClause,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4119a35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eae2e09b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

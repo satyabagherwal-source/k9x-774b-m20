@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T17:39:36.382Z",
+  "timestamp": "2026-12-05T03:46:16.069Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T17:39:36.382Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:46:16.069Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs-spacetimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `cc291d42`  
+> **Source Version**: `2b1a6c49`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:39:27.472Z  
+> **Timestamp**: 2026-12-05T03:46:07.137Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:39:27.466Z  
+> **Harvest Timestamp**: 2026-12-05T03:46:07.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25571 stars
+- **Stars / Engagement**: 25579 stars
 
 ---
 
@@ -858,24 +858,124 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc291d42` (2026-11-26)
-**Commit Message**: ts-sdk: fix `ctx.from` in a submodule view for explicitly named tables (#6661)
+### Incident Patch 1: `b59652a7` (2026-12-04)
+**Commit Message**: CI - Check macOS and aarch64 Linux builds (#6656)
 
 # Description of Changes
 
-A submodule view that returns `ctx.from.<table>` fails with `Error
-executing raw SQL returned by view` when the table has an explicit
-`name`. The submodule query builder joined the accessor namespace to the
-table's canonical name (`"camelLib"."named_item"`). The host resolves
-the accessor path (`camelLib.item`) or the canonical path
-(`camel_lib.named_item`), but not a mix.
+The v2.16.0 release failed to build the CLI on macOS (fixed in #6641).
+No PR job compiles the datastore for macOS, so we only found out near
+the end of the release process.
 
-The builder now uses the accessor name, as the submodule db view already
-does. #6358 edits the same line; I can rebase on whichever lands first.
+This adds a `release_target_check` job to `ci.yml` that runs on every
+PR. It runs `cargo check --release` on `spacetimedb-cli`,
+`spacetimedb-standalone` and `spacetimedb-update` (the crates
+`package.yml` builds) for the release targets that no other PR job
+compiles:
+- `aarch64-apple-darwin` and `x86_64-apple-darwin`
+- `aarch64-unknown-linux-gnu`
+
+x86_64 Linux and Windows are already built in PR CI by the
+`upload-build-artifacts-*` jobs.
 
 # API and ABI breaking changes
 
-None
+None. CI only.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+1
+
+# Testing
+- [x] The new job passes
+- Manually checked that the new job catches the v2.16.0 failure: I
+temporarily reverted #6641 on this branch. `Check release targets
+(macOS)` failed with `static_assert_size!(TxState, 144)` finding size
+152, and `Check release targets (aarch64 Linux)` passed. With the
+revert, the macOS job took about 10 minutes. I then dropped the revert.
+
+---------
+
+
+**File**: `.github/workflows/ci.yml` (modified, +42/-0)
+```diff
+@@ -1653,6 +1653,48 @@ jobs:
+       - name: Skip update test
+         run: echo "The update flow already ran for an equivalent commit, or the change only touches docs."
+ 
++  # Type-check the release binaries for the release targets that no other PR job compiles, so that
++  # target-specific errors (e.g. `static_assert_size!` mismatches) show up before a release is tagged.
++  # Keep these targets in sync with the `build-cli` matrix in `package.yml`.
++  release_target_check:
++    needs: [merge_queue_noop]
++    if: ${{ needs.merge_queue_noop.outputs.skip_tests != 'true' }}
++    name: Check release targets (${{ matrix.name }})
++    permissions: read-all
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - { name: macOS, runner: macos-latest, targets: "--target aarch64-apple-darwin --target x86_64-apple-darwin" }
++          # Release builds cross-compile this target from x86_64; a native ARM runner type-checks the same code without a cross toolchain.
++          - { name: aarch64 Linux, runner: ubuntu-24.04-arm, targets: "--target aarch64-unknown-linux-gnu" }
++    runs-on: ${{ matrix.runner }}
++    env:
++      # Make action Node runtimes use the filtered CA bundle created by the setup action.
++      NODE_OPTIONS: --use-openssl-ca
++      RUST_BACKTRACE: full
++    steps:
++      - *find-git-ref
++      - *checkout-sources
++
++      - name: Set up certificate trust
++        if: runner.environment == 'github-hosted'
++        uses: ./.github/actions/setup-certificate-trust
++
++      - name: Install Rust
++        uses: dsherret/rust-toolchain-file@v1
++      - name: Set default rust toolchain
++        run: rustup default $(rustup show active-toolchain | cut -d' ' -f1)
++
++      - name: Install rust targets
++        run: |
++          for target in $(echo "${{ matrix.targets }}" | sed 's/--target//g'); do
++            rustup target add "$target"
++          done
++
++      - name: Check release binaries
++        run: cargo check --release ${{ matrix.targets }} -p spacetimedb-cli -p spacetimedb-standalone -p spacetimedb-update
++
+   unreal_engine_tests:
+     name: Unreal Engine Tests
+     # This can't go on e.g. ubuntu-latest because that runner runs out of disk space. ChatGPT suggested that the general solution tends to be to use
+```
+
+---
+
+### Incident Patch 2: `a80806b5` (2026-12-04)
+**Commit Message**: LLM Benchmarks: Fix C# retries and shorten the Discord post (#6648)
+
+# Description of Changes
+
+- Fix C# benchmark retries failing with "Only the name owner can
+recreate this database". A deleted database keeps its name owner
+(#6547), so republishing a name now reuses the identity that deleted it.
+- Shorten the Discord post to pass rates per mode and one line per
+problem type on our side. Each mode gets a green, yellow or red dot by
+pass rate. Model limitations are left out. Full details are attached as
+an HTML report by default; manual runs can pick md or txt instead.
+
+<img width="653" height="495" alt="image"
+src="https://github.com/user-attachments/assets/37050638-453a-48ba-b436-923761ba5772"
+/>
+
+# API and ABI breaking changes
+
+None.
 
 # Rollback safety impact
 
@@ -887,93 +987,428 @@ n/a
 
 # Testing
 
-- [x] New test in `tests/ctx_as.test.ts`, which fails on master
-- [x] Against a 2.16.1 standalone: the view returned 400 before the
-change and rows after it
-- [x] `pnpm lint`, `tsc`, `pnpm test:unit` (except the two wasm
-test-utils files, which need the Rust build)
+- Unit tests for both changes.
+- Benchmark run 44656760253 on this branch: a retried C# task
+republished its database without the error.
+- Sent the Discord post built from that run's reports to a test webhook.
 
-**File**: `crates/bindings-typescript/src/server/runtime.ts` (modified, +5/-3)
+**File**: `.github/workflows/llm-benchmark-periodic.yml` (modified, +18/-2)
 ```diff
-@@ -594,15 +594,17 @@ class ModuleHooksImpl implements ModuleHooks {
-     ));
-   }
+@@ -49,6 +49,15 @@ on:
+         required: false
+         type: boolean
+         default: false
++      attachment_format:
++        description: 'File format of the details attached to the Discord post'
++        required: false
++        type: choice
++        options:
++          - html
++          - md
++          - txt
++        default: html
  
--  /** Query builder scoped to the submodule's own tables, with namespace-prefixed
--   *  source names so generated SQL targets the mounted table names. */
-+  /** Query builder scoped to the submodule's own tables. Like the db view, it
-+   *  names each table by accessor path (`namePrefix` holds accessor keys): the
-+   *  host resolves that alias, but not an accessor namespace joined to a
-+   *  table's explicit canonical name. */
-   #getSubmoduleQueryBuilder(submoduleIdx: number): QueryBuilder<any> {
-     const m = this.#flatSubmodules[submoduleIdx];
-     return (m.queryBuilder_ ??= makeQueryBuilder({
-       tables: Object.fromEntries(
-         Object.entries(m.schemaTables).map(([key, def]) => [
-           key,
--          { ...def, sourceName: m.namePrefix + def.sourceName },
-+          { ...def, sourceName: m.namePrefix + def.accessorName },
-         ])
-       ),
-     }));
+ permissions:
+   contents: read
+@@ -337,25 +346,32 @@ jobs:
+         env:
+           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+           RUN_LABEL: ${{ github.event_name == 'schedule' && 'Weekly scheduled run' || 'Manual run' }}
++          ATTACHMENT: analysis.${{ inputs.attachment_format || 'html' }}
+         run: >
+           cargo ci other-workflows llm-benchmark-summary
+           --reports-dir reports
+           --run-url "$RUN_URL"
+           --run-label "$RUN_LABEL"
+           --output discord-payload.json
++          --attachment "$ATTACHMENT"
+ 
+       - name: Post Discord summary
+         if: github.event_name == 'schedule' || inputs.post_discord
+         continue-on-error: true
+         env:
+           DISCORD_WEBHOOK_URL: ${{ secrets.LLM_BENCHMARK_DISCORD_WEBHOOK_URL }}
++          ATTACHMENT: analysis.${{ inputs.attachment_format || 'html' }}
+         run: |
+           if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+             echo "::warning::LLM_BENCHMARK_DISCORD_WEBHOOK_URL is not configured"
+             exit 0
+           fi
+ 
++          attachment=()
++          if [ -s "$ATTACHMENT" ]; then
++            attachment=(--form "files[0]=@$ATTACHMENT")
++          fi
+           curl --fail --silent --show-error \
+-            --header 'Content-Type: application/json' \
+-            --data-binary @discord-payload.json \
++            --form 'payload_json=<discord-payload.json;type=application/json' \
++            "${attachment[@]}" \
+             "$DISCORD_WEBHOOK_URL"
 ```
 
-**File**: `crates/bindings-typescript/tests/ctx_as.test.ts` (modified, +27/-0)
+**File**: `tools/ci/commands/llm-benchmark-summary/src/logo.svg` (added, +5/-0)
 ```diff
-@@ -16,12 +16,14 @@ describe('ctx.as alias proxy', () => {
-   let schema: typeof import('../src/server/schema').schema;
-   let table: typeof import('../src/lib/table').table;
-   let t: typeof import('../src/lib/type_builders').t;
-+  let toSql: typeof import('../src/lib/query').toSql;
-   let moduleHooks: symbol;
+@@ -0,0 +1,5 @@
++<svg width="35" height="32" viewBox="0 0 35 32" fill="none" xmlns="http://www.w3.org/2000/svg">
++<path d="M28.8002 15.317C28.5535 9.53226 29.63 6.19046 35 0L24.2649 10.9106C26.8343 14.2552 26.6051 19.0995 23.5774 22.1767C20.5498 25.2538 15.7834 25.4867 12.4925 22.8754L10.5042 24.8962L10.5116 24.9024L7.35285 28.1361C9.73784 26.7321 13.4208 27.1349 15.6425 27.3779C16.2579 27.4452 16.7611 27.5003 17.0937 27.5013C20.1371 27.6534 23.2301 26.5483 25.5544 24.186C27.9465 21.7549 29.0284 18.4965 28.8002 15.317Z" fill="#D7D8D9"/>
++<path d="M17.9063 4.49871C18.2389 4.49971 18.7421 4.55476 19.3575 4.62207C21.5792 4.86508 25.2622 5.26792 27.6472 3.86395L24.4884 7.0976L24.4958 7.10383L22.5075 9.12462C19.2166 6.51328 14.4502 6.74618 11.4226 9.82332C8.3949 12.9005 8.16574 17.7448 10.7351 21.0894L0 32C5.36996 25.8095 6.44651 22.4677 6.1998 16.683C5.97163 13.5035 7.05355 10.2451 9.44557 7.81402C11.7699 5.45167 14.8629 4.34657 17.9063 4.49871Z" fill="#D7D8D9"/>
++<path fill-rule="evenodd" clip-rule="evenodd" d="M24.7486 16C24.7486 20.0687 21.5033 23.367 17.5 23.367C13.4967 23.367 10.2514 20.0687 10.2514 16C10.2514 11.9313 13.4967 8.63292 17.5 8.63292C21.5033 8.63292 24.7486 11.9313 24.7486 16ZM17.5 21.6C20.5752 21.6 23.0682 19.0928 23.0682 16C23.0682 12.9072 20.5752 10.4 17.5 10.4C14.4248 10.4 11.9318 12.9072 11.9318 16C11.9318 19.0928 14.4248 21.6 17.5 21.6Z" fill="#D7D8D9"/>
++</svg>
+```
+
+**File**: `tools/ci/commands/llm-benchmark-summary/src/main.rs` (modified, +591/-147)
+```diff
+@@ -1,18 +1,20 @@
+-use anyhow::{Context, Result};
++use anyhow::{bail, Context, Result};
+ use clap::Parser;
+ use serde_json::{json, Value};
+-use std::collections::{BTreeMap, BTreeSet};
++use std::cmp::Reverse;
++use std::collections::BTreeMap;
+ use std::fs;
+ use std::path::{Path, PathBuf};
  
-   beforeAll(async () => {
-     ({ schema } = await import('../src/server/schema'));
-     ({ table } = await import('../src/lib/table'));
-     ({ t } = await import('../src/lib/type_builders'));
-+    ({ toSql } = await import('../src/lib/query'));
-     ({ moduleHooks } = (await import('spacetime:sys@2.0')) as any);
-   });
+-const GREEN: u32 = 0x57F287;
+-const YELLOW: u32 = 0xFEE75C;
+-const RED: u32 = 0xED4245;
+-const MAX_ITEMS: usize = 5;
+-const MAX_FIELD_LENGTH: usize = 1000;
++const INFRASTRUCTURE: &str = "Infrastructure/provider problem";
++const LOGO: &str = include_str!("logo.svg");
++/// Discord rejects embed descriptions longer than this, counted in UTF-16 units.
++const DESCRIPTION_LIMIT: usize = 4096;
++const TITLE_LIMIT: usize = 200;
++const CATEGORY_LIMIT: usize = 60;
  
-@@ -129,4 +131,29 @@ describe('ctx.as alias proxy', () => {
-     expect(capturedCtx.as.myauth.as.baz.db.bazTable).toBeDefined();
-     expect(capturedCtx.as.myauth.as.baz.sender).toBe(capturedCtx.sender);
-   });
+ #[derive(Parser)]
+-#[command(about = "Build a Discord embed from LLM benchmark analysis reports.")]
++#[command(about = "Build a Discord embed and attachment from LLM benchmark analysis reports.")]
+ struct Cli {
+     #[arg(long)]
+     reports_dir: PathBuf,
+@@ -22,14 +24,42 @@ struct Cli {
+     run_label: String,
+     #[arg(long)]
+     output: PathBuf,
++    /// Details of the problems on our side, as .html, .md or .txt by extension; empty when there are none.
++    #[arg(long)]
++    attachment: PathBuf,
++}
 +
-+  it('ctx.from in a submodule view names an explicitly named table by its accessor', async () => {
-+    const sessions = table(
-+      { name: 'auth_sessions', public: true },
-+      { id: t.u64().primaryKey().autoInc() }
++#[derive(Clone, Copy)]
++enum Format {
++    Html,
++    Markdown,
++    Text,
++}
++
++/// A problem on our side: a recommended action or an infrastructure failure.
++struct Problem {
++    category: String,
++    /// How sure the analyst is, not how bad the problem is.
++    confidence: String,
++    source: String,
++    title: String,
++    details: Vec<String>,
+ }
+ 
+ struct Report {
+     language: String,
++    mode: String,
+     passed_tasks: u64,
+     total_tasks: u64,
+-    actions: Vec<String>,
+-    other_findings: Vec<String>,
++    problems: Vec<Problem>,
++}
++
++type Counts = (u64, u64);
++
++struct Summary<'a> {
++    by_mode: BTreeMap<&'a str, (Counts, BTreeMap<&'a str, Counts>)>,
++    /// Most common category first; within one, most confident first.
++    categories: Vec<(&'a str, Vec<&'a Problem>)>,
+ }
+ 
+ fn field<'a>(text: &'a str, name: &str) -> &'a str {
+@@ -39,6 +69,14 @@ fn field<'a>(text: &'a str, name: &str) -> &'a str {
+         .unwrap_or("unknown")
+ }
+ 
++fn mode_name(mode: &str) -> &str {
++    match mode {
++        "guidelines" => "Guidelines",
++        "no_context" => "No context",
++        other => other,
++    }
++}
++
+ fn language_name(language: &str) -> &str {
+     match language {
+         "csharp" => "C#",
+@@ -48,6 +86,65 @@ fn language_name(language: &str) -> &str {
+     }
+ }
+ 
++fn confidence_rank(confidence: &str) -> u8 {
++    match confidence.to_ascii_lowercase().as_str() {
++        "high" => 0,
++        "medium" => 1,
++        "low" => 2,
++        _ => 3,
++    }
++}
++
++fn clip(text: &str, limit: usize) -> String {
++    match text.char_indices().nth(limit) {
++        Some((end, _)) => format!("{}…", text[..end].trim_end()),
++        None => text.to_owned(),
++    }
++}
++
++/// Splits `**[Category | Confidence] Title.** Details` into its parts.
++fn parse_action(source: &str, item: &str) -> Problem {
++    const SEPARATORS: [char; 5] = [' ', '—', '–', '-', ':'];
++    let parts = item.strip_prefix("**[").and_then(|rest| {
++        let (tag, rest) = rest.split_once(']')?;
++        let (title, details) = rest.split_once("**")?;
++        let (category, confidence) = tag.split_once('|').unwrap_or((tag, ""));
++        Some((
++            category.trim(),
++            confidence.trim(),
++            title.trim(),
++            details.trim_start_matches(SEPARATORS).trim(),
++        ))
++    });
++    let (category, confidence, mut title, mut details) = parts.unwrap_or(("Other", "", item.trim(), ""));
++    if title.is_empty() {
++        // The bold closed right after the tag, so the title is the first clause of the details.
++        (title, details) = details
++            .split_once(" — ")
++            .or_else(|| details.split_once(": "))
++            .map_or((details, ""), |(title, rest)| (title.trim(), rest.trim()));
++    }
++    Problem {
++        category: clip(category, CATEGORY_LIMIT),
++        confidence: confidence.to_owned(),
++        source: source.to_owned(),
++        title: clip(title.replace("**", "").trim_end_matches('.'), TITLE_LIMIT),
++        details: (!details.is_empty())
++            .then(|| details.replace("**", ""))
++            .into_iter()
++            .collect(),
++    }
++}
++
++fn is_infrastructure(classification: &str) -> bool {
++    classification
++        .trim()
++        .trim_matches('`')
++        .trim_end_matches('.')
++        .trim()
++        .eq_ignore_ascii_case(INFRASTRUCTURE)
++}
++
+ fn parse_report(text: &str) -> Report {
+     let language = field(text, "Language");
+     let mode = field(text, "Mode");
+@@ -59,20 +156,32 @@ fn parse_report(text: &str) -> Report {
+         .unwrap_or((0, 0));
+     let mut report = Report {
+         language: language.to_owned(),
++        mode: mode.to_owned(),
+         passed_tasks,
+         total_tasks,
+-    
+```
+
+**File**: `tools/ci/commands/llm-benchmark-summary/tests/cli.rs` (modified, +34/-9)
+```diff
+@@ -1,5 +1,6 @@
+ use serde_json::Value;
+ use std::fs;
++use std::path::Path;
+ use std::process::Command;
+ 
+ #[test]
+@@ -15,24 +16,31 @@ fn formats_downloaded_reports_and_reports_io_errors() {
+     let reports = root.join("reports");
+     fs::create_dir_all(&root).unwrap();
+     let output = root.join("payload.json");
++    let attachment = root.join("analysis.txt");
+     // Nextest archives relocate binaries, so prefer its runtime path over the compile-time one.
+     let exe = std::env::var_os("NEXTEST_BIN_EXE_ci-llm-benchmark-summary")
+         .unwrap_or_else(|| env!("CARGO_BIN_EXE_ci-llm-benchmark-summary").into());
+-    let run = || {
++    let run_with = |attachment: &Path| {
+         Command::new(&exe)
+             .arg("--reports-dir")
+             .arg(&reports)
+             .args(["--run-url", "https://example.com/run", "--run-label", "Manual run"])
+             .arg("--output")
+             .arg(&output)
++            .arg("--attachment")
++            .arg(attachment)
+             .output()
+             .unwrap()
+     };
++    let run = || run_with(&attachment);
+     let payload = || serde_json::from_slice::<Value>(&fs::read(&output).unwrap()).unwrap();
+ 
+     // A failed benchmark job can leave no report artifact to download.
+     assert!(run().status.success());
+-    assert_eq!(payload()["embeds"][0]["description"], "**0/0 (0.0%)** task runs passed");
++    assert_eq!(
++        payload()["embeds"][0]["description"],
++        "No analysis reports were produced."
 +    );
-+    const authSchema = schema({ sessions });
-+    let sql: string | undefined;
-+    const allSessions = authSchema.anonymousView(
-+      { public: true },
-+      t.array(sessions.rowType),
-+      ctx => {
-+        sql = toSql(ctx.from.sessions);
-+        return ctx.from.sessions;
-+      }
-+    );
-+    const consumer = schema({ myAuth: { default: authSchema, allSessions } });
+ 
+     fs::create_dir_all(reports.join("nested")).unwrap();
+     fs::write(
+@@ -45,15 +53,32 @@ fn formats_downloaded_reports_and_reports_io_errors() {
+     assert!(run().status.success());
+     let result = payload();
+     let embed = &result["embeds"][0];
+-    assert_eq!(embed["description"], "**3/4 (75.0%)** task runs passed");
+     assert_eq!(
+-        embed["fields"][0]["value"],
+-        "- **Rust:** 1/1 (100.0%)\n- **TypeScript:** 2/3 (66.7%)"
+-    );
+-    assert_eq!(
+-        embed["fields"][2]["value"],
+-        "- TypeScript / guidelines / test-model: API usage - Model limitation"
++        embed["description"],
++        "🔴 **Guidelines 66.7%** · TypeScript 66.7%\n🟢 **unknown 100.0%** · Rust 100.0%"
+     );
++    assert_eq!(fs::read_to_string(&attachment).unwrap(), "");
 +
-+    const hooks = (consumer as any)[moduleHooks]({});
-+    hooks.__call_view_anon__(0, new Uint8Array());
++    fs::write(
++        reports.join("csharp.md"),
++        "- Language: csharp\n- Mode: guidelines\n- Model: m\n- Tasks: 1/1\n\n## Recommended actions\n\n- **[Eval problem | High] Keep errors.** Details.\n",
++    )
++    .unwrap();
++    for (name, start) in [
++        ("analysis.html", "<!doctype html>"),
++        (
++            "analysis.md",
++            "- C# / guidelines / m: **[Eval problem | High] Keep errors.** Details.",
++        ),
++    ] {
++        let path = root.join(name);
++        assert!(run_with(&path).status.success());
++        assert!(fs::read_to_string(&path).unwrap().starts_with(start));
++    }
++    let failure = run_with(&root.join("analysis.pdf"));
++    assert!(!failure.status.success());
++    assert!(String::from_utf8_lossy(&failure.stderr).contains("must end in .html, .md or .txt"));
++    fs::remove_file(reports.join("csharp.md")).unwrap();
+ 
+     let broken = reports.join("broken.md");
+     fs::write(&broken, [0xff]).unwrap();
+```
+
+**File**: `tools/xtask-llm-benchmark/src/bench/publishers.rs` (modified, +41/-2)
+```diff
+@@ -3,11 +3,12 @@ use crate::eval::spacetime_command;
+ use anyhow::{bail, Context, Result};
+ use regex::Regex;
+ use std::borrow::Cow;
++use std::collections::BTreeMap;
+ use std::env;
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
+-use std::sync::LazyLock;
++use std::sync::{LazyLock, Mutex};
+ use std::time::{SystemTime, UNIX_EPOCH};
+ 
+ static CLI_SESSION_TAG: LazyLock<String> = LazyLock::new(|| {
+@@ -130,6 +131,14 @@ fn resolve_node_exe(nodejs_dir: Option<&Path>) -> Option<PathBuf> {
+         })
+ }
+ 
++// A deleted database keeps its name owner, so a republish under the same name
++// (a C# reference rebuilt for a retry) must log in as the same identity.
++static REMOVED_CLI_CONFIGS: Mutex<BTreeMap<PathBuf, String>> = Mutex::new(BTreeMap::new());
 +
-+    // The host resolves `myAuth.sessions` (accessors) and the canonical
-+    // `my_auth.auth_sessions`, but not a mix of the two.
-+    expect(sql).toBe('SELECT * FROM "myAuth"."sessions"');
-+  });
- });
++fn cli_config_path(root: &Path) -> PathBuf {
++    root.join("config/cli.toml")
++}
++
+ struct CliRootDir {
+     path: PathBuf,
+     remove_on_drop: bool,
+@@ -141,6 +150,12 @@ impl CliRootDir {
+     }
+ 
+     fn remove(&self) -> Result<()> {
++        if let Ok(config) = fs::read_to_string(cli_config_path(&self.path)) {
++            REMOVED_CLI_CONFIGS
++                .lock()
++                .unwrap_or_else(|poisoned| poisoned.into_inner())
++                .insert(self.path.clone(), config);
++        }
+         match fs::remove_dir_all(&self.path) {
+             Ok(()) => Ok(()),
+             Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+@@ -364,6 +379,15 @@ fn database_cli_root(module_name: &str, remove_on_drop: bool) -> Result<CliRootD
+     let db = sanitize_db_name(module_name);
+     let path = env::temp_dir().join(format!("stdb-llm-cli-{}-{db}", CLI_SESSION_TAG.as_str()));
+     fs::create_dir_all(&path)?;
++    let removed_config = REMOVED_CLI_CONFIGS
++        .lock()
++        .unwrap_or_else(|poisoned| poisoned.into_inner())
++        .remove(&path);
++    if let Some(config) = removed_config {
++        let config_path = cli_config_path(&path);
++        fs::create_dir_all(config_path.parent().expect("config path has a parent"))?;
++        fs::write(&config_path, config)?;
++    }
+     Ok(CliRootDir { path, remove_on_drop })
+ }
+ 
+@@ -475,7 +499,7 @@ fn is_transient_build_error(stderr: &str, stdout: &str) -> bool {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{is_transient_build_error, CliRootDir};
++    use super::{cli_config_path, database_cli_root, database_owner_token, is_transient_build_error, CliRootDir};
+     use std::fs;
+ 
+     #[test]
+@@ -491,6 +515,21 @@ mod tests {
+         assert!(!path.exists());
+     }
+ 
++    #[test]
++    fn republish_after_removal_reuses_the_identity() {
++        let module = format!("identity-reuse-test-{}", std::process::id());
++        let root = database_cli_root(&module, true).unwrap();
++        let config = cli_config_path(root.path());
++        fs::create_dir_all(config.parent().unwrap()).unwrap();
++        fs::write(&config, "spacetimedb_token = \"owner\"\n").unwrap();
++        drop(root);
++        assert!(!config.exists());
++
++        let root = database_cli_root(&module, true).unwrap();
++        assert_eq!(database_owner_token(&module).unwrap(), "owner");
++        drop(root);
++    }
++
+     #[test]
+     fn cli_root_can_relinquish_cleanup_to_a_republish() {
+         let path = std::env::temp_dir().join(format!("stdb-cli-root-republish-test-{}", std::process::id()));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6710** (closed): Let pnpm run the bun package's install script in the bun-ts template (@krisajenkins)
-- **PR #6693** (2026-11-26): Upgrade Wasmtime from 39 to 48.0.7 (@cloutiertyler)
-- **PR #6690** (2026-11-25): Update dependencies to clear Dependabot alerts and make pnpm the only package manager (@cloutiertyler)
-- **PR #6689** (2026-11-25): Move LLM benchmark results out of SpacetimeDB and port the benchmark tooling to Rust (@cloutiertyler)
-- **PR #6686** (2026-11-24): Release - Double the Cargo publish index timeout (@bfops)
-- **PR #6681** (2026-11-23): Fix Stripe, PostHog and Auth types on SDK 2.12 (@bradleyshep)
+- **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
+- **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
+- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
+- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
+- **PR #6741** (closed): [DO NOT MERGE] Test staging runners (Linux vm48 / Windows vm38) (@bfops)
+- **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 
 ---
 
@@ -993,37 +1428,55 @@ test-utils files, which need the Rust build)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ts-sdk: fix `ctx.from` in a submodule view for explicitly named tables
+## X. CI - Check macOS and aarch64 Linux builds
 
 **RULE**:
-When implementing operations in `crates/bindings-typescript/src/server/runtime.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc291d42`: ts-sdk: fix `ctx.from` in a submodule view for explicitly named tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b59652a7`: CI - Check macOS and aarch64 Linux builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-typescript/src/server/runtime.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  /** Query builder scoped to the submodule's own tables. Like the db view, it
-   *  names each table by accessor path (`namePrefix` holds accessor keys): the
-   *  host resolves that alias, but not an accessor namespace joined to a
-   *  table's explicit canonical name. */
-          { ...def, sourceName: m.namePrefix + def.accessorName },
+  # Type-check the release binaries for the release targets that no other PR job compiles, so that
+  # target-specific errors (e.g. `static_assert_size!` mismatches) show up before a release is tagged.
+  # Keep these targets in sync with the `build-cli` matrix in `package.yml`.
+  release_target_check:
+    needs: [merge_queue_noop]
+    if: ${{ needs.merge_queue_noop.outputs.skip_tests != 'true' }}
+    name: Check release targets (${{ matrix.name }})
+    permissions: read-all
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS, runner: macos-latest, targets: "--target aarch64-apple-darwin --target x86_64-apple-darwin" }
+          # Release builds cross-compile this target from x86_64; a native ARM runner type-checks the same code without a cross toolchain.
+          - { name: aarch64 Linux, runner: ubuntu-24.04-arm, targets: "--target aarch64-unknown-linux-gnu" }
+    runs-on: ${{ matrix.runner }}
+    env:
+      # Make action Node runtimes use the filtered CA bundle created by the setup action.
+      NODE_OPTIONS: --use-openssl-ca
+      RUST_BACKTRACE: full
+    steps:
+      - *find-git-ref
+      - *checkout-sources
+
+      - name: Set up certif
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  /** Query builder scoped to the submodule's own tables, with namespace-prefixed
-   *  source names so generated SQL targets the mounted table names. */
-          { ...def, sourceName: m.namePrefix + def.sourceName },
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc291d42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b59652a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

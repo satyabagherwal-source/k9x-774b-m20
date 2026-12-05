@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T03:35:01.881Z",
-    "lastVerified": "2026-12-05T03:35:01.881Z",
+    "lastChecked": "2026-12-05T03:46:12.721Z",
+    "lastVerified": "2026-12-05T03:46:12.721Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T03:05:29.039Z",
+    "lastChecked": "2026-12-05T03:46:06.290Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T03:05:29.039Z"
+    "lastVerified": "2026-12-05T03:46:06.290Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -900,9 +900,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-04T22:54:43.840Z",
+    "lastChecked": "2026-12-05T03:46:01.078Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-04T22:54:43.840Z"
+    "lastVerified": "2026-12-05T03:46:01.078Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1136,12 +1136,12 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T02:23:04.729Z",
-    "lastVerified": "2026-12-04T02:23:04.729Z",
+    "lastChecked": "2026-12-05T03:46:07.131Z",
+    "lastVerified": "2026-12-05T03:46:07.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
+    "contentHash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -2033,9 +2033,9 @@
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-03T19:51:59.768Z",
+    "lastChecked": "2026-12-05T03:45:51.168Z",
     "revisionIdentifier": "41347bb7",
-    "lastVerified": "2026-12-03T19:51:59.768Z"
+    "lastVerified": "2026-12-05T03:45:51.168Z"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -3527,14 +3527,14 @@
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T03:55:04.753Z",
-    "lastVerified": "2026-12-04T03:55:04.753Z",
+    "lastChecked": "2026-12-05T03:46:01.553Z",
+    "lastVerified": "2026-12-05T03:46:01.553Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
+    "contentHash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9463,9 +9463,9 @@
   "jinxiansen-swiftui": {
     "name": "SwiftUI",
     "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
-    "lastChecked": "2026-12-02T15:55:21.708Z",
+    "lastChecked": "2026-12-05T03:45:56.252Z",
     "revisionIdentifier": "d8192c12",
-    "lastVerified": "2026-12-02T15:55:21.708Z"
+    "lastVerified": "2026-12-05T03:45:56.252Z"
   },
   "iaincollins-structured-data-testing-tool": {
     "name": "structured-data-testing-tool",
@@ -15567,6 +15567,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-sage-gigaam-v4",
     "contentHash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xingchen-agi-xing4.1-preview-nvfp4": {
+    "name": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "officialUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T03:45:53.692Z",
+    "lastVerified": "2026-12-05T03:45:53.692Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+    "contentHash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

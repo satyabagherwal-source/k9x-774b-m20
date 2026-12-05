@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T03:34:52.779Z",
+  "last_updated": "2026-12-05T03:46:08.849Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "ff813d6ed055526aeca714321836b81dfc8e9824632aec3941c07641ae968691",
-      "verified_at": "2026-12-04T03:55:06.088Z",
+      "content_hash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
+      "verified_at": "2026-12-05T03:46:03.296Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:55:06.088Z"
+      "last_updated": "2026-12-05T03:46:03.296Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
-      "verified_at": "2026-12-04T02:23:05.953Z",
+      "content_hash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
+      "verified_at": "2026-12-05T03:46:08.849Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:23:05.953Z"
+      "last_updated": "2026-12-05T03:46:08.849Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -20721,14 +20721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "content_hash": "a8a4475e91fd63db90f5b3542512d9758f644a318b388ff9a4c8600823fa3592",
-      "verified_at": "2026-11-30T09:32:51.348Z",
+      "content_hash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
+      "verified_at": "2026-12-05T03:45:54.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:32:51.348Z"
+      "last_updated": "2026-12-05T03:45:54.703Z"
     },
     "spree/spree": {
       "repository": "spree/spree",
