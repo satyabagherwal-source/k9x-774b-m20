@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
   "source_version": "hf-poseljacob-inkling-2-mini-tweet-v5",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T03:02:51.414Z",
+  "timestamp": "2026-12-05T04:41:22.570Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [poseljacob/Inkling-2-Mini-tweet-v5](https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5) (Revision: `hf-poselja`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T03:02:51.414Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T04:41:22.570Z`  
 > **Learning ID**: `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5](https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T03:02:50.401Z  
+> **Harvest Timestamp**: 2026-12-05T04:41:21.274Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 73 likes
+- **Stars / Engagement**: 0 downloads | 380 likes
 
 ---
 

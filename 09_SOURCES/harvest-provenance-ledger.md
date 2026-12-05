@@ -16311,3 +16311,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-05T04:31:05.634Z |
 | `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `441c8b28` | Multi-dimensional audit evidence | 2026-12-05T04:31:12.795Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `0e9a00d4` | Multi-dimensional audit evidence | 2026-12-05T04:31:18.738Z |
+| `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-05T04:41:22.235Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `f6fe07db` | Multi-dimensional audit evidence | 2026-12-05T04:41:37.988Z |

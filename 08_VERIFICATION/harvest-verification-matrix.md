@@ -16278,3 +16278,5 @@
 | `CYCLE-20261205-0BZ1` | `2026-12-05T04:31:05.629Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`41b5b8a2...`) |
 | `CYCLE-20261205-0HHY` | `2026-12-05T04:31:12.790Z` | `buresdv/Cork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12357` | Yes (`99c13154...`) |
 | `CYCLE-20261205-0M30` | `2026-12-05T04:31:18.732Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12358` | Yes (`9f1d774b...`) |
+| `CYCLE-20261205-DJQU` | `2026-12-05T04:41:22.230Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`f374407b...`) |
+| `CYCLE-20261205-DVVZ` | `2026-12-05T04:41:37.967Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12359` | Yes (`5447f0bd...`) |

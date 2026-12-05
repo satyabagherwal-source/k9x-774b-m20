@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-QP8I",
-    "timestamp": "2026-12-03T17:24:05.058Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-QV4N",
-    "timestamp": "2026-12-03T17:24:12.695Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-3BST",
     "timestamp": "2026-12-03T17:33:54.173Z",
     "repository": "orcarouter/OrcaCyber-Nano-1.0",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DJQU",
+    "timestamp": "2026-12-05T04:41:22.230Z",
+    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DVVZ",
+    "timestamp": "2026-12-05T04:41:37.967Z",
+    "repository": "SeaQL/sea-orm",
+    "learningId": "learn-github-seaql-sea-orm",
+    "contentHash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

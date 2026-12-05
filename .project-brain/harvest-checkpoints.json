@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T04:31:18.749Z",
+  "last_updated": "2026-12-05T04:41:38.110Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "77afd258bef8fe9ad34e456db86a79f3c51a4975448500ef87ebaf076d03bd68",
-      "verified_at": "2026-12-04T03:13:36.907Z",
+      "content_hash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
+      "verified_at": "2026-12-05T04:41:38.109Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:13:36.907Z"
+      "last_updated": "2026-12-05T04:41:38.109Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -20811,14 +20811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "content_hash": "4349f11b119996be8f8678d903f0d6e61044acb87dfe35116fd8fd7ad457bdea",
-      "verified_at": "2026-12-01T03:02:51.164Z",
+      "content_hash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
+      "verified_at": "2026-12-05T04:41:22.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T03:02:51.164Z"
+      "last_updated": "2026-12-05T04:41:22.245Z"
     },
     "garrytan/gstack": {
       "repository": "garrytan/gstack",

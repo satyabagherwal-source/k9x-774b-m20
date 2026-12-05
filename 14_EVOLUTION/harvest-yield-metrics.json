@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T04:31:18.745Z",
-  "total_cycles_completed": 15415,
-  "total_learnings_persisted": 15415,
-  "total_rules_promoted": 13386,
+  "last_updated": "2026-12-05T04:41:38.049Z",
+  "total_cycles_completed": 15417,
+  "total_learnings_persisted": 15417,
+  "total_rules_promoted": 13387,
   "history": [
-    {
-      "timestamp": "2026-12-04T15:42:00.607Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T15:46:04.210Z",
-      "repository": "maxwell-model/Maxwell-V1-Flash",
-      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T16:06:24.219Z",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T04:31:18.745Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T04:41:22.241Z",
+      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T04:41:38.049Z",
+      "repository": "SeaQL/sea-orm",
+      "learningId": "learn-github-seaql-sea-orm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

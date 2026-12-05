@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T04:31:22.912Z",
-    "lastVerified": "2026-12-05T04:31:22.912Z",
+    "lastChecked": "2026-12-05T04:41:41.919Z",
+    "lastVerified": "2026-12-05T04:41:41.919Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T03:56:05.503Z",
-    "lastVerified": "2026-12-05T03:56:05.503Z",
+    "lastChecked": "2026-12-05T04:41:33.645Z",
+    "lastVerified": "2026-12-05T04:41:33.645Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1322,9 +1322,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-04T23:44:58.245Z",
+    "lastChecked": "2026-12-05T04:41:28.661Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-04T23:44:58.245Z"
+    "lastVerified": "2026-12-05T04:41:28.661Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1560,12 +1560,12 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T03:13:35.450Z",
-    "lastVerified": "2026-12-04T03:13:35.450Z",
+    "lastChecked": "2026-12-05T04:41:36.344Z",
+    "lastVerified": "2026-12-05T04:41:36.344Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "77afd258bef8fe9ad34e456db86a79f3c51a4975448500ef87ebaf076d03bd68",
+    "contentHash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2472,12 +2472,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
-    "name": "Kuddev/pebrel",
+    "name": "pebrel",
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T21:01:41.223Z",
-    "lastVerified": "2026-12-03T21:01:41.223Z",
+    "lastChecked": "2026-12-05T04:41:18.700Z",
+    "lastVerified": "2026-12-05T04:41:18.700Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
@@ -2486,7 +2486,8 @@
     "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "802dd1a5"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
     "name": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -3823,8 +3824,8 @@
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T04:44:20.966Z",
-    "lastVerified": "2026-12-04T04:44:20.966Z",
+    "lastChecked": "2026-12-05T04:41:26.143Z",
+    "lastVerified": "2026-12-05T04:41:26.143Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-liftbridge-io-liftbridge",
@@ -9543,9 +9544,9 @@
   "sventiigi-whatsnewkit": {
     "name": "WhatsNewKit",
     "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
-    "lastChecked": "2026-12-02T16:45:05.030Z",
+    "lastChecked": "2026-12-05T04:41:23.731Z",
     "revisionIdentifier": "6157c77e",
-    "lastVerified": "2026-12-02T16:45:05.030Z"
+    "lastVerified": "2026-12-05T04:41:23.731Z"
   },
   "kaiopiola-seocheck": {
     "name": "SEOCheck",
@@ -15662,6 +15663,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
     "contentHash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-poseljacob-inkling-2-mini-tweet-v5": {
+    "name": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "officialUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T04:41:21.274Z",
+    "lastVerified": "2026-12-05T04:41:21.274Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

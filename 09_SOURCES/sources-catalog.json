@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "0458f849",
+    "sourceVersion": "f6fe07db",
     "license": "Apache-2.0",
-    "contentHash": "77afd258bef8fe9ad34e456db86a79f3c51a4975448500ef87ebaf076d03bd68",
-    "lastHarvestedAt": "2026-12-04T03:13:36.899Z",
+    "contentHash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
+    "lastHarvestedAt": "2026-12-05T04:41:37.988Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {
@@ -13765,8 +13765,8 @@
     "sourceUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
     "sourceVersion": "hf-poseljacob-inkling-2-mini-tweet-v5",
     "license": "Open-Source",
-    "contentHash": "4349f11b119996be8f8678d903f0d6e61044acb87dfe35116fd8fd7ad457bdea",
-    "lastHarvestedAt": "2026-12-01T03:02:51.155Z",
+    "contentHash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
+    "lastHarvestedAt": "2026-12-05T04:41:22.235Z",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5"
   },
   "garrytan-gstack": {
