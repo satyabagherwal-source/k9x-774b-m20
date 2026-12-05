@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T07:03:03.327Z",
+  "updated_at": "2026-12-05T08:13:55.198Z",
   "statistics": {
-    "total_nodes": 742,
+    "total_nodes": 743,
     "total_edges": 290,
     "domain_distribution": {
       "D": 429,
@@ -14,7 +14,7 @@
       "K": 52,
       "L": 12,
       "G": 1,
-      "F": 43,
+      "F": 44,
       "B": 6,
       "E": 3,
       "I": 17,
@@ -16560,6 +16560,28 @@
       ],
       "created_at": "2026-12-05T07:03:03.327Z",
       "updated_at": "2026-12-05T07:03:03.327Z"
+    },
+    "DOM-F-85860ECD": {
+      "id": "DOM-F-85860ECD",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Leaked Push Identity on Turn Termination Without ActivityKit Instance (BUG-HERMEX-02)",
+      "summary": "The cleanup routine for push keys was coupled to the lifecycle teardown of `Activity<AgentRunActivityAttributes>`. If `self.activity` was `n -> State persistence must decouple the lifecycle of internal domain identities from the presence of external platform UI handles (e.g., Activit",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://uzairansaruzi-hermex/uzairansaruzi-hermex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T08:13:22.557Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (uzairansaruzi-hermex)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-05T08:13:55.198Z",
+      "updated_at": "2026-12-05T08:13:55.198Z"
     }
   },
   "edges": [

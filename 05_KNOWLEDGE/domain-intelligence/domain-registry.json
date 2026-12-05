@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T07:56:17.901Z",
-  "total_records": 3384,
+  "last_updated": "2026-12-05T08:13:58.689Z",
+  "total_records": 3387,
   "domains": {
     "A": {
       "total": 34,
@@ -1333,7 +1333,7 @@
       ]
     },
     "F": {
-      "total": 148,
+      "total": 149,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1482,7 +1482,8 @@
         "DOM-F-08093351",
         "DOM-F-D00A1EA3",
         "domain_intelligence-design-intelligence-automattic-harper-core-invariants",
-        "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants",
+        "DOM-F-85860ECD"
       ]
     },
     "G": {
@@ -3147,7 +3148,7 @@
       ]
     },
     "K": {
-      "total": 251,
+      "total": 253,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3399,7 +3400,9 @@
         "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-core-invariants",
         "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants"
       ]
     },
     "L": {
@@ -18896,8 +18899,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "9037204a168973d49f3fec605fc7785431773a1e2f7bfd0fbca6743bc7729242",
-      "created_at": "2026-12-04T07:59:59.946Z"
+      "content_hash": "d455923a13c16fedc029383cc101dfbdad2b6ec05aeb3ffbafaae62f766debb1",
+      "created_at": "2026-12-05T08:13:10.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -18965,8 +18968,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "6607cfc8fde3e52cdb3013567e2794857388edfa7246fcac183800abd6edbe38",
-      "created_at": "2026-12-04T08:00:05.669Z"
+      "content_hash": "a3acccb93d8c0383333e0020f1c1e7de21ef2c2f04fafab5563f5fa29cd72fff",
+      "created_at": "2026-12-05T08:13:58.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -30808,8 +30811,8 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-research-knowledge-intelligence-lightricks-ltx-2-5-core-in.md",
       "repository": "Lightricks/LTX-2.5",
-      "content_hash": "9525f0b09a3bc9baa10ca78032cf14ccec21137ee28cdecfd716f8c51c540971",
-      "created_at": "2026-12-01T13:35:38.397Z"
+      "content_hash": "08d1426a7994a1dc1961b4d36e11a6d5639326a60ce08f1261a225b397d0b96d",
+      "created_at": "2026-12-05T08:10:57.495Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants",
@@ -30817,8 +30820,8 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-learnings-research-knowledge-intelligence-hf-lightricks-lt.md",
       "repository": "hf-lightricks-ltx-2.5-learnings",
-      "content_hash": "56e9f403edb38ae72d6193e147915b11b709205ebb130526b5c31376300dd6a0",
-      "created_at": "2026-12-01T13:35:50.228Z"
+      "content_hash": "18fc83cf86f1c1b650c98cb3ce76a0b351d16cc527f0e2974240b8df24d4a0bc",
+      "created_at": "2026-12-05T08:13:57.462Z"
     },
     "DOM-D-B990E946": {
       "record_id": "DOM-D-B990E946",
@@ -58499,6 +58502,58 @@
       "repository": "pingcap-autoflow-learnings",
       "content_hash": "98d3a8ce6aef9ce72f0f0f671e8c2ca45be2082f95e733bd0943182f1555d329",
       "created_at": "2026-12-05T07:56:15.949Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: uzairansaruzi/hermex Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-uzairansaruzi-hermex-quality-verification-intelligence-uzairansaruzi-hermex-core.md",
+      "repository": "uzairansaruzi/hermex",
+      "content_hash": "ce695498d40d8d2c0e14c3995c7ebf5ef579f191b0c78f29e3df6cb4489c1624",
+      "created_at": "2026-12-05T08:13:19.381Z"
+    },
+    "DOM-F-85860ECD": {
+      "record_id": "DOM-F-85860ECD",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Leaked Push Identity on Turn Termination Without ActivityKit Instance (BUG-HERMEX-02)",
+      "content": "State persistence must decouple the lifecycle of internal domain identities from the presence of external platform UI handles (e.g., ActivityKit, WindowGroup).",
+      "content_hash": "ab4faa3ef0d7f96e399a40c7a2231b8da70045373471a54d121ca1680c6dd54d",
+      "summary": "The cleanup routine for push keys was coupled to the lifecycle teardown of `Activity<AgentRunActivityAttributes>`. If `self.activity` was `n -> State persistence must decouple the lifecycle of internal domain identities from the presence of external platform UI handles (e.g., Activit",
+      "provenance": {
+        "source_uri": "project://uzairansaruzi-hermex/uzairansaruzi-hermex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T08:13:22.557Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (uzairansaruzi-hermex)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `0fe0a600`. Issue #1191."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T08:13:55.151Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-uzairansaruzi-hermex-learnings-quality-verification-intelligence-uzairansaruzi-h.md",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "content_hash": "ece562b7e2c42f37422dc70c65d2481048499e4a6ee5633dc2d39dae7d32667e",
+      "created_at": "2026-12-05T08:13:56.542Z"
     }
   }
 }

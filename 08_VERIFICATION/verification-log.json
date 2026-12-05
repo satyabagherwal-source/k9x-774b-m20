@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-G5FS",
-    "timestamp": "2026-12-03T19:07:51.304Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c106adfa0ab02ed1f76b811f138a283dc157a4602c49a27024d57ec23ef7a61b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RHCK",
-    "timestamp": "2026-12-03T19:16:39.956Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "b277e57b08f2aea1ea72f9d368928c2ff777869452d4b8ee2e3f28c5e31b25b7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RJIO",
-    "timestamp": "2026-12-03T19:16:42.768Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "f3be405c999921bac035726433d752c94e032fb6f685669ecf82a9b99e9d1348",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-RPAM",
     "timestamp": "2026-12-03T19:16:50.254Z",
     "repository": "fabio-rovai/open-ontologies",
@@ -7492,6 +7447,51 @@
     "contentHash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-V2NJ",
+    "timestamp": "2026-12-05T08:10:57.199Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-XWZ6",
+    "timestamp": "2026-12-05T08:13:09.810Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Y3JH",
+    "timestamp": "2026-12-05T08:13:18.317Z",
+    "repository": "uzairansaruzi/hermex",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

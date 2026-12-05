@@ -16356,3 +16356,7 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `23bdb430` | Multi-dimensional audit evidence | 2026-12-05T07:44:55.527Z |
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-05T07:55:54.888Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `bea6675e` | Multi-dimensional audit evidence | 2026-12-05T07:56:09.077Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-05T08:10:57.204Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `60c35278` | Multi-dimensional audit evidence | 2026-12-05T08:13:09.815Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `c6ffcabd` | Multi-dimensional audit evidence | 2026-12-05T08:13:18.323Z |
+| `learn-dom-f-85860ecd` | `project://uzairansaruzi-hermex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md` | 2026-12-05T08:13:55.201Z |

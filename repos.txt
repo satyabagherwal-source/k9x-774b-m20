@@ -5704,3 +5704,7 @@ https://github.com/NeuralNomadsAI/CodeNomad
 # --- Automatically Discovered by AI Scout Engine [2026-12-05T07:02:13.572Z] ---
 # [HUGGINGFACE-AI-MODELS] black-forest-labs/flung-8b (1463 score) - Verified Hugging Face Model: black-forest-labs/flung-8b (124 likes, 223 download
 https://huggingface.co/black-forest-labs/flung-8b
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-05T08:10:38.033Z] ---
+# [MOBILE-CROSS-PLATFORM] uzairansaruzi/hermex (1514 score) - Native iPhone app for your Hermes agent
+https://github.com/uzairansaruzi/hermex

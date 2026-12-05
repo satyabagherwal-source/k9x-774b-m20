@@ -23299,5 +23299,20 @@
     "downloads": 223,
     "qualityScore": 1463,
     "discoveredAt": "2026-12-05T07:00:05.547Z"
+  },
+  {
+    "name": "hermex",
+    "fullName": "uzairansaruzi/hermex",
+    "url": "https://github.com/uzairansaruzi/hermex",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Native iPhone app for your Hermes agent",
+    "stars": 2041,
+    "forks": 286,
+    "openIssues": 79,
+    "language": "Swift",
+    "qualityScore": 1514,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-05T08:08:42.402Z"
   }
 ]

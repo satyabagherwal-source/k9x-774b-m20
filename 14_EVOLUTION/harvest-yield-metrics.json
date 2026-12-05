@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:56:09.085Z",
-  "total_cycles_completed": 15459,
-  "total_learnings_persisted": 15459,
-  "total_rules_promoted": 13409,
+  "last_updated": "2026-12-05T08:13:18.330Z",
+  "total_cycles_completed": 15462,
+  "total_learnings_persisted": 15462,
+  "total_rules_promoted": 13414,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:40:03.045Z",
-      "repository": "inworld/voice-isolator",
-      "learningId": "learn-huggingface-inworld-voice-isolator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:40:09.384Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:58:28.340Z",
-      "repository": "Reson8/Rumble-2-Flash",
-      "learningId": "learn-huggingface-reson8-rumble-2-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:58:31.303Z",
       "repository": "zed-industries/zed",
@@ -1403,6 +1382,27 @@
       "repository": "pingcap/autoflow",
       "learningId": "learn-github-pingcap-autoflow",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:10:57.211Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:13:09.822Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:13:18.330Z",
+      "repository": "uzairansaruzi/hermex",
+      "learningId": "learn-github-uzairansaruzi-hermex",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

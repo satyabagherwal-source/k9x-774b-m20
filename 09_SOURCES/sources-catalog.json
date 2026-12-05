@@ -345,8 +345,8 @@
     "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceVersion": "hf-lightricks-ltx-2.5",
     "license": "Open-Source",
-    "contentHash": "8c4ac845dd92b8aba2797252147483643cd6e7d3c9247ebfefa075084bb87dd8",
-    "lastHarvestedAt": "2026-12-01T13:35:38.036Z",
+    "contentHash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
+    "lastHarvestedAt": "2026-12-05T08:10:57.204Z",
     "learningId": "learn-huggingface-lightricks-ltx-2-5"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "8290ffe6",
+    "sourceVersion": "60c35278",
     "license": "Apache-2.0",
-    "contentHash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
-    "lastHarvestedAt": "2026-12-04T07:59:59.379Z",
+    "contentHash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
+    "lastHarvestedAt": "2026-12-05T08:13:09.815Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -14218,5 +14218,15 @@
     "contentHash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
     "lastHarvestedAt": "2026-12-05T07:02:20.096Z",
     "learningId": "learn-huggingface-black-forest-labs-flung-8b"
+  },
+  "uzairansaruzi-hermex": {
+    "repository": "uzairansaruzi/hermex",
+    "platform": "github",
+    "sourceUrl": "https://github.com/uzairansaruzi/hermex",
+    "sourceVersion": "c6ffcabd",
+    "license": "MIT",
+    "contentHash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
+    "lastHarvestedAt": "2026-12-05T08:13:18.323Z",
+    "learningId": "learn-github-uzairansaruzi-hermex"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:56:09.090Z",
+  "last_updated": "2026-12-05T08:13:18.333Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -410,14 +410,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lightricks-ltx-2-5",
-      "content_hash": "8c4ac845dd92b8aba2797252147483643cd6e7d3c9247ebfefa075084bb87dd8",
-      "verified_at": "2026-12-01T13:35:38.049Z",
+      "content_hash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
+      "verified_at": "2026-12-05T08:10:57.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:35:38.049Z"
+      "last_updated": "2026-12-05T08:10:57.213Z"
     },
     "prism-ml/Ternary-Bonsai-2-27B-gguf": {
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "b1de710a98efd0ae1b178a25899595b246ff9954e08d8afb7551dccf4f8a79b8",
-      "verified_at": "2026-12-04T07:59:59.387Z",
+      "content_hash": "a5288539de98e5934c935d908ef48fae6245ca385476bf753e6dccd19a88b18e",
+      "verified_at": "2026-12-05T08:13:09.824Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:59:59.387Z"
+      "last_updated": "2026-12-05T08:13:09.824Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -21509,6 +21509,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T07:02:20.103Z"
+    },
+    "uzairansaruzi/hermex": {
+      "repository": "uzairansaruzi/hermex",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-uzairansaruzi-hermex",
+      "content_hash": "cef86c4b7f6f03f1b3862ee536738a206a5e81ffc0fdc3905d2fc01e1c8d7cfb",
+      "verified_at": "2026-12-05T08:13:18.333Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T08:13:18.333Z"
     }
   },
   "repos": {

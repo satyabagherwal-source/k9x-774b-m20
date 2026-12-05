@@ -16323,3 +16323,7 @@
 | `CYCLE-20261205-XLNM` | `2026-12-05T07:44:55.522Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12378` | Yes (`c96b548d...`) |
 | `CYCLE-20261205-BQF6` | `2026-12-05T07:55:54.882Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`5ee51e9b...`) |
 | `CYCLE-20261205-C1DB` | `2026-12-05T07:56:09.071Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12379` | Yes (`0b659a56...`) |
+| `CYCLE-20261205-V2NJ` | `2026-12-05T08:10:57.199Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`058aaf83...`) |
+| `CYCLE-20261205-XWZ6` | `2026-12-05T08:13:09.810Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12380, Rule 12381` | Yes (`a5288539...`) |
+| `CYCLE-20261205-Y3JH` | `2026-12-05T08:13:18.317Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12382, Rule 12383, Rule 12384` | Yes (`cef86c4b...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T08:13:55.201Z` | `uzairansaruzi-hermex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-85860ECD` [Domain F] | Yes (`ab4faa3e...`) |

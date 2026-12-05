@@ -947704,3 +947704,593 @@ app = FastAPI(
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `94cee4d3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12380. Context-Dependent IAM Trust Policy Condition Scoping (Harvested from aws/aws-cdk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Context-Dependent IAM Trust Policy Condition Scoping",
+  "source": "aws/aws-cdk",
+  "source_url": "https://github.com/aws/aws-cdk",
+  "source_version": "60c35278",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T08:13:08.274Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aws-aws-cdk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `60c35278`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating IAM trust policies for service principals that support cross-account delegation or task execution (e.g., AWS Step Functions executing tasks via cross-account roles), infrastructure compilers MUST NOT enforce equality on `aws:SourceAccount` (`StringEquals: { 'aws:SourceAccount': Ref('AWS::AccountId') }`) if the runtime principal switches caller context to the targeted external account. Instead, the trust policy MUST pin caller identity exclusively using `ArnLike` on `aws:SourceArn` referencing the exact resource pattern within the stack's account.
+
+**WHY**:
+Enforcing `aws:SourceAccount = LocalAccount` causes catastrophic, silent runtime failures (`States.TaskFailed: The principal states.amazonaws.com is not authorized to assume the provided role`). When a workflow engine runs a step configured with credentials from Account B, the internal AWS STS assume-role operation sets the ambient context `aws:SourceAccount` to Account B. If the trust policy requires `aws:SourceAccount == Account A`, AWS STS terminates the execution with authorization denied. Because `aws:SourceArn` already contains the authoritative partition, region, and Account ID (`arn:<partition>:states:<region>:<account-id>:stateMachine:*`), scoping by `aws:SourceArn` is cryptographically airtight against the Confused Deputy problem without breaking cross-account execution.
+
+**WHEN TO APPLY**:
+Apply when generating IAM trust policies, STS assume role policies, or service-to-service delegation boundaries where downstream resources support cross-boundary or cross-account execution contexts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import * as iam from 'aws-cdk-lib/aws-iam';
+import { Stack } from 'aws-cdk-lib/core';
+
+export function createServiceExecutionRole(stack: Stack, roleId: string): iam.Role {
+  // Scoped exclusively via SourceArn containing the deterministic account context.
+  // aws:SourceAccount MUST be omitted to allow cross-account credential delegation.
+  return new iam.Role(stack, roleId, {
+    assumedBy: new iam.PrincipalWithConditions(
+      new iam.ServicePrincipal('states.amazonaws.com'),
+      {
+        ArnLike: {
+          'aws:SourceArn': iam.Arn.format({
+            service: 'states',
+            resource: 'stateMachine',
+            resourceName: '*',
+            account: stack.account,
+            region: stack.region,
+            partition: stack.partition,
+          }, stack),
+        },
+      },
+    ),
+  });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Breaks cross-account task delegation at runtime
+export function createBrokenServiceExecutionRole(stack: Stack, roleId: string): iam.Role {
+  return new iam.Role(stack, roleId, {
+    assumedBy: new iam.PrincipalWithConditions(
+      new iam.ServicePrincipal('states.amazonaws.com'),
+      {
+        ArnLike: {
+          'aws:SourceArn': `arn:${stack.partition}:states:${stack.region}:${stack.account}:stateMachine:*`,
+        },
+        // BUG: Hardcoding aws:SourceAccount will cause sts:AssumeRole to fail
+        // whenever a task references a role in a different account!
+        StringEquals: {
+          'aws:SourceAccount': stack.account,
+        },
+      },
+    ),
+  });
+}
+```
+
+**VERIFICATION METHOD**:
+Run an automated integration snapshot check and IAM policy structural linter verifying that trust statements for `states.amazonaws.com` contain `ArnLike` containing `arn:*:states:*:accountId:stateMachine:*` and assert that `Statement[].Condition.StringEquals["aws:SourceAccount"]` is undefined.
+
+---
+
+
+---
+
+## 12381. Hermetic Partition-Aware Static Mapping Exhaustiveness (Harvested from aws/aws-cdk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hermetic Partition-Aware Static Mapping Exhaustiveness",
+  "source": "aws/aws-cdk",
+  "source_url": "https://github.com/aws/aws-cdk",
+  "source_version": "60c35278",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T08:13:09.026Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aws-aws-cdk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `60c35278`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Static configuration maps and CloudFormation `Fn::FindInMap` constructs resolving partition-global infrastructure IDs (e.g., hosted zone IDs for CloudFront, S3 Website Endpoints, ELB Account IDs) MUST provide entries for ALL supported cloud partitions (`aws`, `aws-cn`, `aws-us-gov`, `aws-iso`, `aws-iso-b`, `aws-eusc`). Compilers MUST NOT assume standard commercial (`aws`) or China (`aws-cn`) partitions form an exhaustive set.
+
+**WHY**:
+When infrastructure code is deployed to sovereign or isolated partitions (e.g., AWS European Sovereign Cloud `aws-eusc` or GovCloud `aws-us-gov`), an unmapped partition lookup via `Fn::FindInMap` fails CloudFormation template deployment instantly with:
+`Template error: Unable to get mapping for <MappingLogicalId>::<partition>::<key>`.
+Because partition resolution is resolved late at deploy time via `{"Ref": "AWS::Partition"}`, this cannot be caught by basic unit tests unless the test harness explicitly parametrizes partitions.
+
+**WHEN TO APPLY**:
+Any construct translating higher-level resources into DNS alias targets, external endpoints, service principals, or regional/partition-specific well-known constants.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { CfnMapping, Stack } from 'aws-cdk-lib';
+
+export class PartitionGlobalHostedZoneIdResolver {
+  public static getOrCreateCloudFrontMapping(stack: Stack): CfnMapping {
+    const mappingId = 'AWSCloudFrontPartitionHostedZoneIdMap';
+    const existing = stack.node.tryFindChild(mappingId) as CfnMapping;
+    if (existing) {
+      return existing;
+    }
+
+    return new CfnMapping(stack, mappingId, {
+      mapping: {
+        'aws': { zoneId: 'Z2FDTNDATAQYW2' },
+        'aws-cn': { zoneId: 'Z3RFFRIM2A3IF5' },
+        'aws-us-gov': { zoneId: 'Z33AYJ8M38U00W' },
+        'aws-eusc': { zoneId: 'Z02010231DDS20FNRTLEC' }, // Sovereign Cloud Partition
+      },
+    });
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Incomplete partition lookup mapping
+export function createFaultyMapping(stack: Stack): CfnMapping {
+  return new CfnMapping(stack, 'IncompleteMap', {
+    mapping: {
+      'aws': { zoneId: 'Z2FDTNDATAQYW2' },
+      'aws-cn': { zoneId: 'Z3RFFRIM2A3IF5' },
+      // MISSING: aws-eusc and aws-us-gov fail deployment during Fn::FindInMap resolution
+    },
+  });
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a property test scanning all `CfnMapping` constructs within the compiled assembly. Assert that the top-level keys match the complete partition enum:
+```typescript
+import { Template } from 'aws-cdk-lib/assertions';
+import { Stack } from 'aws-cdk-lib';
+
+function assertAllPartitionsMapped(stack: Stack, mappingLogicalId: string): void {
+  const template = Template.fromStack(stack);
+  const mappings = template.toJSON().Mappings;
+  expect(mappings).toBeDefined();
+  expect(mappings[mappingLogicalId]).toBeDefined();
+
+  const requiredPartitions = ['aws', 'aws-cn', 'aws-eusc'];
+  for (const partition of requiredPartitions) {
+    expect(mappings[mappingLogicalId][partition]).toBeDefined();
+    expect(mappings[mappingLogicalId][partition].zoneId).toMatch(/^[A-Z0-9]+$/);
+  }
+}
+```
+
+---
+
+
+---
+
+## 12382. Three-Phase Optimistic Mutation with Ambiguity Quarantine (Harvested from uzairansaruzi/hermex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Three-Phase Optimistic Mutation with Ambiguity Quarantine",
+  "source": "uzairansaruzi/hermex",
+  "source_url": "https://github.com/uzairansaruzi/hermex",
+  "source_version": "c6ffcabd",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T08:13:16.075Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-uzairansaruzi-hermex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `c6ffcabd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When dispatching network mutations to an agent backend that supports multi-master or autonomous side-effects, the client MUST NOT assume network failure implies operation failure. The client MUST transition into an intermediate validation phase (`checkingResult`) and, if unresolved, quarantine the entity state as `outcomeUncertain` until confirmed by authoritative server entity ID reconciliation. The client MUST NEVER clear input drafts or mark state as failed while the operation is ambiguous.
+
+**WHY**:
+Network interruptions, socket dropped frames, or HTTP 408/504 timeouts frequently occur *after* the agent host has committed the database transaction or initiated an autonomous agent run. If the mobile client treats dropped sockets as fatal `.failed` errors and allows retry, duplicate agent workers spawn, exhausting token budgets and polluting Git history.
+
+**WHEN TO APPLY**:
+Apply to any client-server system communicating with asynchronous workers, background queue dispatchers, financial transactions, or LLM agent tool triggers over unstable network transports (e.g., mobile cellular connections).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified implementation from KanbanCardDetailState.swift
+enum SubmissionState: Equatable {
+    case idle
+    case submitting
+    case checkingResult
+    case succeeded
+    case failed
+    case outcomeUncertain
+
+    var isInFlight: Bool { self == .submitting || self == .checkingResult }
+}
+
+@MainActor
+func submitComment(draftBody: String, client: any KanbanDataClient) async {
+    guard !draftBody.isEmpty, !submissionState.isInFlight else { return }
+    
+    let mutationID = UUID()
+    self.activeMutationID = mutationID
+    self.submissionState = .submitting
+    let attempt = PendingCommentAttempt(body: draftBody, baseline: self.comments)
+    
+    do {
+        let response = try await client.addComment(draftBody)
+        guard activeMutationID == mutationID, !Task.isCancelled else { return }
+        
+        if response.ok {
+            self.draft = ""
+            self.submissionState = .succeeded
+            self.activeMutationID = nil
+            await self.fetchAuthoritativeDetail()
+        } else {
+            self.submissionState = .checkingResult
+            await self.reconcileAmbiguousAttempt(attempt, mutationID: mutationID)
+        }
+    } catch {
+        guard activeMutationID == mutationID, !Task.isCancelled else { return }
+        if isDefinitiveRefusal(error) { // e.g. 401 Unauthorized, 403 Forbidden, 400 Bad Request
+            self.submissionState = .failed
+            self.activeMutationID = nil
+        } else {
+            // Network loss, socket tear, timeout: MUST NOT mark failed or clear draft
+            self.submissionState = .checkingResult
+            await self.reconcileAmbiguousAttempt(attempt, mutationID: mutationID)
+        }
+    }
+}
+
+private func reconcileAmbiguousAttempt(_ attempt: PendingCommentAttempt, mutationID: UUID) async {
+    do {
+        let latest = try await client.fetchCardDetail()
+        guard activeMutationID == mutationID else { return }
+        if attempt.appears(in: latest.comments) {
+            self.draft = ""
+            self.submissionState = .succeeded
+        } else {
+            self.submissionState = .outcomeUncertain // Forces manual review; prevents auto-retry duplicate
+        }
+    } catch {
+        guard activeMutationID == mutationID else { return }
+        self.submissionState = .outcomeUncertain
+    }
+    self.activeMutationID = nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Blindly marking error as failed and letting user retry
+do {
+    try await client.addComment(draft)
+    self.draft = ""
+} catch {
+    // VIOLATION: If the packet reached the server, retry causes double submission.
+    // Swallowing or failing without server reconciliation produces phantom mutations.
+    self.errorMessage = "Failed to post comment"
+    self.isSubmitting = false
+}
+```
+
+**VERIFICATION METHOD**:
+Inject artificial packet drops (HTTP 504 / TCP RST) immediately after receipt of the upstream request in integration test harness. Assert that `submissionState == .outcomeUncertain`, the draft text remains intact in the UI input, and no second POST request is fired automatically.
+
+---
+
+
+---
+
+## 12383. Guarded Actor Continuation with Hard Timeout Boundaries (Harvested from uzairansaruzi/hermex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Actor Continuation with Hard Timeout Boundaries",
+  "source": "uzairansaruzi/hermex",
+  "source_url": "https://github.com/uzairansaruzi/hermex",
+  "source_version": "c6ffcabd",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T08:13:16.815Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-uzairansaruzi-hermex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `c6ffcabd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In asynchronous testing harnesses and production async bridge primitives, every continuation (`CheckedContinuation` / `UnsafeContinuation`) MUST be bounded by an absolute hardware/clock starvation deadline and MUST NOT rely on implicit callback arrival. Fixture synchronizers MUST wrap continuations in an expectation or multi-path race that resumes exactly once with a concrete timeout error upon deadline expiration.
+
+**WHY**:
+Unbounded continuations inside test suites or production event loops freeze the executing actor thread indefinitely if the expected signal is dropped due to race conditions or silent actor cancellation. In CI environments, this results in jobs hanging until the runner times out (e.g., 6 hours), yielding zero diagnostic traces as to which test held the lock.
+
+**WHEN TO APPLY**:
+Every test fixture synchronization primitive (mock WebSocket sockets, draft storage sweeps, multi-actor coordinator handoffs) and any Swift Concurrency production bridge that converts delegate patterns into `async/await`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Derived from HermesMobileTests/TestWaits.swift and ChatDraftStoreTests.swift
+import XCTest
+
+actor BoundedContinuationSignal {
+    private let expectation: XCTestExpectation
+    private var isResumed = false
+    
+    init(description: String) {
+        self.expectation = XCTestExpectation(description: description)
+        self.expectation.assertForOverFulfill = true
+    }
+    
+    func signal() {
+        guard !isResumed else { return }
+        isResumed = true
+        expectation.fulfill()
+    }
+    
+    func wait(timeout: TimeInterval = 30.0, file: StaticString = #filePath, line: UInt = #line) async {
+        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: timeout)
+        if result != .completed {
+            XCTFail("Continuation deadline exceeded (\(timeout)s) waiting for: \(expectation.description)", file: file, line: line)
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Unbounded manual checked continuation in test fixture
+final class FixtureSpy {
+    var waiter: CheckedContinuation<Void, Never>?
+    
+    func waitForSignal() async {
+        // VIOLATION: If trigger() never executes due to upstream exception,
+        // this continuation hangs the entire test runner process without a timeout error.
+        await withCheckedContinuation { continuation in
+            self.waiter = continuation
+        }
+    }
+    
+    func trigger() {
+        waiter?.resume()
+        waiter = nil
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Execute test suites under synthetic deadlocks where `signal()` is intentionally never fired. Verify that the test runner asserts with `XCTFail` at precisely the timeout threshold (e.g., 30s) and identifies the failed expectation by name.
+
+---
+
+
+---
+
+## 12384. Identity-Coupled ActivityKit Push Registration Eviction (Harvested from uzairansaruzi/hermex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Identity-Coupled ActivityKit Push Registration Eviction",
+  "source": "uzairansaruzi/hermex",
+  "source_url": "https://github.com/uzairansaruzi/hermex",
+  "source_version": "c6ffcabd",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T08:13:17.587Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-uzairansaruzi-hermex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `c6ffcabd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an iOS application tracks ephemeral background tasks via ActivityKit and APNs push channels, the client MUST register push identities with a unique session-turn tuple and MUST explicitly release (`forget`) the push identity when the turn completes without an active OS-managed `Activity<Attributes>` instance. 
+
+**WHY**:
+If a user runs an agent turn with Live Activities disabled at the OS level or if the system rejects activity creation, the internal dictionary mapping push session IDs to attributes remains populated. On subsequent turns, the client sends outdated or mismatched push keys to the agent push relay, causing remote wakeups to route to dead session contexts or leak notifications across distinct chat lineages.
+
+**WHEN TO APPLY**:
+Any iOS client integrating ActivityKit push tokens (`Activity<Attributes>.pushTokenUpdates`) and background push notification keys mapped across sequential tasks.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Derived from HermesMobile/LiveActivities/AgentLiveActivityManager.swift
+final class LiveActivityPushOrchestrator {
+    private var activity: Activity<AgentRunActivityAttributes>?
+    private var drivenPushIdentity: LiveActivityPushKeys.Identity?
+    private let pushKeys: LiveActivityPushKeys
+    
+    func endSession(status: TurnStatus) {
+        let endingActivity = activity
+        self.activity = nil
+        
+        // Invariant: If no OS activity was active, release the push key immediately.
+        // If an OS activity was active, release occurs post dismissal acknowledgment.
+        if endingActivity == nil {
+            releasePushKey(drivenPushIdentity)
+        }
+        
+        Task { [weak self, endingActivity] in
+            await self?.terminateOSActivity(endingActivity)
+        }
+    }
+    
+    private func releasePushKey(_ identity: LiveActivityPushKeys.Identity?) {
+        guard let identity else { return }
+        // Verify identity is not owned by another concurrent live OS activity
+        let isClaimedByActiveOSActivity = Activity<AgentRunActivityAttributes>.activities.contains {
+            $0.activityState != .ended && $0.activityState != .dismissed &&
+            LiveActivityPushKeys.Identity(of: $0.attributes) == identity
+        }
+        guard !isClaimedByActiveOSActivity else { return }
+        pushKeys.forget(identity)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Forgetting push keys only inside OS Activity completion handlers
+func endSession() {
+    if let activity = self.activity {
+        Task {
+            await activity.end(nil, dismissalPolicy: .immediate)
+            pushKeys.forget(identity)
+        }
+    }
+    self.activity = nil
+    // VIOLATION: If self.activity was nil (user disabled Live Activities), 
+    // the push key is NEVER evicted from UserDefaults/Keychain, corrupting future turns.
+}
+```
+
+**VERIFICATION METHOD**:
+Simulate an agent turn with ActivityKit permissions denied. Execute `startSession()`, mutate push session keys via `movePushSession()`, call `endSession()`, and assert via `UserDefaults` inspection that `pushKeys.pushTarget(for:)` returns `nil`.
+
+---

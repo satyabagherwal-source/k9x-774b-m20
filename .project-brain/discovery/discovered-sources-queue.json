@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T07:56:15.073Z",
+  "updated_at": "2026-12-05T08:13:55.270Z",
   "stats": {
-    "total_discovered": 14497,
-    "approved_pending_harvest": 13775,
+    "total_discovered": 14498,
+    "approved_pending_harvest": 13776,
     "harvested_count": 0,
     "rejected_count": 722,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13781,
+      "COMMUNITY_AND_EXPERT": 13782,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -313910,6 +313910,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
         "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-E3143271B774": {
+      "id": "SRC-E3143271B774",
+      "url": "https://github.com/uzairansaruzi/hermex",
+      "title": "https://github.com/uzairansaruzi/hermex",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T08:13:55.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
       }
     }
   }
