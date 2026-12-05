@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T01:30:12.613Z",
-  "total_cycles_completed": 15373,
-  "total_learnings_persisted": 15373,
-  "total_rules_promoted": 13362,
+  "last_updated": "2026-12-05T01:41:40.811Z",
+  "total_cycles_completed": 15376,
+  "total_learnings_persisted": 15376,
+  "total_rules_promoted": 13364,
   "history": [
-    {
-      "timestamp": "2026-12-04T09:35:28.932Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T09:35:43.393Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T09:39:55.266Z",
-      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T10:01:20.068Z",
       "repository": "thinkingmachines/Inkling-2-Small",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T01:30:12.613Z",
       "repository": "karmada-io/karmada",
       "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T01:41:28.844Z",
+      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T01:41:38.465Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T01:41:40.811Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

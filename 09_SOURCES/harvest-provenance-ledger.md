@@ -16269,3 +16269,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `728c677b` | Multi-dimensional audit evidence | 2026-12-05T01:30:00.416Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `2e556991` | Multi-dimensional audit evidence | 2026-12-05T01:30:12.605Z |
 | `learn-dom-d-1274d420` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-05T01:30:55.388Z |
+| `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-05T01:41:28.837Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `112724b0` | Multi-dimensional audit evidence | 2026-12-05T01:41:38.459Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `67489a95` | Multi-dimensional audit evidence | 2026-12-05T01:41:40.805Z |

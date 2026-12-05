@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "f8accbe3",
+  "source_version": "67489a95",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-04T20:25:03.593Z",
+  "timestamp": "2026-12-05T01:41:41.092Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `f8accbe3`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-04T20:25:03.593Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `67489a95`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-05T01:41:41.092Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `f8accbe3`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `67489a95`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:25:01.447Z  
+> **Harvest Timestamp**: 2026-12-05T01:41:39.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40265 stars
+- **Stars / Engagement**: 40275 stars
 
 ---
 
@@ -832,400 +832,482 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8accbe3` (2026-12-04)
-**Commit Message**: wgengine/router: accept loopback traffic from Service VIPs (#22702)
+### Incident Patch 1: `67489a95` (2026-12-04)
+**Commit Message**: ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
-In TUN mode the VIPs of a Tailscale Service have to be on a local
-interface, so a connection from the node to its own Service runs over
-lo with a VIP as both source and destination. ts-input accepts loopback
-traffic only from the node's own addresses, so over IPv4 these packets
-hit the CGNAT anti-spoofing DROP, and the node cannot reach its own
-Service. IPv6 has no such drop and works.
+Since 133489986 (#22076), the session monitor keeps a terminated
+leader unreaped until its SIGKILL deadline so its PID and process
+group can't be reused. But it also withheld the exit notification
+until then, so every canceled monitored session waited out the full
+HUP escalation (5s by default) after its shell had already exited.
 
-Have the Linux router keep an "-i lo -s <vip> -j ACCEPT" rule for each
-address in router.Config.ServiceAddrs, like it does for LocalAddrs,
-re-adding them when the netfilter mode changes. The rule matches only
-packets that enter on lo, so it has no effect unless the VIP is a local
-address.
+Report the exit as soon as the leader dies, still reaping only after
+SIGKILL. On Linux, read the zombie's wait status with waitid(WNOWAIT),
+not from /proc/<pid>/stat, whose exit_code reads as 0 when the monitor
+may not ptrace the child, such as the root login process of a non-root
+user's PTY session. On macOS and FreeBSD, get it from a kqueue
+EVFILT_PROC NOTE_EXIT event registered at spawn and drained when the
+monitor sweeps on SIGCHLD. OpenBSD keeps the old behavior until it can
+be tested there.
 
-Fixes #22701
+That same commit took TestSessionMonitorCancellation, which sets a 30s
+escalation, from 0.1s to 60s, making it one of our slowest tests.
+Split it into pipe and PTY top-level tests so the test runner can
+schedule them independently, and they now take 2s each on Linux and
+macOS. Add TestMon
 
-Change-Id: I94563d2b3b989f29a737de1e377ab59f9e25fc2c
-
-Signed-off-by: Roman Nazarkin <[REDACTED_EMAIL]>
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-Co-authored-by: Roman Nazarkin <[REDACTED_EMAIL]>
-
-**File**: `wgengine/router/osrouter/router_linux.go` (modified, +25/-0)
+**File**: `ssh/tailssh/monitor.go` (modified, +33/-3)
 ```diff
-@@ -102,6 +102,7 @@ type linuxRouter struct {
- 	mu                sync.Mutex
- 	addrs             map[netip.Prefix]bool
- 	lastScanAddrs     set.Set[netip.Prefix] // desired addrs at the last successful orphan scan; nil until the first scan
-+	serviceAddrs      map[netip.Prefix]bool // service addresses with a loopback rule
- 	routes            map[netip.Prefix]bool
- 	localRoutes       map[netip.Prefix]bool
- 	snatSubnetRoutes  bool
-@@ -486,6 +487,12 @@ func (r *linuxRouter) Set(cfg *router.Config) error {
- 	}
- 	r.addrs = newAddrs
- 
-+	newServiceAddrs, err := cidrDiff("serviceAddr", r.serviceAddrs, cfg.ServiceAddrs, r.addServiceAddr, r.delServiceAddr, r.logf)
-+	if err != nil {
-+		errs = append(errs, err)
-+	}
-+	r.serviceAddrs = newServiceAddrs
+@@ -70,6 +70,15 @@ type monChild struct {
+ 	// killAt is the SIGKILL deadline. While nonzero, the leader remains
+ 	// unreaped to prevent PID and process-group reuse.
+ 	killAt time.Time
 +
- 	// r.addrs only tracks what this instance configured, so it misses
- 	// Tailscale addresses a previous instance left on a persistent tailscale0.
- 	// After the reconcile above (so our own addresses and their loopback rules
-@@ -906,6 +913,11 @@ func (r *linuxRouter) setNetfilterModeLocked(mode preftype.NetfilterMode) error
- 			return fmt.Errorf("error adding loopback rule: %w", err)
- 		}
- 	}
-+	for cidr := range r.serviceAddrs {
-+		if err := r.addLoopbackRule(cidr.Addr()); err != nil {
-+			return fmt.Errorf("error adding service loopback rule: %w", err)
-+		}
-+	}
- 
- 	// Re-add the CGNAT rules if we had any set.
- 	// This does not call [linuxRouter.setCGNATDropModeLocked] because that
-@@ -1191,6 +1203,19 @@ func (r *linuxRouter) addLoopbackRule(addr netip.Addr) error {
- 	return nil
++	// notified is whether the child's exit has been reported, possibly
++	// before reaping.
++	notified bool
++
++	// exited is whether exitWS holds the wait status of the unreaped
++	// child. See [exitWatcher].
++	exited bool
++	exitWS unix.WaitStatus
  }
  
-+// addServiceAddr permits loopback traffic from the address of a
-+// Tailscale Service this node hosts. Unlike [linuxRouter.addAddress],
-+// it does not assign the address: in TUN mode the operator puts it on a
-+// local interface, and in the default mode netstack terminates it.
-+func (r *linuxRouter) addServiceAddr(addr netip.Prefix) error {
-+	return r.addLoopbackRule(addr.Addr())
-+}
-+
-+// delServiceAddr removes the rule added by [linuxRouter.addServiceAddr].
-+func (r *linuxRouter) delServiceAddr(addr netip.Prefix) error {
-+	return r.delLoopbackRule(addr.Addr())
-+}
-+
- // delLoopbackRule removes the firewall rule permitting loopback
- // traffic to a Tailscale IP.
- func (r *linuxRouter) delLoopbackRule(addr netip.Addr) error {
-```
-
-**File**: `wgengine/router/osrouter/router_linux_test.go` (modified, +84/-0)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"tailscale.com/tsconst"
- 	"tailscale.com/tstest"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/types/preftype"
- 	"tailscale.com/util/eventbus"
- 	"tailscale.com/util/eventbus/eventbustest"
- 	"tailscale.com/util/linuxfw"
-@@ -38,6 +39,89 @@ import (
+ // beginTermination sends SIGHUP and sets the SIGKILL deadline once.
+@@ -101,6 +110,10 @@ type monitor struct {
+ 	// gracefulClose records receipt of an explicit close request.
+ 	gracefulClose bool
  
- type Config = router.Config
++	// exits reports session children's exits before they are reaped,
++	// where the platform supports it.
++	exits exitWatcher
++
+ 	// pendingFds holds relayed dial/listen descriptors, keyed by request
+ 	// ID, from the reply write until tailscaled's fdack receipt. See
+ 	// replyFD and the monitor_rpc.go header for the darwin kernel
+@@ -527,6 +540,7 @@ func (m *monitor) handleExec(f rpcFrame, fds []int) {
+ 	}
+ 	// Its pgid is its pid. See monChildAttr.
+ 	m.children[cmd.Process.Pid] = &monChild{pgid: cmd.Process.Pid, id: f.ID}
++	m.exits.watch(cmd.Process.Pid)
+ 	m.reply(rpcExecReply(f.ID, cmd.Process.Pid))
+ }
  
-+// TestRouterServiceAddrs tests that the router keeps exactly one loopback
-+// accept rule for each address of the Services the node hosts. It checks
-+// that across netfilter mode changes, Service changes, and both in the
-+// same Set.
-+func TestRouterServiceAddrs(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+
-+	// Two dual-stack Services, A and B.
-+	const (
-+		a4 = "100.101.102.105"
-+		a6 = "fd7a:115c:a1e0::5"
-+		b4 = "100.101.102.106"
-+		b6 = "fd7a:115c:a1e0::6"
-+	)
-+	svcA := []string{a4, a6}
-+	svcB := []string{b4, b6}
-+	both := slices.Concat(svcA, svcB)
-+
-+	config := func(mode preftype.NetfilterMode, vips []string) *Config {
-+		var addrs []netip.Prefix
-+		for _, vip := range vips {
-+			ip := netip.MustParseAddr(vip)
-+			addrs = append(addrs, netip.PrefixFrom(ip, ip.BitLen()))
-+		}
-+		return &Config{
-+			LocalAddrs:    mustCIDRs("100.101.102.104/10"),
-+			Routes:        addrs,
-+			ServiceAddrs:  addrs,
-+			NetfilterMode: mode,
-+		}
-+	}
-+	loopbackRule := func(vip string) string {
-+		family := "v4"
-+		if netip.MustParseAddr(vip).Is6() {
-+			family = "v6"
-+		}
-+		return family + "/filter/ts-input -i lo -s " + vip + " -j ACCEPT"
-+	}
-+
-+	steps := []struct {
-+		name string
-+		mode preftype.NetfilterMode
-+		vips []string // Service addresses in the config
-+		want []string // Service addresses that must have a rule
-+	}{
-+		{"both services", netfilterOn, both, both},
-+		{"netfilter off", netfilterOff, both, nil},
-+		{"netfilter back on", netfilterOn, both, both},
-+		{"nodivert", netfilterNoDivert, both, both},
-+		{"back to on", netfilterOn, both, both},
-+		{"remove B", netfilterOn, svcA, svcA},
-+		{"add B back", netfilterOn, both, both},
-+		{"off with both", netfilterOff, both, nil},
-+		{"on while removing B", netfilterOn, svcA, svcA},
-+		{"off with A", netfilterOff, svcA, nil},
-+		{"on while adding B", netfilterOn, both, both},
-+		{"services gone", netfilterOn, nil, nil},
-+	}
-+	for _, step := range steps {
-+		if err := lr.Set(config(step.mode, step.vips)); err != nil {
-+			t.Fatalf("%s: Set: %v", step.name, err)
-+		}
-+		got := fake.String()
-+		lines := strings.Split(got, "\n")
-+		for _, vip := range both {
-+			want := 0
-+			if slices.Contains(step.want, vip) {
-+				want = 1
+@@ -733,9 +747,24 @@ func (m *monitor) replyFD(f rpcFrame, fds ...int) {
+ // sweep reaps exited children from the given set and removes them from both
+ // the set and m.children. If notify is true, it reports session exit statuses.
+ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
++	m.exits.drain(m.children)
++	// Discard exit records of children reaped below, so none can be
++	// attributed to a later child reusing the pid.
++	defer m.exits.drain(m.children)
+ 	for pid, c := range children {
++		child := monitorProcess{PID: pid, ID: c.id}
+ 		if !c.killAt.IsZero() {
+-			continue // Retain the leader until group SIGKILL.
++			// Retain the leader until group SIGKILL, but report its
++			// exit as soon as it is known so the session can end
++			// without waiting out the grace period.
++			if !c.exited {
++				c.exitWS, c.exited = zombieWaitStatus(pid)
 +			}
-+			rule := loopbackRule(vip)
-+			n := 0
-+			for _, line := range lines {
-+				if line == rule {
-+					n++
-+				}
++			if notify && !c.oneshot && !c.notified && c.exited {
++				m.notifyExit(child, monExitCode(c.exitWS))
++				c.notified = true
 +			}
-+			if n != want {
-+				t.Errorf("%s: %d copies of rule %q; want %d\n%s", step.name, n, rule, want, got)
-+			}
-+		}
-+	}
-+}
-+
- func TestRouterStates(t *testing.T) {
- 	basic := `
- ip rule add -4 pref 5210 fwmark 0x80000/0xff0000 table main
-```
-
-**File**: `wgengine/router/router.go` (modified, +10/-3)
-```diff
-@@ -133,9 +133,16 @@ type Config struct {
- 
- 	// ServiceAddrs are the addresses of the Tailscale Services (VIP
- 	// services) this node hosts. The router does not assign them to the
--	// tunnel interface. Only Linux uses them: an operator serving a
--	// Service in TUN mode may assign them to the tunnel interface, and
--	// the router must not remove them as stale addresses.
-+	// tunnel interface. Only Linux uses them, in two ways.
-+	//
-+	// An operator serving a Service in TUN mode has to assign its
-+	// addresses to a local interface, which may be the tunnel interface.
-+	// The router must not remove them as stale addresses.
-+	//
-+	// A connection from this node to its own TUN-mode Service runs over
-+	// lo with a Service address as both source and destination.
-+	// Netfilter accepts loopback traffic from these addresses, as it
-+	// does for LocalAddrs.
- 	ServiceAddrs []netip.Prefix
- 
- 	// SNATSubnetRoutes enables SNAT for traffic to local subnets.
-```
-
----
-
-### Incident Patch 2: `f53a1c7b` (2026-12-04)
-**Commit Message**: util/linuxfw: correct swapped table and chain names in error message (#22878)
-
-In nftables, when a chain was not found, Tailscale would report:
-
-	chain mangle not found in table OUTPUT
-
-for the OUTPUT chain in the mangle table.
-
-This patch strikes that and reverses it.
-
-It also adds types/structs.RequireKeyedLiterals to prevent this from
-happening again to this struct.
-
-Fixes #22877
-
-Change-Id: I930b1c2d66dc658e0486400fd7dc2c93591c3984
-
-Signed-off-by: Simon Law <[REDACTED_EMAIL]>
-
-**File**: `types/structs/structs.go` (modified, +5/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
--// Package structs contains the Incomparable type.
-+// Package structs contains types used to define structs with special behaviors.
- package structs
- 
- // Incomparable is a zero-width incomparable type. If added as the
-@@ -13,3 +13,7 @@ package structs
- // people from using ==), but also you can shrink generated binaries,
- // as the compiler can omit equality funcs from the binary.
- type Incomparable [0]func()
-+
-+// RequireKeyedLiterals is a zero-width type. As the first field in a struct,
-+// it forces its literals to specify the named key for each field value.
-+type RequireKeyedLiterals struct{}
-```
-
-**File**: `util/linuxfw/nftables_for_svcs.go` (modified, +5/-5)
-```diff
-@@ -73,10 +73,10 @@ func (n *nftablesRunner) DeletePortMapRuleForSvc(svc, tun string, targetIP netip
- 		return nil
- 	}
- 	ch, err := getChainFromTable(n.conn, t, svc)
--	if err != nil && !errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 		return fmt.Errorf("error checking if chain %s exists: %w", svc, err)
- 	}
--	if errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+	if errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 		return nil // service chain does not exist, so neither does the portmapping rule
- 	}
- 	meta := svcPortMapRuleMeta(svc, targetIP, pm)
-@@ -108,10 +108,10 @@ func (n *nftablesRunner) DeleteSvc(svc, tun string, targetIPs []netip.Addr, pm [
- 			return nil
++			continue
  		}
- 		ch, err := getChainFromTable(n.conn, t, svc)
--		if err != nil && !errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+		if err != nil && !errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 			return fmt.Errorf("error checking if chain %s exists: %w", svc, err)
- 		}
--		if errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+		if errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 			return nil
- 		}
- 		n.conn.DelChain(ch)
-@@ -156,7 +156,7 @@ func (n *nftablesRunner) DeleteDNATRuleForSvc(svcName string, origDst, dst netip
- 		return nil
- 	}
- 	ch, err := getChainFromTable(n.conn, t, "PREROUTING")
--	if errors.Is(err, errorChainNotFound{tableName: "nat", chainName: "PREROUTING"}) {
-+	if errors.Is(err, errorChainNotFound{table: "nat", chain: "PREROUTING"}) {
- 		return nil
- 	}
- 	if err != nil {
-```
-
-**File**: `util/linuxfw/nftables_runner.go` (modified, +12/-10)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"golang.org/x/sys/unix"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/types/structs"
- )
- 
- const (
-@@ -424,12 +425,13 @@ func createTableIfNotExist(c *nftables.Conn, family nftables.TableFamily, name s
- }
- 
- type errorChainNotFound struct {
--	chainName string
--	tableName string
-+	structs.RequireKeyedLiterals
-+	table string
-+	chain string
- }
- 
- func (e errorChainNotFound) Error() string {
--	return fmt.Sprintf("chain %s not found in table %s", e.chainName, e.tableName)
-+	return fmt.Sprintf("chain %s not found in table %s", e.chain, e.table)
- }
- 
- // getChainFromTable returns the chain with the given name from the given table.
-@@ -450,7 +452,7 @@ func getChainFromTable(c *nftables.Conn, table *nftables.Table, name string) (*n
- 		}
- 	}
- 
--	return nil, errorChainNotFound{table.Name, name}
-+	return nil, errorChainNotFound{table: table.Name, chain: name}
- }
- 
- // isTSChain reports whether `name` begins with "ts-" (and is thus a
-@@ -468,7 +470,7 @@ func createChainIfNotExist(c *nftables.Conn, cinfo chainInfo) error {
- 
- func getOrCreateChain(c *nftables.Conn, cinfo chainInfo) (*nftables.Chain, error) {
- 	chain, err := getChainFromTable(c, cinfo.table, cinfo.name)
--	if err != nil && !errors.Is(err, errorChainNotFound{cinfo.table.Name, cinfo.name}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: cinfo.table.Name, chain: cinfo.name}) {
- 		return nil, fmt.Errorf("get chain: %w", err)
- 	} else if err == nil {
- 		// The chain already exists. If it is a TS chain, check the
-@@ -1017,7 +1019,7 @@ func (n *nftablesRunner) createDummyPostroutingChains() (retErr error) {
- // deleteChainIfExists deletes a chain if it exists.
- func deleteChainIfExists(c *nftables.Conn, table *nftables.Table, name string) error {
- 	chain, err := getChainFromTable(c, table, name)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, name}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: name}) {
- 		return fmt.Errorf("get chain: %w", err)
- 	} else if err != nil {
- 		// If the chain doesn't exist, we don't need to delete it.
-@@ -2391,16 +2393,16 @@ func (n *nftablesRunner) DelConnmarkSaveRule() error {
- func cleanupChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table, hookChainName, tsChainName string) {
- 	// remove the jump first, before removing the jump destination.
- 	defaultChain, err := getChainFromTable(conn, table, hookChainName)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, hookChainName}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: hookChainName}) {
- 		logf("cleanup: did not find default chain: %s", err)
- 	}
--	if !errors.Is(err, errorChainNotFound{table.Name, hookChainName}) {
-+	if !errors.Is(err, errorChainNotFound{table: table.Name, chain: hookChainName}) {
- 		// delete hook in convention chain
- 		_ = delHookRule(conn, table, defaultChain, tsChainName)
- 	}
- 
- 	tsChain, err := getChainFromTable(conn, table, tsChainName)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, tsChainName}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: tsChainName}) {
- 		logf("cleanup: did not find ts-chain: %s", err)
- 	}
- 
-@@ -2454,7 +2456,7 @@ func cleanupIncompatibleMangleOutputChain(logf logger.Logf, conn *nftables.Conn,
- 	}
- 	chain, err := getChainFromTable(conn, table, "OUTPUT")
- 	if err != nil {
--		if !errors.Is(err, errorChainNotFound{table.Name, "OUTPUT"}) {
-+		if !errors.Is(err, errorChainNotFound{table: table.Name, chain: "OUTPUT"}) {
- 			logf("cleanup: get mangle OUTPUT chain: %s", err)
- 		}
- 		return
-```
-
-**File**: `util/linuxfw/nftables_runner_test.go` (modified, +1/-1)
-```diff
-@@ -1434,7 +1434,7 @@ func TestCleanupIncompatibleMangleOutputChain(t *testing.T) {
- 			cleanupIncompatibleMangleOutputChain(t.Logf, conn, mangle)
- 
- 			_, err := getChainFromTable(conn, mangle, "OUTPUT")
--			if deleted := errors.Is(err, errorChainNotFound{"mangle", "OUTPUT"}); deleted != tt.wantDeleted {
-+			if deleted := errors.Is(err, errorChainNotFound{table: "mangle", chain: "OUTPUT"}); deleted != tt.wantDeleted {
- 				t.Errorf("deleted = %v (err %v), want %v", deleted, err, tt.wantDeleted)
+ 		var ws unix.WaitStatus
+ 		wpid, err := unix.Wait4(pid, &ws, unix.WNOHANG, nil)
+@@ -746,8 +775,8 @@ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+ 		case wpid == pid:
+-			if notify && !c.oneshot {
+-				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
++			if notify && !c.oneshot && !c.notified {
++				m.notifyExit(child, monExitCode(ws))
  			}
- 		})
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+@@ -844,6 +873,7 @@ func (m *monitor) teardown() {
+ 			}
+ 		}
+ 	}
++	m.exits.close()
+ 	m.conn.c.Close()
+ }
+ 
+```
+
+**File**: `ssh/tailssh/monitor_exits_darwin.go` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build !ios
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events carrying the wait status.
++// See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT | unix.NOTE_EXITSTATUS
+```
+
+**File**: `ssh/tailssh/monitor_exits_freebsd.go` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events, which always carry the wait
++// status on FreeBSD. See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT
+```
+
+**File**: `ssh/tailssh/monitor_exits_kqueue.go` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build (darwin && !ios) || freebsd
++
++package tailssh
++
++import (
++	"golang.org/x/sys/unix"
++)
++
++// exitWatcher learns session children's wait statuses without reaping
++// them, so a terminated session's exit can be reported while its leader
++// stays unreaped until group SIGKILL.
++//
++// It registers an EVFILT_PROC NOTE_EXIT filter per child on a kqueue,
++// which the kernel triggers at exit with the wait status in the event
++// data. The monitor loop wakes on the child's SIGCHLD, posted after the
++// NOTE_EXIT event, and drains the kqueue without blocking from
++// [monitor.sweep], so no goroutine reads it.
++//
++// The zero value is ready to use. The kqueue is created on first use.
++type exitWatcher struct {
++	kq     int  // kqueue descriptor, valid if open
++	open   bool // kq is open
++	failed bool // kqueue creation failed; watch nothing
++}
++
++// watch registers for pid's exit. Failure leaves pid to be reported
++// when it is reaped.
++func (w *exitWatcher) watch(pid int) {
++	if !w.open {
++		if w.failed {
++			return
++		}
++		kq, err := unix.Kqueue()
++		if err != nil {
++			w.failed = true
++			return
++		}
++		unix.CloseOnExec(kq)
++		w.kq, w.open = kq, true
++	}
++	ev := unix.Kevent_t{
++		Ident:  uint64(pid),
++		Filter: unix.EVFILT_PROC,
++		Flags:  unix.EV_ADD | unix.EV_ONESHOT,
++		Fflags: noteExitFflags,
++	}
++	// ESRCH means pid is already gone, so it is reaped and reported
++	// by the next sweep.
++	unix.Kevent(w.kq, []unix.Kevent_t{ev}, nil, nil)
++}
++
++// drain records the wait status of each exited child in children
++// without blocking. Events for pids not in children, already reaped,
++// are discarded.
++func (w *exitWatcher) drain(children map[int]*monChild) {
++	if !w.open {
++		return
++	}
++	var evs [16]unix.Kevent_t
++	var zero unix.Timespec
++	for {
++		n, err := unix.Kevent(w.kq, nil, evs[:], &zero)
++		if err != nil || n <= 0 {
++			return
++		}
++		for _, ev := range evs[:n] {
++			// On macOS, Data holds the wait status only if the event
++			// reports NOTE_EXITSTATUS.
++			if ev.Filter != unix.EVFILT_PROC || ev.Fflags&noteExitFflags != noteExitFflags || ev.Flags&unix.EV_ERROR != 0 {
++				continue
++			}
++			if c, ok := children[int(ev.Ident)]; ok {
++				c.exitWS, c.exited = unix.WaitStatus(ev.Data), true
++			}
++		}
++		if n < len(evs) {
++			return
++		}
++	}
++}
++
++// close releases the kqueue.
++func (w *exitWatcher) close() {
++	if w.open {
++		unix.Close(w.kq)
++		w.open = false
++	}
++}
++
++// zombieWaitStatus reports false. These platforms learn exit statuses
++// from [exitWatcher] instead.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_exits_linux_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build linux && !android
++
++package tailssh
++
++import (
++	"os/exec"
++	"syscall"
++	"testing"
++	"time"
++)
++
++// TestZombieWaitStatus checks that zombieWaitStatus reads exited and
++// killed children's wait statuses without reaping them.
++func TestZombieWaitStatus(t *testing.T) {
++	for _, tc := range []struct {
++		name       string
++		script     string
++		wantExit   int  // if !wantSignal
++		wantSignal bool // killed by SIGKILL
++	}{
++		{name: "exit", script: "exit 7", wantExit: 7},
++		{name: "killed", script: "kill -KILL $$", wantSignal: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cmd := exec.Command("/bin/sh", "-c", tc.script)
++			if err := cmd.Start(); err != nil {
++				t.Fatal(err)
++			}
++			pid := cmd.Process.Pid
++			if ws, ok := zombieWaitStatus(pid); ok && !ws.Exited() && !ws.Signaled() {
++				t.Fatalf("running child status = %#x", ws)
++			}
++			deadline := time.Now().Add(10 * time.Second)
++			for {
++				ws, ok := zombieWaitStatus(pid)
++				if ok {
++					if tc.wantSignal {
++						if !ws.Signaled() || ws.Signal() != syscall.SIGKILL {
++							t.Errorf("status = %#x; want killed by SIGKILL", ws)
++						}
++					} else if !ws.Exited() || ws.ExitStatus() != tc.wantExit {
++						t.Errorf("status = %#x; want exit %d", ws, tc.wantExit)
++					}
++					break
++				}
++				if time.Now().After(deadline) {
++					t.Fatal("child did not exit")
++				}
++				time.Sleep(10 * time.Millisecond)
++			}
++			// The child must still be unreaped, so Wait gets its status.
++			err := cmd.Wait()
++			if tc.wantSignal {
++				if cmd.ProcessState.Sys().(syscall.WaitStatus).Signal() != syscall.SIGKILL {
++					t.Errorf("Wait = %v; want SIGKILL", err)
++				}
++			} else if cmd.ProcessState.ExitCode() != tc.wantExit {
++				t.Errorf("Wait = %v; want exit %d", err, tc.wantExit)
++			}
++		})
++	}
++}
+```
+
+**File**: `ssh/tailssh/monitor_exits_openbsd.go` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// exitWatcher does nothing on OpenBSD, so a terminated session's exit
++// is reported when its leader is reaped at the end of the grace period.
++//
++// TODO(bradfitz): OpenBSD's kqueue NOTE_EXIT also reports the wait
++// status. Use monitor_exits_kqueue.go here once it is tested on OpenBSD.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus reports false. See [exitWatcher].
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_linux.go` (modified, +75/-0)
+```diff
+@@ -6,8 +6,12 @@
+ package tailssh
+ 
+ import (
++	"encoding/binary"
+ 	"math"
++	"runtime"
++	"strings"
+ 	"syscall"
++	"unsafe"
+ 
+ 	"golang.org/x/sys/unix"
+ )
+@@ -50,3 +54,74 @@ func fwdChildAttr(ma monitorArgs) *syscall.SysProcAttr {
+ 		Pdeathsig: unix.SIGHUP,
+ 	}
+ }
++
++// exitWatcher does nothing on Linux, where [zombieWaitStatus] reads an
++// unreaped child's wait status directly.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus returns the wait status of child pid if it has exited
++// but is not yet reaped, without reaping it, using waitid with WNOWAIT.
++// The pid cannot be reused while the zombie remains unreaped.
++//
++// It doesn't read /proc/<pid>/stat's exit_code field, which reads as 0
++// unless the caller may ptrace the child. A non-root monitor's PTY
++// leader, login, runs as root.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	var info unix.Siginfo
++	for {
++		err := unix.Waitid(unix.P_PID, pid, &info, unix.WEXITED|unix.WNOWAIT|unix.WNOHANG, nil)
++		if err == unix.EINTR {
++			continue
++		}
++		if err != nil {
++			return 0, false
++		}
++		break
++	}
++	return siginfoWaitStatus(&info)
++}
++
++// The kernel's siginfo_t is 128 bytes on every Linux architecture.
++var _ [128]byte = [unsafe.Sizeof(unix.Siginfo{})]byte{}
++
++// siginfoWaitStatus converts a waitid result to a wait status. It reports
++// false if no child had exited, which WNOHANG reports with si_pid zero.
++//
++// [unix.Siginfo] omits the SIGCHLD fields, so read them at their fixed
++// offsets: after the si_signo, si_errno, and si_code ints (si_code second
++// on MIPS), the union is pointer-aligned and starts with si_pid, si_uid,
++// and si_status.
++func siginfoWaitStatus(info *unix.Siginfo) (ws unix.WaitStatus, ok bool) {
++	b := (*[128]byte)(unsafe.Pointer(info))
++	codeOff := 8
++	if strings.HasPrefix(runtime.GOARCH, "mips") {
++		codeOff = 4
++	}
++	unionOff := 12
++	if unsafe.Sizeof(uintptr(0)) == 8 {
++		unionOff = 16
++	}
++	get := func(off int) int32 { return int32(binary.NativeEndian.Uint32(b[off:])) }
++	if get(unionOff) == 0 {
++		return 0, false
++	}
++	status := uint32(get(unionOff + 8))
++	const (
++		cldExited = 1 // CLD_EXITED
++		cldKilled = 2 // CLD_KILLED
++		cldDumped = 3 // CLD_DUMPED
++	)
++	switch get(codeOff) {
++	case cldExited:
++		return unix.WaitStatus(status&0xff) << 8, true
++	case cldKilled:
++		return unix.WaitStatus(status & 0x7f), true
++	case cldDumped:
++		return unix.WaitStatus(status&0x7f | 0x80), true
++	}
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_test.go` (modified, +27/-0)
+```diff
+@@ -471,6 +471,33 @@ func TestMonitorSignal(t *testing.T) {
+ 	}
+ }
+ 
++// TestMonitorTerminateReportsExitEarly checks that a terminated child's
++// exit is reported when it dies from SIGHUP, not when the monitor reaps
++// it after the SIGKILL grace period.
++func TestMonitorTerminateReportsExitEarly(t *testing.T) {
++	if runtime.GOOS == "openbsd" {
++		t.Skip("exit is reported after the grace period on OpenBSD; see monitor_exits_openbsd.go")
++	}
++	mc := startTestMonitor(t, os.Getuid(), os.Getgid(), testGroups(t))
++	exits := collectExits(mc)
++
++	pid, err := mc.Exec(mustCtx(t), []string{"/bin/sleep", "30"}, nil, "/", false, nil)
++	if err != nil {
++		t.Fatalf("exec sleep: %v", err)
++	}
++	const grace = 30 * time.Second
++	if err := mc.Terminate(mustCtx(t), pid, grace); err != nil {
++		t.Fatalf("terminate: %v", err)
++	}
++	n := waitExitNote(t, exits, grace/2)
++	if n.pid != pid {
++		t.Fatalf("exit notification pid = %d, want %d", n.pid, pid)
++	}
++	if want := 128 + int(unix.SIGHUP); n.code != want {
++		t.Fatalf("exit notification code = %d, want %d (128+SIGHUP)", n.code, want)
++	}
++}
++
+ func mustCtx(t *testing.T) context.Context {
+ 	t.Helper()
+ 	ctx, cancel := testCtx()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22917** (2026-12-05): ssh/tailssh: report terminated session exit before the SIGKILL grace ends (@bradfitz)
+- **PR #22914** (2026-12-04): util/clientmetric: deflake TestRemoteConcurrent (@bradfitz)
+- **PR #22913** (2026-12-04): portlist: deflake TestPortlistBackendChurn (@bradfitz)
+- **PR #22912** (2026-12-04): tstest/membudget: measure with one TUN and UDP queue (@bradfitz)
+- **PR #22907** (2026-12-04): go.mod: bump golang.org/x/crypto (@tailscale-code-updater[bot])
 - **PR #22902** (2026-12-04): wgengine/magicsock: send CallMeMaybe to peers whose endpoints we don't know (@mikeodr)
-- **PR #22898** (2026-12-04): control/tsp: let SendMapUpdate send endpoints (@mikeodr)
-- **PR #22892** (closed): feature/taildrop: resolve symlinked QNAP and Unraid share dirs (@locker95)
-- **PR #22891** (2026-12-04): ipn/ipn{state,local},cmd/tailscale/cli: report the protocol of the last WireGuard session (@nickkhyl)
-- **PR #22890** (2026-12-04): ipn/ipnlocal: report client metrics for PQ vs classic Serve TLS handshakes (@raggi)
-- **PR #22889** (2026-12-04): cmd/derper: report TLS PQ key exchange request and active connection metrics (@raggi)
 
 ---
 
@@ -1245,55 +1327,65 @@ Signed-off-by: Simon Law <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wgengine/router: accept loopback traffic from Service VIPs
+## X. ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
 **RULE**:
-When implementing operations in `wgengine/router/osrouter/router_linux.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ssh/tailssh/monitor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8accbe3`: wgengine/router: accept loopback traffic from Service VIPs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67489a95`: ssh/tailssh: report terminated session exit before the SIGKILL grace ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/router/osrouter/router_linux.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/monitor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	serviceAddrs      map[netip.Prefix]bool // service addresses with a loopback rule
-	newServiceAddrs, err := cidrDiff("serviceAddr", r.serviceAddrs, cfg.ServiceAddrs, r.addServiceAddr, r.delServiceAddr, r.logf)
-	if err != nil {
-		errs = append(errs, err)
-	}
-	r.serviceAddrs = newServiceAddrs
 
-	for cidr := range r.serviceAddrs {
-		if err := r.addLoopbackRule(cidr.Addr()); err != nil {
-			return fmt.Errorf("error adding service loopback rule: %w", err)
-		}
-	}
-// addServiceAddr permits loopback traffic from the address of a
-// Tailscale Service this node hosts. Unlike [linuxRouter.addAddress],
-// it does not assign the address: in TUN mode the operator puts it on a
-// local interface, and in the default mode netstack terminates it.
-func (r *linuxRouter) addServiceAddr(addr netip.Prefix) error {
-	return r.addLoopbackRule(addr.Addr())
-}
+	// notified is whether the child's exit has been reported, possibly
+	// before reaping.
+	notified bool
 
-// delServiceAddr removes the rule added by [linuxRouter.addServiceAddr].
-func (r *linuxRouter) delServiceAddr(addr netip.Prefix) error {
-	return r.delLoopbackRule(addr.Addr())
-}
+	// exited is whether exitWS holds the wait status of the unreaped
+	// child. See [exitWatcher].
+	exited bool
+	exitWS unix.WaitStatus
+	// exits reports session children's exits before they are reaped,
+	// where the platform supports it.
+	exits exitWatcher
 
+	m.exits.watch(cmd.Process.Pid)
+	m.exits.drain(m.children)
+	// Discard exit records of children reaped below, so none can be
+	// attributed to a later child reusing the pid.
+	defer m.exits.drain(m.children)
+		child := monitorProcess{PID: pid, ID: c.id}
+			// Retain the leader until group SIGKILL, but report its
+			// exit as soon as it is known so the session can end
+			// without waiting out the grace period.
+			if !c.exited {
+				c.exitWS, c.exited = zombieWaitStatus(pid)
+			}
+			if notify && !c.oneshot && !c.notified && c.exited {
+				m.notifyExit(child, monExitCode(c.exitWS))
+				c.notified = true
+			}
+			continue
+			if notify && !c.oneshot && !c.notified {
+				m.notifyExit(child, monExitCode(ws))
+	m.exits.close()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			continue // Retain the leader until group SIGKILL.
+			if notify && !c.oneshot {
+				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8accbe3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67489a95` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

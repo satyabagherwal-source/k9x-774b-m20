@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T01:31:00.719Z",
+  "last_updated": "2026-12-05T01:41:47.206Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30669,
+  "total_items": 30674,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "f8accbe3",
-      "content_hash": "75a6f112967c3a8ed2dcb3236b0b0c9df014e98ae34cd392ff7853c3d479d19f",
+      "source_version": "67489a95",
+      "content_hash": "ce8efe80f334fc546bb6247d9a2554efbd3879ac005ba65ec3fe13f2aababf7b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:25:04.267Z"
+      "persisted_at": "2026-12-05T01:41:41.612Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226405,8 +226405,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "f8accbe3",
-      "content_hash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
+      "source_version": "67489a95",
+      "content_hash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226684,6 +226684,11 @@
           "number": 12289,
           "title": "wgengine/router: accept loopback traffic from Service VIPs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12339,
+          "title": "ssh/tailssh: report terminated session exit before the SIGKILL grace ends",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226691,7 +226696,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:25:02.826Z",
+      "verified_at": "2026-12-05T01:41:40.489Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226794,9 +226799,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c79f1f5a24ef006ee6bb0001ceb128bcca470f9ac4d003be4bd8721e6ea5ca12",
+      "content_hash": "97ebee7844accb989c7603ced98d3b7033a6c8cc39213cfa31a7b5964b07efaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:36:08.657Z"
+      "persisted_at": "2026-12-05T01:41:47.206Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -230647,8 +230652,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "c47bc6cf",
-      "content_hash": "a0f6c0dd89d7088b9a70857462ff6426d7e1053b50ebb4e2faa885516158371b",
+      "source_version": "112724b0",
+      "content_hash": "adbdae25b7e9ab27f77547d4e9f40054cfa009199cd72f1d3db0ac10a6a1017e",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -230691,6 +230696,11 @@
           "number": 12149,
           "title": "docs(api): document that local rate limit buckets reset on config reload",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12338,
+          "title": "remove unused frontend TLS client certificate fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230698,7 +230708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:54:20.823Z",
+      "verified_at": "2026-12-05T01:41:38.141Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230740,10 +230750,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "0ca84669",
-      "content_hash": "87c1a497e7297623ccc06eaf9b790677f19e4c1038c0399544aa8cdd03301f8f",
+      "source_version": "112724b0",
+      "content_hash": "6a0b46e0f417bda08fa938490326b6e7f837aa9f5ff9e68f75cb6e349fa258d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:42:58.229Z"
+      "persisted_at": "2026-12-05T01:41:39.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway",
@@ -230752,10 +230762,10 @@
       "relative_path": "08_VERIFICATION/kgateway-dev-kgateway-verification-protocol-empirical-defect-shield-for-kgateway.md",
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev/kgateway",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "c47bc6cf",
-      "content_hash": "ce16f4b4399daa9dfb7dcad03501e611e46c0b4a5d3d1d34d7543eb7866fbc83",
+      "source_version": "112724b0",
+      "content_hash": "c79767139ce4f5e632e13a16be4e6ee5926b0adefcf0434cbfce033fff6fbdb5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:54:22.228Z"
+      "persisted_at": "2026-12-05T01:41:39.257Z"
     },
     "learn-github-materializeinc-materialize": {
       "learning_id": "learn-github-materializeinc-materialize",
@@ -231020,9 +231030,9 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "c33f5970c46a450178b81979202b3c473b423e603f1b9bb417463912d2ee2ec9",
+      "content_hash": "2fc8968beb90478b11e10f21150358c259df36201fc2368718634a0f4ce407dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:43:50.078Z"
+      "persisted_at": "2026-12-05T01:41:45.819Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning",
@@ -231032,9 +231042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev-kgateway-learnings",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "247d2571050c47e10759485befe53d33257637ada1262792da475d69cd39692c",
+      "content_hash": "1f4a619ab96317e97e791f66fdf125340c45155dec67f709d0e6af3f91e8f792",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:54:32.925Z"
+      "persisted_at": "2026-12-05T01:41:46.078Z"
     },
     "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf": {
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
@@ -302808,10 +302818,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "ec75c026",
-      "content_hash": "95eae131db44316105513295dc3e7d943d2c97b5301d1003cfc6ca12fadbf991",
+      "source_version": "67489a95",
+      "content_hash": "243f9b9ced6f8af37c579139521d2b9bd85eb6ae49a839a97aa57f012a302ab1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T01:18:26.581Z"
+      "persisted_at": "2026-12-05T01:41:41.360Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -302847,9 +302857,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d44a7537a24200990d608dfaed9e7be7349472cfab1c4389b5fac9d9e612098",
+      "content_hash": "4abaf9f17d50e30d7e9eb7d48561646a08383bdd7a23f782b432bd676f0506fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T01:18:36.232Z"
+      "persisted_at": "2026-12-05T01:41:46.959Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -357878,7 +357888,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "76050d0de000e23350d3783b5c0a8245b647bd848c10b5ec44e15376c574a13c",
+      "content_hash": "616e2fbd5ee62366cc8f15752b22a999a0cfb42542138a87877e6ccbfa88584b",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "promoted_rules": [],
@@ -357887,7 +357897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:03:03.798Z",
+      "verified_at": "2026-12-05T01:41:28.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357904,9 +357914,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "ab60521ca4f64a9e3ccbf2e2f75802194650aa506b8551459ba51d9846abaf3e",
+      "content_hash": "c5d1ec90a693a72f72208ca87fd2505f498ee78164c64cee609adf013a753dfa",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:03:04.324Z"
+      "persisted_at": "2026-12-05T01:41:29.129Z"
     },
     "learn-huggingface-krafton-raon-1-mini": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
@@ -358033,9 +358043,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a99ea1602fda8b356ea3e8495c8df8f033e6966e75c371eddf427a4283bf319",
+      "content_hash": "c071855819aa6d7d23dff4c46b9cec980f4002c71428798279b4fc65ee195b11",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:03:16.233Z"
+      "persisted_at": "2026-12-05T01:41:44.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants",
@@ -425246,6 +425256,70 @@
       "verified": true,
       "brain_readback": true,
       "verified_at": "2026-12-05T01:30:12.222Z"
+    },
+    "rule-12338": {
+      "learning_id": "rule-12338",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12338,
+      "title": "remove unused frontend TLS client certificate fixtures",
+      "source_url": "https://github.com/kgateway-dev/kgateway",
+      "source_version": "112724b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:41:38.141Z"
+    },
+    "candidate_directive-remove-unused-frontend-tls-client-certificate-fixtures": {
+      "item_id": "candidate_directive-remove-unused-frontend-tls-client-certificate-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YF5N-remove-unused-frontend-tls-client-certificate-fixtures.md",
+      "title": "remove unused frontend TLS client certificate fixtures",
+      "repository": "kgateway-dev/kgateway",
+      "source_version": "112724b0",
+      "content_hash": "fae1ed13c71dfdc0f7266b10cfabee7804323a47129119e0115e6f447fae47ff",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T01:41:38.748Z"
+    },
+    "rule-12339": {
+      "learning_id": "rule-12339",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12339,
+      "title": "ssh/tailssh: report terminated session exit before the SIGKILL grace ends",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "67489a95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:41:40.489Z"
+    },
+    "candidate_directive-ssh-tailssh-report-terminated-session-exit-before-the-sigkill-grace-ends": {
+      "item_id": "candidate_directive-ssh-tailssh-report-terminated-session-exit-before-the-sigkill-grace-ends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YLA6-ssh-tailssh-report-terminated-session-exit-before-the-sigkill-grace-ends.md",
+      "title": "ssh/tailssh: report terminated session exit before the SIGKILL grace ends",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ce61799b08ccbc46536598efe79c08b2c03f560640869c5cb967491666330ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T01:41:46.686Z"
+    },
+    "candidate_directive-test-remove-unused-frontend-tls-client-certificate-fixtures": {
+      "item_id": "candidate_directive-test-remove-unused-frontend-tls-client-certificate-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YKF4-test-remove-unused-frontend-tls-client-certificate-fixtures.md",
+      "title": "test: remove unused frontend TLS client certificate fixtures",
+      "repository": "kgateway-dev-kgateway-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f302238f05f723e2098ca3d00c6b6f7462981603790614df6156fff96511a06d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T01:41:45.569Z"
     }
   },
   "ai-builder-brain": {

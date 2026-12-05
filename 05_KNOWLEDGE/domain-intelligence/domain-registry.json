@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T01:31:00.070Z",
+  "last_updated": "2026-12-05T01:41:46.959Z",
   "total_records": 3375,
   "domains": {
     "A": {
@@ -15431,8 +15431,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "87c1a497e7297623ccc06eaf9b790677f19e4c1038c0399544aa8cdd03301f8f",
-      "created_at": "2026-12-01T01:42:58.229Z"
+      "content_hash": "6a0b46e0f417bda08fa938490326b6e7f837aa9f5ff9e68f75cb6e349fa258d7",
+      "created_at": "2026-12-05T01:41:39.009Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -15593,8 +15593,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "c33f5970c46a450178b81979202b3c473b423e603f1b9bb417463912d2ee2ec9",
-      "created_at": "2026-12-01T01:43:50.078Z"
+      "content_hash": "2fc8968beb90478b11e10f21150358c259df36201fc2368718634a0f4ce407dd",
+      "created_at": "2026-12-05T01:41:45.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -33017,8 +33017,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "95eae131db44316105513295dc3e7d943d2c97b5301d1003cfc6ca12fadbf991",
-      "created_at": "2026-12-04T01:18:26.581Z"
+      "content_hash": "243f9b9ced6f8af37c579139521d2b9bd85eb6ae49a839a97aa57f012a302ab1",
+      "created_at": "2026-12-05T01:41:41.360Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33068,8 +33068,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "2d44a7537a24200990d608dfaed9e7be7349472cfab1c4389b5fac9d9e612098",
-      "created_at": "2026-12-04T01:18:36.232Z"
+      "content_hash": "4abaf9f17d50e30d7e9eb7d48561646a08383bdd7a23f782b432bd676f0506fa",
+      "created_at": "2026-12-05T01:41:46.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
@@ -45915,8 +45915,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-research-knowledge-intelligence-nvidia-nem.md",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "content_hash": "ab60521ca4f64a9e3ccbf2e2f75802194650aa506b8551459ba51d9846abaf3e",
-      "created_at": "2026-11-29T06:03:04.324Z"
+      "content_hash": "c5d1ec90a693a72f72208ca87fd2505f498ee78164c64cee609adf013a753dfa",
+      "created_at": "2026-12-05T01:41:29.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants",
@@ -45975,8 +45975,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
-      "content_hash": "1a99ea1602fda8b356ea3e8495c8df8f033e6966e75c371eddf427a4283bf319",
-      "created_at": "2026-11-29T06:03:16.233Z"
+      "content_hash": "c071855819aa6d7d23dff4c46b9cec980f4002c71428798279b4fc65ee195b11",
+      "created_at": "2026-12-05T01:41:44.862Z"
     },
     "DOM-D-0A1336C6": {
       "record_id": "DOM-D-0A1336C6",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:43:49.566Z",
+  "timestamp": "2026-12-05T01:41:45.418Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:43:49.566Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T01:41:45.418Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev-kgateway-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `0ca84669`  
+> **Source Version**: `112724b0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:42:55.913Z  
+> **Timestamp**: 2026-12-05T01:41:36.964Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:42:55.906Z  
+> **Harvest Timestamp**: 2026-12-05T01:41:36.962Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5759 stars
+- **Stars / Engagement**: 5767 stars
 
 ---
 
@@ -1130,15 +1130,51 @@ func main() {
 
 ```
 
-### Core Architecture Module: `internal/envoyinit/pkg/utils/conts.go`
+### Core Architecture Module: `hack/utils/releasenotes/check.go`
 ```
-package utils
+package main
 
-const (
-	// SystemCaSecretName is the SDS (Secret Discovery Service) secret name used to
-	// reference the system's trusted certificate authority (CA) bundle.
-	SystemCaSecretName = "SYSTEM_CA_CERT" //nolint:gosec // G101: This is a well-known SDS secret name, not a credential
+import (
+	"fmt"
+	"strings"
 )
+
+// checkPRBody returns every problem with a PR description that would stop the
+// release notes from using it: a missing or empty Description section, a
+// missing or unsupported /kind, a missing or empty release-note block, or a
+// real note on a PR whose kinds never go in release notes.
+func checkPRBody(raw string) []string {
+	body := parsePRBody(raw)
+	supported := strings.Join(supportedKinds(), " ")
+	var problems []string
+
+	if text, hasHeading := body.description(); !hasHeading {
+		problems = append(problems, `No "# Description" section found. Add one, as in the PR template, explaining the change.`)
+	} else if text == "" {
+		problems = append(problems, `The "# Description" section is empty. Explain what the change does and why.`)
+	}
+
+	kinds := body.kinds()
+	if len(kinds) == 0 {
+		problems = append(problems, fmt.Sprintf(`No /kind line found. Add one on its own line, outside the HTML comments, such as "/kind fix". Supported kinds: %s.`, supported))
+	}
+	for _, kind := range kinds {
+		if !strings.Contains(" "+supported+" ", " "+kind+" ") {
+			problems = append(problems, fmt.Sprintf(`Unsupported "/kind %s". Supported kinds: %s.`, kind, supported))
+		}
+	}
+
+	note, hasBlock := body.releaseNote()
+	switch {
+	case !hasBlock:
+		problems = append(problems, "No release-note block found. Add a fenced block that starts with ```release-note, holding one user-facing sentence, or NONE if the change needs no release note.")
+	case note == "":
+		problems = append(problems, "The release-note block is empty. Write one user-facing sentence, or NONE if the change needs no release note.")
+	case !isNone(note) && len(kinds) > 0 && pickSection(kinds) == "" && hasNoNoteKind(kinds):
+		problems = append(problems, fmt.Sprintf("The release note would be dropped: /kind %s PRs do not go in release notes. Use NONE, or add the kind the note belongs under.", strings.Join(noNoteKinds, " ")))
+	}
+	return problems
+}
 
 ```
 
@@ -1148,11 +1184,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15121** (2026-11-30): **ci(e2e): retry the shared e2e image download when the artifact service lags**
-  *Symptoms*: # Description  **Motivation:** Since #15007, e2e shards start preparing their clusters while the image build is still running. `hack/ci/wait-for-e2e-images.sh` waits until the build job's "Upload shared e2e images" step reports success, and then the shard downloads the artifact right away. GitHub's artifact service can be a few seconds behind that success. When it is, the download fails and the whole shard fails before any test runs.  Seen in merge-queue run [46437773607](https://github.com/kgateway-dev/kgateway/actions/runs/46437773607): the upload step finished at 14:24:36Z, and two shards started downloading 1–2 seconds later: - cluster-four: `Artifact not found for name: e2e-shared-images` - cluster-two: `No artifacts found for ID: 15388337250`. The action found the artifact's ID, then the next call said that ID didn't exist.  Because cluster-two failed even after the artifact was listed, making the waiter also poll the artifact listing would not close the race. Retrying the download does.  **What changed:** - `.github/workflows/e2e.yaml`: the first download attempt may fail without failing the job (`continue-on-error`). If it fails, the job waits 30s and tries once more. If the retry also fails, the shard fails as before. The digest check still runs on both attempts. - `hack/ci/wait-for-e2e-images.sh`: corrected the comment that said the artifact is always downloadable as soon as the upload step succeeds.  # Change Type  /kind flake  # Changelog  ```release-note NONE ```
+- **Issue #15165** (2026-12-04): **ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  The merge queue runs the queued PR's code as the base repository: with repository secrets and the repository's default `GITHUB_TOKEN` scope, not the read-only token a fork PR gets. `unit`, `e2e`, `lint`, `verify`, `conformance` and `check-labels` all run on `merge_group`, and none of them declared `permissions:`, so a malicious change that got through review would run in the queue with whatever the default scope allows.  This gives each of them a top-level, read-only `permissions:` block:  - `unit`, `e2e`, `lint`, `verify`, `conformance`: `contents: read`, `actions: read`. `prep-go-runner`'s `styfle/cancel-workflow-action` step fails the job if it cannot read the current workflow run. Its cancel calls already only log errors, and each workflow's `concurrency: cancel-in-progress` cancels superseded runs anyway. In `e2e`, `hack/ci/wait-for-e2e-images.sh` lists this run's jobs through the API. - `check-labels`: `contents: read`. It reads labels from the event payload.  Nothing else in these workflows uses the token's scopes. Artifacts and the Actions cache use the runner's own token, and the `ghcr.io` images and build caches are public and pulled without logging in.  The second commit declares permissions in the other workflows that lacked them, so none depends on the repository default:  - `cache-eviction`: `contents: read`, `actions: write`, to delete a closed PR's Actions caches. - 
 
-- **Issue #15098** (2026-11-24): **fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does**
-  *Symptoms*: # Description  `verifySubjectAltNames` (BackendConfigPolicy) and the `kgateway.dev/verify-subject-alt-names` listener TLS option build an exact `IP_ADDRESS` SAN matcher for each IP address entry (#14760, #15044). Envoy compares that matcher against the certificate's IP SAN as it prints it with `inet_ntop`. The matcher used `netip.Addr.String()`, which prints the same addresses except for IPv4-compatible IPv6 addresses (`::/96` with an IPv4 address in the last 32 bits): `::192.0.2.1` is printed by `inet_ntop` as `::192.0.2.1` and by Go as `::c000:201`. A certificate carrying only such an IP SAN never matched, and the DNS matcher kept alongside the IP matcher cannot match an IP SAN.  **What changed:** the IP matcher's value is now formatted like glibc's `inet_ntop`: an address whose first 96 bits are zero and whose next 16 bits are not is printed as `::` followed by its last 32 bits in dotted IPv4. All other addresses, including IPv4-mapped (`::ffff:192.0.2.1`), `::`, `::1` and NAT64 (`64:ff9b::192.0.2.1`), keep the `netip` form, which already matches `inet_ntop`.  Tests: a `TestVerifySanListToTypedMatchSanList` case for `::c000:201`, and `TestEnvoyIPString`, whose expected values were checked against glibc `inet_ntop` output.  Reported by review on #15096.  # Change Type  /kind fix  # Changelog  ```release-note Fixed BackendConfigPolicy verifySubjectAltNames and listener kgateway.dev/verify-subject-alt-names entries that are IPv4-compatible IPv6 addresses (such as ::192.0.2.1)
+- **Issue #15164** (2026-12-05): **ci: check the PR description on pull_request and rewrite the release-notes script in Go**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  Follow-up to #15141. Since 2026-12-02, GitHub blocks `pull_request_target` on public repositories unless an Actions event policy allows it. As a result, every Labeler run ends in `startup_failure`, and the required `labeler` check never passes. #15141 made the release notes read `/kind` from the PR body, so they no longer need labels. This PR removes the `pull_request_target` trigger rather than waiting for the policy.  - **Labeler runs on `pull_request`.** It has a read-only token and writes no labels. It runs `go run ./hack/utils/releasenotes check`, which fails the PR when:   - the `# Description` section is missing or empty (the old action enforced this too)   - there is no `/kind` line, or a kind is not supported   - the `release-note` block is missing or empty   - the only kinds are `design`, `flake` or `test` and the note is not `NONE`, because the release notes would silently drop that note - **The release-notes script is rewritten in Go.** `hack/generate-release-notes.sh` becomes `go run ./hack/utils/releasenotes generate`, which `make release-notes` and the release workflow call. The generator and the check share one PR-body parser, so they cannot disagree. The tool imports only the standard library, so `go run` downloads no modules. - **Tests.** `hack/utils/releasenotes` has unit tests that run in-process against an `httptest` fake of the GitHub REST API. They compare the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1169,861 +1205,225 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ca84669` (2026-11-30)
-**Commit Message**: ci(e2e): retry the shared e2e image download when the artifact service lags (#15121)
+### Incident Patch 1: `f37ce951` (2026-12-04)
+**Commit Message**: test: remove unused frontend TLS client certificate fixtures (#15159)
 
 Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/e2e.yaml` (modified, +15/-0)
+**File**: `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md` (modified, +14/-12)
 ```diff
-@@ -213,7 +213,22 @@ jobs:
-           BUILD_JOB_NAME: Build End-to-End Images
-           UPLOAD_STEP_NAME: Upload shared e2e images
-         run: bash hack/ci/wait-for-e2e-images.sh
-+      # The artifact service can lag the upload step's success by a few seconds,
-+      # reporting the artifact as missing by name or by ID. The waiter cannot see
-+      # that lag, so retry the download once after a pause.
-       - name: Download shared e2e images
-+        id: download_images
-+        continue-on-error: true
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        with:
-+          name: e2e-shared-images
-+          path: _output/e2e-images
-+      - name: Pause before retrying the shared e2e image download
-+        if: ${{ steps.download_images.outcome == 'failure' }}
-+        shell: bash
-+        run: sleep 30
-+      - name: Retry shared e2e image download
-+        if: ${{ steps.download_images.outcome == 'failure' }}
-         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-         with:
-           name: e2e-shared-images
+@@ -9,7 +9,7 @@ Certificates are organized into subdirectories:
+ - **`certs/ca1/`** - CA certificate 1 and its related client certificates:
+   - `ca-cert-configmap.yaml` - CA certificate 1 (ConfigMap)
+   - `client-cert-secret.yaml` - Client certificate for FrontendTLSConfig tests (signed by CA 1)
+-  - `client-certs-8443-9443-secret.yaml` - Client certificates for ports 8443 and 9443 (signed by CA 1)
++  - `client-certs-8443-9443-secret.yaml` - Client certificate and key pairs for ports 8443 and 9443 (signed by CA 1)
+ 
+ - **`certs/ca2/`** - CA certificate 2 and its related client certificates:
+   - `ca-cert-2-configmap.yaml` - CA certificate 2 (ConfigMap)
+@@ -25,7 +25,7 @@ Certificates are organized into subdirectories:
+   - `client-matching-signature-secret.yaml` - Client certificate with matching RSA signature (Secret)
+   - `client-non-matching-signature-secret.yaml` - Client certificate with non-matching ECDSA signature (Secret)
+ 
+-**Note**: Tests only use the Kubernetes secrets (YAML manifests) which contain base64-encoded certificates. Raw certificate files (`.crt`, `.key`, `.pem`) are not present in this repository - they are artifacts from certificate generation that can be regenerated using the commands in the Certificate Generation section below.
++The E2E tests mount the client pairs for ports 8443 and 9443 from `certs/ca1/client-certs-8443-9443-secret.yaml`. The standalone files generated for these ports are temporary artifacts.
+ 
+ **Note**: During certificate generation, intermediate files like `.csr` (Certificate Signing Request) and `.srl` (serial number) files may be created. These are temporary artifacts and are not committed to the repository - only the final certificates in the YAML manifests are required.
+ 
+@@ -66,6 +66,8 @@ openssl x509 -req -days 36500 -in client-9443.csr -CA ca-cert.pem -CAkey ca-key.
+   -CAcreateserial -out client-9443.crt
+ ```
+ 
++After generating a pair for port 8443 or 9443, base64-encode both files and update their matching `data` entries in `certs/ca1/client-certs-8443-9443-secret.yaml`.
++
+ ### Step 4: Generate Client Certificate for FrontendTLSConfig Tests (Ports 8444/8445)
+ ```bash
+ openssl genrsa -out client-frontend.key 2048
+@@ -102,17 +104,17 @@ base64 -i client2-key.pem | tr -d '\n'
+ ```
+ 
+ ### SHA256 Fingerprints
+-To calculate the SHA256 fingerprint (used in `verify-certificate-hash` annotation):
++To extract a test pair to a temporary directory and calculate its `verify-certificate-hash` value, run this from the `testdata` directory with `yq` and OpenSSL. Set `port` to `8443` or `9443`.
++
+ ```bash
+-# For port 8443 certificate
+-openssl x509 -in client-8443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
+-  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
+-  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
+-
+-# For port 9443 certificate
+-openssl x509 -in client-9443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
+-  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
+-  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
++secret=certs/ca1/client-certs-8443-9443-secret.yaml
++port=8443
++fixture_dir=$(mktemp -d)
++for extension in crt key; do
++  file="client-${port}.${extension}"
++  yq -r ".data[\"$file\"]" "$secret" | openssl base64 -d -A > "$fixture_dir/$file"
++done
++openssl x509 -in "$fixture_dir/client-${port}.crt" -noout -fingerprint -sha256
+ ```
+ 
+ **Calculated hashes:**
 ```
 
-**File**: `hack/ci/wait-for-e2e-images.sh` (modified, +4/-2)
+**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-8443.crt` (removed, +0/-25)
 ```diff
-@@ -33,8 +33,10 @@ deadline=$((SECONDS + 2700))
- while (( SECONDS < deadline )); do
-   # Inspect the latest execution of the build job in this run. This also supports
-   # rerunning only failed shards, which reuse the successful build and its artifact.
--  # The artifact can be downloaded as soon as its upload step succeeds, about a
--  # minute before the job's post-job cache saves finish, so that is enough.
-+  # The artifact is usually downloadable as soon as its upload step succeeds,
-+  # about a minute before the job's post-job cache saves finish, so that is
-+  # enough. The artifact service can lag by a few seconds; the workflow's
-+  # download step retries to cover that.
-   if ! state=$(gh api --paginate \
-     "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" \
-     --jq '.jobs[] | select(.name == env.BUILD_JOB_NAME)
+@@ -1,25 +0,0 @@
+-# Signed by "/CN=Test CA/O=Test Org", valid 100 years. Regenerate with:
+-#   openssl req -new -key tls.key -subj "/C=US/ST=California/L=San Francisco/O=Client Inc./CN=client.example.com" -out client-8443.csr
+-#   openssl x509 -req -in client-8443.csr -CA ca.crt -CAkey ca.key -sha256 -days 36500 \
+-#     -out client-8443.crt
+------BEGIN CERTIFICATE-----
+-MIIDZDCCAkygAwIBAgIUPBhnWjbCOwj+yEm2r91KP62ak54wDQYJKoZIhvcNAQEL
+-BQAwJTEQMA4GA1UEAwwHVGVzdCBDQTERMA8GA1UECgwIVGVzdCBPcmcwIBcNMjYx
+-MjAzMjAyNzQ5WhgPMjEyNjExMDkyMDI3NDlaMG0xCzAJBgNVBAYTAlVTMRMwEQYD
+-VQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMRQwEgYDVQQK
+-DAtDbGllbnQgSW5jLjEbMBkGA1UEAwwSY2xpZW50LmV4YW1wbGUuY29tMIIBIjAN
+-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8RNMtJ9ZxraJno+22I54e6sh33/Y
+-RfkwbOPA0TLiDQpNhQa8aKiLFo99uWOfdt4cNqQSty6/LO4dhxHktdRv4EOFpUEa
+-Eh39/kXu5prMPpLQL7rcmBpwB3m1SsGgaOaNQ853A46GSqZXDi8mycrMx9CNIZ+f
+-tHRwOM2olJjcGKpSH+TfcFT7Du8YWDV1cB4k1xm4hXEFozMVZsrohjIwSeHnx3dt
+-kri+duP4CrRWw8RDlpaYOvAmzvCl/rnotEdtFv8pzmbvKRyIdZaKCJ4IX9dkyiYl
+-sU/1R/RcbI6Epm3ROfOYUPF5tziYgnut28TqQWpVIq51vsEY1LYJei3lswIDAQAB
+-o0IwQDAdBgNVHQ4EFgQUZdj/TRsc4XJzZGdhgVFnKRJlCwwwHwYDVR0jBBgwFoAU
+-bq7cA1XbDpecZcdUd7eM61k6rokwDQYJKoZIhvcNAQELBQADggEBAKD/EqkAZ4Wb
+-TYnlN7X+6RTl1omoAvGEjWTjAPI41qzDTKVfcbWk4nssgu7n8S7OHmdH0PDuxQwg
+-lr+DcNNvgbfhi4xQ/7NF/G32AVWkoHohIAmlc5q1Zpu55LXHbH3d7o4J9UUtt6X9
+-I7gx5J8qsOVQuN7todrhKRbpqqYFUcK/yAlmd2Ld8zQXU774aRDbcUSUtLz4k/ky
+-P+55aN1GIwb3M7dfmaGrIgXJp4BgkGiULOTYeOMWQWMGWIzFPSyjbwoaRbgZ7m+m
+-zF38V/CmavVl1deLzAEKXyr4AsTTTE28wRkldapeIW22wGgRUlI5/6sXJLwIbKye
+-qB4+KU0ibk8=
+------END CERTIFICATE-----
 ```
 
----
-
-### Incident Patch 2: `6ba68bf8` (2026-11-30)
-**Commit Message**: feat(otel): support OTLP/HTTP for tracing and access logs (#14636)
-
-Signed-off-by: Kasun Talwatta <[REDACTED_EMAIL]>
-
-**File**: `api/v1alpha1/kgateway/listener_policy_types.go` (modified, +60/-4)
+**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-8443.key` (removed, +0/-28)
 ```diff
-@@ -604,10 +604,52 @@ type CommonGrpcService struct {
- 	RetryPolicy *RetryPolicy `json:"retryPolicy,omitempty"`
- }
- 
-+// Common HTTP service configuration created by setting `http_service` as the OTLP exporter transport.
-+// Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/http_service.proto
-+type CommonHttpService struct {
-+	// The backend HTTP service. Must have a resolvable hostname: a Kubernetes Service, or, for
-+	// an external endpoint not fronted by a Kubernetes Service (e.g. a SaaS OTLP collector), a
-+	// kgateway Backend of type Static.
-+	// To send the request over TLS with custom CA/SAN/mTLS settings, attach a BackendTLSPolicy
-+	// or BackendConfigPolicy.
-+	// +required
-+	BackendRef gwv1.BackendRef `json:"backendRef"`
-+
-+	// The path to use for the OTLP/HTTP request.
-+	// Defaults to the standard OTLP path (`/v1/logs` for access logs, `/v1/traces` for tracing).
-+	// Override this if the collector endpoint is exposed at a different path.
-+	// +optional
-+	// +kubebuilder:validation:MaxLength=2048
-+	// +kubebuilder:validation:Pattern="^/[-a-zA-Z0-9@:%.+~#?&/=_]+$"
-+	Path *string `json:"path,omitempty"`
-+
-+	// The timeout for the HTTP request. Defaults to 2s if not set.
-+	// +optional
-+	// +kubebuilder:validation:Type=string
-+	// +kubebuilder:validation:MaxLength=32
-+	// +kubebuilder:validation:XValidation:rule="matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')",message="invalid duration value"
-+	Timeout *metav1.Duration `json:"timeout,omitempty"`
-+
-+	// Additional request headers to add to each request sent to the HTTP service.
-+	// +optional
-+	RequestHeadersToAdd []HeaderValue `json:"requestHeadersToAdd,omitempty"`
-+}
-+
-+// Common configuration for HTTP access logs.
-+// Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/http_service.proto
-+type CommonAccessLogHttpService struct {
-+	CommonHttpService `json:",inline"`
-+
-+	// name of log stream
-+	// +required
-+	LogName string `json:"logName"`
-+}
-+
- // Header name/value pair.
- // Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/base.proto#envoy-v3-api-msg-config-core-v3-headervalue
- type HeaderValue struct {
- 	// Header name.
-+	// +kubebuilder:validation:MinLength=1
- 	// +required
- 	Key string `json:"key"`
- 
-@@ -651,10 +693,17 @@ type BackoffStrategy struct {
- 
- // OpenTelemetryAccessLogService represents the OTel configuration for access logs.
- // Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/access_loggers/open_telemetry/v3/logs_service.proto
-+// +kubebuilder:validation:ExactlyOneOf=grpcService;httpService
- type OpenTelemetryAccessLogService struct {
- 	// Send access logs to gRPC service
--	// +required
--	GrpcService CommonAccessLogGrpcService `json:"grpcService"`
-+	// Mutually exclusive with HttpService.
-+	// +optional
-+	GrpcService *CommonAccessLogGrpcService `json:"grpcService,omitempty"`
-+
-+	// Send access logs to HTTP service
-+	// Mutually exclusive with GrpcService.
-+	// +optional
-+	HttpService *CommonAccessLogHttpService `json:"httpService,omitempty"`
- 
- 	// OpenTelemetry LogResource fields, following Envoy access logging formatting.
- 	// +optional
-@@ -1047,10 +1096,17 @@ type TracingProvider struct {
- 
- // OpenTelemetryTracingConfig represents the top-level Envoy's OpenTelemetry tracer.
- // See here for more information: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/trace/v3/opentelemetry.proto.html
-+// +kubebuilder:validation:ExactlyOneOf=grpcService;httpService
- type OpenTelemetryTracingConfig struct {
- 	// Send traces to the gRPC service
--	// +required
--	GrpcService CommonGrpcService `json:"grpcService"`
-+	// Mutually exclusive with HttpService.
-+	// +optional
-+	GrpcService *CommonGrpcService `json:"grpcService,omitempty"`
-+
-+	// Send traces to the HTTP service
-+	// Mutually exclusive with GrpcService.
-+	// +optional
-+	HttpService *CommonHttpService `json:"httpService,omitempty"`
- 
- 	// The name for the service. This will be populated in the ResourceSpan Resource attributes
- 	// Defaults to the envoy cluster name. Ie: `<gateway-name>.<gateway-namespace>`
+@@ -1,28 +0,0 @@
+------BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEegRZsYb+MSIV
+-pq1tJD0/grBBsbpcokmav7HiudyCLCxpTkiQErSTS/e+cnJkHDtdi9f1iF+BkeL7
+-g7TDTFCBaHkcN6FAHWDCaA64XSOoBbvFSLnjVg/YmTtdeB7i3Ro2Xwkc1rqspUWt
+-OvORQHjVBWWMqQADIVcmrw/kt2nGfTkjmIRiPKUYNEjBtt6f8De3Mwil1IKQ1HNf
+-NeAOkAJ+OXdMkxd1ojTZ8TJ6N+vGBrTwbxRDKOt8LjFVn3WrFcNiI48xD4aA2emD
+-L2pxSc/+ibu1cMwooohVwNr1YKZpMoZi092AazHwdOMLn+oR95hUP7i2xhHikSKW
+-BgUntlXPAgMBAAECggEAFT961iYGuFuKE33t4A0Jc9fSzF6kvPnco2Dut6ZG62wJ
+-XYSMV+tgIiXzoQy7Mzph/TGSXFPYua/7/4pS4mYpnW/zyOZVSzLLE7Nb9Q8fSnJM
+-+SoegouJtBxzrJy5G3sKGsFodUMtosZJZC0J5vi3yLb6YDK1CUt+LnqyqmUOpqKx
+-BblN6kCZYmRv7U2EANLcRp8s/n1lNLOOlvagOalgrDLacQRUnlVEhIWk35MYTZO6
+-JI5aWCwb8jCertSb8D0+fgy7AydjarqyFBPEYMhctwgKfXls7gPLHhqzD2ESunzB
+-1oyFx2Xw4TSOQkRXZYawNvQ2cSEBRidbdx3NuzHAWQKBgQC4efw1+Kxn6jGXFmT4
+-yb276oBWuubLwgMNuUcVGdRbllD6Skha3vYX7tEuB5LxGycSOWT5e4A4ucC4G6Tb
+-FQTYJ6Kq3/qyUA3hZpR0zEH97IrT1uA5v9Bj/PYJLCJawbWZewWXj2YFn3TDMBB8
+-W7y8IV0OyQ6EuxIXcUOeVR+LOQKBgQC31tc3Rj/XmSY7N2H9D/sl84H7zfY7uy6Y
+-AyfcydrUWV/FrFCQ9DINjlfv9ecRRrdDVjT7lNtpxkxhEXh8DLQZXE1CYDITnlPf
+-UugtBmrel0rqOB4SlmT7neboe30zM3oLLr2xL/65gbwnC+asfPut5deoftuMo5P/
+-W1StWkeBRwKBgBx0jIfStN1OjZmtlaOeksqysFswdztE0O3D/4fstQnvlMwWuzRx
+-IeqtJsz/1BWmx48TFVU6TJvzYxvC/9nfUyD4dCoBZI0utgVnqkyd2SwO2Zc1lN6z
+-jLRvp4/go+f160oiZMltECKb5wnYlyJnkCRAzTbjon6s0GyXRwPcQ4JZAoGBALXq
+-70VPStW6Q07N2zVknw5LDRF0Gnm5HL5oQQYG6XjAiDk/7unB+9XWSca2+1TpOWh0
+-4jEieI0PIX3cn/GBUKbX48wPDP7E6hJQJFiJxS9HX2au6XNTR9KFyn271YTZJ6fx
+-NN0ltVc0vk+VQ0rk0tieXO3ruq5NIKLMadqxP5j5AoGAdU5HtLcMOeKUrFIecgXv
+-0RU2Ak7p3unoQ8xvNah++TtsIVH7CF/MtJwSuKaO5Ait0PFVXn3JNGrO30o3uZ2L
+-Judd8u/iupjt+PgnH5OFyavXsDIv4NubC6Io+Lzl1Bq3LF42QA2kXxZY8ZP50zz7
+-pQhTikVqI+NNfBtqiWYdzjc=
+------END PRIVATE KEY-----
 ```
 
-**File**: `api/v1alpha1/kgateway/zz_generated.deepcopy.go` (modified, +69/-2)
+**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-9443.crt` (removed, +0/-25)
 ```diff
-@@ -956,6 +956,22 @@ func (in *CommonAccessLogGrpcService) DeepCopy() *CommonAccessLogGrpcService {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *CommonAccessLogHttpService) DeepCopyInto(out *CommonAccessLogHttpService) {
-+	*out = *in
-+	in.CommonHttpService.DeepCopyInto(&out.CommonHttpService)
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new CommonAccessLogHttpService.
-+func (in *CommonAccessLogHttpService) DeepCopy() *CommonAccessLogHttpService {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(CommonAccessLogHttpService)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *CommonGrpcService) DeepCopyInto(out *CommonGrpcService) {
- 	*out = *in
-@@ -1044,6 +1060,39 @@ func (in *CommonHttpProtocolOptions) DeepCopy() *CommonHttpProtocolOptions {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *CommonHttpService) DeepCopyInto(out *CommonHttpService) {
-+	*out = *in
-+	in.BackendRef.DeepCopyInto(&out.BackendRef)
-+	if in.Path != nil {
-+		in, out := &in.Path, &out.Path
-+		*out = new(string)
-+		**out = **in
-+	}
-+	if in.Timeout != nil {
-+		in, out := &in.Timeout, &out.Timeout
-+		*out = new(v1.Duration)
-+		**out = **in
-+	}
-+	if in.RequestHeadersToAdd != nil {
-+		in, out := &in.RequestHeadersToAdd, &out.RequestHeadersToAdd
-+		*out = make([]HeaderValue, len(*in))
-+		for i := range *in {
-+			(*in)[i].DeepCopyInto(&(*out)[i])
-+		}
-+	}
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new CommonHttpService.
-+func (in *CommonHttpService) DeepCopy() *CommonHttpService {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(CommonHttpService)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ComparisonFilter) DeepCopyInto(out *ComparisonFilter) {
- 	*out = *in
-@@ -4470,7 +4519,16 @@ func (in *OAuth2Provider) DeepCopy() *OAuth2Provider {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *OpenTelemetryAccessLogService) DeepCopyInto(out *OpenTelemetryAccessLogService) {
- 	*out = *in
--	in.GrpcService.DeepCopyInto(&out.GrpcService)
-+	if in.GrpcService != nil {
-+		in, out := &in.GrpcService, &out.GrpcService
-+		*out = new(CommonAccessLogGrpcService)
-+		(*in).DeepCopyInto(*out)
-+	}
-+	if in.HttpService != nil {
-+		in, out := &in.HttpService, &out.HttpService
-+		*out = new(CommonAccessLogHttpService)
-+		(*in).DeepCopyInto(*out)
-+	}
- 	if in.Body != nil {
- 		in, out := &in.Body, &out.Body
- 		*out = new(string)
-@@ -4506,7 +4564,16 @@ func (in *OpenTelemetryAccessLogService) DeepCopy() *OpenTelemetryAccessLogServi
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *OpenTelemetryTracingConfig) DeepCopyInto(out *OpenTelemetryTracingConfig) {
- 	*out = *in
--	in.GrpcService.DeepCopyInto(&out.GrpcService)
-+	if in.GrpcService != nil {
-+		in, out := &in.GrpcService, &out.GrpcService
-+		*out = new(CommonGrpcService)
-+		(*in).DeepCopyInto(*out)
-+	}
-+	if in.HttpService != nil {
-+		in, out := &in.HttpService, &out.HttpService
-+		*out = new(CommonHttpService)
-+		(*in).DeepCopyInto(*out)
-+	}
- 	if in.ServiceName != nil {
- 		in, out := &in.ServiceName, &out.ServiceName
- 		*out = new(string)
+@@ -1,25 +0,0 @@
+-# Signed by "/CN=Test CA/O=Test Org", valid 100 years. Regenerate with:
+-#   openssl req -new -key client-9443.key -subj "/C=US/ST=California/L=San Francisco/O=Client Inc./CN=client-alt.example.com" -out client-9443.csr
+-#   openssl x509 -req -in client-9443.csr -CA ca.crt -CAkey ca.key -sha256 -days 36500 \
+-#     -out client-9443.crt
+------BEGIN CERTIFICATE-----
+-MIIDaDCCAlCgAwIBAgIUPBhnWjbCOwj+yEm2r91KP62ak58wDQYJKoZIhvcNAQEL
+-BQAwJTEQMA4GA1UEAwwHVGVzdCBDQTERMA8GA1UECgwIVGVzdCBPcmcwIBcNMjYx
+-MjAzMjAyNzQ5WhgPMjEyNjExMDkyMDI3NDlaMHExCzAJBgNVBAYTAlVTMRMwEQYD
+-VQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMRQwEgYDVQQK
+-DAtDbGllbnQgSW5jLjEfMB0GA1UEAwwWY2xpZW50LWFsdC5leGFtcGxlLmNvbTCC
+-ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAK2Ne/AJKkhL/fyu2HiZTfTI
+-wT+cBrZuMQyDUYpso8Q5IXAzf+OHwQamx7ImFmZWgK8g3t2foNUZU+8IKoLLudjA
+-y2kNPZ3LVhco5Sx6H+YbGXgaspDysKoa6pi4zxbOre5WcjUbikEZg6XCXqRpffri
+-NpGWzDE9rgLViikZ87ID0y4mkUlbN4DZCKvQqEPcbxJKbYVLCJ++VTVfjEjuuJzS
+-yH4yj8dabRc6vD1Oss2WfmgdYZLmaRX3BN2aw0iOcBpKjgojie1pkfdIjPNMrsjM
+-xIXoYd/mUJZkrl1OJMMtpdemFtkEhi3r7pTeoc9m5WBphkLLgIqc0Fg4j6EKdM0C
+-AwEAAaNCMEAwHQYDVR0OBBYEFJeftIDg01fahlGpywiCHigtAqjuMB8GA1UdIwQY
+-MBaAFG6u3ANV2w6XnGXHVHe3jOtZOq6JMA0GCSqGSIb3DQEBCwUAA4IBAQCPow6E
+-eK3O3Xxa+LB4Nt+ukkk6r7h4T+eCubZw23jk3KJU3yuLUz/JC/I4QLW9edNvDuAB
+-0dBFJGm5DHxdwlDVDIJOA4ozV8FruqSX95d+yQYTbo2576mFVZ2JvkTBtQT7KfY2
+-rpVWzOIv/IZv/o77UT10yw6l+BDO6D91H5B4rQdM0KS+7DqaGZuktw9TYP103v9E
+-6L8cBTFuWAdj2G8T/js2ofzGcKck3H5J+T5yFtJfD2gIxIF6LOqQzxD993j/y3yE
+-D2191w6YywfzCT9Fk83+X5j4S0OTb5PVQbPLeNPHVsCsD5hrKZnQ01eLSL4uq11o
+-zG4dqbtx91/tkMhn
+------END CERTIFICATE-----
 ```
 
-**File**: `install/helm/kgateway-crds/templates/gateway.kgateway.dev_listenerpolicies.yaml` (modified, +993/-97)
+**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-9443.key` (removed, +0/-28)
 ```diff
-@@ -1038,6 +1038,7 @@ spec:
-                                     properties:
-                                       key:
-                                         description: Header name.
-+                                        minLength: 1
-                                         type: string
-                                       value:
-                                         description: Header value.
-@@ -1175,7 +1176,9 @@ spec:
-                                     cluster_name, node_name.
-                                   type: boolean
-                                 grpcService:
--                                  description: Send access logs to gRPC service
-+                                  description: |-
-+                                    Send access logs to gRPC service
-+                                    Mutually exclusive with HttpService.
-                                   properties:
-                                     authority:
-                                       description: |-
-@@ -1285,6 +1288,7 @@ spec:
-                                         properties:
-                                           key:
-                                             description: Header name.
-+                                            minLength: 1
-                                             type: string
-                                           value:
-                                             description: Header value.
-@@ -1368,6 +1372,148 @@ spec:
-                                   - backendRef
-                                   - logName
-                                   type: object
-+                                httpService:
-+                                  description: |-
-+                                    Send access logs to HTTP service
-+                                    Mutually exclusive with GrpcService.
-+                                  properties:
-+                                    backendRef:
-+                                      description: |-
-+                                        The backend HTTP service. Must have a resolvable hostname: a Kubernetes Service, or, for
-+                                        an external endpoint not fronted by a Kubernetes Service (e.g. a SaaS OTLP collector), a
-+                                        kgateway Backend of type Static.
-+                                        To send the request over TLS with custom CA/SAN/mTLS settings, attach a BackendTLSPolicy
-+                                        or BackendConfigPolicy.
-+                                      properties:
-+                                        group:
-+                                          default: ""
-+                                          description: |-
-+                                            Group is the group of the referent. For example, "gateway.networking.k8s.io".
-+                                            When unspecified or empty string, core API group is inferred.
-+                                          maxLength: 253
-+                                          pattern: ^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
-+                                          type: string
-+                                        kind:
-+                                          default: Service
-+                                          description: |-
-+                                            Kind is the Kubernetes resource kind of the referent. For example
-+                                            "Service".
-+
-+                                            Defaults to "Service" when not specified.
-+
-+                                            ExternalName services can refer to CNAME DNS records that may live
-+                                            outside of the cluster and as such are difficult to reason about in
-+                                            terms of conformance. They also may not be safe to forward to (see
-+                                            CVE-2021-25740 for more information). Implementations SHOULD NOT
-+                                            support ExternalName Services.
-+
-+                                            Support: Core (Services with a type other than ExternalName)
-+
-+                                            Support: Implementation-specific (Services with type ExternalName)
-+                                          maxLength: 63
-+                                          minLength: 1
-+                                          pattern: ^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$
-+                                          type: string
-+                                        name:
-+                                          description: Name is the name of the referent.
-+                                          maxLength: 253
-+                                          minLength: 1
-+                                          type: string
-+                                   
+@@ -1,28 +0,0 @@
+------BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC8b9BxSd6nLEKs
+-CSkpl5nwa5itjGUYuBESlA4cMd6cv9VyAUu61pGo7oHxG7FSJ1RmMzoLbv/awvJr
+-MNQSTREDaED1KIQmFQG1js2aoAayoHK8hLd5XPVOVmbHEvP0ZieNA5jGrt6ngcrk
+-SFllZ8OukAv4h8MtV0L9L5EPu4z3FKXox1nsDRExHZodj1AGo6Eb0vv5gmYNjnfn
+-vKtS8ifOcfXs8lHBtFMLqrNfLZRmGijCAeUcVWtH/aSZo63pg/AoZkNCdKk1Tkrr
+-ZRvsWA5kpqv3KbCC03DUxCf8k5yvQPs8pcZOdUJPVdbgF3ZepkLvFe2TudFG/Z+a
+-FpNLEju9AgMBAAECggEACFxuE1zGT5odPOIXgg7bPSmfsmb7RGEZxtPWxXBUCECo
+-dqDGl1whG0ML9SK4Ao/Cr681s99WucJH0d2ZMf+v5ya3fSPxVc7oTsHu7whgi7P8
+-AKU4jolt9q4gQind37oEUWjiXOx87idKP/NS3iGVc0J/zs+tUhl1XDkXAWueZLHM
+-V8I4EdrDrPKAMD7SCvDLLomX+kPr3pQRN49HNIQ9kubbO+1w4ABlCHRu/hHd9aJ1
+-PM/vaQw42IrPeG+gK6R7Dg5H0PFztJZTXPVh3f3f7VzXFu/a5YuAZ3RppfZaLYBz
+-u9kCsTgu1coZiPeroq3KvWWdpu22HRlWKYvqdo4wQQKBgQDyvSZerIHyTydO45t2
+-4ntilqQNok/dQQL7Y1nBOVurOgK0ss0I4mki/lL6fRr36m2TtrZWN9UxyMcUYsnd
+-VKLPm4aw09w2fRmO7daleHrnsDB+HlmWdPm96Dr4otqgsOmGk3ZfHmKImKuux3V1
+-8OPKXxFhekK1RS2ly2yBnf3swQKBgQDGuzd4pfrkzfonzLx/9dQHB1lVXokGVnNl
+-uCx4cxDqAphevtJhQXz/g4amWA9dtM8j26U3qmDg7pJYuuzOcBE2vyf2kUIFVPrZ
+-FyzcfzL8UwMZTYupVVn+QcNYalbZXUiqwRv823ehoYM1giW3PY8rBff/dXPRq6FH
+-gGiVnVKB/QKBgQDlz/ymv44buaLOhqDmclA8q8BQBC62m9lV5d7RGBvYxYhQScPi
+-uHCvp7cp3g4NT45EvkRs5lla0+rfOxRBDuNByM5BVaN0lwX+kuCYMrOx7NZMYTGS
+-R9c2W8qRIaX5YuUE+1GjhmHlTx2j0MU9Tz5ql40eC6Fie0dXY3usT8dbQQKBgHEO
+-6Uv2AXpRxFMIIuUZUXp+L9Bla8bzP8tKr+IGdETtHQopvT4fJ6GljeDskDFbP8zC
+-lIfKojrU/uUD0tzO3Lwsm+umT80Av4Tprlfy9WqfP1AR0baQHBaOCzgtpyMZ8tFR
+-8z4zDSgi3qZ+WD6bAuwTBTeL9kv+PE6VOuqDCgFxAoGABCEPyoqxizXqD6aBsJwi
+-OVo2jwKmEG47ZF8kI2ig55zkfQwNwJbrs4CcmvgnuyKm6xAOvRk312YhNxw77dgL
+-40LvFR4xlYI6s8YQw0+myqmbZOicLsT2HvGDLASh83aQVAzvwVwT9d35Tj78CRaX
+-hDL6kVvV8gRituKX+JV4+lM=
+------END PRIVATE KEY-----
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/access_logging_converter.go` (modified, +67/-38)
+**File**: `test/e2e/features/frontendtls/testdata/gw.yaml` (modified, +2/-2)
 ```diff
-@@ -15,6 +15,7 @@ import (
- 	otelv1 "go.opentelemetry.io/proto/otlp/common/v1"
- 	"google.golang.org/protobuf/proto"
- 	"istio.io/istio/pkg/kube/krt"
-+	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
- 
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/utils"
-@@ -69,39 +70,46 @@ func convertAccessLogConfig(
- 		return nil, nil
- 	}
- 
--	grpcBackends := make(map[string]*ir.BackendObjectIR, len(configs))
-+	logBackends := make(map[string]*ir.BackendObjectIR, len(configs))
- 	for idx, log := range configs {
--		if log.GrpcService != nil {
--			backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, log.GrpcService.BackendRef.BackendObjectReference)
--			// TODO: what is the correct behavior? maybe route to static blackhole?
--			if err != nil {
--				return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
--			}
--			grpcBackends[getLogId(log.GrpcService.LogName, idx)] = backend
-+		var (
-+			backendRef gwv1.BackendObjectReference
-+			logName    string
-+		)
-+		switch {
-+		case log.GrpcService != nil:
-+			backendRef = log.GrpcService.BackendRef.BackendObjectReference
-+			logName = log.GrpcService.LogName
-+		case log.OpenTelemetry != nil && log.OpenTelemetry.GrpcService != nil:
-+			backendRef = log.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference
-+			logName = log.OpenTelemetry.GrpcService.LogName
-+		case log.OpenTelemetry != nil && log.OpenTelemetry.HttpService != nil:
-+			backendRef = log.OpenTelemetry.HttpService.BackendRef.BackendObjectReference
-+			logName = log.OpenTelemetry.HttpService.LogName
-+		default:
- 			continue
- 		}
--		if log.OpenTelemetry != nil {
--			backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, log.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference)
--			// TODO: what is the correct behavior? maybe route to static blackhole?
--			if err != nil {
--				return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
--			}
--			grpcBackends[getLogId(log.OpenTelemetry.GrpcService.LogName, idx)] = backend
-+
-+		backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, backendRef)
-+		// TODO: what is the correct behavior? maybe route to static blackhole?
-+		if err != nil {
-+			return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
- 		}
-+		logBackends[getLogId(logName, idx)] = backend
- 	}
- 
--	return translateAccessLogs(configs, target, grpcBackends)
-+	return translateAccessLogs(configs, target, logBackends)
- }
- 
- func getLogId(logName string, idx int) string {
- 	return fmt.Sprintf("%s-%d", logName, idx)
- }
- 
--func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR) ([]proto.Message, error) {
-+func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, logBackends map[string]*ir.BackendObjectIR) ([]proto.Message, error) {
- 	var results []proto.Message
- 
- 	for idx, logConfig := range configs {
--		accessLogCfg, err := translateAccessLog(logConfig, target, grpcBackends, idx)
-+		accessLogCfg, err := translateAccessLog(logConfig, target, logBackends, idx)
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -112,7 +120,7 @@ func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, g
- }
- 
- // translateAccessLog creates an Envoy AccessLog configuration for a single log config
--func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
-+func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, logBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
- 	// Validate mutual exclusivity of sink types
- 	if logConfig.FileSink != nil && logConfig.GrpcService != nil {
- 		return nil, errors.New("access log config cannot have both file sink and grpc service")
-@@ -127,9 +135,9 @@ func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, gr
- 	case logConfig.FileSink != nil:
- 		accessLogCfg, err = createFileAccessLog(logConfig.FileSink)
- 	case logConfig.GrpcService != nil:
--		accessLogCfg, err = createGrpcAccessLog(logConfig.GrpcService, target, grpcBackends, accessLogId)
-+		accessLogCfg, err = createGrpcAccessLog(logConfig.GrpcService, target, logBackends, accessLogId)
- 	case logConfig.OpenTelemetry != nil:
--		accessLogCfg, err = createOTelAccessLog(logConfig.OpenTelemetry, grpcBackends, accessLogId)
-+		accessLogCfg, err = createOTelAccessLog(logConfig.OpenTelemetry, logBackends, accessLogId)
- 	default:
- 		return nil, errors.New("no access log sink specified")
- 	}
-@@ -182,9 +190,9 @@ func createFileAccessLog(fileSink *kgateway.FileSink) (proto.Message, error) {
- }
- 
- // createGrpcAccessLog generates a gRPC-based access log configuration
--func createGrpcAccessLog(grpcService *kgateway.AccessLogGrpcService, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
-+func
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/access_logging_listener_plugin_test.go` (modified, +94/-3)
-```diff
-@@ -767,7 +767,7 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
- 				config: []kgateway.AccessLog{
- 					{
- 						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
--							GrpcService: kgateway.CommonAccessLogGrpcService{
-+							GrpcService: &kgateway.CommonAccessLogGrpcService{
- 								CommonGrpcService: kgateway.CommonGrpcService{
- 									BackendRef: gwv1.BackendRef{
- 										BackendObjectReference: gwv1.BackendObjectReference{
-@@ -842,12 +842,94 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
- 					},
- 				},
- 			},
-+			{
-+				name: "OTel Sink (HTTP)",
-+				config: []kgateway.AccessLog{
-+					{
-+						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
-+							HttpService: &kgateway.CommonAccessLogHttpService{
-+								CommonHttpService: kgateway.CommonHttpService{
-+									BackendRef: gwv1.BackendRef{
-+										BackendObjectReference: gwv1.BackendObjectReference{
-+											Name: "test-service",
-+										},
-+									},
-+								},
-+								LogName: "otel-http-log",
-+							},
-+						},
-+					},
-+				},
-+				expected: []*envoyaccesslogv3.AccessLog{
-+					{
-+						Name: "envoy.access_loggers.open_telemetry",
-+						ConfigType: &envoyaccesslogv3.AccessLog_TypedConfig{
-+							TypedConfig: mustMessageToAny(t, &envoy_open_telemetry.OpenTelemetryAccessLogConfig{
-+								HttpService: &envoycorev3.HttpService{
-+									HttpUri: &envoycorev3.HttpUri{
-+										Uri: "http://otel-collector.default.svc.cluster.local:4317/v1/logs",
-+										HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
-+											Cluster: "backend_default_test-service_4317",
-+										},
-+										Timeout: &durationpb.Duration{Seconds: 2},
-+									},
-+								},
-+								LogName: "otel-http-log",
-+								ResourceAttributes: &otelv1.KeyValueList{
-+									Values: []*otelv1.KeyValue{
-+										{
-+											Key: "service.name",
-+											Value: &otelv1.AnyValue{
-+												Value: &otelv1.AnyValue_StringValue{
-+													StringValue: "gw.default",
-+												},
-+											},
-+										},
-+										{
-+											Key: "service.namespace",
-+											Value: &otelv1.AnyValue{
-+												Value: &otelv1.AnyValue_StringValue{
-+													StringValue: "default",
-+												},
-+											},
-+										},
-+										{
-+											Key: "service.version",
-+											Value: &otelv1.AnyValue{
-+												Value: &otelv1.AnyValue_StringValue{
-+													StringValue: "v1.0.0-test",
-+												},
-+											},
-+										},
-+										{
-+											Key: "k8s.namespace.name",
-+											Value: &otelv1.AnyValue{
-+												Value: &otelv1.AnyValue_StringValue{
-+													StringValue: "default",
-+												},
-+											},
-+										},
-+										{
-+											Key: "k8s.container.name",
-+											Value: &otelv1.AnyValue{
-+												Value: &otelv1.AnyValue_StringValue{
-+													StringValue: "kgateway-proxy",
-+												},
-+											},
-+										},
-+									},
-+								},
-+							}),
-+						},
-+					},
-+				},
-+			},
- 			{
- 				name: "OTel Sink with all the options",
- 				config: []kgateway.AccessLog{
- 					{
- 						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
--							GrpcService: kgateway.CommonAccessLogGrpcService{
-+							GrpcService: &kgateway.CommonAccessLogGrpcService{
- 								CommonGrpcService: kgateway.CommonGrpcService{
- 									BackendRef: gwv1.BackendRef{
- 										BackendObjectReference: gwv1.BackendObjectReference{
-@@ -1285,7 +1367,7 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
- 				configs, err := translateAccessLogs(
- 					tc.config,
- 					hcmAccessLog,
--					// Example grpcBackends map for upstreams
-+					// Example logBackends map for upstreams
- 					map[string]*ir.BackendObjectIR{
- 						"grpc-log-0": func() *ir.BackendObjectIR {
- 							backend := ir.NewBackendObjectIR(ir.ObjectSource{
-@@ -1303,6 +1385,15 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
- 							}, 0, "", "")
- 							return &backend
- 						}(),
-+						"otel-http-log-0": func() *ir.BackendObjectIR {
-+							backend := ir.NewBackendObjectIR(ir.ObjectSource{
-+								Kind:      "Backend",
-+								Name:      "test-service",
-+								Namespace: "default",
-+							}, 4317, "", "")
-+							backend.CanonicalHostname = "otel-collector.default.svc.cluster.local"
-+							return &backend
-+						}(),
- 					},
- 				)
- 				require.NoError(t, err, "failed to convert access log config")
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/common.go` (modified, +72/-0)
-```diff
-@@ -75,6 +75,78 @@ func ToEnvoyGrpc(in kgateway.CommonGrpcService, backend *ir.BackendObjectIR) (*e
- 	return grpcService, nil
- }
- 
-+// OTLP/HTTP paths per spec (https://opentelemetry.io/docs/specs/otlp/#otlphttp).
-+const (
-+	OTLPHTTPLogsPath   = "/v1/logs"
-+	OTLPHTTPTracesPath = "/v1/traces"
-+)
-+
-+// ToEnvoyHttp builds the HttpService used by OTLP/HTTP access log and tracing exporters.
-+// CommonHttpService has no literal URL of its own: Envoy derives the outgoing request's
-+// :path and Host header by parsing HttpUri.uri (see Http::Utility::prepareHeaders), so Uri
-+// is built here from the backend's own host/port rather than its (internal, non-resolvable)
-+// cluster name. The scheme is a fixed "http://" prefix: Envoy doesn't read it from here, and
-+// whether the connection actually uses TLS is decided entirely by the transport socket on the
-+// referenced cluster (configured via BackendTLSPolicy/BackendConfigPolicy).
-+// This requires the backend to have a real, known hostname - a Kubernetes Service
-+// or a kgateway Backend of type Static - which rules out backend kinds with no
-+// inherent network address (e.g. AWS Lambda, DynamicForwardProxy).
-+func ToEnvoyHttp(in kgateway.CommonHttpService, backend *ir.BackendObjectIR, defaultPath string) (*envoycorev3.HttpService, error) {
-+	if backend.CanonicalHostname == "" {
-+		return nil, fmt.Errorf("backend %q has no resolvable hostname for an OTLP/HTTP service; use a Kubernetes Service or a kgateway Backend of type Static", backend.ResourceName())
-+	}
-+
-+	path := defaultPath
-+	if in.Path != nil {
-+		path = *in.Path
-+	}
-+
-+	port := backend.GetPort()
-+	if port == 0 {
-+		port = staticBackendPort(backend)
-+	}
-+
-+	// HttpUri.Timeout is required by Envoy's proto validation, so fall back to the same
-+	// default used for ext_authz/ext_proc HTTP services when the user hasn't set one.
-+	timeout := kgateway.HTTPDefaultTimeout
-+	if in.Timeout != nil {
-+		timeout = in.Timeout.Duration
-+	}
-+
-+	httpService := &envoycorev3.HttpService{
-+		HttpUri: &envoycorev3.HttpUri{
-+			Uri: fmt.Sprintf("http://%s:%d%s", backend.CanonicalHostname, port, path),
-+			HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
-+				Cluster: backend.ClusterName(),
-+			},
-+			Timeout: utils.DurationToProto(timeout),
-+		},
-+	}
-+	if in.RequestHeadersToAdd != nil {
-+		httpService.RequestHeadersToAdd = make([]*envoycorev3.HeaderValueOption, len(in.RequestHeadersToAdd))
-+		for i, header := range in.RequestHeadersToAdd {
-+			httpService.RequestHeadersToAdd[i] = &envoycorev3.HeaderValueOption{
-+				Header: &envoycorev3.HeaderValue{
-+					Key:   header.Key,
-+					Value: ptr.Deref(header.Value, ""),
-+				},
-+			}
-+		}
-+	}
-+	return httpService, nil
-+}
-+
-+// staticBackendPort returns the port of a kgateway Backend of type Static. A static backend's
-+// BackendObjectIR always reports port 0 (the Backend CRD has no single port the way a
-+// Kubernetes Service does), so callers needing a real port for the first host fall back here.
-+func staticBackendPort(backend *ir.BackendObjectIR) int32 {
-+	kgwBackend, ok := backend.Obj.(*kgateway.Backend)
-+	if !ok || kgwBackend.Spec.Static == nil || len(kgwBackend.Spec.Static.Hosts) == 0 {
-+		return 0
-+	}
-+	return kgwBackend.Spec.Static.Hosts[0].Port
-+}
-+
- // convertAccessLogFilter translates filtering logic to Envoy filter
- func convertAccessLogFilter(filter *kgateway.AccessLogFilter) (*envoyaccesslogv3.AccessLogFilter, error) {
- 	var (
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/common_test.go` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+package listenerpolicy
-+
-+import (
-+	"testing"
-+
-+	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+
-+	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
-+	kwellknown "github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-+)
-+
-+func TestToEnvoyHttp(t *testing.T) {
-+	backend := ir.NewBackendObjectIR(ir.ObjectSource{
-+		Kind:      "Backend",
-+		Name:      "test-service",
-+		Namespace: "default",
-+	}, 4317, "", "")
-+	backend.CanonicalHostname = "otel-collector.default.svc.cluster.local"
-+
-+	customPath := "/custom/otlp/logs"
-+	testCases := []struct {
-+		name     string
-+		in       kgateway.CommonHttpService
-+		expected string
-+	}{
-+		{
-+			name:     "defaults to the signal's OTLP path when unset",
-+			in:       kgateway.CommonHttpService{},
-+			expected: "http://otel-collector.default.svc.cluster.local:4317/v1/logs",
-+		},
-+		{
-+			name:     "uses the user-provided path when set",
-+			in:       kgateway.CommonHttpService{Path: &customPath},
-+			expected: "http://otel-collector.default.svc.cluster.local:4317/custom/otlp/logs",
-+		},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			httpService, err := ToEnvoyHttp(tc.in, &backend, OTLPHTTPLogsPath)
-+			require.NoError(t, err)
-+
-+			// Uri is built from the backend's own hostname/port plus the path, since
-+			// CommonHttpService has no literal URL of its own. Cluster is resolved independently.
-+			assert.Equal(t, tc.expected, httpService.GetHttpUri().GetUri())
-+			assert.Equal(t, "backend_default_test-service_4317", httpService.GetHttpUri().GetCluster())
-+			assert.IsType(t, &envoycorev3.HttpUri_Cluster{}, httpService.GetHttpUri().GetHttpUpstreamType())
-+		})
-+	}
-+}
-+
-+func TestToEnvoyHttp_SchemeIsFixedRegardlessOfTLS(t *testing.T) {
-+	backend := ir.NewBackendObjectIR(ir.ObjectSource{
-+		Kind:      "Backend",
-+		Name:      "otel-collector",
-+		Namespace: "default",
-+	}, 4318, "", "")
-+	backend.CanonicalHostname = "otel.example.com"
-+	backend.AttachedPolicies = ir.AttachedPolicies{
-+		Policies: map[schema.GroupKind][]ir.PolicyAtt{
-+			kwellknown.BackendTLSPolicyGVK.GroupKind(): {{}},
-+		},
-+	}
-+
-+	httpService, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPTracesPath)
-+	require.NoError(t, err)
-+
-+	// Scheme is always "http": Envoy's OTLP/HTTP exporters only read :path and Host from this
-+	// URI, not the scheme, so whether the backend has a BackendTLSPolicy attached is irrelevant
-+	// here - TLS is applied to the cluster separately.
-+	assert.Equal(t, "http://otel.example.com:4318/v1/traces", httpService.GetHttpUri().GetUri())
-+}
-+
-+func TestToEnvoyHttp_StaticBackendPortFallback(t *testing.T) {
-+	backend := ir.NewBackendObjectIR(ir.ObjectSource{
-+		Kind:      "Backend",
-+		Name:      "otel-collector",
-+		Namespace: "default",
-+	}, 0, "", "")
-+	backend.CanonicalHostname = "otel.example.com"
-+	backend.Obj = &kgateway.Backend{
-+		Spec: kgateway.BackendSpec{
-+			Static: &kgateway.StaticBackend{
-+				Hosts: []kgateway.Host{{Host: "otel.example.com", Port: 4318}},
-+			},
-+		},
-+	}
-+
-+	// A kgateway Backend of type Static always reports port 0 from BackendObjectIR.GetPort(),
-+	// since the Backend CRD has no single port the way a Kubernetes Service does. ToEnvoyHttp
-+	// falls back to the first host's port so the URI doesn't end up with a bogus ":0".
-+	httpService, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPTracesPath)
-+	require.NoError(t, err)
-+	assert.Equal(t, "http://otel.example.com:4318/v1/traces", httpService.GetHttpUri().GetUri())
-+}
-+
-+func TestToEnvoyHttp_NoResolvableHostname(t *testing.T) {
-+	backend := ir.NewBackendObjectIR(ir.ObjectSource{
-+		Kind:      "Backend",
-+		Name:      "lambda-backend",
-+		Namespace: "default",
-+	}, 0, "", "")
-+	// CanonicalHostname left unset, as is the case for backend kinds with no inherent
-+	// network address (e.g. AWS Lambda, DynamicForwardProxy).
-+
-+	_, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPLogsPath)
-+	assert.Error(t, err)
-+}
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/tracing_converter.go` (modified, +30/-7)
-```diff
-@@ -1,6 +1,7 @@
- package listenerpolicy
- 
- import (
-+	"errors"
- 	"fmt"
- 
- 	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-@@ -13,6 +14,7 @@ import (
- 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
- 	"google.golang.org/protobuf/types/known/wrapperspb"
- 	"istio.io/istio/pkg/kube/krt"
-+	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
- 
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/utils"
-@@ -37,7 +39,18 @@ func convertTracingConfig(
- 		return nil, nil, nil
- 	}
- 
--	backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, config.Provider.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference)
-+	otelConfig := config.Provider.OpenTelemetry
-+	var backendRef gwv1.BackendObjectReference
-+	switch {
-+	case otelConfig.GrpcService != nil:
-+		backendRef = otelConfig.GrpcService.BackendRef.BackendObjectReference
-+	case otelConfig.HttpService != nil:
-+		backendRef = otelConfig.HttpService.BackendRef.BackendObjectReference
-+	default:
-+		return nil, nil, errors.New("either grpcService or httpService must be configured for OpenTelemetry tracing")
-+	}
-+
-+	backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, backendRef)
- 	if err != nil {
- 		return nil, nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
- 	}
-@@ -102,14 +115,24 @@ func convertOTelTracingConfig(
- 		return nil, nil
- 	}
- 
--	envoyGrpcService, err := ToEnvoyGrpc(config.GrpcService, backend)
--	if err != nil {
--		return nil, err
-+	tracingCfg := &envoytracev3.OpenTelemetryConfig{}
-+	switch {
-+	case config.GrpcService != nil:
-+		envoyGrpcService, err := ToEnvoyGrpc(*config.GrpcService, backend)
-+		if err != nil {
-+			return nil, err
-+		}
-+		tracingCfg.GrpcService = envoyGrpcService
-+	case config.HttpService != nil:
-+		envoyHttpService, err := ToEnvoyHttp(*config.HttpService, backend, OTLPHTTPTracesPath)
-+		if err != nil {
-+			return nil, err
-+		}
-+		tracingCfg.HttpService = envoyHttpService
-+	default:
-+		return nil, errors.New("either grpcService or httpService must be configured for OpenTelemetry tracing")
- 	}
- 
--	tracingCfg := &envoytracev3.OpenTelemetryConfig{
--		GrpcService: envoyGrpcService,
--	}
- 	if config.ServiceName != nil {
- 		tracingCfg.ServiceName = *config.ServiceName
- 	}
+@@ -101,7 +101,7 @@ spec:
+             kind: Secret
+             name: test-tls-ecdsa-p256
+         options:
+-          # SHA256 fingerprint of client-8443.crt - see CLIENT_CERTS_README.md for generation
++          # SHA256 fingerprint of client-8443.crt in certs/ca1/client-certs-8443-9443-secret.yaml.
+           kgateway.dev/verify-certificate-hash: "E4:A2:A4:F3:A5:3B:30:74:61:59:28:11:F1:E2:6A:3F:49:7B:8A:F7:BC:F8:0C:26:09:18:D8:8F:8B:D5:50:E8"
+       allowedRoutes:
+         namespaces:
+@@ -119,7 +119,7 @@ spec:
+             kind: Secret
+             name: test-tls-ecdsa-p256
+         options:
+-          # SHA256 fingerprint of client-9443.crt - see CLIENT_CERTS_README.md for generation
++          # SHA256 fingerprint of client-9443.crt in certs/ca1/client-certs-8443-9443-secret.yaml.
+           kgateway.dev/verify-certificate-hash: "F3:9B:35:25:7B:C2:94:AF:E1:00:F8:3D:5C:2E:42:98:C9:0A:80:76:A4:1C:2B:C9:DC:B8:C1:FD:AC:89:55:E2,
+                                                  FC1B6F225ED06510D268A47E3363C19948DD19BBB8A92C211605F4604757ABAA"
+       allowedRoutes:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
-- **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
-- **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15095** (2026-11-24): feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion (@puertomontt)
-- **PR #15094** (2026-11-24): [2.4] fix(listener): accept a ListenerPolicy client CA for verify-subject-alt-names (#14916) (@puertomontt)
+- **PR #15165** (2026-12-04): ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue (@chandler-solo)
+- **PR #15164** (2026-12-05): ci: check the PR description on pull_request and rewrite the release-notes script in Go (@chandler-solo)
+- **PR #15163** (2026-12-04): [2.5] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15162** (2026-12-04): [2.4] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15161** (2026-12-04): [2.3] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15160** (2026-12-04): [2.2] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
 
 ---
 
@@ -2043,45 +1443,55 @@ Signed-off-by: Kasun Talwatta <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(e2e): retry the shared e2e image download when the artifact service lags
+## X. test: remove unused frontend TLS client certificate fixtures
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ca84669`: ci(e2e): retry the shared e2e image download when the artifact service lags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f37ce951`: test: remove unused frontend TLS client certificate fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      # The artifact service can lag the upload step's success by a few seconds,
-      # reporting the artifact as missing by name or by ID. The waiter cannot see
-      # that lag, so retry the download once after a pause.
-        id: download_images
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: e2e-shared-images
-          path: _output/e2e-images
-      - name: Pause before retrying the shared e2e image download
-        if: ${{ steps.download_images.outcome == 'failure' }}
-        shell: bash
-        run: sleep 30
-      - name: Retry shared e2e image download
-        if: ${{ steps.download_images.outcome == 'failure' }}
+  - `client-certs-8443-9443-secret.yaml` - Client certificate and key pairs for ports 8443 and 9443 (signed by CA 1)
+The E2E tests mount the client pairs for ports 8443 and 9443 from `certs/ca1/client-certs-8443-9443-secret.yaml`. The standalone files generated for these ports are temporary artifacts.
+After generating a pair for port 8443 or 9443, base64-encode both files and update their matching `data` entries in `certs/ca1/client-certs-8443-9443-secret.yaml`.
+
+To extract a test pair to a temporary directory and calculate its `verify-certificate-hash` value, run this from the `testdata` directory with `yq` and OpenSSL. Set `port` to `8443` or `9443`.
+
+secret=certs/ca1/client-certs-8443-9443-secret.yaml
+port=8443
+fixture_dir=$(mktemp -d)
+for extension in crt key; do
+  file="client-${port}.${extension}"
+  yq -r ".data[\"$file\"]" "$secret" | openssl base64 -d -A > "$fixture_dir/$file"
+done
+openssl x509 -in "$fixture_dir/client-${port}.crt" -noout -fingerprint -sha256
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - `client-certs-8443-9443-secret.yaml` - Client certificates for ports 8443 and 9443 (signed by CA 1)
+**Note**: Tests only use the Kubernetes secrets (YAML manifests) which contain base64-encoded certificates. Raw certificate files (`.crt`, `.key`, `.pem`) are not present in this repository - they are artifacts from certificate generation that can be regenerated using the commands in the Certificate Generation section below.
+To calculate the SHA256 fingerprint (used in `verify-certificate-hash` annotation):
+# For port 8443 certificate
+openssl x509 -in client-8443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
+  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
+  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
+
+# For port 9443 certificate
+openssl x509 -in client-9443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
+  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
+  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ca84669` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f37ce951` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

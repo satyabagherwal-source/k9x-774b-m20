@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T13:36:07.881Z",
+  "timestamp": "2026-12-05T01:41:46.541Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T13:36:07.881Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T01:41:46.541Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `82ba6c36`  
+> **Source Version**: `67489a95`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T13:35:59.472Z  
+> **Timestamp**: 2026-12-05T01:41:39.317Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:35:59.467Z  
+> **Harvest Timestamp**: 2026-12-05T01:41:39.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40249 stars
+- **Stars / Engagement**: 40275 stars
 
 ---
 
@@ -825,11 +825,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
-  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22877** (2026-12-04): **util/linuxfw: “chain mangle not found in table OUTPUT”**
+  *Symptoms*: In nftables, when a chain was not found, Tailscale would report:  	chain mangle not found in table OUTPUT  for the OUTPUT chain in the mangle table.  _Wait a minute. Strike that. Reverse it._
 
-- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
-  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
+- **Issue #22852** (2026-12-04): **Windows: Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.**
+  *Symptoms*: ### What is the issue?  During installation a window pops up "fast fail exception", but the installation completes. Afterwards, when right clicking exit on the taskbar, the window reappears.  The required windows services seem to run. How to troubleshoot this? I added `reg add "HKLM\SOFTWARE\Tailscale IPN" /v HideWindowedUI /t REG_DWORD /d 1 /f` to the registry and the popup no longer appears.   ### Steps to reproduce  install on windows  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  win10 enterprise x64  ### OS version  10 22h2  ### Tailscale version  `1.106.3`  ### Other software  _No response_  ### Bug report  Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,217 +846,482 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82ba6c36` (2026-12-04)
-**Commit Message**: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names (#22366)
+### Incident Patch 1: `67489a95` (2026-12-04)
+**Commit Message**: ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
-The A branch of handleFunc returned NXDOMAIN whenever a name had no
-IPv4 records, without checking IPv6. A name with only AAAA records
-therefore both existed and did not exist depending on the query type,
-and resolvers that treat NXDOMAIN as final (musl, busybox) failed to
-resolve IPv6-only names at all.
+Since 133489986 (#22076), the session monitor keeps a terminated
+leader unreaped until its SIGKILL deadline so its PID and process
+group can't be reused. But it also withheld the exit notification
+until then, so every canceled monitored session waited out the full
+HUP escalation (5s by default) after its shell had already exited.
 
-Mirror the AAAA branch: only return NXDOMAIN when the name has
-neither A nor AAAA records; when only IPv6 records exist, return
-NOERROR with no A answers, per RFC 4074.
+Report the exit as soon as the leader dies, still reaping only after
+SIGKILL. On Linux, read the zombie's wait status with waitid(WNOWAIT),
+not from /proc/<pid>/stat, whose exit_code reads as 0 when the monitor
+may not ptrace the child, such as the root login process of a non-root
+user's PTY session. On macOS and FreeBSD, get it from a kqueue
+EVFILT_PROC NOTE_EXIT event registered at spawn and drained when the
+monitor sweeps on SIGCHLD. OpenBSD keeps the old behavior until it can
+be tested there.
 
-Fixes #22358
+That same commit took TestSessionMonitorCancellation, which sets a 30s
+escalation, from 0.1s to 60s, making it one of our slowest tests.
+Split it into pipe and PTY top-level tests so the test runner can
+schedule them independently, and they now take 2s each on Linux and
+macOS. Add TestMon
 
-Signed-off-by: Navid Khan (Ali) <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-nameserver/main.go` (modified, +9/-4)
+**File**: `ssh/tailssh/monitor.go` (modified, +33/-3)
 ```diff
-@@ -106,7 +106,8 @@ func main() {
- 
- // handleFunc is a DNS query handler that can respond to A and AAAA record queries from
- // the nameserver's in-memory records.
--//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
-+//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
-+//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
- //   - For AAAA queries: returns IPv6 addresses if available, NOERROR with no data if only
- //     IPv4 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
- //   - For invalid domain names: returns Format Error
-@@ -138,18 +139,22 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
- 			m.RecursionAvailable = false
- 
- 			ips := n.lookupIP4(fqdn)
--			if len(ips) == 0 {
-+			// Also check if we have IPv6 records to determine correct response code.
-+			// If the name exists (has AAAA records) but no A records, we return NOERROR
-+			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
-+			ip6s := n.lookupIP6(fqdn)
-+			if len(ips) == 0 && len(ip6s) == 0 {
- 				// As we are the authoritative nameserver for MagicDNS
--				// names, if we do not have a record for this MagicDNS
-+				// names, if we do not have any record for this MagicDNS
- 				// name, it does not exist.
- 				m = m.SetRcode(r, dns.RcodeNameError)
- 				return
- 			}
- 			for _, ip := range ips {
- 				rr := &dns.A{Hdr: dns.RR_Header{Name: q, Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: defaultTTL}, A: ip}
--				m.SetRcode(r, dns.RcodeSuccess)
- 				m.Answer = append(m.Answer, rr)
- 			}
-+			m.SetRcode(r, dns.RcodeSuccess)
- 		case dns.TypeAAAA:
- 			q := r.Question[0].Name
- 			fqdn, err := dnsname.ToFQDN(q)
-```
-
-**File**: `cmd/k8s-nameserver/main_test.go` (modified, +17/-0)
-```diff
-@@ -79,6 +79,23 @@ func TestNameserver(t *testing.T) {
- 					Opcode:   dns.OpcodeQuery,
- 				}},
- 		},
-+		{
-+			name: "A-query-AAAA-record-exists",
-+			ip6:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {net.ParseIP("2001:db8::1")}},
-+			query: &dns.Msg{
-+				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
-+				MsgHdr:   dns.MsgHdr{Id: 1},
-+			},
-+			wantResp: &dns.Msg{
-+				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
-+				MsgHdr: dns.MsgHdr{
-+					Id:            1,
-+					Rcode:         dns.RcodeSuccess,
-+					Response:      true,
-+					Opcode:        dns.OpcodeQuery,
-+					Authoritative: true,
-+				}},
-+		},
- 		{
- 			name: "AAAA-query-A-record-exists",
- 			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
-```
-
----
-
-### Incident Patch 2: `5610fe6b` (2026-12-04)
-**Commit Message**: cmd/k8s-operator: restrict load-balancer status to LoadBalancer Services (#22712)
-
-The API server rejects load-balancer ingress status on ClusterIP and
-NodePort Services. Writing it alongside the configured condition caused
-reconciliation to fail once an ingress ProxyGroup backend advertised the
-Tailscale Service, so the condition could never become ready.
-
-Only publish load-balancer ingress for LoadBalancer Services. Continue
-updating the configured condition for every exposed Service type.
-
-Test the unready, advertising and withdrawn states for all three Service
-types, with a fake-client interceptor enforcing the API server's status
-validation.
-
-Fixes #22028
-
-Change-Id: I57f0309cb2fce61eef0373641580bf8a3354da61
-
-Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-operator/svc-for-pg.go` (modified, +3/-1)
-```diff
-@@ -430,7 +430,9 @@ func (r *HAServiceReconciler) maybeProvision(ctx context.Context, hostname strin
- 	}
- 
- 	tsoperator.SetServiceCondition(svc, conditionType, conditionStatus, conditionReason, conditionMessage, r.clock, logger)
--	svc.Status.LoadBalancer.Ingress = lbs
-+	if svc.Spec.Type == corev1.ServiceTypeLoadBalancer {
-+		svc.Status.LoadBalancer.Ingress = lbs
-+	}
- 
- 	return svcsChanged, nil
- }
-```
-
-**File**: `cmd/k8s-operator/svc-for-pg_test.go` (modified, +66/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/apimachinery/pkg/util/validation/field"
- 	"k8s.io/client-go/tools/record"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-@@ -756,3 +757,68 @@ func TestServicePGReconciler_LoadBalancerAddressFamilies(t *testing.T) {
- 		})
- 	}
- }
+@@ -70,6 +70,15 @@ type monChild struct {
+ 	// killAt is the SIGKILL deadline. While nonzero, the leader remains
+ 	// unreaped to prevent PID and process-group reuse.
+ 	killAt time.Time
 +
-+func TestServicePGReconciler_ServiceStatus(t *testing.T) {
-+	for _, svcType := range []corev1.ServiceType{corev1.ServiceTypeLoadBalancer, corev1.ServiceTypeClusterIP, corev1.ServiceTypeNodePort} {
-+		t.Run(string(svcType), func(t *testing.T) {
-+			r, state, fc, _, _ := setupServiceTest(t)
-+			svc, _ := setupTestService(t, "status-test", "", "10.0.0.1", fc, state)
-+			mustUpdate(t, fc, svc.Namespace, svc.Name, func(s *corev1.Service) {
-+				s.Spec.Type = svcType
-+				if svcType != corev1.ServiceTypeLoadBalancer {
-+					s.Spec.LoadBalancerClass = nil
-+					mak.Set(&s.Annotations, AnnotationExpose, "true")
-+				}
-+			})
-+			// The fake client does not validate Service status. Match the API
-+			// server's rejection of load-balancer ingress on other Service types.
-+			r.Client = interceptor.NewClient(fc.(client.WithWatch), interceptor.Funcs{
-+				SubResourceUpdate: func(ctx context.Context, c client.Client, subresource string, obj client.Object, opts ...client.SubResourceUpdateOption) error {
-+					if s, ok := obj.(*corev1.Service); ok && subresource == "status" && s.Spec.Type != corev1.ServiceTypeLoadBalancer && len(s.Status.LoadBalancer.Ingress) != 0 {
-+						return apierrors.NewInvalid(corev1.SchemeGroupVersion.WithKind("Service").GroupKind(), s.Name, field.ErrorList{
-+							field.Forbidden(field.NewPath("status", "loadBalancer", "ingress"), "may only be used when spec.type is LoadBalancer"),
-+						})
++	// notified is whether the child's exit has been reported, possibly
++	// before reaping.
++	notified bool
++
++	// exited is whether exitWS holds the wait status of the unreaped
++	// child. See [exitWatcher].
++	exited bool
++	exitWS unix.WaitStatus
+ }
+ 
+ // beginTermination sends SIGHUP and sets the SIGKILL deadline once.
+@@ -101,6 +110,10 @@ type monitor struct {
+ 	// gracefulClose records receipt of an explicit close request.
+ 	gracefulClose bool
+ 
++	// exits reports session children's exits before they are reaped,
++	// where the platform supports it.
++	exits exitWatcher
++
+ 	// pendingFds holds relayed dial/listen descriptors, keyed by request
+ 	// ID, from the reply write until tailscaled's fdack receipt. See
+ 	// replyFD and the monitor_rpc.go header for the darwin kernel
+@@ -527,6 +540,7 @@ func (m *monitor) handleExec(f rpcFrame, fds []int) {
+ 	}
+ 	// Its pgid is its pid. See monChildAttr.
+ 	m.children[cmd.Process.Pid] = &monChild{pgid: cmd.Process.Pid, id: f.ID}
++	m.exits.watch(cmd.Process.Pid)
+ 	m.reply(rpcExecReply(f.ID, cmd.Process.Pid))
+ }
+ 
+@@ -733,9 +747,24 @@ func (m *monitor) replyFD(f rpcFrame, fds ...int) {
+ // sweep reaps exited children from the given set and removes them from both
+ // the set and m.children. If notify is true, it reports session exit statuses.
+ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
++	m.exits.drain(m.children)
++	// Discard exit records of children reaped below, so none can be
++	// attributed to a later child reusing the pid.
++	defer m.exits.drain(m.children)
+ 	for pid, c := range children {
++		child := monitorProcess{PID: pid, ID: c.id}
+ 		if !c.killAt.IsZero() {
+-			continue // Retain the leader until group SIGKILL.
++			// Retain the leader until group SIGKILL, but report its
++			// exit as soon as it is known so the session can end
++			// without waiting out the grace period.
++			if !c.exited {
++				c.exitWS, c.exited = zombieWaitStatus(pid)
++			}
++			if notify && !c.oneshot && !c.notified && c.exited {
++				m.notifyExit(child, monExitCode(c.exitWS))
++				c.notified = true
++			}
++			continue
+ 		}
+ 		var ws unix.WaitStatus
+ 		wpid, err := unix.Wait4(pid, &ws, unix.WNOHANG, nil)
+@@ -746,8 +775,8 @@ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+ 		case wpid == pid:
+-			if notify && !c.oneshot {
+-				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
++			if notify && !c.oneshot && !c.notified {
++				m.notifyExit(child, monExitCode(ws))
+ 			}
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+@@ -844,6 +873,7 @@ func (m *monitor) teardown() {
+ 			}
+ 		}
+ 	}
++	m.exits.close()
+ 	m.conn.c.Close()
+ }
+ 
+```
+
+**File**: `ssh/tailssh/monitor_exits_darwin.go` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build !ios
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events carrying the wait status.
++// See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT | unix.NOTE_EXITSTATUS
+```
+
+**File**: `ssh/tailssh/monitor_exits_freebsd.go` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events, which always carry the wait
++// status on FreeBSD. See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT
+```
+
+**File**: `ssh/tailssh/monitor_exits_kqueue.go` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build (darwin && !ios) || freebsd
++
++package tailssh
++
++import (
++	"golang.org/x/sys/unix"
++)
++
++// exitWatcher learns session children's wait statuses without reaping
++// them, so a terminated session's exit can be reported while its leader
++// stays unreaped until group SIGKILL.
++//
++// It registers an EVFILT_PROC NOTE_EXIT filter per child on a kqueue,
++// which the kernel triggers at exit with the wait status in the event
++// data. The monitor loop wakes on the child's SIGCHLD, posted after the
++// NOTE_EXIT event, and drains the kqueue without blocking from
++// [monitor.sweep], so no goroutine reads it.
++//
++// The zero value is ready to use. The kqueue is created on first use.
++type exitWatcher struct {
++	kq     int  // kqueue descriptor, valid if open
++	open   bool // kq is open
++	failed bool // kqueue creation failed; watch nothing
++}
++
++// watch registers for pid's exit. Failure leaves pid to be reported
++// when it is reaped.
++func (w *exitWatcher) watch(pid int) {
++	if !w.open {
++		if w.failed {
++			return
++		}
++		kq, err := unix.Kqueue()
++		if err != nil {
++			w.failed = true
++			return
++		}
++		unix.CloseOnExec(kq)
++		w.kq, w.open = kq, true
++	}
++	ev := unix.Kevent_t{
++		Ident:  uint64(pid),
++		Filter: unix.EVFILT_PROC,
++		Flags:  unix.EV_ADD | unix.EV_ONESHOT,
++		Fflags: noteExitFflags,
++	}
++	// ESRCH means pid is already gone, so it is reaped and reported
++	// by the next sweep.
++	unix.Kevent(w.kq, []unix.Kevent_t{ev}, nil, nil)
++}
++
++// drain records the wait status of each exited child in children
++// without blocking. Events for pids not in children, already reaped,
++// are discarded.
++func (w *exitWatcher) drain(children map[int]*monChild) {
++	if !w.open {
++		return
++	}
++	var evs [16]unix.Kevent_t
++	var zero unix.Timespec
++	for {
++		n, err := unix.Kevent(w.kq, nil, evs[:], &zero)
++		if err != nil || n <= 0 {
++			return
++		}
++		for _, ev := range evs[:n] {
++			// On macOS, Data holds the wait status only if the event
++			// reports NOTE_EXITSTATUS.
++			if ev.Filter != unix.EVFILT_PROC || ev.Fflags&noteExitFflags != noteExitFflags || ev.Flags&unix.EV_ERROR != 0 {
++				continue
++			}
++			if c, ok := children[int(ev.Ident)]; ok {
++				c.exitWS, c.exited = unix.WaitStatus(ev.Data), true
++			}
++		}
++		if n < len(evs) {
++			return
++		}
++	}
++}
++
++// close releases the kqueue.
++func (w *exitWatcher) close() {
++	if w.open {
++		unix.Close(w.kq)
++		w.open = false
++	}
++}
++
++// zombieWaitStatus reports false. These platforms learn exit statuses
++// from [exitWatcher] instead.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_exits_linux_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build linux && !android
++
++package tailssh
++
++import (
++	"os/exec"
++	"syscall"
++	"testing"
++	"time"
++)
++
++// TestZombieWaitStatus checks that zombieWaitStatus reads exited and
++// killed children's wait statuses without reaping them.
++func TestZombieWaitStatus(t *testing.T) {
++	for _, tc := range []struct {
++		name       string
++		script     string
++		wantExit   int  // if !wantSignal
++		wantSignal bool // killed by SIGKILL
++	}{
++		{name: "exit", script: "exit 7", wantExit: 7},
++		{name: "killed", script: "kill -KILL $$", wantSignal: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cmd := exec.Command("/bin/sh", "-c", tc.script)
++			if err := cmd.Start(); err != nil {
++				t.Fatal(err)
++			}
++			pid := cmd.Process.Pid
++			if ws, ok := zombieWaitStatus(pid); ok && !ws.Exited() && !ws.Signaled() {
++				t.Fatalf("running child status = %#x", ws)
++			}
++			deadline := time.Now().Add(10 * time.Second)
++			for {
++				ws, ok := zombieWaitStatus(pid)
++				if ok {
++					if tc.wantSignal {
++						if !ws.Signaled() || ws.Signal() != syscall.SIGKILL {
++							t.Errorf("status = %#x; want killed by SIGKILL", ws)
++						}
++					} else if !ws.Exited() || ws.ExitStatus() != tc.wantExit {
++						t.Errorf("status = %#x; want exit %d", ws, tc.wantExit)
 +					}
-+					return c.SubResource(subresource).Update(ctx, obj, opts...)
-+				},
-+			})
-+			for _, advertising := range []bool{false, true, false} {
-+				prefs := tailscaled.Prefs{}
-+				prefs.Config.NodeID = "status-test"
-+				prefs.Config.UserProfile.LoginName = "proxy.test.ts.net"
-+				if advertising {
-+					prefs.AdvertiseServices = []string{"svc:default-status-test"}
++					break
 +				}
-+				profile, err := json.Marshal(prefs)
-+				if err != nil {
-+					t.Fatal(err)
++				if time.Now().After(deadline) {
++					t.Fatal("child did not exit")
 +				}
-+				mustUpdate(t, fc, state.Namespace, state.Name, func(s *corev1.Secret) {
-+					s.Labels = pgSecretLabels("test-pg", kubetypes.LabelSecretTypeState)
-+					mak.Set(&s.Data, string(ipn.CurrentProfileStateKey), []byte("status-profile"))
-+					mak.Set(&s.Data, "status-profile", profile)
-+				})
-+				expectReconciled(t, r, svc.Namespace, svc.Name)
-+				got := new(corev1.Service)
-+				if err := fc.Get(t.Context(), client.ObjectKeyFromObject(svc), got); err != nil {
-+					t.Fatal(err)
++				time.Sleep(10 * time.Millisecond)
++			}
++			// The child must still be unreaped, so Wait gets its status.
++			err := cmd.Wait()
++			if tc.wantSignal {
++				if cmd.ProcessState.Sys().(syscall.WaitStatus).Signal() != syscall.SIGKILL {
++					t.Errorf("Wait = %v; want SIGKILL", err)
 +				}
-+				wantStatus := metav1.ConditionFalse
-+				if advertising {
-+					wantStatus = metav1.ConditionTrue
-+				}
-+				cond := tsoperator.GetServiceCondition(got, tsapi.IngressSvcConfigured)
-+				if cond == nil || cond.Status != wantStatus {
-+					t.Fatalf("advertising=%v: configured condition = %v, want %s", advertising, cond, wantStatus)
-+				}
-+				if advertising && svcType == corev1.ServiceTypeLoadBalancer {
-+					if len(got.Status.LoadBalancer.Ingress) != 1 || got.Status.LoadBalancer.Ingress[0].IP != vipTestIP || got.Status.LoadBalancer.Ingress[0].Hostname == "" {
-+						t.Fatalf("advertising=%v: load-balancer ingress = %v, want hostname and IP %s", advertising, got.Status.LoadBalancer.Ingress, vipTestIP)
-+					}
-+				} else if len(got.Status.LoadBalancer.Ingress) != 0 {
-+					t.Fatalf("advertising=%v: unexpected load-balancer ingress: %v", advertising, got.Status.LoadBalancer.Ingress)
-+				}
++			} else if cmd.ProcessState.ExitCode() != tc.wantExit {
++				t.Errorf("Wait = %v; want exit %d", err, tc.wantExit)
 +			}
 +		})
 +	}
 +}
 ```
 
+**File**: `ssh/tailssh/monitor_exits_openbsd.go` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// exitWatcher does nothing on OpenBSD, so a terminated session's exit
++// is reported when its leader is reaped at the end of the grace period.
++//
++// TODO(bradfitz): OpenBSD's kqueue NOTE_EXIT also reports the wait
++// status. Use monitor_exits_kqueue.go here once it is tested on OpenBSD.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus reports false. See [exitWatcher].
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_linux.go` (modified, +75/-0)
+```diff
+@@ -6,8 +6,12 @@
+ package tailssh
+ 
+ import (
++	"encoding/binary"
+ 	"math"
++	"runtime"
++	"strings"
+ 	"syscall"
++	"unsafe"
+ 
+ 	"golang.org/x/sys/unix"
+ )
+@@ -50,3 +54,74 @@ func fwdChildAttr(ma monitorArgs) *syscall.SysProcAttr {
+ 		Pdeathsig: unix.SIGHUP,
+ 	}
+ }
++
++// exitWatcher does nothing on Linux, where [zombieWaitStatus] reads an
++// unreaped child's wait status directly.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus returns the wait status of child pid if it has exited
++// but is not yet reaped, without reaping it, using waitid with WNOWAIT.
++// The pid cannot be reused while the zombie remains unreaped.
++//
++// It doesn't read /proc/<pid>/stat's exit_code field, which reads as 0
++// unless the caller may ptrace the child. A non-root monitor's PTY
++// leader, login, runs as root.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	var info unix.Siginfo
++	for {
++		err := unix.Waitid(unix.P_PID, pid, &info, unix.WEXITED|unix.WNOWAIT|unix.WNOHANG, nil)
++		if err == unix.EINTR {
++			continue
++		}
++		if err != nil {
++			return 0, false
++		}
++		break
++	}
++	return siginfoWaitStatus(&info)
++}
++
++// The kernel's siginfo_t is 128 bytes on every Linux architecture.
++var _ [128]byte = [unsafe.Sizeof(unix.Siginfo{})]byte{}
++
++// siginfoWaitStatus converts a waitid result to a wait status. It reports
++// false if no child had exited, which WNOHANG reports with si_pid zero.
++//
++// [unix.Siginfo] omits the SIGCHLD fields, so read them at their fixed
++// offsets: after the si_signo, si_errno, and si_code ints (si_code second
++// on MIPS), the union is pointer-aligned and starts with si_pid, si_uid,
++// and si_status.
++func siginfoWaitStatus(info *unix.Siginfo) (ws unix.WaitStatus, ok bool) {
++	b := (*[128]byte)(unsafe.Pointer(info))
++	codeOff := 8
++	if strings.HasPrefix(runtime.GOARCH, "mips") {
++		codeOff = 4
++	}
++	unionOff := 12
++	if unsafe.Sizeof(uintptr(0)) == 8 {
++		unionOff = 16
++	}
++	get := func(off int) int32 { return int32(binary.NativeEndian.Uint32(b[off:])) }
++	if get(unionOff) == 0 {
++		return 0, false
++	}
++	status := uint32(get(unionOff + 8))
++	const (
++		cldExited = 1 // CLD_EXITED
++		cldKilled = 2 // CLD_KILLED
++		cldDumped = 3 // CLD_DUMPED
++	)
++	switch get(codeOff) {
++	case cldExited:
++		return unix.WaitStatus(status&0xff) << 8, true
++	case cldKilled:
++		return unix.WaitStatus(status & 0x7f), true
++	case cldDumped:
++		return unix.WaitStatus(status&0x7f | 0x80), true
++	}
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_test.go` (modified, +27/-0)
+```diff
+@@ -471,6 +471,33 @@ func TestMonitorSignal(t *testing.T) {
+ 	}
+ }
+ 
++// TestMonitorTerminateReportsExitEarly checks that a terminated child's
++// exit is reported when it dies from SIGHUP, not when the monitor reaps
++// it after the SIGKILL grace period.
++func TestMonitorTerminateReportsExitEarly(t *testing.T) {
++	if runtime.GOOS == "openbsd" {
++		t.Skip("exit is reported after the grace period on OpenBSD; see monitor_exits_openbsd.go")
++	}
++	mc := startTestMonitor(t, os.Getuid(), os.Getgid(), testGroups(t))
++	exits := collectExits(mc)
++
++	pid, err := mc.Exec(mustCtx(t), []string{"/bin/sleep", "30"}, nil, "/", false, nil)
++	if err != nil {
++		t.Fatalf("exec sleep: %v", err)
++	}
++	const grace = 30 * time.Second
++	if err := mc.Terminate(mustCtx(t), pid, grace); err != nil {
++		t.Fatalf("terminate: %v", err)
++	}
++	n := waitExitNote(t, exits, grace/2)
++	if n.pid != pid {
++		t.Fatalf("exit notification pid = %d, want %d", n.pid, pid)
++	}
++	if want := 128 + int(unix.SIGHUP); n.code != want {
++		t.Fatalf("exit notification code = %d, want %d (128+SIGHUP)", n.code, want)
++	}
++}
++
+ func mustCtx(t *testing.T) context.Context {
+ 	t.Helper()
+ 	ctx, cancel := testCtx()
+```
+
 #### Recent Merged Pull Requests:
-- **PR #22891** (2026-12-04): ipn/ipn{state,local},cmd/tailscale/cli: report the protocol of the last WireGuard session (@nickkhyl)
-- **PR #22890** (2026-12-04): ipn/ipnlocal: report client metrics for PQ vs classic Serve TLS handshakes (@raggi)
-- **PR #22889** (2026-12-04): cmd/derper: report TLS PQ key exchange request and active connection metrics (@raggi)
-- **PR #22888** (2026-12-04): derp/derpserver: report TLS PQ metrics for DERP and WebSocket connections (@raggi)
-- **PR #22887** (2026-12-04): derp/derphttp: report client metrics for PQ vs classic TLS connections (@raggi)
-- **PR #22886** (2026-12-04): net/tlsdial, control/controlhttp: export IsPQCurve and CurveName helpers (@raggi)
+- **PR #22917** (2026-12-05): ssh/tailssh: report terminated session exit before the SIGKILL grace ends (@bradfitz)
+- **PR #22914** (2026-12-04): util/clientmetric: deflake TestRemoteConcurrent (@bradfitz)
+- **PR #22913** (2026-12-04): portlist: deflake TestPortlistBackendChurn (@bradfitz)
+- **PR #22912** (2026-12-04): tstest/membudget: measure with one TUN and UDP queue (@bradfitz)
+- **PR #22907** (2026-12-04): go.mod: bump golang.org/x/crypto (@tailscale-code-updater[bot])
+- **PR #22902** (2026-12-04): wgengine/magicsock: send CallMeMaybe to peers whose endpoints we don't know (@mikeodr)
 
 ---
 
@@ -1076,42 +1341,65 @@ Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names
+## X. ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
 **RULE**:
-When implementing operations in `cmd/k8s-nameserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ssh/tailssh/monitor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82ba6c36`: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67489a95`: ssh/tailssh: report terminated session exit before the SIGKILL grace ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-nameserver/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/monitor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
-//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
-			// Also check if we have IPv6 records to determine correct response code.
-			// If the name exists (has AAAA records) but no A records, we return NOERROR
-			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
-			ip6s := n.lookupIP6(fqdn)
-			if len(ips) == 0 && len(ip6s) == 0 {
-				// names, if we do not have any record for this MagicDNS
-			m.SetRcode(r, dns.RcodeSuccess)
+
+	// notified is whether the child's exit has been reported, possibly
+	// before reaping.
+	notified bool
+
+	// exited is whether exitWS holds the wait status of the unreaped
+	// child. See [exitWatcher].
+	exited bool
+	exitWS unix.WaitStatus
+	// exits reports session children's exits before they are reaped,
+	// where the platform supports it.
+	exits exitWatcher
+
+	m.exits.watch(cmd.Process.Pid)
+	m.exits.drain(m.children)
+	// Discard exit records of children reaped below, so none can be
+	// attributed to a later child reusing the pid.
+	defer m.exits.drain(m.children)
+		child := monitorProcess{PID: pid, ID: c.id}
+			// Retain the leader until group SIGKILL, but report its
+			// exit as soon as it is known so the session can end
+			// without waiting out the grace period.
+			if !c.exited {
+				c.exitWS, c.exited = zombieWaitStatus(pid)
+			}
+			if notify && !c.oneshot && !c.notified && c.exited {
+				m.notifyExit(child, monExitCode(c.exitWS))
+				c.notified = true
+			}
+			continue
+			if notify && !c.oneshot && !c.notified {
+				m.notifyExit(child, monExitCode(ws))
+	m.exits.close()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
-			if len(ips) == 0 {
-				// names, if we do not have a record for this MagicDNS
-				m.SetRcode(r, dns.RcodeSuccess)
+			continue // Retain the leader until group SIGKILL.
+			if notify && !c.oneshot {
+				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82ba6c36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67489a95` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "c47bc6cf",
+    "sourceVersion": "112724b0",
     "license": "Apache-2.0",
-    "contentHash": "a0f6c0dd89d7088b9a70857462ff6426d7e1053b50ebb4e2faa885516158371b",
-    "lastHarvestedAt": "2026-12-04T01:54:21.198Z",
+    "contentHash": "adbdae25b7e9ab27f77547d4e9f40054cfa009199cd72f1d3db0ac10a6a1017e",
+    "lastHarvestedAt": "2026-12-05T01:41:38.459Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "f8accbe3",
+    "sourceVersion": "67489a95",
     "license": "BSD-3-Clause",
-    "contentHash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
-    "lastHarvestedAt": "2026-12-04T20:25:03.203Z",
+    "contentHash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
+    "lastHarvestedAt": "2026-12-05T01:41:40.805Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -13475,8 +13475,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
     "sourceVersion": "hf-nvidia-nemotron-labs-image-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "76050d0de000e23350d3783b5c0a8245b647bd848c10b5ec44e15376c574a13c",
-    "lastHarvestedAt": "2026-11-29T06:03:04.084Z",
+    "contentHash": "616e2fbd5ee62366cc8f15752b22a999a0cfb42542138a87877e6ccbfa88584b",
+    "lastHarvestedAt": "2026-12-05T01:41:28.837Z",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b"
   },
   "hf-krafton-raon-1-mini": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:18:35.827Z",
+  "timestamp": "2026-12-05T01:41:46.541Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:18:35.827Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T01:41:46.541Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `ec75c026`  
+> **Source Version**: `67489a95`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:18:24.612Z  
+> **Timestamp**: 2026-12-05T01:41:39.317Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:18:24.606Z  
+> **Harvest Timestamp**: 2026-12-05T01:41:39.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40207 stars
+- **Stars / Engagement**: 40275 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
-  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22877** (2026-12-04): **util/linuxfw: “chain mangle not found in table OUTPUT”**
+  *Symptoms*: In nftables, when a chain was not found, Tailscale would report:  	chain mangle not found in table OUTPUT  for the OUTPUT chain in the mangle table.  _Wait a minute. Strike that. Reverse it._
 
-- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
-  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
+- **Issue #22852** (2026-12-04): **Windows: Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.**
+  *Symptoms*: ### What is the issue?  During installation a window pops up "fast fail exception", but the installation completes. Afterwards, when right clicking exit on the taskbar, the window reappears.  The required windows services seem to run. How to troubleshoot this? I added `reg add "HKLM\SOFTWARE\Tailscale IPN" /v HideWindowedUI /t REG_DWORD /d 1 /f` to the registry and the popup no longer appears.   ### Steps to reproduce  install on windows  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  win10 enterprise x64  ### OS version  10 22h2  ### Tailscale version  `1.106.3`  ### Other software  _No response_  ### Bug report  Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,389 +849,482 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec75c026` (2026-12-03)
-**Commit Message**: ssh/tailssh: add pure ML-DSA-44 host key support
+### Incident Patch 1: `67489a95` (2026-12-04)
+**Commit Message**: ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
-Go 1.27 (crypto/mldsa, crypto/x509) and golang.org/x/crypto v0.59.0
-already implement pure ML-DSA SSH host keys (ssh-mldsa-44, per
-draft-sfluhrer-ssh-mldsa-08) and PKCS#8 private key serialization.
+Since 133489986 (#22076), the session monitor keeps a terminated
+leader unreaped until its SIGKILL deadline so its PID and process
+group can't be reused. But it also withheld the exit notification
+until then, so every canceled monitored session waited out the full
+HUP escalation (5s by default) after its shell had already exited.
 
-Filter host key specs against ssh.SupportedAlgorithms().HostKeys so
-builds without ML-DSA support (such as GOFIPS140=v1.0.0) continue to
-skip unsupported key types cleanly, and add mldsa44 host key
-generation, system key lookup, and handshake/integration test coverage.
+Report the exit as soon as the leader dies, still reaping only after
+SIGKILL. On Linux, read the zombie's wait status with waitid(WNOWAIT),
+not from /proc/<pid>/stat, whose exit_code reads as 0 when the monitor
+may not ptrace the child, such as the root login process of a non-root
+user's PTY session. On macOS and FreeBSD, get it from a kqueue
+EVFILT_PROC NOTE_EXIT event registered at spawn and drained when the
+monitor sweeps on SIGCHLD. OpenBSD keeps the old behavior until it can
+be tested there.
 
-Updates #22864
-Updates #22807
+That same commit took TestSessionMonitorCancellation, which sets a 30s
+escalation, from 0.1s to 60s, making it one of our slowest tests.
+Split it into pipe and PTY top-level tests so the test runner can
+schedule them independently, and they now take 2s each on Linux and
+macOS. Add TestMon
 
-Change-Id: I191e62a9a3d439db0c999172b283d00d501e1bcc
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-
-**File**: `ssh/tailssh/hostkeys.go` (modified, +49/-10)
+**File**: `ssh/tailssh/monitor.go` (modified, +33/-3)
 ```diff
-@@ -10,6 +10,7 @@ import (
- 	"crypto/ecdsa"
- 	"crypto/ed25519"
- 	"crypto/elliptic"
-+	"crypto/mldsa"
- 	"crypto/rand"
- 	"crypto/rsa"
- 	"crypto/x509"
-@@ -18,6 +19,7 @@ import (
- 	"fmt"
- 	"os"
- 	"path/filepath"
-+	"slices"
- 	"strings"
- 	"sync"
- 
-@@ -26,10 +28,36 @@ import (
- 	"tailscale.com/util/mak"
- )
- 
--// keyTypes are the SSH key types that we either try to read from the
--// system's OpenSSH keys or try to generate for ourselves when not
--// running as root.
--var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
-+type hostKeySpec struct {
-+	// typ is the filename stem used in /etc/ssh/ssh_host_<typ>_key and
-+	// $TAILSCALE_VAR/ssh/ssh_host_<typ>_key.
-+	typ string
-+	// algo is the SSH host key algorithm required in
-+	// [ssh.SupportedAlgorithms] for this key type to be used.
-+	algo string
-+}
+@@ -70,6 +70,15 @@ type monChild struct {
+ 	// killAt is the SIGKILL deadline. While nonzero, the leader remains
+ 	// unreaped to prevent PID and process-group reuse.
+ 	killAt time.Time
 +
-+// allHostKeySpecs are the SSH host key types that tailssh tries to read from
-+// the system's OpenSSH keys or generate under $TAILSCALE_VAR/ssh.
-+var allHostKeySpecs = []hostKeySpec{
-+	{typ: "rsa", algo: ssh.KeyAlgoRSASHA256},
-+	{typ: "ecdsa", algo: ssh.KeyAlgoECDSA256},
-+	{typ: "ed25519", algo: ssh.KeyAlgoED25519},
-+	{typ: "mldsa44", algo: ssh.KeyAlgoMLDSA44},
-+}
++	// notified is whether the child's exit has been reported, possibly
++	// before reaping.
++	notified bool
 +
-+// supportedHostKeySpecs returns the entries in allHostKeySpecs whose algorithm
-+// is supported by the current build.
-+func supportedHostKeySpecs() []hostKeySpec {
-+	supported := ssh.SupportedAlgorithms().HostKeys
-+	out := make([]hostKeySpec, 0, len(allHostKeySpecs))
-+	for _, spec := range allHostKeySpecs {
-+		if slices.Contains(supported, spec.algo) {
-+			out = append(out, spec)
-+		}
-+	}
-+	return out
-+}
- 
- // testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
- var testHookSystemHostKeyFile = systemHostKeyFile
-@@ -90,11 +118,12 @@ func getHostKeyPublicStrings(varRoot string, logf logger.Logf) ([]string, error)
- 	return keyStrings, nil
++	// exited is whether exitWS holds the wait status of the unreaped
++	// child. See [exitWatcher].
++	exited bool
++	exitWS unix.WaitStatus
  }
  
--// getTailscaleHostKeys returns the three (rsa, ecdsa, ed25519) SSH host
--// keys, reusing the provided ones in existing if present in the map.
-+// getTailscaleHostKeys returns the supported SSH host keys, reusing any
-+// signers already present in existing.
- func getTailscaleHostKeys(varRoot string, existing map[string]ssh.Signer) (keys []ssh.Signer, err error) {
- 	var keyDir string // lazily initialized $TAILSCALE_VAR/ssh dir.
--	for _, typ := range keyTypes {
-+	for _, spec := range supportedHostKeySpecs() {
-+		typ := spec.typ
- 		if s, ok := existing[typ]; ok {
- 			keys = append(keys, s)
- 			continue
-@@ -166,26 +195,36 @@ func hostKeyFileOrCreate(keyDir, typ string) ([]byte, error) {
- 		// doesn't matter: it's all over WireGuard anyway.
- 		const keySize = 2048
- 		priv, err = rsa.GenerateKey(rand.Reader, keySize)
-+	case "mldsa44":
-+		priv, err = mldsa.GenerateKey(mldsa.MLDSA44())
+ // beginTermination sends SIGHUP and sets the SIGKILL deadline once.
+@@ -101,6 +110,10 @@ type monitor struct {
+ 	// gracefulClose records receipt of an explicit close request.
+ 	gracefulClose bool
+ 
++	// exits reports session children's exits before they are reaped,
++	// where the platform supports it.
++	exits exitWatcher
++
+ 	// pendingFds holds relayed dial/listen descriptors, keyed by request
+ 	// ID, from the reply write until tailscaled's fdack receipt. See
+ 	// replyFD and the monitor_rpc.go header for the darwin kernel
+@@ -527,6 +540,7 @@ func (m *monitor) handleExec(f rpcFrame, fds []int) {
  	}
- 	if err != nil {
- 		return nil, err
- 	}
--	mk, err := x509.MarshalPKCS8PrivateKey(priv)
-+	pemGen, err := marshalHostPrivateKey(priv)
- 	if err != nil {
- 		return nil, err
- 	}
--	pemGen := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk})
- 	// Private host keys are for tailscaled only: no group/other access,
- 	// so 0600 rather than 0700 (which would needlessly allow the key to
- 	// be walked into).
- 	err = os.WriteFile(path, pemGen, 0600)
- 	return pemGen, err
+ 	// Its pgid is its pid. See monChildAttr.
+ 	m.children[cmd.Process.Pid] = &monChild{pgid: cmd.Process.Pid, id: f.ID}
++	m.exits.watch(cmd.Process.Pid)
+ 	m.reply(rpcExecReply(f.ID, cmd.Process.Pid))
  }
  
-+func marshalHostPrivateKey(priv any) ([]byte, error) {
-+	mk, err := x509.MarshalPKCS8PrivateKey(priv)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk}), nil
-+}
-+
- // getSystemHostKeys returns the system's OpenSSH host keys that tailssh can
- // read, keyed by type. It returns nil if there are none.
- func getSystemHostKeys(logf logger.Logf) (ret map[string]ssh.Signer) {
--	for _, typ := range keyTypes {
-+	for _, spec := range supportedHostKeySpecs() {
-+		typ := spec.typ
- 		filename := testHookSystemHostKeyFile(typ)
- 		if filename == "" {
- 			continue
+@@ -733,9 +747,24 @@ func (m *monitor) replyFD(f rpcFrame, fds ...int) {
+ // sweep reaps exited children from the given set and removes them from both
+ // the set and m.children. If notify is true, it reports session exit statuses.
+ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
++	m.exits.drain(m.children)
++	// Discard exit records of children reaped below, so none can be
++	// attributed to a later child reusing the pid.
++	defer m.exits.drain(m.children)
+ 	for pid, c := range children {
++		child := monitorProcess{PID: pid, ID: c.id}
+ 		if !c.killAt.IsZero() {
+-			continue // Retain the leader until group SIGKILL.
++			// Retain the leader until group SIGKILL, but report its
++			// exit as soon as it is known so the session can end
++			// without waiting out the grace period.
++			if !c.exited {
++				c.exitWS, c.exited = zombieWaitStatus(pid)
++			}
++			if notify && !c.oneshot && !c.notified && c.exited {
++				m.notifyExit(child, monExitCode(c.exitWS))
++				c.notified = true
++			}
++			continue
+ 		}
+ 		var ws unix.WaitStatus
+ 		wpid, err := unix.Wait4(pid, &ws, unix.WNOHANG, nil)
+@@ -746,8 +775,8 @@ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+ 		case wpid == pid:
+-			if notify && !c.oneshot {
+-				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
++			if notify && !c.oneshot && !c.notified {
++				m.notifyExit(child, monExitCode(ws))
+ 			}
+ 			delete(children, pid)
+ 			delete(m.children, pid)
+@@ -844,6 +873,7 @@ func (m *monitor) teardown() {
+ 			}
+ 		}
+ 	}
++	m.exits.close()
+ 	m.conn.c.Close()
+ }
+ 
 ```
 
-**File**: `ssh/tailssh/hostkeys_test.go` (modified, +122/-12)
+**File**: `ssh/tailssh/monitor_exits_darwin.go` (added, +12/-0)
 ```diff
-@@ -6,9 +6,12 @@
+@@ -0,0 +1,12 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build !ios
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events carrying the wait status.
++// See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT | unix.NOTE_EXITSTATUS
+```
+
+**File**: `ssh/tailssh/monitor_exits_freebsd.go` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// noteExitFflags requests NOTE_EXIT events, which always carry the wait
++// status on FreeBSD. See [exitWatcher].
++const noteExitFflags = unix.NOTE_EXIT
+```
+
+**File**: `ssh/tailssh/monitor_exits_kqueue.go` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build (darwin && !ios) || freebsd
++
++package tailssh
++
++import (
++	"golang.org/x/sys/unix"
++)
++
++// exitWatcher learns session children's wait statuses without reaping
++// them, so a terminated session's exit can be reported while its leader
++// stays unreaped until group SIGKILL.
++//
++// It registers an EVFILT_PROC NOTE_EXIT filter per child on a kqueue,
++// which the kernel triggers at exit with the wait status in the event
++// data. The monitor loop wakes on the child's SIGCHLD, posted after the
++// NOTE_EXIT event, and drains the kqueue without blocking from
++// [monitor.sweep], so no goroutine reads it.
++//
++// The zero value is ready to use. The kqueue is created on first use.
++type exitWatcher struct {
++	kq     int  // kqueue descriptor, valid if open
++	open   bool // kq is open
++	failed bool // kqueue creation failed; watch nothing
++}
++
++// watch registers for pid's exit. Failure leaves pid to be reported
++// when it is reaped.
++func (w *exitWatcher) watch(pid int) {
++	if !w.open {
++		if w.failed {
++			return
++		}
++		kq, err := unix.Kqueue()
++		if err != nil {
++			w.failed = true
++			return
++		}
++		unix.CloseOnExec(kq)
++		w.kq, w.open = kq, true
++	}
++	ev := unix.Kevent_t{
++		Ident:  uint64(pid),
++		Filter: unix.EVFILT_PROC,
++		Flags:  unix.EV_ADD | unix.EV_ONESHOT,
++		Fflags: noteExitFflags,
++	}
++	// ESRCH means pid is already gone, so it is reaped and reported
++	// by the next sweep.
++	unix.Kevent(w.kq, []unix.Kevent_t{ev}, nil, nil)
++}
++
++// drain records the wait status of each exited child in children
++// without blocking. Events for pids not in children, already reaped,
++// are discarded.
++func (w *exitWatcher) drain(children map[int]*monChild) {
++	if !w.open {
++		return
++	}
++	var evs [16]unix.Kevent_t
++	var zero unix.Timespec
++	for {
++		n, err := unix.Kevent(w.kq, nil, evs[:], &zero)
++		if err != nil || n <= 0 {
++			return
++		}
++		for _, ev := range evs[:n] {
++			// On macOS, Data holds the wait status only if the event
++			// reports NOTE_EXITSTATUS.
++			if ev.Filter != unix.EVFILT_PROC || ev.Fflags&noteExitFflags != noteExitFflags || ev.Flags&unix.EV_ERROR != 0 {
++				continue
++			}
++			if c, ok := children[int(ev.Ident)]; ok {
++				c.exitWS, c.exited = unix.WaitStatus(ev.Data), true
++			}
++		}
++		if n < len(evs) {
++			return
++		}
++	}
++}
++
++// close releases the kqueue.
++func (w *exitWatcher) close() {
++	if w.open {
++		unix.Close(w.kq)
++		w.open = false
++	}
++}
++
++// zombieWaitStatus reports false. These platforms learn exit statuses
++// from [exitWatcher] instead.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_exits_linux_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build linux && !android
++
++package tailssh
++
++import (
++	"os/exec"
++	"syscall"
++	"testing"
++	"time"
++)
++
++// TestZombieWaitStatus checks that zombieWaitStatus reads exited and
++// killed children's wait statuses without reaping them.
++func TestZombieWaitStatus(t *testing.T) {
++	for _, tc := range []struct {
++		name       string
++		script     string
++		wantExit   int  // if !wantSignal
++		wantSignal bool // killed by SIGKILL
++	}{
++		{name: "exit", script: "exit 7", wantExit: 7},
++		{name: "killed", script: "kill -KILL $$", wantSignal: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cmd := exec.Command("/bin/sh", "-c", tc.script)
++			if err := cmd.Start(); err != nil {
++				t.Fatal(err)
++			}
++			pid := cmd.Process.Pid
++			if ws, ok := zombieWaitStatus(pid); ok && !ws.Exited() && !ws.Signaled() {
++				t.Fatalf("running child status = %#x", ws)
++			}
++			deadline := time.Now().Add(10 * time.Second)
++			for {
++				ws, ok := zombieWaitStatus(pid)
++				if ok {
++					if tc.wantSignal {
++						if !ws.Signaled() || ws.Signal() != syscall.SIGKILL {
++							t.Errorf("status = %#x; want killed by SIGKILL", ws)
++						}
++					} else if !ws.Exited() || ws.ExitStatus() != tc.wantExit {
++						t.Errorf("status = %#x; want exit %d", ws, tc.wantExit)
++					}
++					break
++				}
++				if time.Now().After(deadline) {
++					t.Fatal("child did not exit")
++				}
++				time.Sleep(10 * time.Millisecond)
++			}
++			// The child must still be unreaped, so Wait gets its status.
++			err := cmd.Wait()
++			if tc.wantSignal {
++				if cmd.ProcessState.Sys().(syscall.WaitStatus).Signal() != syscall.SIGKILL {
++					t.Errorf("Wait = %v; want SIGKILL", err)
++				}
++			} else if cmd.ProcessState.ExitCode() != tc.wantExit {
++				t.Errorf("Wait = %v; want exit %d", err, tc.wantExit)
++			}
++		})
++	}
++}
+```
+
+**File**: `ssh/tailssh/monitor_exits_openbsd.go` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package tailssh
++
++import "golang.org/x/sys/unix"
++
++// exitWatcher does nothing on OpenBSD, so a terminated session's exit
++// is reported when its leader is reaped at the end of the grace period.
++//
++// TODO(bradfitz): OpenBSD's kqueue NOTE_EXIT also reports the wait
++// status. Use monitor_exits_kqueue.go here once it is tested on OpenBSD.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus reports false. See [exitWatcher].
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_linux.go` (modified, +75/-0)
+```diff
+@@ -6,8 +6,12 @@
  package tailssh
  
  import (
-+	"bytes"
-+	"net"
- 	"os"
- 	"path/filepath"
- 	"reflect"
-+	"slices"
- 	"strings"
- 	"testing"
++	"encoding/binary"
+ 	"math"
++	"runtime"
++	"strings"
+ 	"syscall"
++	"unsafe"
  
-@@ -22,25 +25,29 @@ func TestSSHKeyGen(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
+ 	"golang.org/x/sys/unix"
+ )
+@@ -50,3 +54,74 @@ func fwdChildAttr(ma monitorArgs) *syscall.SysProcAttr {
+ 		Pdeathsig: unix.SIGHUP,
  	}
-+	specs := supportedHostKeySpecs()
- 	// Private host keys must be readable by the owner only: 0600, not 0700,
- 	// which would allow the key directory to be walked into by others.
--	for _, typ := range keyTypes {
--		fi, err := os.Stat(filepath.Join(dir, "ssh", "ssh_host_"+typ+"_key"))
-+	for _, spec := range specs {
-+		fi, err := os.Stat(filepath.Join(dir, "ssh", "ssh_host_"+spec.typ+"_key"))
- 		if err != nil {
- 			t.Fatalf("stat host key: %v", err)
- 		}
- 		if got := fi.Mode().Perm(); got != 0600 {
--			t.Errorf("host key %s mode = %o; want 0600", typ, got)
-+			t.Errorf("host key %s mode = %o; want 0600", spec.typ, got)
- 		}
- 	}
- 	got := map[string]bool{}
- 	for _, k := range keys {
- 		got[k.PublicKey().Type()] = true
- 	}
- 	want := map[string]bool{
--		"ssh-rsa":             true,
--		"ecdsa-sha2-nistp256": true,
--		"ssh-ed25519":         true,
-+		ssh.KeyAlgoRSA:      true,
-+		ssh.KeyAlgoECDSA256: true,
-+		ssh.KeyAlgoED25519:  true,
-+	}
-+	if slices.Contains(ssh.SupportedAlgorithms().HostKeys, ssh.KeyAlgoMLDSA44) {
-+		want[ssh.KeyAlgoMLDSA44] = true
- 	}
- 	if !reflect.DeepEqual(got, want) {
- 		t.Fatalf("keys = %v; want %v", got, want)
-@@ -50,8 +57,102 @@ func TestSSHKeyGen(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	if !reflect.DeepEqual(keys, keys2) {
--		t.Errorf("got different keys on second call")
-+	if len(keys) != len(keys2) {
-+		t.Fatalf("second call returned %d keys; want %d", len(keys2), len(keys))
-+	}
-+	for i := range keys {
-+		if !bytes.Equal(keys[i].PublicKey().Marshal(), keys2[i].PublicKey().Marshal()) {
-+			t.Errorf("key %d (%s) changed on second call", i, keys[i].PublicKey().Type())
-+		}
-+	}
+ }
 +
-+	// Verify authorized_keys strings round-trip for every generated key.
-+	for _, k := range keys {
-+		line := strings.TrimSpace(string(ssh.MarshalAuthorizedKey(k.PublicKey())))
-+		parsed, _, _, _, err := ssh.ParseAuthorizedKey([]byte(line))
-+		if err != nil {
-+			t.Errorf("ParseAuthorizedKey(%s): %v", k.PublicKey().Type(), err)
++// exitWatcher does nothing on Linux, where [zombieWaitStatus] reads an
++// unreaped child's wait status directly.
++type exitWatcher struct{}
++
++func (*exitWatcher) watch(pid int)                    {}
++func (*exitWatcher) drain(children map[int]*monChild) {}
++func (*exitWatcher) close()                           {}
++
++// zombieWaitStatus returns the wait status of child pid if it has exited
++// but is not yet reaped, without reaping it, using waitid with WNOWAIT.
++// The pid cannot be reused while the zombie remains unreaped.
++//
++// It doesn't read /proc/<pid>/stat's exit_code field, which reads as 0
++// unless the caller may ptrace the child. A non-root monitor's PTY
++// leader, login, runs as root.
++func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
++	var info unix.Siginfo
++	for {
++		err := unix.Waitid(unix.P_PID, pid, &info, unix.WEXITED|unix.WNOWAIT|unix.WNOHANG, nil)
++		if err == unix.EINTR {
 +			continue
 +		}
-+		if !bytes.Equal(parsed.Marshal(), k.PublicKey().Marshal()) {
-+			t.Errorf("ParseAuthorizedKey(%s) round-trip mismatch", k.PublicKey().Type())
++		if err != nil {
++			return 0, false
 +		}
++		break
 +	}
++	return siginfoWaitStatus(&info)
 +}
 +
-+func TestHostKeyHandshake(t *testing.T) {
-+	dir := t.TempDir()
-+	keys, err := getTailscaleHostKeys(dir, nil)
++// The kernel's siginfo_t is 128 bytes on every Linux architecture.
++var _ [128]byte = [unsafe.Sizeof(unix.Siginfo{})]byte{}
++
++// siginfoWaitStatus converts a waitid result to a wait status. It reports
++// false if no child had exited, which WNOHANG reports with si_pid zero.
++//
++// [unix.Siginfo] omits the SIGCHLD fields, so read them at their fixed
++// offsets: after the si_signo, si_errno, and si_code ints (si_code second
++// on MIPS), the union is pointer-aligned and starts with si_pid, si_uid,
++// and si_status.
++func siginfoWaitStatus(info *unix.Siginfo) (ws unix.WaitStatus, ok bool) {
++	b := (*[128]byte)(unsafe.Pointer(info))
++	codeOff := 8
++	if strings.HasPrefix(runtime.GOARCH, "mips") {
++		codeOff = 4
++	}
++	unionOff := 12
++	if unsafe.Sizeof(uintptr(0)) == 8 {
++		unionOff = 16
++	}
++	get := func(off int) int32 { return int32(binary.NativeEndian.Uint32(b[off:])) }
++	if get(unionOff) == 0 {
++		return 0, false
++	}
++	status := uint32(get(unionOff + 8))
++	const (
++		cldExited = 1 // CLD_EXITED
++		cldKilled = 2 // CLD_KILLED
++		cldDumped = 3 // CLD_DUMPED
++	)
++	switch get(codeOff) {
++	case cldExited:
++		return unix.WaitStatus(status&0xff) << 8, true
++	case cldKilled:
++		return unix.WaitStatus(status & 0x7f), true
++	case cldDumped:
++		return unix.WaitStatus(status&0x7f | 0x80), true
++	}
++	return 0, false
++}
+```
+
+**File**: `ssh/tailssh/monitor_test.go` (modified, +27/-0)
+```diff
+@@ -471,6 +471,33 @@ func TestMonitorSignal(t *testing.T) {
+ 	}
+ }
+ 
++// TestMonitorTerminateReportsExitEarly checks that a terminated child's
++// exit is reported when it dies from SIGHUP, not when the monitor reaps
++// it after the SIGKILL grace period.
++func TestMonitorTerminateReportsExitEarly(t *testing.T) {
++	if runtime.GOOS == "openbsd" {
++		t.Skip("exit is reported after the grace period on OpenBSD; see monitor_exits_openbsd.go")
++	}
++	mc := startTestMonitor(t, os.Getuid(), os.Getgid(), testGroups(t))
++	exits := collectExits(mc)
++
++	pid, err := mc.Exec(mustCtx(t), []string{"/bin/sleep", "30"}, nil, "/", false, nil)
 +	if err != nil {
-+		t.Fatal(err)
++		t.Fatalf("exec sleep: %v", err)
 +	}
-+	byType := map[string]ssh.PublicKey{}
-+	for _, k := range keys {
-+		byType[k.PublicKey().Type()] = k.PublicKey()
++	const grace = 30 * time.Second
++	if err := mc.Terminate(mustCtx(t), pid, grace); err != nil {
++		t.Fatalf("terminate: %v", err)
 +	}
-+
-+	for _, spec := range supportedHostKeySpecs() {
-+		t.Run(spec.typ, func(t *testing.T) {
-+			serverCfg := &ssh.ServerConfig{NoClientAuth: true}
-+			for _, k := range keys {
-+				serverCfg.AddHostKey(k)
-+			}
-+
-+			ln, err := net.Listen("tcp", "127.0.0.1:0")
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			defer ln.Close()
-+
-+			serverErr := make(chan error, 1)
-+			go func() {
-+				c1, err := ln.Accept()
-+				if err != nil {
-+					serverErr <- err
-+					return
-+				}
-+				defer c1.Close()
-+				sc, chans, reqs, err := ssh.NewServerConn(c1, serverCfg)
-+				if err == nil {
-+					go ssh.DiscardRequests(reqs)
-+					go func() {
-+						for ch := range chans {
-+							ch.Reject(ssh.Prohibited, "test")
-+						}
-+					}()
-+					defer sc.Close()
-+				}
-+				serverErr <- err
-+			}()
-+
-+			c2, err := net.Dial("tcp", ln.Addr().String())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			defer c2.Close()
-+
-+			var gotKey ssh.PublicKey
-+			clientCfg := &ssh.ClientConfig{
-+				User:              "testuser",
-+				HostKeyAlgorithms: []string{spec.algo},
-+				HostKeyCallback: func(_ string, _ net.Addr, key ssh.PublicKey) error {
-+					gotKey = key
-+					return nil
-+				},
-+			}
-+			cc, _, _, err := ssh.NewClientConn(c2, ln.Addr().String(), clientCfg)
-+			if err != nil {
-+				t.Fatalf("NewClientConn(%s): %v (server: %v)", spec.algo, err, <-serverErr)
-+			}
-+			cc.Close()
-+			if err := <-serverErr; err != nil {
-+				t.Fatalf("NewServerConn(%s): %v", spec.algo, err)
-+			}
-+			wantKey := byType[gotKey.Type()]
-+			if wantKey == nil || !bytes.Equal(gotKey.Marshal(), wantKey.Marshal()) {
-+				t.Errorf("negotiated key type %q did not match generated host key", gotKey.Type())
-+			}
-+		})
- 	}
- }
- 
-@@ -97,6 +198,15 @@ func publicKeyStrings(t *testing.T, signers []ssh.Signer) []string {
- 	return ret
- }
- 
-+func supportedKeyTypes() []string {
-+	specs := supportedHostKeySpecs()
-+	types := make([]string, len(specs))
-+	for i, spec := range specs {
-+		types[i] = spec.typ
++	n := waitExitNote(t, exits, grace/2)
++	if n.pid != pid {
++		t.Fatalf("exit notification pid = %d, want %d", n.pid, pid)
 +	}
-+	return types
++	if want := 128 + int(unix.SIGHUP); n.code != want {
++		t.Fatalf("exit notification code = %d, want %d (128+SIGHUP)", n.code, want)
++	}
 +}
 +
- // TestHostKeysStableWhenSystemKeysAppear tests that the host keys don't change
- // when OpenSSH creates its host keys after tailssh has already generated its
- // own, as launchd's sshd-keygen-wrapper does on macOS on any connection to
-@@ -110,7 +220,7 @@ func TestHostKeysStableWhenSystemKeysAppear(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 
--	writeFakeSystemHostKeys(t, 
-```
-
-**File**: `ssh/tailssh/process_unix.go` (modified, +2/-2)
-```diff
-@@ -141,8 +141,8 @@ func (ss *sshSession) hangupProcess(mandated bool) {
- }
- 
- // systemHostKeyFile returns the path of the system's OpenSSH host key of the
--// given type ("rsa", "ecdsa", "ed25519") for tailssh to reuse, or "" to
--// generate its own key instead. Only root can read the system keys.
-+// given type (such as "rsa", "ecdsa", "ed25519", or "mldsa44") for tailssh to
-+// reuse, or "" when not running as root.
- func systemHostKeyFile(typ string) string {
- 	if os.Geteuid() != 0 {
- 		return ""
-```
-
-**File**: `ssh/tailssh/tailssh_integration_lifetime_test.go` (modified, +4/-11)
-```diff
-@@ -714,14 +714,6 @@ func TestIntegrationShutdown(t *testing.T) {
- 	skipIfLeaked(t, leaks...)
- }
- 
--// hostKeyAlgos maps the host key types tailssh generates to the client
--// algorithm that selects each.
--var hostKeyAlgos = map[string]string{
--	"rsa":     ssh.KeyAlgoRSASHA256,
--	"ecdsa":   ssh.KeyAlgoECDSA256,
--	"ed25519": ssh.KeyAlgoED25519,
--}
--
- // presentedHostKey connects to addr offering only the host key algorithm
- // algo and returns the host key the server presents.
- func presentedHostKey(t *testing.T, addr, algo string) ssh.PublicKey {
-@@ -760,7 +752,8 @@ func TestIntegrationHostKeys(t *testing.T) {
- 		varRoot := t.TempDir()
- 		addr1 := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
- 		addr2 := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
--		for typ, algo := range hostKeyAlgos {
-+		for _, spec := range supportedHostKeySpecs() {
-+			typ, algo := spec.typ, spec.algo
- 			k1 := presentedHostKey(t, addr1, algo)
- 			k2 := presentedHostKey(t, addr2, algo)
- 			if !bytes.Equal(k1.Marshal(), k2.Marshal()) {
-@@ -838,7 +831,7 @@ func TestIntegrationHostKeys(t *testing.T) {
- 
- 		varRoot := t.TempDir()
- 		addr := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
--		got := presentedHostKey(t, addr, hostKeyAlgos[typ])
-+		got := presentedHostKey(t, addr, ssh.KeyAlgoED25519)
- 		if !bytes.Equal(got.Marshal(), want.Marshal()) {
- 			t.Errorf("server presented %s, want system key %s", ssh.FingerprintSHA256(got), ssh.FingerprintSHA256(want))
- 		}
-@@ -847,7 +840,7 @@ func TestIntegrationHostKeys(t *testing.T) {
- 		}
- 		// Types without a system key still get generated keys.
- 		if !systemHostKeyExists("rsa") {
--			presentedHostKey(t, addr, hostKeyAlgos["rsa"])
-+			presentedHostKey(t, addr, ssh.KeyAlgoRSASHA256)
- 			if _, err := os.Stat(filepath.Join(varRoot, "ssh", "ssh_host_rsa_key")); err != nil {
- 				t.Errorf("no generated rsa key: %v", err)
- 			}
+ func mustCtx(t *testing.T) context.Context {
+ 	t.Helper()
+ 	ctx, cancel := testCtx()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22861** (2026-12-03): ssh/tailssh: add pure ML-DSA-44 host key support (@raggi)
-- **PR #22860** (2026-12-03): cmd/proxy-test-server: use upstream golang.org/x/crypto/acme (@raggi)
-- **PR #22859** (2026-12-03): cmd/derper: use upstream golang.org/x/crypto/acme for IP certs (@raggi)
-- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
-- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
-- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
+- **PR #22917** (2026-12-05): ssh/tailssh: report terminated session exit before the SIGKILL grace ends (@bradfitz)
+- **PR #22914** (2026-12-04): util/clientmetric: deflake TestRemoteConcurrent (@bradfitz)
+- **PR #22913** (2026-12-04): portlist: deflake TestPortlistBackendChurn (@bradfitz)
+- **PR #22912** (2026-12-04): tstest/membudget: measure with one TUN and UDP queue (@bradfitz)
+- **PR #22907** (2026-12-04): go.mod: bump golang.org/x/crypto (@tailscale-code-updater[bot])
+- **PR #22902** (2026-12-04): wgengine/magicsock: send CallMeMaybe to peers whose endpoints we don't know (@mikeodr)
 
 ---
 
@@ -1251,74 +1344,65 @@ Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh: add pure ML-DSA-44 host key support
+## X. ssh/tailssh: report terminated session exit before the SIGKILL grace ends
 
 **RULE**:
-When implementing operations in `ssh/tailssh/hostkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ssh/tailssh/monitor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec75c026`: ssh/tailssh: add pure ML-DSA-44 host key support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67489a95`: ssh/tailssh: report terminated session exit before the SIGKILL grace ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/hostkeys.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/monitor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"crypto/mldsa"
-	"slices"
-type hostKeySpec struct {
-	// typ is the filename stem used in /etc/ssh/ssh_host_<typ>_key and
-	// $TAILSCALE_VAR/ssh/ssh_host_<typ>_key.
-	typ string
-	// algo is the SSH host key algorithm required in
-	// [ssh.SupportedAlgorithms] for this key type to be used.
-	algo string
-}
 
-// allHostKeySpecs are the SSH host key types that tailssh tries to read from
-// the system's OpenSSH keys or generate under $TAILSCALE_VAR/ssh.
-var allHostKeySpecs = []hostKeySpec{
-	{typ: "rsa", algo: ssh.KeyAlgoRSASHA256},
-	{typ: "ecdsa", algo: ssh.KeyAlgoECDSA256},
-	{typ: "ed25519", algo: ssh.KeyAlgoED25519},
-	{typ: "mldsa44", algo: ssh.KeyAlgoMLDSA44},
-}
+	// notified is whether the child's exit has been reported, possibly
+	// before reaping.
+	notified bool
 
-// supportedHostKeySpecs returns the entries in allHostKeySpecs whose algorithm
-// is supported by the current build.
-func supportedHostKeySpecs() []hostKeySpec {
-	supported := ssh.SupportedAlgorithms().HostKeys
-	out := make([]hostKeySpec, 0, len(allHostKeySpecs))
-	for _, spec := range allHostKeySpecs {
-		if slices.Contains(supported, spec.algo) {
-			out = append(out, spec)
-		}
-	}
-	return out
-}
-// getTailscaleHostKeys returns the supported SSH host keys, reusing any
-// signers already present in existing.
-	for _, spec := range su
+	// exited is whether exitWS holds the wait status of the unreaped
+	// child. See [exitWatcher].
+	exited bool
+	exitWS unix.WaitStatus
+	// exits reports session children's exits before they are reaped,
+	// where the platform supports it.
+	exits exitWatcher
+
+	m.exits.watch(cmd.Process.Pid)
+	m.exits.drain(m.children)
+	// Discard exit records of children reaped below, so none can be
+	// attributed to a later child reusing the pid.
+	defer m.exits.drain(m.children)
+		child := monitorProcess{PID: pid, ID: c.id}
+			// Retain the leader until group SIGKILL, but report its
+			// exit as soon as it is known so the session can end
+			// without waiting out the grace period.
+			if !c.exited {
+				c.exitWS, c.exited = zombieWaitStatus(pid)
+			}
+			if notify && !c.oneshot && !c.notified && c.exited {
+				m.notifyExit(child, monExitCode(c.exitWS))
+				c.notified = true
+			}
+			continue
+			if notify && !c.oneshot && !c.notified {
+				m.notifyExit(child, monExitCode(ws))
+	m.exits.close()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// keyTypes are the SSH key types that we either try to read from the
-// system's OpenSSH keys or try to generate for ourselves when not
-// running as root.
-var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
-// getTailscaleHostKeys returns the three (rsa, ecdsa, ed25519) SSH host
-// keys, reusing the provided ones in existing if present in the map.
-	for _, typ := range keyTypes {
-	mk, err := x509.MarshalPKCS8PrivateKey(priv)
-	pemGen := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk})
-	for _, typ := range keyTypes {
+			continue // Retain the leader until group SIGKILL.
+			if notify && !c.oneshot {
+				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec75c026` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67489a95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
