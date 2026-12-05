@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:15:12.813Z",
+  "last_updated": "2026-12-05T05:26:39.666Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10110,8 +10110,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "234be020e55bb16ab6abef8a915bf8a700086690ca349c88b9b0076d39b31ce9",
-      "created_at": "2026-12-05T05:05:17.259Z"
+      "content_hash": "1f5b150ab021e8207df4acd12e6501f26d2a27dbf822c88762db9d17a460b61d",
+      "created_at": "2026-12-05T05:26:39.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19776,10 +19776,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "33ed85e91ae9b3e440a0c58c7acb83c120ef784980b42552d870dfe125cf5eb6",
-      "created_at": "2026-12-04T02:52:59.092Z"
+      "content_hash": "ac9e997adee3ee4af5e189bdb0a7ec02675cdbf166a51a6c4f7496e223db3929",
+      "created_at": "2026-12-05T05:26:24.634Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -26388,8 +26388,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "dc23b065957a3a08d751ff00dad2acb62f77f0462c63547ac0b56cb36a94eb7e",
-      "created_at": "2026-12-02T19:01:58.726Z"
+      "content_hash": "1fb518daa8d4ab2e418b225df6b242bd9d69497c74b7b6fd270d67c1f4fd0704",
+      "created_at": "2026-12-05T05:26:26.459Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -26457,8 +26457,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "b97a044c7943c85a6d49716b3edbbbbeb8127662c293d976a84ab37c532d719b",
-      "created_at": "2026-12-02T19:02:42.534Z"
+      "content_hash": "e691bd0e2f7b980b8a88fa6f977a341b065a63a775bbbc26d5a7a99e1d3ca8c7",
+      "created_at": "2026-12-05T05:26:37.086Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -30108,8 +30108,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "bbcfb0cf8df0ea6a9b0dcb64379f2186ff2e42dd0b6a2eb6bd7e5abe3dd05eca",
-      "created_at": "2026-12-01T11:07:08.559Z"
+      "content_hash": "5f401f7e0d64861981a99130866447136a1f2855c3807eb5f76391b2cc0912ff",
+      "created_at": "2026-12-05T05:26:38.415Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",

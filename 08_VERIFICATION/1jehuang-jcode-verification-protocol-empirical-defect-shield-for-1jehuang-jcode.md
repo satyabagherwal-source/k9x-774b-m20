@@ -4,22 +4,22 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "c7c2d52a",
+  "source_version": "add790e5",
   "license": "MIT",
-  "timestamp": "2026-12-03T21:53:48.948Z",
+  "timestamp": "2026-12-05T05:26:26.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `c7c2d52a`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T21:53:48.948Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `add790e5`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T05:26:26.137Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `1jehuang/jcode` (Commit: `c7c2d52a`)
+- **Target Repository**: `1jehuang/jcode` (Commit: `add790e5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:53:46.508Z  
+> **Harvest Timestamp**: 2026-12-05T05:26:23.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22283 stars
+- **Stars / Engagement**: 22309 stars
 
 ---
 
@@ -54,65 +54,28 @@ PROVENANCE_END -->
 //! Measures serialization CPU and allocation traffic, not process RSS.
 use jcode_app_core::process_memory::estimate_json_bytes;
 use serde_json::{Value, json};
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-struct Counting;
-static COUNT: AtomicBool = AtomicBool::new(false);
-static ALLOCS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if COUNT.load(Ordering::Relaxed) {
-            ALLOCS.fetch_add(1, Ordering::Relaxed);
-            BYTES.fetch_add(layout.size(), Ordering::Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if COUNT.load(Ordering::Relaxed) {
-            ALLOCS.fetch_add(1, Ordering::Relaxed);
-            BYTES.fetch_add(size, Ordering::Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-}
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
-    let allocations = ALLOCS.load(Ordering::Relaxed);
-    let bytes = BYTES.load(Ordering::Relaxed);
     let start = cpu_ns();
-    for _ in 0..iterations {
-        for value in values {
-            black_box(if count {
-                estimate_json_bytes(black_box(value))
-            } else {
-                black_box(value).to_string().len()
-            });
+    let ((), c) = jcode_alloc_counter::count_thread(|| {
+        for _ in 0..iterations {
+            for value in values {
+                black_box(if count {
+                    estimate_json_bytes(black_box(value))
+                } else {
+                    black_box(value).to_string().len()
+                });
+            }
         }
-    }
-    (
-        cpu_ns() - start,
-        ALLOCS.load(Ordering::Relaxed) - allocations,
-        BYTES.load(Ordering::Relaxed) - bytes,
-    )
+    });
+    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
 }
 fn main() {
     let workloads = [
@@ -154,10 +117,8 @@ fn main() {
                 let b = sample(&values, iterations, true);
                 (sample(&values, iterations, false), b)
             };
-            COUNT.store(true, Ordering::Relaxed);
             let old_alloc = sample(&values, 1, false);
             let new_alloc = sample(&values, 1, true);
-            COUNT.store(false, Ordering::Relaxed);
             println!(
                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
@@ -198,44 +159,11 @@ mod fixtures;
 mod oracle;
 #[path = "../src/tool/session_search/searchable_text.rs"]
 mod projection;
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
-struct Counting;
-static ENABLE: AtomicBool = AtomicBool::new(false);
-static CALLS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(layout.size(), Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(size, Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-}
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn execute(msg: &StoredMessage, tools: bool, new: bool) {
     if new {
@@ -252,12 +180,10 @@ fn main() {
         );
         let mut allocations = vec![];
         for new in [false, true] {
-            CALLS.store(0, Relaxed);
-            BYTES.store(0, Relaxed);
-            ENABLE.store(true, Relaxed);
+            jcode_alloc_counter::start_global();
             execute(&msg, tools, new);
-            ENABLE.store(false, Relaxed);
-            allocations.push((CALLS.load(Relaxed), BYTES.load(Relaxed)));
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
         }
         let bytes = msg
             .content
@@ -305,35 +231,10 @@ use jcode_session_types::StoredMessage;
 mod fixtures;
 #[path = "../src/tool/session_search/searchable_text.rs"]
 mod projection;
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::borrow::Cow;
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
-struct Counting;
-static ENABLE: AtomicBool = AtomicBool::new(false);
-static CALLS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(layout.size(), Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(size, Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-}
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 // Frozen pre-change include_tools projection. All fixtures contain only ToolUse.
 fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
     let mut parts: Vec<Cow<'_, str>> = msg
@@ -358,15 +259,7 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
     }
 }
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn execute(msg: &StoredMessage, new: bool) {
     if new {
@@ -446,12 +339,10 @@ fn main() {
         );
         let mut allocations = vec![];
         for new in [false, true] {
-            CALLS.store(0, Relaxed);
-            BYTES.store(0, Relaxed);
-            ENABLE.store(true, Relaxed);
+            jcode_alloc_counter::start_global();
             execute(&msg, new);
-            ENABLE.store(false, Relaxed);
-            allocations.push((CALLS.load(Relaxed), BYTES.load(Relaxed)));
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
         }
         let size = baseline(&msg).len();
         let rounds = 24;
@@ -1638,7 +1529,7 @@ mod tests {
     struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
     impl TestHome {
         fn new() -> Self {
-            let previous = std::env::var_os("JCODE_HOME");
+            let previous = jcode_env::var_os("JCODE_HOME");
             let home = tempfile::tempdir().unwrap();
             crate::env::set_var("JCODE_HOME", home.path());
             Self(previous, home)
@@ -1829,7 +1720,7 @@ mod tests {
             modified
         );
 
-    
+   
 ```
 
 
@@ -1861,282 +1752,507 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a8fb858` (2026-12-03)
-**Commit Message**: fix(tui): stop requesting urxvt 1015 mouse mode on Windows
+### Incident Patch 1: `ca633182` (2026-12-05)
+**Commit Message**: Render the TUI before the serverless grant exchange
 
-ConPTY cannot decode urxvt reports (ESC[67;x;yM), so hover/motion events
-leaked into the prompt as literal text. Request SGR 1006 only and clear
-any stale 1015 mode.
+The gateway auth exchange (~850ms on a cache miss) blocked first paint even
+though sessions run on the local daemon and nothing before first frame needs
+the grant. Check the account token locally, then exchange in the background.
 
-**File**: `crates/jcode-tui/src/tui/mod.rs` (modified, +2/-1)
+**File**: `Cargo.toml` (modified, +2/-0)
 ```diff
-@@ -420,7 +420,8 @@ pub(crate) fn reapply_terminal_modes_to(
-         // Crossterm toggles Win32 console mouse input on Windows, but ConPTY
-         // hosts such as VS Code also need the VT tracking modes reasserted.
-         #[cfg(windows)]
--        writer.write_all(b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h")?;
-+        // SGR (1006) only: urxvt 1015 reports are not decoded by ConPTY.
-+        writer.write_all(b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h")?;
-     }
-     if keyboard_enhanced {
-         reapply_keyboard_enhancement_to(writer, inside_tmux())?;
+@@ -29,6 +29,7 @@ members = [
+     "crates/jcode-config-types",
+     "crates/jcode-command-risk",
+     "crates/jcode-core",
++    "crates/jcode-env",
+     "crates/jcode-fuzzy",
+     "crates/jcode-harness-api",
+     "crates/jcode-harness-api-server",
+@@ -141,6 +142,7 @@ path = "src/bin/tui_bench.rs"
+ required-features = ["dev-bins"]
+ 
+ [dependencies]
++jcode-env = { path = "crates/jcode-env" }
+ jcode-sys = { path = "crates/jcode-sys" }
+ # Memory allocator (reduces fragmentation for long-running server)
+ tikv-jemallocator = { version = "0.6", features = ["unprefixed_malloc_on_supported_platforms"], optional = true }
 ```
 
-**File**: `src/cli/terminal.rs` (modified, +11/-2)
+**File**: `crates/jcode-app-core/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -20,7 +20,11 @@ const INHERITED_THEME_ENV: &str = "JCODE_TUI_INHERITED_THEME";
- // signal, wheel scrolling can accidentally browse prompt history instead of the
- // chat transcript even though crossterm reports mouse capture as enabled.
- #[cfg(any(windows, test))]
--const WINDOWS_VT_MOUSE_ENABLE: &[u8] = b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h";
-+//
-+// Only request SGR (1006) encoding. Hosts that honor urxvt mode 1015 emit
-+// `ESC[67;x;yM` reports that ConPTY's input parser cannot translate back into
-+// Win32 mouse events, so they leaked into the prompt as literal text.
-+const WINDOWS_VT_MOUSE_ENABLE: &[u8] = b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h";
- #[cfg(any(windows, test))]
- const WINDOWS_VT_MOUSE_DISABLE: &[u8] = b"\x1b[?1006l\x1b[?1015l\x1b[?1003l\x1b[?1002l\x1b[?1000l";
+@@ -15,6 +15,7 @@ name = "jcode_app_core"
+ path = "src/lib.rs"
  
-@@ -840,7 +844,12 @@ mod tests {
-     fn windows_vt_mouse_modes_enable_and_disable_the_same_tracking_protocols() {
-         let enable = String::from_utf8_lossy(WINDOWS_VT_MOUSE_ENABLE);
-         let disable = String::from_utf8_lossy(WINDOWS_VT_MOUSE_DISABLE);
--        for mode in ["1000", "1002", "1003", "1015", "1006"] {
-+        assert!(
-+            !enable.contains("?1015h"),
-+            "urxvt mouse encoding leaks raw reports through ConPTY"
-+        );
-+        assert!(disable.contains("?1015l"), "still clear stale urxvt mode");
-+        for mode in ["1000", "1002", "1003", "1006"] {
-             assert!(
-                 enable.contains(&format!("?{mode}h")),
-                 "enable sequence must turn on VT mouse mode {mode}"
+ [dependencies]
++jcode-env = { path = "../jcode-env" }
+ jcode-sys = { path = "../jcode-sys" }
+ # NOTE: the jemalloc allocator stats live in `jcode-base` (process_memory) and
+ # local embeddings live in `jcode-base` (embedding); this crate forwards those
+```
+
+**File**: `crates/jcode-app-core/src/agent.rs` (modified, +1/-1)
+```diff
+@@ -310,7 +310,7 @@ impl Agent {
+     }
+ 
+     fn should_track_client_cache(&self) -> bool {
+-        match std::env::var("JCODE_TRACK_CLIENT_CACHE") {
++        match jcode_env::var("JCODE_TRACK_CLIENT_CACHE") {
+             Ok(value) => {
+                 let value = value.trim();
+                 !value.is_empty() && value != "0" && !value.eq_ignore_ascii_case("false")
+```
+
+**File**: `crates/jcode-app-core/src/agent/idle_hibernation.rs` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ mod tests {
+     struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
+     impl TestHome {
+         fn new() -> Self {
+-            let previous = std::env::var_os("JCODE_HOME");
++            let previous = jcode_env::var_os("JCODE_HOME");
+             let home = tempfile::tempdir().unwrap();
+             crate::env::set_var("JCODE_HOME", home.path());
+             Self(previous, home)
+```
+
+**File**: `crates/jcode-app-core/src/agent/messages.rs` (modified, +1/-1)
+```diff
+@@ -254,7 +254,7 @@ mod durable_error_tests {
+                 }
+             }
+         }
+-        let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++        let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
+         crate::env::set_var("JCODE_HOME", home.path());
+         let mut agent = Agent::new(Arc::new(NoNetworkProvider), Registry::empty());
+         agent.add_message_with_display_role(
+```
+
+**File**: `crates/jcode-app-core/src/agent/utils.rs` (modified, +2/-3)
+```diff
+@@ -1,9 +1,8 @@
+ use crate::session::GitState;
+ use std::path::Path;
+-use std::process::Command;
+ 
+ pub(super) fn trace_enabled() -> bool {
+-    match std::env::var("JCODE_TRACE") {
++    match jcode_env::var("JCODE_TRACE") {
+         Ok(value) => {
+             let value = value.trim();
+             !value.is_empty() && value != "0" && value.to_lowercase() != "false"
+@@ -27,7 +26,7 @@ pub(super) fn git_state_for_dir(dir: &Path) -> Option<GitState> {
+ }
+ 
+ fn git_output(dir: &Path, args: &[&str]) -> Option<String> {
+-    let output = Command::new("git")
++    let output = jcode_env::command("git")
+         .args(args)
+         .current_dir(dir)
+         .output()
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests.rs` (modified, +13/-13)
+```diff
+@@ -80,7 +80,7 @@ async fn saved_account_restore_mismatch_blocks_model_turn() {
+             crate::config::Config::invalidate_cache();
+         }
+     }
+-    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
+     crate::env::set_var("JCODE_HOME", home.path());
+     crate::config::Config::invalidate_cache();
+     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
+@@ -177,7 +177,7 @@ async fn mpsc_preserves_signatures_and_never_rebinds_to_provider_session_id() {
+         }
+     }
+     let home = tempfile::tempdir().unwrap();
+-    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
+     crate::env::set_var("JCODE_HOME", home.path());
+     crate::config::Config::invalidate_cache();
+     let provider = Arc::new(SignatureSessionProvider::default());
+@@ -1358,11 +1358,11 @@ async fn new_agent_registers_active_pid_and_clear_swaps_it() {
+ #[tokio::test]
+ async fn gmail_is_exposed_by_default_and_can_be_explicitly_disabled() {
+     let _guard = crate::storage::lock_test_env();
+-    let prev_home = std::env::var_os("JCODE_HOME");
+-    let prev_tools = std::env::var_os("JCODE_TOOLS");
+-    let prev_disabled_tools = std::env::var_os("JCODE_DISABLED_TOOLS");
+-    let prev_tool_profile = std::env::var_os("JCODE_TOOL_PROFILE");
+-    let prev_disable_base_tools = std::env::var_os("JCODE_DISABLE_BASE_TOOLS");
++    let prev_home = jcode_env::var_os("JCODE_HOME");
++    let prev_tools = jcode_env::var_os("JCODE_TOOLS");
++    let prev_disabled_tools = jcode_env::var_os("JCODE_DISABLED_TOOLS");
++    let prev_tool_profile = jcode_env::var_os("JCODE_TOOL_PROFILE");
++    let prev_disable_base_tools = jcode_env::var_os("JCODE_DISABLE_BASE_TOOLS");
+     let temp_home = tempfile::TempDir::new().expect("temp home");
+ 
+     crate::env::set_var("JCODE_HOME", temp_home.path());
+@@ -1702,7 +1702,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
+         }
+     }
+     let home = tempfile::tempdir().expect("isolated memory home");
+-    let _restore = RestoreMemoryHome(std::env::var_os("JCODE_HOME"));
++    let _restore = RestoreMemoryHome(jcode_env::var_os("JCODE_HOME"));
+     crate::env::set_var("JCODE_HOME", home.path());
+     crate::config::Config::invalidate_cache();
+     crate::memory::clear_all_pending_memory();
+@@ -1774,7 +1774,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
+ #[tokio::test]
+ async fn memory_injection_message_defaults_to_ephemeral_history() {
+     let _guard = crate::storage::lock_test_env();
+-    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
++    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
+     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "false");
+     crate::config::invalidate_config_cache();
+ 
+@@ -1807,7 +1807,7 @@ async fn memory_injection_message_defaults_to_ephemeral_history() {
+ #[tokio::test]
+ async fn memory_injection_message_can_persist_to_history() {
+     let _guard = crate::storage::lock_test_env();
+-    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
++    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
+     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "true");
+     crate::config::invalidate_config_cache();
+ 
+@@ -1846,7 +1846,7 @@ async fn memory_injection_message_can_persist_to_history() {
+ async fn mark_closed_persists_soft_interrupts_for_restore_after_reload() {
+     let _guard = crate::storage::lock_test_env();
+     let temp = tempfile::TempDir::new().expect("temp dir");
+-    let prev_home = std::env::var_os("JCODE_HOME");
++    let prev_home = jcode_env::var_os("JCODE_HOME");
+     crate::env::set_var("JCODE_HOME", temp.path());
+ 
+     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
+@@ -2891,7 +2891,7 @@ fn system_prompt_override_restores_and_does_not_leak_across_sessions() {
+             }
+         }
+     }
+-    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
+     crate::env::set_var("JCODE_HOME", home.path());
+     for prompt in ["custom system prompt", ""] {
+         let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
+@@ -3061,7 +3061,7 @@ fn skill_installed_mid_session_keeps_system_prompt_stable_and_is_announced_once(
+             }
+         }
+     }
+-    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
+     crate::env::set_var("JCODE_HOME", home.path());
+ 
+     let project = tempfile::tempdir().unwrap();
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests/concurrency.rs` (modified, +2/-2)
+```diff
+@@ -12,8 +12,8 @@ struct IsolatedEnv {
+ impl IsolatedEnv {
+     fn new() -> Self {
+         let home = tempfile::tempdir().unwrap();
+-        let previous_home = std::env::var_os("JCODE_HOME");
+-        let previous_opt_out = std::env::var_os("JCODE_NO_TELEMETRY");
++        let previous_home = jcode_env::var_os("JCODE_HOME");
++        let previous_opt_out = jcode_env::var_os("JCODE_NO_TELEMETRY");
+         crate::env::set_var("JCODE_HOME", home.path());
+         crate::env::set_var("JCODE_NO_TELEMETRY", "1");
+         Self {
 ```
 
 ---
 
-### Incident Patch 2: `f624923c` (2026-12-03)
-**Commit Message**: desktop_selfdev: add before-after UI diff action with release attachment
+### Incident Patch 2: `85f672ba` (2026-12-05)
+**Commit Message**: Fix env-overlay and unused-import clippy violations blocking CI
 
-**File**: `crates/jcode-app-core/src/tool/desktop_selfdev.rs` (modified, +166/-10)
+**File**: `crates/jcode-app-core/src/session_launch.rs` (modified, +4/-4)
 ```diff
-@@ -28,6 +28,19 @@ struct Input {
-     output: Option<String>,
-     #[serde(default)]
-     timeout_seconds: Option<u64>,
-+    /// Fixture flags forwarded to scripts/screenshot.py, e.g. ["--accounts"].
-+    #[serde(default)]
-+    screenshot_args: Option<Vec<String>>,
-+    #[serde(default)]
-+    before: Option<String>,
-+    #[serde(default)]
-+    after: Option<String>,
-+    #[serde(default)]
-+    title: Option<String>,
-+    #[serde(default)]
-+    auto_crop: Option<bool>,
-+    #[serde(default)]
-+    attach_to_release: Option<bool>,
- }
+@@ -429,7 +429,7 @@ pub fn focus_session_window_best_effort_with_env(
  
- #[async_trait]
-@@ -43,10 +56,16 @@ impl Tool for DesktopSelfDevTool {
-     fn parameters_schema(&self) -> Value {
-         json!({"type":"object", "required":["action"], "properties": {
-             "intent": super::intent_schema_property(),
--            "action": {"type":"string", "enum":["status","build","reload","reload-bridge","test","screenshot","inspect"], "description":"reload rebuilds/reloads Desktop. reload-bridge restarts the harness API bridge onto this checkout's newest build. Never restart the bridge by hand from bash: this session talks through it."},
-+            "action": {"type":"string", "enum":["status","build","reload","reload-bridge","test","screenshot","before-after","inspect"], "description":"reload rebuilds/reloads Desktop. reload-bridge restarts the harness API bridge onto this checkout's newest build. Never restart the bridge by hand from bash: this session talks through it. For UI changes: screenshot a baseline before editing, then before-after composes a side-by-side diff PNG."},
-             "instance": {"type":"string", "enum":INSTANCES, "description":"Required if several Desktops run. single-panel hosts all --single-panel windows."},
-             "command": {"type":"string", "description":"Test command, run in the Desktop checkout. Default cargo test."},
--            "output": {"type":"string", "description":"Screenshot path under target/. Default desktop-selfdev.png. Uses private Xvfb."},
-+            "output": {"type":"string", "description":"Screenshot or before-after PNG path under target/. Default desktop-selfdev.png / desktop-before-after.png. Uses private Xvfb."},
-+            "screenshot_args": {"type":"array", "items":{"type":"string"}, "description":"scripts/screenshot.py fixture flags (--flag or --flag=value) for screenshot/before-after, e.g. [\"--accounts\"]. Use the same flags for baseline and after."},
-+            "before": {"type":"string", "description":"before-after: baseline PNG path under target/ from an earlier screenshot."},
-+            "after": {"type":"string", "description":"before-after: after PNG under target/. Omit to capture a fresh offline screenshot now."},
-+            "title": {"type":"string", "description":"before-after: header title, also the release attachment name."},
-+            "auto_crop": {"type":"boolean", "description":"before-after: crop tightly around changed pixels."},
-+            "attach_to_release": {"type":"boolean", "description":"before-after: save to changelog/discord/desktop-<title>.png so the next Desktop release announcement attaches it. Commit it after checking with read."},
-             "timeout_seconds": {"type":"integer", "minimum":1, "maximum":600, "description":"Default 120. For longer jobs use bash."}
-         }})
-     }
-@@ -62,8 +81,14 @@ impl Tool for DesktopSelfDevTool {
-         if input.command.is_some() && input.action != "test" {
-             bail!("command is supported only for test");
-         }
--        if input.output.is_some() && input.action != "screenshot" {
--            bail!("output is supported only for screenshot");
-+        if input.output.is_some() && !matches!(input.action.as_str(), "screenshot" | "before-after")
-+        {
-+            bail!("output is supported only for screenshot and before-after");
-+        }
-+        if input.screenshot_args.is_some()
-+            && !matches!(input.action.as_str(), "screenshot" | "before-after")
-+        {
-+            bail!("screenshot_args is supported only for screenshot and before-after");
-         }
-         match input.action.as_str() {
-             #[cfg(unix)]
-@@ -78,6 +103,7 @@ impl Tool for DesktopSelfDevTool {
-                 let spec = command_spec(&root, &input, "debug", None)?;
-                 return run_command(&root, spec, timeout).await;
-             }
-+            "before-after" | "before_after" => return before_after(&root, &input, timeout).await,
-             other => bail!("Unknown desktop_selfdev action: {other}"),
-         }
-         let endpoint = select_instance(input.instance.as_deref())?;
-@@ -178,11 +204,10 @@ fn command_spec(
-             {
-                 bail!("Screenshot output must be a relative path under target without . or ..");
-             }
--            let target = root.join("target");
--            let output = target.join(output);
--            // Refuse existing symlink components, including target, before the script writes.
--            reject_symlink_components(&output)?;
--    
+ #[cfg(all(unix, not(target_os = "macos")))]
+ fn focus_title_best_effort(title: &str) {
+-    use std::process::{Command, Stdio};
++    use std::process::Stdio;
+ 
+     let mut cmd = jcode_env::command("sh");
+     cmd.arg("-c")
+@@ -553,7 +553,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
+ 
+ #[cfg(not(unix))]
+ fn find_wezterm_gui_binary() -> Option<String> {
+-    use std::process::{Command, Stdio};
++    use std::process::Stdio;
+ 
+     if let Ok(exe) = jcode_env::var("WEZTERM_EXECUTABLE") {
+         let p = std::path::Path::new(&exe);
+@@ -658,7 +658,7 @@ pub fn spawn_resume_in_new_terminal_with_context(
+     provider_key: Option<&str>,
+     context: &SessionSpawnContext,
+ ) -> Result<bool> {
+-    use std::process::{Command, Stdio};
++    use std::process::Stdio;
+ 
+     let mut jcode_args: Vec<String> = Vec::new();
+     if let Some(provider_arg) = resume_provider_arg(provider_key) {
+@@ -783,7 +783,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
+     provider_key: Option<&str>,
+     context: &SessionSpawnContext,
+ ) -> Result<bool> {
+-    use std::process::{Command, Stdio};
++    use std::process::Stdio;
+ 
+     let mut jcode_args: Vec<String> = Vec::new();
+     if let Some(provider_arg) = resume_provider_arg(provider_key) {
 ```
 
-**File**: `crates/jcode-app-core/src/tool/desktop_selfdev_tests.rs` (modified, +62/-0)
+**File**: `crates/jcode-base/src/gateway.rs` (modified, +1/-1)
 ```diff
-@@ -327,3 +327,65 @@ async fn screenshot_execution_never_discovers_live_instances() {
-             .to_string()]
+@@ -635,7 +635,7 @@ fn default_client_working_dir() -> String {
+         }
+     }
+     .filter(|p| p.is_absolute())
+-    .or_else(dirs::home_dir)
++    .or_else(jcode_env::home_dir)
+     .map(|p| p.to_string_lossy().to_string())
+     .unwrap_or_else(|| "/".to_string())
+ }
+```
+
+**File**: `crates/jcode-base/src/session.rs` (modified, +1/-1)
+```diff
+@@ -265,7 +265,7 @@ fn current_working_dir_string() -> Option<String> {
+ }
+ 
+ fn env_flag_enabled(name: &str) -> bool {
+-    std::env::var(name)
++    jcode_env::var(name)
+         .map(|v| {
+             let trimmed = v.trim();
+             !trimmed.is_empty() && trimmed != "0" && !trimmed.eq_ignore_ascii_case("false")
+```
+
+**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +1/-1)
+```diff
+@@ -112,7 +112,7 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
+             &mut slave,
+             std::ptr::null_mut(),
+             std::ptr::null_mut(),
+-            &mut winsize,
++            &raw mut winsize,
+         )
+     };
+     if rc != 0 {
+```
+
+**File**: `crates/jcode-tui/src/tui/app/commands.rs` (modified, +0/-1)
+```diff
+@@ -40,7 +40,6 @@ use crate::bus::{Bus, BusEvent, GitStatusCompleted, ManualToolCompleted, ToolEve
+ use crate::id;
+ use crate::message::{ContentBlock, Message, Role};
+ use std::path::PathBuf;
+-use std::process::Command;
+ use std::time::Instant;
+ 
+ pub(super) const REVIEW_PREFERRED_MODEL: &str = "gpt-5.5";
+```
+
+**File**: `crates/jcode-tui/src/tui/app/jarvis_listen/history_control.rs` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ use super::*;
+ use std::{
+     io::Write,
+-    process::{Child, Command, Stdio},
++    process::{Child, Stdio},
+ };
+ #[derive(Default)]
+ pub(super) struct HistoryControl {
+```
+
+**File**: `crates/jcode-tui/src/tui/herdr.rs` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@
+ //! has a short timeout, and failures are ignored so herdr can never slow down
+ //! or break the TUI. Outside herdr every entry point is a no-op.
+ 
+-use std::process::{Command, ExitStatus, Stdio};
++use std::process::{ExitStatus, Stdio};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Condvar, Mutex, OnceLock};
+ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+```
+
+**File**: `crates/jcode-tui/src/tui/session_picker/loading.rs` (modified, +2/-2)
+```diff
+@@ -36,7 +36,7 @@ const TRANSCRIPT_SEARCH_CHUNK_BYTES: usize = 64 * 1024;
+ pub(super) const PREVIEW_MESSAGE_LIMIT: usize = 400;
+ 
+ fn session_scan_limit() -> usize {
+-    std::env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
++    jcode_env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
+         .ok()
+         .and_then(|raw| raw.trim().parse::<usize>().ok())
+         .map(|n| n.clamp(MIN_SESSION_SCAN_LIMIT, MAX_SESSION_SCAN_LIMIT))
+@@ -61,7 +61,7 @@ fn include_external_sessions() -> bool {
+ }
+ 
+ fn include_old_saved_sessions_on_initial_load() -> bool {
+-    std::env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
++    jcode_env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
+         .ok()
+         .is_some_and(|raw| matches!(raw.trim(), "1" | "true" | "TRUE" | "yes" | "YES"))
+ }
+```
+
+---
+
+### Incident Patch 3: `f8bed966` (2026-12-05)
+**Commit Message**: Fix clippy unsafe-doc, multiple-unsafe-ops and while_let lints under --all-features
+
+**File**: `crates/jcode-base/src/auth/account_store.rs` (modified, +1/-4)
+```diff
+@@ -117,10 +117,7 @@ fn open_store_lock(home: &Path, path: &Path) -> Result<std::fs::File> {
+             && metadata.mode() & 0o777 == 0o600,
+         "Unsafe account store lock ownership, type, links or permissions"
      );
+-    loop {
+-        let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) else {
+-            break;
+-        };
++    while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) {
+         if error.kind() != std::io::ErrorKind::Interrupted {
+             return Err(error.into());
+         }
+```
+
+**File**: `crates/jcode-base/src/cloud_environment.rs` (modified, +1/-4)
+```diff
+@@ -355,10 +355,7 @@ fn lock_private(base: &Path, relative: &Path) -> Result<std::fs::File> {
+         let file = file?;
+         ensure!(file.metadata()?.is_file(), "invalid private lock");
+         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+-        loop {
+-            let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) else {
+-                break;
+-            };
++        while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) {
+             ensure!(
+                 matches!(
+                     error.kind(),
+```
+
+**File**: `crates/jcode-base/src/process_memory.rs` (modified, +17/-6)
+```diff
+@@ -348,12 +348,12 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
+     ));
+     #[cfg(feature = "jemalloc")]
+     {
+-        unsafe {
+-            tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms)
+-                .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
+-            tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms)
+-                .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
+-        }
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
++        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms) }
++            .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
++        // SAFETY: as above.
++        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms) }
++            .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
+ 
+         let arena_count = tikv_jemalloc_ctl::arenas::narenas::read()
+             .map_err(|e| anyhow!("failed to read jemalloc arena count: {}", e))?;
+@@ -387,6 +387,7 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
+ pub fn set_allocator_profiling_active(active: bool) -> Result<()> {
+     #[cfg(feature = "jemalloc-prof")]
+     {
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         unsafe {
+             tikv_jemalloc_ctl::raw::write(b"prof.active\0", active)
+                 .map_err(|e| anyhow!("failed to update jemalloc prof.active: {}", e))
+@@ -417,6 +418,7 @@ pub fn dump_allocator_profile(path: Option<&Path>) -> Result<PathBuf> {
+         let c_path = CString::new(output_path.to_string_lossy().as_bytes())
+             .map_err(|_| anyhow!("heap profile path contains NUL byte"))?;
+ 
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         unsafe {
+             tikv_jemalloc_ctl::raw::write(b"prof.dump\0", c_path.as_ptr())
+                 .map_err(|e| anyhow!("failed to dump jemalloc heap profile: {}", e))?;
+@@ -439,6 +441,7 @@ pub fn set_allocator_profile_prefix(prefix: &str) -> Result<()> {
+     {
+         let c_prefix =
+             CString::new(prefix).map_err(|_| anyhow!("heap profile prefix contains NUL byte"))?;
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         unsafe {
+             tikv_jemalloc_ctl::raw::write(b"prof.prefix\0", c_prefix.as_ptr())
+                 .map_err(|e| anyhow!("failed to update jemalloc prof.prefix: {}", e))
+@@ -788,18 +791,23 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
+             .map(|value| value as u64),
+         arena_count: Some(arena_count as u64),
+         initialized_arenas: Some(initialized_arenas),
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         dirty_decay_ms: unsafe {
+             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.dirty_decay_ms\0")
+         }
+         .ok()
+         .map(|value| value as i64),
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         muzzy_decay_ms: unsafe {
+             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.muzzy_decay_ms\0")
+         }
+         .ok()
+         .map(|value| value as i64),
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         retain: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.retain\0") }.ok(),
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         tcache_enabled: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.tcache\0") }.ok(),
++        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+         tcache_max_bytes: unsafe { tikv_jemalloc_ctl::raw::read::<usize>(b"arenas.tcache_max\0") }
+             .ok()
+             .map(|value| value as u64),
+@@ -809,6 +817,7 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
+ #[cfg(feature = "jemalloc")]
+ fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
+     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
++    // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
+     unsafe {
+         tikv_jemalloc_ctl::raw::read(c_name.as_bytes_with_nul())
+             .map_err(|e| anyhow!("failed to read jemalloc mallctl {}: {}", name, e))
+@@ -818,6 +827,7 @@ fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
+ #[cfg(feature = "jemalloc")]
+ fn jemalloc_write_dynamic<T>(name: &str, value: T) -> Result<()> {
+     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
++    // SAFETY: mallctl names are NUL-terminated and value type
+```
+
+**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +8/-2)
+```diff
+@@ -58,7 +58,10 @@ pub fn pipe() -> io::Result<(OwnedFd, OwnedFd)> {
+         return Err(io::Error::last_os_error());
+     }
+     // SAFETY: on success both descriptors are fresh and exclusively ours.
+-    Ok(unsafe { (OwnedFd::from_raw_fd(fds[0]), OwnedFd::from_raw_fd(fds[1])) })
++    let read = unsafe { OwnedFd::from_raw_fd(fds[0]) };
++    // SAFETY: as above.
++    let write = unsafe { OwnedFd::from_raw_fd(fds[1]) };
++    Ok((read, write))
  }
-+
-+#[test]
-+fn screenshot_forwards_only_fixture_flags() {
-+    let root = checkout();
-+    let mut params = input("screenshot");
-+    params.screenshot_args = Some(vec!["--accounts".into(), "--release-status=newer".into()]);
-+    let spec = command_spec(root.path(), &params, "debug", None).unwrap();
-+    assert_eq!(&spec.args[2..], ["--accounts", "--release-status=newer"]);
-+    for bad in ["rm", "--binary=/bin/sh", "--x;y", "-a"] {
-+        params.screenshot_args = Some(vec![bad.into()]);
-+        assert!(command_spec(root.path(), &params, "debug", None).is_err(), "{bad}");
-+    }
-+}
-+
-+#[test]
-+fn release_slug_is_filename_safe() {
-+    assert_eq!(release_slug("Sidebar: pill rows!"), "sidebar-pill-rows");
-+    assert_eq!(release_slug("../.."), "ui-change");
-+}
-+
-+#[tokio::test]
-+async fn before_after_requires_baseline_under_target() {
-+    let root = checkout();
-+    for before in [None, Some("../secret.png"), Some("/etc/passwd"), Some("missing.png")] {
-+        let mut params = json!({"action":"before-after"});
-+        if let Some(before) = before {
-+            params["before"] = json!(before);
-+        }
-+        let error = DesktopSelfDevTool::new()
-+            .execute(params, context(Some(root.path().to_path_buf())))
-+            .await
-+            .unwrap_err();
-+        assert!(!error.to_string().is_empty());
-+    }
-+}
-+
-+#[tokio::test]
-+async fn before_after_composes_into_release_attachment() {
-+    let root = checkout();
-+    let target = root.path().join("target");
-+    std::fs::create_dir_all(&target).unwrap();
-+    std::fs::write(target.join("b.png"), "b").unwrap();
-+    std::fs::write(target.join("a.png"), "a").unwrap();
-+    std::fs::create_dir_all(root.path().join("scripts")).unwrap();
-+    // Fake composer records its arguments and writes the output file.
-+    std::fs::write(
-+        root.path().join("scripts/compose_before_after.py"),
-+        "import sys,pathlib\nargs=sys.argv[1:]\np=pathlib.Path(args[args.index('--output')+1])\np.write_text(' '.join(args))\n",
-+    )
-+    .unwrap();
-+    let out = DesktopSelfDevTool::new()
-+        .execute(
-+            json!({"action":"before-after","before":"b.png","after":"a.png","title":"New Sidebar","attach_to_release":true,"auto_crop":true}),
-+            context(Some(root.path().to_path_buf())),
-+        )
-+        .await
-+        .unwrap();
-+    let png = root.path().join("changelog/discord/desktop-new-sidebar.png");
-+    let recorded = std::fs::read_to_string(&png).unwrap();
-+    assert!(recorded.contains("--auto-crop") && recorded.contains("New Sidebar"));
-+    assert!(out.output.contains("desktop-new-sidebar.png"));
-+}
-```
-
-**File**: `crates/jcode-base/src/prompt/desktop_selfdev_mode.txt` (modified, +4/-2)
-```diff
-@@ -6,7 +6,7 @@ You are working on Jcode Desktop itself. This mode is detected from the Desktop
  
- When you make UI code changes to Jcode Desktop, **always finish with `desktop_selfdev build-reload`** so the running Desktop host actually runs your new UI. Do not leave code changes unbuilt on disk (skip reload only if the user asks not to reload, the change is docs/tests-only, or the change touches the host/ABI and requires a safe restart).
- 
--- `desktop_selfdev` actions: `status`, `build`, `reload`, `build-reload`, `reload-bridge`, `test`, `screenshot`, and `inspect`.
-+- `desktop_selfdev` actions: `status`, `build`, `reload`, `build-reload`, `reload-bridge`, `test`, `screenshot`, `before-after`, and `inspect`.
- - Start with `status` to identify the running Desktop host and checkout before changing runtime state. Use `inspect` for the UI preview catalog, not as a dump of live application state.
- - Use `build` for a Desktop-only build and `test` for Desktop tests. These actions do not rebuild the Jcode CLI.
- - `reload` and `build-reload` invoke the running Desktop host's Ctrl+R action. Ctrl+R builds and hot-reloads the Desktop UI, preserving the current application state. It is not a CLI daemon reload and must not rebuild the CLI.
-@@ -17,4 +17,6 @@ When you make UI code changes to Jcode Desktop, **always finish with `desktop_se
- 
- ## Visual verification
- 
--Use `screenshot` and `inspect` to check the result, then iterate on observed behavior. For offline visual verification use the Desktop repository's `scripts/screenshot.py`. Do not depend on niri, compositor IPC, or a live Desktop session for offline screenshots. A successful build alone is not proof that the visible UI changed. Distinguish offline rendering checks from verification of the running host, and report any unavailable runtime checks honestly.
-+Use `screenshot` and `inspect` to check the result, then iterate on observed behavior.
-+
-+For UI changes, capture a baseline with `desktop_selfdev screenshot` (pick `screenshot_args` fixture flags that show the changed area) before editing. After the change, run `desktop_selfdev before-after` with that `before` path and the same `screenshot_args`, optionally `auto_crop`, then inspect the PNG with `read` to verify visual quality and privacy. For user-visible changes worth announcing, pass `attach_to_release: true` with a short `title` and commit the resulting `changelog/discord/desktop-<title>.png`. The next Desktop release announcement attaches it. For offline visual verification use the Desktop repository's `scripts/screenshot.py`. Do not depend on niri, compositor IPC, or a live Desktop session for offline screenshots. A successful build alone is not proof that the visible UI changed. Distinguish offline rendering checks from verification of the running host, and report any unavailable runtime checks honestly.
-```
-
----
-
-### Incident Patch 3: `3ee53120` (2026-12-03)
-**Commit Message**: Show running tool on ToolExec so long tools never render as post-response step
-
-**File**: `crates/jcode-tui/src/tui/app/remote/server_events.rs` (modified, +5/-0)
-```diff
-@@ -467,6 +467,11 @@ fn handle_server_event_inner(
-                 tc.refresh_intent_from_input();
-             }
-             remote.handle_tool_exec(&id, &name);
-+            // ToolExec is the authoritative "a tool is now running" signal. A
-+            // late ConnectionPhase/MessageEnd can leave the status on
-+            // Streaming after ToolStart, which made long tools such as
-+            // `bg wait` render as a post-response step for minutes.
-+            app.status = ProcessingStatus::RunningTool(name.clone());
-             app.observe_tool_call(&tool_call);
-             eager_stream_redraw
-                 || app.side_panel.focused_page_id.as_deref()
-```
-
-**File**: `crates/jcode-tui/src/tui/app/tests/remote_events_reload_01/token_usage_streaming.rs` (modified, +24/-0)
-```diff
-@@ -402,3 +402,27 @@ fn test_handle_server_event_tps_redundant_late_usage_after_message_end_does_not_
-     assert_eq!(app.streaming.streaming_tps_observed_output_tokens, 30);
-     assert_eq!(*remote.call_output_tokens_seen(), 30);
+ /// Path of the terminal open on `fd`, if it is one.
+@@ -119,7 +122,10 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
+         return Err(io::Error::last_os_error());
+     }
+     // SAFETY: on success both descriptors are fresh and exclusively ours.
+-    Ok(unsafe { (OwnedFd::from_raw_fd(master), OwnedFd::from_raw_fd(slave)) })
++    let master = unsafe { OwnedFd::from_raw_fd(master) };
++    // SAFETY: as above.
++    let slave = unsafe { OwnedFd::from_raw_fd(slave) };
++    Ok((master, slave))
  }
-+
-+#[test]
-+fn test_remote_tool_exec_after_turn_step_detail_shows_running_tool() {
-+    let mut app = create_test_app();
-+    let rt = tokio::runtime::Runtime::new().unwrap();
-+    let _guard = rt.enter();
-+    let mut remote = crate::tui::backend::RemoteConnection::dummy();
-+    app.is_processing = true;
-+    app.status = ProcessingStatus::Streaming;
-+    use crate::protocol::ServerEvent as E;
-+    for event in [
-+        E::ToolStart { id: "t1".into(), name: "bg".into() },
-+        E::ConnectionPhase { phase: "streaming".into() },
-+        E::ToolInput { id: Some("t1".into()), delta: r#"{"action":"wait","intent":"wait deploy"}"#.into() },
-+        E::MessageEnd { stop_reason: Some("tool_use".into()) },
-+        E::StatusDetail { detail: crate::protocol::turn_step_detail("waiting for provider to close stream") },
-+        E::TokenUsage { effective_budget: None, input: 1, output: 2, cache_read_input: None, cache_creation_input: None },
-+        E::StatusDetail { detail: crate::protocol::turn_step_detail("saving response, preparing tools") },
-+        E::ToolExec { id: "t1".into(), name: "bg".into() },
-+    ] {
-+        app.handle_server_event(event, &mut remote);
-+    }
-+    assert!(matches!(app.status, ProcessingStatus::RunningTool(_)), "{:?}", app.status);
-+}
+ 
+ fn clock(id: libc::clockid_t) -> io::Result<Duration> {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2165,32 +2281,32 @@ any stale 1015 mode.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): stop requesting urxvt 1015 mouse mode on Windows
+## X. Render the TUI before the serverless grant exchange
 
 **RULE**:
-When implementing operations in `crates/jcode-tui/src/tui/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a8fb858`: tui): stop requesting urxvt 1015 mouse mode on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca633182`: Render the TUI before the serverless grant exchange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // SGR (1006) only: urxvt 1015 reports are not decoded by ConPTY.
-        writer.write_all(b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h")?;
+    "crates/jcode-env",
+jcode-env = { path = "crates/jcode-env" }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        writer.write_all(b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h")?;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a8fb858` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca633182` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

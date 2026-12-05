@@ -16318,3 +16318,5 @@ Every entry in this ledger must capture:
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `19b6ad83` | Multi-dimensional audit evidence | 2026-12-05T05:05:09.938Z |
 | `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-05T05:14:51.179Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `94929cc1` | Multi-dimensional audit evidence | 2026-12-05T05:15:06.017Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-05T05:26:24.238Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `add790e5` | Multi-dimensional audit evidence | 2026-12-05T05:26:25.732Z |

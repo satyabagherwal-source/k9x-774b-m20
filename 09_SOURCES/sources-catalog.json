@@ -135,8 +135,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "294f824c7b386b92b754720f9796e2900e5a7adf97474ae6aabac1105cadafa1",
-    "lastHarvestedAt": "2026-12-01T11:06:52.291Z",
+    "contentHash": "3c832d9fe2d8d82cc0c04e15d3c2d529c0b74c72dc2d9cbc424641c8434d2d93",
+    "lastHarvestedAt": "2026-12-05T05:26:24.238Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "c7c2d52a",
+    "sourceVersion": "add790e5",
     "license": "MIT",
-    "contentHash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
-    "lastHarvestedAt": "2026-12-03T21:53:48.531Z",
+    "contentHash": "0ff535c2df4c05583ebfb04874dcecb88e3197c25f9d7d492ba1434c1cfc4b5d",
+    "lastHarvestedAt": "2026-12-05T05:26:25.732Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {

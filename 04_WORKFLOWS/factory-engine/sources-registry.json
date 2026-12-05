@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T05:15:09.516Z",
-    "lastVerified": "2026-12-05T05:15:09.516Z",
+    "lastChecked": "2026-12-05T05:26:35.554Z",
+    "lastVerified": "2026-12-05T05:26:35.554Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -250,12 +250,12 @@
     "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T11:06:51.494Z",
-    "lastVerified": "2026-12-01T11:06:51.494Z",
+    "lastChecked": "2026-12-05T05:26:23.265Z",
+    "lastVerified": "2026-12-05T05:26:23.265Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "294f824c7b386b92b754720f9796e2900e5a7adf97474ae6aabac1105cadafa1",
+    "contentHash": "3c832d9fe2d8d82cc0c04e15d3c2d529c0b74c72dc2d9cbc424641c8434d2d93",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T04:41:33.645Z",
-    "lastVerified": "2026-12-05T04:41:33.645Z",
+    "lastChecked": "2026-12-05T05:26:35.543Z",
+    "lastVerified": "2026-12-05T05:26:35.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1551,9 +1551,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-05T00:26:03.603Z",
+    "lastChecked": "2026-12-05T05:26:30.527Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-05T00:26:03.603Z"
+    "lastVerified": "2026-12-05T05:26:30.527Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -1922,9 +1922,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-04T03:55:04.648Z",
+    "lastChecked": "2026-12-05T05:26:33.008Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-04T03:55:04.648Z"
+    "lastVerified": "2026-12-05T05:26:33.008Z"
   },
   "metalbear-co-mirrord": {
     "name": "metalbear-co/mirrord",
@@ -2761,14 +2761,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T21:53:46.508Z",
-    "lastVerified": "2026-12-03T21:53:46.508Z",
+    "lastChecked": "2026-12-05T05:26:23.925Z",
+    "lastVerified": "2026-12-05T05:26:23.925Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
+    "contentHash": "0ff535c2df4c05583ebfb04874dcecb88e3197c25f9d7d492ba1434c1cfc4b5d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4077,9 +4077,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-04T05:25:30.715Z",
+    "lastChecked": "2026-12-05T05:26:28.208Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-04T05:25:30.715Z"
+    "lastVerified": "2026-12-05T05:26:28.208Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -9602,9 +9602,9 @@
   "leetcode-mafia-cheetah": {
     "name": "cheetah",
     "officialUrl": "https://github.com/leetcode-mafia/cheetah",
-    "lastChecked": "2026-12-02T17:25:27.221Z",
+    "lastChecked": "2026-12-05T05:26:25.743Z",
     "revisionIdentifier": "e66db5be",
-    "lastVerified": "2026-12-02T17:25:27.221Z"
+    "lastVerified": "2026-12-05T05:26:25.743Z"
   },
   "janreges-siteone-crawler": {
     "name": "siteone-crawler",

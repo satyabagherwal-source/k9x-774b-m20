@@ -16285,3 +16285,5 @@
 | `CYCLE-20261205-85D9` | `2026-12-05T05:05:09.933Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12360` | Yes (`e3245efe...`) |
 | `CYCLE-20261205-KLUT` | `2026-12-05T05:14:51.173Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`a57560b9...`) |
 | `CYCLE-20261205-KXB0` | `2026-12-05T05:15:06.012Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12361` | Yes (`18861353...`) |
+| `CYCLE-20261205-ZGMH` | `2026-12-05T05:26:24.233Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`3c832d9f...`) |
+| `CYCLE-20261205-ZHRY` | `2026-12-05T05:26:25.726Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12362` | Yes (`0ff535c2...`) |
