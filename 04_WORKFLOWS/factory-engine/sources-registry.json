@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T03:25:13.317Z",
+    "lastChecked": "2026-12-05T04:07:36.036Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T03:25:13.317Z"
+    "lastVerified": "2026-12-05T04:07:36.036Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T03:56:12.016Z",
-    "lastVerified": "2026-12-05T03:56:12.016Z",
+    "lastChecked": "2026-12-05T04:07:38.070Z",
+    "lastVerified": "2026-12-05T04:07:38.070Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1045,9 +1045,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-04T23:14:50.262Z",
+    "lastChecked": "2026-12-05T04:07:30.892Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-04T23:14:50.262Z"
+    "lastVerified": "2026-12-05T04:07:30.892Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1330,9 +1330,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-04T02:43:15.300Z",
+    "lastChecked": "2026-12-05T04:07:33.493Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-04T02:43:15.300Z"
+    "lastVerified": "2026-12-05T04:07:33.493Z"
   },
   "hmbown-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -2262,9 +2262,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-03T20:12:55.131Z",
+    "lastChecked": "2026-12-05T04:07:20.893Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-03T20:12:55.131Z"
+    "lastVerified": "2026-12-05T04:07:20.893Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -3669,14 +3669,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T04:14:49.911Z",
-    "lastVerified": "2026-12-04T04:14:49.911Z",
+    "lastChecked": "2026-12-05T04:07:32.705Z",
+    "lastVerified": "2026-12-05T04:07:32.705Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
+    "contentHash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9492,9 +9492,9 @@
   "bernaferrari-figmatocode": {
     "name": "FigmaToCode",
     "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
-    "lastChecked": "2026-12-02T16:14:34.515Z",
+    "lastChecked": "2026-12-05T04:07:26.029Z",
     "revisionIdentifier": "f5c4831d",
-    "lastVerified": "2026-12-02T16:14:34.515Z"
+    "lastVerified": "2026-12-05T04:07:26.029Z"
   },
   "seobserver-crawlobserver": {
     "name": "crawlobserver",
@@ -15602,6 +15602,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
     "contentHash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sliderforthewin-looped-qwen3.8-27b": {
+    "name": "sliderforthewin/Looped-Qwen3.8-27B",
+    "officialUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T04:07:23.537Z",
+    "lastVerified": "2026-12-05T04:07:23.537Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

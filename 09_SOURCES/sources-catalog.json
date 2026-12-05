@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "595cc34f",
+    "sourceVersion": "1a966bc4",
     "license": "Apache-2.0",
-    "contentHash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
-    "lastHarvestedAt": "2026-12-04T04:14:50.950Z",
+    "contentHash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
+    "lastHarvestedAt": "2026-12-05T04:07:34.057Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -13735,8 +13735,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "fbb470f7959f96db0345d883283b86b23381eac13cdc438a5b11e4feaa49ef82",
-    "lastHarvestedAt": "2026-11-30T22:04:51.328Z",
+    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
+    "lastHarvestedAt": "2026-12-05T04:07:24.621Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b"
   },
   "hf-ibm-granite-granite-docling-v2-2b": {

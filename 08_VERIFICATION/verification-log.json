@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-XJBH",
-    "timestamp": "2026-12-03T17:01:24.365Z",
-    "repository": "GeoPortApp/geoport-desktop",
-    "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-XO41",
-    "timestamp": "2026-12-03T17:01:30.577Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "980d1fcf81eb8e14c98c4d94bc8c42e8280cedb0baa0750ef51d191cf21bd385",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-XPM3",
     "timestamp": "2026-12-03T17:01:32.523Z",
     "repository": "etcd-io/etcd",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-5VIF",
+    "timestamp": "2026-12-05T04:07:24.615Z",
+    "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-62SJ",
+    "timestamp": "2026-12-05T04:07:34.051Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

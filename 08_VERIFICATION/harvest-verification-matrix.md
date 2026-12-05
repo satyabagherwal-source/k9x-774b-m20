@@ -16269,3 +16269,5 @@
 | `CYCLE-20261205-R2RW` | `2026-12-05T03:55:54.188Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`afefaffd...`) |
 | `CYCLE-20261205-R46C` | `2026-12-05T03:55:56.004Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`08901e44...`) |
 | `CYCLE-20261205-RDTR` | `2026-12-05T03:56:08.511Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12354` | Yes (`bb5df7bd...`) |
+| `CYCLE-20261205-5VIF` | `2026-12-05T04:07:24.615Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`177bc010...`) |
+| `CYCLE-20261205-62SJ` | `2026-12-05T04:07:34.051Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12272` | Yes (`3790e677...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:56:15.231Z",
+  "last_updated": "2026-12-05T04:07:41.707Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10110,8 +10110,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bccf1ce3e18872880fcb2e78a8ef1ae33b9dc9e491558bb995c32b25540fe188",
-      "created_at": "2026-12-05T03:05:31.736Z"
+      "content_hash": "ca510d0e99a13eb6b61c4c2153f28dc4e7d9ea08da9a260efc7bbf516e64eb20",
+      "created_at": "2026-12-05T04:07:41.707Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16984,8 +16984,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "9015607ccd40a835038cc240b77027a53ebb777f69f10fc1000b5a0872f75f53",
-      "created_at": "2026-12-04T04:14:57.114Z"
+      "content_hash": "fac8acf962da2d4bb6868e9fc9978f50411cf2d5697446f1d8ea4d502420d33a",
+      "created_at": "2026-12-05T04:07:40.000Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -40079,10 +40079,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "b542eb86897fe1533fae40f209c27948429e698669e6d84696a8d1ec3b969191",
-      "created_at": "2026-12-04T18:58:38.585Z"
+      "content_hash": "e01240b86fe6edefd0d0d531f6b064464974d416e7e1481226a042887cb29a83",
+      "created_at": "2026-12-05T04:07:34.781Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -52190,8 +52190,8 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-research-knowledge-intelligence-sliderfort.md",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-      "content_hash": "9c490333b1bf12b6a2170113b30ae28bba646c09a6b8d9336caf65495a466a1a",
-      "created_at": "2026-11-30T22:04:51.671Z"
+      "content_hash": "9524b886663d214942c34e9185de94d9c73dbd6e70d9fa8f8f9e76524d5acd49",
+      "created_at": "2026-12-05T04:07:24.967Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -52250,8 +52250,8 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
-      "content_hash": "3543466ba6d84118d17f022276e1bdcda0e44169d92760e83870738a8ba3a984",
-      "created_at": "2026-11-30T22:05:50.637Z"
+      "content_hash": "5428dfc1eae2c610784a90e03cfcb947f9320643a28bd43b6ac0524e9e46b8d5",
+      "created_at": "2026-12-05T04:07:38.717Z"
     },
     "DOM-D-CF919B8A": {
       "record_id": "DOM-D-CF919B8A",

@@ -16302,3 +16302,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-12-05T03:55:54.194Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `fe6f8a0b` | Multi-dimensional audit evidence | 2026-12-05T03:55:56.009Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `287d936f` | Multi-dimensional audit evidence | 2026-12-05T03:56:08.517Z |
+| `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-05T04:07:24.621Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `1a966bc4` | Multi-dimensional audit evidence | 2026-12-05T04:07:34.057Z |

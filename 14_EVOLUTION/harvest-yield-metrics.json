@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:56:08.523Z",
-  "total_cycles_completed": 15406,
-  "total_learnings_persisted": 15406,
-  "total_rules_promoted": 13380,
+  "last_updated": "2026-12-05T04:07:34.065Z",
+  "total_cycles_completed": 15408,
+  "total_learnings_persisted": 15408,
+  "total_rules_promoted": 13381,
   "history": [
-    {
-      "timestamp": "2026-12-04T14:34:27.374Z",
-      "repository": "kcl-lang/kcl",
-      "learningId": "learn-github-kcl-lang-kcl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T14:50:42.914Z",
-      "repository": "n4ze3m/tiny-voca",
-      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T14:50:45.871Z",
       "repository": "zvec-ai/zvec-grep",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T03:56:08.523Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T04:07:24.629Z",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T04:07:34.065Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

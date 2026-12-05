@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T03:56:15.461Z",
+  "last_updated": "2026-12-05T04:07:42.076Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bccf1ce3e18872880fcb2e78a8ef1ae33b9dc9e491558bb995c32b25540fe188",
+      "content_hash": "ca510d0e99a13eb6b61c4c2153f28dc4e7d9ea08da9a260efc7bbf516e64eb20",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:05:31.736Z"
+      "persisted_at": "2026-12-05T04:07:41.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ac0018af736014a940121cdff74081883fa36a889e25a3495d4c96c1b70f03",
+      "content_hash": "10a44e2eeb6ba5e3f8985ba1911b9613b9ad45729111ec26b893816ee84fa95e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:05:31.989Z"
+      "persisted_at": "2026-12-05T04:07:42.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -235984,9 +235984,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "9015607ccd40a835038cc240b77027a53ebb777f69f10fc1000b5a0872f75f53",
+      "content_hash": "fac8acf962da2d4bb6868e9fc9978f50411cf2d5697446f1d8ea4d502420d33a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:14:57.114Z"
+      "persisted_at": "2026-12-05T04:07:40.000Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -235996,9 +235996,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "24d49b87bcd6f6926f2fbf3a236c84c6ccd5a2cca703f0c18ca503d5e3527d4b",
+      "content_hash": "f56846a3ef7b15ccdd167a326eeec6806765da6868def6e9697145f159ea7683",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:14:57.366Z"
+      "persisted_at": "2026-12-05T04:07:40.351Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -321982,13 +321982,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
+      "source_url": "https://github.com/dosco/graphjin",
       "source_version": "1a966bc4",
-      "content_hash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "content_hash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -322078,7 +322078,7 @@
         {
           "number": 12272,
           "title": "upgrade Ax Go dependency to 25.4.19",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322086,7 +322086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:58:37.430Z",
+      "verified_at": "2026-12-05T04:07:33.602Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322111,13 +322111,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "1a966bc4",
-      "content_hash": "207186a59569ffe824279f862335a5ac5bb558bfb8beeb9db2a43c75bc6dd049",
+      "content_hash": "f09fcdde81156b4c00f9800e5196316ef109b35d5e1a797dd8011dc6e90393c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:58:38.899Z"
+      "persisted_at": "2026-12-05T04:07:35.181Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -330022,13 +330022,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "1a966bc4",
-      "content_hash": "b542eb86897fe1533fae40f209c27948429e698669e6d84696a8d1ec3b969191",
+      "content_hash": "e01240b86fe6edefd0d0d531f6b064464974d416e7e1481226a042887cb29a83",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:58:38.585Z"
+      "persisted_at": "2026-12-05T04:07:34.781Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -368218,13 +368218,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YAFY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-68DU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f9e6b3e00da066677d8606e4467508aca7f1eeaeb9f292350baaa6c72ac4bd6",
+      "content_hash": "deaa0c3b2d457db885e27bf1d8c4b343896b023a4f76d9c3dd5d438766b27768",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:05:31.490Z"
+      "persisted_at": "2026-12-05T04:07:41.302Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -391853,7 +391853,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
       "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
-      "content_hash": "fbb470f7959f96db0345d883283b86b23381eac13cdc438a5b11e4feaa49ef82",
+      "content_hash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
       "dossier_path": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -391862,7 +391862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:04:50.968Z",
+      "verified_at": "2026-12-05T04:07:24.134Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -391879,9 +391879,9 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
       "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
-      "content_hash": "9c490333b1bf12b6a2170113b30ae28bba646c09a6b8d9336caf65495a466a1a",
+      "content_hash": "9524b886663d214942c34e9185de94d9c73dbd6e70d9fa8f8f9e76524d5acd49",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:04:51.671Z"
+      "persisted_at": "2026-12-05T04:07:24.967Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -391929,9 +391929,9 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "3543466ba6d84118d17f022276e1bdcda0e44169d92760e83870738a8ba3a984",
+      "content_hash": "5428dfc1eae2c610784a90e03cfcb947f9320643a28bd43b6ac0524e9e46b8d5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:05:50.637Z"
+      "persisted_at": "2026-12-05T04:07:38.717Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in": {
       "item_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in",
@@ -422735,26 +422735,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12272,
       "title": "upgrade Ax Go dependency to 25.4.19",
-      "source_url": "https://github.com/dosco/deeporg",
+      "source_url": "https://github.com/dosco/graphjin",
       "source_version": "1a966bc4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T18:58:37.430Z"
+      "verified_at": "2026-12-05T04:07:33.602Z"
     },
     "candidate_directive-upgrade-ax-go-dependency-to-25-4-19": {
       "item_id": "candidate_directive-upgrade-ax-go-dependency-to-25-4-19",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAJF-upgrade-ax-go-dependency-to-25-4-19.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6738-upgrade-ax-go-dependency-to-25-4-19.md",
       "title": "upgrade Ax Go dependency to 25.4.19",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "ece16d69c8fab2606fb33c14899cd54cec79d8689b952d698a0046aac12b9695",
+      "content_hash": "a760a21c7142e02dcd823939b1c89391a5726f8943311cff42b345c9cd0f8bf8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:58:44.962Z"
+      "persisted_at": "2026-12-05T04:07:39.624Z"
     },
     "candidate_directive-notifications-fix-memory-leak-from-status-toasts": {
       "item_id": "candidate_directive-notifications-fix-memory-leak-from-status-toasts",
