@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T04:41:38.110Z",
+  "last_updated": "2026-12-05T04:53:51.308Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20856,14 +20856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-svg",
-      "content_hash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
-      "verified_at": "2026-12-01T04:58:34.875Z",
+      "content_hash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
+      "verified_at": "2026-12-05T04:53:51.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:58:34.875Z"
+      "last_updated": "2026-12-05T04:53:51.307Z"
     },
     "harness-hub/Inkling-2-Mini-pi-adapted": {
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",

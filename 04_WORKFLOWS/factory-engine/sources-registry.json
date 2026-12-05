@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T04:07:36.036Z",
+    "lastChecked": "2026-12-05T04:54:02.246Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T04:07:36.036Z"
+    "lastVerified": "2026-12-05T04:54:02.246Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T04:41:41.919Z",
-    "lastVerified": "2026-12-05T04:41:41.919Z",
+    "lastChecked": "2026-12-05T04:54:02.258Z",
+    "lastVerified": "2026-12-05T04:54:02.258Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1641,9 +1641,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-04T03:23:31.124Z",
+    "lastChecked": "2026-12-05T04:53:59.775Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-04T03:23:31.124Z"
+    "lastVerified": "2026-12-05T04:53:59.775Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -2550,12 +2550,12 @@
     "revisionIdentifier": "6fc4dc99"
   },
   "zeronsh-zeron": {
-    "name": "zeronsh/zeron",
+    "name": "zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T21:22:22.647Z",
-    "lastVerified": "2026-12-03T21:22:22.647Z",
+    "lastChecked": "2026-12-05T04:53:47.224Z",
+    "lastVerified": "2026-12-05T04:53:47.224Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
@@ -2564,7 +2564,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7ff659a1"
   },
   "hf-inclusionai-ming-image-0.1-design": {
     "name": "inclusionAI/Ming-Image-0.1-Design",
@@ -3878,9 +3879,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-04T04:55:47.870Z",
+    "lastChecked": "2026-12-05T04:53:54.772Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-04T04:55:47.870Z"
+    "lastVerified": "2026-12-05T04:53:54.772Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -9558,9 +9559,9 @@
   "kudoleh-ios-clean-architecture-mvvm": {
     "name": "iOS-Clean-Architecture-MVVM",
     "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
-    "lastChecked": "2026-12-02T16:54:51.302Z",
+    "lastChecked": "2026-12-05T04:53:52.647Z",
     "revisionIdentifier": "a68da3e3",
-    "lastVerified": "2026-12-02T16:54:51.302Z"
+    "lastVerified": "2026-12-05T04:53:52.647Z"
   },
   "chris-c-thomas-oxideseo": {
     "name": "OxideSEO",
@@ -14670,8 +14671,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T23:54:59.258Z",
-    "lastVerified": "2026-12-04T23:54:59.258Z",
+    "lastChecked": "2026-12-05T04:53:57.232Z",
+    "lastVerified": "2026-12-05T04:53:57.232Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
@@ -15680,6 +15681,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
     "contentHash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-svg": {
+    "name": "baidu/Unlimited-SVG",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-SVG",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T04:53:50.289Z",
+    "lastVerified": "2026-12-05T04:53:50.289Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -13795,8 +13795,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
     "sourceVersion": "hf-baidu-unlimited-svg",
     "license": "Open-Source",
-    "contentHash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
-    "lastHarvestedAt": "2026-12-01T04:58:34.866Z",
+    "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
+    "lastHarvestedAt": "2026-12-05T04:53:51.295Z",
     "learningId": "learn-huggingface-baidu-unlimited-svg"
   },
   "hf-harness-hub-inkling-2-mini-pi-adapted": {

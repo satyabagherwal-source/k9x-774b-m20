@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/baidu/Unlimited-SVG",
   "source_version": "hf-baidu-unlimited-svg",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T04:58:35.117Z",
+  "timestamp": "2026-12-05T04:53:51.677Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baidu-unlimited-svg",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) (Revision: `hf-baidu-u`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T04:58:35.117Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T04:53:51.677Z`  
 > **Learning ID**: `learn-huggingface-baidu-unlimited-svg`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:58:34.124Z  
+> **Harvest Timestamp**: 2026-12-05T04:53:50.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 103 likes
+- **Stars / Engagement**: 23118 downloads | 1828 likes
 
 ---
 

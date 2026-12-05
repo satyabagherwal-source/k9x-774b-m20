@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-3BST",
-    "timestamp": "2026-12-03T17:33:54.173Z",
-    "repository": "orcarouter/OrcaCyber-Nano-1.0",
-    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-3D57",
     "timestamp": "2026-12-03T17:33:55.915Z",
     "repository": "max-sixty/worktrunk",
@@ -7492,6 +7477,21 @@
     "contentHash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-TLQ2",
+    "timestamp": "2026-12-05T04:53:51.290Z",
+    "repository": "baidu/Unlimited-SVG",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
