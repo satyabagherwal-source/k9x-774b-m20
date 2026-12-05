@@ -16461,3 +16461,5 @@
 | `CYCLE-20261205-YPJA` | `2026-12-05T18:29:38.374Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`f323d2af...`) |
 | `CYCLE-20261205-BF8G` | `2026-12-05T18:39:31.552Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`cece9f99...`) |
 | `CYCLE-20261205-BS2S` | `2026-12-05T18:39:48.196Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12470` | Yes (`d7f8477e...`) |
+| `CYCLE-20261205-S85I` | `2026-12-05T18:52:35.526Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`a6f7c334...`) |
+| `CYCLE-20261205-SMKA` | `2026-12-05T18:52:54.202Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12471` | Yes (`5c8fde57...`) |

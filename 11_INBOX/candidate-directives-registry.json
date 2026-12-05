@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:39:54.871Z",
+  "last_updated": "2026-12-05T18:53:00.744Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-BX84",
+      "id": "CD-SRLU",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BX84-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SRLU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -110957,6 +110957,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-130A2A-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-SMU7",
+      "directive_title": "settle only the regions a merge refusal names",
+      "source_repo": "GreptimeTeam/greptimedb",
+      "source_commit": "eb1b1699",
+      "staged_file": "11_INBOX/candidate-directives/CD-SMU7-settle-only-the-regions-a-merge-refusal-names.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SQK5",
+      "directive_title": "repartition): settle only the regions a merge refusal names",
+      "source_repo": "greptimeteam-greptimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SQK5-repartition-settle-only-the-regions-a-merge-refusal-names.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-0AAA5A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0AAA5A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
     }
   ]

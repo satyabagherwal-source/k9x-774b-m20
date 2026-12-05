@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
-    "lastHarvestedAt": "2026-12-01T21:34:05.441Z",
+    "contentHash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
+    "lastHarvestedAt": "2026-12-05T18:52:35.531Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "bf4d317b",
+    "sourceVersion": "eb1b1699",
     "license": "Apache-2.0",
-    "contentHash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
-    "lastHarvestedAt": "2026-12-04T19:55:23.885Z",
+    "contentHash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
+    "lastHarvestedAt": "2026-12-05T18:52:54.207Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {

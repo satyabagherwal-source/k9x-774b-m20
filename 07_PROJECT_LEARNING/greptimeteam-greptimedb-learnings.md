@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `bf4d317b`  
+> **Source Version**: `eb1b1699`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T19:55:22.686Z  
+> **Timestamp**: 2026-12-05T18:52:52.645Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:55:22.682Z  
+> **Harvest Timestamp**: 2026-12-05T18:52:52.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6867 stars
+- **Stars / Engagement**: 6871 stars
 
 ---
 
@@ -1763,574 +1763,370 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e537f34` (2026-12-04)
-**Commit Message**: fix: return an error instead of panicking on an invalid DECIMAL precision or scale (#10736)
+### Incident Patch 1: `eb1b1699` (2026-12-05)
+**Commit Message**: fix(repartition): settle only the regions a merge refusal names (#10931)
 
-* test: cover out-of-range decimal precision and scale
+* feat(admin): accept compaction options in compact_region
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+`ADMIN COMPACT_REGION(region_id)` hardcoded `options: None`, so the only
+strategy reachable per region was Regular, which needs at least two files in a
+window before TWCS picks anything. There was no way to ask one region for a
+strict-window rewrite, while `ADMIN COMPACT_TABLE` has accepted that strategy
+all along.
 
-* fix: return an error for out-of-range decimal precision and scale
+Take the same optional arguments as `compact_table`: `compact_region(id)`,
+`compact_region(id, '<type>')` and `compact_region(id, '<type>', '<options>')`.
+The parse reuses `parse_compact_options` (now crate-visible) so both entry
+points accept identical types, options and error text, and the result travels
+as `RegionCompactRequest`, replacing the `options: None` todo on the way to the
+region request.
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+Needed by the repartition fuzz target: a merge refusal names the regions that
+hold a foreign file, and settling those few regions is much cheaper than
+rewriting every partition of the table.
 
-* test: cover invalid decimals in gRPC column types and nested arrow types
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+* fix(fuzz): settle only the regions a merge refusal names
 
-* fix: reject invalid decimals in gRPC column types and nested arrow types
+A split hands the parent's SSTs to its children
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test: cover invalid decimals nested in gRPC column types
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix: reject invalid decimals nested in gRPC column types
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test: cover invalid decimals in gRPC modify column type
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix: reject invalid decimals in gRPC modify column type
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* revert: move the gRPC column type checks to a separate PR
-
-Restore src/api and src/common/grpc-expr to main, undoing the gRPC parts of
-5f16c3853, 6b12a8507, d3dc705ac, dd0b6b456, 63d1ca7ce and e925e84c5.
-The gRPC conversio
-
-**File**: `src/datatypes/src/data_type.rs` (modified, +31/-4)
+**File**: `.github/workflows/integration.yml` (modified, +21/-12)
 ```diff
-@@ -25,6 +25,7 @@ use common_time::timestamp::TimeUnit;
- use enum_dispatch::enum_dispatch;
- use paste::paste;
- use serde::{Deserialize, Serialize};
-+use snafu::OptionExt;
- 
- use crate::error::{self, Error, Result};
- use crate::type_id::LogicalTypeId;
-@@ -477,11 +478,11 @@ impl TryFrom<&ArrowDataType> for ConcreteDataType {
-             ArrowDataType::Utf8View => Self::String(StringType::utf8_view()),
-             ArrowDataType::LargeUtf8 => Self::String(StringType::large_utf8()),
-             ArrowDataType::List(field) => Self::List(ListType::new(Arc::new(
--                ConcreteDataType::from_arrow_type(field.data_type()),
-+                ConcreteDataType::try_from(field.data_type())?,
-             ))),
-             ArrowDataType::Dictionary(key_type, value_type) => {
--                let key_type = ConcreteDataType::from_arrow_type(key_type);
--                let value_type = ConcreteDataType::from_arrow_type(value_type);
-+                let key_type = ConcreteDataType::try_from(key_type.as_ref())?;
-+                let value_type = ConcreteDataType::try_from(value_type.as_ref())?;
-                 Self::Dictionary(DictionaryType::new(key_type, value_type))
-             }
-             ArrowDataType::Time32(u) => ConcreteDataType::Time(TimeType::from_unit(u.into())),
-@@ -490,7 +491,11 @@ impl TryFrom<&ArrowDataType> for ConcreteDataType {
-                 ConcreteDataType::Duration(DurationType::from_unit(u.into()))
-             }
-             ArrowDataType::Decimal128(precision, scale) => {
--                ConcreteDataType::decimal128_datatype(*precision, *scale)
-+                Decimal128Type::try_new(*precision, *scale)
-+                    .map(ConcreteDataType::Decimal128)
-+                    .with_context(|| error::UnsupportedArrowTypeSnafu {
-+                        arrow_type: dt.clone(),
-+                    })?
-             }
-             ArrowDataType::Struct(fields) => {
-                 ConcreteDataType::Struct(StructType::try_from_arrow_fields(fields)?)
-@@ -924,6 +929,28 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn test_from_arrow_decimal() {
-+        assert_eq!(
-+            ConcreteDataType::decimal128_datatype(10, 2),
-+            ConcreteDataType::try_from(&ArrowDataType::Decimal128(10, 2)).unwrap()
-+        );
-+        for (precision, scale) in [(0, 0), (39, 0), (10, -2), (5, 6)] {
-+            let arrow_type = ArrowDataType::Decimal128(precision, scale);
-+            assert!(
-+                ConcreteDataType::try_from(&arrow_type).is_err(),
-+                "{arrow_type} should be rejected"
-+            );
-+        }
-+        let invalid_decimal = ArrowDataType::Decimal128(10, -2);
-+        let list_type =
-+            ArrowDataType::List(Arc::new(Field::new("item", invalid_decimal.clone(), true)));
-+        assert!(ConcreteDataType::try_from(&list_type).is_err());
-+        let dictionary_type =
-+            ArrowDataType::Dictionary(Box::new(ArrowDataType::Int32), Box::new(invalid_decimal));
-+        assert!(ConcreteDataType::try_from(&dictionary_type).is_err());
-+    }
-+
-     #[test]
-     fn test_is_null() {
-         assert!(ConcreteDataType::null_datatype().is_null());
+@@ -773,18 +773,27 @@ jobs:
+             kafka: true
+             values: "with-remote-wal.yaml"
+         include:
+-          - group:
+-              name: "Repartition"
+-              id: "repartition"
+-              targets: |
+-                fuzz_repartition_table
+-                fuzz_repartition_metric_table
+-            mode:
+-              name: "Local WAL"
+-              id: "local-wal"
+-              minio: true
+-              kafka: false
+-              values: "with-minio-repartition-gc.yaml"
++          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
++          # another region created, and settling those files means a strict-window compaction.
++          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
++          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
++          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
++          # under continuous writes, not the number of regions, so no granularity fits the job.
++          # #10880 removes the guard; no merge is refused afterwards and nothing needs
++          # materialising. Re-enable this group with it.
++          # The chaos job below is unaffected: it never forces a materialisation.
++          # - group:
++          #     name: "Repartition"
++          #     id: "repartition"
++          #     targets: |
++          #       fuzz_repartition_table
++          #       fuzz_repartition_metric_table
++          #   mode:
++          #     name: "Local WAL"
++          #     id: "local-wal"
++          #     minio: true
++          #     kafka: false
++          #     values: "with-minio-repartition-gc.yaml"
+           - group:
+               name: "Logical pruning"
+               id: "logical-pruning"
 ```
 
-**File**: `src/datatypes/src/types/decimal_type.rs` (modified, +13/-0)
+**File**: `src/common/function/src/admin/flush_compact_region.rs` (modified, +279/-2)
 ```diff
-@@ -46,6 +46,19 @@ impl Decimal128Type {
-         Decimal128Type { precision, scale }
-     }
+@@ -12,17 +12,21 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
-+    /// Returns `None` if the precision or scale is out of the range [`Decimal128Type::new`] accepts,
-+    /// including values that do not fit into `u8` or `i8`.
-+    pub fn try_new(precision: impl TryInto<u8>, scale: impl TryInto<i8>) -> Option<Self> {
-+        let (Ok(precision), Ok(scale)) = (precision.try_into(), scale.try_into()) else {
-+            return None;
-+        };
-+        let is_valid = precision > 0
-+            && precision <= DECIMAL128_MAX_PRECISION
-+            && scale >= 0
-+            && scale <= precision as i8;
-+        is_valid.then_some(Decimal128Type { precision, scale })
-+    }
-+
-     pub fn precision(&self) -> u8 {
-         self.precision
-     }
-```
-
-**File**: `src/sql/src/statements.rs` (modified, +43/-11)
-```diff
-@@ -43,9 +43,9 @@ use datatypes::json::JsonSettings;
- use datatypes::prelude::ConcreteDataType;
- use datatypes::schema::{COMMENT_KEY, ColumnSchema};
- use datatypes::types::json_type::JsonNativeType;
--use datatypes::types::{JsonFormat, JsonType, TimestampType};
-+use datatypes::types::{Decimal128Type, JsonFormat, JsonType, TimestampType};
- use datatypes::value::Value;
--use snafu::ResultExt;
-+use snafu::{OptionExt, ResultExt};
- use sqlparser::ast::{ExactNumberInfo, Ident};
++use api::v1::region::compact_request;
+ use common_macro::admin_fn;
+ use common_query::error::{
+     InvalidFuncArgsSnafu, MissingTableMutationHandlerSnafu, Result, UnsupportedInputDataTypeSnafu,
+ };
++use common_telemetry::info;
+ use datafusion_expr::{Signature, Volatility};
+ use datatypes::data_type::DataType;
+ use datatypes::prelude::*;
+ use session::context::QueryContextRef;
+ use snafu::ensure;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
  
- use crate::ast::{
-@@ -258,15 +258,20 @@ pub fn sql_data_type_to_concrete_data_type(data_type: &SqlDataType) -> Result<Co
-             .map(|t| ConcreteDataType::timestamp_datatype(t.unit()))
-             .unwrap_or(ConcreteDataType::timestamp_millisecond_datatype())),
-         SqlDataType::Interval { .. } => Ok(ConcreteDataType::interval_month_day_nano_datatype()),
--        SqlDataType::Decimal(exact_info) => match exact_info {
--            ExactNumberInfo::None => Ok(ConcreteDataType::decimal128_default_datatype()),
--            // refer to https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html
--            // In standard SQL, the syntax DECIMAL(M) is equivalent to DECIMAL(M,0).
--            ExactNumberInfo::Precision(p) => Ok(ConcreteDataType::decimal128_datatype(*p as u8, 0)),
--            ExactNumberInfo::PrecisionAndScale(p, s) => {
--                Ok(ConcreteDataType::decimal128_datatype(*p as u8, *s as i8))
--            }
--        },
-+        SqlDataType::Decimal(exact_info) => {
-+            let (precision, scale) = match exact_info {
-+                ExactNumberInfo::None => return Ok(ConcreteDataType::decimal128_default_datatype()),
-+                // refer to https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html
-+                // In standard SQL, the syntax DECIMAL(M) is equivalent to DECIMAL(M,0).
-+                ExactNumberInfo::Precision(p) => (*p, 0),
-+                ExactNumberInfo::PrecisionAndScale(p, s) => (*p, *s),
-+            };
-+            Decimal128Type::try_new(precision, scale)
-+                .map(ConcreteDataType::Decimal128)
-+                .with_context(|| error::SqlTypeNotSupportedSnafu {
-+                    t: data_type.clone(),
-+                })
-+        }
-         SqlDataType::JSON => Ok(ConcreteDataType::Json(JsonType::new(JsonFormat::Jsonb))),
-         // Vector type and JSON2 type
-         SqlDataType::Custom(name, args) if name.0.len() == 1 => {
-@@ -448,6 +453,33 @@ mod tests {
-             ),
-             ConcreteDataType::vector_datatype(3),
-         );
-+        check_type(
-+            SqlDataType::Decimal(ExactNumberInfo::Precision(10)),
-+            ConcreteDataType::decimal128_datatype(10, 0),
-+        );
-+        check_type(
-+            SqlDataType::Decimal(ExactNumberInfo::PrecisionAndScale(38, 38)),
-+            ConcreteDataType::decimal128_datatype(38, 38),
-+        );
-+    }
-+
-+    #[test]
-+    pub fn test_invalid_decimal_to_concrete_data_type() {
-+        for info in [
-+            ExactNumberInfo::Precision(0),
-+            ExactNumberInfo::Precision(39),
-+            ExactNumberInfo::Precision(266),
-+            ExactNumberInfo::PrecisionAndScale(65, 30),
-+            ExactNumberInfo::PrecisionAndScale(266, 2),
-+            ExactNumberInfo::PrecisionAndScale(5, -1),
-+            ExactNumberInfo::PrecisionAndScale(5, 6),
-+        ] {
-+            let sql_type = SqlDataType::Decimal(info);
-+            assert!(
-+                sql_data_type_to_concrete_data_type(&sql_type).is_err(),
-+                "{sql_type} should be rejected"
-+            );
-+        }
-     }
++use crate::admin::flush_compact_table::{DEFAULT_COMPACTION_PARALLELISM, parse_compact_options};
+ use crate::handlers::TableMutationHandlerRef;
+ use crate::helper::cast_u64;
  
-     #[test]
-```
-
-**File**: `tests/cases/standalone/common/types/decimal/decimal_table.result` (modified, +24/-0)
-```diff
-@@ -440,3 +440,27 @@ DROP TABLE all_types;
+@@ -64,7 +68,26 @@ macro_rules! define_region_function {
  
- Affected Rows: 0
+ define_region_function!(FlushRegionFunction, flush_region, flush_region);
  
-+CREATE TABLE invalid_decimals(d DECIMAL(65,30), ts timestamp time index);
+-define_region_function!(CompactRegionFunction, compact_region, compact_region);
++#[admin_fn(
++    name = CompactRegionFunction,
++    display_name = compact_region,
++    sig_fn = compact_region_signature,
++    ret = uint64
++)]
++pub(crate) async fn compact_region(
++    table_mutation_handler: &TableMutationHandlerRef,
++    query_ctx: &QueryContextRef,
++    params: &[ValueRef<'_>],
++) -> Result<Value> {
++    let (region_id, request) = parse_compact_region_request(params, query_ctx)?;
++    info!("Compact region request: {region_id} {request:?}");
 +
-+Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(65, 30))
++    let affected_rows = table_mutation_handler
++        .compact_region(region_id, request, query_ctx.clone())
++        .await?;
 +
-+CREATE TABLE invalid_decimals(d DECIMAL(266,2), ts timestamp time index);
-+
-+Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(266, 2))
-+
-+CREATE TABLE invalid_decimals(d DECIMAL(5,-1), ts timestamp time index);
-+
-+Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(5, -1))
-+
-+SELECT CAST(1 AS DECIMAL(5,-2));
-+
-+Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(5, -2)
-+
-+SELECT arrow_cast(1, 'Decimal128(10,-2)');
-+
-+Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(10, -2)
-+
-+SELECT [arrow_cast(1, 'Decimal128(10,-2)')];
-+
-+Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(10, -2)
-+
-```
-
-**File**: `tests/cases/standalone/common/types/decimal/decimal_table.sql` (modified, +12/-0)
-```diff
-@@ -373,3 +373,15 @@ ADMIN flush_table('all_types');
- SELECT * FROM public."all_types" ORDER BY m1 DESC LIMIT 100;
++    Ok(Value::from(affected_rows as u64))
++}
  
- DROP TABLE all_types;
-+
-+CREATE TABLE invalid_decimals(d DECIMAL(65,30), ts timestamp time index);
-+
-+CREATE TABLE invalid_decimals(d DECIMAL(266,2), ts timestamp time index);
-+
-+CREATE TABLE invalid_decimals(d DECIMAL(5,-1), ts timestamp time index);
-+
-+SELECT CAST(1 AS DECIMAL(5,-2));
-+
-+SELECT arrow_cast(1, 'Decimal128(10,-2)');
-+
-+SELECT [arrow_cast(1, 'Decimal128(10,-2)')];
-```
-
----
-
-### Incident Patch 2: `bf4d317b` (2026-12-04)
-**Commit Message**: fix: bound the error copied into each procedure event row (#10850)
-
-* fix: bound the error copied into each procedure event row
-
-A procedure event has one row per affected table, and every row carried
-the procedure's full formatted error. A multi-table DDL that failed with
-a large error made metasrv copy it once per table while recording the
-failure, which could exhaust its memory.
-
-Keep at most 4 KiB of the error in each row, cut on a character
-boundary, and note the full length.
-
-Fixes #10490
-
-Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
-
-* fix: keep the root cause when bounding a procedure event error
-
-Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
-
-**File**: `src/common/procedure/src/event.rs` (modified, +102/-1)
-```diff
-@@ -116,7 +116,7 @@ impl Event for ProcedureEvent {
-             | ProcedureState::PrepareRollback { error }
-             | ProcedureState::RollingBack { error }
-             | ProcedureState::Retrying { error }
--            | ProcedureState::Poisoned { error, .. } => format!("{error:?}"),
-+            | ProcedureState::Poisoned { error, .. } => bounded_error_message(format!("{error:?}")),
-             _ => String::new(),
-         };
-         let trigger = serde_json::to_value(&self.trigger).context(SerializeEventSnafu)?;
-@@ -150,6 +150,35 @@ impl Event for ProcedureEvent {
-     }
+ fn signature() -> Signature {
+     Signature::uniform(
+@@ -77,13 +100,79 @@ fn signature() -> Signature {
+     )
  }
  
-+/// The most bytes of a procedure's error that each row of its event keeps,
-+/// counting the truncation marker.
-+///
-+/// An event has one row per affected table and every row carries the error, so
-+/// a large error on a procedure that touches many tables is copied many times.
-+const MAX_ERROR_MESSAGE_BYTES: usize = 4096;
++fn compact_region_signature() -> Signature {
++    Signature::variadic_any(Volatility::Immutable)
++}
 +
-+/// Bounds `error` to [`MAX_ERROR_MESSAGE_BYTES`] by keeping its start and its
-+/// end and replacing the middle with a marker that notes the full length.
-+///
-+/// Both ends are kept because the Debug output of a stacked error lists the
-+/// outer layers first and the root cause last.
-+fn bounded_error_message(error: String) -> String {
-+    if error.len() <= MAX_ERROR_MESSAGE_BYTES {
-+        return error;
-+    }
-+    let marker = format!(" ... (truncated, {} bytes in total) ... ", error.len());
-+    let budget = MAX_ERROR_MESSAGE_BYTES.saturating_sub(marker.len());
-+    let mut head_end = budget / 2;
-+    while !error.is_char_boundary(head_end) {
-+        head_end -= 1;
-+    }
-+    let mut tail_start = error.len() - (budget - budget / 2);
-+    while !error.is_char_boundary(tail_start) {
-+        tail_start += 1;
-+    }
-+    format!("{}{marker}{}", &error[..head_end], &error[tail_start..])
++/// Parses `compact_region` UDF parameters. This function accepts following combinations:
++/// - `[<region_id>]`: only region id provided, using default compaction type: regular
++/// - `[<region_id>, <type>]`: specify region id and compaction type. The compaction options will be default.
++/// - `[<region_id>, <type>, <options>]`: provides both type and type-specific options, see
++///   [`parse_compact_options`] for the accepted options.
++fn parse_compact_region_request(
++    params: &[ValueRef<'_>],
++    query_ctx: &QueryContextRef,
++) -> Result<(RegionId, RegionCompactRequest)> {
++    ensure!(
++        !params.is_empty() && params.len() <= 3,
++        InvalidFuncArgsSnafu {
++            err_msg: format!(
++                "The length of the args is not correct, expect 1-3, have: {}",
++                params.len()
++            ),
++        }
++    );
++
++    let Some(region_id) = cast_u64(&params[0])? else {
++        return UnsupportedInputDataTypeSnafu {
++            function: "compact_region",
++            datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
++        }
++        .fail();
++    };
++
++    let timezone = query_ctx.timezone();
++    let (options, parallelism, time_range) = match params {
++        [_] => (
++            compact_request::Options::Regular(Default::default()),
++            DEFAULT_COMPACTION_PARALLELISM,
++            None,
++        ),
++        [_, ValueRef::String(compact_ty_str)] => {
++            parse_compact_options(compact_ty_str, None, &timezone)?
++        }
++        [
++            _,
++            ValueRef::String(compact_ty_str),
++            ValueRef::String(options_str),
++        ] => parse_compact_options(compact_ty_str, Some(options_str), &timezone)?,
++        _ => {
++            return UnsupportedInputDataTypeSnafu {
++                function: "compact_region",
++                datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
++            }
++            .fail();
++        }
++    };
++
++    Ok((
++        RegionId::from_u64(region_id),
++        RegionCompactRequest {
++            options,
++            parallelism: Some(parallelism),
++            time_range,
++        },
++    ))
 +}
 +
  #[cfg(test)]
  mod tests {
      use std::sync::Arc;
-@@ -283,6 +312,78 @@ mod tests {
-         );
-     }
  
-+    #[test]
-+    fn procedure_event_extra_rows_bound_a_large_error() {
-+        let error = Arc::new(
-+            crate::error::LoaderConflictSnafu {
-+                name: "x".repeat(super::MAX_ERROR_MESSAGE_BYTES * 10),
-+            }
-+            .build(),
-+        );
-+        let full = format!("{error:?}");
-+        let procedure_event = ProcedureEvent::new(
-+            ProcedureId::parse_str("00000000-0000-0000-0000-000000000001").unwrap(),
-+            Box::new(TestEvent {}),
-+            ProcedureState::failed(error),
-+            EventTrigger::Failed,
-+        );
+     use arrow::array::UInt64Array;
+     use arrow::datatypes::{DataType, Field};
+     use datafusion_expr::ColumnarValue;
++    use session::context::QueryContext;
+ 
+     use super::*;
+     use crate::function::FunctionContext;
+@@ -168,5 +257,193 @@ mod tests {
+ 
+     define_region_function_test!(flush_region, FlushRegionFunction);
+ 
+-    define_region_function_test!(compact_region, CompactRegionFunction);
++    fn region_id() -> u64 {
++        RegionId::new(1024, 1).as_u64()
++    }
 +
-+        let rows = procedure_event.extra_rows().unwrap();
-+
-+        assert_eq!(rows.len(), 3);
-+        let expected = super::bounded_error_message(full.clone());
-+        assert!(expected.len() <= super::MAX_ERROR_MESSAGE_BYTES);
-+        assert!(expected.contains(&format!("(truncated, {} bytes in total)", full.len())));
-+        for row in &rows {
-+            assert_eq!(
-+                row.values[2],
-+                ValueData::StringValue(expected.clone()).into()
-+            );
-+        }
++    fn parse(params: &[ValueRef<'_>]) -> (RegionId, RegionCompactRequest) {
++        parse_compact_region_request(params, &QueryContext::arc()).unwrap()
 +    }
 +
 +    #[test]
-+    fn bounded_error_message_keeps_the_root_cause_of_a_stacked_error() {
-+        use snafu::IntoError;
-+
-+        // Like a failed DDL whose outer layer prints a huge SQL statement and
-+        // whose cause comes after it in the Debug output.
-+        let root_cause = crate::error::LoaderConflictSnafu {
-+            name: "the-root-cause",
-+        }
-+        .build();
-+        let error = crate::error::PutStateSnafu {
-+            key: "x".repeat(super::MAX_ERROR_MESSAGE_BYTES * 10),
-+        }
-+        .into_error(common_error::ext::BoxedError::new(root_cause));
-+        let full = format!("{error:?}");
-+
-+        let bounded = super::bounded_error_message(full.clone());
-+
-+        assert!(bounded.len() <= super::MAX_ERROR_MESSAGE_BYTES);
-+        assert!(bounded.starts_with(&full[..64]));
-+        assert!(bounded.ends_with(&full[full.len() - 64..]));
-+        assert!(bounded.contains("Failed to put state"));
-+        assert!(bounded.contains("Loader the-root-cause is already registered"));
-+    }
-+
-+    #[test]
-+    fn bounded_error_message_cuts_on_character_boundaries() {
-+        let short = "short error".to_string();
-+        assert_eq!(super::bounded_error_message(short.clone()), short);
-+
-+        let exact = "x".repeat(super::MAX_ERROR_MESSAGE_BYTES);
-+        assert_eq!(super::bounded_error_message(exact.clone()), exact);
-+
-+        // Every character takes three bytes, so most cut points fall inside one.
-+        for len in super::MAX_ERROR_MESSAGE_BYTES / 3 + 1..super::MAX_ERROR_MESSAGE_BYTES {
-+            let message = "€".repeat(len);
-+            let bounded = super::bounded_error_message(message.clone());
-+            assert!(bounded.len() <= super::MAX_ERROR_MESSAGE_BYTES);
-+            assert!(bounded.contains(&format!("(truncated, {} bytes in total)", message.len())));
-+        }
-+    }
-+
-     #[test]
-     fn test_procedure_event_extra_schema() {
-         let procedure_event = ProcedureEvent::ne
++    fn test_compact_region_misc() {
++        let factory: ScalarFunctionFactory = CompactRegionFunction::factory().into();
++        let f = factory.provide(FunctionContext::mock());
++        assert_eq!("compac
 ```
 
----
-
-### Incident Patch 3: `39c6d4fd` (2026-12-04)
-**Commit Message**: fix(mito2): keep the staging session when dropping a staging region fails (#10932)
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-**File**: `src/mito2/src/engine/staging_test.rs` (modified, +52/-9)
+**File**: `src/common/function/src/admin/flush_compact_table.rs` (modified, +2/-2)
 ```diff
-@@ -44,8 +44,8 @@ use store_api::region_engine::{
- };
- use store_api::region_request::{
-     ApplyStagingManifestRequest, EnterStagingRequest, RegionAlterRequest, RegionBulkInsertsRequest,
--    RegionCloseRequest, RegionFlushReason, RegionFlushRequest, RegionPutRequest, RegionRequest,
--    RegionTruncateRequest, StagingPartitionDirective,
-+    RegionCloseRequest, RegionDropRequest, RegionFlushReason, RegionFlushRequest, RegionPutRequest,
-+    RegionRequest, RegionTruncateRequest, StagingPartitionDirective,
- };
- use store_api::storage::{FileId, RegionId, ScanRequest};
+@@ -39,7 +39,7 @@ const COMPACT_TYPE_STRICT_WINDOW: &str = "strict_window";
+ /// Compact type: strict window (short name).
+ const COMPACT_TYPE_STRICT_WINDOW_SHORT: &str = "swcs";
  
-@@ -71,6 +71,7 @@ use crate::test_util::{
-     reopen_region, rows_schema,
- };
- use crate::time_provider::mock::MockTimeProvider;
-+use crate::worker::DROPPING_MARKER_FILE;
- use crate::worker::MAX_INITIAL_CHECK_DELAY_SECS;
+-const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
++pub(crate) const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
  
- fn range_expr(col_name: &str, start: i64, end: i64) -> PartitionExpr {
-@@ -1380,20 +1381,21 @@ impl List for MockLister {
-     }
- }
+ #[admin_fn(
+     name = FlushTableFunction,
+@@ -191,7 +191,7 @@ fn parse_compact_request(
  
--/// Fails closing Parquet files while `fail_parquet` is set.
--struct ParquetFailWriter {
-+/// Fails closing the files whose path ends with `suffix` while `fail` is set.
-+struct SuffixFailWriter {
-     path: String,
-+    suffix: &'static str,
-     inner: Writer,
--    fail_parquet: Arc<AtomicBool>,
-+    fail: Arc<AtomicBool>,
- }
- 
--impl Write for ParquetFailWriter {
-+impl Write for SuffixFailWriter {
-     async fn write(&mut self, bs: Buffer) -> MockResult<()> {
-         self.inner.write(bs).await
-     }
- 
-     async fn close(&mut self) -> MockResult<Metadata> {
--        if self.fail_parquet.load(Ordering::Relaxed) && self.path.ends_with(".parquet") {
-+        if self.fail.load(Ordering::Relaxed) && self.path.ends_with(self.suffix) {
-             return Err(MockError::new(ErrorKind::Unexpected, "mock error"));
-         }
-         self.inner.close().await
-@@ -1404,6 +1406,46 @@ impl Write for ParquetFailWriter {
-     }
- }
- 
-+#[tokio::test]
-+async fn test_failed_drop_keeps_staging_session() {
-+    let fail = Arc::new(AtomicBool::new(true));
-+    let writer_flag = fail.clone();
-+    let mock_layer = MockLayerBuilder::default()
-+        .writer_factory(Arc::new(move |path, _args, inner| {
-+            Box::new(SuffixFailWriter {
-+                path: path.to_string(),
-+                suffix: DROPPING_MARKER_FILE,
-+                inner,
-+                fail: writer_flag.clone(),
-+            })
-+        }))
-+        .build()
-+        .unwrap();
-+    let mut env = TestEnv::new().await.with_mock_layer(mock_layer);
-+    let engine = env.create_engine(MitoConfig::default()).await;
-+    let region_id = RegionId::new(1024, 2);
-+    create_staging_region(&engine, region_id).await;
-+    let drop = || {
-+        RegionRequest::Drop(RegionDropRequest {
-+            fast_path: false,
-+            force: false,
-+            partial_drop: false,
-+        })
-+    };
-+
-+    engine.handle_request(region_id, drop()).await.unwrap_err();
-+    let region = engine.get_region(region_id).unwrap();
-+    assert_eq!(
-+        RegionRoleState::Leader(RegionLeaderState::Staging),
-+        region.state()
-+    );
-+    assert!(region.manifest_ctx.staging_partition_info().is_some());
-+
-+    fail.store(false, Ordering::Relaxed);
-+    engine.handle_request(region_id, drop()).await.unwrap();
-+    assert!(engine.get_region(region_id).is_none());
-+}
-+
- struct MockDeleter {
-     inner: Deleter,
- }
-@@ -2213,10 +2255,11 @@ async fn test_stale_staging_edit_rejected_after_close_time_flush_fails() {
-     let writer_flag = fail_parquet.clone();
-     let mock_layer = MockLayerBuilder::default()
-         .writer_factory(Arc::new(move |path, _args, inner| {
--            Box::new(ParquetFailWriter {
-+            Box::new(SuffixFailWriter {
-                 path: path.to_string(),
-+                suffix: ".parquet",
-                 inner,
--                fail_parquet: writer_flag.clone(),
-+                fail: writer_flag.clone(),
-             })
-         }))
-         .build()
+ /// Parses compaction strategy type. For `strict_window` or `swcs` strict window compaction is chosen,
+ /// otherwise choose regular (TWCS) compaction.
+-fn parse_compact_options(
++pub(crate) fn parse_compact_options(
+     type_str: &str,
+     option: Option<&str>,
+     timezone: &Timezone,
 ```
 
-**File**: `src/mito2/src/worker/handle_drop.rs` (modified, +8/-3)
+**File**: `src/common/function/src/handlers.rs` (modified, +2/-0)
 ```diff
-@@ -106,9 +106,14 @@ where
-             .inspect_err(|e| {
-                 error!(e; "Failed to write the drop marker file for region {}", region_id);
+@@ -26,6 +26,7 @@ use common_meta::rpc::procedure::{
+ use common_query::Output;
+ use common_query::error::Result;
+ use session::context::QueryContextRef;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest, InsertRequest,
+@@ -69,6 +70,7 @@ pub trait TableMutationHandler: Send + Sync {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows>;
  
--                // Sets the state back to writable. It's possible that the marker file has been written.
--                // We set the state back to writable so we can retry the drop operation.
--                region.switch_state_to_writable(RegionLeaderState::Dropping);
-+                // Returns to the state the drop started from, so a retry can drop it again and a
-+                // failed drop inside a staging session keeps the session. The marker file may
-+                // have been written.
-+                if is_staging {
-+                    region.switch_state_to_staging(RegionLeaderState::Dropping);
-+                } else {
-+                    region.switch_state_to_writable(RegionLeaderState::Dropping);
-+                }
-             })?;
+```
+
+**File**: `src/common/function/src/state.rs` (modified, +2/-0)
+```diff
+@@ -64,6 +64,7 @@ impl FunctionState {
+         use common_query::Output;
+         use common_query::error::Result;
+         use session::context::QueryContextRef;
++        use store_api::region_request::RegionCompactRequest;
+         use store_api::storage::RegionId;
+         use table::requests::{
+             BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest,
+@@ -204,6 +205,7 @@ impl FunctionState {
+             async fn compact_region(
+                 &self,
+                 _region_id: RegionId,
++                _request: RegionCompactRequest,
+                 _ctx: QueryContextRef,
+             ) -> Result<AffectedRows> {
+                 Ok(ROWS)
+```
+
+**File**: `src/operator/src/request.rs` (modified, +9/-3)
+```diff
+@@ -36,6 +36,7 @@ use partition::manager::PartitionRuleManagerRef;
+ use session::context::QueryContextRef;
+ use snafu::prelude::*;
+ use store_api::metric_engine_consts;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::metadata::{TableId, TableInfoRef};
+ use table::requests::{BuildIndexTableRequest, CompactTableRequest, FlushTableRequest};
+@@ -226,13 +227,18 @@ impl Requester {
+     pub async fn handle_region_compaction(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows> {
++        let time_range = request
++            .time_range
++            .map(to_pb_compaction_time_range)
++            .transpose()?;
+         let request = RegionRequestBody::Compact(CompactRequest {
+             region_id: region_id.into(),
+-            parallelism: 1,
+-            options: None, // todo(hl): maybe also support parameters in region compaction.
+-            time_range: None,
++            parallelism: request.parallelism.unwrap_or(1),
++            options: Some(request.options),
++            time_range,
+         });
  
-         region.stop().await;
+         info!("Handle region manual compaction request: {region_id}");
+```
+
+**File**: `src/operator/src/table.rs` (modified, +3/-1)
+```diff
+@@ -21,6 +21,7 @@ use common_query::error as query_error;
+ use common_query::error::Result as QueryResult;
+ use session::context::QueryContextRef;
+ use snafu::ResultExt;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest as TableDeleteRequest,
+@@ -125,10 +126,11 @@ impl TableMutationHandler for TableMutationOperator {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> QueryResult<AffectedRows> {
+         self.requester
+-            .handle_region_compaction(region_id, ctx)
++            .handle_region_compaction(region_id, request, ctx)
+             .await
+             .map_err(BoxedError::new)
+             .context(query_error::TableMutationSnafu)
+```
+
+**File**: `src/query/src/datafusion.rs` (modified, +1/-0)
+```diff
+@@ -1551,6 +1551,7 @@ mod tests {
+         async fn compact_region(
+             &self,
+             _region_id: store_api::storage::RegionId,
++            _request: store_api::region_request::RegionCompactRequest,
+             _ctx: session::context::QueryContextRef,
+         ) -> common_query::error::Result<common_base::AffectedRows> {
+             unimplemented!("unexpected compact_region")
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #10934** (2026-12-04): refactor(mito2): remove shared SST compaction (@v0y4g3r)
 - **PR #10932** (2026-12-04): fix(mito2): keep the staging session when dropping a staging region fails (@killme2008)
+- **PR #10931** (2026-12-05): fix(repartition): settle only the regions a merge refusal names (@discord9)
 - **PR #10926** (2026-12-04): feat(mito): render scan details in tree explain plans (@MichaelScofield)
 - **PR #10925** (closed): refactor(frontend): prove fill batches instead of rescanning every row (@discord9)
 - **PR #10917** (2026-12-04): fix(operator): fill partition column defaults before routing inserts (@killme2008)
-- **PR #10912** (2026-12-04): fix(mito2): track a memtable SST before it is created (@fengjiachun)
 
 ---
 
@@ -2350,55 +2146,59 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. return an error instead of panicking on an invalid DECIMAL precision or scale
+## X. repartition): settle only the regions a merge refusal names
 
 **RULE**:
-When implementing operations in `src/datatypes/src/data_type.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e537f34`: return an error instead of panicking on an invalid DECIMAL precision or scale. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb1b1699`: repartition): settle only the regions a merge refusal names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/datatypes/src/data_type.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use snafu::OptionExt;
-                ConcreteDataType::try_from(field.data_type())?,
-                let key_type = ConcreteDataType::try_from(key_type.as_ref())?;
-                let value_type = ConcreteDataType::try_from(value_type.as_ref())?;
-                Decimal128Type::try_new(*precision, *scale)
-                    .map(ConcreteDataType::Decimal128)
-                    .with_context(|| error::UnsupportedArrowTypeSnafu {
-                        arrow_type: dt.clone(),
-                    })?
-    #[test]
-    fn test_from_arrow_decimal() {
-        assert_eq!(
-            ConcreteDataType::decimal128_datatype(10, 2),
-            ConcreteDataType::try_from(&ArrowDataType::Decimal128(10, 2)).unwrap()
-        );
-        for (precision, scale) in [(0, 0), (39, 0), (10, -2), (5, 6)] {
-            let arrow_type = ArrowDataType::Decimal128(precision, scale);
-            assert!(
-                ConcreteDataType::try_from(&arrow_type).is_err(),
-                "{arrow_type} should be rejected"
-            );
-        }
-        let invalid_decimal = ArrowDataType::Decimal128(10, -2);
-        let list_type =
-            ArrowDataType::List(Arc::new(Field::new("item", invalid_decimal.c
+          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
+          # another region created, and settling those files means a strict-window compaction.
+          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
+          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
+          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
+          # under continuous writes, not the number of regions, so no granularity fits the job.
+          # #10880 removes the guard; no merge is refused afterwards and nothing needs
+          # materialising. Re-enable this group with it.
+          # The chaos job below is unaffected: it never forces a materialisation.
+          # - group:
+          #     name: "Repartition"
+          #     id: "repartition"
+          #     targets: |
+          #       fuzz_repartition_table
+          #       fuzz_repartition_metric_table
+          #   mode:
+          #     name: "Local WAL"
+          #     id: "local-wal"
+          #     minio: true
+          #     kafka: false
+          #     values: "with-minio-repartition
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                ConcreteDataType::from_arrow_type(field.data_type()),
-                let key_type = ConcreteDataType::from_arrow_type(key_type);
-                let value_type = ConcreteDataType::from_arrow_type(value_type);
-                ConcreteDataType::decimal128_datatype(*precision, *scale)
+          - group:
+              name: "Repartition"
+              id: "repartition"
+              targets: |
+                fuzz_repartition_table
+                fuzz_repartition_metric_table
+            mode:
+              name: "Local WAL"
+              id: "local-wal"
+              minio: true
+              kafka: false
+              values: "with-minio-repartition-gc.yaml"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e537f34` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb1b1699` are properly handled with clean fallback behavior.

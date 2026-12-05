@@ -957065,3 +957065,104 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `618da404` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12471. settle only the regions a merge refusal names (Harvested from GreptimeTeam/greptimedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "settle only the regions a merge refusal names",
+  "source": "GreptimeTeam/greptimedb",
+  "source_url": "https://github.com/GreptimeTeam/greptimedb",
+  "source_version": "eb1b1699",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T18:52:53.399Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-greptimeteam-greptimedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `eb1b1699`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `eb1b1699`: repartition): settle only the regions a merge refusal names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
+          # another region created, and settling those files means a strict-window compaction.
+          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
+          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
+          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
+          # under continuous writes, not the number of regions, so no granularity fits the job.
+          # #10880 removes the guard; no merge is refused afterwards and nothing needs
+          # materialising. Re-enable this group with it.
+          # The chaos job below is unaffected: it never forces a materialisation.
+          # - group:
+          #     name: "Repartition"
+          #     id: "repartition"
+          #     targets: |
+          #       fuzz_repartition_table
+          #       fuzz_repartition_metric_table
+          #   mode:
+          #     name: "Local WAL"
+          #     id: "local-wal"
+          #     minio: true
+          #     kafka: false
+          #     values: "with-minio-repartition
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+          - group:
+              name: "Repartition"
+              id: "repartition"
+              targets: |
+                fuzz_repartition_table
+                fuzz_repartition_metric_table
+            mode:
+              name: "Local WAL"
+              id: "local-wal"
+              minio: true
+              kafka: false
+              values: "with-minio-repartition-gc.yaml"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `eb1b1699` are properly handled with clean fallback behavior.

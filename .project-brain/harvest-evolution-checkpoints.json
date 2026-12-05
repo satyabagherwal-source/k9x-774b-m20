@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:39:55.543Z",
+  "last_updated": "2026-12-05T18:53:01.584Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T15:48:04.087Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-05T18:39:54.454Z",
+      "processed_at": "2026-12-05T18:53:00.257Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -838,9 +838,9 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-02T22:06:36.473Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-05T18:52:58.895Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "ydb-platform-ydb-learnings.md": {
       "processed_at": "2026-12-02T22:16:53.059Z",
@@ -2323,7 +2323,7 @@
       "staged_for_review": 0
     },
     "hf-tongyi-mai-z-image-turbo-learnings.md": {
-      "processed_at": "2026-12-01T21:34:16.854Z",
+      "processed_at": "2026-12-05T18:52:58.188Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4458,7 +4458,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8064,
+  "total_dossiers_evaluated": 8067,
   "total_canonical_promoted": 756,
-  "total_staged_for_review": 6026
+  "total_staged_for_review": 6028
 }

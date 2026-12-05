@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T18:39:55.341Z",
+  "last_updated": "2026-12-05T18:53:01.344Z",
   "total_verified_learnings": 9230,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31072,
+  "total_items": 31075,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ae3d1d1688713a6b03a8b91ab0dec27bfd9571ab351f296f57ba1ce972e0132",
+      "content_hash": "14db18fd7fafa4243214b7d23ddda311f443e7db4e29d2a704bb1ab25785fb79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T18:39:55.104Z"
+      "persisted_at": "2026-12-05T18:53:01.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b068f38d7f5e6e8231d91cb23e2dc38b6445be4d757442c41b2bd7d4bf7a747c",
+      "content_hash": "cbd69c99bdc685ffed52d28c15629bbe2b4b0528c21d14e2e4f94816098ed488",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:39:55.341Z"
+      "persisted_at": "2026-12-05T18:53:01.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -224783,7 +224783,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
+      "content_hash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -224792,7 +224792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T21:34:05.084Z",
+      "verified_at": "2026-12-05T18:52:35.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224809,9 +224809,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "613daf4b2d6ca2d659ceb93fcffca67c79abccf8aaaae617bcabf87982d5909e",
+      "content_hash": "a101acc9fd3157c3db229c18830decf8aca92d99e0f8e5c861ebab2a5a996c60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:34:05.740Z"
+      "persisted_at": "2026-12-05T18:52:35.863Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -224821,9 +224821,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8fae67e0cd77ca9aaf1d5c5c588fd8d14360ab2fab97ecfe8f27deda2280a64",
+      "content_hash": "455e4647ae25c07c2a0432a12543013cb379933235f06a7565989eee0a464609",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:34:17.182Z"
+      "persisted_at": "2026-12-05T18:52:58.559Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -241252,8 +241252,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "bf4d317b",
-      "content_hash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
+      "source_version": "eb1b1699",
+      "content_hash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -241341,6 +241341,11 @@
           "number": 12283,
           "title": "return an error instead of panicking on an invalid DECIMAL precision or scale",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12471,
+          "title": "settle only the regions a merge refusal names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241348,7 +241353,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:55:23.596Z",
+      "verified_at": "2026-12-05T18:52:53.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241390,10 +241395,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "bf4d317b",
-      "content_hash": "393d434c3415774103b49ce636d2ccd3420c213b61aef08021faf5155527b37f",
+      "source_version": "eb1b1699",
+      "content_hash": "f2166d7363be1450f87e97df7a461dca8842b52fc805917f9bc47faf8eca1b4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T19:55:24.396Z"
+      "persisted_at": "2026-12-05T18:52:54.838Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -241402,10 +241407,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "bf4d317b",
-      "content_hash": "68c4bd56c693eb896400e3c88c39e1b500cefea9807ee7736687f545cfa6b3d4",
+      "source_version": "eb1b1699",
+      "content_hash": "a92813130e1bc501b0eff9339180168f8c9fb71479543a6d730175739a5b7706",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:55:24.594Z"
+      "persisted_at": "2026-12-05T18:52:55.157Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -241463,9 +241468,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9aa9b69a40eab16c7851e85c57c26b0020baf9c206fd4028ace3386348a19b67",
+      "content_hash": "eaddf89d60a8fcea4a77fbdadbe14d0fe7601ef4c422fe75bef2e8d26d67dbd8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T01:26:09.894Z"
+      "persisted_at": "2026-12-05T18:52:59.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -241475,9 +241480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f9a31cdb719a0bfa4556073488558a2712151259296285da4f0bafd353e5fe8",
+      "content_hash": "a1279ae18e3c2a9a3fb00f98d8a2f378a6246dc211c8634eede80c5be311a19e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:06:37.798Z"
+      "persisted_at": "2026-12-05T18:52:59.984Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -368766,13 +368771,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BX84-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRLU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8858a52d35b4e48a16a14725b250fcedd8b90ae0160588dde94b57fcb940bd83",
+      "content_hash": "33399d80dd6876bdbe65509cee17490f845a5ef21fcd958ed78a4e988efbdd9c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T18:39:54.871Z"
+      "persisted_at": "2026-12-05T18:53:00.744Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -431157,6 +431162,44 @@
       "content_hash": "5d332484a7f3296e1e65d0a4969a2687f0b9b73497ef433e29d9e62c89f29633",
       "domain_letter": "I",
       "persisted_at": "2026-12-05T18:39:53.737Z"
+    },
+    "rule-12471": {
+      "learning_id": "rule-12471",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12471,
+      "title": "settle only the regions a merge refusal names",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "eb1b1699",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T18:52:53.815Z"
+    },
+    "candidate_directive-settle-only-the-regions-a-merge-refusal-names": {
+      "item_id": "candidate_directive-settle-only-the-regions-a-merge-refusal-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SMU7-settle-only-the-regions-a-merge-refusal-names.md",
+      "title": "settle only the regions a merge refusal names",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "eb1b1699",
+      "content_hash": "0fe79176d103102d95b9ffa652cc0f3cc81cd4e29109cc78f885d1f92f95e2c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T18:52:54.565Z"
+    },
+    "candidate_directive-repartition-settle-only-the-regions-a-merge-refusal-names": {
+      "item_id": "candidate_directive-repartition-settle-only-the-regions-a-merge-refusal-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQK5-repartition-settle-only-the-regions-a-merge-refusal-names.md",
+      "title": "repartition): settle only the regions a merge refusal names",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07600fd656c4ab163e35bce7e24086d110d2a066e711febde6c81f422dc06d58",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T18:52:59.387Z"
     }
   },
   "ai-builder-brain": {

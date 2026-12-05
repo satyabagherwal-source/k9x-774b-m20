@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:06:36.907Z",
+  "timestamp": "2026-12-05T18:52:59.230Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:06:36.907Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T18:52:59.230Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `3a99741c`  
+> **Source Version**: `eb1b1699`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:05:48.438Z  
+> **Timestamp**: 2026-12-05T18:52:52.645Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:48.430Z  
+> **Harvest Timestamp**: 2026-12-05T18:52:52.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6857 stars
+- **Stars / Engagement**: 6871 stars
 
 ---
 
@@ -1767,11 +1767,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10845** (2026-12-02): **refactor(query): remove dead code, duplicate tests and stale comments in dist_plan**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Dead code, duplicate tests and stale comments in `query::dist_plan`. Planner output is unchanged.  Code: - `TransformedCommutative.transformer` is no longer an `Option`; its only constructor always passed `Some`. - `StepTransformAction` duplicated `TransformerAction` (there was a TODO for it); `step_aggr_to_upper_aggr` returns `TransformerAction` directly. - `partial_commutative_transformer` always returned a clone of the plan; the analyzer now pushes the plan itself. - Removes the test-only `original_column_for` (and its inner helpers) and the registry's test-only `remove_stale_entry`, which duplicated `remove_if_dropped_registry`.  Tests: - Removes tests that repeat another test's input and assertions: one merge scan lease test, a registry manager test, a region pruner equality test, and two dyn filter bridge tests. - Folds the scheduled-time fallback test into the `now()` simplification test, which now compares the full plan for both configs. - Removes `transform_simple_projection_filter`, which had been `#[ignore]`d since 2023 and asserted an outdated plan format.  Comments: the reason `MergeSortExec` stays opaque to `EnforceSorting` is stated once on the struct instead of on each method, and change-history notes and a doc naming a removed variant are gone.  ## PR Ch
+- **Issue #10934** (2026-12-04): **refactor(mito2): remove shared SST compaction**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Removes the OSS implementation introduced by #10104, #10256, #10310, #10607, and their follow-ups. The enterprise-side caller removal is handled in a separate PR.  ## What's changed and what's your intention?  Remove the cross-region shared SST compaction mechanism from the OSS repository. The code was gated behind the `enterprise` feature, and default builds already refused shared-level manifests, so this PR changes no OSS runtime path. Keeping it would preserve a second SST level, a separate publication protocol, and shared-file branches in compaction, COPY, GC, and manifest handling.  ### Removed  - **Publication kernel**: `engine/table_compaction.rs` and its output/tests modules, `worker/handle_table_compaction.rs`, `RegionEditKind::Compaction`, `RegionEditOutcome::AlreadyApplied`, `VerifiedSstFileInfo`, and `RegionHook::on_sst_files_verified`. - **Multi-region executor**: `compaction/multi_region/`, its plan/context/output types, error variants and status mappings, and the executor-only `ScanInputBuilder::with_page_index_policy` override. - **Dedicated write budget**: `sst/upload/buffered.rs`, `IndexWriteBuffer::Bounded`, upload-limit plumbing in the Parquet and Puffin writers, `SstWriteLimits`, `WriteMemory`, and `SstWriteMemoryExceeded`. - **Shared level**: `LEVEL_SHARED`, the third level slot, and shared-fil
 
-- **Issue #10841** (2026-12-02): **refactor(promql): read evaluated and raw repartition chains with one loop**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10787.  ## What's changed and what's your intention?  `SeriesRepartitionExec` read evaluated and raw input partitions with two copies of the same chain loop (`read_evaluated_chains`, `read_raw_chains`), and the copies had drifted: when the pool refused a chunk, the evaluated reader checked whether the destination had closed in the meantime and discarded the chain, while the raw reader failed the read.  - One `read_chains` loop, generic over a small `ChainChunk` trait that carries the three real differences: how a chain is routed, what a queued chunk is charged, and which `RoutedChain` variant it is queued as. - A refused charge now fails the read for both contents. The evaluated special case only covered a receiver dropped on another thread between the `is_closed` check and `try_grow`, with the pool already full; no test pinned it. - The duplicated poll logic of `HeldEvaluated` and `HeldRaw` moves into `HeldSeriesCharges::next_as`. - The raw reader's mid-chain end and missing-destination errors use the evaluated reader's wording; the missing-destination check is gone, since the inner loop only exits with a destination.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit
+- **Issue #10932** (2026-12-04): **fix(mito2): keep the staging session when dropping a staging region fails**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Dropping a region that is in a staging session first moves it from `Staging` to `Dropping`. If writing the drop marker fails, the worker moved the region to `Writable`, while `staging_partition_info` stayed set. Two things followed: `RejectAllWrites` stopped applying at once, since the region was writable again; and while a later ordinary edit ran, readers of `MitoRegion::in_staging_session` (`Editing` plus the info) took it for a staged edit, so an import without a staging binding was rejected, table compaction returned Busy, flush and compaction took the staging branches, and a close aborted staging. Which manifest an ordinary edit writes is decided before it enters `Editing`, so the edit itself still went to the normal manifest.  A failed drop now returns the region to the state it started from: `Staging` with its info intact, or `Writable`. A retried drop works from either.  The test fails the drop marker write for a staging region, checks that the region is back in `Staging` with its staging info, then lets the retry drop it. `ParquetFailWriter` becomes `SuffixFailWriter` so both tests use it.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [x] I have written the necessary rustdoc comments. - [x] I have added the nec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1788,1674 +1788,370 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `464ccc3a` (2026-12-02)
-**Commit Message**: fix(postgres): account CSV and JSONL COPY memory (#10493)
+### Incident Patch 1: `eb1b1699` (2026-12-05)
+**Commit Message**: fix(repartition): settle only the regions a merge refusal names (#10931)
 
-* feat(postgres): Prometheus Remote Write protobuf ingest via COPY FROM STDIN
+* feat(admin): accept compaction options in compact_region
 
-COPY FROM STDIN WITH (FORMAT promwrite [, version 2] [, <options>])
-ingests one Prometheus Remote Write request body over the postgres wire
-protocol — a GreptimeDB-specific, binary COPY format (wire format code
-1). The payload is byte-for-byte the body a remote-write client POSTs
-to /v1/prometheus/write, compression included: buffered until CopyDone
-and completed through the exact ingestion core that endpoint runs.
+`ADMIN COMPACT_REGION(region_id)` hardcoded `options: None`, so the only
+strategy reachable per region was Regular, which needs at least two files in a
+window before TWCS picks anything. There was no way to ask one region for a
+strict-window rewrite, while `ADMIN COMPACT_TABLE` has accepted that strategy
+all along.
 
-To share that core, the HTTP handlers' ingestion bodies are extracted
-into axum-free functions (ingest_remote_write_v1/v2 plus the context
-extension stamping), and the HTTP routes become thin wrappers — their
-behavior is unchanged, and the copy layer runs the identical decode,
-validation, conversion, batched/prepared write paths, per-batch
-write-progress accounting and context extensions, under the
-connection's regular postgres context.
+Take the same optional arguments as `compact_table`: `compact_region(id)`,
+`compact_region(id, '<type>')` and `compact_region(id, '<type>', '<options>')`.
+The parse reuses `parse_compact_options` (now crate-visible) so both entry
+points accept identical types, options and error text, and the result travels
+as `RegionCompactRequest`, replacing the `options: None` todo on the way to the
+region request.
 
-The WITH options carry what the HTTP endpoint takes as its
-content-type/-encoding and query parameters; session-provided values
-(database, user) are not repeated:
-- version 1|2 (default 1), matching t
+Needed by the repartition fuzz target: a merge refusal names the regions that
+hold a foreign file, and settling those few regions is much cheaper than
+rewriting every partition of the table.
 
-**File**: `src/common/memory-manager/src/guard.rs` (modified, +2/-9)
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* fix(fuzz): settle only the regions a merge refusal names
+
+A split hands the parent's SSTs to its children
+
+**File**: `.github/workflows/integration.yml` (modified, +21/-12)
 ```diff
-@@ -17,9 +17,7 @@ use std::{fmt, mem};
- use snafu::ensure;
- use tokio::sync::{OwnedSemaphorePermit, TryAcquireError};
- 
--use crate::error::{
--    MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
--};
-+use crate::error::{MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, Result};
- use crate::manager::{MemoryMetrics, MemoryQuota, UnlimitedMemoryQuota};
- use crate::policy::OnExhaustedPolicy;
- 
-@@ -122,12 +120,7 @@ impl<M: MemoryMetrics> MemoryGuard<M> {
-                     }
-                 );
- 
--                let additional_permit = quota
--                    .semaphore
--                    .clone()
--                    .acquire_many_owned(additional_permits)
--                    .await
--                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
-+                let additional_permit = quota.acquire_permits(additional_permits).await?;
- 
-                 permit.merge(additional_permit);
-                 quota.update_in_use_metric();
+@@ -773,18 +773,27 @@ jobs:
+             kafka: true
+             values: "with-remote-wal.yaml"
+         include:
+-          - group:
+-              name: "Repartition"
+-              id: "repartition"
+-              targets: |
+-                fuzz_repartition_table
+-                fuzz_repartition_metric_table
+-            mode:
+-              name: "Local WAL"
+-              id: "local-wal"
+-              minio: true
+-              kafka: false
+-              values: "with-minio-repartition-gc.yaml"
++          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
++          # another region created, and settling those files means a strict-window compaction.
++          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
++          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
++          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
++          # under continuous writes, not the number of regions, so no granularity fits the job.
++          # #10880 removes the guard; no merge is refused afterwards and nothing needs
++          # materialising. Re-enable this group with it.
++          # The chaos job below is unaffected: it never forces a materialisation.
++          # - group:
++          #     name: "Repartition"
++          #     id: "repartition"
++          #     targets: |
++          #       fuzz_repartition_table
++          #       fuzz_repartition_metric_table
++          #   mode:
++          #     name: "Local WAL"
++          #     id: "local-wal"
++          #     minio: true
++          #     kafka: false
++          #     values: "with-minio-repartition-gc.yaml"
+           - group:
+               name: "Logical pruning"
+               id: "logical-pruning"
 ```
 
-**File**: `src/common/memory-manager/src/manager.rs` (modified, +94/-18)
+**File**: `src/common/function/src/admin/flush_compact_region.rs` (modified, +279/-2)
 ```diff
-@@ -12,11 +12,11 @@
+@@ -12,17 +12,21 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use std::sync::Arc;
- use std::sync::atomic::{AtomicU64, Ordering};
-+use std::sync::{Arc, OnceLock};
- 
++use api::v1::region::compact_request;
+ use common_macro::admin_fn;
+ use common_query::error::{
+     InvalidFuncArgsSnafu, MissingTableMutationHandlerSnafu, Result, UnsupportedInputDataTypeSnafu,
+ };
++use common_telemetry::info;
+ use datafusion_expr::{Signature, Volatility};
+ use datatypes::data_type::DataType;
+ use datatypes::prelude::*;
+ use session::context::QueryContextRef;
  use snafu::ensure;
--use tokio::sync::{OwnedSemaphorePermit, Semaphore, TryAcquireError};
-+use tokio::sync::{Notify, OwnedSemaphorePermit, Semaphore};
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
  
- use crate::error::{
-     MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
-@@ -48,6 +48,8 @@ impl<M: MemoryMetrics + Default> Default for MemoryManager<M> {
- #[derive(Clone)]
- pub(crate) struct MemoryQuota<M: MemoryMetrics> {
-     pub(crate) semaphore: Arc<Semaphore>,
-+    // Pools without contended stream admissions need no notification lock on release.
-+    released: Arc<OnceLock<Notify>>,
-     pub(crate) limit_permits: u32,
-     pub(crate) granularity: PermitGranularity,
-     pub(crate) metrics: M,
-@@ -91,6 +93,7 @@ impl<M: MemoryMetrics> MemoryManager<M> {
-         Self {
-             quota: MemoryQuotaState::Limited(MemoryQuota {
-                 semaphore: Arc::new(Semaphore::new(limit_permits as usize)),
-+                released: Arc::default(),
-                 limit_permits,
-                 granularity,
-                 metrics,
-@@ -145,12 +148,7 @@ impl<M: MemoryMetrics> MemoryManager<M> {
-                     }
-                 );
++use crate::admin::flush_compact_table::{DEFAULT_COMPACTION_PARALLELISM, parse_compact_options};
+ use crate::handlers::TableMutationHandlerRef;
+ use crate::helper::cast_u64;
  
--                let permit = quota
--                    .semaphore
--                    .clone()
--                    .acquire_many_owned(permits)
--                    .await
--                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
-+                let permit = quota.acquire_permits(permits).await?;
-                 quota.update_in_use_metric();
-                 Ok(MemoryGuard::limited(quota.clone(), permit))
-             }
-@@ -159,27 +157,80 @@ impl<M: MemoryMetrics> MemoryManager<M> {
+@@ -64,7 +68,26 @@ macro_rules! define_region_function {
  
-     /// Tries to acquire memory. Returns Some(guard) on success, None if insufficient.
-     pub fn try_acquire(&self, bytes: u64) -> Option<MemoryGuard<M>> {
-+        let grant = self.probe(bytes);
-+        if grant.is_none()
-+            && let MemoryQuotaState::Limited(quota) = &self.quota
-+        {
-+            quota.metrics.inc_exhausted("try_acquire");
-+        }
-+        grant
-+    }
+ define_region_function!(FlushRegionFunction, flush_region, flush_region);
+ 
+-define_region_function!(CompactRegionFunction, compact_region, compact_region);
++#[admin_fn(
++    name = CompactRegionFunction,
++    display_name = compact_region,
++    sig_fn = compact_region_signature,
++    ret = uint64
++)]
++pub(crate) async fn compact_region(
++    table_mutation_handler: &TableMutationHandlerRef,
++    query_ctx: &QueryContextRef,
++    params: &[ValueRef<'_>],
++) -> Result<Value> {
++    let (region_id, request) = parse_compact_region_request(params, query_ctx)?;
++    info!("Compact region request: {region_id} {request:?}");
 +
-+    /// Tries to acquire immediately, without recording a rejection on a miss.
-+    /// Use for speculative checks when the caller can still wait for a grant.
-+    pub fn probe(&self, bytes: u64) -> Option<MemoryGuard<M>> {
-         match &self.quota {
-             MemoryQuotaState::Unlimited(quota) => {
-                 Some(MemoryGuard::unlimited(quota.clone(), bytes))
-             }
-             MemoryQuotaState::Limited(quota) => {
-                 let permits = quota.bytes_to_permits(bytes);
- 
--                match quota.semaphore.clone().try_acquire_many_owned(permits) {
--                    Ok(permit) => {
--                        quota.update_in_use_metric();
--                        Some(MemoryGuard::limited(quota.clone(), permit))
--                    }
--                    Err(TryAcquireError::NoPermits) | Err(TryAcquireError::Closed) => {
--                        quota.metrics.inc_exhausted("try_acquire");
--                        None
--                    }
--                }
-+                let permit = quota
-+                    .semaphore
-+                    .clone()
-+                    .try_acquire_many_owned(permits)
-+                    .ok()?;
-+                quota.update_in_use_metric();
-+                Some(MemoryGuard::limited(quota.clone(), permit))
-             }
-         }
-     }
- 
-+    /// Admits a new stream without letting its FIFO waiter claim partial permits.
-+    /// Existing streams can still use available capacity to finish and release memory.
-+    pub async fn acquire_unqueued_with_policy(
-+        &self,
-+        bytes: u64,
-+        policy: OnExhaustedPolicy,
-+    ) -> Result<MemoryGuard<M>> {
-+        let (MemoryQuotaState::Limited(quota), OnExhaustedPolicy::Wait { timeout }) =
-+            (&self.quota, policy)
-+        else {
-+            return self.acquire_with_policy(bytes, policy).await;
-+        };
-+        ensure!(
-+            bytes <= self.limit_bytes(),
-+            MemoryLimitExceededSnafu {
-+                requested_bytes: bytes,
-+                limit_bytes: self.limit_bytes()
-+            }
-+        );
-+        if let Some(guard) = self.probe(bytes) {
-+            return Ok(guard);
-+        }
-+        let notify = quota.released.get_or_init(Notify::new);
-+        tokio::time::timeout(timeout, async {
-+            loop {
-+                // Register before checking: notify_waiters also wakes Notified
-+                // futures created before the notification but not yet polled.
-+                let released = notify.notified();
-+                if let Some(guard) = self.probe(bytes) {
-+                    return guard;
-+                }
-+                released.await;
-+            }
-+        })
-+  
-```
-
-**File**: `src/common/memory-manager/src/tests.rs` (modified, +67/-0)
-```diff
-@@ -73,6 +73,73 @@ async fn test_acquire_blocks_and_unblocks() {
-     waiter.await.unwrap();
- }
- 
-+#[tokio::test]
-+async fn test_unqueued_admission_wakes_on_fifo_cancellation() {
-+    let unit = PERMIT_GRANULARITY_BYTES;
-+    let manager = MemoryManager::new(2 * unit, NoOpMetrics);
-+    let _active = manager.try_acquire(unit).unwrap();
-+    let mut queued = Box::pin(manager.acquire(2 * unit));
-+    tokio::select! { biased;
-+        _ = &mut queued => panic!("cannot fit"),
-+        _ = std::future::ready(()) => (),
-+    }
-+    assert_eq!(manager.available_bytes(), 0);
-+    let admission = manager.acquire_unqueued_with_policy(unit, Default::default());
-+    tokio::pin!(admission);
-+    tokio::select! { biased;
-+        _ = &mut admission => panic!("permit assigned to FIFO waiter"),
-+        _ = std::future::ready(()) => (),
-+    }
-+    drop(queued);
-+    assert!(
-+        tokio::time::timeout(Duration::from_secs(1), admission)
-+            .await
-+            .unwrap()
-+            .is_ok()
-+    );
++    let affected_rows = table_mutation_handler
++        .compact_region(region_id, request, query_ctx.clone())
++        .await?;
++
++    Ok(Value::from(affected_rows as u64))
 +}
-+
-+#[tokio::test]
-+async fn test_unqueued_admission_counts_rejection_not_wait_probes() {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicUsize, Ordering};
-+
-+    #[derive(Clone, Default)]
-+    struct Rejections(Arc<AtomicUsize>);
-+
-+    impl crate::MemoryMetrics for Rejections {
-+        fn set_limit(&self, _: i64) {}
-+        fn set_in_use(&self, _: i64) {}
-+        fn inc_exhausted(&self, _: &str) {
-+            self.0.fetch_add(1, Ordering::Relaxed);
-+        }
-+    }
-+
-+    let unit = PERMIT_GRANULARITY_BYTES;
-+    let rejections = Rejections::default();
-+    let manager = MemoryManager::new(2 * unit, rejections.clone());
-+    let first = manager.try_acquire(unit).unwrap();
-+    let second = manager.try_acquire(unit).unwrap();
-+    let admission = manager.acquire_unqueued_with_policy(2 * unit, Default::default());
-+    tokio::pin!(admission);
-+    for held in [first, second] {
-+        tokio::select! { biased;
-+            _ = &mut admission => panic!("not enough permits yet"),
-+            _ = std::future::ready(()) => (),
-+        }
-+        drop(held);
-+    }
-+    let _grant = admission.await.unwrap();
-+    assert_eq!(rejections.0.load(Ordering::Relaxed), 0);
-+    assert!(
-+        manager
-+            .acquire_unqueued_with_policy(unit, crate::OnExhaustedPolicy::Fail)
-+            .await
-+            .is_err()
-+    );
-+    assert_eq!(rejections.0.load(Ordering::Relaxed), 1);
-+}
-+
- #[test]
- fn test_request_additional_success() {
-     let limit = 10 * PERMIT_GRANULARITY_BYTES; // 10MB limit
-```
-
-**File**: `src/servers/src/grpc/database.rs` (modified, +2/-2)
-```diff
-@@ -73,7 +73,7 @@ impl GreptimeDatabase for DatabaseService {
-             None
-         } else if let Some(limiter) = request.extensions().get::<ServerMemoryLimiter>() {
-             let message_size = request.get_ref().encoded_len() as u64;
--            Some(limiter.acquire(message_size).await?)
-+            Some(limiter.admit_stream(message_size).await?)
-         } else {
-             None
-         };
-@@ -157,7 +157,7 @@ impl GreptimeDatabase for DatabaseService {
-                     None
-                 } else if let Some(limiter_ref) = &limiter {
-                     let message_size = request.encoded_len() as u64;
--                    Some(limiter_ref.acquire(message_size).await?)
-+                    Some(limiter_ref.admit_stream(message_size).await?)
-                 } else {
-                     None
-                 };
-```
-
-**File**: `src/servers/src/grpc/memory_limit.rs` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ where
-                 // case against the aggregate quota so the decoding phase is
-                 // admitted as well. No-op for an unlimited limiter.
-                 let reservation = this.max_decoding_message_size as u64;
--                match this.limiter.acquire(reservation).await {
-+                match this.limiter.admit_stream(reservation).await {
-                     Ok(guard) => {
-                         req.extensions_mut().insert(PreDecodeMemoryReservation {
-                             _guard: Arc::new(guard),
-```
-
-**File**: `src/servers/src/http.rs` (modified, +2/-1)
-```diff
-@@ -113,6 +113,7 @@ pub mod utils;
- mod workload_scheduler;
  
- pub use memory_limit::decoded_body_accounting_middleware;
-+pub(crate) use memory_limit::memory_limit_middleware;
- use result::HttpOutputWriter;
- pub(crate) use timeout::DynamicTimeoutLayer;
- 
-@@ -1093,7 +1094,7 @@ impl HttpServer {
-                     // memory limit layer - must be before body is consumed
-                     .layer(middleware::from_fn_with_state(
-                         self.memory_limiter.clone(),
--                        memory_limit::memory_limit_middleware,
-+                        memory_limit_middleware,
-                     ))
-                     // auth layer
-                     .layer(middleware::from_fn_with_state(
-```
-
-**File**: `src/servers/src/http/memory_limit.rs` (modified, +27/-25)
-```diff
-@@ -67,7 +67,9 @@ pub async fn memory_limit_middleware(
-         .and_then(|v| v.parse::<u64>().ok())
-         .unwrap_or(0);
- 
--    let guard = match limiter.acquire(content_length).await {
-+    // A fresh request must not claim partial FIFO permits that an active
-+    // request (including PostgreSQL COPY) needs to finish.
-+    let guard = match limiter.admit_stream(content_length).await {
-         Ok(guard) => guard,
-         Err(e) => {
-             return (
-@@ -276,42 +278,42 @@ impl AccountedBody {
-     /// byte count (under-reserving memory relative to what is marked charged).
-     fn charge(&mut self, bytes: u64, cx: &mut Context<'_>) -> ChargeOutcome {
-         debug_assert!(bytes > 0);
--        if let Some(fut) = self.pending_acquire.as_mut() {
--            return match fut.as_mut().poll(cx) {
--                Poll::Ready(Ok(guard)) => {
-+        let fut = match &mut self.pending_acquire {
-+            Some(fut) => fut,
-+            None => {
-+                if let Some(guard) = self.limiter.probe(bytes) {
-                     self.accounting.hold(guard);
--                    self.pending_acquire = None;
-                     self.incrementally_charged += bytes;
--                    ChargeOutcome::Charged
-+                    return ChargeOutcome::Charged;
-                 }
--                Poll::Ready(Err(_)) => {
--                    self.pending_acquire = None;
--                    ChargeOutcome::Failed
--                }
--                Poll::Pending => ChargeOutcome::Pending,
--            };
--        }
--        // Fast path: the permit is immediately available.
--        if let Some(guard) = self.limiter.try_acquire(bytes) {
--            self.accounting.hold(guard);
--            self.incrementally_charged += bytes;
--            return ChargeOutcome::Charged;
--        }
--        let limiter = self.limiter.clone();
--        let mut fut = Box::pin(async move { limiter.acquire(bytes).await });
-+                // Without Content-Length, the first data frame is the initial
-+                // admission. Consult the shared ledger: a decoded body can
-+                // already hold permits from its wire representation.
-+                let initial = self.accounting.reserved_bytes() == 0;
-+                let limiter = self.limiter.clone();
-+                self.pending_acquire.insert(Box::pin(async move {
-+                    if initial {
-+                        limiter.admit_stream(bytes).await
-+                    } else {
-+                        limiter.acquire(bytes).await
-+                    }
-+                }))
-+            }
-+        };
-         // Poll immediately so a ready result is not missed (returning
-         // `Pending` without registering progress would park the task forever).
-         match fut.as_mut().poll(cx) {
-             Poll::Ready(Ok(guard)) => {
-                 self.accounting.hold(guard);
-+                self.pending_acquire = None;
-                 self.incrementally_charged += bytes;
-                 ChargeOutcome::Charged
-             }
--            Poll::Ready(Err(_)) => ChargeOutcome::Failed,
--            Poll::Pending => {
--                self.pending_acquire = Some(fut);
--                ChargeOutcome::Pending
-+            Poll::Ready(Err(_)) => {
-+                self.pending_acquire = None;
-+                ChargeOutcome::Failed
-             }
-+            Poll::Pending => ChargeOutcome::Pending,
-         }
-     }
- 
-```
-
-**File**: `src/servers/src/postgres/copy_in/codec.rs` (modified, +34/-9)
-```diff
-@@ -171,14 +171,39 @@ pub(super) type ParsedRow = api::v1::Row;
- /// Incremental parser of one COPY FROM STDIN stream.
- ///
- /// The wire protocol delivers the payload as an arbitrary sequence of
--/// `CopyData` chunks; implementations must keep state across [`feed`]
--/// calls because records (and even single fields) may span chunk
--/// boundaries. [`finish`] is called at `CopyDone`; a final record without
--/// a trailing record separator is accepted.
-+/// `CopyData` chunks; implementations keep state across [`Self::decode`]
-+/// calls because records (and even single fields) may span chunk boundaries.
-+/// The caller reserves memory before decoding and drains each full batch before
-+/// supplying more input, even when one CopyData message contains many batches.
- pub(super) trait RecordParser: Send {
--    /// Feeds a chunk of `CopyData` bytes and returns all complete rows.
--    fn feed(&mut self, data: &[u8]) -> PgWireResult<Vec<ParsedRow>>;
--    /// Parses the buffered tail at `CopyDone`; returns no row when the
--    /// stream ended exactly at a record boundary.
--    fn finish(&mut self) -> PgWireResult<Vec<ParsedRow>>;
-+    /// Returns the input prefix to decode and the bytes to charge for it.
-+    fn plan_input(&self, data: &[u8], budget: usize) -> (usize, usize);
-+
-+    /// Consumes at most one batch, returning (bytes consumed, bytes charged)
-+    /// for the actual prefix, which may be shorter than the preview.
-+    /// An empty input signals EOF for parsers that need it to finalize a record.
-+    fn decode(&mut self, data: &[u8]) -> PgWireResult<(usize, usize)>;
-+    /// Whether a complete batch is ready to flush.
-+    fn is_full(&self) -> bool;
-+    /// Converts the buffered batch into rows. Only valid at a full batch or EOF.
-+    fn flush(&mut self) -> PgWireResult<Vec<ParsedRow>>;
-+
-+    fn finish(&mut self) -> PgWireResult<Vec<ParsedRow>> {
-+        self.decode(&[])?;
-+        self.flush()
-+    }
-+
-+    /// Convenience for parser tests. Production drains one batch at a time.
-+    #[cfg(test)]
-+    fn feed(&mut self, mut data: &[u8]) -> PgWireResult<Vec<ParsedRow>> {
-+        let mut rows = Vec::new();
-+        while !data.is_empty() {
-+            let (consumed, _) = self.decode(data)?;
-+            data = &data[consumed..];
-+            if self.is_full() {
-+                rows.extend(self.flush()?);
-+            }
-+        }
-+        Ok(rows)
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `4db1d9f6` (2026-12-02)
-**Commit Message**: fix(servers): reject out-of-range PG timestamp params and multi-statement parse (#10792)
-
-* fix(servers): reject out-of-range PG timestamp params and multi-statement parse
-
-Scalar TIMESTAMP and TIMESTAMPTZ parameters, and TIMESTAMPTZ arrays, became
-NULL when a value did not fit a nanosecond column; only TIMESTAMP arrays
-reported the overflow. The four conversions now share one helper that rejects
-the value with numeric_value_out_of_range.
-
-An extended-protocol Parse with several statements prepared the first one and
-dropped the rest; it now fails with invalid_prepared_statement_definition.
-
-Cancelled and DeadlineExceeded map to SQLSTATE 57014 (query_canceled) instead
-of 57000.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* refactor(servers): reuse TimeUnit::as_arrow_time_unit for PG timestamp params
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): reject multi-statement Parse before fixture shortcuts with 42601
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): answer PG fixtures per statement in multi-statement queries
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): match PG fixtures against whole commands only
-
-Signed-off-by:
-
-**File**: `src/servers/src/postgres/fixtures.rs` (modified, +22/-7)
-```diff
-@@ -48,15 +48,20 @@ static VAR_VALUES: Lazy<HashMap<&str, &str>> = Lazy::new(|| {
-     ])
- });
- 
--static SHOW_PATTERN: Lazy<Regex> = Lazy::new(|| Regex::new("(?i)^SHOW (.*?);?$").unwrap());
-+// Patterns match a whole command; a prefix match would answer `BEGIN; <stmt>`
-+// or `ROLLBACK TO SAVEPOINT s` and drop or fake the rest.
-+static SHOW_PATTERN: Lazy<Regex> =
-+    Lazy::new(|| Regex::new(r"(?i)^SHOW ([^;]*?)\s*;?\s*$").unwrap());
- static SET_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^SET TRANSACTION (.*?);?$").unwrap());
-+    Lazy::new(|| Regex::new(r"(?i)^SET TRANSACTION [^;]*;?\s*$").unwrap());
- static START_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(START TRANSACTION.*|BEGIN);?").unwrap());
--static COMMIT_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(COMMIT TRANSACTION|COMMIT);?").unwrap());
--static ABORT_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(ABORT TRANSACTION|ROLLBACK);?").unwrap());
-+    Lazy::new(|| Regex::new(r"(?i)^(START TRANSACTION|BEGIN)\b[^;]*;?\s*$").unwrap());
-+static COMMIT_TRANSACTION_PATTERN: Lazy<Regex> = Lazy::new(|| {
-+    Regex::new(r"(?i)^(COMMIT TRANSACTION|COMMIT)(\s+AND\s+(NO\s+)?CHAIN)?\s*;?\s*$").unwrap()
-+});
-+static ABORT_TRANSACTION_PATTERN: Lazy<Regex> = Lazy::new(|| {
-+    Regex::new(r"(?i)^(ABORT TRANSACTION|ROLLBACK)(\s+AND\s+(NO\s+)?CHAIN)?\s*;?\s*$").unwrap()
-+});
- 
- /// Test if given query statement matches the patterns
- pub(crate) fn matches(query: &str) -> bool {
-@@ -181,6 +186,7 @@ mod test {
-         assert_tag("abort transaction;", "ROLLBACK", query_context.clone());
-         assert_tag("commit transaction;", "COMMIT", query_context.clone());
-         assert_tag("COMMIT transaction;", "COMMIT", query_context.clone());
-+        assert_tag("ROLLBACK AND CHAIN", "ROLLBACK", query_context.clone());
- 
-         let resp = get_data("SHOW transaction isolation level", query_context.clone());
-         assert_eq!(1, resp.row_schema().len());
-@@ -191,6 +197,15 @@ mod test {
-         let resp = get_data("show default_transaction_isolation", query_context.clone());
-         assert_eq!(1, resp.row_schema().len());
- 
-+        for query in [
-+            "BEGIN; SELECT 1",
-+            "COMMIT; SELECT 1",
-+            "ROLLBACK TO SAVEPOINT s",
-+            "SET TRANSACTION ISOLATION LEVEL READ COMMITTED; SELECT 1",
-+            "SHOW client_encoding; SELECT 1",
-+        ] {
-+            assert!(process(query, query_context.clone()).is_none(), "{query}");
-+        }
-         assert!(process("SELECT 1", query_context.clone()).is_none());
-         assert!(process("SHOW TABLES ", query_context.clone()).is_none());
-         assert!(process("SET TIME_ZONE=utc ", query_context.clone()).is_none());
-```
-
-**File**: `src/servers/src/postgres/handler.rs` (modified, +65/-33)
-```diff
-@@ -109,45 +109,70 @@ impl SimpleQueryHandler for PostgresServerHandlerInner {
-             return Err(copy_in::copy_in_must_run_alone_error());
-         }
- 
--        let query = if let Ok(statements) = &parsed_query {
--            // Comments, whitespace and empty statements also require EmptyQueryResponse.
--            if statements.is_empty() {
--                return Ok(vec![Response::EmptyQuery]);
-+        let queries = match &parsed_query {
-+            Ok(statements) => {
-+                // Comments, whitespace and empty statements also require EmptyQueryResponse.
-+                if statements.is_empty() {
-+                    return Ok(vec![Response::EmptyQuery]);
-+                }
-+                statements
-+                    .iter()
-+                    .map(|statement| (statement_to_query(statement), Some(statement)))
-+                    .collect::<Vec<_>>()
-             }
--            statements
--                .iter()
--                .map(statement_to_query)
--                .collect::<Vec<_>>()
--                .join(";")
--        } else {
--            query.to_string()
-+            Err(_) => vec![(query.to_string(), None)],
-         };
- 
--        if let Some(resps) = fixtures::process(&query, query_ctx.clone()) {
--            send_warning_opt(client, query_ctx).await?;
--            Ok(resps)
--        } else {
--            let outputs = self.query_handler.do_query(&query, query_ctx.clone()).await;
--
--            let mut results = Vec::with_capacity(outputs.len());
--
--            let statements = parsed_query.ok();
--            for (idx, output) in outputs.into_iter().enumerate() {
--                let copy_format = statements
--                    .as_ref()
--                    .and_then(|stmts| stmts.get(idx))
--                    .and_then(check_copy_to_stdout);
--                let resp = if let Some(format) = &copy_format {
--                    output_to_copy_response(query_ctx.clone(), output, format)?
--                } else {
--                    output_to_query_response(query_ctx.clone(), output, &Format::UnifiedText)?
--                };
--                results.push(resp);
-+        // Fixture statements are answered one by one; the statements between
-+        // them run as one batch, so a fixture never swallows its neighbours.
-+        let mut results = Vec::with_capacity(queries.len());
-+        let mut batch = Vec::new();
-+        for (query, statement) in queries {
-+            if let Some(resps) = fixtures::process(&query, query_ctx.clone()) {
-+                self.run_simple_batch(std::mem::take(&mut batch), &query_ctx, &mut results)
-+                    .await?;
-+                results.extend(resps);
-+            } else {
-+                batch.push((query, statement));
-             }
-+        }
-+        self.run_simple_batch(batch, &query_ctx, &mut results)
-+            .await?;
- 
--            send_warning_opt(client, query_ctx).await?;
--            Ok(results)
-+        send_warning_opt(client, query_ctx).await?;
-+        Ok(results)
-+    }
-+}
-+
-+impl PostgresServerHandlerInner {
-+    async fn run_simple_batch(
-+        &self,
-+        batch: Vec<(String, Option<&SqlParserStatement>)>,
-+        query_ctx: &QueryContextRef,
-+        results: &mut Vec<Response>,
-+    ) -> PgWireResult<()> {
-+        if batch.is_empty() {
-+            return Ok(());
-+        }
-+        let query = batch
-+            .iter()
-+            .map(|(query, _)| query.as_str())
-+            .collect::<Vec<_>>()
-+            .join(";");
-+        let outputs = self.query_handler.do_query(&query, query_ctx.clone()).await;
-+        for (idx, output) in outputs.into_iter().enumerate() {
-+            let copy_format = batch
-+                .get(idx)
-+                .and_then(|(_, statement)| *statement)
-+                .and_then(check_copy_to_stdout);
-+            let resp = if let Some(format) = &copy_format {
-+                output_to_copy_response(query_ctx.clone(), output, format)?
-+            } else {
-+                output_to_query_response(query_ctx.clone(), output, &Format::UnifiedText)?
-+            };
-+            results.push(resp);
-         }
-+        Ok(())
-     }
- }
- 
-@@ -433,6 +458,13 @@ impl QueryParser for DefaultQueryParser {
-             if statements.is_empty() {
-                 return Ok(None);
-             }
-+            if statements.len() > 1 {
-+                return Err(PgWireError::UserError(Box::new(
-+                    PgErrorCode::Ec42601.to_err_info(
-+                        "cannot insert multiple commands into a prepared statement".to_string(),
-+                    ),
-+                )));
-+            }
-             let first_stmt = statements.remove(0);
-             let format = check_copy_to_stdout(&first_stmt);
-             (first_stmt.to_string(), format)
-```
-
-**File**: `src/servers/src/postgres/types.rs` (modified, +121/-275)
-```diff
-@@ -24,7 +24,7 @@ use arrow_pg::encoder::{Encoder, encode_value};
- use arrow_pg::list_encoder::encode_list;
- use arrow_schema::{DataType, TimeUnit};
- use bytes::BufMut;
--use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime};
-+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, Utc};
- use common_recordbatch::error::Result as RecordBatchResult;
- use common_recordbatch::{RecordBatch, map_dictionary_to_values_data_type};
- use common_time::{IntervalDayTime, IntervalMonthDayNano, IntervalYearMonth};
-@@ -548,6 +548,72 @@ fn numeric_out_of_range_error(value: impl std::fmt::Display) -> PgWireError {
+ fn signature() -> Signature {
+     Signature::uniform(
+@@ -77,13 +100,79 @@ fn signature() -> Signature {
      )
  }
  
-+/// Converts a timestamp parameter to the unit of its server column, or to milliseconds when the
-+/// column type is unknown.
-+fn timestamp_parameter(
-+    ts: Option<DateTime<Utc>>,
-+    server_type: Option<&ConcreteDataType>,
-+    client_type: &Type,
-+) -> PgWireResult<ScalarValue> {
-+    match server_type {
-+        Some(ConcreteDataType::Timestamp(unit)) => {
-+            timestamp_scalar(ts, unit.unit().as_arrow_time_unit())
-+        }
-+        Some(server_type) => Err(invalid_parameter_error(
-+            "invalid_parameter_type",
-+            Some(format!("Expected: {}, found: {}", server_type, client_type)),
-+        )),
-+        None => timestamp_scalar(ts, TimeUnit::Millisecond),
-+    }
++fn compact_region_signature() -> Signature {
++    Signature::variadic_any(Volatility::Immutable)
 +}
 +
-+fn timestamp_array_parameter(
-+    values: impl Iterator<Item = Option<DateTime<Utc>>>,
-+    server_type: Option<&ConcreteDataType>,
-+    client_type: &Type,
-+) -> PgWireResult<ScalarValue> {
-+    let unit = match server_type {
-+        Some(ConcreteDataType::List(list_type)) => match list_type.item_type() {
-+            ConcreteDataType::Timestamp(unit) => unit.unit().as_arrow_time_unit(),
-+            item_type => {
-+                return Err(invalid_parameter_error(
-+                    "invalid_parameter_type",
-+                    Some(format!("Expected: {}, found: {}", item_type, client_type)),
-+                ));
-+            }
-+        },
-+        _ => TimeUnit::Millisecond,
++/// Parses `compact_region` UDF parameters. This function accepts following combinations:
++/// - `[<region_id>]`: only region id provided, using default compaction type: regular
++/// - `[<region_id>, <type>]`: specify region id and compaction type. The compaction options will be default.
++/// - `[<region_id>, <type>, <options>]`: provides both type and type-specific options, see
++///   [`parse_compact_options`] for the accepted options.
++fn parse_compact_region_request(
++    params: &[ValueRef<'_>],
++    query_ctx: &QueryContextRef,
++) -> Result<(RegionId, RegionCompactRequest)> {
++    ensure!(
++        !params.is_empty() && params.len() <= 3,
++        InvalidFuncArgsSnafu {
++            err_msg: format!(
++                "The length of the args is not correct, expect 1-3, have: {}",
++                params.len()
++            ),
++        }
++    );
++
++    let Some(region_id) = cast_u64(&params[0])? else {
++        return UnsupportedInputDataTypeSnafu {
++            function: "compact_region",
++            datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
++        }
++        .fail();
 +    };
-+    let values = values
-+        .map(|ts| timestamp_scalar(ts, unit))
-+        .collect::<PgWireResult<Vec<_>>>()?;
-+    Ok(ScalarValue::List(ScalarValue::new_list(
-+        &values,
-+        &ArrowDataType::Timestamp(unit, None),
-+        true,
-+    )))
-+}
 +
-+fn timestamp_scalar(ts: Option<DateTime<Utc>>, unit: TimeUnit) -> PgWireResult<ScalarValue> {
-+    Ok(match unit {
-+        TimeUnit::Second => ScalarValue::TimestampSecond(ts.map(|ts| ts.timestamp()), None),
-+        TimeUnit::Millisecond => {
-+            ScalarValue::TimestampMillisecond(ts.map(|ts| ts.timestamp_millis()), None)
-+        }
-+        TimeUnit::Microsecond => {
-+            ScalarValue::TimestampMicrosecond(ts.map(|ts| ts.timestamp_micros()), None)
-+        }
-+        TimeUnit::Nanosecond => ScalarValue::TimestampNanosecond(
-+            ts.map(|ts| {
-+                ts.timestamp_nanos_opt()
-+                    .ok_or_else(|| numeric_out_of_range_error(ts.naive_utc()))
-+            })
-+            .transpose()?,
++    let timezone = query_ctx.timezone();
++    let (options, parallelism, time_range) = match params {
++        [_] => (
++            compact_request::Options::Regular(Default::default()),
++            DEFAULT_COMPACTION_PARALLELISM,
 +            None,
 +        ),
-+    })
-+}
-+
- fn string_parameter_to_scalar_value(
-     data: Option<String>,
-     data_type: &ConcreteDataType,
-@@ -891,71 +957,11 @@ pub(super) fn parameters_to_scalar_values(
-             }
-             &Type::TIMESTAMP => {
-                 let data = portal.parameter::<NaiveDateTime>(idx, &client_type)?;
--                if let Some(server_type) = &server_type {
--                    match server_type {
--                        ConcreteDataType::Timestamp(unit) => match *unit {
--                            TimestampType::Second(_) => ScalarValue::TimestampSecond(
--                                data.map(|ts| ts.and_utc().timestamp()),
--                                None,
--                            ),
--                            TimestampType::Millisecond(_) => ScalarValue::TimestampMillisecond(
--                                data.map(|ts| ts.and_utc().timestamp_millis()),
--                                None,
--                            ),
--                            TimestampType::Microsecond(_) => ScalarValue::TimestampMicrosecond(
--                                data.map(|ts| ts.and_utc().timestamp_micros()),
--                                None,
--                            ),
--                            TimestampType::Nanosecond(_) => ScalarValue::TimestampNanosecond(
--                                data.and_then(|ts| ts.and_utc().timestamp_nanos_opt()),
--                                None,
--                            ),
--                        },
--                        _ => {
--                            return Err(invalid_parameter_error(
--                                "invalid_parameter_type",
--                                Some(format!("Expected: {}, found: {}", server_type, client_type)),
--                            ));
--                        }
--                    }
--                } else {
--                    ScalarValue::TimestampMillisecond(
-
-```
-
-**File**: `src/servers/src/postgres/types/error.rs` (modified, +2/-2)
-```diff
-@@ -389,9 +389,9 @@ impl From<StatusCode> for PgErrorCode {
-             StatusCode::Success => PgErrorCode::Ec00000,
-             StatusCode::Unsupported => PgErrorCode::Ec0A000,
-             StatusCode::InvalidArguments => PgErrorCode::Ec22023,
--            StatusCode::Cancelled => PgErrorCode::Ec57000,
-+            StatusCode::Cancelled => PgErrorCode::Ec57014,
-             StatusCode::Suspended => PgErrorCode::Ec57P03,
--            StatusCode::DeadlineExceeded => PgErrorCode::Ec57000,
-+            StatusCode::DeadlineExceeded => PgErrorCode::Ec57014,
-             StatusCode::External => PgErrorCode::Ec58000,
- 
-             StatusCode::PartialFailure
-```
-
-**File**: `src/servers/tests/postgres/mod.rs` (modified, +39/-0)
-```diff
-@@ -967,6 +967,20 @@ impl<'a> FromSql<'a> for RegprocOid {
-     }
- }
- 
-+#[tokio::test]
-+async fn test_extended_query_rejects_multiple_statements() -> Result<()> {
-+    let server_port = start_test_server(TlsOption::default()).await?;
-+    let client = create_connection_with_given_db(server_port, DEFAULT_SCHEMA_NAME)
-+        .await
-+        .unwrap();
-+    for sql in ["SELECT 1; SELECT 2", "BEGIN; SELECT 1", "COMMIT; SELECT 1"] {
-+        let error = client.prepare(sql).await.unwrap_err();
-+        assert_eq!(error.code().map(|code| code.code()), Some("42601"), "{sql}");
-+    }
-+
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn test_extended_query_regproc_response() -> Result<()> {
-     let server_port = start_test_server(TlsOption::default()).await?;
-@@ -1072,6 +1086,31 @@ async fn test_simple_query_empty_statements() -> Result<()> {
-     Ok(())
- }
- 
-+#[tokio::test]
-+async fn test_simple_query_runs_statements_around_transaction_fixtures() -> Result<()> {
-+    let server_port = start_test_server(Default::default()).await?;
-+    let client = create_plain_connection(server_port, false).await.unwrap();
-+
-+    for (query, expected) in [
-+        ("BEGIN; SELECT 1; COMMIT", vec!["1"]),
-+        ("SELECT 1; BEGIN; SELECT 2; ROLLBACK", vec!["1", "2"]),
-+    ] {
-+        let messages = client.simple_query(query).await.unwrap();
-+        assert_eq!(unwrap_results(&messages), expected, "{query}");
-+    }
-+
-+    // adbc-driver-postgresql 1.10 commits and rolls back with these.
-+    for (query, completions) in [("COMMIT; BEGIN TRANSACTION", 2), ("ROLLBACK AND CHAIN", 1)] {
-+        let messages = client.simple_query(query).await.unwrap();
-+        let count = messages
-+            .iter()
-+            .filter(|message| matches!(message, SimpleQueryMessage::CommandComplete(_)))
-+            .count();
-+        assert_eq!(count, completions, "{query}");
-+    }
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn test_extended_query_empty_statements() -> Result<()> {
-     let server_port = start_test_server(Default::default()).await?;
-```
-
----
-
-### Incident Patch 3: `dcf4d246` (2026-12-02)
-**Commit Message**: test(promql): trim kernel golden fixtures and share their parser (#10788)
-
-* test(promql): trim three oversized golden fixtures
-
-native_cases.txt, info/prometheus_cases.txt and vector_match/histogram_cases.txt
-repeated the same structural shapes on random data. Each now keeps the cases
-that cover every input class seen in the original (plus every fixed case
-appended after the seeded batch, and every info error case), topped up with a
-small seeded random sample. The cases are deleted from the generated files,
-not regenerated, and the pinned counts follow the new files.
-
-A set of 24 hand mutations across the covered kernels was run against the
-original and trimmed fixtures; every mutation the original killed is still
-killed.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* test(promql): parse every golden fixture with one block parser
-
-Six tests each carried a parser for the same `case`/`grid`/`<kind> <labels> ;
-<points>`/`error`/`end` format. golden.rs now splits a fixture into raw blocks
-and lines, and each test interprets its own kinds and header. The two
-almost.Equal copies are reduced to the one in grid_series::reference.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* te
-
-**File**: `src/promql/src/golden.rs` (modified, +139/-96)
-```diff
-@@ -17,11 +17,13 @@
- use std::sync::Arc;
- 
- use datatypes::arrow::array::Float64Array;
-+use datatypes::series::SeriesLabels;
- use datatypes::series::samples::{
-     FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
- use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
--use datatypes::series::{Label, SeriesLabels};
-+
-+use crate::grid_series::reference::{Labels, close, metric_of};
- 
- type Points = Vec<(usize, f64)>;
- 
-@@ -34,95 +36,154 @@ pub(crate) struct Case {
-     pub(crate) result: Vec<(SeriesLabels, Points)>,
- }
- 
--/// Parses a fixture of `case`/`expr`/`grid`/`series`/`scalar`/`result`/`end` blocks.
--pub(crate) fn cases(text: &str) -> Vec<Case> {
--    let mut cases = Vec::new();
-+/// One `case` block of a fixture as written: the text after `case`, the `expr` and `grid` lines,
-+/// the `<kind> <labels> ; <points>` lines in order, and the `error` line.
-+pub(crate) struct Block<'a> {
-+    pub(crate) header: &'a str,
-+    pub(crate) expr: Option<&'a str>,
-+    pub(crate) grid: GridSpec,
-+    pub(crate) lines: Vec<Line<'a>>,
-+    pub(crate) error: Option<&'a str>,
-+}
-+
-+pub(crate) struct Line<'a> {
-+    pub(crate) kind: &'a str,
-+    /// Label pairs joined by the fixture's separator; `-` or empty for none.
-+    pub(crate) label_text: &'a str,
-+    /// `index:value` pairs in ascending order: a grid index (or a millisecond timestamp) and hex
-+    /// bits, or `H` and a native histogram.
-+    pub(crate) points: Vec<(i64, &'a str)>,
-+}
-+
-+impl Line<'_> {
-+    /// Fixtures join label pairs by `,`, or by `|` where a label value may hold a comma.
-+    pub(crate) fn labels(&self, separator: char) -> Labels {
-+        parse_labels(self.label_text, separator)
-+    }
-+
-+    /// The points keyed by grid index.
-+    pub(crate) fn float_points(&self) -> crate::grid_series::reference::Points {
-+        self.points
-+            .iter()
-+            .map(|&(index, bits)| (grid_index(index), u64::from_str_radix(bits, 16).unwrap()))
-+            .collect()
-+    }
-+}
-+
-+pub(crate) fn grid_index(index: i64) -> usize {
-+    usize::try_from(index).expect("a grid index is not negative")
-+}
-+
-+/// Splits a fixture into its `case` ... `end` blocks, skipping `#` comment lines.
-+pub(crate) fn blocks(text: &str) -> Vec<Block<'_>> {
-+    let mut blocks = Vec::new();
-     let mut lines = text.lines().filter(|line| !line.starts_with('#'));
-     while let Some(line) = lines.next() {
-         let header = line.strip_prefix("case ").expect("case line");
--        let expr = lines
--            .next()
--            .unwrap()
--            .strip_prefix("expr ")
--            .unwrap()
--            .to_string();
--        let grid: Vec<i64> = lines.next().unwrap()["grid ".len()..]
--            .split(' ')
--            .map(|v| v.parse().unwrap())
--            .collect();
--        let schema = Arc::new(SeriesSchema {
--            fields: vec![FieldSpec {
--                name: "value".into(),
--            }]
--            .into(),
--            eval_grid: Some(Arc::new(
--                EvalGrid::try_new(GridSpec::try_new(grid[0], grid[1], grid[2] as u64).unwrap())
--                    .unwrap(),
--            )),
--        });
--        let mut case = Case {
--            header: header.split(' ').map(String::from).collect(),
--            expr,
--            series: Vec::new(),
--            scalar: None,
--            result: Vec::new(),
--            schema,
--        };
-+        let (mut expr, mut grid, mut error) = (None, None, None);
-+        let mut block_lines = Vec::new();
-         for line in lines.by_ref() {
-             if line == "end" {
-                 break;
-             }
--            let (head, points) = line.split_once(';').unwrap();
--            let (kind, labels) = head
--                .trim_end()
--                .split_once(' ')
--                .unwrap_or((head.trim_end(), "-"));
--            let (metric, points) = (parse_metric(labels), parse_points(points));
--            match kind {
--                "series" => {
--                    if let Some(series) = grid_series(&case.schema, metric, &points) {
--                        case.series.push(series);
--                    }
--                }
--                "scalar" => case.scalar = grid_series(&case.schema, metric, &points),
--                "result" => case.result.push((metric, points)),
--                _ => panic!("unknown line {line}"),
-+            if let Some(text) = line.strip_prefix("expr ") {
-+                expr = Some(text);
-+            } else if let Some(text) = line.strip_prefix("grid ") {
-+                let spec: Vec<i64> = text.split(' ').map(|v| v.parse().unwrap()).collect();
-+                grid = Some(GridSpec::try_new(spec[0], spec[1], spec[2] as u64).unwrap());
-+            } else if let Some(text) = line.strip_prefix("error ") {
-+                error = Some(text);
-+            } else {
-+                let (head, points) = line.split_once(';').unwrap();
-+                let head = head.trim_end();
-+                le
-```
-
-**File**: `src/promql/src/grid_series/reference.rs` (modified, +34/-48)
-```diff
-@@ -25,7 +25,7 @@ use datatypes::series::histogram::{
- use datatypes::series::samples::{
-     FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
--use datatypes::series::time::{EvalGrid, GridRange, GridSpan, GridSpec, TimeAxis};
-+use datatypes::series::time::{EvalGrid, GridRange, GridSpan, TimeAxis};
- use datatypes::series::{Label, SeriesLabels};
- use rand::Rng;
- 
-@@ -331,69 +331,55 @@ fn parse_cases(
-     label_separator: char,
-     spec_of: fn(&str) -> Vec<String>,
- ) -> Vec<GoldenCase> {
--    let labels = |text: &str| -> Labels {
--        text.split(label_separator)
--            .filter(|pair| *pair != "-")
--            .map(|pair| {
--                let (name, value) = pair.split_once('=').unwrap();
--                (name.to_string(), value.to_string())
--            })
--            .collect()
--    };
--    let points = |text: &str| -> (Points, BTreeMap<usize, String>) {
--        let mut floats = Points::new();
--        let mut histograms = BTreeMap::new();
--        for point in text.split_whitespace() {
--            let (index, value) = point.split_once(':').unwrap();
--            let index = index.parse().unwrap();
--            if let Some(histogram) = value.strip_prefix('H') {
--                histograms.insert(index, histogram.to_string());
--            } else {
--                floats.insert(index, u64::from_str_radix(value, 16).unwrap());
--            }
--        }
--        (floats, histograms)
--    };
-     let mut cases = Vec::new();
--    for case in text.split("end\n").filter(|case| case.contains("case ")) {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec = lines[0].strip_prefix("case ").unwrap();
--        let grid: Vec<i64> = lines[1]
--            .split_whitespace()
--            .skip(1)
--            .map(|value| value.parse().unwrap())
--            .collect();
--        let grid = GridSpec::try_new(grid[0], grid[1], grid[2] as u64).unwrap();
-+    for block in crate::golden::blocks(text) {
-         let mut inputs = Vec::new();
-         let mut histograms = Vec::new();
-+        let mut results = BTreeMap::new();
-         let mut result_histograms = BTreeMap::new();
--        let mut outcome = Ok(BTreeMap::new());
--        for line in &lines[2..] {
--            if let Some(message) = line.strip_prefix("error ") {
--                outcome = Err(message.to_string());
--                continue;
-+        for line in &block.lines {
-+            let mut floats = Points::new();
-+            let mut histogram_points = BTreeMap::new();
-+            for &(index, value) in &line.points {
-+                let index = crate::golden::grid_index(index);
-+                match value.strip_prefix('H') {
-+                    Some(histogram) => {
-+                        histogram_points.insert(index, histogram.to_string());
-+                    }
-+                    None => {
-+                        floats.insert(index, u64::from_str_radix(value, 16).unwrap());
-+                    }
-+                }
-             }
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (series_labels, series_points) = rest.split_once(" ;").unwrap();
--            let (floats, histogram_points) = points(series_points);
--            let entry = (labels(series_labels), floats);
--            match kind {
-+            let labels = line.labels(label_separator);
-+            match line.kind {
-                 "series" => {
--                    inputs.push(entry);
-+                    inputs.push((labels, floats));
-                     histograms.push(histogram_points);
-                 }
-                 "result" => {
-                     if !histogram_points.is_empty() {
--                        result_histograms.insert(entry.0.clone(), histogram_points);
-+                        result_histograms.insert(labels.clone(), histogram_points);
-                     }
--                    outcome.as_mut().unwrap().insert(entry.0, entry.1);
-+                    results.insert(labels, floats);
-                 }
-                 other => panic!("unexpected line {other}"),
-             }
-         }
-+        let outcome = match block.error {
-+            Some(message) => {
-+                assert!(
-+                    results.is_empty(),
-+                    "{}: an error case has results",
-+                    block.header
-+                );
-+                Err(message.to_string())
++        [_, ValueRef::String(compact_ty_str)] => {
++            parse_compact_options(compact_ty_str, None, &timezone)?
++        }
++        [
++            _,
++            ValueRef::String(compact_ty_str),
++            ValueRef::String(options_str),
++        ] => parse_compact_options(compact_ty_str, Some(options_str), &timezone)?,
++        _ => {
++            return UnsupportedInputDataTypeSnafu {
++                function: "compact_region",
++                datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
 +            }
-+            None => Ok(results),
-+        };
-         cases.push(GoldenCase {
--            spec: spec_of(spec),
--            grid: Arc::new(EvalGrid::try_new(grid).unwrap()),
-+            spec: spec_of(block.header),
-+            grid: Arc::new(EvalGrid::try_new(block.grid).unwrap()),
-             inputs,
-             histograms,
-             outcome,
++            .fail();
++        }
++    };
++
++    Ok((
++        RegionId::from_u64(region_id),
++        RegionCompactRequest {
++            options,
++            parallelism: Some(parallelism),
++            time_range,
++        },
++    ))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::sync::Arc;
+ 
+     use arrow::array::UInt64Array;
+     use arrow::datatypes::{DataType, Field};
+     use datafusion_expr::ColumnarValue;
++    use session::context::QueryContext;
+ 
+     use super::*;
+     use crate::function::FunctionContext;
+@@ -168,5 +257,193 @@ mod tests {
+ 
+     define_region_function_test!(flush_region, FlushRegionFunction);
+ 
+-    define_region_function_test!(compact_region, CompactRegionFunction);
++    fn region_id() -> u64 {
++        RegionId::new(1024, 1).as_u64()
++    }
++
++    fn parse(params: &[ValueRef<'_>]) -> (RegionId, RegionCompactRequest) {
++        parse_compact_region_request(params, &QueryContext::arc()).unwrap()
++    }
++
++    #[test]
++    fn test_compact_region_misc() {
++        let factory: ScalarFunctionFactory = CompactRegionFunction::factory().into();
++        let f = factory.provide(FunctionContext::mock());
++        assert_eq!("compac
 ```
 
-**File**: `src/promql/src/grid_series/tests.rs` (modified, +9/-98)
+**File**: `src/common/function/src/admin/flush_compact_table.rs` (modified, +2/-2)
 ```diff
-@@ -414,19 +414,6 @@ fn a_prefix_flush_hands_out_the_whole_buffer_and_ends_nothing() {
-     assert_eq!(run_ranges(&next), vec![(0, 1)]);
- }
+@@ -39,7 +39,7 @@ const COMPACT_TYPE_STRICT_WINDOW: &str = "strict_window";
+ /// Compact type: strict window (short name).
+ const COMPACT_TYPE_STRICT_WINDOW_SHORT: &str = "swcs";
  
--#[test]
--fn an_all_missing_push_holds_no_row() {
--    let mut builder = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    builder.push(2, &[Some(1.0)]).unwrap();
--    builder.push(3, &[None]).unwrap();
--    builder.push(4, &[Some(2.0)]).unwrap();
--    builder.push(7, &[None]).unwrap();
--
--    let series = builder.finish(metric(0)).unwrap().expect("two rows");
--    assert_eq!(run_ranges(&series), vec![(2, 1), (4, 1)]);
--    assert!(!builder.has_pending());
--}
--
- #[test]
- fn rows_stay_aligned_across_fields() {
-     let mut builder = GridSeriesBuilder::try_new(grid_schema(2, 4)).unwrap();
-@@ -490,26 +477,6 @@ fn a_multi_run_series_keeps_one_row_per_value() {
-     );
- }
+-const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
++pub(crate) const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
  
--#[test]
--fn skipped_and_all_missing_positions_are_the_same_series() {
--    let mut skipped = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    let mut pushed = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    for index in 0..10 {
--        let value = [0, 1, 5].contains(&index).then_some(index as f64);
--        if value.is_some() {
--            skipped.push(index, &[value]).unwrap();
--        }
--        pushed.push(index, &[value]).unwrap();
--    }
--    let skipped = skipped.finish(metric(0)).unwrap().expect("three rows");
--    let pushed = pushed.finish(metric(0)).unwrap().expect("three rows");
--    assert_eq!(run_ranges(&skipped), run_ranges(&pushed));
--    assert_eq!(
--        stitch(std::slice::from_ref(&skipped)),
--        stitch(std::slice::from_ref(&pushed))
--    );
--}
--
- #[test]
- fn one_builder_serves_several_series() {
-     let mut builder = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
-@@ -824,19 +791,13 @@ mod acceptance {
-     use datatypes::series::samples::{
-         DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-     };
--    use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
-+    use datatypes::series::time::{GridSpan, TimeAxis};
+ #[admin_fn(
+     name = FlushTableFunction,
+@@ -191,7 +191,7 @@ fn parse_compact_request(
  
-     use super::super::reference::{
--        Labels, OwnedHistogram, Points, expand, field_schema, metric_of, run_ranges, sparse_series,
--        stitch,
-+        Labels, OwnedHistogram, Points, expand, metric_of, run_ranges, sparse_series, stitch,
-     };
-     use super::super::{GridSample, GridSeriesBuilder};
--    use super::metric;
--
--    fn schema(fields: usize, len: u64) -> Arc<SeriesSchema> {
--        let grid = GridSpec::try_new(0, 10, len).unwrap();
--        field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
--    }
-+    use super::{grid_schema, metric};
- 
-     fn build(
-         schema: &Arc<SeriesSchema>,
-@@ -853,7 +814,7 @@ mod acceptance {
-     #[test]
-     fn a_contiguous_result_is_a_grid_range_and_not_a_span_list() {
-         const POINTS: u64 = 9;
--        let schema = schema(1, POINTS);
-+        let schema = grid_schema(1, POINTS);
-         let series = build(&schema, POINTS as usize, |index| {
-             vec![Some(index as f64 + 1.0)]
-         })
-@@ -884,7 +845,7 @@ mod acceptance {
-     #[test]
-     fn alternating_values_and_holes_make_one_series_of_one_run_per_value() {
-         const POINTS: usize = 16;
--        let schema = schema(2, POINTS as u64);
-+        let schema = grid_schema(2, POINTS as u64);
-         let series = build(&schema, POINTS, |index| {
-             let value = (index % 2 == 0).then_some(index as f64);
-             vec![value, value]
-@@ -925,7 +886,7 @@ mod acceptance {
-     #[test]
-     fn one_series_with_holes_and_several_prefix_flushes_expand_alike() {
-         const POINTS: usize = 12;
--        let schema = schema(1, POINTS as u64);
-+        let schema = grid_schema(1, POINTS as u64);
-         let mut holed = GridSeriesBuilder::try_new(schema.clone()).unwrap();
-         let valued = |index: usize| matches!(index, 0 | 1 | 4 | 9);
-         for index in 0..POINTS {
-@@ -969,7 +930,7 @@ mod acceptance {
-     #[test]
-     fn complementary_field_holes_keep_every_field_row_aligned() {
-         const POINTS: usize = 8;
--        let schema = schema(2, POINTS as u64);
-+        let schema = grid_schema(2, POINTS as u64);
-         let series = build(&schema, POINTS, |index| match index {
-             0 => vec![Some(10.0), None],
-             2 => vec![None, Some(2.5)],
-@@ -1012,60 +973,10 @@ mod acceptance {
-         );
-     }
- 
--    #[test]
--    fn an_ordinary_nan_is_a_present_value_and_not_a_hole() {
--        const POINTS: usize = 6;
--        let schema = schema(1, POINTS as u64);
--        let nan = f64::NAN;
--        let series = build(&schema, POINTS, |index| match index {
--            0 => vec![None],
--            1 => vec![Some(nan)],
--            2 => vec![None],
--            3 => vec![Some(3.0)],
--            4 => vec![None],
--            _ => vec![Some(nan)],
--        })
--        .expect("three positions hold a value");
--        assert_eq!(
--            run_ranges(&series),
--            vec![(1, 1), (3, 1), (5, 1)
+ /// Parses compaction strategy type. For `strict_window` or `swcs` strict window compaction is chosen,
+ /// otherwise choose regular (TWCS) compaction.
+-fn parse_compact_options(
++pub(crate) fn parse_compact_options(
+     type_str: &str,
+     option: Option<&str>,
+     timezone: &Timezone,
 ```
 
-**File**: `src/promql/src/histogram_eval/tests.rs` (modified, +11/-11)
+**File**: `src/common/function/src/handlers.rs` (modified, +2/-0)
 ```diff
-@@ -49,7 +49,7 @@ fn bits_argument(case: &GoldenCase, index: usize) -> f64 {
-     f64::from_bits(u64::from_str_radix(&case.spec[index], 16).unwrap())
- }
+@@ -26,6 +26,7 @@ use common_meta::rpc::procedure::{
+ use common_query::Output;
+ use common_query::error::Result;
+ use session::context::QueryContextRef;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest, InsertRequest,
+@@ -69,6 +70,7 @@ pub trait TableMutationHandler: Send + Sync {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows>;
  
--/// Compares a kernel outcome with a fixture outcome; returns whether it was an error.
-+/// Compares a kernel outcome with a fixture outcome; returns whether the fixture expected an error.
- fn assert_outcome(
-     case: &GoldenCase,
-     actual: Result<Vec<Series>, DataFusionError>,
-@@ -212,7 +212,7 @@ fn classic_histograms_accept_per_point_parameters() {
- fn classic_histograms_match_prometheus() {
-     let cases = golden_cases(include_str!("classic_cases.txt"));
-     assert_eq!(cases.len(), 300);
--    let mut failed = 0;
-+    let mut errors = 0;
-     for case in &cases {
-         let schema = schema(case);
-         // The fixture lists buckets by bound; the kernel must not rely on input order.
-@@ -231,9 +231,9 @@ fn classic_histograms_match_prometheus() {
-             other => panic!("unknown case {other}"),
-         };
-         let actual = evaluate_histograms(function, &schema, &input);
--        failed += usize::from(assert_outcome(case, actual, &case.outcome));
-+        errors += usize::from(assert_outcome(case, actual, &case.outcome));
-     }
--    assert!(failed > 20, "{failed} failed");
-+    assert_eq!(errors, 32);
- }
- 
- /// `histogram_quantiles` over classic histograms, evaluated by the Prometheus v3.15.0 engine with
-@@ -242,7 +242,7 @@ fn classic_histograms_match_prometheus() {
- fn histogram_quantiles_match_prometheus() {
-     let cases = golden_cases(include_str!("quantiles_cases.txt"));
-     assert_eq!(cases.len(), 30);
--    let mut failed = 0;
-+    let mut errors = 0;
-     for case in &cases {
-         let schema = schema(case);
-         let input: Vec<_> = case
-@@ -255,15 +255,15 @@ fn histogram_quantiles_match_prometheus() {
-             .map(|bits| f64::from_bits(u64::from_str_radix(bits, 16).unwrap()))
-             .collect();
-         let actual = histogram_quantiles(&case.spec[1], &quantiles, &schema, &input);
--        failed += usize::from(assert_outcome(case, actual, &case.outcome));
-+        errors += usize::from(assert_outcome(case, actual, &case.outcome));
-     }
--    assert_eq!(failed, 13, "{failed} failed");
-+    assert_eq!(errors, 13);
- }
- 
- #[test]
- fn native_histograms_match_prometheus() {
-     let cases = golden_cases(include_str!("native_cases.txt"));
--    assert_eq!(cases.len(), 661);
-+    assert_eq!(cases.len(), 315);
-     let mut tally = FoldTally::default();
-     for case in &cases {
-         let schema = schema(case);
-@@ -315,9 +315,9 @@ fn native_histograms_match_prometheus() {
-         };
-         assert_outcome(case, actual, &case.outcome);
-     }
--    assert_eq!(tally.refused, 138, "mixed groups refused");
--    assert_eq!(tally.compared, 275, "histogram answers compared");
--    assert_eq!(tally.negative_zero_sums, 3, "single-sample zero sums");
-+    assert_eq!(tally.refused, 35, "mixed groups refused");
-+    assert_eq!(tally.compared, 76, "histogram answers compared");
-+    assert_eq!(tally.negative_zero_sums, 1, "single-sample zero sums");
- }
- 
- fn canonical(value: f64) -> u64 {
 ```
 
-**File**: `src/promql/src/info/tests.rs` (modified, +16/-53)
+**File**: `src/common/function/src/state.rs` (modified, +2/-0)
 ```diff
-@@ -18,6 +18,7 @@ use std::sync::Arc;
- use datatypes::series::samples::{FieldSpec, SampleRef, Series, SeriesSchema};
- use datatypes::series::time::{EvalGrid, GridSpec};
- 
-+use crate::golden::blocks;
- use crate::grid_series::reference::{
-     Labels, OwnedHistogram, Points, labels_of, metric_of, points_of, sparse_series,
- };
-@@ -26,28 +27,6 @@ use crate::histogram_eval::float_histogram::FloatHistogram;
- use crate::info::{InfoSelector, info};
- use crate::select::MatchOp;
- 
--fn parse_labels(text: &str) -> Labels {
--    text.split(',')
--        .filter(|pair| *pair != "-")
--        .map(|pair| {
--            let (name, value) = pair.split_once('=').unwrap();
--            (name.to_string(), value.to_string())
--        })
--        .collect()
--}
--
--fn parse_points(text: &str) -> Points {
--    text.split_whitespace()
--        .map(|point| {
--            let (index, bits) = point.split_once(':').unwrap();
--            (
--                index.parse().unwrap(),
--                u64::from_str_radix(bits, 16).unwrap(),
--            )
--        })
--        .collect()
--}
--
- fn list(text: &str) -> Vec<&str> {
-     text.split(';').filter(|item| *item != "-").collect()
- }
-@@ -69,40 +48,26 @@ fn name_matcher(text: &str) -> (MatchOp, Arc<str>) {
- /// `info` evaluated by the Prometheus v3.15.0 engine; see the header of `prometheus_cases.txt`.
- #[test]
- fn info_matches_prometheus() {
--    let (mut matched, mut failed) = (0, 0);
--    for case in include_str!("prometheus_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec: Vec<&str> = lines[0].split_whitespace().skip(1).collect();
-+    let (mut answers, mut errors) = (0, 0);
-+    for case in blocks(include_str!("prometheus_cases.txt")) {
-+        let spec: Vec<&str> = case.header.split_whitespace().collect();
-         let selector = InfoSelector {
-             data_labels: list(spec[0]).into_iter().map(Arc::from).collect(),
-             keep_unmatched: spec[1] == "true",
-             name_matchers: list(spec[2]).into_iter().map(name_matcher).collect(),
-         };
--        let points: u64 = lines[2].split_whitespace().nth(3).unwrap().parse().unwrap();
-         let schema = Arc::new(SeriesSchema {
-             fields: vec![FieldSpec {
-                 name: Arc::from("value"),
-             }]
-             .into(),
--            eval_grid: Some(Arc::new(
--                EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
--            )),
-+            eval_grid: Some(Arc::new(EvalGrid::try_new(case.grid).unwrap())),
+@@ -64,6 +64,7 @@ impl FunctionState {
+         use common_query::Output;
+         use common_query::error::Result;
+         use session::context::QueryContextRef;
++        use store_api::region_request::RegionCompactRequest;
+         use store_api::storage::RegionId;
+         use table::requests::{
+             BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest,
+@@ -204,6 +205,7 @@ impl FunctionState {
+             async fn compact_region(
+                 &self,
+                 _region_id: RegionId,
++                _request: RegionCompactRequest,
+                 _ctx: QueryContextRef,
+             ) -> Result<AffectedRows> {
+                 Ok(ROWS)
+```
+
+**File**: `src/operator/src/request.rs` (modified, +9/-3)
+```diff
+@@ -36,6 +36,7 @@ use partition::manager::PartitionRuleManagerRef;
+ use session::context::QueryContextRef;
+ use snafu::prelude::*;
+ use store_api::metric_engine_consts;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::metadata::{TableId, TableInfoRef};
+ use table::requests::{BuildIndexTableRequest, CompactTableRequest, FlushTableRequest};
+@@ -226,13 +227,18 @@ impl Requester {
+     pub async fn handle_region_compaction(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows> {
++        let time_range = request
++            .time_range
++            .map(to_pb_compaction_time_range)
++            .transpose()?;
+         let request = RegionRequestBody::Compact(CompactRequest {
+             region_id: region_id.into(),
+-            parallelism: 1,
+-            options: None, // todo(hl): maybe also support parameters in region compaction.
+-            time_range: None,
++            parallelism: request.parallelism.unwrap_or(1),
++            options: Some(request.options),
++            time_range,
          });
-         let (mut base, mut infos) = (Vec::new(), Vec::new());
-         let mut expected: BTreeMap<Labels, Points> = BTreeMap::new();
--        let mut error = None;
--        for line in &lines[3..] {
--            if let Some(message) = line.strip_prefix("error ") {
--                error = Some(message.to_string());
--                continue;
--            }
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = rest.split_once(" ;").unwrap();
--            let (labels, values) = (parse_labels(labels), parse_points(values));
--            match kind {
-+        for line in &case.lines {
-+            let (labels, values) = (line.labels(','), line.float_points());
-+            match line.kind {
-                 "base" => base.extend(sparse_series(&schema, &labels, &values)),
-                 "info" => infos.extend(sparse_series(&schema, &labels, &values)),
-                 "result" => {
-@@ -111,7 +76,8 @@ fn info_matches_prometheus() {
-                 other => panic!("unexpected line {other}"),
-             }
-         }
--        match (info(&schema, &base, &infos, &selector), error) {
-+        let context = format!("{} ({})", case.expr.unwrap(), case.header);
-+        match (info(&schema, &base, &infos, &selector), case.error) {
-             (Ok(actual), None) => {
-                 let mut folded: BTreeMap<Labels, Points> = BTreeMap::new();
-                 for series in &actual {
-@@ -120,8 +86,8 @@ fn info_matches_prometheus() {
-                         .or_default()
-                         .extend(points_of(series));
-                 }
--                assert_eq!(folded, expected, "{case}");
--                matched += 1;
-+                assert_eq!(folded, expected, "{context}");
-+                answers += 1;
-             }
-             (Err(actual), Some(expected)) => {
-                 let class = |message: &str| {
-@@ -133,16 +99,13 @@ fn info_matches_prometheus() {
-                     .into_iter()
-                     .find(|class| message.contains(class))
-                 };
--                assert_eq!(class(&actual.to_string()), class(&expected), "{case}");
--                failed += 1;
-+                assert_eq!(class(&actual.to_string()), class(expected), "{context}");
-+                errors += 1;
-             }
--            (ac
+ 
+         info!("Handle region manual compaction request: {region_id}");
 ```
 
-**File**: `src/promql/src/instant_eval/tests.rs` (modified, +18/-38)
+**File**: `src/operator/src/table.rs` (modified, +3/-1)
 ```diff
-@@ -32,6 +32,7 @@ use super::{
-     AXIS_ROWS_READ, InstantCandidateSpan, info_sample_times, instant_candidate_span,
-     select_instants, timestamp_of_evaluated, timestamp_of_selection,
- };
-+use crate::golden::blocks;
- use crate::grid_series::GridSeriesBuilder;
- use crate::grid_series::reference::{Labels, labels_of, metric_of};
- 
-@@ -348,48 +349,26 @@ fn values_by_position(series: &Series) -> Vec<(usize, Vec<Option<u64>>)> {
- fn timestamp_matches_prometheus() {
-     const LOOKBACK_MS: i64 = 25_000;
-     let mut checked = 0;
--    for case in include_str!("timestamp_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec: Vec<&str> = lines[0].split_whitespace().skip(1).collect();
-+    for case in blocks(include_str!("timestamp_cases.txt")) {
-+        assert!(case.error.is_none(), "{}: expects no errors", case.header);
-+        let spec: Vec<&str> = case.header.split_whitespace().collect();
-         let offset: i64 = spec[1].parse().unwrap();
--        let grid: Vec<i64> = lines[2]
--            .split_whitespace()
--            .skip(1)
--            .map(|value| value.parse().unwrap())
--            .collect();
--        let (start, step, points) = (grid[0], grid[1], grid[2] as u64);
-+        let (start, step, points) = (case.grid.start_ms, case.grid.step_ms, case.grid.len);
-         let schema = grid_schema(1, start, step, points);
-         let end = start + (points as i64 - 1) * step;
-         let mut actual = BTreeMap::new();
-         let mut expected = BTreeMap::new();
--        for line in &lines[3..] {
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = rest.split_once(" ;").unwrap();
--            let labels: Labels = labels
--                .split(',')
--                .filter(|pair| *pair != "-")
--                .map(|pair| {
--                    let (name, value) = pair.split_once('=').unwrap();
--                    (name.to_string(), value.to_string())
--                })
--                .collect();
--            let points: Vec<(i64, u64)> = values
--                .split_whitespace()
--                .map(|point| {
--                    let (at, bits) = point.split_once(':').unwrap();
--                    (at.parse().unwrap(), u64::from_str_radix(bits, 16).unwrap())
--                })
--                .collect();
--            match kind {
-+        for line in &case.lines {
-+            let labels = line.labels(',');
-+            match line.kind {
-                 "raw" => {
--                    let times: Vec<i64> = points.iter().map(|(at, _)| *at).collect();
-+                    let times: Vec<i64> = line.points.iter().map(|&(at, _)| at).collect();
-                     let fields = SeriesFields::one(Samples::from_float(Float64Array::from(
--                        points
-+                        line.points
-                             .iter()
--                            .map(|(_, bits)| f64::from_bits(*bits))
-+                            .map(|&(_, bits)| {
-+                                f64::from_bits(u64::from_str_radix(bits, 16).unwrap())
-+                            })
-                             .collect::<Vec<_>>(),
-                     )));
-                     let time = axis(&times);
-@@ -425,19 +404,20 @@ fn timestamp_matches_prometheus() {
-                     }
-                 }
-                 "result" => {
--                    let values = points
-+                    let values = line
-+                        .float_points()
-                         .into_iter()
--                        .map(|(position, bits)| (position as usize, vec![Some(bits)]))
-+                        .map(|(position, bits)| (position, vec![Some(bits)]))
-                         .collect::<Vec<_>>();
-                     expected.insert(labels, values);
-                 }
-                 other => panic!("unexpected line {other}"),
-             }
-         }
--        assert_eq!(actual, expected, "{case}");
-+        assert_eq!(actual, expected, "{}", case.expr.unwrap());
-         checked += 1;
-     }
--    assert!(checked > 40, "{checked}");
-+    assert_eq!(checked, 44);
- }
- 
- /// The series `info()` reads holds the original time in milliseconds, keeps its labels, and
+@@ -21,6 +21,7 @@ use common_query::error as query_error;
+ use common_query::error::Result as QueryResult;
+ use session::context::QueryContextRef;
+ use snafu::ResultExt;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest as TableDeleteRequest,
+@@ -125,10 +126,11 @@ impl TableMutationHandler for TableMutationOperator {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> QueryResult<AffectedRows> {
+         self.requester
+-            .handle_region_compaction(region_id, ctx)
++            .handle_region_compaction(region_id, request, ctx)
+             .await
+             .map_err(BoxedError::new)
+             .context(query_error::TableMutationSnafu)
 ```
 
-**File**: `src/promql/src/map/tests/broadcast.rs` (modified, +14/-38)
+**File**: `src/query/src/datafusion.rs` (modified, +1/-0)
 ```diff
-@@ -442,39 +442,11 @@ fn parameterized_math_matches_prometheus() {
- 
-     use crate::grid_series::reference::{Labels, Points, labels_of, points_of};
- 
--    let parse = |line: &str| -> (Labels, Points) {
--        let (labels, points) = line.split_once(" ;").unwrap();
--        let labels = labels
--            .split(',')
--            .filter(|pair| *pair != "-")
--            .map(|pair| {
--                let (name, value) = pair.split_once('=').unwrap();
--                (name.to_string(), value.to_string())
--            })
--            .collect();
--        let points = points
--            .split_whitespace()
--            .map(|point| {
--                let (index, bits) = point.split_once(':').unwrap();
--                (
--                    index.parse().unwrap(),
--                    u64::from_str_radix(bits, 16).unwrap(),
--                )
--            })
--            .collect();
--        (labels, points)
--    };
-     let mut checked = 0;
--    for case in include_str!("../scalar_parameter_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let name = lines[0].strip_prefix("case ").unwrap();
--        let points: u64 = lines[2].split_whitespace().nth(3).unwrap().parse().unwrap();
--        let grid = Arc::new(
--            EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
--        );
-+    for case in crate::golden::blocks(include_str!("../scalar_parameter_cases.txt")) {
-+        assert!(case.error.is_none(), "{}: expects no errors", case.header);
-+        let name = case.header;
-+        let grid = Arc::new(EvalGrid::try_new(case.grid).unwrap());
-         let input_schema = Arc::new(SeriesSchema {
-             fields: vec![FieldSpec {
-                 name: "value".into(),
-@@ -484,10 +456,9 @@ fn parameterized_math_matches_prometheus() {
-         });
-         let sparse_series = crate::grid_series::reference::sparse_series;
-         let (mut inputs, mut parameters, mut expected) = (Vec::new(), Vec::new(), BTreeMap::new());
--        for line in &lines[3..] {
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = parse(rest);
--            match kind {
-+        for line in &case.lines {
-+            let (labels, values) = (line.labels(','), line.float_points());
-+            match line.kind {
-                 "series" => inputs.extend(sparse_series(&input_schema, &labels, &values)),
-                 // A parameter is `scalar(p)`: unlabelled, with a value at every point.
-                 "param" => parameters.push(
-@@ -532,10 +503,15 @@ fn parameterized_math_matches_prometheus() {
-                 })
-                 .collect()
-         };
--        assert_eq!(canonical(actual), canonical(expected), "{case}");
-+        assert_eq!(
-+            canonical(actual),
-+            canonical(expected),
-+            "{}",
-+            case.expr.unwrap()
-+        );
-         checked += 1;
-     }
--    assert!(checked >= 40, "{checked}");
-+    assert_eq!(checked, 41);
- }
- 
- /// Parameters are read at each point of the input, whether they cover the grid or not: a point
-```
-
-**File**: `src/promql/src/map/tests/go_math.rs` (modified, +2/-2)
-```diff
-@@ -14,7 +14,7 @@
- 
- use std::collections::BTreeMap;
- 
--use crate::golden::close;
-+use crate::grid_series::reference::close;
- use crate::map::{ArithmeticOp, MathOp};
- 
- const CASES: &str = include_str!("../go_math_cases.txt");
-@@ -64,7 +64,7 @@ fn kernels_match_go_math() {
-             .map(|word| hex(word))
-             .collect::<Vec<_>>();
-         let actual = evaluate(words[0], &args);
--        if !close(actual, hex(words[words.len() - 1])) {
-+        if !close(actual, hex(words[words.len() - 1]), 1e-10) {
-             failed.push(format!(
-                 "{line}: got {:016x} ({actual:e})",
-                 actual.to_bits()
+@@ -1551,6 +1551,7 @@ mod tests {
+         async fn compact_region(
+             &self,
+             _region_id: store_api::storage::RegionId,
++            _request: store_api::region_request::RegionCompactRequest,
+             _ctx: session::context::QueryContextRef,
+         ) -> common_query::error::Result<common_base::AffectedRows> {
+             unimplemented!("unexpected compact_region")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10845** (2026-12-02): refactor(query): remove dead code, duplicate tests and stale comments in dist_plan (@killme2008)
-- **PR #10841** (2026-12-02): refactor(promql): read evaluated and raw repartition chains with one loop (@killme2008)
-- **PR #10828** (2026-12-02): fix(promql): report a zero subquery step inside range functions as such (@killme2008)
-- **PR #10826** (2026-12-02): chore: catch unused snafu variants shadowed by other crates and remove them (@killme2008)
-- **PR #10824** (2026-12-02): fix(mito2): count written bytes of single-part bulk inserts (@killme2008)
-- **PR #10823** (2026-12-02): fix(servers): spell Prometheus infinities as +Inf and keep Jaeger tags per trace (@killme2008)
+- **PR #10934** (2026-12-04): refactor(mito2): remove shared SST compaction (@v0y4g3r)
+- **PR #10932** (2026-12-04): fix(mito2): keep the staging session when dropping a staging region fails (@killme2008)
+- **PR #10931** (2026-12-05): fix(repartition): settle only the regions a merge refusal names (@discord9)
+- **PR #10926** (2026-12-04): feat(mito): render scan details in tree explain plans (@MichaelScofield)
+- **PR #10925** (closed): refactor(frontend): prove fill batches instead of rescanning every row (@discord9)
+- **PR #10917** (2026-12-04): fix(operator): fill partition column defaults before routing inserts (@killme2008)
 
 ---
 
@@ -3475,40 +2171,62 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): account CSV and JSONL COPY memory
+## X. repartition): settle only the regions a merge refusal names
 
 **RULE**:
-When implementing operations in `src/common/memory-manager/src/guard.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `464ccc3a`: postgres): account CSV and JSONL COPY memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb1b1699`: repartition): settle only the regions a merge refusal names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/memory-manager/src/guard.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::error::{MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, Result};
-                let additional_permit = quota.acquire_permits(additional_permits).await?;
+          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
+          # another region created, and settling those files means a strict-window compaction.
+          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
+          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
+          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
+          # under continuous writes, not the number of regions, so no granularity fits the job.
+          # #10880 removes the guard; no merge is refused afterwards and nothing needs
+          # materialising. Re-enable this group with it.
+          # The chaos job below is unaffected: it never forces a materialisation.
+          # - group:
+          #     name: "Repartition"
+          #     id: "repartition"
+          #     targets: |
+          #       fuzz_repartition_table
+          #       fuzz_repartition_metric_table
+          #   mode:
+          #     name: "Local WAL"
+          #     id: "local-wal"
+          #     minio: true
+          #     kafka: false
+          #     values: "with-minio-repartition
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::error::{
-    MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
-};
-                let additional_permit = quota
-                    .semaphore
-                    .clone()
-                    .acquire_many_owned(additional_permits)
-                    .await
-                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
+          - group:
+              name: "Repartition"
+              id: "repartition"
+              targets: |
+                fuzz_repartition_table
+                fuzz_repartition_metric_table
+            mode:
+              name: "Local WAL"
+              id: "local-wal"
+              minio: true
+              kafka: false
+              values: "with-minio-repartition-gc.yaml"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `464ccc3a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb1b1699` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

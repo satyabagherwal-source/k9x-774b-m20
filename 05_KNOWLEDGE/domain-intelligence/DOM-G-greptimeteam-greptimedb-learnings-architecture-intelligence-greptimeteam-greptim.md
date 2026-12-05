@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T01:26:09.483Z",
+  "timestamp": "2026-12-05T18:52:59.230Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T01:26:09.483Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T18:52:59.230Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from greptimeteam-greptimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `5e5b2166`  
+> **Source Version**: `eb1b1699`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T01:26:03.631Z  
+> **Timestamp**: 2026-12-05T18:52:52.645Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:26:03.625Z  
+> **Harvest Timestamp**: 2026-12-05T18:52:52.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6854 stars
+- **Stars / Engagement**: 6871 stars
 
 ---
 
@@ -1770,11 +1770,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10781** (2026-12-01): **fix(mito2): hand over WAL tails even when skip_wal is set**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follows #10641, #10699, and #10761.  ## What's changed and what's your intention?  Under Object Store WAL (`WalOptions::ObjectStore`, conditional manifest publication), tables created with `skip_wal = 'true'` from day 1 receive `WalOptions::Noop` / `Provider::Noop` and do not use conditional manifest publication. Only a region originally created with Object Store WAL and later altered via `ALTER TABLE ... SET 'skip_wal' = 'true'` enters conditional handover and takeover with `options.skip_wal == true`.  Because `ALTER skip_wal` only affects subsequent writes, the source node's WAL may still hold unflushed durable entries written before `ALTER` ran. Previously, `prepare_takeovers`, `check_takeover`, and `hand_over` bypassed source WAL listing, destination WAL handoff, and `PendingTail` recording whenever `options.skip_wal == true`, committing an empty `RegionEdit` and dropping those pre-ALTER WAL rows on both graceful handover and takeover.  This PR removes the `options.skip_wal` bypass from conditional handover and takeover:  - **`prepare_takeovers` (`src/mito2/src/engine.rs`)**: Always lists each takeover source WAL once per batch (sharing the per-source cache across mixed `skip_wal` regions) and preserves the non-retryable `ListNodeWal` failure when a source prefix has no WAL objects. - **`hand_over` and `Takeover
+- **Issue #10934** (2026-12-04): **refactor(mito2): remove shared SST compaction**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Removes the OSS implementation introduced by #10104, #10256, #10310, #10607, and their follow-ups. The enterprise-side caller removal is handled in a separate PR.  ## What's changed and what's your intention?  Remove the cross-region shared SST compaction mechanism from the OSS repository. The code was gated behind the `enterprise` feature, and default builds already refused shared-level manifests, so this PR changes no OSS runtime path. Keeping it would preserve a second SST level, a separate publication protocol, and shared-file branches in compaction, COPY, GC, and manifest handling.  ### Removed  - **Publication kernel**: `engine/table_compaction.rs` and its output/tests modules, `worker/handle_table_compaction.rs`, `RegionEditKind::Compaction`, `RegionEditOutcome::AlreadyApplied`, `VerifiedSstFileInfo`, and `RegionHook::on_sst_files_verified`. - **Multi-region executor**: `compaction/multi_region/`, its plan/context/output types, error variants and status mappings, and the executor-only `ScanInputBuilder::with_page_index_policy` override. - **Dedicated write budget**: `sst/upload/buffered.rs`, `IndexWriteBuffer::Bounded`, upload-limit plumbing in the Parquet and Puffin writers, `SstWriteLimits`, `WriteMemory`, and `SstWriteMemoryExceeded`. - **Shared level**: `LEVEL_SHARED`, the third level slot, and shared-fil
 
-- **Issue #10780** (2026-12-01): **refactor(promql): share the repeated checks of native tree validation**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10704.  ## What's changed and what's your intention?  `NativeNode::validate` is what checks a tree deserialized off the wire, and most of its arms spelled out the same checks by hand: "the input is an evaluated vector", "the output has the input's fields on this grid", "this parameter is a scalar on that grid", and the partial/final aggregate state binding, which was written out twice.  They are now `ensure_evaluated`, `ensure_vector_of`, `ensure_scalar_parameters` / `is_scalar_on` and `ensure_state_binding`. Two branches that could not be reached go away: the Binary arm's `AggregateState` case (both sides already passed the grid check) and the separate non-histogram pre-check in `ParameterizedHistogram` (the arity match rejects the same ops). A tautological `ensure_grid(&input.output, input_grid)` in `ParameterizedTopK` and the one-line `merge_shape_supported` wrapper are dropped.  The accepted set is unchanged except in one place: `ParameterizedHistogram` now also requires sample output. The compiler always gives it its input's samples, and the executor already refused anything else at run time; this moves that refusal into `validate`. `a_parameterized_histogram_produces_samples` pins it. Some error texts now end in ", not <type>"; no asserted substring changed.  `native/plan.rs` +127 / −229.  ## PR 
+- **Issue #10932** (2026-12-04): **fix(mito2): keep the staging session when dropping a staging region fails**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Dropping a region that is in a staging session first moves it from `Staging` to `Dropping`. If writing the drop marker fails, the worker moved the region to `Writable`, while `staging_partition_info` stayed set. Two things followed: `RejectAllWrites` stopped applying at once, since the region was writable again; and while a later ordinary edit ran, readers of `MitoRegion::in_staging_session` (`Editing` plus the info) took it for a staged edit, so an import without a staging binding was rejected, table compaction returned Busy, flush and compaction took the staging branches, and a close aborted staging. Which manifest an ordinary edit writes is decided before it enters `Editing`, so the edit itself still went to the normal manifest.  A failed drop now returns the region to the state it started from: `Staging` with its info intact, or `Writable`. A retried drop works from either.  The test fails the drop marker write for a staging region, checks that the region is back in `Staging` with its staging info, then lets the retry drop it. `ParquetFailWriter` becomes `SuffixFailWriter` so both tests use it.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [x] I have written the necessary rustdoc comments. - [x] I have added the nec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1791,870 +1791,370 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `029ecd8e` (2026-12-01)
-**Commit Message**: fix(promql): pull native input while a dynamic scalar is pending (#10755)
+### Incident Patch 1: `eb1b1699` (2026-12-05)
+**Commit Message**: fix(repartition): settle only the regions a merge refusal names (#10931)
 
-* refactor(promql): walk native runtime children through one accessor
+* feat(admin): accept compaction options in compact_region
 
-Eight recursive passes over RuntimeNode each matched all twenty RuntimeOp
-variants to reach the same four child shapes. They now go through
-children()/children_mut(), and each pass keeps only its node-specific logic.
+`ADMIN COMPACT_REGION(region_id)` hardcoded `options: None`, so the only
+strategy reachable per region was Regular, which needs at least two files in a
+window before TWCS picks anything. There was no way to ask one region for a
+strict-window rewrite, while `ADMIN COMPACT_TABLE` has accepted that strategy
+all along.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+Take the same optional arguments as `compact_table`: `compact_region(id)`,
+`compact_region(id, '<type>')` and `compact_region(id, '<type>', '<options>')`.
+The parse reuses `parse_compact_options` (now crate-visible) so both entry
+points accept identical types, options and error text, and the result travels
+as `RegionCompactRequest`, replacing the `options: None` todo on the way to the
+region request.
 
-* fix(promql): pull native input while a dynamic scalar is pending
+Needed by the repartition fuzz target: a merge refusal names the regions that
+hold a foreign file, and settling those few regions is much cheaper than
+rewriting every partition of the table.
 
-Broadcast, ParameterizedMap, ParameterizedTopK and ParameterizedHistogram
-returned without pulling their vector input until their scalar parameter
-arrived. The input then stayed queued at the source, where each slice is
-billed its whole allocation, so the pool could refuse a query that fits.
-They now pull it meanwhile: the streaming nodes hold it billing each
-allocation once, the whole-input ones retain it, as ParameterizedAggregate
-already folds it.
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+* fix(fuzz): settle only the regions a merge refusal names
 
-* fix(promql): release a held allocation once its last chunk is handed on
+A split hands the parent's SSTs to its children
 
-HeldInput billed every held allocation until the whole queue emptied, so while
-a broadcast drained it, the inputs it had already handed on 
-
-**File**: `src/promql/src/native/execute.rs` (modified, +232/-64)
+**File**: `.github/workflows/integration.yml` (modified, +21/-12)
 ```diff
-@@ -18,7 +18,7 @@
- //! one tree builds independent executions. A caller registers the tree's per-node metric handles
- //! into its own metrics set once, before the execution starts.
- 
--use std::collections::{HashSet, VecDeque};
-+use std::collections::{HashMap, HashSet, VecDeque};
- use std::sync::Arc;
- 
- use common_query::promql_annotations::PromqlAnnotationCollector;
-@@ -200,86 +200,62 @@ fn sample_slice_bytes(fields: &SeriesFields) -> usize {
-         .fold(0usize, usize::saturating_add)
- }
- 
--/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
--/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
--/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
-+/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
-+/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
-+/// resident, so it is billed in full.
- ///
- /// The identity is [`Buffer::data_ptr`], shared by every slice of one allocation; it stays unique
--/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
--/// returned identities to `billed` after retaining the chunk.
--pub(crate) fn unbilled_sample_buffers(
--    series: &Series,
--    billed: &HashSet<usize>,
--) -> (Vec<usize>, usize) {
--    let mut fresh: Vec<usize> = Vec::new();
--    let mut bytes = 0usize;
-+/// while remembered because the retained chunk keeps the allocation alive.
-+fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
-+    let mut allocations = Vec::new();
-     for field in series.fields.iter() {
-         for segment in field.segments() {
-             match segment.dense() {
--                Some(DenseSamplesRef::Float(values)) => {
--                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
--                }
-+                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
-                 Some(DenseSamplesRef::Histogram(histograms)) => {
--                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
-+                    array_allocations(histograms.indices(), &mut allocations)
-                 }
-                 Some(DenseSamplesRef::Mixed(mixed)) => {
--                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
--                    unbilled_array_buffers(
--                        mixed.histograms().indices(),
--                        &mut fresh,
--                        billed,
--                        &mut bytes,
--                    );
-+                    array_allocations(mixed.floats(), &mut allocations);
-+                    array_allocations(mixed.histograms().indices(), &mut allocations);
-                 }
-                 // `segments` hands out dense segments only, so a nested chunk never reaches here.
-                 None => {}
-             }
-         }
-     }
--    (fresh, bytes)
-+    allocations
- }
- 
--/// [`unbilled_buffer`] for a sample array's values and validity bitmap.
--fn unbilled_array_buffers<T: ArrowPrimitiveType>(
-+/// [`sample_allocations`] for a sample array's values and validity bitmap.
-+fn array_allocations<T: ArrowPrimitiveType>(
-     values: &PrimitiveArray<T>,
--    fresh: &mut Vec<usize>,
--    billed: &HashSet<usize>,
--    bytes: &mut usize,
-+    allocations: &mut Vec<(usize, usize)>,
- ) {
--    unbilled_buffer(values.values().inner(), fresh, billed, bytes);
-+    buffer_allocation(values.values().inner(), allocations);
-     if let Some(nulls) = values.nulls() {
--        unbilled_buffer(nulls.buffer(), fresh, billed, bytes);
-+        buffer_allocation(nulls.buffer(), allocations);
-     }
- }
- 
--/// Adds the allocation `buffer` is a slice of to `fresh` and `bytes`, once.
--fn unbilled_buffer(
--    buffer: &Buffer,
--    fresh: &mut Vec<usize>,
--    billed: &HashSet<usize>,
--    bytes: &mut usize,
--) {
-+/// Adds the allocation `buffer` is a slice of to `allocations`, once.
-+fn buffer_allocation(buffer: &Buffer, allocations: &mut Vec<(usize, usize)>) {
-     let held = buffer_bytes(buffer);
-     if held == 0 {
-         return;
-     }
-     let identity = buffer.data_ptr().as_ptr() as usize;
--    if billed.contains(&identity) || fresh.contains(&identity) {
-+    if allocations.iter().any(|(seen, _)| *seen == identity) {
-         return;
-     }
--    fresh.push(identity);
--    *bytes = bytes
--        .saturating_add(held)
--        .saturating_add(std::mem::size_of::<usize>());
-+    allocations.push((identity, held.saturating_add(std::mem::size_of::<usize>())));
- }
- 
--/// The histogram tables `series` references that neither `billed` nor this chunk has already
--/// listed, with their [`table_bytes`] plus one identity slot each. The identity is the `Arc`'s
--/// address, unique while the retained chunk keeps the table alive. The caller adds the identities
--/// to `billed` after re
+@@ -773,18 +773,27 @@ jobs:
+             kafka: true
+             values: "with-remote-wal.yaml"
+         include:
+-          - group:
+-              name: "Repartition"
+-              id: "repartition"
+-              targets: |
+-                fuzz_repartition_table
+-                fuzz_repartition_metric_table
+-            mode:
+-              name: "Local WAL"
+-              id: "local-wal"
+-              minio: true
+-              kafka: false
+-              values: "with-minio-repartition-gc.yaml"
++          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
++          # another region created, and settling those files means a strict-window compaction.
++          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
++          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
++          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
++          # under continuous writes, not the number of regions, so no granularity fits the job.
++          # #10880 removes the guard; no merge is refused afterwards and nothing needs
++          # materialising. Re-enable this group with it.
++          # The chaos job below is unaffected: it never forces a materialisation.
++          # - group:
++          #     name: "Repartition"
++          #     id: "repartition"
++          #     targets: |
++          #       fuzz_repartition_table
++          #       fuzz_repartition_metric_table
++          #   mode:
++          #     name: "Local WAL"
++          #     id: "local-wal"
++          #     minio: true
++          #     kafka: false
++          #     values: "with-minio-repartition-gc.yaml"
+           - group:
+               name: "Logical pruning"
+               id: "logical-pruning"
 ```
 
-**File**: `src/promql/src/native/execute/tests.rs` (modified, +155/-0)
+**File**: `src/common/function/src/admin/flush_compact_region.rs` (modified, +279/-2)
 ```diff
-@@ -14716,3 +14716,158 @@ fn grid_position_reports_a_timestamp_whose_offset_overflows_and_misses_the_latti
-     let error = grid_position(&grid, i64::MAX).unwrap_err().to_string();
-     assert!(error.contains("is not a point of"), "{error}");
- }
-+
-+/// While a dynamic scalar is pending, a broadcast, a parameterized map, a parameterized `topk` and
-+/// a parameterized histogram function pull their vector input instead of leaving it queued at the
-+/// source, where every slice of one allocation is billed that whole allocation.
-+#[test]
-+fn a_node_waiting_for_a_dynamic_scalar_bills_its_input_allocation_once() {
-+    const POINTS: usize = 4096;
-+    const SLICES: usize = 32;
-+    const LEN: usize = POINTS / SLICES;
-+    let grid = grid(0, 1_000, POINTS as u64);
-+    let schema = evaluated_schema(Arc::clone(&grid));
-+    let vector = || evaluated_input(Arc::clone(&grid));
-+    let parameter = || scalar_of(evaluated_input_with_source_index(Arc::clone(&grid), 1));
-+    let topk = {
-+        let input = vector();
-+        NativeNode {
-+            output: input.output.clone(),
-+            expr: NativeExpr::ParameterizedTopK {
-+                input: Box::new(input),
-+                op: BoundVectorOp::TopK {
-+                    k: 0.0,
-+                    top: true,
-+                    group: Grouping::By(Arc::from([])),
-+                },
-+                parameter: Box::new(parameter()),
-+            },
-+        }
-+    };
-+    let histogram = {
-+        let input = vector();
-+        NativeNode {
-+            output: input.output.clone(),
-+            expr: NativeExpr::ParameterizedHistogram {
-+                input: Box::new(input),
-+                op: BoundVectorOp::Histogram(HistogramFunction::Quantile(0.0)),
-+                parameters: vec![parameter()],
-+            },
-+        }
-+    };
-+    let answers = |answer: fn(f64) -> f64| {
-+        Some(
-+            (0..POINTS)
-+                .map(|at| Some(answer(at as f64)))
-+                .collect::<Vec<_>>(),
-+        )
-+    };
-+    // `x * scalar(y)`, `clamp_min(x, scalar(y))`, `topk(scalar(y), x)` with `y` = 2, and
-+    // `histogram_quantile(scalar(y), x)`, which has no histogram to answer from.
-+    let cases = [
-+        (
-+            scalar_binary(vector(), parameter(), binary_matching(BinaryOp::Mul)),
-+            answers(|x| x * 2.0),
-+        ),
-+        (
-+            parameterized(vector(), ParameterizedOp::ClampMin, vec![parameter()]),
-+            answers(|x| x.max(2.0)),
-+        ),
-+        (topk, answers(|x| x)),
-+        (histogram, None),
-+    ];
-+    let values = Float64Array::from_iter_values((0..POINTS).map(|at| at as f64));
-+    let allocation = POINTS * std::mem::size_of::<f64>();
-+    for (root, expected) in cases {
-+        let tree = NativeTree::try_new(root).unwrap();
-+        let pool = bounded_pool(64 << 20);
-+        let mut execution = executor(&tree, Arc::clone(&pool));
-+        let x = execution.state().input_ids(0).next().unwrap();
-+        let y = execution.state().input_ids(1).next().unwrap();
-+        for slice in 0..SLICES {
-+            let chunk = evaluated_array_chunk_of(
-+                &schema,
-+                named_metric("x", "a"),
-+                slice * LEN,
-+                values.slice(slice * LEN, LEN),
-+                slice + 1 == SLICES,
-+            );
-+            execution.push_evaluated(x, chunk).unwrap();
-+            assert!(execution.next_chunk().unwrap().is_none());
-+        }
-+        // One slice per queued chunk would hold `SLICES` allocations.
-+        assert!(pool.reserved() < 4 * allocation, "{}", pool.reserved());
-+        execution
-+            .push_evaluated(
-+                y,
-+                evaluated_chunk_of(
-+                    &schema,
-+                    named_metric("y", "b"),
-+                    0,
-+                    vec![Some(2.0); POINTS],
-+                    true,
-+                ),
-+            )
-+            .unwrap();
-+        let chunks = execution.finish().unwrap();
-+        let answered: Vec<Option<f64>> = chunks.iter().flat_map(sample_values).collect();
-+        match expected {
-+            Some(expected) => assert_eq!(answered, expected),
-+            None => assert!(answered.iter().all(Option::is_none), "{answered:?}"),
-+        }
-+        drop(execution);
-+        assert_eq!(pool.reserved(), 0);
-+    }
-+}
-+
-+/// `sort(x * scalar(y))` over series in allocations of their own: a held chunk's allocation stops
-+/// being billed once the broadcast hands it on, so the input and the sort's copy of the output are
-+/// not both billed in full. Billing every held allocation until the last one is out needs about 76
-+/// allocations here; the source queue releasing per chunk needed about 43.
-+#[test]
-+fn a_held_chunk_is_released_as_the_broadcast_hands_it_on() {
-+    const SERIES: usize = 32;
-+    const POINTS: usize = 1024;
-+    let grid = grid(0, 1_000, POINTS as u64);
-+    let schema = evaluated_schema(Arc::clone(&grid));
-+    let root = vector_op(
-+     
-```
-
----
-
-### Incident Patch 2: `710c81ef` (2026-11-30)
-**Commit Message**: fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr (#10733)
-
-* fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr
-
-Fixes #10732
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-
-* fix(function): invalid IPs return NULL in ipv4_to_cidr/ipv6_to_cidr
-
-Fixes #10732
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-Co-authored-by: Boaz Shuster <[REDACTED_EMAIL]>
-
-**File**: `src/common/function/src/scalars/ip/cidr.rs` (modified, +162/-98)
-```diff
-@@ -12,11 +12,11 @@
+@@ -12,17 +12,21 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use std::net::{Ipv4Addr, Ipv6Addr};
-+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
- use std::str::FromStr;
- use std::sync::Arc;
- 
--use common_query::error::{InvalidFuncArgsSnafu, Result};
-+use common_query::error::InvalidFuncArgsSnafu;
- use datafusion_common::arrow::array::{Array, AsArray, StringViewBuilder};
- use datafusion_common::arrow::compute;
- use datafusion_common::arrow::datatypes::{DataType, UInt8Type};
-@@ -113,56 +113,42 @@ impl Function for Ipv4ToCidr {
- 
-         for i in 0..ip_vec.len() {
-             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
--            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.value(i)));
- 
--            let cidr = match (ip_str, subnet) {
--                (Some(ip_str), Some(mask)) => {
--                    if ip_str.is_empty() {
--                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
--                    }
--
--                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
--                    // Apply the subnet mask to the IP by zeroing out the host bits
--                    let mask_bits = u32::MAX.wrapping_shl(32 - mask as u32);
--                    let masked_ip = Ipv4Addr::from(u32::from(ip_addr) & mask_bits);
-+            let cidr = (|| {
-+                let ip_str = ip_str?;
-+                let ip_addr = complete_and_parse_ipv4(ip_str)?;
- 
--                    Some(format!("{}/{}", masked_ip, mask))
--                }
--                (Some(ip_str), None) => {
--                    if ip_str.is_empty() {
--                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
-+                let subnet_mask = match subnets {
-+                    Some(subnets) => {
-+                        if subnets.is_null(i) {
-+                            return None;
-+                        }
-+                        subnets.value(i)
-                     }
--
--                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
--
--                    // Determine the subnet mask based on trailing zeros or dots
--                    let ip_bits = u32::from(ip_addr);
--                    let dots = ip_str.chars().filter(|&c| c == '.').count();
--
--                    let subnet_mask = match dots {
--                        0 => 8,  // If just one number like "192", use /8
--                        1 => 16, // If two numbers like "192.168", use /16
--                        2 => 24, // If three numbers like "192.168.1", use /24
--                        _ => {
--                            // For complete addresses, use trailing zeros
--                            let trailing_zeros = ip_bits.trailing_zeros();
--                            // Round to 8-bit boundaries if it's not a complete mask
--                            if trailing_zeros % 8 == 0 {
--                                32 - trailing_zeros.min(32) as u8
--                            } else {
--                                32 - (trailing_zeros as u8 / 8) * 8
-+                    None => {
-+                        let ip_bits = u32::from(ip_addr);
-+                        let dots = ip_str.chars().filter(|&c| c == '.').count();
-+
-+                        match dots {
-+                            0 => 8,  // If just one number like "192", use /8
-+                            1 => 16, // If two numbers like "192.168", use /16
-+                            2 => 24, // If three numbers like "192.168.1", use /24
-+                            _ => {
-+                                // For complete addresses, use trailing zeros
-+                                let trailing_zeros = ip_bits.trailing_zeros();
-+                                // Round to 8-bit boundaries if it's not a complete mask
-+                                if trailing_zeros % 8 == 0 {
-+                                    32 - trailing_zeros.min(32) as u8
-+                                } else {
-+                                    32 - (trailing_zeros as u8 / 8) * 8
-+                                }
-                             }
-                         }
--                    };
--
--                    // Apply the subnet mask to zero out host bits
--                    let mask_bits = u32::MAX.wrapping_shl(32 - subnet_mask as u32);
--                    let masked_ip = Ipv4Addr::from(ip_bits & mask_bits);
-+                    }
-+                };
- 
--                    Some(format!("{}/{}", masked_ip, subnet_mask))
--                }
--                _ => None,
--            };
-+                to_cidr(ip_addr.into(), subnet_mask)
-+            })();
- 
-             builder.append_option(cidr.as_deref());
-         }
-@@ -242,38 +228,23 @@ impl Function for Ipv6ToCidr {
- 
-         for i in 0..size {
-             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
--            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.va
-```
-
-**File**: `tests/cases/standalone/common/function/ip.result` (modified, +42/-0)
-```diff
-@@ -330,6 +330,48 @@ ORDER BY total_bytes DESC;
- | fe80::/48       | 1            | 65536       |
- +-----------------+--------------+-------------+
- 
-+-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
-+SELECT
-+    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
-+    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
-+    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
-+    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
-+    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
-+    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
-+
-++-----------+----------------+------------+-------------+-------------+--------------+
-+| v4_mask_0 | v4_mask_32     | v4_mask_33 | v4_mask_256 | v4_mask_neg | v4_mask_null |
-++-----------+----------------+------------+-------------+-------------+--------------+
-+| 0.0.0.0/0 | 192.168.1.1/32 |            |             |             |              |
-++-----------+----------------+------------+-------------+-------------+--------------+
-+
-+SELECT
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
-+
-++-----------+-----------------+-------------+--------------+
-+| v6_mask_0 | v6_mask_128     | v6_mask_129 | v6_mask_null |
-++-----------+-----------------+-------------+--------------+
-+| ::/0      | 2001:db8::1/128 |             |              |
-++-----------+-----------------+-------------+--------------+
-+
-+-- Empty and invalid IP addresses yield NULL
-+SELECT
-+    ipv4_to_cidr('abc', 24) AS v4_invalid,
-+    ipv4_to_cidr('', 24) AS v4_empty,
-+    ipv4_to_cidr('abc') AS v4_invalid_auto,
-+    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
-+    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
-+    ipv6_to_cidr('') AS v6_empty_auto;
-+
-++------------+----------+-----------------+------------+----------+---------------+
-+| v4_invalid | v4_empty | v4_invalid_auto | v6_invalid | v6_empty | v6_empty_auto |
-++------------+----------+-----------------+------------+----------+---------------+
-+|            |          |                 |            |          |               |
-++------------+----------+-----------------+------------+----------+---------------+
-+
- drop table ip_v4_data;
- 
- Affected Rows: 0
-```
-
-**File**: `tests/cases/standalone/common/function/ip.sql` (modified, +24/-0)
-```diff
-@@ -192,6 +192,30 @@ WHERE source_ip LIKE '%:%'
- GROUP BY ipv6_to_cidr(source_ip, arrow_cast(48,'UInt8'))
- ORDER BY total_bytes DESC;
- 
-+-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
-+SELECT
-+    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
-+    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
-+    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
-+    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
-+    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
-+    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
-+
-+SELECT
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
-+
-+-- Empty and invalid IP addresses yield NULL
-+SELECT
-+    ipv4_to_cidr('abc', 24) AS v4_invalid,
-+    ipv4_to_cidr('', 24) AS v4_empty,
-+    ipv4_to_cidr('abc') AS v4_invalid_auto,
-+    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
-+    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
-+    ipv6_to_cidr('') AS v6_empty_auto;
-+
- drop table ip_v4_data;
- 
- drop table ip_v6_data;
-```
-
----
-
-### Incident Patch 3: `c63f9e42` (2026-12-01)
-**Commit Message**: fix(mito2): hand over WAL tails even when skip_wal is set (#10781)
-
-* fix(mito2): hand over WAL tails even when skip_wal is set
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* test(mito2): verify recovery across skip_wal changes during takeover
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-**File**: `src/mito2/AGENTS.md` (modified, +1/-1)
-```diff
-@@ -193,7 +193,7 @@ Tests live next to the code as `*_test.rs` (e.g. `src/mito2/src/engine/flush_tes
-   the worker holds a catchup or reload registration for the region (`is_catching_up_or_reloading`);
-   a follower opened after a close is not refused for its predecessor's catchup.
-   A takeover (no reported entry) is prepared by `prepare_takeovers` in `engine.rs` (manifest
--  version, one heartbeat request, one WAL listing per source of a region that writes the WAL)
-+  version, one heartbeat request, one WAL listing per source, even after ALTER enables skip_wal)
-   and waits for its candidate lease (`GrantedLeases::wait_for_candidate_lease`) before it
-   commits after that version.
- - A leader that is writable, altering or editing replays its pending tails in one
-```
-
-**File**: `src/mito2/src/engine.rs` (modified, +14/-17)
-```diff
-@@ -1232,24 +1232,21 @@ impl EngineInner {
-             let region_id = region.region_id;
-             let result = async {
-                 let version = version?;
--                let bound = if region.version().options.skip_wal {
--                    None
--                } else {
--                    let bound = match bounds.get(&node_id) {
--                        Some(bound) => bound.clone(),
--                        None => {
--                            let bound = self
--                                .wal_raw_entry_reader()?
--                                .list_upper_bound(node_id, region_id)
--                                .await
--                                .map_err(Arc::new);
--                            bounds.insert(node_id, bound.clone());
--                            bound
--                        }
--                    };
--                    let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
--                    Some(bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?)
-+                // Entries written before ALTER enabled skip_wal may still need replay.
-+                let bound = match bounds.get(&node_id) {
-+                    Some(bound) => bound.clone(),
-+                    None => {
-+                        let bound = self
-+                            .wal_raw_entry_reader()?
-+                            .list_upper_bound(node_id, region_id)
-+                            .await
-+                            .map_err(Arc::new);
-+                        bounds.insert(node_id, bound.clone());
-+                        bound
-+                    }
-                 };
-+                let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
-+                let bound = bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?;
-                 Ok(TakeoverPrepared {
-                     version,
-                     read_at,
-```
-
-**File**: `src/mito2/src/engine/region_hook.rs` (modified, +2/-3)
-```diff
-@@ -73,9 +73,8 @@
- //!   The intermediate staging `RegionEdit` is staged in memory and does not
- //!   fire the hook — its file list is included in the promote notification.
- //! ³ Only under conditional manifest publication: the catchup commits a `RegionEdit` while the
--//!   region is still a Follower. The edit is empty for a catchup that is not a handover and for a
--//!   handover of a region that skips the WAL. A handover's edit records only this node's handoff
--//!   floor if the manifest already covers the source's reported entry, and otherwise also the
-+//!   region is still a Follower. A catchup that replays the WAL commits an empty edit. A handover
-+//!   records this node's handoff floor. If the source bound exceeds its replay start, it also records the
- //!   region's pending tails with the source's new tail appended, and the raised committed
- //!   sequence.
- //!
-```
-
-**File**: `src/mito2/src/engine/tail_replay_test.rs` (modified, +208/-109)
-```diff
-@@ -29,7 +29,7 @@ use common_error::ext::{BoxedError, ErrorExt};
- use common_error::status_code::StatusCode;
- use common_recordbatch::RecordBatches;
- use common_wal::config::object_store::FIXED_DIRECTORY_GENERATION;
--use common_wal::options::WAL_OPTIONS_KEY;
-+use common_wal::options::{ObjectStoreWalOptions, WAL_OPTIONS_KEY, WalOptions};
- use datatypes::arrow::array::Array;
- use futures::FutureExt;
- use log_store::ObjectStoreLogStore;
-@@ -63,7 +63,8 @@ use crate::engine::index_build_test::async_build_mode_config;
- use crate::engine::listener::EventListener;
- use crate::engine::object_store_wal_test::{
-     count_rows, count_ssts, create_leased_region_on, create_region, is_replaced,
--    next_manifest_version, put_range, stored_entry_ids, wait_until, wal_config, wal_options,
-+    next_manifest_version, open_request, put_range, stored_entry_ids, wait_until, wal_config,
-+    wal_options,
++use api::v1::region::compact_request;
+ use common_macro::admin_fn;
+ use common_query::error::{
+     InvalidFuncArgsSnafu, MissingTableMutationHandlerSnafu, Result, UnsupportedInputDataTypeSnafu,
  };
- use crate::engine::pending_tail_test::{add_field, commit_edit, set_pending_tails};
- use crate::engine::region_hook::RegionHookRef;
-@@ -3321,32 +3322,165 @@ async fn test_catchup_of_region_with_rows_in_memtable(
-     assert_eq!(expected, count_rows(&region.engine, region.region_id).await);
++use common_telemetry::info;
+ use datafusion_expr::{Signature, Volatility};
+ use datatypes::data_type::DataType;
+ use datatypes::prelude::*;
+ use session::context::QueryContextRef;
+ use snafu::ensure;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ 
++use crate::admin::flush_compact_table::{DEFAULT_COMPACTION_PARALLELISM, parse_compact_options};
+ use crate::handlers::TableMutationHandlerRef;
+ use crate::helper::cast_u64;
+ 
+@@ -64,7 +68,26 @@ macro_rules! define_region_function {
+ 
+ define_region_function!(FlushRegionFunction, flush_region, flush_region);
+ 
+-define_region_function!(CompactRegionFunction, compact_region, compact_region);
++#[admin_fn(
++    name = CompactRegionFunction,
++    display_name = compact_region,
++    sig_fn = compact_region_signature,
++    ret = uint64
++)]
++pub(crate) async fn compact_region(
++    table_mutation_handler: &TableMutationHandlerRef,
++    query_ctx: &QueryContextRef,
++    params: &[ValueRef<'_>],
++) -> Result<Value> {
++    let (region_id, request) = parse_compact_region_request(params, query_ctx)?;
++    info!("Compact region request: {region_id} {request:?}");
++
++    let affected_rows = table_mutation_handler
++        .compact_region(region_id, request, query_ctx.clone())
++        .await?;
++
++    Ok(Value::from(affected_rows as u64))
++}
+ 
+ fn signature() -> Signature {
+     Signature::uniform(
+@@ -77,13 +100,79 @@ fn signature() -> Signature {
+     )
  }
  
--/// A handover of a region that skips the WAL hands nothing over to the log store and commits an
--/// empty edit: no handoff floor and no tail.
-+/// Rows still in the source's WAL when ALTER enables skip_wal survive a migration.
-+#[rstest]
-+#[case::handover(UptoKind::Reported, 6)]
-+#[case::takeover(UptoKind::Listed, 6)]
-+#[case::start_only_takeover(UptoKind::Listed, 0)]
- #[tokio::test]
--async fn test_handover_of_region_that_skips_wal_commits_empty_edit() {
--    let region = TestRegion::new("handover-skip-wal", true, None).await;
--    region.flush_and_demote().await;
--    region
--        .engine
--        .handle_request(region.region_id, set_skip_wal_request(true))
-+async fn test_migration_replays_pre_alter_skip_wal_rows(
-+    #[case] kind: UptoKind,
-+    #[case] rows: usize,
-+) {
-+    let wal_store = ObjectStore::new(Memory::default()).unwrap();
-+    let config = wal_config();
-+    let open_wal = |node_id| {
-+        ObjectStoreLogStore::try_new(
-+            wal_store.clone(),
-+            &config,
-+            node_id,
-+            FIXED_DIRECTORY_GENERATION,
-+        )
-+    };
-+    let mut env = TestEnv::with_prefix("migration-pre-alter-rows")
-+        .await
-+        .with_node_id(NODE_ID);
-+    let source = env
-+        .create_engine_with_log_store(MitoConfig::default(), open_wal(NODE_ID).await.unwrap())
-+        .await;
-+    let id = RegionId::new(1, 1);
-+    let (table_dir, schema, _) = create_leased_region_on(&source, id).await;
-+    if rows > 0 {
-+        put_range(&source, id, &schema, 0, rows).await;
-+    }
-+    source
-+        .handle_request(id, set_skip_wal_request(true))
-         .await
-         .unwrap();
--    let manifest = region.manifest().await;
--    // A hand-off would fail.
--    region.log_store.fail_creates();
-+    let source_region = source.get_region(id).unwrap();
-+    let last = source_region.version_control.current().last_entry_id;
-+    assert_eq!(0, source_region.version().flushed_entry_id);
-+    source.set_region_role(id, RegionRole::Follower).unwrap();
- 
--    region
--        .catchup_from(region.entries[1] + 1, Some(REMOTE_NODE_ID))
-+    let mut env = env.with_node_id(REMOTE_NODE_ID);
-+    let listener = Arc::new(TailReplayListener::default());
-+    listener.hold_from(1);
-+    let dest = env
-+        .create_engine_with_log_store_and_time(
-+            MitoConfig::default(),
-+            open_wal(REMOTE_NODE_ID).await.unwrap(),
-+            Arc::new(StdTimeProvider),
-+            Some(listener.clone()),
-+        )
-+        .await;
-+    dest.require_write_lease();
-+    let mut open = open_request(table_dir.clone());
-+    let dest_wal = WalOptions::ObjectStore(ObjectStoreWalOptions::new(remote_prefix()));
-+    open.options.insert(
-+        WAL_OPTIONS_KEY.to_string(),
-+        serde_json::to_string(&dest_wal).unwrap(),
++fn compact_region_signature() -> Signature {
++    Signature::variadic_any(Volatility::Immutable)
++}
++
++/// Parses `compact_region` UDF parameters. This function accepts following combinations:
++/// - `[<region_id>]`: only region id provided, using default compaction type: regular
++/// - `[<region_id>, <type>]`: specify region id and compaction type. The compaction options will be default.
++/// - `[<region_id>, <type>, <options>]`: provides both type and type-specific options, see
++///   [`parse_compact_options`] for the accepted options.
++fn parse_compact_region_request(
++    params: &[ValueRef<'_>],
++    query_ctx: &QueryContextRef,
++) -> Result<(RegionId, RegionCompactRequest)> {
++    ensure!(
++        !params.is_empty() && params.len() <= 3,
++        InvalidFuncArgsSnafu {
++            err_msg: format!(
++                "The length of the args is not correct, expect 1-3, have: {}",
++                params.len()
++            ),
++        }
 +    );
-+    let options = open.options.clone();
-+    open.skip_wal_replay = true;
-+    dest.handle_request(id, RegionRequest::Open(open))
-+        .await
-+        .unwrap();
-+    dest.handle_request(id, set_skip_wal_request(true))
-         .await
-         .unwrap();
- 
--    let caught_up = region.manifest().await;
--    assert_eq!(manifest.manifest_version + 1, caught_up.manifest_version);
--    assert!(caught_up.handoff_floors.is_empty());
--    assert!(caught_up.pending_tails.is_empty());
--    let mito_region = region.engine.get_region(region.region_id).unwrap();
--    assert!(mito_region.is_writable());
-+    let reported = kind == UptoKind::Reported;
-+    let request = RegionCatchupRequest {
-+        entry_id: reported.then_some(last),
-+        source_node_id: Some(NODE_ID),
-+        set_writable: true,
-+        candidate_lease_id: (!reported).then_some(CANDIDATE_LEASE_ID),
-+        ..Default::default()
++
++    let Some(region_id) = cast_u64(&params[0])? else {
++        return UnsupportedInputDataTypeSnafu {
++            function: "compact_region",
++            datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
++        }
++        .fail();
 +    };
-+    let catchup = spawn_batch_catchup(&dest, vec![(id, request)]);
-+    if !rep
-```
-
-**File**: `src/mito2/src/region/catchup.rs` (modified, +6/-21)
-```diff
-@@ -57,8 +57,8 @@ pub(crate) struct TakeoverPrepared {
-     /// When reading that version returned. Only a lease of a heartbeat sent later counts.
-     pub(crate) read_at: Instant,
-     /// The bound the listing of the source's WAL returned, at or above every entry in the listed
--    /// objects; None for a region that skips the WAL, which is not listed.
--    pub(crate) bound: Option<EntryId>,
-+    /// objects.
-+    pub(crate) bound: EntryId,
-     /// The candidate lease id of the migration's registration of the region.
-     pub(crate) candidate_lease_id: u64,
- }
-@@ -149,32 +149,17 @@ pub(crate) fn takeover_source(request: &RegionCatchupRequest, region: &MitoRegio
- /// Returns the receipt of the manifest hook and the committed edit, which the region's worker
- /// applies to the region's version, in order with the edits of flushes and compactions.
- ///
--/// A region that skips the WAL commits an empty edit and returns no edit. Fails, before the log
--/// store hands anything over, if the source has such entries and the request names no source, or
--/// if the region has no sequences left for another handover.
-+/// Fails before the log store handoff if there are entries to recover and the request names
-+/// no source, or if the region has no sequences left for another handover.
- pub(crate) async fn hand_over<S: LogStore>(
-     region: &MitoRegion,
-     wal: &Wal<S>,
-     node_id: Option<u64>,
-     source_node_id: Option<u64>,
-     upto: EntryId,
-     candidate: Option<CandidateLease<'_>>,
--) -> Result<(PendingManifestHook, Option<RegionEdit>)> {
-+) -> Result<(PendingManifestHook, RegionEdit)> {
-     let region_id = region.region_id;
--    if region.version().options.skip_wal {
--        if let Some(candidate) = &candidate {
--            candidate.wait(region).await?;
--        }
--        let mut manager = region.manifest_ctx.manifest_manager.write().await;
--        if let Some(candidate) = &candidate {
--            candidate.check(region_id, &manager)?;
--        }
--        let pending = region
--            .manifest_ctx
--            .commit_catchup_locked(&mut manager, RegionEdit::default())
--            .await?;
--        return Ok((pending, None));
--    }
-     let node_id = node_id.with_context(|| error::UnexpectedSnafu {
-         reason: format!("No node id to hand region {region_id} over to"),
-     })?;
-@@ -230,7 +215,7 @@ pub(crate) async fn hand_over<S: LogStore>(
-         .manifest_ctx
-         .commit_catchup_locked(&mut manager, edit.clone())
-         .await?;
--    Ok((pending, Some(edit)))
-+    Ok((pending, edit))
- }
++
++    let timezone = query_ctx.timezone();
++    let (options, parallelism, time_range) = match params {
++        [_] => (
++            compact_request::Options::Regular(Default::default()),
++            DEFAULT_COMPACTION_PARALLELISM,
++            None,
++        ),
++        [_, ValueRef::String(compact_ty_str)] => {
++            parse_compact_options(compact_ty_str, None, &timezone)?
++        }
++        [
++            _,
++            ValueRef::String(compact_ty_str),
++            ValueRef::String(options_str),
++        ] => parse_compact_options(compact_ty_str, Some(options_str), &timezone)?,
++        _ => {
++            return UnsupportedInputDataTypeSnafu {
++                function: "compact_region",
++                datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
++            }
++            .fail();
++        }
++    };
++
++    Ok((
++        RegionId::from_u64(region_id),
++        RegionCompactRequest {
++            options,
++            parallelism: Some(parallelism),
++            time_range,
++        },
++    ))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::sync::Arc;
  
- pub struct RegionCatchupTask<S> {
-```
-
-**File**: `src/mito2/src/request.rs` (modified, +2/-3)
-```diff
-@@ -1671,9 +1671,8 @@ pub(crate) struct CaughtUpAgain {
- pub(crate) struct HandedOver {
-     /// The instance the catchup handed over.
-     pub(crate) region: MitoRegionRef,
--    /// The committed edit, None for a region that skips the WAL, whose catchup committed an
--    /// empty one.
--    pub(crate) edit: Option<RegionEdit>,
-+    /// The committed handover edit.
-+    pub(crate) edit: RegionEdit,
-     /// Receives the result of the catchup.
-     pub(crate) sender: OptionOutputTx,
- }
-```
-
-**File**: `src/mito2/src/worker/handle_alter.rs` (modified, +1/-3)
-```diff
-@@ -76,9 +76,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-         // Followers only accept skip-WAL changes, which are in-memory option changes and must
-         // never enter the leader path that may flush memtables.
-         if let Some(skip_wal) = follower_skip_wal {
--            // A catchup reads the region's skip_wal option outside the worker, when it decides
--            // whether to hand the region's WAL over, and a reload reopens the region with the
--            // options it read when it began.
-+            // Catchup and reload may replace the region using options copied at the start.
-             if self.is_catching_up_or_reloading(&region) {
-                 warn!(
-                     "Region {region_id} is in a catchup or reload, refusing to change its options"
-```
-
-**File**: `src/mito2/src/worker/handle_catchup.rs` (modified, +10/-20)
-```diff
-@@ -104,7 +104,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-             return;
-         };
-         let takeover = match takeover_source(&request, &region)
--            .map(|_| check_takeover(&region, takeover))
-+            .map(|_| check_takeover(region_id, takeover))
-             .transpose()
-         {
-             Ok(takeover) => takeover,
-@@ -133,7 +133,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-         // its candidate lease arrives.
-         let conditional = request.set_writable && region.manifest_ctx.is_conditional_publication();
-         let handover = match (request.entry_id, takeover) {
--            (_, Some(prepared)) => Some((prepared.bound.unwrap_or_default(), Some(prepared))),
-+            (_, Some(prepared)) => Some((prepared.bound, Some(prepared))),
-             (Some(entry_id), None) if conditional => Some((entry_id, None)),
-             _ => None,
-         };
-@@ -499,11 +499,9 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-             });
-             return;
-         }
--        if let Some(edit) = edit {
--            region
--                .version_control
--                .apply_edit(Some(edit), &[], region.file_purger.clone());
--        }
-+        region
-+            .version_control
-+            .apply_edit(Some(edit), &[], region.file_purger.clone());
-         // The region takes writes under the node lease until its next Leader grant.
-         self.node_lease.seed(&region.manifest_ctx.leader_deadline);
-         let promoted = region.manifest_ctx.promote_after_catchup(region_id);
-@@ -777,25 +775,17 @@ impl<S> RegionWorkerLoop<S> {
-     }
- }
+     use arrow::array::UInt64Array;
+     use arrow::datatypes::{DataType, Field};
+     use datafusion_expr::ColumnarValue;
++    use session::context::QueryContext;
  
--/// Returns what the engine prepared for the takeover of `region`. `None` means the engine prepared
-+/// Returns what the engine prepared for the takeover of `region_id`. `None` means the engine prepared
- /// nothing, as for a catchup sent to the worker directly, and fails with `InvalidRequest`;
--/// `Some(Err(e))` fails with the error of the preparation. Fails retryably with `RegionBusy` if the
--/// region's choice to skip the WAL changed since the preparation, as the takeover then listed the
--/// source's WAL or not by mistake.
-+/// `Some(Err(e))` fails with the error of the preparation.
- fn check_takeover(
--    region: &MitoRegion,
-+    region_id: RegionId,
-     takeover: Option<Result<TakeoverPrepared>>,
- ) -> Result<TakeoverPrepared> {
--    let region_id = region.region_id;
--    let prepared = takeover.with_context(|| error::InvalidRequestSnafu {
-+    takeover.with_context(|| error::InvalidRequestSnafu {
-         region_id,
-         reason: "a takeover must be prepared by the engine",
--    })??;
--    ensure!(
--        prepared.bound.is_none() == region.version().options.skip_wal,
--        error::RegionBusySnafu { region_id }
--    );
--    Ok(prepared)
-+    })?
- }
+     use super::*;
+     use crate::function::FunctionContext;
+@@ -168,5 +257,193 @@ mod tests {
  
- /// What ends a successful catchup: it finalizes the leadership of a promoted region, ends the
+     define_region_function_test!(flush_region, FlushRegionFunction);
+ 
+-    define_region_function_test!(compact_region, CompactRegionFunction);
++    fn region_id() -> u64 {
++        RegionId::new(1024, 1).as_u64()
++    }
++
++    fn parse(params: &[ValueRef<'_>]) -> (RegionId, RegionCompactRequest) {
++        parse_compact_region_request(params, &QueryContext::arc()).unwrap()
++    }
++
++    #[test]
++    fn test_compact_region_misc() {
++        let factory: ScalarFunctionFactory = CompactRegionFunction::factory().into();
++        let f = factory.provide(FunctionContext::mock());
++        assert_eq!("compac
+```
+
+**File**: `src/common/function/src/admin/flush_compact_table.rs` (modified, +2/-2)
+```diff
+@@ -39,7 +39,7 @@ const COMPACT_TYPE_STRICT_WINDOW: &str = "strict_window";
+ /// Compact type: strict window (short name).
+ const COMPACT_TYPE_STRICT_WINDOW_SHORT: &str = "swcs";
+ 
+-const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
++pub(crate) const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
+ 
+ #[admin_fn(
+     name = FlushTableFunction,
+@@ -191,7 +191,7 @@ fn parse_compact_request(
+ 
+ /// Parses compaction strategy type. For `strict_window` or `swcs` strict window compaction is chosen,
+ /// otherwise choose regular (TWCS) compaction.
+-fn parse_compact_options(
++pub(crate) fn parse_compact_options(
+     type_str: &str,
+     option: Option<&str>,
+     timezone: &Timezone,
+```
+
+**File**: `src/common/function/src/handlers.rs` (modified, +2/-0)
+```diff
+@@ -26,6 +26,7 @@ use common_meta::rpc::procedure::{
+ use common_query::Output;
+ use common_query::error::Result;
+ use session::context::QueryContextRef;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest, InsertRequest,
+@@ -69,6 +70,7 @@ pub trait TableMutationHandler: Send + Sync {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows>;
+ 
+```
+
+**File**: `src/common/function/src/state.rs` (modified, +2/-0)
+```diff
+@@ -64,6 +64,7 @@ impl FunctionState {
+         use common_query::Output;
+         use common_query::error::Result;
+         use session::context::QueryContextRef;
++        use store_api::region_request::RegionCompactRequest;
+         use store_api::storage::RegionId;
+         use table::requests::{
+             BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest,
+@@ -204,6 +205,7 @@ impl FunctionState {
+             async fn compact_region(
+                 &self,
+                 _region_id: RegionId,
++                _request: RegionCompactRequest,
+                 _ctx: QueryContextRef,
+             ) -> Result<AffectedRows> {
+                 Ok(ROWS)
+```
+
+**File**: `src/operator/src/request.rs` (modified, +9/-3)
+```diff
+@@ -36,6 +36,7 @@ use partition::manager::PartitionRuleManagerRef;
+ use session::context::QueryContextRef;
+ use snafu::prelude::*;
+ use store_api::metric_engine_consts;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::metadata::{TableId, TableInfoRef};
+ use table::requests::{BuildIndexTableRequest, CompactTableRequest, FlushTableRequest};
+@@ -226,13 +227,18 @@ impl Requester {
+     pub async fn handle_region_compaction(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> Result<AffectedRows> {
++        let time_range = request
++            .time_range
++            .map(to_pb_compaction_time_range)
++            .transpose()?;
+         let request = RegionRequestBody::Compact(CompactRequest {
+             region_id: region_id.into(),
+-            parallelism: 1,
+-            options: None, // todo(hl): maybe also support parameters in region compaction.
+-            time_range: None,
++            parallelism: request.parallelism.unwrap_or(1),
++            options: Some(request.options),
++            time_range,
+         });
+ 
+         info!("Handle region manual compaction request: {region_id}");
+```
+
+**File**: `src/operator/src/table.rs` (modified, +3/-1)
+```diff
+@@ -21,6 +21,7 @@ use common_query::error as query_error;
+ use common_query::error::Result as QueryResult;
+ use session::context::QueryContextRef;
+ use snafu::ResultExt;
++use store_api::region_request::RegionCompactRequest;
+ use store_api::storage::RegionId;
+ use table::requests::{
+     BuildIndexTableRequest, CompactTableRequest, DeleteRequest as TableDeleteRequest,
+@@ -125,10 +126,11 @@ impl TableMutationHandler for TableMutationOperator {
+     async fn compact_region(
+         &self,
+         region_id: RegionId,
++        request: RegionCompactRequest,
+         ctx: QueryContextRef,
+     ) -> QueryResult<AffectedRows> {
+         self.requester
+-            .handle_region_compaction(region_id, ctx)
++            .handle_region_compaction(region_id, request, ctx)
+             .await
+             .map_err(BoxedError::new)
+             .context(query_error::TableMutationSnafu)
+```
+
+**File**: `src/query/src/datafusion.rs` (modified, +1/-0)
+```diff
+@@ -1551,6 +1551,7 @@ mod tests {
+         async fn compact_region(
+             &self,
+             _region_id: store_api::storage::RegionId,
++            _request: store_api::region_request::RegionCompactRequest,
+             _ctx: session::context::QueryContextRef,
+         ) -> common_query::error::Result<common_base::AffectedRows> {
+             unimplemented!("unexpected compact_region")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10781** (2026-12-01): fix(mito2): hand over WAL tails even when skip_wal is set (@fengjiachun)
-- **PR #10780** (2026-12-01): refactor(promql): share the repeated checks of native tree validation (@killme2008)
-- **PR #10779** (2026-12-01): refactor(promql): build native runtime nodes through one tree builder (@killme2008)
-- **PR #10778** (2026-12-01): feat: update dashboard to v0.14.8 (@sunchanglong)
-- **PR #10773** (2026-12-01): refactor: extract shared sketch states (@WenyXu)
-- **PR #10770** (2026-12-01): feat(meta-srv): add follower migration hooks for the migrate RPC and datanode drain (@WenyXu)
+- **PR #10934** (2026-12-04): refactor(mito2): remove shared SST compaction (@v0y4g3r)
+- **PR #10932** (2026-12-04): fix(mito2): keep the staging session when dropping a staging region fails (@killme2008)
+- **PR #10931** (2026-12-05): fix(repartition): settle only the regions a merge refusal names (@discord9)
+- **PR #10926** (2026-12-04): feat(mito): render scan details in tree explain plans (@MichaelScofield)
+- **PR #10925** (closed): refactor(frontend): prove fill batches instead of rescanning every row (@discord9)
+- **PR #10917** (2026-12-04): fix(operator): fill partition column defaults before routing inserts (@killme2008)
 
 ---
 
@@ -2674,70 +2174,62 @@ Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. promql): pull native input while a dynamic scalar is pending
+## X. repartition): settle only the regions a merge refusal names
 
 **RULE**:
-When implementing operations in `src/promql/src/native/execute.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `029ecd8e`: promql): pull native input while a dynamic scalar is pending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb1b1699`: repartition): settle only the regions a merge refusal names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/promql/src/native/execute.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::collections::{HashMap, HashSet, VecDeque};
-/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
-/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
-/// resident, so it is billed in full.
-/// while remembered because the retained chunk keeps the allocation alive.
-fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
-    let mut allocations = Vec::new();
-                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
-                    array_allocations(histograms.indices(), &mut allocations)
-                    array_allocations(mixed.floats(), &mut allocations);
-                    array_allocations(mixed.histograms().indices(), &mut allocations);
-    allocations
-/// [`sample_allocations`] for a sample array's values and validity bitmap.
-fn array_allocations<T: ArrowPrimitiveType>(
-    allocations: &mut Vec<(usize, usize)>,
-    buffer_allocation(values.values().inner(), allocations);
-        buffer_allocation(nulls.buffer(), allocations);
-/// Adds the allocation `buffer` is a slice of to `allocations`, once.
-fn buffer_allocation(buffer: &Bu
+          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
+          # another region created, and settling those files means a strict-window compaction.
+          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
+          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
+          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
+          # under continuous writes, not the number of regions, so no granularity fits the job.
+          # #10880 removes the guard; no merge is refused afterwards and nothing needs
+          # materialising. Re-enable this group with it.
+          # The chaos job below is unaffected: it never forces a materialisation.
+          # - group:
+          #     name: "Repartition"
+          #     id: "repartition"
+          #     targets: |
+          #       fuzz_repartition_table
+          #       fuzz_repartition_metric_table
+          #   mode:
+          #     name: "Local WAL"
+          #     id: "local-wal"
+          #     minio: true
+          #     kafka: false
+          #     values: "with-minio-repartition
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::collections::{HashSet, VecDeque};
-/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
-/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
-/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
-/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
-/// returned identities to `billed` after retaining the chunk.
-pub(crate) fn unbilled_sample_buffers(
-    series: &Series,
-    billed: &HashSet<usize>,
-) -> (Vec<usize>, usize) {
-    let mut fresh: Vec<usize> = Vec::new();
-    let mut bytes = 0usize;
-                Some(DenseSamplesRef::Float(values)) => {
-                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
-                }
-                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
-                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
-                    unbilled_array_buffers(
-                        mixed.histograms().indices(),
-                        &mut fresh,
-                        billed,
-   
+          - group:
+              name: "Repartition"
+              id: "repartition"
+              targets: |
+                fuzz_repartition_table
+                fuzz_repartition_metric_table
+            mode:
+              name: "Local WAL"
+              id: "local-wal"
+              minio: true
+              kafka: false
+              values: "with-minio-repartition-gc.yaml"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `029ecd8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb1b1699` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T18:39:48.210Z",
+  "last_updated": "2026-12-05T18:52:54.217Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1160,14 +1160,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "content_hash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
-      "verified_at": "2026-12-01T21:34:05.450Z",
+      "content_hash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
+      "verified_at": "2026-12-05T18:52:35.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:34:05.450Z"
+      "last_updated": "2026-12-05T18:52:35.540Z"
     },
     "meta-llama/Meta-Llama-3-8B-Instruct": {
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
-      "verified_at": "2026-12-04T19:55:23.892Z",
+      "content_hash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
+      "verified_at": "2026-12-05T18:52:54.216Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:55:23.892Z"
+      "last_updated": "2026-12-05T18:52:54.216Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
