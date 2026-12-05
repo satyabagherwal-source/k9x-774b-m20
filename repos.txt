@@ -5696,3 +5696,7 @@ https://github.com/outsourc-e/hermes-workspace
 # --- Automatically Discovered by AI Scout Engine [2026-12-05T00:45:49.207Z] ---
 # [HUGGINGFACE-AI-MODELS] ai-coustics/quail-voice-focus (2300 score) - Verified Hugging Face Model: ai-coustics/quail-voice-focus (30 likes, 9613568 do
 https://huggingface.co/ai-coustics/quail-voice-focus
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-05T05:58:41.025Z] ---
+# [HIGH-PERF-SYSTEMS] NeuralNomadsAI/CodeNomad (1662 score) - CodeNomad: The command center that puts AI coding on steroids.
+https://github.com/NeuralNomadsAI/CodeNomad

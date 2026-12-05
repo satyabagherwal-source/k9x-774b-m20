@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
-    "lastHarvestedAt": "2026-12-01T11:43:32.352Z",
+    "contentHash": "3b3bbd2ea89fd8539017b9fa278136f053296980367b9d3318f5782c12dad7b9",
+    "lastHarvestedAt": "2026-12-05T05:58:50.816Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -14198,5 +14198,15 @@
     "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
     "lastHarvestedAt": "2026-12-05T00:45:55.477Z",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus"
+  },
+  "neuralnomadsai-codenomad": {
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "platform": "github",
+    "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
+    "sourceVersion": "d744db9e",
+    "license": "MIT",
+    "contentHash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
+    "lastHarvestedAt": "2026-12-05T05:58:52.643Z",
+    "learningId": "learn-github-neuralnomadsai-codenomad"
   }
 }

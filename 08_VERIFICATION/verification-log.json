@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-7DEE",
-    "timestamp": "2026-12-03T18:05:02.486Z",
-    "repository": "InternScience/Sage-A1.5",
-    "learningId": "learn-huggingface-internscience-sage-a1-5",
-    "contentHash": "e60653c3ce669c5fc922991979ca66eb2ab1019236ecbdf0741463baeffebe03",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-7EIC",
-    "timestamp": "2026-12-03T18:05:03.924Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-7KTR",
     "timestamp": "2026-12-03T18:05:12.111Z",
     "repository": "laurent22/joplin",
@@ -7492,6 +7462,36 @@
     "contentHash": "7f802a7bf169a327d312c1b4e570ac469d2ee24ba672f79634c890c5e5a3e134",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-56M1",
+    "timestamp": "2026-12-05T05:58:50.810Z",
+    "repository": "BAAI/bge-small-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "3b3bbd2ea89fd8539017b9fa278136f053296980367b9d3318f5782c12dad7b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-580T",
+    "timestamp": "2026-12-05T05:58:52.637Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T05:47:38.372Z",
-  "total_cycles_completed": 15429,
-  "total_learnings_persisted": 15429,
+  "last_updated": "2026-12-05T05:58:52.651Z",
+  "total_cycles_completed": 15431,
+  "total_learnings_persisted": 15431,
   "total_rules_promoted": 13393,
   "history": [
-    {
-      "timestamp": "2026-12-04T16:47:42.247Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T16:57:27.879Z",
-      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T16:57:37.663Z",
       "repository": "linkerd/linkerd2",
@@ -1403,6 +1389,20 @@
       "repository": "Orange-OpenSource/hurl",
       "learningId": "learn-github-orange-opensource-hurl",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:58:50.824Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:58:52.651Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

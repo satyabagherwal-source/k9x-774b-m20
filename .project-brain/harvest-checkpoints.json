@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T05:47:38.376Z",
+  "last_updated": "2026-12-05T05:58:52.656Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
-      "verified_at": "2026-12-01T11:43:32.361Z",
+      "content_hash": "3b3bbd2ea89fd8539017b9fa278136f053296980367b9d3318f5782c12dad7b9",
+      "verified_at": "2026-12-05T05:58:50.828Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:43:32.361Z"
+      "last_updated": "2026-12-05T05:58:50.828Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -21479,6 +21479,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T00:45:55.485Z"
+    },
+    "NeuralNomadsAI/CodeNomad": {
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-neuralnomadsai-codenomad",
+      "content_hash": "77cb94f4c0ea06519af4bf59d3e796413cbe54b17d0eb9ba5c3739beb39eca3f",
+      "verified_at": "2026-12-05T05:58:52.655Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T05:58:52.655Z"
     }
   },
   "repos": {

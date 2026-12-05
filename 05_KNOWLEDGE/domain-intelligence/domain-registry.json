@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:47:52.262Z",
-  "total_records": 3377,
+  "last_updated": "2026-12-05T05:59:05.966Z",
+  "total_records": 3379,
   "domains": {
     "A": {
       "total": 34,
@@ -2038,7 +2038,7 @@
       ]
     },
     "H": {
-      "total": 822,
+      "total": 824,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2861,7 +2861,9 @@
         "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-core-invariants",
         "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria",
-        "DOM-H-68059917"
+        "DOM-H-68059917",
+        "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva"
       ]
     },
     "I": {
@@ -10110,8 +10112,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d477191a4f63863d42143f35e73026578224f0c8c0002b05bf70981117e19b47",
-      "created_at": "2026-12-05T05:47:52.262Z"
+      "content_hash": "408d2708234890de2750b30198beb57dc84d76b4da240d8cb8e73f2ff02f95ee",
+      "created_at": "2026-12-05T05:59:05.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -30213,8 +30215,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "e0dc181d0aff8b7c2f50c22a08053fa64ef81af25f76ca8f33d78c0c4a16d895",
-      "created_at": "2026-11-30T01:39:26.078Z"
+      "content_hash": "c37a03ea8954ec40676c357e51136045977b4fe24a705b223098a7d50f76e3b8",
+      "created_at": "2026-12-05T05:58:51.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -30222,8 +30224,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "12f94b10d64cb81741fcccd4d3a65351415dd41ba0d95e311916cc156d48576b",
-      "created_at": "2026-11-30T01:39:43.911Z"
+      "content_hash": "32c7f346652b4afb033a6e6f8361f20caa85f52c68c154eb9ce15f454fcd1f94",
+      "created_at": "2026-12-05T05:59:04.582Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",
@@ -58396,6 +58398,24 @@
       "repository": "igorescodro-alkaa-learnings",
       "content_hash": "6bcab372c51970a3ffea2b52763569733e583c605a503b6ef3744f691e263a7f",
       "created_at": "2026-12-05T02:35:39.727Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "content_hash": "48f8a56f189d01616907d22a1e8d1a7d95b1e260fc693fdcdd7dc33711fc51f0",
+      "created_at": "2026-12-05T05:58:53.076Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-learnings-technical-construction-intelligence-neuralnom.md",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "content_hash": "44db11059a43941e7174aadb3d46b0aea498fb1aaac566a30790621cc6689956",
+      "created_at": "2026-12-05T05:59:03.750Z"
     }
   }
 }
