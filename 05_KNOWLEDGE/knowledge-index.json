@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T09:51:39.417Z",
+  "last_updated": "2026-12-05T10:07:51.402Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30892,
+  "total_items": 30906,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "0e9a00d4",
-      "content_hash": "a214c431c8b274e3ee1091f94d80fccd2f745bcac678e7ce89f364595d1f9c94",
+      "source_version": "6c51f3ea",
+      "content_hash": "10cf8938d2aaae5b11a7e49e2ab5705e9623717c283a06e829713fbb546ae719",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:31:19.460Z"
+      "persisted_at": "2026-12-05T10:01:52.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "0e9a00d4",
-      "content_hash": "0b9bc596fa977cc619a0067001c4152c0bd44152afb62c980a8cf19f5cab739a",
+      "source_version": "6c51f3ea",
+      "content_hash": "d4a58deee5404443db1b251bc2928bf7106319be3346d14e22e93dd5c986e3de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:31:20.048Z"
+      "persisted_at": "2026-12-05T10:01:52.781Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "67cce0b1dffd45751c63ea6e2f7762aec5c733ec41f54605c44027c2a36ed2b5",
+      "content_hash": "ae7be394070425c9213a626dc2c6233fcf659f0654c97941d71028be422523a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:31:26.427Z"
+      "persisted_at": "2026-12-05T10:07:51.047Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "95cd0de613c10db51076ec71c8f574c5b43cb5ce9eea830a56ffc36e3e7118d1",
+      "content_hash": "1490298dc1cc1c867d9f649135059bfeb3f2d09ca7cd9b98d899fe9370af65ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:31:27.006Z"
+      "persisted_at": "2026-12-05T10:07:51.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222731,8 +222731,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "0e9a00d4",
-      "content_hash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
+      "source_version": "6c51f3ea",
+      "content_hash": "ca3135569a0b5bb713c45ef93efbe6daa8c09f41e8deccb551ffbe22485a06ac",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223095,6 +223095,11 @@
           "number": 12358,
           "title": "sync main to 0.2.172 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12413,
+          "title": "single-query systemd unit check, not list-unit-files | grep -q",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223102,7 +223107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T04:31:18.366Z",
+      "verified_at": "2026-12-05T10:01:51.325Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225899,8 +225904,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "74fc1a7d",
-      "content_hash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
+      "source_version": "479a43f1",
+      "content_hash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -226000,7 +226005,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:50:11.333Z",
+      "verified_at": "2026-12-05T10:01:53.613Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226054,10 +226059,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "74fc1a7d",
-      "content_hash": "4d054ec2ab5cad176255c127a42cafebb0069c7276614249eb9dbeca80e7d9c8",
+      "source_version": "479a43f1",
+      "content_hash": "40faf88cd8c9f31cbcc12dabd3a00fdaed8cd5955b4b7a0da90e6a36b3852547",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:50:12.668Z"
+      "persisted_at": "2026-12-05T10:01:55.114Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -263758,8 +263763,8 @@
       "slug": "prof18-feed-flow",
       "platform": "github",
       "source_url": "https://github.com/prof18/feed-flow",
-      "source_version": "7b400055",
-      "content_hash": "5adb264f5146b84e3fac1d45c1f34ec568b14b5bea73626464da3b3fede15ae8",
+      "source_version": "fe589c1c",
+      "content_hash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
       "dossier_path": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "promoted_rules": [
@@ -263787,6 +263792,11 @@
           "number": 11838,
           "title": "Translated using Weblate (German)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12412,
+          "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263794,7 +263804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T21:19:41.356Z",
+      "verified_at": "2026-12-05T10:01:45.267Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263848,10 +263858,10 @@
       "relative_path": "08_VERIFICATION/prof18-feed-flow-verification-protocol-empirical-defect-shield-for-prof18-feed-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for prof18/feed-flow",
       "repository": "prof18/feed-flow",
-      "source_version": "7b400055",
-      "content_hash": "1a4e2124812860bc60da776f022aeaf565b96e061630a7683cf73b5423af3627",
+      "source_version": "fe589c1c",
+      "content_hash": "286bdf63f22726749c2e69d65034210eb7bc67bff03f8de133c727a554279c27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:19:42.716Z"
+      "persisted_at": "2026-12-05T10:01:46.601Z"
     },
     "rule-8696": {
       "learning_id": "rule-8696",
@@ -263951,9 +263961,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "93290a830b44136c554324a272877ef33902d821c244311eb9ce4a17f702e09c",
+      "content_hash": "274d58e10a8f0f756888a9f309446b00ddf4f9b459db521fb06c76bbccf8edf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:19:54.939Z"
+      "persisted_at": "2026-12-05T10:06:22.223Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -293617,10 +293627,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "56989d8e",
-      "content_hash": "682ba0bd728a8013253d7663ba03513b7d7a69a9756bbac843571fd267a3e505",
+      "source_version": "479a43f1",
+      "content_hash": "d76b35d6c7bf2d80e1bfd927ffabc3baabcdba813e60742b2f65f16c871443d3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:36:15.883Z"
+      "persisted_at": "2026-12-05T10:01:54.775Z"
     },
     "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf": {
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
@@ -295208,16 +295218,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
+      "content_hash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12414,
+          "title": "Dynamic Mixed-Precision Budget Partitioning via Sensitivity Knapsack",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12415,
+          "title": "Gumbel-Softmax Annealing Invariant for PTQ Grid Learning",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:01:12.389Z",
+      "verified_at": "2026-12-05T10:04:04.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357976,10 +357997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-prof18-feed-flow-quality-verification-intelligence-prof18-feed-flow-core-invaria.md",
       "title": "Quality & Verification Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "36838659",
-      "content_hash": "4a90331e7b6c871a8ffa88efe2662a0e213110ebe763f949026735dc0bb6ffef",
+      "source_version": "fe589c1c",
+      "content_hash": "74fd961b0d6bb3383291ecfc212c88d9ce0cc2f35d72d7c7d7b1169bc178cc68",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:57:33.407Z"
+      "persisted_at": "2026-12-05T10:01:46.316Z"
     },
     "domain_intelligence-quality-verification-intelligence-prof18-feed-flow-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-prof18-feed-flow-learnings-core-invariants",
@@ -357989,9 +358010,9 @@
       "title": "Quality & Verification Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "98b7a3c23c7192bcf1cd011adda233474086307fb2da56fe1c104c7217a60578",
+      "content_hash": "20bddec12f98020d64740dc7a8c0466eb9be689320bef9285e83656bbdba2002",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:57:46.197Z"
+      "persisted_at": "2026-12-05T10:06:21.883Z"
     },
     "rule-10549": {
       "learning_id": "rule-10549",
@@ -428508,6 +428529,182 @@
       "content_hash": "f5f9ba853a5443053f919f8ef7709f5eca6e8e8b4d97b1ae49c65b6424297e22",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T09:51:37.792Z"
+    },
+    "rule-12412": {
+      "learning_id": "rule-12412",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12412,
+      "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+      "source_url": "https://github.com/prof18/feed-flow",
+      "source_version": "fe589c1c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:01:45.267Z"
+    },
+    "candidate_directive-weekly-agent-instructions-audit-hot-reload-mcp-wording-atc-test-filter-note-d": {
+      "item_id": "candidate_directive-weekly-agent-instructions-audit-hot-reload-mcp-wording-atc-test-filter-note-d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHGV-weekly-agent-instructions-audit-hot-reload-mcp-wording-atc-test-filter-note-d.md",
+      "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "99deb506f3b903b47be6f31fdb1cd8c8bd92629b712363b2f8d194d044dd63bb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:06:21.488Z"
+    },
+    "rule-12413": {
+      "learning_id": "rule-12413",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12413,
+      "title": "single-query systemd unit check, not list-unit-files | grep -q",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "6c51f3ea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:01:51.325Z"
+    },
+    "candidate_directive-single-query-systemd-unit-check-not-list-unit-files-grep-q": {
+      "item_id": "candidate_directive-single-query-systemd-unit-check-not-list-unit-files-grep-q",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPJA-single-query-systemd-unit-check-not-list-unit-files-grep-q.md",
+      "title": "single-query systemd unit check, not list-unit-files | grep -q",
+      "repository": "freenet/freenet-core",
+      "source_version": "6c51f3ea",
+      "content_hash": "51aebfe139a7606be091f9bf2cc4b2b282f41da808350e401eb2fe583e5f26f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:01:52.014Z"
+    },
+    "candidate_directive-align-execution-with-the-4-2-9-baseline": {
+      "item_id": "candidate_directive-align-execution-with-the-4-2-9-baseline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TRFB-align-execution-with-the-4-2-9-baseline.md",
+      "title": "align execution with the 4.2.9 baseline",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "479a43f1",
+      "content_hash": "a317bd32f40423b85571ece0731745964d3ffd53c5f08ad844f9cb8330a39454",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T10:01:54.461Z"
+    },
+    "rule-12414": {
+      "learning_id": "rule-12414",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12414,
+      "title": "Dynamic Mixed-Precision Budget Partitioning via Sensitivity Knapsack",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:04:04.920Z"
+    },
+    "rule-12415": {
+      "learning_id": "rule-12415",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12415,
+      "title": "Gumbel-Softmax Annealing Invariant for PTQ Grid Learning",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:04:04.920Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-technical-construction-intelligence-ista.md",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+      "content_hash": "9381691d0a521ff7aefbee215668b7e55b7c340307e8bbd2cdf9e094609dc114",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:04:05.915Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-qwen3-8-27b-gsq-rc": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-qwen3-8-27b-gsq-rc",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+      "content_hash": "f032b05703ccf9bed713fbf3fee522e022a185163c57330503c6206d5428ad93",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:04:06.181Z"
+    },
+    "candidate_directive-dynamic-mixed-precision-budget-partitioning-via-sensitivity-knapsack": {
+      "item_id": "candidate_directive-dynamic-mixed-precision-budget-partitioning-via-sensitivity-knapsack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YAHR-dynamic-mixed-precision-budget-partitioning-via-sensitivity-knapsack.md",
+      "title": "Dynamic Mixed-Precision Budget Partitioning via Sensitivity Knapsack",
+      "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfece25dbcfb16d00777090e798df45974ea6fbf6750d91a8c6b4448c3c79d60",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:05:25.793Z"
+    },
+    "candidate_directive-gumbel-softmax-annealing-invariant-for-ptq-grid-learning": {
+      "item_id": "candidate_directive-gumbel-softmax-annealing-invariant-for-ptq-grid-learning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YAHR-gumbel-softmax-annealing-invariant-for-ptq-grid-learning.md",
+      "title": "Gumbel-Softmax Annealing Invariant for PTQ Grid Learning",
+      "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5e6d6864f705c9c9bada60de7f29519decf05a86dad126568cd152c89027b95",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:05:26.133Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-technical-construction-intelli.md",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c919c9faae239957ceac6c5fee50f118f844ac4e185ace4190deae5a02bc0687",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:05:26.470Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-qwen3-8-27b-gsq": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-qwen3-8-27b-gsq",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2be5b504cf0affb26ed7d9c2f4a8948c4708eede188a5ea10593b9a77f5dd270",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:05:26.795Z"
+    },
+    "candidate_directive-gateway-single-query-systemd-unit-check-not-list-unit-files-grep-q": {
+      "item_id": "candidate_directive-gateway-single-query-systemd-unit-check-not-list-unit-files-grep-q",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E6G-gateway-single-query-systemd-unit-check-not-list-unit-files-grep-q.md",
+      "title": "gateway): single-query systemd unit check, not list-unit-files | grep -q",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa3f4aba3a173916c3e40dea8e7d5506a5bbc6ae9545e88758abd6a8c1af9ec4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:07:50.564Z"
     }
   },
   "ai-builder-brain": {

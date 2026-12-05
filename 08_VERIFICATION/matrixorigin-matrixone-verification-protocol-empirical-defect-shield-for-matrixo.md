@@ -4,22 +4,22 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "74fc1a7d",
+  "source_version": "479a43f1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T07:50:12.057Z",
+  "timestamp": "2026-12-05T10:01:54.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `74fc1a7d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T07:50:12.057Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `479a43f1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T10:01:54.460Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `matrixorigin/matrixone` (Commit: `74fc1a7d`)
+- **Target Repository**: `matrixorigin/matrixone` (Commit: `479a43f1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:50:10.189Z  
+> **Harvest Timestamp**: 2026-12-05T10:01:53.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -854,7 +854,7 @@ def get_table_name(table: Union[str, Type], *, quoted=False) -> str:
     if isinstance(table, str):
         return sql_object_name(table, qualified=True) if quoted else table
     if SQLALCHEMY_AVAILABLE:
-        mapped_table = getattr(table, '__table__', None)
+        mapped_table = table if isinstance(table, Table) else getattr(table, '__table__', None)
         if isinstance(mapped_table, Table):
             if quoted:
                 name = sql_identifier(mapped_table.name)
@@ -955,6 +955,27 @@ def _read_word(sql: str, pos: int) -> tuple:
     while end < n and (sql[end].isalnum() or sql[end] in "_$"):
         end += 1
     return sql[pos:end], end
+
+
+def reject_unscoped_transaction(sql):
+    """Reject transaction control on pooled Client calls, which cannot own a transaction."""
+    from sqlalchemy.sql.elements import TextClause
+
+    if isinstance(sql, TextClause):
+        sql = sql.text
+    if not isinstance(sql, str):
+        return
+    pos = _skip_space_and_comments(sql, 0)
+    first, pos = _read_word(sql, pos)
+    pos = _skip_space_and_comments(sql, pos)
+    second, _ = _read_word(sql, pos)
+    first, second = first.lower(), second.lower()
+    if (
+        first in ('begin', 'commit', 'rollback', 'savepoint')
+        or (first == 'start' and second == 'transaction')
+        or (first == 'release' and second == 'savepoint')
+    ):
+        raise ValueError('Transaction control requires client.session(); Client.execute uses pooled connections')
 
 
 def is_non_transactional_statement(sql: Optional[str]) -> bool:
@@ -2364,11 +2385,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33825** (2026-12-04): **ci: remove function registry preflight check**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33820.  ## What this PR does / why we need it:  The cross-branch function registry check in CI preflight blocks unrelated PRs when the active branches already contain conflicting function IDs. Remove this check from the trusted preflight workflow and remove its unused scope-planning output. PR validation, CI scope selection, and the existing required test jobs remain in place.  The registry checker remains available for manual diagnosis. Disabling its CI gate does not resolve the existing ID collision or check for new release and peer identity conflicts; #33820 remains open for that issue.  Because `pull_request_target` runs the workflow from the default branch, this PR itself runs the old check. [Its preflight failed on the existing ID 642 collision](https://github.com/matrixorigin/matrixone/actions/runs/47268019843/job/144823393701). The new behavior takes effect only after the workflow change is merged; the required CI gate therefore needs coordinated handling for this bootstrap, or the existing collision must be resolved first.  Validation:  - `node --test .github/ci/*.test.cjs` (91 passed) - `python3 -m unittest discover -s optools/images -p test_ci_builder_seed_contract.py -v` (5 passed) - Workflow YAML parsed; `gofmt -d` and `git diff --check` were clean. 
+- **Issue #33888** (2026-12-05): **[Bug]: Embedded Sirius query with a selective filter fails with allocation account invariant failure**
+  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Branch Name  main  ### Commit ID  d9ad58d2be (also reproduces on PR #33872's branch at f670e72277)  ### Other Environment Information  - Hardware: NVIDIA DGX Spark (arm64). - Build: `MO_SIRIUS=1`, development mode, with the existing Sirius SDK pinned at 94ea030f42. - Sirius reports `native_capabilities: 31` and `numeric_profile: mo-exact-decimal-v1`. - Data: TPC-H SF1 `lineitem`, plus a small test table `h`.  ### Actual Behavior  Sirius runs embedded in MO through its C ABI (`docs/design/sirius-embedded.md`). A statement selects it with the existing hint, which is still spelled `/*+ SIDECAR */` (`pkg/frontend/sirius_hint.go`); no sidecar process is involved.  Any query run on embedded Sirius whose filter drops rows fails with  ``` native result cancelled / allocation account invariant failure ```  `allocation account invariant failure` is `mpool.ErrAllocationAccountInvariant` (`pkg/common/mpool/allocation_account.go`).  - Failing examples: `/*+ SIDECAR */ select count(*) from h where g = 1`, and TPC-H Q1, whose `l_shipdate <= date '1998-12-01' - interval 112 day` drops rows. As a result, Q1 cannot run on embedded Sirius at all. - Passing: the same queries without a WHERE clause, and filters that keep every row. For example, Q1 without its WHERE runs on embedded Sirius and matches the native result byte for byte. - Reproduces from a fresh restart, on main at d9ad58d2be and on f670e
 
-- **Issue #33824** (2026-12-04): **test: reduce S3 file service tree fixture I/O**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33429  ## What this PR does / why we need it:  The shared FileService tree test creates 32 objects despite testing directory hierarchy, sorting, empty and non-empty entries and deletion rather than object count. Reduce the fixture to two files in each directory. All existing hierarchy, ordering and deletion assertions are retained, while eliminating 24 writes and their fixture cleanup from the CS S3 smoke path.  This reduces load; it does not change the separate object-storage basic subtest's timeout or prove that an external S3 outage cannot time out.  Validation: - `TestS3FSFromSpecs/test/tree` on the disk-backed S3FS fixture, normal and race: pass. - Incremental golangci-lint for pkg/fileservice: pass; gofmt and diff checks pass. - Real RUH S3 before/after execution and CI remain to be verified. 
+- **Issue #33887** (2026-12-05): **test(python): align snapshot contracts with SQLAlchemy**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #31404.  ## What this PR does / why we need it:  The Python SDK CI in [#33875](https://github.com/matrixorigin/matrixone/pull/33875) fails with SQLAlchemy 2.0.59 and 2.1.10 because its new literal safety check rejects the uppercase `__[POSTCOMPILE_` compiler marker in synthetic snapshot names. MatrixOne stores `CREATE SNAPSHOT` identifiers in lowercase; the uppercase name in that test is not the stored name and does not identify the created snapshot.  Exercise the corresponding lowercase names as successful snapshot reads, including the existing cached-join integration fixture. Keep the uppercase marker as hostile input: compare against SQLAlchemy's own literal behavior, require a clear failure before the annotated query reaches the driver when upstream rejects it, and otherwise require the original text and other bind values to remain intact. Check both DBAPI execution and SQL compilation/export paths. No SDK production code, dependency range, or SQLAlchemy safety check is changed.  Validation on commit `e953faf6f0d2`:  - Python 3.12 with SQLAlchemy 1.4.54, 2.0.43, 2.0.59 and 2.1.10: 108 targeted snapshot cases passed per version. - Python 3.12: complete offline contract suites passed with SQLAlchemy 2.0.59 (3395 tests) and 2.1.10 (3403 tests), plus 116 subtests in each run. - An isolated MatrixOne v4.2.9 server and Python 3.12: all five sync/async client and session cached historica
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2385,663 +2406,297 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60baa261` (2026-12-03)
-**Commit Message**: fix(sql): preserve released 4.2 function identities on main (#33711)
+### Incident Patch 1: `b12bbdf8` (2026-12-04)
+**Commit Message**: fix(python-sdk): align execution with the 4.2.9 baseline (#32671)
 
 ## What type of PR is this?
 
 - [ ] API-change
 - [x] BUG
 - [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
+- [x] Documentation
 - [x] Test and CI
+- [ ] Feature
 - [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #33700
+Related to #30966, #31186, #32026, #32537, #32538, #32729, #32880 and
+#33310.
+
+Related to #32556 (closed), #32746 (native third-party reflection), and
+#33838 (4.2.9 qualification gap). These links do not assert that every
+issue has completed acceptance review.
 
 ## What this PR does / why we need it:
 
-The catalog persists a function's numeric ID, overload position and
-bound operands. Recent main reused released slots. Restoring the right
-name alone can still dispatch a three-argument conversion with two
-arguments, or accept the same input and store a different ENUM value.
+Use one Python SDK behavior baseline for official MatrixOne 4.2.9 and
+later releases. Older and development servers remain connectable using
+the same execution paths; unsupported operations retain server errors.
+The connected version is observable for diagnostics, not a general
+capability switch.
 
-- Restore the released 562–568 identities and ENUM overloads 305/1,
-306/1 and 307/1. Respect 4.2-dev allocations 637–641 and move the
-conflicting main registrations to 642–651, covering the UUID functions,
-percentile aggregates and internal predicates.
-- Resolve historical calls in the existing copy-on-write catalog path
-shared by defaults, generated columns, ON UPDATE and CHECK. For each
-untagged 4.2 ENUM conversion (display, text assignment and numeric
-assignment), make the implicit domain encoding explicit and dispatch the
-released overload. This preserves base-zero text ordinals and the
-release's IGNORE-
+- Consolidate transaction ownership, driver parameter shape, native
+error causes, SQL construction, export, query and reflection behavior.
+Stage objects returned through a Session reuse its load/export managers,
+mapped LOAD targets retain the model's database, and client-level
+transaction-control statements fail explicitly instead of silently usi
 
-**File**: `.github/ci/change-scope.cjs` (modified, +14/-5)
+**File**: `.agents/skills/mo-dev/SKILL.md` (modified, +10/-0)
 ```diff
-@@ -34,33 +34,41 @@ function category(path) {
- }
+@@ -7,6 +7,16 @@ Compatibility: designed for Codex CLI and compatible agents on supported
+ MatrixOne development platforms. Use the Go version in `go.mod`. CGo work also
+ requires the repository-supported compiler and matching native artifacts.
  
- const fileListLimit = 3000;
-+const fullPlan = () => ({ scope: 'full', sdk_required: true, registry_required: true });
-+function registryInput(path) {
-+  return (/^pkg\/sql\/plan\/function\/[^/]+\.go$/.test(path) && !path.endsWith('_test.go')) ||
-+    path.startsWith('optools/check-function-registry/') ||
-+    ['.github/ci/change-scope.cjs', '.github/workflows/entrypoint.yaml'].includes(path);
-+}
++## Python SDK server contract
++
++For `clients/python` work, use the contract in `clients/python/docs/design/release-quality.md`:
++official MatrixOne 4.2.9 and later releases are the supported baseline. Report the
++actual server version; branch on it only for a demonstrated API difference. Older
++and development servers remain connectable and use the same baseline behavior,
++with native errors preserved. Do not add old-version compatibility profiles or
++silent fallbacks. Validate public behavior and failure paths against real release
++servers; offline tests or skipped online jobs do not certify compatibility.
++
+ ## Outcome and core workflow
  
- function classify(files, expectedCount, forceFull = false) {
-   if (forceFull || !Array.isArray(files) || files.length === 0 ||
--      files.length !== expectedCount || files.length >= fileListLimit) return { scope: 'full', sdk_required: true };
-+      files.length !== expectedCount || files.length >= fileListLimit) return fullPlan();
-   const kinds = new Set();
-   const names = new Set();
-   let sdkRequired = false;
-+  let registryRequired = false;
-   for (const file of files) {
-     if (!file || !['added', 'modified', 'removed', 'renamed'].includes(file.status) ||
--        !validPath(file.filename) || names.has(file.filename)) return { scope: 'full', sdk_required: true };
-+        !validPath(file.filename) || names.has(file.filename)) return fullPlan();
-     names.add(file.filename);
-     const paths = [file.filename];
-     // Both kernel scope and SDK impact follow both sides of a rename.
-     if (file.status === 'renamed') {
--      if (!validPath(file.previous_filename)) return { scope: 'full', sdk_required: true };
-+      if (!validPath(file.previous_filename)) return fullPlan();
-       paths.push(file.previous_filename);
-     }
-     for (const path of paths) {
-       const kind = category(path);
-       kinds.add(kind);
-       sdkRequired ||= kind === 'sdk' || sdkControlPaths.includes(path);
-+      registryRequired ||= registryInput(path);
-     }
+ Produce the smallest general change that restores or introduces an explicit
+```
+
+**File**: `.agents/skills/mo-self-review/SKILL.md` (modified, +10/-0)
+```diff
+@@ -7,6 +7,16 @@ Compatibility: designed for Codex CLI and compatible agents with a MatrixOne
+ git working tree. Use `unhappy-path-audit` for deep Q1-Q3 ownership, wait, and
+ growth analysis.
+ 
++## Python SDK server contract
++
++For `clients/python` work, use the contract in `clients/python/docs/design/release-quality.md`:
++official MatrixOne 4.2.9 and later releases are the supported baseline. Report the
++actual server version; branch on it only for a demonstrated API difference. Older
++and development servers remain connectable and use the same baseline behavior,
++with native errors preserved. Do not add old-version compatibility profiles or
++silent fallbacks. Validate public behavior and failure paths against real release
++servers; offline tests or skipped online jobs do not certify compatibility.
++
+ ## Review contract
+ 
+ Cover every changed contract. Use one change/risk map to route deep analysis
+```
+
+**File**: `.claude/skills/mo-dev/SKILL.md` (modified, +10/-0)
+```diff
+@@ -10,6 +10,16 @@ metadata:
+ 
+ Compatibility: designed for Codex CLI and compatible agents on supported MatrixOne development platforms. Use the Go version declared by `go.mod`; CGo work also requires GNU Make, a supported C/C++ toolchain, and matching pre-built thirdparties.
+ 
++## Python SDK server contract
++
++For `clients/python` work, use the contract in `clients/python/docs/design/release-quality.md`:
++official MatrixOne 4.2.9 and later releases are the supported baseline. Report the
++actual server version; branch on it only for a demonstrated API difference. Older
++and development servers remain connectable and use the same baseline behavior,
++with native errors preserved. Do not add old-version compatibility profiles or
++silent fallbacks. Validate public behavior and failure paths against real release
++servers; offline tests or skipped online jobs do not certify compatibility.
++
+ ## Resource Map
+ 
+ Load only the reference needed for the task:
+```
+
+**File**: `.claude/skills/mo-self-review/SKILL.md` (modified, +10/-0)
+```diff
+@@ -9,6 +9,16 @@ metadata:
+ 
+ Compatibility: designed for Codex CLI and compatible agents. Requires a git working tree with a diff vs the base branch and the unhappy-path-audit skill (for Q1-Q3 depth).
+ 
++## Python SDK server contract
++
++For `clients/python` work, use the contract in `clients/python/docs/design/release-quality.md`:
++official MatrixOne 4.2.9 and later releases are the supported baseline. Report the
++actual server version; branch on it only for a demonstrated API difference. Older
++and development servers remain connectable and use the same baseline behavior,
++with native errors preserved. Do not add old-version compatibility profiles or
++silent fallbacks. Validate public behavior and failure paths against real release
++servers; offline tests or skipped online jobs do not certify compatibility.
++
+ ## Developer authority and blocker calibration
+ 
+ These rules apply to Codex, Claude, and every other compatible reviewing agent.
+```
+
+**File**: `.github/ci/change-scope.test.cjs` (modified, +13/-3)
+```diff
+@@ -745,7 +745,7 @@ test('the reusable SDK owner preserves the matrix and isolates untrusted checkou
+     ['push', true, false], ['workflow_dispatch', false, false], ['workflow_dispatch', true, true],
+   ]) assert.equal(runInNewContext(onlineExpression, { github: { event_name: event }, inputs: { online: enabled } }), expected);
+   assert.match(sections.online, /^    environment: matrixone-sdk-\$\{\{ matrix\.server \}\}$/m);
+-  assert.match(sections.online, /^        server: \['4\.2\.5', 'current-source'\]$/m);
++  assert.match(sections.online, /^        server: \['4\.2\.9', 'current-source'\]$/m);
+   const databaseGuard = sections.online.match(/      - name: Validate extended-suite database configuration\n        run: \|\n([\s\S]*?)(?=^      -)/m)[1];
+   for (const database of ['', 'sdk_contracts']) {
+     const result = spawnSync('bash', ['-eu', '-c', databaseGuard], {
+@@ -755,8 +755,18 @@ test('the reusable SDK owner preserves the matrix and isolates untrusted checkou
+     if (!database) assert.match(result.stderr, /Configure MATRIXONE_DATABASE/);
    }
-   kinds.delete('docs');
-   const scope = kinds.size === 0 ? 'docs' :
-     kinds.size === 1 ? [...kinds][0] : 'full';
--  return { scope, sdk_required: sdkRequired };
-+  return { scope, sdk_required: sdkRequired, registry_required: registryRequired };
- }
- 
- function rateLimit(error) {
-@@ -108,7 +116,7 @@ async function resolveScope({ github, context, forceFull, sleep = require('node:
-   }
-   const before = await readRevision();
-   if (!sameRevision(before)) throw new Error('PR revision changed; use the newer CI run');
--  let plan = { scope: 'full', sdk_required: true };
-+  let plan = fullPlan();
-   if (!forceFull && before.changed_files > 0 && before.changed_files < fileListLimit) {
-     try {
-       const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
-@@ -127,6 +135,7 @@ async function resolveScope({ github, context, forceFull, sleep = require('node:
-   return baseRef === 'main' ? plan : {
-     scope: plan.scope === 'sdk' ? 'full' : plan.scope,
-     sdk_required: false,
-+    registry_required: baseRef === '4.2-dev' && plan.registry_required,
-   };
- }
- 
+   assert.match(offline, /- name: Run required offline contracts without skips\n        run: python scripts\/run_contracts\.py --output offline-contracts/);
+-  assert.match(sections.online, /python scripts\/run_contracts\.py --server "\$SDK_SERVER_TARGET" --output online-contracts/);
+-  assert.ok(readFileSync(join(__dirname, '../../clients/python/scripts/run_contracts.py'), 'utf8').length > 0);
++  assert.match(sections.online, /python scripts\/run_contracts\.py --server "\$MO_SDK_TARGET" --output online-contracts/);
++  assert.match(sections.online, /^      MO_SDK_TARGET: \$\{\{ matrix\.server \}\}$/m);
++  assert.doesNotMatch(sections.online, /SDK_SERVER_TARGET:/);
++  const contractRunner = readFileSync(join(__dirname, '../../clients/python/scripts/run_contracts.py'), 'utf8');
++  const requiredSelection = contractRunner.match(/^FULL_SELECTION = \[([\s\S]*?)^\]/m);
++  assert.ok(requiredSelection, 'the required server selection must be explicit');
++  const requiredFiles = [...requiredSelection[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
++  const ignoredFiles = [...sections.online.matchAll(/--ignore=([^\s]+)/g)].map(match => match[1]);
++  assert.ok(requiredFiles.length > 0);
++  assert.match(sections.online, /python -m pytest tests\/online tests\/analytics /);
++  assert.equal(new Set(ignoredFiles).size, ignoredFiles.length, 'extended exclusions must be unique');
++  assert.deepEqual(ignoredFiles.sort(), requiredFiles.sort(), 'each required file runs once, outside the extended phase');
+   const group = sdk.match(/^  group: (.*)$/m)[1];
+   assert.ok(group.startsWith('python-sdk/'));
+   assert.ok(group.includes('github.event.pull_request.head.repo.full_name || github.repository'));
 ```
 
-**File**: `.github/ci/change-scope.test.cjs` (modified, +56/-36)
+**File**: `.github/workflows/python-sdk.yml` (modified, +10/-8)
 ```diff
-@@ -63,17 +63,17 @@ test('only narrow kernel test, documentation and SDK paths receive exemptions',
- 
- test('renames consider the old path, including production-to-doc and production-to-test', () => {
-   for (const filename of ['docs/a.md', 'pkg/README.md', 'BUILD.rst', 'pkg/a_test.go']) {
--    assert.deepEqual(classify([{ filename, previous_filename: 'pkg/a.go', status: 'renamed' }], 1), { scope: 'full', sdk_required: false });
-+    assert.deepEqual(classify([{ filename, previous_filename: 'pkg/a.go', status: 'renamed' }], 1), { scope: 'full', sdk_required: false, registry_required: false });
-   }
--  assert.deepEqual(classify([{ filename: 'pkg/b_test.go', previous_filename: 'pkg/a_test.go', status: 'renamed' }], 1), { scope: 'ut', sdk_required: false });
--  assert.deepEqual(classify([{ filename: 'pkg/a_test.go', status: 'removed' }], 1), { scope: 'ut', sdk_required: false });
--  assert.deepEqual(classify([{ filename: 'pkg/README.md', previous_filename: 'BUILD.rst', status: 'renamed' }], 1), { scope: 'docs', sdk_required: false });
-+  assert.deepEqual(classify([{ filename: 'pkg/b_test.go', previous_filename: 'pkg/a_test.go', status: 'renamed' }], 1), { scope: 'ut', sdk_required: false, registry_required: false });
-+  assert.deepEqual(classify([{ filename: 'pkg/a_test.go', status: 'removed' }], 1), { scope: 'ut', sdk_required: false, registry_required: false });
-+  assert.deepEqual(classify([{ filename: 'pkg/README.md', previous_filename: 'BUILD.rst', status: 'renamed' }], 1), { scope: 'docs', sdk_required: false, registry_required: false });
-   for (const [filename, previous_filename] of [
-     ['pkg/README.md', 'pkg/testdata/input.md'],
-     ['pkg/fixtures/input.rst', 'BUILD.rst'],
--  ]) assert.deepEqual(classify([{ filename, previous_filename, status: 'renamed' }], 1), { scope: 'full', sdk_required: false });
-+  ]) assert.deepEqual(classify([{ filename, previous_filename, status: 'renamed' }], 1), { scope: 'full', sdk_required: false, registry_required: false });
-   for (const status of ['added', 'removed']) {
--    assert.deepEqual(classify([{ filename: 'pkg/README.md', status }], 1), { scope: 'docs', sdk_required: false });
-+    assert.deepEqual(classify([{ filename: 'pkg/README.md', status }], 1), { scope: 'docs', sdk_required: false, registry_required: false });
-   }
- });
- 
-@@ -84,8 +84,8 @@ test('empty, capped, incomplete, duplicate and malformed lists fail closed', ()
-     [[{ ...file, status: 'renamed' }], 1], [[{ ...file, status: 'unknown' }], 1],
-     [[null], 1], [[modified(null)], 1],
-     [Array.from({ length: 3000 }, (_, i) => modified(`pkg/a${i}_test.go`)), 3000],
--  ]) assert.deepEqual(classify(files, count), { scope: 'full', sdk_required: true });
--  assert.deepEqual(classify([file], 1, true), { scope: 'full', sdk_required: true });
-+  ]) assert.deepEqual(classify(files, count), { scope: 'full', sdk_required: true, registry_required: true });
-+  assert.deepEqual(classify([file], 1, true), { scope: 'full', sdk_required: true, registry_required: true });
- });
- 
- function client({ files = [modified('pkg/a_test.go')], revisions, error = false, baseRef = 'main' } = {}) {
-@@ -107,8 +107,8 @@ function client({ files = [modified('pkg/a_test.go')], revisions, error = false,
- }
- 
- test('API failure falls back to full and both sides of pagination check the revision', async () => {
--  assert.deepEqual(await resolveScope(client()), { scope: 'ut', sdk_required: false });
--  assert.deepEqual(await resolveScope(client({ error: true })), { scope: 'full', sdk_required: true });
-+  assert.deepEqual(await resolveScope(client()), { scope: 'ut', sdk_required: false, registry_required: false });
-+  assert.deepEqual(await resolveScope(client({ error: true })), { scope: 'full', sdk_required: true, registry_required: true });
-   const { pr } = client();
-   const movedHead = { ...pr, head: { sha: 'new' } };
-   const movedBase = { ...pr, base: { ...pr.base, sha: 'new' } };
-@@ -140,7 +140,7 @@ test('scope planning recovers a confirmed throttle and still checks the live rev
-     };
-     const result = resolveScope({ ...fixture, sleep: async ms => waits.push(ms) });
-     if (stale) await assert.rejects(result, /revision changed while classifying/);
--    else assert.deepEqual(await result, { scope: 'ut', sdk_required: false });
-+    else assert.deepEqual(await result, { scope: 'ut', sdk_required: false, registry_required: false });
-     assert.deepEqual(waits, [60_000]);
-     assert.equal(reads, 3);
-   }
-@@ -175,7 +175,7 @@ test('a new explicit rate-limit hint can shorten the retry delay', async () => {
-     return get(...args);
-   };
-   assert.deepEqual(await resolveScope({ ...fixture, sleep: async ms => waits.push(ms) }),
--    { scope: 'ut', sdk_required: false });
-+    { scope: 'ut', sdk_required: false, registry_required: false });
-   assert.deepEqual(waits, [60_000, 5_000]);
- });
- 
-@@ -195,7 +195,7 @@ test('limited file pagination keeps full CI and still verifies the live revision
-       throw Object.assign(new Error
+@@ -169,7 +169,12 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        server: ['4.2.5', 'current-source']
++        # The published release is the SDK compatibility target: equivalent
++        # results or exact actionable SDK limitations, with state/cleanup checks.
++        # current-source additionally proves complete native-feature positives.
++        # Advance the pinned release and verified environment identity together.
++        # See clients/python/docs/design/release-quality.md.
++        server: ['4.2.9', 'current-source']
+     environment: matrixone-sdk-${{ matrix.server }}
+     defaults:
+       run:
+@@ -186,12 +191,13 @@ jobs:
+       MO_PASSWORD: ${{ secrets.MATRIXONE_PASSWORD }}
+       MO_DATABASE: ${{ vars.MATRIXONE_DATABASE }}
+       MO_SDK_EXPECT_VERSION: ${{ vars.MO_SDK_EXPECT_VERSION }}
++      # Matrix/environment count stays unchanged; the runner checks full identity.
++      MO_SDK_TARGET: ${{ matrix.server }}
+       MO_SDK_EXPECT_REVISION: ${{ vars.MO_SDK_EXPECT_REVISION }}
+       MO_SDK_EXPORT_DIR: ${{ vars.MO_SDK_EXPORT_DIR }}
+       MO_SDK_EXPORT_LOCAL_DIR: ${{ vars.MO_SDK_EXPORT_LOCAL_DIR }}
+       MO_SDK_DISPOSABLE_SERVER: ${{ vars.MO_SDK_DISPOSABLE_SERVER }}
+       MO_ANALYTICS_ONLINE: '1'
+-      MO_EXPECT_STAGE_LITERAL_SUPPORT: ${{ matrix.server == 'current-source' && '1' || '0' }}
+       MO_SDK_ONLINE: '1'
+       MO_SECOND_CN_PORT: ${{ vars.MO_SECOND_CN_PORT }}
+       MO_ANALYTICS_S3_ENDPOINT: ${{ vars.MO_ANALYTICS_S3_ENDPOINT }}
+@@ -211,15 +217,11 @@ jobs:
+       - name: Install SDK and integration dependencies
+         run: python -m pip install -e '.[test]' 'SQLAlchemy[asyncio]>=2,<3' pytest-asyncio duckdb pandas polars 'moto[server]' boto3
+       - name: Run required server contracts with identity and zero-skip checks
+-        env:
+-          SDK_SERVER_TARGET: ${{ matrix.server }}
+-        run: python scripts/run_contracts.py --server "$SDK_SERVER_TARGET" --output online-contracts
++        run: python scripts/run_contracts.py --server "$MO_SDK_TARGET" --output online-contracts
+       - name: Run existing extended integration suite
+-        env:
+-          MO_SDK_TARGET: ${{ matrix.server }}
+         run: |
+           python -m pip install -e '.[analytics]'
+-          python -m pytest tests/online tests/analytics --ignore=tests/online/test_sdk_quality_contracts.py --ignore=tests/online/test_sdk_manager_contracts.py --ignore=tests/online/test_sdk_search_contracts.py --ignore=tests/online/test_sdk_wave2_contracts.py -o addopts='' -q --tb=short --junitxml=online-extended.xml
++          python -m pytest tests/online tests/analytics --ignore=tests/online/test_sdk_quality_contracts.py --ignore=tests/online/test_sdk_manager_contracts.py --ignore=tests/online/test_sdk_search_contracts.py --ignore=tests/online/test_sdk_wave2_contracts.py --ignore=tests/online/test_sdk_release_contracts.py -o addopts='' -q --tb=short --junitxml=online-extended.xml
+       - name: Report actual integration coverage
+         if: always()
+         run: |
 ```
 
-**File**: `.github/workflows/entrypoint.yaml` (modified, +17/-1)
+**File**: `clients/python/README.md` (modified, +15/-2)
 ```diff
-@@ -56,7 +56,9 @@ jobs:
-           repository: ${{ github.repository }}
-           ref: ${{ github.workflow_sha }}
-           persist-credentials: false
--          sparse-checkout: .github/ci
-+          sparse-checkout: |
-+            .github/ci
-+            optools/check-function-registry
-       - uses: actions/github-script@v7
-         id: scope
-         if: ${{ steps.check_pr_valid.outputs.pull_valid == 'true' && github.base_ref != '3.0-dev' }}
-@@ -68,6 +70,7 @@ jobs:
-             const plan = await resolveScope({ github, context, forceFull: process.env.FORCE_FULL === 'true' });
-             core.setOutput('scope', plan.scope);
-             core.setOutput('sdk_required', String(plan.sdk_required));
-+            core.setOutput('registry_required', String(plan.registry_required));
-             await core.summary.addHeading('CI change scope').addRaw(`Selected: ${plan.scope}; SDK required: ${plan.sdk_required}`).write();
-       - id: plan
-         name: Assign both BVT groups
-@@ -89,6 +92,19 @@ jobs:
-             echo "- Generation: ${generation}"
-           } >> "$GITHUB_STEP_SUMMARY"
+@@ -777,7 +777,20 @@ if client.check_version_compatibility('3.0.0', '>='):
  
-+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-+        if: steps.scope.outputs.registry_required == 'true'
-+        with:
-+          go-version-file: go.mod
-+          cache: false
-+      - name: Check released and peer function identities
-+        if: steps.scope.outputs.registry_required == 'true'
-+        env:
-+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
-+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-+        run: bash optools/check-function-registry/ci.sh "$BASE_BRANCH" "$BASE_SHA" "$HEAD_SHA"
-+
-   docs-check:
-     name: Documentation whitespace check
-     needs: preflight
-```
-
-**File**: `optools/check-function-registry/ci.sh` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+#!/usr/bin/env bash
-+# Run in the trusted workflow checkout. The compared revisions are read as data.
-+set -euo pipefail
-+
-+base_branch=${1:?expected target branch}
-+base=${2:?expected target commit}
-+head=${3:?expected candidate commit}
-+# Immutable snapshots from the original cross-branch inventory. A new change
-+# on either side must not be grandfathered as a pre-existing difference.
-+release_base=6c05e42f9f660a207077b050b8ec285ccf3f8103 # v4.2.9
-+case "$base_branch" in
-+  main) peer=4.2-dev; peer_base=91c07b2f4d2a744fb42d96d42e8d3df4e0c6404c ;;
-+  4.2-dev) peer=main; peer_base=a5221e4b2a5c73c4591a72693f84282344b448ff ;;
-+  *) echo "Unsupported registry branch: $base_branch" >&2; exit 1 ;;
-+esac
-+release=$(git ls-remote --refs --tags origin 'refs/tags/v4.2.*' |
-+  awk '$2 ~ /^refs\/tags\/v4\.2\.[0-9]+$/ {print $2}' | sort -V | tail -1)
-+[[ -n "$release" ]] || { echo "No stable 4.2 release found" >&2; exit 1; }
-+fetch_options=()
-+if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-+  fetch_options+=(--depth=1 --filter=blob:none)
-+fi
-+missing=()
-+for ref in "$base" "$head" "$release_base" "$peer_base"; do
-+  GIT_NO_LAZY_FETCH=1 git rev-parse --verify --quiet --end-of-options "$ref^{commit}" >/dev/null || missing+=("$ref")
-+done
-+git fetch -q --no-tags "${fetch_options[@]}" origin "${missing[@]}" \
-+  "+$release:refs/registry/release" "+refs/heads/$peer:refs/registry/peer"
-+release_sha=$(git rev-parse 'refs/registry/release^{commit}')
-+peer_sha=$(git rev-parse 'refs/registry/peer^{commit}')
-+echo "Release $release ($release_sha), peer $peer ($peer_sha), candidate $head"
-+GO111MODULE=off go run ./optools/check-function-registry/main.go \
-+  -base "$base" -release-base "$release_base" -peer-base "$peer_base" "$release_sha" "$head" "$peer_sha"
-```
-
-**File**: `optools/check-function-registry/main.go` (added, +454/-0)
-```diff
-@@ -0,0 +1,454 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+// check-function-registry compares the wire identities used by stored SQL plans.
-+package main
-+
-+import (
-+	"archive/tar"
-+	"bytes"
-+	"crypto/sha256"
-+	"flag"
-+	"fmt"
-+	"go/ast"
-+	"go/constant"
-+	"go/format"
-+	"go/parser"
-+	"go/token"
-+	"go/types"
-+	"io"
-+	"maps"
-+	"os"
-+	"os/exec"
-+	"path"
-+	"slices"
-+	"strconv"
-+	"strings"
-+)
-+
-+const registryPath = "pkg/sql/plan/function/"
-+
-+type registry struct {
-+	byName map[string]int
-+	byID   map[int]string
-+	calls  map[string][]signature
-+}
-+
-+func numericID(expr ast.Expr) (int, bool) {
-+	literal, ok := expr.(*ast.BasicLit)
-+	if !ok || literal.Kind != token.INT {
-+		return 0, false
-+	}
-+	n, err := strconv.ParseUint(literal.Value, 0, 31)
-+	return int(n), err == nil
-+}
-+
-+func readIDs(source *ast.File) (registry, error) {
-+	for _, decl := range source.Decls {
-+		group, ok := decl.(*ast.GenDecl)
-+		if !ok || group.Tok != token.CONST || !slices.ContainsFunc(group.Specs, func(spec ast.Spec) bool {
-+			return spec.(*ast.ValueSpec).Names[0].Name == "FUNCTION_END_NUMBER"
-+		}) {
-+			continue
-+		}
-+		ids := registry{byName: make(map[string]int), byID: make(map[int]string)}
-+		for _, spec := range group.Specs {
-+			value := spec.(*ast.ValueSpec)
-+			name := value.Names[0].Name
-+			if name == "FUNCTION_END_NUMBER" {
-+				continue
-+			}
-+			if len(value.Names) != 1 || len(value.Values) != 1 {
-+				return registry{}, fmt.Errorf("%s needs a single explicit ID", name)
-+			}
-+			id, ok := numericID(value.Values[0])
-+			if !ok {
-+				return registry{}, fmt.Errorf("%s needs an explicit non-negative numeric ID", name)
-+			}
-+			if previous, exists := ids.byID[id]; exists {
-+				return registry{}, fmt.Errorf("ID %d is used by both %s and %s", id, previous, name)
-+			}
-+			ids.byName[name], ids.byID[id] = id, name
-+		}
-+		return ids, nil
-+	}
-+	return registry{}, fmt.Errorf("function ID constants not found")
-+}
-+
-+func field(lit *ast.CompositeLit, name string) ast.Expr {
-+	for _, element := range lit.Elts {
-+		pair, ok := element.(*ast.KeyValueExpr)
-+		if !ok {
-+			continue
-+		}
-+		if key, ok := pair.Key.(*ast.Ident); ok && key.Name == name {
-+			return pair.Value
-+		}
-+	}
-+	return nil
-+}
-+
-+// treeSource holds the declarations needed to describe a registry without
-+// executing another branch's Go code or building its native dependencies.
-+type treeSource struct {
-+	constants *types.Package
-+	decls     map[string]ast.Node
-+	lists     map[string]*ast.CompositeLit
-+	ids       *ast.File
-+}
-+
-+// Load a single Git subtree. Reading the package together also finds overload
-+// factories and return-type helpers kept outside the four registration files.
-+func loadRegistry(ref string) (registry, error) {
-+	tree, err := exec.Command("git", "rev-parse", "--verify", "--end-of-options", ref+":"+strings.TrimSuffix(registryPath, "/")).Output()
-+	if err != nil {
-+		return registry{}, fmt.Errorf("resolve %s: %w", ref, err)
-+	}
-+	data, err := exec.Command("git", "archive", strings.TrimSpace(string(tree)), ":(glob)*.go", ":(exclude,glob)*_test.go").Output()
-+	if err != nil {
-+		return registry{}, fmt.Errorf("read function registry at %s: %w", ref, err)
-+	}
-+	src := treeSource{decls: make(map[string]ast.Node), lists: make(map[string]*ast.CompositeLit)}
-+	fset := token.NewFileSet()
-+	var constFiles []*ast.File
-+	files := tar.NewReader(bytes.NewReader(data))
-+	for {
-+		entry, err := files.Next()
-+		if err == io.EOF {
-+			break
-+		}
-+		if err != nil {
-+			return registry{}, err
-+		}
-+		if path.Dir(entry.Name) != "." || !strings.HasSuffix(entry.Name, ".go") || strings.HasSuffix(entry.Name, "_test.go") {
-+			continue
-+		}
-+		f, err := parser.ParseFile(fset, entry.Name, files, parser.SkipObjectResolution)
-+		if err != nil {
-+			return registry{}, err
-+		}
-+		for n := range ast.Preorder(f) {
-+			if lit, ok := n.(*ast.CompositeLit); ok {
-+				lit.Elts = slices.DeleteFunc(lit.Elts, func(e ast.Expr) bool {
-+					pair, ok := e.(*ast.KeyValueExpr)
-+					if !ok {
-+						return false
-+					}
-+					key, ok := pair.Key.(*ast.Ident)
-+					return ok && (key.Name == "newOp" || key.Name == "checkFn")
-+				})
-+			}
-+		}
-+		if path.Base(entry.Name) == "function_id.go" {
-+			src.ids = f
-+		}
-+		constFile := &ast.File{Name: f.Name, FileStart: f.FileStart, FileEnd: f.FileEnd}
-+		for _, decl := range f.Decls {
-+			switch d := decl.(type) {
-+			case *ast.FuncDecl:
-+				if d.Recv == nil {
-+					src.decls[d.Name.Name] = d.B
-```
-
-**File**: `optools/check-function-registry/main_test.go` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"fmt"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// Use Git trees just as the CLI uses release tags. The fixture has a persisted
-+// ENUM conversion below 562, a newer allocation, and an unrelated older ID.
-+func TestReleaseAndPeerRegistries(t *testing.T) {
-+	t.Chdir(t.TempDir())
-+	git := func(args ...string) string {
-+		t.Helper()
-+		out, err := exec.Command("git", args...).CombinedOutput()
-+		require.NoError(t, err, string(out))
-+		return strings.TrimSpace(string(out))
-+	}
-+	git("init", "-q")
-+	require.NoError(t, os.MkdirAll(registryPath, 0755))
-+	require.NoError(t, os.WriteFile(filepath.Join(registryPath, "function.go"), []byte(
-+		"package function\nconst (_ = iota; second)\nfunc initAllSupportedFunctions(){for _, f := range builtins { registry[f.functionId] = f }}\n"), 0644))
-+	const ids = "OLD = 17\nCAST_VALUE_TO_INDEX = 306\nLOAD_TEXT = 562\n"
-+	const zero = `{overloadId:0, args:[]T{varchar}, retType:func(in []T) T { return varchar }},`
-+	const one = `{overloadId:1, args:[]T{varchar, tag}, retType:func(in []T) T { return varchar }},`
-+	const two = `{overloadId:2, args:[]T{varchar, tag, coll}, retType:func(in []T) T { return varchar }},`
-+	snapshot := func(declarations, casts string, old ...string) string {
-+		t.Helper()
-+		write := func(file, contents string) {
-+			t.Helper()
-+			require.NoError(t, os.WriteFile(filepath.Join(registryPath, file), []byte("package function\n"+contents), 0644))
-+		}
-+		write("function_id.go", "const (\n"+declarations+"FUNCTION_END_NUMBER = 600\n)\n")
-+		defs := "var builtins = []FuncNew{{functionId:LOAD_TEXT,Overloads:[]overload{" + zero + "}},"
-+		if len(old) > 0 {
-+			defs += "{functionId:OLD,Overloads:" + old[0] + "},"
-+		}
-+		if casts != "" {
-+			defs += "{functionId:CAST_VALUE_TO_INDEX,Overloads:[]overload{" + casts + "}},"
-+		}
-+		write("list_builtIn.go", defs+"}\n")
-+		git("add", "--", registryPath)
-+		return git("write-tree")
-+	}
-+	release := snapshot(ids, zero+one)
-+	for _, tc := range []struct {
-+		name, ids, casts, releaseError, peerError string
-+	}{
-+		{"append overload", ids, zero + one + two, "", ""},
-+		{"equivalent numeric declarations", strings.Replace(ids, "306", "0x132", 1), strings.Replace(zero, "overloadId:0,", "", 1) + one, "", ""},
-+		{"named ordinal has the same value", ids, zero + strings.Replace(one, "overloadId:1", "overloadId:int(second)", 1), "", ""},
-+		{"named ordinal has the wrong value", ids, zero + strings.Replace(one, "overloadId:1", "overloadId:second + 1", 1), "position 1 has ID 2", "position 1 has ID 2"},
-+		{"rename unused parameter", ids, strings.ReplaceAll(zero+one, "in []T", "[]T"), "", ""},
-+		{"remove released ordinal", ids, zero, "overload 1 changed", "overload 1 changed"},
-+		{"different argument type", ids, zero + strings.Replace(one, "varchar, tag", "number, tag", 1), "overload 1 changed", "overload 1 changed"},
-+		{"different result type", ids, zero + strings.Replace(one, "return varchar", "return number", 1), "overload 1 changed", "overload 1 changed"},
-+		{"reorder overloads", ids, one + zero, "position 0", "position 0"},
-+		{"remove released function", strings.ReplaceAll(ids, "CAST_VALUE_TO_INDEX = 306\n", ""), "", "released function CAST_VALUE_TO_INDEX", "function CAST_VALUE_TO_INDEX"},
-+		{"reuse old numeric ID", strings.ReplaceAll(ids, "OLD =", "OTHER ="), zero + one, "ID 17 belongs to", "ID 17 belongs to"},
-+		{"move existing ID", strings.ReplaceAll(ids, "OLD = 17", "OLD = 18"), zero + one, "OLD uses IDs", "OLD uses IDs"},
-+		{"duplicate ID", ids + "COLLISION = 562\n", zero + one, "ID 562 is used by both", "ID 562 is used by both"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			head := snapshot(tc.ids, tc.casts)
-+			for _, peer := range []bool{false, true} {
-+				want := tc.releaseError
-+				if peer {
-+					want = tc.peerError
-+				}
-+				source, err := loadRegistry(release)
-+				require.NoError(t, err)
-+				candidate, err := loadRegistry(head)
-+				if err == nil {
-+					err = compare(source, candidate, source, source, peer)
-+				}
-+				if want == "" {
-+					require.NoError(t, err)
-+				} else {
-+					require.ErrorContains(t, err, want)
-+				}
-+			}
-+		})
-+	}
-+	// A previous difference is identified by its exact source and target slots.
-+	// Aligning them is safe. Changing either side again needs review.
-+	overloa
-```
-
-**File**: `pkg/cnservice/server.go` (modified, +2/-1)
-```diff
-@@ -65,6 +65,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/sql/compile"
- 	sqliceberg "github.com/matrixorigin/matrixone/pkg/sql/iceberg"
- 	sqlmongodb "github.com/matrixorigin/matrixone/pkg/sql/mongodb"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan"
- 	"github.com/matrixorigin/matrixone/pkg/txn/client"
- 	"github.com/matrixorigin/matrixone/pkg/txn/clock"
- 	"github.com/matrixorigin/matrixone/pkg/txn/rpc"
-@@ -1236,9 +1237,9 @@ func (s *service) initShardService() {
+ ## MatrixOne Version Support
  
- func (s *service) initPartitionService() {
- 	store := partitionservice.NewStorage(
--		s.cfg.UUID,
- 		s.sqlExecutor,
- 		s.storeEngine,
-+		plan.DecodePartitionExpressions,
- 	)
- 	s.partitionService = partitionservice.NewService(
- 		s.getPartitionServiceConfig(),
+-The SDK automatically detects MatrixOne backend versions and handles compatibility:
++The SDK uses MatrixOne 4.2.9 as its common behavior baseline and targets official
++4.2.9 and later releases. The actual connected server version is available for
++diagnostics; only APIs with a demonstrated server-version difference should
++branch on it. Older and development servers remain connectable and use the same
++baseline behavior, but are not covered by the release compatibility promise.
++Unsupported operations retain the server error. See the
++[server compatibility contract](docs/design/release-quality.md).
++
++The official 4.2.9 server rejects `VECF4` and `VECF8` SQL columns, even though
++the SDK can encode those cell formats. End-to-end support remains tracked in
++[#33838](https://github.com/matrixorigin/matrixone/issues/33838).
++
++Version parsing recognizes these formats; a parsed version alone does not prove
++feature availability:
+ 
+ - **Development Version**: `8.0.30-MatrixOne-v` → `999.0.0` (highest priority)
+ - **Release Version**: `8.0.30-MatrixOne-v3.0.0` → `3.0.0`
+@@ -786,7 +799,7 @@ The SDK automatically detects MatrixOne backend versions and handles compatibili
+ ```python
+ # Check if running development version
+ if client.is_development_version():
+-    print("Running development version - all features available")
++    print("Running a development build; qualify the capabilities you use")
+ else:
+     print(f"Running release version: {client.get_backend_version()}")
+ ```
 ```
 
-**File**: `pkg/container/types/enum_domain.go` (added, +91/-0)
+**File**: `clients/python/README_USER.md` (modified, +13/-4)
 ```diff
-@@ -0,0 +1,91 @@
-+// Copyright 2021 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -230,8 +230,7 @@ client.disconnect()
+ Install `pip install 'matrixone-python-sdk[analytics]'`. These synchronous APIs
+ reuse native external tables and Arrow IPC LOAD. Arrow LOAD must be supported
+ and enabled on the connected server; the SDK does not infer capability from a
+-version number. The local implementation was tested on an October 2026 source
+-build, not the published 4.2.5 binary.
++version number. Release support requires validation on the exact server release.
+ 
+ ```python
+ # Files must be visible to both Python (schema inference) and MatrixOne (scan).
+@@ -737,7 +736,17 @@ if client.check_version_compatibility('3.0.0', '>='):
+ 
+ ## MatrixOne Version Support
+ 
+-The SDK automatically detects MatrixOne backend versions and handles compatibility:
++The SDK targets official MatrixOne 4.2.9 and later releases using one common
++behavior baseline. Older and development servers remain connectable, but are not
++release-qualified; unsupported operations preserve the server error. The actual
++server version is for diagnostics and narrowly justified API differences, not a
++feature guarantee. See [the compatibility contract](docs/design/release-quality.md).
 +
-+package types
++The official 4.2.9 server rejects `VECF4` and `VECF8` SQL columns, even though
++the SDK can encode those cell formats. End-to-end support remains tracked in
++[#33838](https://github.com/matrixorigin/matrixone/issues/33838).
 +
-+import (
-+	"math"
-+	"strings"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+)
-+
-+const (
-+	EnumEncodingLegacy uint32 = iota
-+	EnumEncodingFramed
-+)
-+
-+type EnumMembers []string
-+
-+// DecodeEnumMembers reads the explicitly tagged domain used by released 4.2
-+// expressions. Framed members can contain commas and empty strings.
-+func DecodeEnumMembers(payload string, encoding uint32) (EnumMembers, error) {
-+	switch encoding {
-+	case EnumEncodingLegacy:
-+		if uint64(len(payload)) > math.MaxUint32 || strings.Count(payload, ",") >= MaxEnumLen {
-+			return nil, moerr.NewInvalidInputNoCtx("ENUM member definition exceeds capacity")
-+		}
-+		return strings.Split(payload, ","), nil
-+	case EnumEncodingFramed:
-+	default:
-+		return nil, moerr.NewInvalidInputNoCtxf("unsupported ENUM member encoding %d", encoding)
-+	}
-+
-+	count, rest, err := readEnumDomainSize(payload, '#', MaxEnumLen)
-+	if err != nil || count == 0 {
-+		return nil, moerr.NewInvalidInputNoCtx("invalid ENUM member count framing")
-+	}
-+	// Even an empty member requires "0:". Bound allocation by actual input.
-+	if count > uint64(len(rest)/2) {
-+		return nil, moerr.NewInvalidInputNoCtx("truncated ENUM member definition")
-+	}
-+	members := make(EnumMembers, 0, int(count))
-+	for range int(count) {
-+		length, tail, err := readEnumDomainSize(rest, ':', math.MaxUint32)
-+		if err != nil {
-+			return nil, err
-+		}
-+		if length > uint64(len(tail)) {
-+			return nil, moerr.NewInvalidInputNoCtx("truncated ENUM member value")
-+		}
-+		members = append(members, tail[:int(length)])
-+		rest = tail[int(length):]
-+	}
-+	if rest != "" {
-+		return nil, moerr.NewInvalidInputNoCtx("trailing bytes in ENUM member definition")
-+	}
-+	return members, nil
-+}
-+
-+func readEnumDomainSize(input string, delimiter byte, limit uint64) (uint64, string, error) {
-+	var value uint64
-+	for i := 0; i < len(input); i++ {
-+		c := input[i]
-+		if c == delimiter {
-+			if i == 0 || (i > 1 && input[0] == '0') {
-+				break
-+			}
-+			return value, input[i+1:], nil
-+		}
-+		if c < '0' || c > '9' {
-+			break
-+		}
-+		digit := uint64(c - '0')
-+		if value > (limit-digit)/10 {
-+			break
-+		}
-+		value = value*10 + digit
-+	}
-+	return 0, "", moerr.NewInvalidInputNoCtx("invalid ENUM member length framing")
-+}
++Version parsing recognizes these formats:
+ 
+ - **Development Version**: `8.0.30-MatrixOne-v` → `999.0.0` (highest priority)
+ - **Release Version**: `8.0.30-MatrixOne-v3.0.0` → `3.0.0`
+@@ -746,7 +755,7 @@ The SDK automatically detects MatrixOne backend versions and handles compatibili
+ ```python
+ # Check if running development version
+ if client.is_development_version():
+-    print("Running development version - all features available")
++    print("Running a development build; qualify the capabilities you use")
+ else:
+     print(f"Running release version: {client.get_backend_version()}")
+ ```
 ```
 
 ---
 
-### Incident Patch 2: `21ef6a85` (2026-12-04)
-**Commit Message**: perf(group): stop group-by workers queueing on the CN memory budget (#33793)
+### Incident Patch 2: `104f632b` (2026-12-04)
+**Commit Message**: fix(top): keep tiny large-limit results resident (#33693)
 
 ## What type of PR is this?
 
 - [ ] API-change
-- [ ] BUG
+- [x] BUG
 - [x] Improvement
 - [ ] Documentation
 - [ ] Feature
@@ -3050,997 +2705,1476 @@ release's IGNORE-
 
 ## Which issue(s) this PR fixes:
 
-issue #33792
+Closes #33681
 
 ## What this PR does / why we need it:
 
-Group-by workers queue on the CN memory budget's locks. For every
-256-row chunk that adds groups, the group operator asks the budget for
-its advisory retained limit (`RetainedLimit`) and raises its
-spill-recovery floor (`EnsureCapacity`). Both calls take CN-wide
-mutexes. At SF100, TPC-H Q18 makes 2.4M of these calls per run, and the
-goroutine dumps show most of the group workers parked on `headroomMu`.
+`LIMIT` is an upper bound, not an estimate of input cardinality. A five-row ordered query could enter Top's spill path just because its limit exceeded 16,384, and fail when the automatic spill budget was unavailable.
 
-Changes:
+Top uses its existing resident and spill paths according to input size and resource admission:
 
-- **`RetainedLimit`** reads a fresh memory sample under `b.mu` and takes
-`headroomMu` only when the sample has expired. This is the rule
-`memoryHeadroomRefreshNeededLocked` documents and the one admission
-(`acquireMemoryWithClass`) already follows.
-- **The group chunk check** (`needAdaptiveSpillForChunk`) reuses the
-last advisory limit while retained memory is below 7/8 of it. The
-per-batch check still refreshes the limit, and near the limit every
-chunk still ask
+- Keep small inputs resident when needed; use bulk spill when the input and resources warrant it. Consider query, shared CN, and operator memory limits, plus query and CN spill disk and file-descriptor headroom.
+- When resident rows migrate, write retained winners and only the unprocessed input suffix. Checked encoding of borrowed vector windows writes their referenced variable-length payloads, so discarded prefixes and replaced payloads do not consume spill budget.
+- At resident pressure, compact when the pending row fits and the accumulated replacement history is at least half th
 
-**File**: `pkg/sql/colexec/group/allocation_account_test.go` (modified, +113/-0)
+**File**: `pkg/container/vector/marshal_test.go` (modified, +66/-1)
 ```diff
-@@ -628,6 +628,119 @@ func TestGroupAdaptiveSpillProjectsRecoveryGrowth(t *testing.T) {
- 	ctr.hr.TxnItr = nil
+@@ -266,13 +266,46 @@ func TestOwnedVarlenaMarshalKeepsBulkLayout(t *testing.T) {
+ 	// A window is a read-only reference to the whole area; it marshals only its rows.
+ 	window, err := vec.Window(2, 3)
+ 	require.NoError(t, err)
+-	defer window.Free(window.MPool())
++	defer window.Free(nil)
+ 	windowEncoded, err := window.MarshalBinary()
+ 	require.NoError(t, err)
+ 	windowDecoded := new(Vector)
+ 	defer windowDecoded.Free(nil)
+ 	require.NoError(t, windowDecoded.UnmarshalBinary(windowEncoded))
+ 	require.Equal(t, values[2], windowDecoded.GetBytesAt(0))
++	require.Equal(t, values[2], windowDecoded.GetArea(), "a window must not encode unrelated area bytes")
++
++	empty, err := vec.Window(1, 1)
++	require.NoError(t, err)
++	defer empty.Free(nil)
++	emptyEncoded, err := empty.MarshalBinary()
++	require.NoError(t, err)
++	emptyDecoded := new(Vector)
++	defer emptyDecoded.Free(nil)
++	require.NoError(t, emptyDecoded.UnmarshalBinary(emptyEncoded))
++	require.Empty(t, emptyDecoded.GetArea())
++
++	full, err := vec.Window(0, vec.Length())
++	require.NoError(t, err)
++	defer full.Free(nil)
++	fullPlan, err := full.PrepareMarshalBinary()
++	require.NoError(t, err)
++	require.False(t, fullPlan.canonicalVarlen, "a full window can retain bulk serialization")
++
++	nullConst, err := NewConstBytes(types.T_varchar.ToType(), values[1], 4, mp)
++	require.NoError(t, err)
++	defer nullConst.Free(mp)
++	nullConst.SetNull(0)
++	nullWindow, err := nullConst.Window(1, 3)
++	require.NoError(t, err)
++	defer nullWindow.Free(nil)
++	nullEncoded, err := nullWindow.MarshalBinary()
++	require.NoError(t, err)
++	nullDecoded := new(Vector)
++	defer nullDecoded.Free(nil)
++	require.NoError(t, nullDecoded.UnmarshalBinary(nullEncoded))
++	require.True(t, nullDecoded.IsNull(0))
++	require.Empty(t, nullDecoded.GetArea())
  }
  
-+// Every chunk that adds groups checks the advisory limit. Well below the last
-+// limit it must not ask the shared CN budget again; near the limit it must, and
-+// the per-batch check always refreshes the limit.
-+func TestGroupAdaptiveSpillChunkChecksReuseTheLastLimit(t *testing.T) {
-+	budget := process.MustNewExecutionResourceBudget(64<<20, 64<<20)
-+	generation, err := budget.OpenGeneration(1)
-+	require.NoError(t, err)
-+	defer generation.Close()
-+	participant, err := generation.RegisterMemoryGrowthParticipant()
-+	require.NoError(t, err)
+ func TestNullableFixedWidthMarshalDoesNotCastAsVarlena(t *testing.T) {
+@@ -296,6 +329,33 @@ func TestNullableFixedWidthMarshalDoesNotCastAsVarlena(t *testing.T) {
+ 	require.True(t, decoded.IsNull(1))
+ }
+ 
++func TestVarlenaWindowMarshalKeepsReorderedRows(t *testing.T) {
 +	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
-+	hash, err := hashmap.NewIntHashMap(false, mp)
-+	require.NoError(t, err)
-+	defer func() {
-+		hash.Free()
++	vec := NewVec(types.T_varchar.ToType(), mp)
++	t.Cleanup(func() {
++		vec.Free(mp)
 +		require.Zero(t, mp.CurrNB())
-+	}()
-+	hash.AddGroups(1)
-+	ctr := container{
-+		mp:                      mp,
-+		budget:                  generation,
-+		mtyp:                    H8,
-+		autoSpill:               true,
-+		memoryGrowthParticipant: participant,
++	})
++	values := [][]byte{
++		bytes.Repeat([]byte("a"), 32),
++		bytes.Repeat([]byte("b"), 32),
++		bytes.Repeat([]byte("c"), 32),
 +	}
-+	ctr.hr.Hash = hash
-+	ctr.hr.TxnItr = hash.NewTransactionalIterator()
-+	defer func() {
-+		ctr.releaseMemoryGrowthParticipant()
-+		require.Zero(t, ctr.adaptiveLimit)
-+		ctr.hr.Hash = nil
-+		ctr.hr.TxnItr = nil
-+	}()
-+	analyzer := process.NewAnalyzer(0, false, false, "group")
-+	checks := func() int64 {
-+		return analyzer.GetOpStats().ExtraStats["GroupAdaptiveSpillChecks"]
-+	}
-+
-+	spill, err := ctr.needAdaptiveSpillForChunk(analyzer, 0)
++	require.NoError(t, AppendBytesList(vec, values, nil, mp))
++	require.NoError(t, vec.Permute([]int64{2, 0, 1}, mp))
++	window, err := vec.Window(0, 2)
 +	require.NoError(t, err)
-+	require.False(t, spill)
-+	require.Equal(t, int64(1), checks(), "no limit is known yet")
-+	limit := ctr.adaptiveLimit
-+	require.NotZero(t, limit)
-+	used := uint64(ctr.memUsed())
-+	require.Less(t, used, limit-limit/8)
-+
-+	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, 1<<10)
++	t.Cleanup(func() { window.Free(nil) })
++	encoded, err := window.MarshalBinary()
 +	require.NoError(t, err)
-+	require.False(t, spill)
-+	require.Equal(t, int64(1), checks(), "well below the limit the chunk keeps it")
-+
-+	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, limit-limit/16-used)
-+	require.NoError(t, err)
-+	require.False(t, spill)
-+	require.Equal(t, int64(2), checks(), "near the limit the chunk asks again")
-+
-+	spill, err = ctr.needAdaptiveSpillForChunk(analyzer, limit-used)
-+	require.NoError(t, err)
-+	require.True(t, spill)
-+	require.Equal(t, int64(3), checks())
-+	require.Zero(t, ctr.adaptiveLimit, "a spill forgets the limit")
-+
-+	spill, err = ctr.needAdaptiveSpill(analyzer)
-+	require.NoError(t, err)
-+	require.False(t, spill)
-+	require.Equal(t, int64(4), checks(), "the per-batch check always asks")
++	decoded := new(Vector)
++	t.Cleanup(func() { decoded.Free(nil) })
++	require.NoError(t, decoded.UnmarshalBinary(encoded))
++	require.Equal(t, values[2], decoded.GetBytesAt(0))
++	require.Equal(t, values[0], decoded.GetBytesAt(1))
++	require.Equal(t, append(bytes.Clone(values[2]), values[0]...), decoded.GetArea())
 +}
 +
-+// The recovery floor is charged to the shared hard budget, so it reserves
-+// exactly what spill needs. A byte reserved above it while the budget has room
-+// would stay charged, and reject a later allocation that fits beside the exact
-+// floor, from the same query or from a concurrent one.
-+func TestGroupRecoveryFloorLeavesTheRestOfTheBudgetAdmissible(t *testing.T) {
-+	exact := uint64(aggBatchSize) * (groupSpillHashBytes + groupSpillRowIDBytes)
-+	const capacity = uint64(1 << 20)
-+	for _, concurrent := range []bool{false, true} {
-+		name := "same query"
-+		if concurrent {
-+			name = "concurrent query"
+ func TestMarshalAndUnMarshal(t *testing.T) {
+ 	mp := mpool.MustNewZero()
+ 	v := NewVec(types.T_int8.ToType(), mp)
+@@ -345,6 +405,11 @@ func TestMarshalBinarySizeRejectsInvalidVector(t *testing.T) {
+ 	shortData.SetLength(1)
+ 	_, err = shortData.MarshalBinarySize()
+ 	require.Error(t, err)
++
++	shortVarlena := NewVecWithData(types.T_varchar.ToType(), 1, []byte{1}, nil, nil)
++	defer shortVarlena.Free(nil)
++	_, err = shortVarlena.MarshalBinarySize()
++	require.Error(t, err)
+ }
+ 
+ func TestUnmarshalBinaryAcceptsNullBitmapCoveragePastLength(t *testing.T) {
+```
+
+**File**: `pkg/container/vector/marshal_to_bytes_test.go` (modified, +2/-1)
+```diff
+@@ -131,7 +131,8 @@ func TestMarshalToBytesWritesEveryLayout(t *testing.T) {
+ 
+ 			// The trusted bytes match the checked encoding whenever the
+ 			// checked codec keeps the area as is.
+-			if !vec.requiresCanonicalVarlenMarshal(uint64(plan.dataLength)) {
++			canonical, _, _ := vec.varlenaMarshalState(uint64(plan.dataLength))
++			if !canonical {
+ 				want, err := vec.MarshalBinary()
+ 				require.NoError(t, err)
+ 				require.Equal(t, want, dst[:n], "same bytes as MarshalBinary")
+```
+
+**File**: `pkg/container/vector/vector.go` (modified, +91/-64)
+```diff
+@@ -930,17 +930,25 @@ func (v *Vector) GetArea() []byte {
+ // ranges otherwise. Const vectors never report it, because a broadcast
+ // descriptor changes the materialized multiplicity.
+ func (v *Vector) VarlenaAreaIsDisjoint() bool {
++	disjoint, _ := v.varlenaAreaUsage()
++	return disjoint
++}
++
++// varlenaAreaUsage returns whether live payloads are disjoint and, if so,
++// their total size. The same scan drives both admission and encoding.
++func (v *Vector) varlenaAreaUsage() (disjoint bool, used uint64) {
+ 	if v == nil || !v.typ.IsVarlen() || v.IsConst() {
+-		return false
++		return false, 0
+ 	}
+-	return varlenaRangesDisjoint(
++	return varlenaRangesUsage(
+ 		toSliceOfLengthNoTypeCheck[types.Varlena](v, v.length), v.area, &v.nsp)
+ }
+ 
+-func varlenaRangesDisjoint(values []types.Varlena, area []byte, nsp *nulls.Nulls) bool {
++func varlenaRangesUsage(values []types.Varlena, area []byte, nsp *nulls.Nulls) (bool, uint64) {
+ 	hasNull := !nsp.IsEmpty()
+ 	areaLen := uint64(len(area))
+ 	end := uint64(0)
++	var used uint64
+ 	var ranges [][2]uint64
+ 	for i := range values {
+ 		value := &values[i]
+@@ -950,11 +958,15 @@ func varlenaRangesDisjoint(values []types.Varlena, area []byte, nsp *nulls.Nulls
+ 		offset, length := value.OffsetLen()
+ 		start, stop := uint64(offset), uint64(offset)+uint64(length)
+ 		if stop > areaLen {
+-			return false
++			return false, 0
+ 		}
+ 		if length == 0 {
+ 			continue
+ 		}
++		used += uint64(length)
++		if used > areaLen {
++			return false, 0
 +		}
-+		t.Run(name, func(t *testing.T) {
-+			budget := process.MustNewExecutionResourceBudget(capacity, capacity)
-+			owner, err := budget.OpenGeneration(1)
-+			require.NoError(t, err)
-+			defer owner.Close()
-+			other := owner
-+			if concurrent {
-+				other, err = budget.OpenGeneration(2)
-+				require.NoError(t, err)
-+				defer other.Close()
+ 		if ranges == nil && start >= end {
+ 			end = stop
+ 			continue
+@@ -976,15 +988,15 @@ func varlenaRangesDisjoint(values []types.Varlena, area []byte, nsp *nulls.Nulls
+ 		ranges = append(ranges, [2]uint64{start, stop})
+ 	}
+ 	if ranges == nil {
+-		return true
++		return true, used
+ 	}
+ 	slices.SortFunc(ranges, func(a, b [2]uint64) int { return cmp.Compare(a[0], b[0]) })
+ 	for i := 1; i < len(ranges); i++ {
+ 		if ranges[i][0] < ranges[i-1][1] {
+-			return false
++			return false, 0
+ 		}
+ 	}
+-	return true
++	return true, used
+ }
+ 
+ // VarlenaPayloadSize returns the external bytes a selected non-NULL value
+@@ -1073,12 +1085,14 @@ func (v *Vector) MarshalBinaryWithBuffer(buf *bytes.Buffer) error {
+ // MarshalBinaryPlan is a validated snapshot of one Vector's wire layout. It
+ // lets batch writers size once and encode once.
+ type MarshalBinaryPlan struct {
+-	vector               *Vector
+-	size                 int
+-	dataLength           uint32
+-	areaLength           uint32
+-	nullLength           uint32
+-	canonicalVarlen      bool
++	vector          *Vector
++	size            int
++	dataLength      uint32
++	areaLength      uint32
++	nullLength      uint32
++	canonicalVarlen bool
++	// Disjoint payloads need no per-row offset or deduplication plan.
++	canonicalDisjoint    bool
+ 	normalizedVarlenData []byte
+ 	// zeroNullVarlen asks MarshalToBytes to clear the descriptors of null
+ 	// rows in place of normalizedVarlenData, which trusted plans skip.
+@@ -1132,13 +1146,17 @@ func (v *Vector) prepareMarshalBinary(trusted bool) (MarshalBinaryPlan, error) {
+ 	} else if v.IsConstNull() {
+ 		dataLength = 0
+ 	}
+-	areaLength := uint64(len(v.area))
+-	canonicalVarlen := !trusted && v.requiresCanonicalVarlenMarshal(dataLength)
+ 	if dataLength > uint64(len(v.data)) {
+ 		return MarshalBinaryPlan{}, moerr.NewInvalidInputNoCtx(
+ 			"vector data is shorter than its marshal length",
+ 		)
+ 	}
++	areaLength := uint64(len(v.area))
++	var canonicalVarlen, disjoint bool
++	var used uint64
++	if !trusted {
++		canonicalVarlen, disjoint, used = v.varlenaMarshalState(dataLength)
++	}
+ 	var canonicalOffset []uint32
+ 	var canonicalFirst []bool
+ 	if canonicalVarlen {
+@@ -1147,42 +1165,42 @@ func (v *Vector) prepareMarshalBinary(trusted bool) (MarshalBinaryPlan, error) {
+ 				"varlen vector data is not descriptor aligned",
+ 			)
+ 		}
+-		areaLength = 0
+-		descriptors := MustFixedColNoTypeCheck[types.Varlena](v)
+-		if uint64(len(descriptors))*types.VarlenaSize != dataLength {
+-			return MarshalBinaryPlan{}, moerr.NewInvalidInputNoCtx(
+-				"varlen vector descriptor count does not match marshal length",
+-			)
+-		}
+-		canonicalOffset = make([]uint32, len(descriptors))
+-		canonicalFirst = make([]bool, len(descriptors))
+-		type areaSpan struct{ offset, length uint32 }
+-		seen := make(map[areaSpan]uint32, len(descriptors))
+-		for index := range descriptors {
+-			if v.IsNull(uint64(index)) || descriptors[index].IsSmall() {
+-				continue
+-			}
+-			offset, length := descriptors[index].OffsetLen()
+-			end := uint64(offset) + uint64(length)
+-			if end > uint64(len(v.area)) {
+-				return MarshalBinaryPlan{}, moerr.NewInvalidInputNoCtx(
+-					"varlen vector descriptor is outside its area",
+-				)
+-			}
+-			span := areaSpan{offset: offset, length: length}
+-			if compactOffset, ok := seen[span]; ok {
+-				canonicalOffset[index] = compactOffset
+-				continue
+-			}
+-			if uint64(length) > maxWireBuffer-areaLength {
+-				return MarshalBinaryPlan{}, moerr.NewInvalidInputNoCtx(
+-					"canonical varlen area exceeds marshal format"
+```
+
+**File**: `pkg/sql/colexec/top/allocation_account_test.go` (modified, +563/-2)
+```diff
+@@ -15,11 +15,15 @@
+ package top
+ 
+ import (
++	"bytes"
+ 	"context"
++	"encoding/binary"
++	"math"
+ 	"testing"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/common/system"
+ 	"github.com/matrixorigin/matrixone/pkg/container/batch"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+@@ -44,6 +48,16 @@ func installTopTestAllocation(
+ 	op *Top,
+ 	proc *process.Process,
+ 	limit uint64,
++) topTestAllocation {
++	t.Helper()
++	return installTopTestAllocationWithAccountLimit(t, op, proc, limit, limit)
++}
++
++func installTopTestAllocationWithAccountLimit(
++	t testing.TB,
++	op *Top,
++	proc *process.Process,
++	limit, accountLimit uint64,
+ ) topTestAllocation {
+ 	t.Helper()
+ 	proc.Base.Lim.Size = int64(limit)
+@@ -53,7 +67,7 @@ func installTopTestAllocation(
+ 	require.NoError(t, err)
+ 	registry, err := mpool.NewAllocationAccountRegistry(1, 1<<14)
+ 	require.NoError(t, err)
+-	account, err := registry.OpenWithController(limit, generation)
++	account, err := registry.OpenWithController(accountLimit, generation)
+ 	require.NoError(t, err)
+ 	require.NoError(t, op.SetAllocationAccount(account))
+ 	return topTestAllocation{
+@@ -167,6 +181,549 @@ func TestAccountedTopResidentLifecycle(t *testing.T) {
+ 	require.Zero(t, proc.Mp().CurrNB())
+ }
+ 
++func TestAccountedTopLargeLimitSmallInputUnderResourcePressure(t *testing.T) {
++	lowMemoryCap := uint64(max(8, system.GoMaxProcs())) * (512 << 10)
++	for _, tc := range []struct {
++		name          string
++		memory        uint64
++		memoryBlocked uint64
++		reserveFD     bool
++		limit         uint64
++	}{
++		{name: "spill file descriptors unavailable", memory: 64 << 20, reserveFD: true},
++		{name: "spill disk unavailable with small memory budget", memory: 4 << 20},
++		{name: "spill disk unavailable with little memory remaining", memory: lowMemoryCap, memoryBlocked: lowMemoryCap - 256<<10},
++		{name: "maximum limit", memory: 4 << 20, limit: math.MaxUint64},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			proc := testutil.NewProcessWithOwnedMPool(t, "", mpool.MustNewZero())
++			limit := tc.limit
++			if limit == 0 {
++				limit = topSpillThreshold + 1
 +			}
-+			recovery, err := process.NewExecutionRecoveryCapacity(owner)
-+			require.NoError(t, err)
-+			defer func() { require.NoError(t, recovery.Close()) }()
-+			ctr := container{recoveryCapacity: recovery}
-+
-+			// The budget has ample room when the floor is reserved.
-+			require.NoError(t, ctr.ensureRecoveryCapacity(aggBatchSize, nil))
-+
-+			require.NoError(t, other.AcquireAllocationCapacity(capacity-exact),
-+				"necessary work that fits beside the exact floor is admitted")
-+			other.ReleaseAllocationCapacity(capacity - exact)
-+			require.Error(t, other.AcquireAllocationCapacity(capacity-exact+1),
-+				"the floor itself stays reserved")
-+			require.Equal(t, exact, ctr.recoveryCapacityFloor)
-+			reserved, _ := recovery.Snapshot()
-+			require.Equal(t, exact, reserved)
++			op := newAccountedTop(limit)
++			state := installTopTestAllocation(t, op, proc, tc.memory)
++			t.Cleanup(func() {
++				op.Free(proc, false, nil)
++				finalizeTopTestAllocation(t, op, state)
++				proc.Free()
++				require.Zero(t, proc.Mp().CurrNB())
++			})
++			if tc.memoryBlocked > 0 {
++				blocker, err := state.generation.ReserveTransientMemory(tc.memoryBlocked)
++				require.NoError(t, err)
++				t.Cleanup(func() { blocker.Release() })
++			}
++			if tc.reserveFD {
++				blocker, err := state.generation.ReserveSpillFD(state.generation.SpillFDCap())
++				require.NoError(t, err)
++				t.Cleanup(func() { blocker.Release() })
++			} else {
++				blocker, err := state.generation.ReserveSpillDisk(state.generation.SpillDiskCap())
++				require.NoError(t, err)
++				t.Cleanup(func() { blocker.Release() })
++			}
++			child := colexec.NewMockOperator()
++			t.Cleanup(func() { child.Free(proc, false, nil) })
++			for _, key := range []int64{5, 1, 4, 2, 3} {
++				child.WithBatchs([]*batch.Batch{
++					newNullableVarcharTopBatch(t, proc, key, []byte("payload"), false),
++				})
++			}
++			op.AppendChild(child)
++			require.NoError(t, op.Prepare(proc))
++			require.Equal(t, []int64{1, 2, 3, 4, 5}, collectTopInt64(t, op, proc))
++			require.False(t, op.ctr.spilling)
++			require.Nil(t, op.ctr.spillFile)
 +		})
 +	}
 +}
 +
- func mustGroupRecoveryAdd(t *testing.T, left, right uint64) uint64 {
- 	t.Helper()
- 	value, err := groupRecoveryAdd(left, right)
-```
-
-**File**: `pkg/sql/colexec/group/exec2.go` (modified, +1/-1)
-```diff
-@@ -679,7 +679,7 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 						growth, err = group.ctr.recoveryCapacityGrowth(preview.newGroups)
- 						if err == nil {
- 							var spill bool
--							spill, err = group.ctr.needAdaptiveSpillForGrowth(
-+							spill, err = group.ctr.needAdaptiveSpillForChunk(
- 								group.OpAnalyzer, growth)
- 							if err == nil && spill {
- 								if retried, retryErr := group.retryBuildBatchAfterCapacity(
-```
-
-**File**: `pkg/sql/colexec/group/helper.go` (modified, +28/-2)
-```diff
-@@ -1534,6 +1534,26 @@ func (ctr *container) needAdaptiveSpill(
- 	return ctr.needAdaptiveSpillForGrowth(opAnalyzer, 0)
- }
- 
-+// needAdaptiveSpillForChunk is the check made for every input chunk which adds
-+// groups. A chunk well below the last advisory limit keeps it: the limit is
-+// advisory, the allocation ledger stays the hard boundary, and the per-batch
-+// check refreshes the limit. Asking the CN budget for every chunk made all
-+// group workers of a statement queue on its locks.
-+func (ctr *container) needAdaptiveSpillForChunk(
-+	opAnalyzer process.Analyzer,
-+	projectedGrowth uint64,
-+) (bool, error) {
-+	if limit := ctr.adaptiveLimit; limit != 0 {
-+		if used := ctr.memUsed(); used >= 0 {
-+			margin := limit - limit/8
-+			if uint64(used) < margin && projectedGrowth < margin-uint64(used) {
-+				return false, nil
-+			}
-+		}
++func TestAccountedTopLargeLimitKeepsNarrowInputResident(t *testing.T) {
++	proc := testutil.NewProcessWithOwnedMPool(t, "", mpool.MustNewZero())
++	op := newAccountedTop(topSpillThreshold + 1)
++	state := installTopTestAllocation(t, op, proc, 64<<20)
++	t.Cleanup(func() {
++		op.Free(proc, false, nil)
++		finalizeTopTestAllocation(t, op, state)
++		proc.Free()
++		require.Zero(t, proc.Mp().CurrNB())
++	})
++	blocker, err := state.generation.ReserveSpillDisk(state.generation.SpillDiskCap())
++	require.NoError(t, err)
++	t.Cleanup(func() { blocker.Release() })
++	values := make([]int64, int(topSpillThreshold)+2)
++	for i := range values {
++		values[i] = int64(len(values) - i)
 +	}
-+	return ctr.needAdaptiveSpillForGrowth(opAnalyzer, projectedGrowth)
++	child := colexec.NewMockOperator().WithBatchs([]*batch.Batch{newInt64TopBatch(t, proc, values)})
++	t.Cleanup(func() { child.Free(proc, false, nil) })
++	op.AppendChild(child)
++	require.NoError(t, op.Prepare(proc))
++	got := collectTopInt64(t, op, proc)
++	require.Len(t, got, int(topSpillThreshold)+1)
++	for i, value := range got {
++		require.Equal(t, int64(i+1), value)
++	}
++	require.Nil(t, op.ctr.spillFile)
 +}
 +
- func (ctr *container) needAdaptiveSpillForGrowth(
- 	opAnalyzer process.Analyzer,
- 	projectedGrowth uint64,
-@@ -1549,8 +1569,10 @@ func (ctr *container) needAdaptiveSpillForGrowth(
++func TestAccountedTopLargeLimitRejectsUnavailableRecoveryCapacity(t *testing.T) {
++	proc := testutil.NewProcessWithOwnedMPool(t, "", mpool.MustNewZero())
++	op := newAccountedTop(topSpillThreshold + 1)
++	memoryCap := uint64(max(8, system.GoMaxProcs())) * (512 << 10)
++	state := installTopTestAllocation(t, op, proc, memoryCap)
++	t.Clea
+```
+
+**File**: `pkg/sql/colexec/top/ordered_batch_test.go` (modified, +48/-31)
+```diff
+@@ -440,8 +440,8 @@ func TestTopBatchPruningResidentToSpill(t *testing.T) {
+ }
+ 
+ func TestTopBatchPruningComputedAndRemappedKeys(t *testing.T) {
+-	for _, name := range []string{"fixed", "resident to spill", "constant key"} {
+-		migrate := name == "resident to spill"
++	for _, name := range []string{"fixed", "resident to spill", "constant key", "constant key resident to spill"} {
++		migrate := name == "resident to spill" || name == "constant key resident to spill"
+ 		t.Run(name, func(t *testing.T) {
+ 			mp := mpool.MustNewZero()
+ 			defer func() { require.Zero(t, mp.CurrNB()); mpool.DeleteMPool(mp) }()
+@@ -459,7 +459,7 @@ func TestTopBatchPruningComputedAndRemappedKeys(t *testing.T) {
+ 				{Expr: newTypedInt64Expression(0)},
+ 				{Expr: newTypedInt64Expression(0)},
+ 			}
+-			if name == "constant key" {
++			if name == "constant key" || name == "constant key resident to spill" {
+ 				tc.arg.Fs = append([]*plan.OrderBySpec{{Expr: plan2.MakePlan2Int64ConstExprWithType(7)}}, tc.arg.Fs...)
+ 			}
+ 			if migrate {
+@@ -558,33 +558,50 @@ func TestTopBatchPruningFallbackKeepsLateWinners(t *testing.T) {
+ }
+ 
+ func TestTopBatchPruningKeepsConstantPayloads(t *testing.T) {
+-	mp := mpool.MustNewZero()
+-	defer func() { require.Zero(t, mp.CurrNB()); mpool.DeleteMPool(mp) }()
+-	typesIn := []types.Type{types.T_int64.ToType(), types.T_int64.ToType(), types.T_int64.ToType()}
+-	tc := newTestCase(t, mp, typesIn, 2,
+-		[]*plan.OrderBySpec{{Expr: newTypedInt64Expression(0), Flag: plan.OrderBySpec_DESC}})
+-	defer tc.proc.Free()
+-	defer tc.arg.Free(tc.proc, false, nil)
+-	child := colexec.NewMockOperator()
+-	defer child.Free(tc.proc, false, nil)
+-	tc.arg.AppendChild(child)
+-	bat := batch.NewWithSize(3)
+-	child.WithBatchs([]*batch.Batch{bat})
+-	bat.Vecs[0] = vector.NewVec(typesIn[0], mp)
+-	for row := range 6 {
+-		require.NoError(t, vector.AppendFixed(bat.Vecs[0], int64(row), false, mp))
++	for _, spill := range []bool{false, true} {
++		t.Run(map[bool]string{false: "resident", true: "spill"}[spill], func(t *testing.T) {
++			mp := mpool.MustNewZero()
++			defer func() { require.Zero(t, mp.CurrNB()); mpool.DeleteMPool(mp) }()
++			typesIn := []types.Type{
++				types.T_int64.ToType(), types.T_int64.ToType(), types.T_int64.ToType(),
++				types.T_varchar.ToType(), types.T_varchar.ToType(),
++			}
++			tc := newTestCase(t, mp, typesIn, 2,
++				[]*plan.OrderBySpec{{Expr: newTypedInt64Expression(0), Flag: plan.OrderBySpec_DESC}})
++			defer tc.proc.Free()
++			defer tc.arg.Free(tc.proc, false, nil)
++			child := colexec.NewMockOperator()
++			defer child.Free(tc.proc, false, nil)
++			tc.arg.AppendChild(child)
++			bat := batch.NewWithSize(len(typesIn))
++			child.WithBatchs([]*batch.Batch{bat})
++			bat.Vecs[0] = vector.NewVec(typesIn[0], mp)
++			for row := range 6 {
++				require.NoError(t, vector.AppendFixed(bat.Vecs[0], int64(row), false, mp))
++			}
++			var err error
++			bat.Vecs[1], err = vector.NewConstFixed(typesIn[1], int64(42), 6, mp)
++			require.NoError(t, err)
++			bat.Vecs[2] = vector.NewConstNull(typesIn[2], 6, mp)
++			const payload = "constant payload longer than the inline limit"
++			bat.Vecs[3], err = vector.NewConstBytes(typesIn[3], []byte(payload), 6, mp)
++			require.NoError(t, err)
++			bat.Vecs[4] = vector.NewConstNull(typesIn[4], 6, mp)
++			bat.SetRowCount(6)
++			require.NoError(t, tc.arg.Prepare(tc.proc))
++			if spill {
++				tc.arg.ctr.spilling = true
++			}
++			result, err := vm.Exec(tc.arg, tc.proc)
++			require.NoError(t, err)
++			require.NotNil(t, result.Batch)
++			require.Equal(t, []int64{5, 4}, vector.MustFixedColWithTypeCheck[int64](result.Batch.Vecs[0]))
++			require.Equal(t, []int64{42, 42}, vector.MustFixedColWithTypeCheck[int64](result.Batch.Vecs[1]))
++			for row := range 2 {
++				require.True(t, result.Batch.Vecs[2].IsNull(uint64(row)))
++				require.Equal(t, payload, string(result.Batch.Vecs[3].GetBytesAt(row)))
++				require.True(t, result.Batch.Vecs[4].IsNull(uint64(row)))
++			}
++		})
  	}
- 	limit, err := ctr.memoryGrowthParticipant.RetainedLimit(uint64(used))
- 	if err != nil {
-+		ctr.adaptiveLimit = 0
- 		return false, err
- 	}
-+	ctr.adaptiveLimit = limit
- 	if opAnalyzer != nil {
- 		stats := opAnalyzer.GetOpStats()
- 		stats.AddExtraStat("GroupAdaptiveSpillChecks", 1)
-@@ -1565,8 +1587,12 @@ func (ctr *container) needAdaptiveSpillForGrowth(
- 		projected += projectedGrowth
- 	}
- 	spill := projected >= limit
--	if spill && opAnalyzer != nil {
--		opAnalyzer.GetOpStats().AddExtraStat("GroupAdaptiveSpillTriggers", 1)
-+	if spill {
-+		// Spilling changes the retained bytes; ask again afterwards.
-+		ctr.adaptiveLimit = 0
-+		if opAnalyzer != nil {
-+			opAnalyzer.GetOpStats().AddExtraStat("GroupAdaptiveSpillTriggers", 1)
-+		}
- 	}
- 	return spill, nil
+-	var err error
+-	bat.Vecs[1], err = vector.NewConstFixed(typesIn[1], int64(42), 6, mp)
+-	require.NoError(t, err)
+-	bat.Vecs[2] = vector.NewConstNull(typesIn[2], 6, mp)
+-	bat.SetRowCount(6)
+-	require.NoError(t, tc.arg.Prepare(tc.proc))
+-	result, err := vm.Exec(tc.arg, tc.proc)
+-	require.NoError(t, err)
+-	require.NotNil(t, result.Batch)
+-	require.Equal(t, []int64{5, 4}, vector.MustFixedColWithTypeCheck[int64](result.Batch.Vecs[0]))
+-	require.Equal(t, []int64{42, 42}, vector.MustFixedColWithTypeCheck[int64](result.Batch.Vecs[1]))
+-	require.True(t, result.Batch.Vecs[2].IsNull(0))
+-	require.True(t, result.Batch.Vecs[2].IsNull(1))
  }
 ```
 
-**File**: `pkg/sql/colexec/group/mergeGroup.go` (modified, +1/-1)
+**File**: `pkg/sql/colexec/top/resident_test.go` (modified, +150/-5)
 ```diff
-@@ -336,7 +336,7 @@ func (mergeGroup *MergeGroup) buildOneBatch(proc *process.Process, bat *batch.Ba
- 						growth, err = mergeGroup.ctr.recoveryCapacityGrowth(preview.newGroups)
- 						if err == nil {
- 							var spill bool
--							spill, err = mergeGroup.ctr.needAdaptiveSpillForGrowth(
-+							spill, err = mergeGroup.ctr.needAdaptiveSpillForChunk(
- 								mergeGroup.OpAnalyzer, growth)
- 							if err == nil && spill {
- 								mergeGroup.ctr.freeSpillAggList()
-```
-
-**File**: `pkg/sql/colexec/group/recovery_capacity.go` (modified, +3/-0)
-```diff
-@@ -64,6 +64,9 @@ func (ctr *container) ensureRecoveryCapacity(
- 	if err != nil {
- 		return err
- 	}
-+	// The floor is charged to the shared hard budget, which nothing reclaims
-+	// before rejecting another allocation, so it reserves exactly what spill
-+	// needs and no slack.
- 	if err = ctr.recoveryCapacity.EnsureCapacity(target); err != nil {
- 		if analyzer != nil {
- 			analyzer.GetOpStats().AddExtraStat(
-```
-
-**File**: `pkg/sql/colexec/group/types2.go` (modified, +8/-3)
-```diff
-@@ -335,9 +335,12 @@ type container struct {
- 	spillMem                int64
- 	autoSpill               bool
- 	memoryGrowthParticipant *process.ExecutionMemoryGrowthParticipant
--	spillAggList            []aggexec.GroupAggFuncExec
--	spillBkts               []*spillBucket
--	currentSpillBkt         []*spillBucket
-+	// adaptiveLimit is the participant's last advisory retained limit, zero
-+	// when unknown. Chunk checks well below it do not ask the shared budget.
-+	adaptiveLimit   uint64
-+	spillAggList    []aggexec.GroupAggFuncExec
-+	spillBkts       []*spillBucket
-+	currentSpillBkt []*spillBucket
+@@ -27,20 +27,30 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/vm"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
+ 	"github.com/stretchr/testify/require"
+ )
  
- 	// reusable buffers for spill to avoid per-call allocations
- 	spillFlagFlat   []uint8           // scratch 0/1 flags for one batch's rows during spill
-@@ -724,6 +727,7 @@ func (ctr *container) ensureMemoryGrowthParticipant() error {
- 		return err
+ func TestTopOrderedResidentDoesNotRequireSpillResources(t *testing.T) {
+-	for _, resource := range []string{"disk", "fd"} {
+-		t.Run(resource, func(t *testing.T) {
++	for _, scenario := range []struct {
++		name     string
++		resource string
++		window   uint64
++	}{
++		{name: "disk, large reclamation", resource: "disk", window: 1024},
++		{name: "fd, large reclamation", resource: "fd", window: 1024},
++		{name: "disk, bounded reclamation", resource: "disk", window: 320},
++		{name: "fd, bounded reclamation", resource: "fd", window: 320},
++	} {
++		t.Run(scenario.name, func(t *testing.T) {
+ 			expr := newExpression(0)
+ 			expr.Typ.Id = int32(types.T_varchar)
+ 			tc := newTestCase(t, mpool.MustNewZero(), []types.Type{types.T_varchar.ToType()}, 2,
+ 				[]*plan.OrderBySpec{{Expr: expr}})
+ 			tc.arg.WithOrderedOutput()
+ 			// Twelve improving keys cross this window; the two live winners fit.
+ 			// Reclamation, not input-sized replacement history, must bound memory.
+-			tc.arg.ctr.residentByteLimit = 1024
++			tc.arg.ctr.residentByteLimit = scenario.window
+ 			state := installTopTestAllocation(t, tc.arg, tc.proc, 4<<20)
+ 			t.Cleanup(func() {
+ 				if tc.arg.NumChildren() > 0 {
+@@ -51,7 +61,7 @@ func TestTopOrderedResidentDoesNotRequireSpillResources(t *testing.T) {
+ 				tc.proc.Free()
+ 				require.Zero(t, tc.proc.Mp().CurrNB())
+ 			})
+-			if resource == "disk" {
++			if scenario.resource == "disk" {
+ 				blocker, err := state.generation.ReserveSpillDisk(state.generation.SpillDiskCap())
+ 				require.NoError(t, err)
+ 				t.Cleanup(func() { blocker.Release() })
+@@ -89,7 +99,7 @@ func TestTopOrderedResidentDoesNotRequireSpillResources(t *testing.T) {
+ 				require.False(t, tc.arg.ctr.spilling)
+ 				require.Nil(t, tc.arg.ctr.spillFile)
+ 				require.Zero(t, tc.arg.ctr.spillOffset)
+-				require.LessOrEqual(t, tc.arg.ctr.residentBytes, uint64(1024))
++				require.LessOrEqual(t, tc.arg.ctr.residentBytes, scenario.window)
+ 				result, err = vm.Exec(tc.arg, tc.proc)
+ 				require.NoError(t, err)
+ 				require.Nil(t, result.Batch)
+@@ -101,6 +111,141 @@ func TestTopOrderedResidentDoesNotRequireSpillResources(t *testing.T) {
  	}
- 	ctr.memoryGrowthParticipant = participant
-+	ctr.adaptiveLimit = 0
+ }
+ 
++func TestTopResidentSkipsUnproductiveCompaction(t *testing.T) {
++	tc := newTestCase(t, mpool.MustNewZero(), []types.Type{types.T_int64.ToType(), types.T_varchar.ToType()}, 10,
++		[]*plan.OrderBySpec{{Expr: newExpression(0)}})
++	tc.arg.ctr.residentByteLimit = 1200
++	state := installTopTestAllocation(t, tc.arg, tc.proc, 4<<20)
++	var runErr error
++	t.Cleanup(func() {
++		tc.arg.Free(tc.proc, runErr != nil, runErr)
++		finalizeTopTestAllocation(t, tc.arg, state)
++		tc.proc.Free()
++		require.Zero(t, tc.proc.Mp().CurrNB())
++	})
++	require.NoError(t, tc.arg.Prepare(tc.proc))
++	tc.arg.ctr.n = 2
++	feed := func(key int64) error {
++		bat := newNullableVarcharTopBatch(t, tc.proc, key, bytes.Repeat([]byte("x"), 64), false)
++		defer bat.Clean(tc.proc.Mp())
++		return tc.arg.ctr.build(tc.arg, bat, tc.proc, tc.arg.OpAnalyzer)
++	}
++	for key := int64(100); key < 110; key++ {
++		require.NoError(t, feed(key))
++	}
++	require.NoError(t, feed(1))
++	require.NoError(t, feed(2))
++	require.False(t, tc.arg.ctr.spilling)
++	// The next row still fits after compaction, but discarding the small
++	// replacement history would copy more than twice the estimated history.
++	runErr = feed(3)
++	require.NoError(t, runErr)
++	require.True(t, tc.arg.ctr.spilling)
++	result := vm.NewCallResult()
++	done, err := tc.arg.ctr.eval(tc.arg.ctr.limit, tc.arg.ctr.n, tc.proc, &result)
++	runErr = err
++	require.NoError(t, err)
++	require.True(t, done)
++	require.Equal(t, []int64{1, 2, 3, 100, 101, 102, 103, 104, 105, 106},
++		vector.MustFixedColNoTypeCheck[int64](result.Batch.Vecs[0]))
++}
++
++func TestTopResidentCompactionFailure(t *testing.T) {
++	for _, scenario := range []struct {
++		name        string
++		sealed      bool
++		diskBlocked bool
++	}{
++		{name: "capacity falls back to spill"},
++		{name: "capacity and disk exhausted", diskBlocked: true},
++		{name: "sealed account remains terminal", sealed: true},
++	} {
++		t.Run(scenario.name, func(t *testing.T) {
++			mp, err := mpool.NewMPool("top-compaction-fallback", 4<<20, mpool.NoFixed)
++			require.NoError(t, err)
++			t.Cleanup(func() { mpool.DeleteMPool(mp) })
++			tc := newTestCase(t, mp, []types.Type{types.T_int64.ToType(), types.T_varchar.ToType()}, 2,
++				[]*plan.OrderBySpec{{Expr: newExpression(0)}})
++			tc.arg.ctr.residentByteLimit = 1400 << 10
++			state := installTopTestAllocation(t, tc.arg, tc.proc, 64<<20)
++			var runErr error
++			t.Cleanup(func() {
++				tc.arg.Free(tc.proc, runErr != nil, runErr)
++				finalizeTopTestAllocation(t, tc.arg, state)
++				tc.proc.Free()
++				require.Zero(t, mp.CurrNB())
++			})
++			require.NoError(t, tc.arg
+```
+
+**File**: `pkg/sql/colexec/top/top.go` (modified, +224/-41)
+```diff
+@@ -17,6 +17,7 @@ package top
+ import (
+ 	"bytes"
+ 	"container/heap"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"math"
+@@ -194,16 +195,22 @@ func (top *Top) Prepare(proc *process.Process) (err error) {
+ 		}
+ 		target = top.ctr.recoveryTargetShare(target)
+ 		if err = top.ctr.ensureRecoveryCapacity(target); err != nil {
+-			// A small resident Top is an optimization. If its complete overlap
+-			// window cannot be admitted, switch to the bounded key+row-reference
+-			// spill path and reserve only the progress state that path needs.
+-			if top.ctr.spilling {
++			if !errors.Is(err, process.ErrExecutionResourceAdmission) {
+ 				return err
+ 			}
+-			top.ctr.spilling = true
+-			if err = top.ctr.ensureRecoveryCapacity(
+-				top.ctr.recoveryTargetShare(
+-					topSpillRecoveryTarget(top.ctr.limit, top.Fs))); err != nil {
++			if top.ctr.spilling {
++				// A large LIMIT does not require the full spill floor when the
++				// actual input is small. Start resident with the minimum floor;
++				// the build path remains bounded by live memory admission.
++				top.ctr.spilling = false
++				target = topRecoveryMinimum
++			} else {
++				// A small LIMIT whose resident overlap cannot be admitted uses
++				// the existing bounded key and row-reference spill path.
++				top.ctr.spilling = true
++				target = topSpillRecoveryTarget(top.ctr.limit, top.Fs)
++			}
++			if err = top.ctr.ensureRecoveryCapacity(top.ctr.recoveryTargetShare(target)); err != nil {
+ 				return err
+ 			}
+ 		}
+@@ -246,8 +253,8 @@ func (top *Top) Prepare(proc *process.Process) (err error) {
+ 	}
+ 
+ 	// OrderedOutput is a topology contract, not a storage policy. Both eval
+-	// paths produce sorted rows. Small results use type/actual-byte admission
+-	// in build and migrate only under payload pressure; large K still spills.
++	// paths produce sorted rows; build selects resident or spill from actual
++	// input and resource admission.
  	return nil
  }
  
-@@ -733,6 +737,7 @@ func (ctr *container) releaseMemoryGrowthParticipant() {
+@@ -360,21 +367,35 @@ func (ctr *container) build(ap *Top, bat *batch.Batch, proc *process.Process, an
  	}
- 	ctr.memoryGrowthParticipant.Release()
- 	ctr.memoryGrowthParticipant = nil
-+	ctr.adaptiveLimit = 0
+ 
+ 	if len(ctr.cmps) == 0 {
++		// A large LIMIT is only an upper bound. Avoid setting up spill for a
++		// batch smaller than its write buffer, or when spill cannot admit that
++		// batch. Larger inputs can use the existing bulk spill path immediately.
++		if ctr.limit > topSpillThreshold && ctr.spilling && ctr.budget != nil {
++			size := bat.Size()
++			if size < topSpillWriteBufferSize {
++				ctr.spilling = false
++			} else {
++				disk, fds, err := ctr.budget.AvailableSpillResources()
++				if err != nil {
++					return err
++				}
++				if fds == 0 || disk < topRecoveryAdd(uint64(size), topSpillWriteBufferSize) {
++					ctr.spilling = false
++				}
++			}
++		}
+ 		// Types can prove the fixed-width fast path. Everything else uses
+ 		// actual winner-byte admission, not unconditional full-input spilling.
+ 		if !ctr.spilling {
+-			remaining := uint64(evalSpillChunkBytes / 4)
+-			if ctr.limit > 0 {
+-				remaining /= ctr.limit
+-			}
+-			for _, vec := range bat.Vecs {
+-				size := vec.GetType().TypeSize()
+-				if size <= 0 || !vec.GetType().Oid.IsFixedLen() || uint64(size)+1 > remaining {
+-					ctr.boundedResident = true
+-					break
++			window := uint64(evalSpillChunkBytes / 4)
++			if ctr.limit > topSpillThreshold {
++				var err error
++				window, err = ctr.budgetedResidentWindow()
++				if err != nil {
++					return err
+ 				}
+-				remaining -= uint64(size) + 1
+ 			}
++			ctr.boundedResident = !ctr.fixedResidentFits(bat, window)
+ 		}
+ 		if ctr.bat == nil {
+ 			// The retained rows are created with, and grown through, the
+@@ -411,6 +432,16 @@ func (ctr *container) build(ap *Top, bat *batch.Batch, proc *process.Process, an
+ 			ctr.cmps = append(ctr.cmps, cmp)
+ 		}
+ 		ctr.setRetainedKeys()
++	} else if ctr.limit > topSpillThreshold && !ctr.spilling && !ctr.boundedResident && ctr.budget != nil {
++		// The fixed-width proof used the budget at the first batch. Refresh it
++		// before processing another batch, since other operators can consume
++		// that headroom while this Top is running.
++		ctr.residentBytes = topRecoveryAdd(uint64(ctr.bat.Size()), topRecoveryMul(uint64(len(ctr.sels)), 8))
++		window, err := ctr.budgetedResidentWindow()
++		if err != nil {
++			return err
++		}
++		ctr.boundedResident = !ctr.fixedResidentFits(bat, window)
+ 	}
+ 	ctr.setInputKeys(bat)
+ 
+@@ -427,6 +458,27 @@ func (ctr *container) build(ap *Top, bat *batch.Batch, proc *process.Process, an
+ 	return ctr.processBatch(ap.ctr.limit, bat, start, proc)
  }
  
- func (ctr *container) freeAggList() {
-```
-
-**File**: `pkg/vm/process/execution_memory_growth.go` (modified, +9/-3)
-```diff
-@@ -184,8 +184,15 @@ func (p *ExecutionMemoryGrowthParticipant) RetainedLimit(
- 	if b == nil {
- 		return 0, ErrExecutionResourceInvalid
- 	}
--	_, physicalMeasured := b.sampleMemoryHeadroom()
-+	// Operators call this for every input chunk that adds state, so a fresh
-+	// sample must cost no lock beyond b.mu, exactly as admission reads it.
-+	// Taking headroomMu on every call serializes all growing operators of the CN.
- 	b.mu.Lock()
-+	if !b.closed && !g.closed && b.memoryHeadroomRefreshNeededLocked() {
-+		b.mu.Unlock()
-+		_, _ = b.sampleMemoryHeadroom()
-+		b.mu.Lock()
++func (ctr *container) fixedResidentFits(bat *batch.Batch, window uint64) bool {
++	if ctr.limit > 0 {
++		window /= ctr.limit
 +	}
- 	defer b.mu.Unlock()
- 	// Release publishes the terminal state before waiting for b.mu. Recheck it
- 	// inside the same critical section as the participant counters so a
-@@ -235,8 +242,7 @@ func (p *ExecutionMemoryGrowthParticipant) RetainedLimit(
- 	}
- 	cnLimit := cnPool / b.memoryGrowthParticipants
- 	limit := min(queryLimit, cnLimit)
--	if physicalMeasured {
--		growthHeadroom, _, _ := b.physicalGrowthHeadroomLocked()
-+	if growthHeadroom, measured, _ := b.physicalGrowthHeadroomLocked(); measured {
- 		physicalShare := growthHeadroom / b.memoryGrowthParticipants
- 		physicalLimit := current
- 		if physicalShare > ^uint64(0)-physicalLimit {
-```
-
-**File**: `pkg/vm/process/execution_memory_growth_bench_test.go` (added, +125/-0)
-```diff
-@@ -0,0 +1,125 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package process
-+
-+import (
-+	"fmt"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+)
-+
-+// growthBenchWork stands in for the hash and aggregate work of one 256-row
-+// chunk; at SF100 Q18 spends about 23us of CPU per chunk.
-+func growthBenchWork(iterations int) uint64 {
-+	x := uint64(1)
-+	for i := 0; i < iterations; i++ {
-+		x = x*6364136223846793005 + 1442695040888963407
-+	}
-+	return x
-+}
-+
-+var growthBenchSink atomic.Uint64
-+
-+// BenchmarkGroupGrowthBudgetPerChunk replays what every group-by worker does
-+// for each chunk that creates groups: ask its growth participant for the
-+// advisory retained limit, then raise its spill-recovery floor. All workers
-+// share one CN budget, as the group instances of one statement do.
-+func BenchmarkGroupGrowthBudgetPerChunk(b *testing.B) {
-+	const workIterations = 20_000
-+	for _, mode := range []string{"budget", "cached-limit", "work-only"} {
-+		for _, workers := range []int{1, 6, 18, 32} {
-+			benchmarkGroupGrowthBudgetPerChunk(b, mode, workers, workIterations)
++	if ctr.limit > topSpillThreshold {
++		// Each retained row also owns one int64 selection.
++		if window < 8 {
++			return false
 +		}
++		window -= 8
 +	}
++	for _, vec := range bat.Vecs {
++		size := vec.GetType().TypeSize()
++		if size <= 0 || !vec.GetType().Oid.IsFixedLen() || uint64(size)+1 > window {
++			return false
++		}
++		window -= uint64(size) + 1
++	}
++	return true
 +}
 +
-+func benchmarkGroupGrowthBudgetPerChunk(b *testing.B, mode string, workers, workIterations int) {
-+	{
-+		b.Run(fmt.Sprintf("%s/workers=%d", mode, workers), func(b *testing.B) {
-+			budget := MustNewExecutionResourceBudget(1<<50, 1<<50)
-+			budget.memoryHeadroomProvider = func() (uint64, bool) { return 1 << 45, true }
-+			budget.memoryHeadroomTTL = executionResourceBudgetCapRefreshTTL
-+			budget.memoryHeadroomNow = time.Now
-+			budget.memoryHeadroomSafety = 1 << 30
-+			generation, err := budget.OpenGeneration(1)
-+			if err != nil {
-+				b.Fatal(err)
-+			}
-+			type worker struct {
-+				participant *ExecutionMemoryGrowthParticipant
-+				recovery    *ExecutionRecoveryCapacity
-+			}
-+			ws := make([]worker, workers)
-+			for i := range ws {
-+				if ws[i].participant, err = generation.RegisterMemoryGrowthParticipant(); err != nil {
-+					b.Fatal(err)
-+				}
-+				if ws[i].recovery, err = NewExecutionRecoveryCapacity(generation); err != nil {
-+					b.Fatal(err)
-+				}
-+			}
-+			chunks := b.N/workers + 1
-+			b.ResetTimer()
-+			start := time.Now()
-+			var wg sync.WaitGroup
-+			for i := range ws {
-+				wg.Add(1)
-+				go func(w worker) {
-+					defer wg.Done()
-+					var sink uint64
-+					used, floor := uint64(0), uint64(0)
-+					for c := 0; c < chunks; c++ {
-+						if mode == "work-only" {
-+							sink += growthBenchWork(workIterations)
-+							continue
-+						}
-+						used += 4 << 10
-+						floor += 256 * 8
-+						// cached-limit asks once per 8K-row batch, as a chunk well
-+						// below the last advisory limit does.
-+						if mode == "budget" || c%32 == 0 {
-+							limit, err := w.participant.RetainedLimit(used)
-+							if err != nil || limit == 0 {
-+								panic(err)
-+							}
-+						}
-+						// The recovery floor is exact, so every chunk which adds
-+						// groups raises it.
-+						if err := w.recovery.EnsureCapacity(floor); err != nil {
-+							panic(err)
-+						}
-+						sink += growthBenchWork(workIterations)
-+					}
-+					growthBenchSink.Add(sink)
-+				}(ws[i])
-+			}
-+			wg.Wait()
-+			elapsed := time.Since(start)
-+			b.StopTimer()
-+			b.ReportMetric(float64(chunks*workers)/elapsed.Seconds(), "chunks/s")
-+			for i := range ws {
-+				ws[i].participant.Release()
-+				if _, err := ws[i].recovery.TrimUnusedCapacity(); err != nil {
-+					b.Fatal(err)
-+				}
-+				if err := ws[i].recovery.Close(); err != nil {
-+					b.Fatal(err)
-+				}
-+			}
-+		})
-+	}
-+}
+ // keyPositions are the batch
+```
+
+**File**: `pkg/sql/colexec/top/top_test.go` (modified, +4/-3)
+```diff
+@@ -1113,7 +1113,7 @@ func TestTopSpillBatchCancellationBeforeWrite(t *testing.T) {
+ 	// The entry check passes. Cancellation is then observed after
+ 	// sizing and file admission but before the first streamed byte.
+ 	proc.Ctx = newCancelOnDoneCheckContext(baseCtx, 2)
+-	_, err := arg.ctr.spillBatch(src, proc, analyzer)
++	_, err := arg.ctr.spillBatch(src, 0, proc, analyzer)
+ 	require.ErrorIs(t, err, context.Canceled)
+ 	require.NotNil(t, arg.ctr.spillFile)
+ 	info, statErr := arg.ctr.spillFile.Stat()
+@@ -1130,6 +1130,7 @@ func TestTopSpillBatchRejectsShortWrite(t *testing.T) {
+ 	src := newBatch([]types.Type{types.T_int64.ToType()}, proc, 1)
+ 	_, err := arg.ctr.spillBatch(
+ 		src,
++		0,
+ 		proc,
+ 		process.NewAnalyzer(0, false, false, "top-short-write"),
+ 	)
+@@ -1161,7 +1162,7 @@ func TestTopSpillBatchCancellationAfterWrite(t *testing.T) {
+ 	// Entry and pre-write checks pass. The post-encode boundary observes
+ 	// cancellation before a row reference or heap state is published.
+ 	proc.Ctx = newCancelOnDoneCheckContext(baseCtx, 3)
+-	_, err := arg.ctr.spillBatch(src, proc, analyzer)
++	_, err := arg.ctr.spillBatch(src, 0, proc, analyzer)
+ 	require.ErrorIs(t, err, context.Canceled)
+ 	require.NotNil(t, arg.ctr.spillFile)
+ 	require.Positive(t, arg.ctr.spillOffset)
+@@ -1185,7 +1186,7 @@ func TestTopSpillEvalCancellationCheckpoints(t *testing.T) {
+ 			arg.ctr.n = 1
+ 			analyzer := process.NewAnalyzer(0, false, false, "top-cancel-eval")
+ 			src := newBatch([]types.Type{types.T_int64.ToType()}, proc, 1)
+-			record, err := arg.ctr.spillBatch(src, proc, analyzer)
++			record, err := arg.ctr.spillBatch(src, 0, proc, analyzer)
+ 			require.NoError(t, err)
+ 			arg.ctr.sels = []int64{0}
+ 			arg.ctr.rowRefs = []rowRef{{
 ```
 
 ---
 
-### Incident Patch 3: `57317759` (2026-12-03)
-**Commit Message**: test: reduce race UT CPU, allocations and log volume (#33778)
+### Incident Patch 3: `74cd0c44` (2026-12-04)
+**Commit Message**: fix: index OR ranges and parallelize object metadata pruning (#33848)
 
 ## What type of PR is this?
 
-- [ ] API-change
-- [ ] BUG
+- [x] BUG
 - [x] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [x] Test and CI
-- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Refs #29249
+Fixes #33604
+Related to #33603
 
 ## What this PR does / why we need it:
 
-Reduce repeated work in race-UT tests without changing the runner
-layout, test inputs, or product behavior. Defer expensive assertion
-setup to failures, reuse vector fixture buffers and row checks, avoid
-repeated exact-rational bounds, and parse every source while only
-inspecting type-switch candidates. Shorten synthetic GC object names to
-keep complete failure logs with fewer bytes.
+- Recognize an OR of bounded comparisons on one unique integer index
+column as a union of index ranges. Keep the original SQL predicate on
+the base table as an exact residual. Mixed-column OR expressions retain
+their existing plans.
+- Load up to 16 candidate object metadata records concurrently during
+fast-path zonemap pruning, then evaluate filters and append blocks in
+snapshot order. Cancel peer metadata reads on failure. This removes a
+serial I/O tail before the scan workers start.
 
-Local macOS/arm64, Go 1.27.1, `-race`, `GOMAXPROCS=2` comparisons:
+On the 128 reproduction host, both builds used the same 60,000,189-row
+table. With a temporary 50ms delay on each physical file's first
+cache-miss read, the exact #33604 SQL returned the same 90 rows: main
+`74fc1a7dcd` took 5.60s, with 3.98s spent in `Ranges`; main plus
+metadata batching took 1.99s, with 0.42s in `Ranges`; the combined
+branch took 0.18s. Main scanned 7,329 base blocks and opened 218 base
+objects. The combined plan scanned one index block and one base bl
 
-- Four vector tests, two executions each: CPU-profile samples 17.31s to
-4.96s; sampled total allocations 551 MiB to 161 MiB.
-- Two exact-rational tests, two executions each: CPU-profile samples
-8.13s to 6.89s; sampled total allocations 2358 MiB to 1708 MiB.
-- The type-switch scan took 10.07s versus 8.71s and produced identical
-findings; every Go source is still parsed. One GC test's JSON output
-fell from 1.63 MB to 0.83 MB per execution whi
-
-**File**: `pkg/common/minmax/minmax_test.go` (modified, +5/-4)
+**File**: `pkg/sql/plan/apply_indices.go` (modified, +126/-0)
 ```diff
-@@ -42,8 +42,9 @@ func testInteger[T IntegerT](t *testing.T, lowest, highest T) {
- 	t.Run(fmt.Sprintf("%T", lowest), func(t *testing.T) {
- 		r := rand.New(rand.NewSource(1))
- 		check := func(col []T, wantLo, wantHi T) {
--			t.Helper()
- 			if lo, hi := Integer(col); lo != wantLo || hi != wantHi {
-+				// The helper runs for every lane; register it only when reporting a failure.
-+				t.Helper()
- 				t.Fatalf("n=%d: got %v, %v, want %v, %v in %v", len(col), lo, hi, wantLo, wantHi, col)
- 			}
- 		}
-@@ -99,7 +100,6 @@ func testFloat[T FloatT](t *testing.T) {
- 	t.Run(fmt.Sprintf("%T", inf), func(t *testing.T) {
- 		r := rand.New(rand.NewSource(1))
- 		check := func(col []T) {
--			t.Helper()
- 			refLo, refHi := inf, -inf
- 			for _, v := range col {
- 				if v < refLo {
-@@ -119,6 +119,7 @@ func testFloat[T FloatT](t *testing.T) {
- 				}
- 				// == equates +0 and -0; a NaN bound fails.
- 				if lo, hi := Float(col, from, -from); lo != wantLo || hi != wantHi {
-+					t.Helper()
- 					t.Fatalf("n=%d, bounds=%v,%v: got %v, %v, want %v, %v in %v", len(col), from, -from, lo, hi, wantLo, wantHi, col)
- 				}
- 			}
-@@ -211,7 +212,6 @@ func testIntegerValid[T IntegerT](t *testing.T, lowest, highest T) {
- 	t.Run(fmt.Sprintf("%T", lowest), func(t *testing.T) {
- 		r := rand.New(rand.NewSource(1))
- 		check := func(col []T, valid []uint64) {
--			t.Helper()
- 			var wantLo, wantHi T
- 			wantOK := false
- 			for row, v := range col {
-@@ -225,6 +225,7 @@ func testIntegerValid[T IntegerT](t *testing.T, lowest, highest T) {
- 			}
- 			lo, hi, ok := IntegerValid(col, valid)
- 			if ok != wantOK || lo != wantLo || hi != wantHi {
-+				t.Helper()
- 				t.Fatalf("n=%d: got %v, %v, %v, want %v, %v, %v, valid %x in %v",
- 					len(col), lo, hi, ok, wantLo, wantHi, wantOK, valid, col)
- 			}
-@@ -270,7 +271,6 @@ func testFloatValid[T FloatT](t *testing.T) {
- 	t.Run(fmt.Sprintf("%T", inf), func(t *testing.T) {
- 		r := rand.New(rand.NewSource(1))
- 		check := func(col []T, valid []uint64) {
--			t.Helper()
- 			refLo, refHi := inf, -inf
- 			for row, v := range col {
- 				if valid[row/64]>>(row%64)&1 == 0 {
-@@ -292,6 +292,7 @@ func testFloatValid[T FloatT](t *testing.T) {
- 					wantHi = refHi
- 				}
- 				if lo, hi := FloatValid(col, valid, from, -from); lo != wantLo || hi != wantHi {
-+					t.Helper()
- 					t.Fatalf("n=%d: got %v, %v, want %v, %v, valid %x in %v", len(col), lo, hi, wantLo, wantHi, valid, col)
- 				}
- 			}
-```
-
-**File**: `pkg/container/types/typeswitch_test.go` (modified, +79/-26)
-```diff
-@@ -16,6 +16,7 @@ package types
+@@ -2512,11 +2512,137 @@ func (builder *QueryBuilder) applyIndicesForFiltersRegularIndex(nodeID int32, no
  
- import (
- 	"bufio"
-+	"bytes"
- 	"flag"
- 	"fmt"
- 	"go/ast"
-@@ -63,6 +64,15 @@ var typeSwitchFamilies = []struct {
- 	{"temporal", oidHas(T.IsDateRelate), nil},
+ func (builder *QueryBuilder) applyIndicesForFiltersRegularIndexAtPhase(nodeID int32, node *plan.Node, colRefCnt map[[2]int32]int, idxColMap map[[2]int32]*plan.Expr, lateBaseStatsFinalized bool) (int32, error) {
+ 	builder.addFunctionalIndexFilters(node)
++	originalFilters := node.FilterList
++	builder.addUniqueIndexOrRangeFilters(node)
++	if len(node.FilterList) != len(originalFilters) {
++		// The synthesized ranges are only for index matching. Keep them out of
++		// the executable base scan, regardless of which access path wins.
++		defer func() { node.FilterList = originalFilters }()
++	}
+ 	budget := newIndexKeySetWorkBudget(builder.GetContext())
+ 	budget.proc = builder.compCtx.GetProcess()
+ 	return builder.applyIndicesForFiltersRegularIndexAttempt(nodeID, node, colRefCnt, idxColMap, lateBaseStatsFinalized, budget, nil)
  }
  
-+var typeSwitchPredicateFamilies = map[string]string{
-+	"IsFloat":             "float",
-+	"IsLowPrecisionFloat": "float",
-+	"IsArray":             "vector",
-+	"IsArrayRelate":       "vector",
-+	"IsDecimal":           "decimal",
-+	"IsDateRelate":        "temporal",
-+}
-+
- // oidByName maps the name of each T constant with an OidString to its value.
- var oidByName = func() map[string]T {
- 	m := map[string]T{}
-@@ -159,20 +169,47 @@ func typeSwitchFamilyMembers(t *testing.T) map[string][]string {
- func scanTypeSwitches(t *testing.T, root string, families map[string][]string) (map[string][]string, []string) {
- 	found := map[string][]string{}
- 	var bare []string
--	fset := token.NewFileSet()
-+	var candidates [][]byte
-+	for _, members := range families {
-+		for _, name := range members {
-+			candidates = append(candidates, []byte(name))
++// addUniqueIndexOrRangeFilters exposes a union of bounded ranges to the
++// regular-index matcher. Keep the SQL predicate as an exact residual: in_range
++// is only a candidate-producing predicate, and the original comparisons own
++// SQL evaluation (including NULL and conversion behavior).
++func (builder *QueryBuilder) addUniqueIndexOrRangeFilters(node *plan.Node) {
++	if node == nil || node.TableDef == nil || len(node.TableDef.Indexes) == 0 {
++		return
++	}
++	initial := len(node.FilterList)
++	for i := 0; i < initial; i++ {
++		filter := node.FilterList[i]
++		if filter == nil || filter.GetF() == nil || filter.GetF().Func.ObjName != "or" {
++			continue
 +		}
-+	}
-+	for name := range typeSwitchPredicateFamilies {
-+		candidates = append(candidates, []byte(name))
-+	}
- 	err := filepath.Walk(filepath.Join(root, "pkg"), func(path string, info os.FileInfo, err error) error {
- 		if err != nil {
- 			return err
- 		}
- 		if info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
- 			return nil
- 		}
--		// The scan reads syntax and comments only; it never uses the parser's
--		// deprecated identifier resolution. Still parse every Go source file.
--		f, err := parser.ParseFile(fset, path, nil, parser.ParseComments|parser.SkipObjectResolution)
-+		source, err := os.ReadFile(path)
- 		if err != nil {
- 			return err
- 		}
-+		potentialMatch := false
-+		for _, name := range candidates {
-+			if bytes.Contains(source, name) {
-+				potentialMatch = true
++		candidate, col, ok := builder.indexOrRangeCandidate(filter)
++		if !ok || col == nil || len(node.BindingTags) == 0 || col.RelPos != node.BindingTags[0] ||
++			col.ColPos < 0 || int(col.ColPos) >= len(node.TableDef.Cols) {
++			continue
++		}
++		eligible := false
++		for _, idx := range node.TableDef.Indexes {
++			if idx != nil && idx.Unique && idx.TableExist && len(idx.Parts) == 1 &&
++				catalog.ResolveAlias(idx.Parts[0]) == node.TableDef.Cols[col.ColPos].Name {
++				eligible = true
 +				break
 +			}
 +		}
-+		// Parse every file for syntax errors. Only candidates need their
-+		// comments retained and the AST inspected for type-family uses.
-+		mode := parser.SkipObjectResolution
-+		if potentialMatch {
-+			mode |= parser.ParseComments
++		if !eligible {
++			continue
 +		}
-+		fset := token.NewFileSet()
-+		f, err := parser.ParseFile(fset, path, source, mode)
-+		if err != nil {
-+			return err
++		duplicate := false
++		for _, existing := range node.FilterList {
++			if exprStructuralEqual(existing, candidate) {
++				duplicate = true
++				break
++			}
 +		}
-+		if !potentialMatch {
-+			return nil
++		if !duplicate {
++			candidate.Selectivity = filter.Selectivity
++			node.FilterList = append(node.FilterList, candidate)
 +		}
- 		rel, _ := filepath.Rel(root, path)
- 		rel = filepath.ToSlash(rel)
- 		comments := map[int]string{}
-@@ -317,29 +354,15 @@ func typeComparisonChain(e *ast.BinaryExpr, families map[string][]string, seen m
- 			if !ok {
++	}
++}
++
++// indexOrRangeCandidate accepts only OR arms consisting of two opposing
++// comparisons on the same integer column. Exact domain normalization prevents
++// a comparison's implicit conversion from changing the candidate set.
++func (builder *QueryBuilder) indexOrRangeCandidate(expr *plan.Expr) (*plan.Expr, *plan.ColRef, bool) {
++	if expr == nil || expr.GetF() == nil || expr.GetF().Func == nil {
++		return nil, nil, false
++	}
++	fn := expr.GetF()
++	if fn.Func.ObjName == "or" {
++		if len(fn.Args) < 2 {
++			return nil, nil, false
++		}
++		args := make([]*plan.Expr, len(fn.Args))
++		var column *plan.ColRef
++		for i, arm := range fn.Args {
++			candidate, col, ok := builder.indexOrRangeCandidate(arm)
++			if !ok || column != nil && (col.RelPos != column.RelPos || col.ColPos != column.ColPos) {
++				return nil, nil, false
++			}
++			args[i] = candidate
++			column = col
++		}
++		candidate, err := BindFuncExprImplByPlanExpr(builder.GetContext(), "or", args)
++		return candidate, column, err == nil
++	}
++	if fn.Func.ObjName != "and" || len(fn.Args) != 2 {
++		return nil, nil, false
++	}
++	var lowerFn, upperFn *plan.Function
++	var column *plan.ColRef
++	for _, bound := range fn.Args {
++		boundFn := bound.GetF()
++		col, lower := classifyRangeBound(boundFn)
++		if col == nil || !types.T(indexComparisonColumn(boundFn).Typ.Id).IsInteger() ||
++			column != nil && (col.RelPos != column.RelPos || col.ColPos != column.ColPos) {
++			return nil, nil, false
++		}
++		column = col
++		if lower {
++			if lowerFn != nil {
++				return nil, nil, false
++			}
++			lowerFn = boundFn
++		} else {
++			if upperFn != nil {
++				return nil, nil, false
++			}
++			upperFn = boundFn
++		}
++	}
++	if lowerFn == nil || upperFn == nil {
++		return nil, nil, false
++	}
++	colExpr := indexComparisonColumn(lowerFn)
++	lower, err := normalizeIndexComparisonBound(builder.GetContext(), DeepCopyExpr(rangeFilterConstValue(lowerFn)), colExpr.Typ)
++	if err != nil {
++		return nil, nil, false
++	}
++	upper, err := normalizeIndexComparisonBound(builder.GetContext(), DeepCopyExpr(rangeFilterConstValue(upperFn)), colExpr.Typ)
++	if err != nil {
++		return nil, nil, false
++	}
++	var flag uint8
++	if canonicalRangeOp(lowerFn) == ">" {
++		flag |= 1
++	}
++	if canonicalRangeOp(upperFn) == "<" {
++		flag |= 2
++	}
++	candidate, err := BindFuncExprImplByPlanExpr(builder.GetContext(), "in_range", []*plan.Expr{
++		DeepCopyExpr(colExpr), lower, upper, MakePlan2Uint8ConstExprWithType(flag),
++	})
++	return candidate, column, err == nil
++}
++
+ // A declined optional key set consumes its reservation and is re
+```
+
+**File**: `pkg/sql/plan/apply_indices_test.go` (modified, +55/-0)
+```diff
+@@ -129,6 +129,61 @@ func TestCheckIndexFilterRejectsSignedZeroFloatColumns(t *testing.T) {
+ 	require.NotNil(t, col)
+ }
+ 
++func TestUniqueIndexOrOfNarrowIntegerRanges(t *testing.T) {
++	mock := NewMockOptimizer(true, newPlanTestProcess(t))
++	table := mock.ctxt.tables["single_idx_t"]
++	index := table.Indexes[0]
++	index.Unique = true
++	index.IndexName = "uk_val"
++
++	bounds := [...]int{15_000_000, 25_000_000, 35_000_000, 45_000_000, 55_000_000,
++		65_000_000, 75_000_000, 85_000_000, 95_000_000, 5_000_000}
++	arms := make([]string, 0, len(bounds))
++	for _, upper := range bounds {
++		arms = append(arms, fmt.Sprintf("(val < %d and val > %d)", upper, upper-10))
++	}
++	sql := "select id, val from single_idx_t force index(uk_val) where " + strings.Join(arms, " or ")
++	queryPlan, err := runOneStmt(mock, t, sql)
++	require.NoError(t, err)
++	indexScan := findFirstIndexScanNode(queryPlan)
++	require.NotNil(t, indexScan, "the ten narrow ranges must drive the unique index")
++	require.Equal(t, "uk_val", indexScan.IndexScanInfo.IndexName)
++	require.Len(t, indexScan.FilterList, 1)
++	require.Equal(t, "or", indexScan.FilterList[0].GetF().Func.ObjName)
++	var countRanges func(*planpb.Expr) int
++	countRanges = func(expr *planpb.Expr) int {
++		fn := expr.GetF()
++		require.NotNil(t, fn)
++		if fn.Func.ObjName == "in_range" {
++			return 1
++		}
++		require.Equal(t, "or", fn.Func.ObjName)
++		count := 0
++		for _, arm := range fn.Args {
++			count += countRanges(arm)
++		}
++		return count
++	}
++	require.Equal(t, 10, countRanges(indexScan.FilterList[0]))
++	var originalResidual bool
++	for _, node := range queryPlan.GetQuery().Nodes {
++		if node.NodeType != planpb.Node_TABLE_SCAN || node.IndexScanInfo.IsIndexScan || node.TableDef == nil || node.TableDef.Name != "single_idx_t" {
++			continue
++		}
++		require.Len(t, node.FilterList, 1, "index candidates must not become executable base filters")
++		fn := node.FilterList[0].GetF()
++		originalResidual = fn != nil && fn.Func.ObjName == "or" && len(fn.Args) > 0 &&
++			fn.Args[0].GetF() != nil && fn.Args[0].GetF().Func.ObjName == "and"
++	}
++	require.True(t, originalResidual, "the original SQL comparisons must remain exact residuals")
++
++	mixedPlan, err := runOneStmt(mock, t,
++		"select id from single_idx_t where (val > 9 and val < 20) or (id > 20 and id < 30)")
++	require.NoError(t, err)
++	require.Empty(t, findFirstIndexScanName(mixedPlan),
++		"an OR arm on a different column cannot be served by the val index")
++}
++
+ func TestIndexHintNonExecutingConsumers(t *testing.T) {
+ 	for _, prefix := range []string{"explain ", "create view v as ", "create table ctas as "} {
+ 		t.Run(prefix, func(t *testing.T) {
+```
+
+**File**: `pkg/vm/engine/readutil/exec_util.go` (modified, +91/-42)
+```diff
+@@ -16,6 +16,7 @@ package readutil
+ 
+ import (
+ 	"context"
++	"sync"
+ 	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
+@@ -139,45 +140,23 @@ func FilterObjects(
+ 			threshold = time.Second * 10
+ 		}
+ 	}
+-	onObject := func(objStats *objectio.ObjectStats, isCommitted bool) (err error) {
+-		// Only the local workspace enumerates uncommitted objects; remote CNs cannot take ownership.
+-		if isCommitted && shuffle.ShouldSkipObject(rangesParam.Rsp, objStats) {
+-			return
+-		}
++	// Loading each candidate object's metadata before moving to the next one
++	// serializes cache misses. Keep the I/O batch small, then apply the shared
++	// zonemap evaluators and append blocks in object order.
++	const metadataBatchSize = 16
++	type pendingObject struct {
++		stats objectio.ObjectStats
++		meta  objectio.ObjectMeta
++		bf    objectio.BloomFilter
++	}
++	pending := make([]pendingObject, 0, metadataBatchSize)
++	consume := func(item *pendingObject) (err error) {
++		objStats := &item.stats
++		meta, bf := item.meta, item.bf
+ 		var ok bool
+-		totalBlocks += int(objStats.BlkCnt())
+-		if fastFilterOp != nil {
+-			fastFilterTotal++
+-			if ok, err = fastFilterOp(objStats); err != nil || !ok {
+-				fastFilterHit++
+-				return
+-			}
+-		}
+-
+-		if metaPrefetcher != nil && time.Since(start) > threshold {
+-			// stop sending new request to prefetch if it was received
+-			if received := metaPrefetcher(ctx); received {
+-				metaPrefetcher = nil
+-			}
+-		}
+-
+-		var (
+-			meta objectio.ObjectMeta
+-			bf   objectio.BloomFilter
+-		)
+-		if loadOp != nil {
+-			loadHit++
+-			if meta, bf, err = loadOp(
+-				ctx, objStats, meta, bf,
+-			); err != nil {
+-				return
+-			}
+-		}
+ 		if objectFilterOp != nil {
+ 			objectFilterTotal++
+-			if ok, err = objectFilterOp(
+-				meta, bf,
+-			); err != nil || !ok {
++			if ok, err = objectFilterOp(meta, bf); err != nil || !ok {
+ 				objectFilterHit++
  				return
  			}
--			switch sel.Sel.Name {
--			case "IsFloat":
--				for _, m := range families["float"] {
--					names[m] = true
--				}
--			case "IsLowPrecisionFloat":
--				for _, m := range families["float"] {
--					if m != "T_float32" && m != "T_float64" {
--						names[m] = true
--					}
--				}
--			case "IsArray", "IsArrayRelate":
--				for _, m := range families["vector"] {
--					names[m] = true
--				}
--			case "IsDecimal":
--				for _, m := range families["decimal"] {
--					names[m] = true
--				}
--			case "IsDateRelate":
--				for _, m := range families["temporal"] {
--					names[m] = true
-+			family, ok := typeSwitchPredicateFamilies[sel.Sel.Name]
-+			if !ok {
+@@ -211,19 +190,15 @@ func FilterObjects(
+ 			var blkMeta objectio.BlockObject
+ 			if dataMeta != nil && blockFilterOp != nil {
+ 				blockFilterTotal++
+-				var (
+-					quickBreak, ok2 bool
+-				)
++				var quickBreak, ok2 bool
+ 				blkMeta = dataMeta.GetBlockMeta(uint32(pos))
+ 				if quickBreak, ok2, err = blockFilterOp(pos, blkMeta, bf); err != nil {
+ 					return
+ 				}
+-				// skip the following block checks
+ 				if quickBreak {
+ 					blockFilterHit++
+ 					break
+ 				}
+-				// skip this block
+ 				if !ok2 {
+ 					blockFilterHit++
+ 					continue
+@@ -233,15 +208,89 @@ func FilterObjects(
+ 			objStats.ConstructBlockInfoTo(uint16(pos), &blk)
+ 			outBlocks.AppendBlockInfo(&blk)
+ 		}
++		return nil
++	}
++	flush := func() error {
++		if len(pending) == 0 {
++			return nil
++		}
++		if loadOp != nil {
++			loadHit += len(pending)
++			batchCtx, cancel := context.WithCancel(ctx)
++			var wg sync.WaitGroup
++			var firstErr error
++			var errOnce sync.Once
++			for i := range pending {
++				item := &pending[i]
++				wg.Add(1)
++				go func() {
++					defer wg.Done()
++					var loadErr error
++					item.meta, item.bf, loadErr = loadOp(batchCtx, &item.stats, nil, nil)
++					if loadErr != nil {
++						errOnce.Do(func() {
++							firstErr = loadErr
++							cancel()
++						})
++					}
++				}()
++			}
++			wg.Wait()
++			cancel()
++			if firstErr != nil {
++				return firstErr
++			}
++		}
++		for i := range pending {
++			if err := consume(&pending[i]); err != nil {
++				return err
++			}
++			pending[i] = pendingObject{}
++		}
++		pending = pending[:0]
++		return nil
++	}
++	onObject := func(objStats *objectio.ObjectStats, isCommitted bool) (err error) {
++		// Only the local workspace enumerates uncommitted objects; remote CNs cannot take ownership.
++		if isCommitted && shuffle.ShouldSkipObject(rangesParam.Rsp, objStats) {
++			return
++		}
++		var ok bool
++		totalBlocks += int(objStats.BlkCnt())
++		if fastFilterOp != nil {
++			fastFilterTotal++
++			if ok, err = fastFilterOp(objStats); err != nil || !ok {
++				fastFilterHit++
 +				return
 +			}
-+			for _, m := range families[family] {
-+				if sel.Sel.Name == "IsLowPrecisionFloat" && (m == "T_float32" || m == "T_float64") {
-+					continue
- 				}
-+				names[m] = true
- 			}
- 		}
++		}
+ 
+-		return
++		if metaPrefetcher != nil && time.Since(start) > threshold {
++			// stop sending new request to prefetch if it was received
++			if received := metaPrefetcher(ctx); received {
++				metaPrefetcher = nil
++			}
++		}
++
++		if loadOp == nil {
++			item := pendingObject{stats: *objStats}
++			return consume(&item)
++		}
++		pending = append(pending, pendingObject{stats: *objStats})
++		if len(pending) == metadataBatchSize {
++			return flush()
++		}
++		return nil
  	}
-@@ -430,6 +453,36 @@ func TestTypeSwitchBaselineProblems(t *testing.T) {
- 	require.Equal(t, []string{"T_a", "T_b"}, siteMisses("p.go:3 f: temporal chain misses T_a, T_b"))
+ 	err = ForeachObjectsExecute(
+ 		onObject,
+ 		nextObjectFn,
+ 		uncommittedObjects,
+ 		extraCommittedObjects,
+ 	)
++	if err == nil {
++		err = flush()
++	}
+ 	return
  }
  
-+func TestScanTypeSwitches(t *testing.T) {
-+	root := t.TempDir()
-+	path := filepath.Join(root, "pkg")
-+	require.NoError(t, os.Mkdir(path, 0o755))
-+	source := `package example
-+func ordinary() {}
-+func untagged(v T) {
-+	switch v { case T_decimal64: }
-+}
-+func tagged(v T) {
-+	// typeswitch:partial intentional example
-+	switch v { case T_decimal64: }
-+}
-+func bare(v T) {
-+	// typeswitch:partial
-+	switch v { case T_decimal64: }
-+}
-+func predicate(v T) {
-+	if v.IsLowPrecisionFloat() || v == T_float32 {}
-+}
-+`
-+	require.NoError(t, os.WriteFile(filepath.Join(path, "fixture.go"), []byte(source), 0o600))
-+	require.NoError(t, os.WriteFile(filepath.Join(path, "ordinary.go"), []byte("package example\nfunc ordinaryOnly() {}\n"), 0o600))
-+	found, bare := scanTypeSwitches(t, root, typeSwitchFamilyMembers(t))
-+	require.Len(t, found, 2)
-+	require.Len(t, found["pkg/fixture.go\tuntagged\tdecimal"], 1)
-+	require.Len(t, found["pkg/fixture.go\tpredicate\tfloat chain"], 1)
-+	require.Equal(t, []string{"pkg/fixture.go:12"}, bare)
-+}
-+
- // baselineEntry is one line of typeswitch_baseline.txt: how many untagged
- // partial switches a file, function and family may hold, and the members they
- // may miss.
 ```
 
-**File**: `pkg/container/vector/marshal_to_bytes_test.go` (modified, +15/-7)
+**File**: `pkg/vm/engine/readutil/exec_util_test.go` (modified, +112/-0)
 ```diff
-@@ -17,6 +17,7 @@ package vector
- import (
- 	"bytes"
+@@ -18,7 +18,10 @@ import (
+ 	"context"
+ 	"errors"
  	"fmt"
-+	"strings"
++	"sync"
++	"sync/atomic"
  	"testing"
++	"time"
  
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-@@ -25,15 +26,22 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/objectio"
+@@ -136,3 +139,112 @@ func TestFilterObjectsUncommittedStillFiltered(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestFilterObjectsLoadsMetadataConcurrentlyInOrder(t *testing.T) {
++	objects := make([]objectio.ObjectStats, 20)
++	for i := range objects {
++		objects[i] = filterTestObject(t, byte(i+1))
++	}
++	started := make(chan struct{}, len(objects))
++	release := make(chan struct{})
++	var releaseOnce sync.Once
++	t.Cleanup(func() { releaseOnce.Do(func() { close(release) }) })
++	var active, peak atomic.Int32
++	load := func(ctx context.Context, _ *objectio.ObjectStats, _ objectio.ObjectMeta, _ objectio.BloomFilter) (objectio.ObjectMeta, objectio.BloomFilter, error) {
++		current := active.Add(1)
++		for old := peak.Load(); current > old && !peak.CompareAndSwap(old, current); old = peak.Load() {
++		}
++		started <- struct{}{}
++		select {
++		case <-release:
++		case <-ctx.Done():
++			active.Add(-1)
++			return nil, nil, ctx.Err()
++		}
++		active.Add(-1)
++		return nil, nil, nil
++	}
++	var blocks objectio.BlockInfoSlice
++	done := make(chan error, 1)
++	go func() {
++		_, _, _, _, _, _, _, _, err := FilterObjects(
++			context.Background(), engine.RangesParam{}, nil, load, nil, nil, nil,
++			nil, nil, objects, &blocks, false, nil, nil,
++		)
++		done <- err
++	}()
++	for i := 0; i < 16; i++ {
++		select {
++		case <-started:
++		case <-time.After(5 * time.Second):
++			t.Fatal("metadata loads did not start concurrently")
++		}
++	}
++	releaseOnce.Do(func() { close(release) })
++	select {
++	case err := <-done:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("metadata batch did not finish")
++	}
++	require.Equal(t, int32(16), peak.Load())
++	require.Equal(t, 40, blocks.Len())
++	for i := range objects {
++		for blk := uint16(0); blk < 2; blk++ {
++			require.Equal(t, objects[i].ConstructBlockInfo(blk).BlockID, blocks.Get(i*2+int(blk)).BlockID)
++		}
++	}
++}
++
++func TestFilterObjectsCancelsPeerMetadataLoadsOnError(t *testing.T) {
++	objects := make([]objectio.ObjectStats, 16)
++	for i := range objects {
++		objects[i] = filterTestObject(t, byte(i+1))
++	}
++	started := make(chan struct{}, len(objects))
++	releaseFailure := make(chan struct{})
++	var releaseOnce sync.Once
++	t.Cleanup(func() { releaseOnce.Do(func() { close(releaseFailure) }) })
++	wantErr := errors.New("metadata read failed")
++	var active atomic.Int32
++	load := func(ctx context.Context, stats *objectio.ObjectStats, _ objectio.ObjectMeta, _ objectio.BloomFilter) (objectio.ObjectMeta, objectio.BloomFilter, error) {
++		active.Add(1)
++		defer active.Add(-1)
++		started <- struct{}{}
++		if stats.ObjectName().ObjectId()[0] == 1 {
++			select {
++			case <-releaseFailure:
++				return nil, nil, wantErr
++			case <-ctx.Done():
++				return nil, nil, ctx.Err()
++			}
++		}
++		<-ctx.Done()
++		return nil, nil, ctx.Err()
++	}
++	var blocks objectio.BlockInfoSlice
++	done := make(chan error, 1)
++	go func() {
++		_, _, _, _, _, _, _, _, err := FilterObjects(
++			context.Background(), engine.RangesParam{}, nil, load, nil, nil, nil,
++			nil, nil, objects, &blocks, false, nil, nil,
++		)
++		done <- err
++	}()
++	for range objects {
++		select {
++		case <-started:
++		case <-time.After(5 * time.Second):
++			t.Fatal("metadata loads did not start")
++		}
++	}
++	releaseOnce.Do(func() { close(releaseFailure) })
++	select {
++	case err := <-done:
++		require.ErrorIs(t, err, wantErr)
++	case <-time.After(5 * time.Second):
++		t.Fatal("peer metadata loads were not canceled")
++	}
++	require.Zero(t, active.Load())
++	require.Zero(t, blocks.Len())
++}
+```
+
+**File**: `pkg/vm/engine/readutil/expr_filter.go` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ import (
  )
  
- // requireSameRows checks that got holds want's logical rows.
--func requireSameRows(t *testing.T, want, got *Vector) {
-+func requireSameRows(t *testing.T, want, got *Vector, labels ...string) {
- 	t.Helper()
--	require.Equal(t, want.Length(), got.Length())
--	require.Equal(t, *want.GetType(), *got.GetType())
--	require.Equal(t, want.IsConst(), got.IsConst())
-+	label := strings.Join(labels, " ")
-+	require.Equal(t, want.Length(), got.Length(), label)
-+	require.Equal(t, *want.GetType(), *got.GetType(), label)
-+	require.Equal(t, want.IsConst(), got.IsConst(), label)
- 	for i := 0; i < want.Length(); i++ {
--		require.Equal(t, want.IsNull(uint64(i)), got.IsNull(uint64(i)), "row %d", i)
--		if !want.IsNull(uint64(i)) {
--			require.Equal(t, want.GetRawBytesAt(i), got.GetRawBytesAt(i), "row %d", i)
-+		wantNull, gotNull := want.IsNull(uint64(i)), got.IsNull(uint64(i))
-+		if wantNull != gotNull {
-+			t.Fatalf("%s row %d: got null=%v, want null=%v", label, i, gotNull, wantNull)
-+		}
-+		if !wantNull {
-+			wantBytes, gotBytes := want.GetRawBytesAt(i), got.GetRawBytesAt(i)
-+			if (wantBytes == nil) != (gotBytes == nil) || !bytes.Equal(wantBytes, gotBytes) {
-+				t.Fatalf("%s row %d: got %#v, want %#v", label, i, gotBytes, wantBytes)
-+			}
- 		}
- 	}
- }
-```
-
-**File**: `pkg/container/vector/scatter_mask_test.go` (modified, +11/-3)
-```diff
-@@ -53,13 +53,21 @@ func TestScatterByMaskInvertsUnionByMask(t *testing.T) {
- 					require.NoError(t, compact.UnionByMask(src, mask, mp), name)
- 
- 					want := NewVec(typ, mp)
-+					var zero []byte
-+					if !typ.IsVarlen() {
-+						zero = make([]byte, typ.TypeSize())
-+					}
- 					for r := 0; r < n; r++ {
-+						var err error
- 						if mask.Contains(uint64(r)) {
--							require.NoError(t, want.UnionOne(src, int64(r), mp))
-+							err = want.UnionOne(src, int64(r), mp)
- 						} else if typ.IsVarlen() {
--							require.NoError(t, AppendBytes(want, nil, true, mp))
-+							err = AppendBytes(want, nil, true, mp)
- 						} else {
--							require.NoError(t, appendRawFixed(want, make([]byte, typ.TypeSize()), true, mp))
-+							err = appendRawFixed(want, zero, true, mp)
-+						}
-+						if err != nil {
-+							t.Fatalf("%s: build expected row %d: %v", name, r, err)
- 						}
- 					}
- 					got := NewVec(typ, mp)
-```
-
-**File**: `pkg/container/vector/search_bitmap_test.go` (modified, +13/-10)
-```diff
-@@ -189,13 +189,22 @@ func TestSearchFuncsUnionIntoOneBitmap(t *testing.T) {
- func TestUnionByMaskShortMask(t *testing.T) {
- 	mp := mpool.MustNewZero()
- 	r := rand.New(rand.NewSource(5))
-+	const maxRows = 1000
-+	var values [maxRows][]byte
-+	for i := range values {
-+		values[i] = []byte(fmt.Sprintf("out-of-line-value-%06d", i))
-+	}
- 	for iter := 0; iter < 1000; iter++ {
--		rows := 1 + r.Intn(1000)
-+		rows := 1 + r.Intn(maxRows)
- 		ints := NewVec(types.T_int64.ToType(), mp)
- 		strs := NewVec(types.T_varchar.ToType(), mp)
- 		for i := 0; i < rows; i++ {
--			require.NoError(t, AppendFixed(ints, int64(i*3), i%97 == 0, mp))
--			require.NoError(t, AppendBytes(strs, []byte(fmt.Sprintf("out-of-line-value-%06d", i)), i%89 == 0, mp))
-+			if err := AppendFixed(ints, int64(i*3), i%97 == 0, mp); err != nil {
-+				t.Fatalf("iter %d, row %d: append int: %v", iter, i, err)
-+			}
-+			if err := AppendBytes(strs, values[i], i%89 == 0, mp); err != nil {
-+				t.Fatalf("iter %d, row %d: append string: %v", iter, i, err)
-+			}
- 		}
- 		length := 1 + r.Intn(rows+100)
- 		var sels []int64
-@@ -211,13 +220,7 @@ func TestUnionByMaskShortMask(t *testing.T) {
- 			got := NewVec(*w.GetType(), mp)
- 			require.NoError(t, want.Union(w, sels, mp))
- 			require.NoError(t, got.UnionByMask(w, &mask, mp))
--			require.Equal(t, want.Length(), got.Length(), "iter %d rows %d mask %d", iter, rows, length)
--			for i := 0; i < want.Length(); i++ {
--				require.Equal(t, want.IsNull(uint64(i)), got.IsNull(uint64(i)), "iter %d row %d", iter, i)
--				if !want.IsNull(uint64(i)) {
--					require.Equal(t, want.GetRawBytesAt(i), got.GetRawBytesAt(i), "iter %d row %d", iter, i)
--				}
--			}
-+			requireSameRows(t, want, got, fmt.Sprintf("iter %d rows %d mask %d", iter, rows, length))
- 			want.Free(mp)
- 			got.Free(mp)
- 		}
-```
-
-**File**: `pkg/container/vector/sql_compare_test.go` (modified, +24/-14)
-```diff
-@@ -63,8 +63,13 @@ func TestSQLCompareEveryType(t *testing.T) {
- 		typ := r.oid.ToType()
- 		typ.Charset = types.CharsetBinary // other collations: TestSQLCompareCollation
- 		v := orderVector(t, rng, typ, 40, true, mp)
--		isNaN := func(i int) bool {
--			return r.oid.IsFloat() && math.IsNaN(mustFloat(t, r.oid, v.GetRawBytesAt(i)))
-+		nanRows := make([]bool, v.Length())
-+		if r.oid.IsFloat() {
-+			for i := range nanRows {
-+				if !v.IsNull(uint64(i)) {
-+					nanRows[i] = math.IsNaN(mustFloat(t, r.oid, v.GetRawBytesAt(i)))
-+				}
-+			}
- 		}
- 		raw := types.RawComparator(r.oid)
- 		for _, desc := range []bool{false, true} {
-@@ -82,7 +87,12 @@ func TestSQLCompareEveryType(t *testing.T) {
- 						require.NoError(t, setConstRow(constant, v, i, 1000, mp))
- 					}
- 					for j := 0; j < v.Length(); j++ {
--						msg := fmt.Sprintf("%s desc=%v nullsLast=%v %d %d", r.oid.OidString(), desc, nullsLast, i, j)
-+						check := func(kind string, want, got int) {
-+							if want != got {
-+								t.Helper()
-+								t.Fatalf("%s desc=%v nullsLast=%v %d %d %s: got %d, want %d", r.oid.OidString(), desc, nullsLast, i, j, kind, got, want)
-+							}
-+						}
- 						got := sign(order.cmp(v, int64(i), v, int64(j)))
- 						iNull, jNull := v.IsNull(uint64(i)), v.IsNull(uint64(j))
- 						switch {
-@@ -94,28 +104,28 @@ func TestSQLCompareEveryType(t *testing.T) {
- 									want = 1
- 								}
- 							}
--							require.Equal(t, want, got, msg)
--						case isNaN(i) || isNaN(j):
-+							check("null order", want, got)
-+						case nanRows[i] || nanRows[j]:
- 							want := 0
--							if isNaN(i) != isNaN(j) {
-+							if nanRows[i] != nanRows[j] {
- 								want = -1
--								if isNaN(i) {
-+								if nanRows[i] {
- 									want = 1
- 								}
- 							}
--							require.Equal(t, want, got, msg) // last in both directions
-+							check("NaN order", want, got) // last in both directions
- 						default:
- 							want := sign(raw(v.GetRawBytesAt(i), v.GetRawBytesAt(j), 0, 0))
- 							if desc {
- 								want = -want
- 							}
--							require.Equal(t, want, got, msg)
-+							check("raw order", want, got)
- 						}
--						require.Equal(t, -got, sign(order.cmp(v, int64(j), v, int64(i))), msg)
--						require.Equal(t, got, sign(order.cmp(ci, int64(i), v, int64(j))), msg)
--						require.Equal(t, got, sign(order.cmp(constant, 999, v, int64(j))), msg)
--						require.Equal(t, -got, sign(order.cmp(v, int64(j), constant, 7)), msg)
--						require.Equal(t, got, sign(identity.cmp(v, int64(i), v, int64(j))), msg)
-+						check("reverse", -got, sign(order.cmp(v, int64(j), v, int64(i))))
-+						check("copy", got, sign(order.cmp(ci, int64(i), v, int64(j))))
-+						check("constant", got, sign(order.cmp(constant, 999, v, int64(j))))
-+						check("reverse constant", -got, sign(order.cmp(v, int64(j), constant, 7)))
-+						check("identity", got, sign(identity.cmp(v, int64(i), v, int64(j))))
- 					}
- 					ci.Free(mp)
- 					constant.Free(mp)
-```
-
-**File**: `pkg/container/vector/union_mask_test.go` (modified, +16/-5)
-```diff
-@@ -17,6 +17,7 @@ package vector
- import (
- 	"fmt"
- 	"math/rand"
-+	"strconv"
- 	"strings"
- 	"testing"
- 
-@@ -28,27 +29,37 @@ import (
- 
- // unionMaskSource builds a flat vector of n rows of typ with some NULLs.
- func unionMaskSource(t *testing.T, rng *rand.Rand, typ types.Type, n int, nullRate float64, mp *mpool.MPool) *Vector {
-+	t.Helper()
- 	v := NewVec(typ, mp)
-+	var raw []byte
-+	if !typ.IsVarlen() {
-+		raw = make([]byte, typ.TypeSize())
-+	}
-+	var value []byte
- 	for i := 0; i < n; i++ {
- 		isNull := rng.Float64() < nullRate
- 		var err error
- 		if typ.IsVarlen() {
- 			// Mix inline (short) and out-of-line (long) values.
- 			// T_text sources hold only inline values (no area).
--			s := fmt.Sprintf("v%d", i)
-+			value = strconv.AppendInt(append(value[:0], 'v'), int64(i), 10)
- 			if i%3 == 0 && typ.Oid != types.T_text {
--				s = strings.Repeat(s, 10)
-+				size := len(value)
-+				for repeat := 1; repeat < 10; repeat++ {
-+					value = append(value, value[:size]...)
-+				}
- 			}
--			err = AppendBytes(v, []byte(s), isNull, mp)
-+			err = AppendBytes(v, value, isNull, mp)
- 		} else {
--			raw := make([]byte, typ.TypeSize())
- 			rng.Read(raw)
- 			if typ.Oid == types.T_bool {
- 				raw[0] &= 1
- 			}
- 			err = appendRawFixed(v, raw, isNull, mp)
- 		}
--		require.NoError(t, err)
-+		if err != nil {
-+			t.Fatalf("append row %d to %s: %v", i, typ, err)
-+		}
- 	}
- 	return v
- }
-```
-
-**File**: `pkg/sql/colexec/window/indicators_test.go` (modified, +13/-4)
-```diff
-@@ -821,10 +821,16 @@ func (c uCoefficient) oracle(u, y float64) (*big.Rat, float64) {
- 	return errR, got
- }
- 
-+// These constants are read-only operands; every computed bound owns its result.
-+var (
-+	uCorrectedScale = ratOfPow2(-51)
-+	uMinSubnormal   = ratOfPow2(-1074)
-+)
+ type FastFilterOp func(*objectio.ObjectStats) (bool, error)
 +
- func uCorrectedBound(maxU float64) *big.Rat {
- 	return new(big.Rat).Add(
--		new(big.Rat).Mul(ratOfPow2(-51), ratF(maxU)),
--		ratOfPow2(-1074))
-+		new(big.Rat).Mul(uCorrectedScale, ratF(maxU)),
-+		uMinSubnormal)
- }
++// LoadOp loads metadata for an object. FilterObjects may invoke it concurrently
++// for different objects; implementations must be concurrency-safe and honor cancellation.
+ type LoadOp = func(
+ 	context.Context, *objectio.ObjectStats, objectio.ObjectMeta, objectio.BloomFilter,
+ ) (objectio.ObjectMeta, objectio.BloomFilter, error)
+```
+
+**File**: `pkg/vm/engine/readutil/filter_test.go` (modified, +4/-3)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"slices"
+ 	"strconv"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  
- func uOldBound(maxU float64) *big.Rat {
-@@ -838,14 +844,17 @@ func uOldBound(maxU float64) *big.Rat {
- // contract everywhere, with the old r6 2^-52 constant as the must-fail
- // harness and the pinned worst vector at its exact error.
- func TestIndicatorProcedureUBinadeScan(t *testing.T) {
-+	var bounds [17]*big.Rat
-+	for i := range bounds {
-+		bounds[i] = uCorrectedBound(1 + float64(i)*2/32)
-+	}
- 	for _, c := range uReachableCoefficients() {
- 		for iu := 0; iu < 17; iu++ {
- 			for iy := 0; iy < 17; iy++ {
- 				u := 1 + float64(iu)*2/32
- 				y := 1 + float64(iy)*2/32
- 				errR, got := c.oracle(u, y)
--				maxU := math.Max(u, y)
--				if errR.Cmp(uCorrectedBound(maxU)) > 0 {
-+				if errR.Cmp(bounds[max(iu, iy)]) > 0 {
- 					t.Fatalf("corrected bound violated: a=%v u=%v y=%v err=%v got=%v",
- 						c.aHat, u, y, errR, got)
- 				}
+@@ -4606,9 +4607,9 @@ func TestCompositeLeadingRangeExcludesObjectsBeforeMetadataLoad(t *testing.T) {
+ 	packer.Close()
+ 	require.NoError(t, objectio.SetObjectStatsSortKeyZoneMap(&nullFirst, nullZM))
+ 	objects = append(objects, nullFirst)
+-	loads := 0
++	var loads atomic.Int32
+ 	countLoad := func(_ context.Context, _ *objectio.ObjectStats, meta objectio.ObjectMeta, bf objectio.BloomFilter) (objectio.ObjectMeta, objectio.BloomFilter, error) {
+-		loads++
++		loads.Add(1)
+ 		return meta, bf, nil
+ 	}
+ 	var blocks objectio.BlockInfoSlice
+@@ -4620,7 +4621,7 @@ func TestCompositeLeadingRangeExcludesObjectsBeforeMetadataLoad(t *testing.T) {
+ 	require.Equal(t, len(objects), fastTotal)
+ 	require.Equal(t, 4, fastHit)
+ 	require.Equal(t, 2, loadHit)
+-	require.Equal(t, loadHit, loads)
++	require.Equal(t, int32(loadHit), loads.Load())
+ 	for _, tc := range []struct {
+ 		name     string
+ 		lower    *plan.Expr
+```
+
+**File**: `test/distributed/cases/optimizer/secondary_index_range.result` (modified, +17/-0)
+```diff
+@@ -1174,4 +1174,21 @@ select count(*) as rounding_between_force from t10 force index(idx_price_owner)
+ select count(*) as rounding_between_ignore from t10 ignore index(idx_price_owner) where price between 10.255000 and 15.755000;
+ ➤ rounding_between_ignore[-5,64,0]  𝄀
+ 550
++drop table if exists t12;
++create table t12 (id int primary key, k bigint, unique key uk_k(k));
++insert into t12 values (1,9),(2,10),(3,11),(4,19),(5,20),(6,21),(7,29),(8,30),(9,null);
++select id from t12 force index(uk_k) where (k > 9 and k < 20) or (k > 20 and k < 30) order by id;
++➤ id[-5,32,0]  𝄀
++2  𝄀
++3  𝄀
++4  𝄀
++6  𝄀
++7
++select id from t12 ignore index(uk_k) where (k > 9 and k < 20) or (k > 20 and k < 30) order by id;
++➤ id[-5,32,0]  𝄀
++2  𝄀
++3  𝄀
++4  𝄀
++6  𝄀
++7
+ drop database d1;
+```
+
+**File**: `test/distributed/cases/optimizer/secondary_index_range.sql` (modified, +8/-0)
+```diff
+@@ -471,4 +471,12 @@ select count(*) as rounding_between_force from t10 force index(idx_price_owner)
+ select count(*) as rounding_between_ignore from t10 ignore index(idx_price_owner) where price between 10.255000 and 15.755000;
+ 
+ -- Cleanup
++-- A union of two open intervals on a unique BIGINT key keeps the exact SQL
++-- result, including excluded endpoints and NULL, with and without index access.
++drop table if exists t12;
++create table t12 (id int primary key, k bigint, unique key uk_k(k));
++insert into t12 values (1,9),(2,10),(3,11),(4,19),(5,20),(6,21),(7,29),(8,30),(9,null);
++select id from t12 force index(uk_k) where (k > 9 and k < 20) or (k > 20 and k < 30) order by id;
++select id from t12 ignore index(uk_k) where (k > 9 and k < 20) or (k > 20 and k < 30) order by id;
++
+ drop database d1;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33825** (2026-12-04): ci: remove function registry preflight check (@XuPeng-SH)
-- **PR #33824** (2026-12-04): test: reduce S3 file service tree fixture I/O (@XuPeng-SH)
-- **PR #33822** (2026-12-04): test(embed): fence fulltext2 CDC checks by write progress (@XuPeng-SH)
-- **PR #33821** (2026-12-04): Fix cluster access management for tenant Iceberg catalogs (@iamlinjunhong)
-- **PR #33793** (2026-12-04): perf(group): stop group-by workers queueing on the CN memory budget (@zuyu)
-- **PR #33789** (2026-12-04): [4.2-dev] fix(fileservice): handle invalid disk reads beyond EOF (@XuPeng-SH)
+- **PR #33887** (2026-12-05): test(python): align snapshot contracts with SQLAlchemy (@XuPeng-SH)
+- **PR #33884** (2026-12-05): fix(readutil): normalize decimal sort-key bound scales (@XuPeng-SH)
+- **PR #33883** (2026-12-05): perf(fileservice): keep page cache on LocalFS reads by default (@fengttt)
+- **PR #33881** (2026-12-05): fix(sirius): open an allocation-account attempt for embedded MO readers (@fengttt)
+- **PR #33878** (2026-12-05): perf(scan): refill the filter chain's survivor batch instead of reallocating it (@zuyu)
+- **PR #33877** (2026-12-05): perf(function): compare same-type fixed columns in a typed loop (@zuyu)
 
 ---
 
@@ -4060,48 +4194,40 @@ fell from 1.63 MB to 0.83 MB per execution whi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql): preserve released 4.2 function identities on main
+## X. python-sdk): align execution with the 4.2.9 baseline
 
 **RULE**:
-When implementing operations in `.github/ci/change-scope.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/mo-dev/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60baa261`: sql): preserve released 4.2 function identities on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b12bbdf8`: python-sdk): align execution with the 4.2.9 baseline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/change-scope.cjs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mo-dev/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const fullPlan = () => ({ scope: 'full', sdk_required: true, registry_required: true });
-function registryInput(path) {
-  return (/^pkg\/sql\/plan\/function\/[^/]+\.go$/.test(path) && !path.endsWith('_test.go')) ||
-    path.startsWith('optools/check-function-registry/') ||
-    ['.github/ci/change-scope.cjs', '.github/workflows/entrypoint.yaml'].includes(path);
-}
-      files.length !== expectedCount || files.length >= fileListLimit) return fullPlan();
-  let registryRequired = false;
-        !validPath(file.filename) || names.has(file.filename)) return fullPlan();
-      if (!validPath(file.previous_filename)) return fullPlan();
-      registryRequired ||= registryInput(path);
-  return { scope, sdk_required: sdkRequired, registry_required: registryRequired };
-  let plan = fullPlan();
-    registry_required: baseRef === '4.2-dev' && plan.registry_required,
+## Python SDK server contract
+
+For `clients/python` work, use the contract in `clients/python/docs/design/release-quality.md`:
+official MatrixOne 4.2.9 and later releases are the supported baseline. Report the
+actual server version; branch on it only for a demonstrated API difference. Older
+and development servers remain connectable and use the same baseline behavior,
+with native errors preserved. Do not add old-version compatibility profiles or
+silent fallbacks. Validate public behavior and failure paths against real release
+servers; offline tests or skipped online jobs do not certify compatibility.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      files.length !== expectedCount || files.length >= fileListLimit) return { scope: 'full', sdk_required: true };
-        !validPath(file.filename) || names.has(file.filename)) return { scope: 'full', sdk_required: true };
-      if (!validPath(file.previous_filename)) return { scope: 'full', sdk_required: true };
-  return { scope, sdk_required: sdkRequired };
-  let plan = { scope: 'full', sdk_required: true };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60baa261` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b12bbdf8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

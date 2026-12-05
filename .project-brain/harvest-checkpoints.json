@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T09:51:32.869Z",
+  "last_updated": "2026-12-05T10:04:05.329Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
-      "verified_at": "2026-12-01T15:01:12.802Z",
+      "content_hash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
+      "verified_at": "2026-12-05T10:04:05.328Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:01:12.802Z"
+      "last_updated": "2026-12-05T10:04:05.328Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
-      "verified_at": "2026-12-05T04:31:18.748Z",
+      "content_hash": "ca3135569a0b5bb713c45ef93efbe6daa8c09f41e8deccb551ffbe22485a06ac",
+      "verified_at": "2026-12-05T10:01:51.653Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:31:18.748Z"
+      "last_updated": "2026-12-05T10:01:51.653Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
-      "verified_at": "2026-12-04T07:50:11.717Z",
+      "content_hash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
+      "verified_at": "2026-12-05T10:01:54.092Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:50:11.717Z"
+      "last_updated": "2026-12-05T10:01:54.092Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "5adb264f5146b84e3fac1d45c1f34ec568b14b5bea73626464da3b3fede15ae8",
-      "verified_at": "2026-12-02T21:19:41.728Z",
+      "content_hash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
+      "verified_at": "2026-12-05T10:01:45.660Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:19:41.728Z"
+      "last_updated": "2026-12-05T10:01:45.660Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",

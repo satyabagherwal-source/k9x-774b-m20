@@ -2,20 +2,20 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T09:41:09.378Z",
+  "updated_at": "2026-12-05T10:07:49.777Z",
   "statistics": {
-    "total_nodes": 749,
+    "total_nodes": 753,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
       "H": 155,
       "J": 23,
-      "K": 55,
+      "K": 58,
       "L": 12,
       "G": 1,
       "F": 44,
-      "B": 7,
+      "B": 8,
       "E": 3,
       "I": 17,
       "C": 1,
@@ -16716,6 +16716,94 @@
       ],
       "created_at": "2026-12-05T09:41:09.378Z",
       "updated_at": "2026-12-05T09:41:09.378Z"
+    },
+    "DOM-B-BA45EA75": {
+      "id": "DOM-B-BA45EA75",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multimodal Vision Projector Tensor Corruption During GGUF Requantization (BUG-GSQ-01)",
+      "summary": "Vision projection matrices contain non-isotropic feature manifolds with critical low-magnitude eigenvalues that map visual embeddings into l -> Sub-networks operating as domain translators (cross-attention, vision projectors) have near-zero redundancy and must be marked as immutable ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:04:09.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-05T10:04:44.737Z",
+      "updated_at": "2026-12-05T10:04:44.737Z"
+    },
+    "DOM-K-0724AE3F": {
+      "id": "DOM-K-0724AE3F",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multi-Token Prediction (MTP) Speculative Decoding Desynchronization (BUG-GSQ-02)",
+      "summary": "Speculative draft verification requires tight logit margin parity between the draft and main heads. Quantization noise shifts draft logits,  -> Speculative draft mechanisms require higher precision than baseline decoder layers; draft error cascades into rejected speculative batches.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:04:09.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T10:05:25.308Z",
+      "updated_at": "2026-12-05T10:05:25.308Z"
+    },
+    "DOM-K-6422A774": {
+      "id": "DOM-K-6422A774",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+      "summary": "Prevents defects observed in production commit `26fed06c`: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DE -> When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://prof18-feed-flow/prof18-feed-flow-learnings.md",
+        "source_version": "fe589c1c",
+        "observed_at": "2026-12-05T10:01:44.121Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (prof18-feed-flow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T10:06:20.742Z",
+      "updated_at": "2026-12-05T10:06:20.742Z"
+    },
+    "DOM-K-74213EFA": {
+      "id": "DOM-K-74213EFA",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "gateway): single-query systemd unit check, not list-unit-files | grep -q",
+      "summary": "Prevents defects observed in production commit `6c51f3ea`: gateway): single-query systemd unit check, not list-unit-files | grep -q. Unvalid -> When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://freenet-freenet-core/freenet-freenet-core-learnings.md",
+        "source_version": "6c51f3ea",
+        "observed_at": "2026-12-05T10:01:50.144Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (freenet-freenet-core)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T10:07:49.777Z",
+      "updated_at": "2026-12-05T10:07:49.777Z"
     }
   },
   "edges": [

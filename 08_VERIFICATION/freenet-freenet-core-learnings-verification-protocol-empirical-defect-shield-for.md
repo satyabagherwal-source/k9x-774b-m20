@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T04:31:25.925Z",
+  "timestamp": "2026-12-05T10:07:50.362Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T04:31:25.925Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T10:07:50.362Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `0e9a00d4`  
+> **Source Version**: `6c51f3ea`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T04:31:17.006Z  
+> **Timestamp**: 2026-12-05T10:01:50.144Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:31:16.999Z  
+> **Harvest Timestamp**: 2026-12-05T10:01:50.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1763,16 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6619** (2026-12-05): **build: sync main to 0.2.172 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.172** (freenet 0.2.172, fdev 0.3.334).  release.yml ships the soaked commit plus a version bump on `release/v0.2.172`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.172 after release`). It changes only version numbers and lockfiles: - `crates/core/Cargo.toml`: `freenet` goes from 0.2.171 to 0.2.172. - `crates/fdev/Cargo.toml`: `fdev` goes from 0.3.333 to 0.3.334. The binstall `pkg-url` entries and the `freenet` path-dependency version are bumped to match. - `Cargo.lock`: the `freenet` and `fdev` versions are updated. - `apps/freenet-ping/Cargo.lock`: the `freenet` version is updated. The lockfile also picks up transitive crypto dependencies already on main: `freenet-crypto`, `ml-kem`, `ml-dsa` and related crates.  No rule violations: - The `build:` prefix is a valid conventional-commit type, and the subject is under 72 characters. - The PR has no Rust source changes, so no production code, spawns, retry loops or `select!` blocks are affected. - It is not a 
+- **Issue #6624** (2026-12-05): **fix: pre-join local GET cache, delegate error logs, QUIC stall message**
+  *Symptoms*: ## Summary  Combines four client-event, delegate-logging, and QUIC diagnostic fixes identified from live gateway/hosted-node logs:  1. **Pre-join local-cache GET fallback for HTTP gateway requests (`client_events.rs`)**:    - Allow pre-join local-cache GETs when `!subscribe || (!blocking_subscribe && subscription_listener.is_none())`, letting HTTP gateway requests serve locally cached state before network join completes while keeping WebSocket subscribing GETs (`subscription_listener.is_some()`) and `blocking_subscribe = true` gated on `ensure_peer_ready`.    - Record `record_get_served_locally()` alongside `emit_local_get_terminal_event()` on pre-join cache hits. 2. **Typed delegate deserialization classification and single-origin error logging (`contract/executor.rs`, `contract/executor/runtime/delegates.rs`, `contract.rs`, `client_events.rs`, `wasm_runtime.rs`)**:    - Stamp `ExecutorError::delegate_deser` from the typed `RuntimeInnerError::DelegateExecError(DelegateExecError::DelegateError(DelegateError::Deser(_)))` variant (unforgeable from error text) and log it once at `WARN` (`phase = "deser_failed"`) in `delegates.rs`.    - Keep every error logged once at its origin/classification boundary (adding `ERROR` on `NodeQueries` closed callbacks and `WARN` on unsupported `DelegateRequest` variants) and demote downstream duplicate log sites in `delegate_response_values`, `delegate_request_outcome`, and `client_event_handling` to `DEBUG`. 3. **Demote expected client-side disc
 
-- **Issue #6616** (2026-12-05): **fix(release): make the extracted freenet executable before running it**
-  *Symptoms*: ## Problem  The v0.2.172 tag run (47444273730) failed at attach-to-release "Verify the draft's signature set with this release's binary" with exit 126:  ``` /tmp/tmp.tzJDDU27Lm/freenet: Permission denied ```  Release archives store `freenet` as mode 0644 (v0.2.171's too). The updater and the install scripts set the mode themselves, so nodes are unaffected. This step, added in #6578, ran the binary straight after `tar -xzf`. It had never run in a tag run before. The previous-release gate's `fetch()` has the same defect. It skips for 0.2.172 and would have failed the 0.2.173 cut the same way.  The step failed before verifying anything, and closed: nothing was published to crates.io and the release stayed a draft. The signatures themselves are fine: the same draft `.sigset` verified with the same shipped binary (made executable) in an offline install test of the draft's assets.  ## Approach  `chmod +x` after each extraction, in both places.  ## Testing  - `release_publish_steps_test.sh` runs the real draft-verify step against a tarball packed the way releases are (a 0644 stand-in `freenet` that records its argv). With the chmod disabled it fails with exit 126, the same failure as the tag run. - A structural check requires an active `chmod +x` within 4 lines of every `freenet` extraction in cross-compile.yml, and pins the site count at 2. This is what covers `fetch()`, which the harness cannot run. Disabling `fetch()`'s chmod fails it. - shellcheck clean.  [AI-assisted - Claude] 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding  **Rules checked:** git-workflow.md **Files reviewed:** 2  #### Warnings None.  #### Info - Commit `d778cd766`: the subject `test(release): require chmod +x after every freenet extraction in cross-compile.yml` is about 83 characters, over the 72-character limit. The other two commit subjects are within it. (rule: git-workflow.md, "WHEN creating a commit message")  **Checked, no findings** - **Title and commit prefixes:** the PR title `fix(release): make the extracted freenet executable before running it` follows conventional commits, and all three commit prefixes (`fix`, `test`, `test`) are valid. - **Scope:** this is a bug fix, so it needs no prior issue. It touches one logical area, the release workflow's exec-bit handling, plus its tests. - **Regression test:** `scripts/release_publish_steps_test.sh` has two kinds of test.   - A stand-in `freenet` binary packed as mode 0644 runs through the real draft-verify step. It chec
-  > Full-tier review (release pipeline), final head 0e06bca46. Lenses: code-first, testing, skeptical (Claude, blind), plus `codex review`. No blocking findings.  Addressed in 0e06bca46: - The structural check accepted a chmod of another path, or one followed by `chmod -x` (testing, mutation-verified), and missed extractions spelled `tar xzf` (code-first, skeptical). It now finds every tar spelling of the musl archive, takes the `-C` directory, and requires `chmod +x <dir>/freenet` as the next command, comments and continuation lines skipped. The canary site is now covered too, so the count is 3. Mutations: each of the three chmods disabled, a wrong path, and a trailing `chmod -x` all fail the suite.  Not changed, with reasons: - Extract `fetch()` into a script so it can run under the harness (testing). Worth doing, but it is a refactor of a release step on the cut path, and the structural check now covers this site's one failure mode. Tracked for after 0.2.172. - A coverage assertion that
+- **Issue #6622** (2026-12-05): **fix: isolate delta fan-out, quarantine cost evictions, harden streams**
+  *Symptoms*: ## Problem  Production gateway and hosted peer logs surfaced four high-impact bugs in update fan-out, hosting eviction, resync recovery, and stream cleanup:  1. **Single bad subscriber summary aborts update fan-out**: In `send_update_notification` (`executor_impl.rs`, both shared and local storage arms), a `get_state_delta` error on one subscriber propagated via `?`, aborting notification delivery for all remaining healthy subscribers, skipping `resync_clients`/`failures` cleanup, and leaving the invalid summary cached indefinitely. 2. **Cost-pressure eviction transit re-admission churn**: Zero-subscriber storm contracts shed by `evict_cost_pressure` were immediately re-cached by the next passive `TransitGet` passing through the node (`cache_contract_locally`), resetting `last_genuine_access` and shielding them for another `COST_RATE_MIN_WINDOW` (5 min) while they continued flooding broadcasts before being evicted again. 3. **Delta `missing contract parameters` resync loop and post-eviction `ResyncResponse` race**: In `drive_relay_broadcast_to`, a delta failing with `missing contract parameters` entered the `is_delta` branch and emitted `ResyncRequest` (whose `ResyncResponse` carries only state and summary, never contract parameters) instead of triggering `try_auto_fetch_contract`. In addition, evicted contracts did not clear `outstanding_resync_requests`, and `ResyncResponse` / queue-full resync paths did not re-check `may_merge_relayed_update`. 4. **Stream bounds and assemb
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1789,404 +1784,1580 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e9a00d4` (2026-12-05)
-**Commit Message**: build: sync main to 0.2.172 after release (#6619)
+### Incident Patch 1: `6c51f3ea` (2026-12-05)
+**Commit Message**: fix(gateway): single-query systemd unit check, not list-unit-files | grep -q (#6620)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/bug-prevention-patterns.md` (modified, +11/-8)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -773,14 +773,17 @@ small-fixture test cannot see this class at all.
  
- [[package]]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
+ **The rest of `scripts/` is NOT pinned and has not been audited site by site.**
+ As of #5236 the greps above return 20 scripts setting `pipefail` and ~69
+-candidate sites across all of `scripts/`. Two that look worth a closer read
+-when someone next touches those files, neither investigated here:
+-`deploy-to-gateways.sh`'s health check pipes 100 journalctl lines into
+-`grep -q` and consumes the status, and `deploy-local-gateway.sh` pipes
+-`systemctl list-unit-files` (47 KB on one ordinary host, and it grows with the
+-machine) into `grep -q` at five sites. Both would fail in the safe direction —
+-reporting a healthy service as unhealthy — which is precisely the direction
+-that survives unnoticed.
++candidate sites across all of `scripts/`. The gateway-tooling sites have since
++been fixed (v0.2.172 rollout): `deploy-local-gateway.sh` and
++`gateway-auto-update.sh` piped `systemctl list-unit-files` into `grep -q`, and a
++present unit read as missing, which aborted a deploy after the binary swap (SIGPIPE
++under `pipefail` is the likely cause; it was not reproduced, 0/500 at idle). They
++now ask one unpiped question (`unit_is_loaded`, `systemctl show -p LoadState`)
++with a bounded retry and four distinct outcomes (loaded, not-found, unusable,
++unknown), and their `launchctl list | grep -q`, `openssl version | grep -q` and
++`deploy-to-gateways.sh` journal-check, the cgroup read in `deploy-local-gateway.sh` and the `rustsec-watch.sh` self-test sites capture the output first. Keep it
++that way: do not re-pipe a command's output into `grep -q` under `pipefail`, and
++do not collapse "could not ask" into "no".
  
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+ 
+ ## A count cap enforced by REFUSAL, over entries that ordinary use refreshes
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +132/-4)
+**File**: `scripts/deploy-local-gateway.sh` (modified, +109/-6)
 ```diff
-@@ -187,6 +187,9 @@ name = "arrayvec"
- version = "0.7.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
-+dependencies = [
-+ "zeroize",
-+]
+@@ -260,7 +260,7 @@ stop_service() {
+             ;;
+         launchd)
+             # macOS launchd support
+-            if launchctl list | grep -q "$SERVICE_NAME" 2>/dev/null; then
++            if launchd_has_service; then
+                 echo -n "  Stopping launchd service... "
+                 if [[ "$DRY_RUN" == "true" ]]; then
+                     echo "[DRY RUN]"
+@@ -283,13 +283,104 @@ stop_service() {
+     esac
+ }
  
- [[package]]
- name = "async-trait"
-@@ -375,6 +378,7 @@ dependencies = [
-  "constant_time_eq",
-  "cpufeatures 0.3.0",
-  "digest 0.11.2",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -393,6 +397,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cdd35008169921d80bc60d3d0ab416eecb028c4cd653352907921d95084790be"
- dependencies = [
-  "hybrid-array",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1056,6 +1061,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "77727bb15fa921304124b128af125e7e3b968275d1b108b379190264f4423710"
- dependencies = [
-  "hybrid-array",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -1103,9 +1109,9 @@ dependencies = [
- 
- [[package]]
- name = "ctutils"
--version = "0.4.2"
-+version = "0.4.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
- dependencies = [
-  "cmov",
- ]
-@@ -1291,6 +1297,7 @@ dependencies = [
-  "const-oid 0.10.2",
-  "crypto-common 0.2.1",
-  "ctutils",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1454,7 +1461,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53"
- dependencies = [
-  "pkcs8",
-- "signature",
-+ "signature 2.2.0",
- ]
- 
- [[package]]
-@@ -1697,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1728,6 +1735,7 @@ dependencies = [
-  "filetime",
-  "flatbuffers 25.12.19",
-  "flate2",
-+ "freenet-crypto",
-  "freenet-quinn",
-  "freenet-quinn-proto",
-  "freenet-stdlib 0.12.1",
-@@ -1743,6 +1751,7 @@ dependencies = [
-  "libc",
-  "lru",
-  "mimalloc",
-+ "ml-kem",
-  "moka",
-  "muda",
-  "opentelemetry",
-@@ -1801,6 +1810,21 @@ dependencies = [
-  "zstd",
- ]
- 
-+[[package]]
-+name = "freenet-crypto"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9680f59571d5f927664f1b6e9be10a4e51cb93dc0485206815b19f867dbe760d"
-+dependencies = [
-+ "blake3",
-+ "ed25519-dalek",
-+ "ml-dsa",
-+ "ml-kem",
-+ "sha3",
-+ "x25519-dalek 2.0.1",
-+ "zeroize",
-+]
++# unit_is_loaded <unit>: ask systemd whether <unit> is loaded and usable.
++#
++# Return codes (callers MUST handle all four; 3 is never "absent"):
++#   0  LoadState=loaded
++#   1  LoadState=not-found: definitively no such unit (returned at once)
++#   2  the unit exists but cannot be used (masked, bad-setting, error, merged,
++#      stub...): returned at once, UNIT_CHECK_DETAIL names the LoadState
++#   3  UNKNOWN: systemctl kept failing or printed nothing after all retries
++# UNIT_CHECK_DETAIL always holds a human-readable reason after a non-zero return.
++#
++# Replaces `systemctl list-unit-files X | grep -q X`. Under `set -o pipefail`
++# `grep -q` exits on the first match, systemctl can die of SIGPIPE (141) before
++# finishing its output, and pipefail turned that into "unit not found" for a
++# unit that exists. That is the LIKELY cause of the false "unit file not found"
++# seen at the v0.2.172 and v0.2.167 rollouts; it was not reproduced (0/500 at
++# idle), and `2>/dev/null` also hid any transient systemctl error, so the
++# single query below plus a bounded retry covers both explanations. This is ONE unpiped query. Only stdout is
++# compared; stderr is kept apart and only logged. UNIT_CHECK_RETRIES (min 1,
++# default 3) and UNIT_CHECK_RETRY_SLEEP (default 1s) tune the retry.
++unit_is_loaded() {
++    local unit="$1" out="" err="" rc=0 attempt errf
++    local tries="${UNIT_CHECK_RETRIES:-3}"
++    [[ "$tries" =~ ^[0-9]+$ ]] && ((tries >= 1)) || tries=1
++    errf=$(mktemp 2>/dev/null) || errf=/dev/null
++    UNIT_CHECK_DETAIL=""
++    for ((attempt = 1; attempt <= tries; attempt++)); do
++        rc=0
++        out=$(systemctl show -p LoadState --value "$unit" 2>"$errf") || rc=$?
++        err=$(head -c 400 "$errf" 2>/dev/null | tr '\n\r' '  ' || true)
++        out="${out//[$'\r\n']/ }"
++        if [[ $rc -eq 0 ]]; then
++            case "$out" in
++                loaded) [[ "$errf" == /dev/null ]] || rm -f "$errf"; return 0 ;;
++                not-found)
++                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++                    UNIT_CHECK_DETAIL="LoadState=not-found"
++                    return 1 ;;
++                masked | bad-setting | error | merged | stub)
++                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++                    UNIT_CHECK_DETAIL="LoadState=$out (the unit exists but cannot be used)"
++                    echo "  unit_is_loaded($unit): $UNIT_CHECK_DETAIL" >&2
++                    return 2 ;;
++            esac
++        fi
++        UNIT_CHECK_DETAIL="systemctl show rc=$rc stdout='$out' stderr='$err'"
++        echo "  unit_is_loaded($unit): attempt $attempt/$tries: $UNIT_CHECK_DETAIL" >&2
++        if ((attempt < tries)); then sleep "${UNIT_CHECK_RETRY_SLEEP:-1}"; fi
++    done
++    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++    return 3
++}
 +
- [[package]]
- name = "freenet-macros"
- version = "0.1.3"
-@@ -2700,7 +2724,9 @@ version = "0.4.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3944cf8cf766b40e2a1a333ee5e9b563f854d5fa49d6a8ca2764e97c6eddb214"
- dependencies = [
-+ "ctutils",
-  "typenum",
-+ "zeroize",
- ]
++# launchd_has_service: is $SERVICE_NAME known to launchctl? Captures the list
++# first: `launchctl list | grep -q` under pipefail reads a present service as
++# absent when grep exits before launchctl finishes writing (SIGPIPE).
++launchd_has_service() {
++    local listing
++    listing=$(launchctl list 2>/dev/null) || true
++    grep -q "$SERVICE_NAME" <<<"$listing"
++}
++
+ start_service() {
+     local service_arg="$1"
  
- [[package]]
-@@ -3145,6 +3171,26 @@ dependencies = [
-  "wasm-bindgen",
- ]
- 
-+[[package]]
-+name = "keccak"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.0",
-+]
-+
-+[[package]]
-+name = "kem"
-+version = "0.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "keyboard-types"
- version = "0.7.0"
-@@ -3449,6 +3495,48 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
-+[[package]]
-+name = "ml-dsa"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
-+dependencies = [
-+ "crypto-common 0.2.1",
-+ "ctutils",
-+ "hybrid-array",
-+ "module-lattice",
-+ "shake",
-+ "signature 3.0.0",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "ml-kem"
-+version = "0.3.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "84ca78b66f46050d49fa21693ae8adab2081d8101b65d8067316b6b70b64a0d1"
-+dependencies = [
-+ "hybrid-array",
-+ "kem",
-+ "module-lattice",
-+ "rand_core 0.10.1",
-+ "sha3",
-+ "shake",
-+ "zeroize",
-+]
-+
-+[[package]]
-+name = "module-lattice"
-+version = "0.2.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c4a1e412c8ee83a1c678f427806219c49c96b2511b9f07497514f0e43fb26155"
-+dependencies = [
-+ "ctutils",
-+ "hybrid-array",
-+ "num-traits",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "moka"
- version = "0.12.15"
-@@ -5157,6 +5245,28 @@ dependencies = [
-  "digest 0.11.2",
- ]
- 
-+[[package]]
-+name = "sha3"
-+version = "0.12.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
-+dependencies = [
-+ "digest 0.11.2",
-+ "keccak",
-+ "sponge-cursor",
-+]
-+
-+[[package]]
-+name = "shake"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
-
+     case "$SERVICE_MANAGER" in
+         systemd)
+             # Check if unit file exists by querying systemctl directly
+-            if systemctl list-unit-files "$service_arg.service" 2>/dev/null | grep -q "$service_arg.service"; then
++            local unit_rc=0
++            unit_is_loaded "$service_arg.service" || unit_rc=$?
++            if [[ $unit_rc -eq 2 ]]; then
++                # Exists but unusable (masked etc.). Do NOT abort (set -e): with
++                # --all-instances the later units were already stopped (and
++                # disabled) and would stay down. Record the failure, keep
++                # starting the rest, fail at the end.
++                echo "  ❌ Cannot start $service_arg: $UNIT_CHECK_DETAIL"
++                echo "     $service_arg was left STOPPED, and DISABLED if it was enabled before this deploy."
++                START_FAILED=true
++                return 0
++            fi
++            if [[ $unit_rc -eq 3 ]]; then
++                # UNKNOWN: systemctl kept failing, but the unit almost certainly
++                # exists. Re-enable and try to start it anyway; only a failed
++                # start counts as a failure.
++                echo "  ⚠️  State of $service_arg unknown ($UNIT_CHECK_DETAIL); attempting to start it anyway"
++                if [[ "$DRY_RUN" != "
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `scripts/deploy-to-gateways.sh` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.171"
-+version = "0.2.172"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -258,7 +258,7 @@ verify_deployment() {
+     test_output=$(ssh $ssh_opts freenet@$hostname "sudo journalctl -u freenet-gateway -n 100 --no-pager" 2>&1 || true)
+     
+     # Look for successful startup and no critical errors
+-    if echo "$test_output" | grep -q "Opening network listener" && ! echo "$test_output" | grep -i "panic\|crash\|error.*failed"; then
++    if grep -q "Opening network listener" <<<"$test_output" && ! echo "$test_output" | grep -i "panic\|crash\|error.*failed"; then
+         echo -e "  ${GREEN}✓${NC} Version: $version"
+         echo -e "  ${GREEN}✓${NC} Service: Running"
+         return 0
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `scripts/gateway-auto-update.sh` (modified, +63/-4)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.333"
-+version = "0.3.334"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -779,7 +779,58 @@ cleanup() {
+     fi
+ }
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.171/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.172/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
+-# Main function
++# unit_is_loaded <unit>: ask systemd whether <unit> is loaded and usable.
++#
++# Return codes (callers MUST handle all four; 3 is never "absent"):
++#   0  LoadState=loaded
++#   1  LoadState=not-found: definitively no such unit (returned at once)
++#   2  the unit exists but cannot be used (masked, bad-setting, error, merged,
++#      stub...): returned at once, UNIT_CHECK_DETAIL names the LoadState
++#   3  UNKNOWN: systemctl kept failing or printed nothing after all retries
++# UNIT_CHECK_DETAIL always holds a human-readable reason after a non-zero return.
++#
++# Replaces `systemctl list-unit-files X | grep -q X`. Under `set -o pipefail`
++# `grep -q` exits on the first match, systemctl can die of SIGPIPE (141) before
++# finishing its output, and pipefail turned that into "unit not found" for a
++# unit that exists. That is the LIKELY cause of the false "unit file not found"
++# seen at the v0.2.172 and v0.2.167 rollouts; it was not reproduced (0/500 at
++# idle), and `2>/dev/null` also hid any transient systemctl error, so the
++# single query below plus a bounded retry covers both explanations. This is ONE unpiped query. Only stdout is
++# compared; stderr is kept apart and only logged. UNIT_CHECK_RETRIES (min 1,
++# default 3) and UNIT_CHECK_RETRY_SLEEP (default 1s) tune the retry.
++unit_is_loaded() {
++    local unit="$1" out="" err="" rc=0 attempt errf
++    local tries="${UNIT_CHECK_RETRIES:-3}"
++    [[ "$tries" =~ ^[0-9]+$ ]] && ((tries >= 1)) || tries=1
++    errf=$(mktemp 2>/dev/null) || errf=/dev/null
++    UNIT_CHECK_DETAIL=""
++    for ((attempt = 1; attempt <= tries; attempt++)); do
++        rc=0
++        out=$(systemctl show -p LoadState --value "$unit" 2>"$errf") || rc=$?
++        err=$(head -c 400 "$errf" 2>/dev/null | tr '\n\r' '  ' || true)
++        out="${out//[$'\r\n']/ }"
++        if [[ $rc -eq 0 ]]; then
++            case "$out" in
++                loaded) [[ "$errf" == /dev/null ]] || rm -f "$errf"; return 0 ;;
++                not-found)
++                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++                    UNIT_CHECK_DETAIL="LoadState=not-found"
++                    return 1 ;;
++                masked | bad-setting | error | merged | stub)
++                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++                    UNIT_CHECK_DETAIL="LoadState=$out (the unit exists but cannot be used)"
++                    echo "  unit_is_loaded($unit): $UNIT_CHECK_DETAIL" >&2
++                    return 2 ;;
++            esac
++        fi
++        UNIT_CHECK_DETAIL="systemctl show rc=$rc stdout='$out' stderr='$err'"
++        echo "  unit_is_loaded($unit): attempt $attempt/$tries: $UNIT_CHECK_DETAIL" >&2
++        if ((attempt < tries)); then sleep "${UNIT_CHECK_RETRY_SLEEP:-1}"; fi
++    done
++    [[ "$errf" == /dev/null ]] || rm -f "$errf"
++    return 3
++}
++
+ # Hosts with a companion gateway (nova: freenet-gateway-2) install
+ # freenet-gateway-stagger.service. The companion is deliberately NOT tied to the
+ # primary's stop/start, so after a successful primary update this queues a
+@@ -795,16 +846,24 @@ schedule_companion_restart() {
+     if [[ "$ALL_INSTANCES" != "true" && "$SERVICE_NAME" != "freenet-gateway" ]]; then
+         return 0
+     fi
+-    if ! systemctl list-unit-files "$stagger_unit" 2>/dev/null | grep -q "$stagger_unit"; then
+-        return 0
+-    fi
++    local unit_rc=0
++    unit_is_loaded "$stagger_unit" || unit_rc=$?
++    case "$unit_rc" in
++        0) ;;
++        1) return 0 ;;  # no stagger unit on this host
++        *)
++            log ERROR "Cannot queue $stagger_unit ($UNIT_CHECK_DETAIL); the companion gateway is still on the OLD binary"
++            return 1
++            ;;
++    esac
+     if ! systemctl start --no-block "$stagger_unit"; then
+         log ERROR "Could not queue $stagger_unit; the companion gateway is still on the OLD binary"
+         return 1
+     fi
+     log INFO "Queued $stagger_unit: the companion gateway restarts once '$SERVICE_NAME' has been healthy for ~10 min (journalctl -u $stagger_unit)"
+ }
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
++# Main function
+ main() {
+     log INFO "Freenet Gateway Auto-Update starting..."
  
- # internal
--freenet = { path = "../core", version = "0.2.171", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.172", features = ["testing"] }
- freenet-stdlib = { workspace = true }
+```
+
+**File**: `scripts/install-auto-update.sh` (modified, +4/-1)
+```diff
+@@ -40,7 +40,10 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
+ fi
+ # gateway-auto-update.sh verifies each release's signed SHA256SUMS.txt with
+ # `openssl pkeyutl -rawin` (OpenSSL >= 3.0) and refuses every update without it.
+-if ! openssl version 2>/dev/null | grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.'; then
++# Capture first: `openssl version | grep -q` under pipefail can read a good
++# version as bad when grep exits before openssl finishes writing (SIGPIPE).
++openssl_version=$(openssl version 2>/dev/null || true)
++if ! grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.' <<<"$openssl_version"; then
+     echo -e "${RED}Error: OpenSSL >= 3.0 is required (found: $(openssl version 2>/dev/null || echo none))${NC}"
+     exit 1
+ fi
+```
+
+**File**: `scripts/release-agent/deploy-local-gateway_test.sh` (modified, +177/-5)
+```diff
+@@ -72,6 +72,9 @@ case "\$1" in
+     else
+         cat "$TMP/cgroup-content" 2>/dev/null || true
+     fi
++    # Optionally die of SIGPIPE after writing, like a producer whose consumer
++    # (grep -q) has already exited: a pipe-into-grep consumer of this read sees 141.
++    [[ -f "$TMP/cgroup-sigpipe" ]] && { trap - PIPE; kill -PIPE \$\$; }
+     exit 0
+     ;;
+   *) exec "\$@" ;;
+@@ -101,7 +104,7 @@ export PATH="$TMP/bin:$PATH"
+ # $3=mainpid.
+ write_systemctl() {
+     local active_exit="$1" unit_found="$2" mainpid="$3"
+-    local unit_line=""
++    local unit_line=":"
+     [[ "$unit_found" == "true" ]] && unit_line='echo "freenet-gateway.service enabled"'
+     cat > "$TMP/bin/systemctl" <<EOF
+ #!/bin/bash
+@@ -110,10 +113,26 @@ case "\$1" in
+     [[ "\$*" == *"--quiet"* ]] || echo "active"
+     exit $active_exit
+     ;;
+-  list-unit-files) $unit_line ; exit 0 ;;
+-  is-enabled) exit 1 ;;
+-  show) echo "$mainpid" ;;
+-  start|stop|restart|disable|enable|daemon-reload) exit 0 ;;
++  # Legacy query (the old list-unit-files|grep -q form): emit the line, then die
++  # of SIGPIPE like systemctl does when grep -q closes the pipe early. Any code
++  # still using that form sees status 141 under pipefail => false negative.
++  list-unit-files) $unit_line ; trap - PIPE; kill -PIPE \$\$ ;;
++  is-enabled) [[ -f "$TMP/is-enabled-yes" ]] && exit 0; exit 1 ;;
++  show)
++    if [[ "\$*" == *LoadState* ]]; then
++      n=\$(cat "$TMP/loadstate-calls" 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > "$TMP/loadstate-calls"
++      if [[ -f "$TMP/loadstate-fail-first" && \$n -le \$(cat "$TMP/loadstate-fail-first") ]]; then
++        echo "Failed to connect to bus: transient" >&2 ; exit 1
++      fi
++      [[ -f "$TMP/loadstate-stderr" ]] && cat "$TMP/loadstate-stderr" >&2
++      u="\${@: -1}"
++      if [[ -f "$TMP/loadstate-value-\$u" ]]; then cat "$TMP/loadstate-value-\$u"
++      elif [[ -f "$TMP/loadstate-value" ]]; then cat "$TMP/loadstate-value"
++      elif [[ "$unit_found" == "true" ]]; then echo loaded; else echo not-found; fi
++      exit 0
++    fi
++    echo "$mainpid" ;;
++  start|stop|restart|disable|enable|daemon-reload) echo "\$*" >> "$TMP/systemctl-calls"; exit 0 ;;
+   *) exit 0 ;;
+ esac
+ EOF
+@@ -194,6 +213,159 @@ else
+     fail "verify_service: missing unit must NOT exit 0 (got $rc)"
+ fi
  
- [dev-dependencies]
++# ── unit check survives SIGPIPE-style systemctl and one transient failure ──
++# v0.2.172 rollout: `systemctl list-unit-files | grep -q` under pipefail reported a
++# present unit as missing. The stub's list-unit-files dies of SIGPIPE; a
++# single-query LoadState check is unaffected.
++export UNIT_CHECK_RETRY_SLEEP=0
++rm -f "$TMP/loadstate-calls" "$TMP/loadstate-fail-first"
++write_systemctl 0 true 4242
++write_pgrep found
++rc=$(run_deploy)
++if [[ "$rc" == "0" ]]; then
++    pass "unit check: systemctl list-unit-files dying of SIGPIPE does not hide a present unit"
++else
++    fail "unit check: SIGPIPE-prone list-unit-files must not cause a false 'unit not found' (got $rc)"
++fi
++
++rm -f "$TMP/loadstate-calls"; echo 1 > "$TMP/loadstate-fail-first"
++write_systemctl 0 true 4242
++rc=$(run_deploy)
++if [[ "$rc" == "0" ]]; then
++    pass "unit check: one transient systemctl failure is retried, deploy exits 0"
++else
++    fail "unit check: a single transient systemctl failure must be retried (got $rc)"
++fi
++
++# Persistent failure = UNKNOWN: bounded retries (3 calls from start_service, 3
++# more from verify_service, which the deploy now reaches because start_service no
++# longer aborts), logs systemctl's stderr, and must NOT claim the unit file is
++# missing. verify_service's own "cannot determine" branch must be what fails it.
++rm -f "$TMP/loadstate-calls"; echo 99 > "$TMP/loadstate-fail-first"
++write_systemctl 0 true 4242
++rc=$(run_deploy)
++if [[ "$rc" != "0" ]] && grep -q "Failed to connect to bus: transient" "$TMP/last-output" \
++    && [[ "$(cat "$TMP/loadstate-calls")" == "6" ]] && ! grep -q "unit file not found" "$TMP/last-output" \
++    && grep -q "State of freenet-gateway unknown" "$TMP/last-output" \
++    && grep -q "Cannot determine the state of freenet-gateway.service" "$TMP/last-output"; then
++    pass "unit check: persistent failure = unknown: bounded tries, start_service and verify_service both fail it, never 'not found'"
++else
++    fail "unit check: persistent failure must be bounded (3+3 calls), reach verify_service, logged, non-zero and not 'not found' (rc=$rc calls=$(cat "$TMP/loadstate-calls" 2>/dev/null))"
++fi
++rm -f "$TMP/loadstate-fail-first"
++
++# UNIT_CHECK_RETRIES=0 still makes one attempt.
++rm -f "$TMP/loadstate-calls"; echo 99 > "$TMP/loadstate-fail-first"
++rc=$(UNIT_CHECK_RETRIES=0 run_deploy)
++if [[ "$rc" != "0" && "$(cat "$TMP/loadstate-calls")" == "2" ]]; then
++    pass "unit check: UNIT_CHECK_RETRIES=0 makes exactly one attempt per check"
++else
++    fail "unit check: UNIT_CHECK_RETRIES=0 should make one attempt (rc=$rc calls=$(cat "$TMP/loadstate-calls" 2>/dev/null))"
++fi
++rm -f "$TMP/loadstate-fail-first"
++
++# stderr noise nex
+```
+
+**File**: `scripts/release-agent/gateway-auto-update_test.sh` (modified, +76/-3)
+```diff
+@@ -67,6 +67,14 @@ case "\$1" in
+     echo "\$state"
+     [[ "\$state" == "active" ]] && exit 0 || exit 3
+     ;;
++  show)
++    # LoadState: not-found unless a test marks a unit loaded.
++    if [[ "\$*" == *LoadState* ]]; then
++      unit="\${@: -1}"
++      if [[ -f "$TMP/loaded-\$unit" ]]; then echo loaded; else echo not-found; fi
++    fi
++    exit 0 ;;
++  start) echo "\$*" >> "$TMP/started"; exit 0 ;;
+   *) exit 0 ;;
+ esac
+ EOF
+@@ -237,15 +245,24 @@ mkdir -p "$SC"
+ cat > "$SC/systemctl" <<EOF
+ #!/bin/bash
+ case "\$1" in
+-  list-unit-files) [[ -f "$SC/has-unit" ]] && echo "\$2 static"; exit 0 ;;
++  # Legacy form: emit the line, then die of SIGPIPE like systemctl under grep -q.
++  list-unit-files) [[ -f "$SC/has-unit" ]] && echo "\$2 static"; trap - PIPE; kill -PIPE \$\$ ;;
++  show)
++    n=\$(cat "$SC/calls" 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > "$SC/calls"
++    if [[ -f "$SC/fail-first" && \$n -le \$(cat "$SC/fail-first") ]]; then echo "transient bus error" >&2; exit 1; fi
++    [[ -f "$SC/stderr-noise" ]] && cat "$SC/stderr-noise" >&2
++    if [[ -f "$SC/loadstate" ]]; then cat "$SC/loadstate"
++    elif [[ -f "$SC/has-unit" ]]; then echo loaded; else echo not-found; fi
++    exit 0 ;;
+   start) echo "\$*" >> "$SC/started"; [[ -f "$SC/start-fails" ]] && exit 1; exit 0 ;;
+ esac
+ exit 0
+ EOF
+ chmod +x "$SC/systemctl"
+-sc_reset() { rm -f "$SC/has-unit" "$SC/started" "$SC/start-fails"; }
++sc_reset() { rm -f "$SC/has-unit" "$SC/started" "$SC/start-fails" "$SC/calls" "$SC/fail-first" "$SC/loadstate" "$SC/stderr-noise" "$SC/out"; }
++export UNIT_CHECK_RETRY_SLEEP=0
+ # shellcheck disable=SC2030  # subshell-local on purpose
+-sc_run() { ( PATH="$SC:$PATH"; SERVICE_NAME="${1:-freenet-gateway}"; ALL_INSTANCES="${2:-false}"; schedule_companion_restart >/dev/null 2>&1 ); }
++sc_run() { ( PATH="$SC:$PATH"; SERVICE_NAME="${1:-freenet-gateway}"; ALL_INSTANCES="${2:-false}"; schedule_companion_restart >"$SC/out" 2>&1 ); }
+ 
+ sc_reset; touch "$SC/has-unit"
+ if sc_run && grep -q 'start --no-block freenet-gateway-stagger.service' "$SC/started" 2>/dev/null; then
+@@ -275,6 +292,62 @@ else
+     fail "schedule_companion_restart: --all-instances deploys the primary too, so it must queue the stagger"
+ fi
+ 
++sc_reset; touch "$SC/has-unit"; echo 1 > "$SC/fail-first"
++if sc_run && grep -q 'start --no-block freenet-gateway-stagger.service' "$SC/started" 2>/dev/null; then
++    pass "schedule_companion_restart: a transient systemctl failure is retried, unit still found"
++else
++    fail "schedule_companion_restart: one transient systemctl failure must not hide the stagger unit"
++fi
++
++sc_reset; touch "$SC/has-unit"
++if sc_run && grep -q 'start --no-block' "$SC/started" 2>/dev/null; then
++    pass "schedule_companion_restart: survives a systemctl whose list-unit-files dies of SIGPIPE"
++else
++    fail "schedule_companion_restart: SIGPIPE-prone list-unit-files must not hide the stagger unit"
++fi
++
++# UNKNOWN (systemctl keeps failing) must be loud: ERROR + return 1, bounded tries.
++sc_reset; touch "$SC/has-unit"; echo 99 > "$SC/fail-first"
++if ! sc_run && grep -q 'ERROR' "$SC/out" && grep -q 'OLD binary' "$SC/out" && [[ ! -e "$SC/started" ]] \
++    && [[ "$(cat "$SC/calls")" == "3" ]]; then
++    pass "schedule_companion_restart: unknown unit state -> ERROR + return 1 after 3 bounded tries"
++else
++    fail "schedule_companion_restart: an unknown unit state must log ERROR and return 1, not skip silently"
++fi
++sc_reset; echo 99 > "$SC/fail-first"
++if ! UNIT_CHECK_RETRIES=0 sc_run && [[ "$(cat "$SC/calls")" == "1" ]]; then
++    pass "unit check: UNIT_CHECK_RETRIES=0 makes one attempt"
++else
++    fail "unit check: UNIT_CHECK_RETRIES=0 should make exactly one attempt"
++fi
++
++# not-found: definitive, no retry, quiet skip.
++sc_reset
++if sc_run && [[ "$(cat "$SC/calls")" == "1" && ! -e "$SC/started" ]]; then
++    pass "unit check: not-found is not retried (1 call) and skips quietly"
++else
++    fail "unit check: not-found must return at once"
++fi
++
++# masked / bad-setting / error: exists but unusable -> loud failure, no retry.
++for st in masked bad-setting error; do
++    sc_reset; echo "$st" > "$SC/loadstate"
++    if ! sc_run && [[ "$(cat "$SC/calls")" == "1" ]] && grep -q "ERROR" "$SC/out" \
++        && grep -q "LoadState=$st" "$SC/out" && [[ ! -e "$SC/started" ]]; then
++        pass "unit check: LoadState=$st returns at once and fails loudly with an accurate message"
++    else
++        fail "unit check: LoadState=$st must fail at once with ERROR and its own name"
++    fi
++done
++
++# stderr noise beside a successful exit is not a bad state.
++sc_reset; touch "$SC/has-unit"; echo "Warning: unit changed on disk" > "$SC/stderr-noise"
++if sc_run && [[ "$(cat "$SC/calls")" == "1" ]] && grep -q 'start --no-block' "$SC/started" 2>/dev/null; then
++    pass "unit check: stderr noise with exit 0 still reads as loaded"
++else
++    fail "unit check: stderr noise must not hide a loaded unit"
++fi
++
+ sc_reset; touch "$SC/has-unit" "$SC/start-fails"
+ if ! sc_run; th
+```
+
+**File**: `scripts/release-agent/install.sh` (modified, +2/-1)
+```diff
+@@ -84,7 +84,8 @@ fi
+ install -m 0755 -o root -g root \
+     "$SCRIPT_DIR/../deploy-local-gateway.sh" \
+     "$DEPLOY_SCRIPT"
+-if ! openssl version 2>/dev/null | grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.'; then
++openssl_version=$(openssl version 2>/dev/null || true)  # not piped: SIGPIPE under pipefail
++if ! grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.' <<<"$openssl_version"; then
+     echo "WARNING: OpenSSL >= 3.0 not found; gateway-auto-update.sh will refuse every update until it is installed." >&2
+ fi
+ 
 ```
 
 ---
 
-### Incident Patch 2: `8acd2766` (2026-12-05)
-**Commit Message**: fix(release): make the extracted freenet executable before running it (#6616)
+### Incident Patch 2: `0ce9b8a8` (2026-12-05)
+**Commit Message**: fix(release-agent): build riverctl for announcements from a refreshed detached worktree (#6621)
 
-**File**: `.github/workflows/cross-compile.yml` (modified, +5/-0)
+**File**: `docs/release-agent-deployment.md` (modified, +25/-0)
 ```diff
-@@ -1010,6 +1010,10 @@ jobs:
-           ls -l "$DRAFT_DIR"
-           BIN_DIR="$(mktemp -d)"
-           tar -xzf freenet-x86_64-unknown-linux-musl.tar.gz -C "$BIN_DIR" freenet
-+          # The archive stores freenet as mode 0644 (the updater and install
-+          # scripts set the mode themselves), so it must be made executable
-+          # here. The 0.2.172 cut failed at this step with exit 126.
-+          chmod +x "$BIN_DIR/freenet"
-           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
+@@ -74,9 +74,34 @@ sudo -n -u ian /usr/local/bin/announce-to-river.sh "<message>"
+         │  (sudoers: `freenet-update ALL=(ian) NOPASSWD: ...`)
+         ▼
+ cargo run -p riverctl message send <ROOM_VK> "<message>"
++   (built from the dedicated worktree RIVER_SRC_DIR, refreshed to origin/main)
+    via local Freenet node at http://127.0.0.1:7509/
+ ```
  
-       # #6564. The fleet updates FROM the previous release, so ITS verifier
-@@ -1055,6 +1059,7 @@ jobs:
-               || { echo "::error::could not download v$1's freenet-x86_64-unknown-linux-musl.tar.gz" >&2; return 1; }
-             tar -xzf "$d/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$d" freenet \
-               || { echo "::error::could not extract freenet from v$1's tarball" >&2; return 1; }
-+            chmod +x "$d/freenet"   # stored as 0644 in the archive; see the step above
-             echo "$d/freenet"
-           }
-           PREV_BIN=/nonexistent
++`announce-to-river.sh` never builds riverctl from a human's River checkout. On
++each run it takes a lock (`$RIVER_SRC_DIR.lock`, via `flock`; a missing
++`flock` binary is reported as such), fetches, and checks out RIVER_REF in a
++detached worktree it owns. The worktree is created at a unique `$RIVER_SRC_DIR.new.XXXXXX` and
++moved into place after a marker file (`.river-announce-worktree`) is written,
++so ownership is always recorded. It refuses any non-empty directory, or any
++checkout, that lacks the marker; an existing EMPTY directory is accepted and
++filled. Leftover `.new.*` directories are removed only if they carry the marker. It never prunes other worktree registrations of `RIVER_REPO`. Settings, via the unit's `Environment=` or
++`/etc/freenet-release-agent/announce.env`:
++
++| Variable | Default | Meaning |
++|---|---|---|
++| `RIVER_REPO` | `$HOME/code/freenet/river/main` | River git repo to fetch through and add the worktree to. Its checkout and branch are never touched. A legacy `RIVER_DIR` is read as this when `RIVER_REPO` is unset. |
++| `RIVER_SRC_DIR` | `$HOME/.cache/river-announce-src` | The build worktree. Created and owned by the script; the first run does a cold riverctl build (about 3 minutes, `RIVER_BUILD_TIMEOUT` 1800s) and keeps a cargo `target/` here. |
++| `RIVER_REF` | `origin/main` | What to build. A failed fetch is logged at ERROR and the last fetched ref is used. |
++
++The release agent does not time the announce script out after its first second
++(it only checks for an early failed exit), so the cold build does not hit an
++agent-side limit. The flip side: a failure after that first second (a refused
++directory, an unresolvable ref, a lock timeout, a build failure) is logged by the
++script (journal) but is not reported back to the agent, so read the announce log
++if an announcement does not appear. A failed fetch is not fatal: it is logged as
++`ERROR: git fetch ... failed` and the last fetched ref is built.
++
+ This endpoint is **opt-in via config** (`river_announce_command` and
+ `river_announce_user` in `config.toml`). Gateways without a local
+ Freenet node + room signing key leave both fields blank;
 ```
 
-**File**: `scripts/release_publish_steps_test.sh` (modified, +56/-0)
+**File**: `scripts/release-agent/announce-to-river.sh` (modified, +164/-14)
 ```diff
-@@ -495,6 +495,62 @@ print("latest" in meta, "minor" in meta, names.index("Move the floating tags") >
- ' "$DOCKER_YML")" "False False True"
+@@ -21,7 +21,27 @@ if [[ -f /etc/freenet-release-agent/announce.env ]]; then
+     source /etc/freenet-release-agent/announce.env
+ fi
  
- echo
-+# --- cross-compile.yml: the draft-verify step runs the binary it extracts ------
+-RIVER_DIR="${RIVER_DIR:-$HOME/code/freenet/river/main}"
++# riverctl is built from a DEDICATED detached worktree (RIVER_SRC_DIR) of the
++# River repo, refreshed to RIVER_REF on every run (see prepare_river_src). It
++# must not build from the repo's own checkout: that is a working copy humans and
++# agents leave on arbitrary branches. At the v0.2.172 rollout it sat on a Nov 20
++# publish branch, 415 commits behind, and its riverctl refused to write
++# ("River's room contract is NEWER than this riverctl"), so the announcement
++# failed. The source build (not the installed binary) is deliberate: see
++# post_message.
 +#
-+# Release archives store freenet as mode 0644 (the updater and the install
-+# scripts set the mode themselves). This step extracted it and ran it at once,
-+# so the 0.2.172 cut failed here with exit 126 before verifying anything. The
-+# stand-in binary below is packed exactly that way and records its argv, so the
-+# case fails if the step stops making it executable or stops running it.
-+VERIFY="$TEST_TMP/verify-draft"
-+if load_step "$CROSS_YML" attach-to-release "Verify the draft's signature set with this release's binary" "$VERIFY"; then
-+    mkdir -p "$VERIFY/pack"
-+    printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$*" > "%s"\necho "OK: stand-in verify"\n' \
-+        "$VERIFY/ran" > "$VERIFY/pack/freenet"
-+    chmod 0644 "$VERIFY/pack/freenet"
-+    tar -czf "$VERIFY/work/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$VERIFY/pack" freenet
-+    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env")
-+    check "Verify draft: runs the extracted 0644 binary (exit status)" "$rc" 0
-+    check "Verify draft: the binary was invoked as verify-release --expect release" \
-+        "$(sed -E 's#verify-release [^ ]+ #verify-release DIR #' "$VERIFY/ran" 2>/dev/null)" \
-+        "verify-release DIR --expect release"
-+fi
-+
-+# Every place cross-compile.yml extracts freenet from a release archive must, as
-+# its next command (continuation lines and comments skipped), make THAT file executable: `chmod +x "<the -C dir>/freenet"`
-+# alone on its line (a chmod of another path, a commented-out one, or one
-+# followed by `&& chmod -x` does not count). Any `tar` spelling that extracts
-+# the musl archive is a site. The draft-verify step is also run for real above;
-+# this is what covers the previous-release gate's fetch() and the pre-flight
-+# canary, which the harness cannot run.
-+exec_bit_report=$(python3 - "$CROSS_YML" <<'PY'
-+import re, sys
-+lines = open(sys.argv[1]).read().split("\n")
-+tar = re.compile(r'^\s*tar\s+-?[a-z]*x[a-z]*f\s+"?[^"\s]*freenet-x86_64-unknown-linux-musl\.tar\.gz"?\s+-C\s+"?([^"\s]+)"?')
-+sites = bad = 0
-+for i, line in enumerate(lines):
-+    m = tar.match(line)
-+    if not m:
-+        continue
-+    sites += 1
-+    want = re.compile(r'^\s*chmod \+x "?' + re.escape(m.group(1)) + r'/freenet"?\s*(#.*)?$')
-+    j = i + 1
-+    # Skip the extraction's own continuation lines, then comment lines.
-+    while j < len(lines) and lines[j - 1].rstrip().endswith("\\"):
-+        j += 1
-+    while j < len(lines) and lines[j].lstrip().startswith("#"):
-+        j += 1
-+    if not (j < len(lines) and want.match(lines[j])):
-+        bad += 1
-+        print(f"line {i + 1}: no chmod +x {m.group(1)}/freenet as the next command", file=sys.stderr)
-+print(f"{sites} {bad}")
-+PY
-+)
-+check "every freenet extraction in cross-compile.yml is made executable as its next command (sites unchecked)" \
-+    "${exec_bit_report#* }" 0
-+check "cross-compile.yml extracts freenet at 3 sites (draft verify, previous-release gate, canary)" \
-+    "${exec_bit_report% *}" 3
-+
- if [[ "$FAILURES" -ne 0 ]]; then
-     echo "FAILED: $FAILURES check(s)" >&2
++#   RIVER_REPO     the git repo to fetch through and add the worktree to. Legacy
++#                  RIVER_DIR (nova's announce.env sets it to the river checkout)
++#                  is read as this; RIVER_REPO wins if both are set.
++#   RIVER_SRC_DIR  the build worktree. Created and owned by this script.
++#   RIVER_REF      what to build (default origin/main).
++RIVER_REPO="${RIVER_REPO:-${RIVER_DIR:-$HOME/code/freenet/river/main}}"
++RIVER_SRC_DIR="${RIVER_SRC_DIR:-$HOME/.cache/river-announce-src}"
++RIVER_SRC_DIR="${RIVER_SRC_DIR%/}"
++RIVER_REF="${RIVER_REF:-origin/main}"
++RIVER_LOCK_WAIT="${RIVER_LOCK_WAIT:-1800}"
++RIVER_BUILD_TIMEOUT="${RIVER_BUILD_TIMEOUT:-1800}"
++RIVER_FETCH_TIMEOUT="${RIVER_FETCH_TIMEOUT:-120}"
+ ROOM_OWNER_VK="${ROOM_OWNER_VK:-4uNUKFzZQCnzo4K2ecZ16cMsYEEfoaRS35z6exEsbvm4}"
+ SIGNING_KEY_FILE="${SIGNING_KEY_FILE:-$HOME/.config/freenet-river-official/room_owner_signing_key.bin}"
+ ROOMS_JSON="${ROOMS_JSON:-$HOME/.local/share/river/rooms.json}"
+@@ -148,6 +168,136 @@ EOF
      exit 1
+ }
+ 
++# Serialise whole announce runs on RIVER_SRC_DIR: two concurrent runs would
++# fight over the same worktree and cargo target dir (one rewriting sources under
++# the other's running cargo). The lock fd stays open for the life of the script.
++#
++# fd 9 is the lock. Every child command below is started with `9>&-` so that no
++# straggler (a detached git gc, a cargo/rustc process that outlives `timeout`)
++# inherits it and keeps the lock after this script exits; git is also told not
++# to auto-gc or run background maintenance.
++acquire_announce_lock() {
++    if ! command -v flock >/dev/null 2>&1; then
++        log "ERROR: flock is not installed (util-linux); cannot serialise announces"
++        return 1
++    fi
++    mkdir -p "$(dirname "$RIVER_SRC_DIR")" || return 1
++    exec 9>"$RIVER_SRC_DIR.lock" || return 1
++    local rc=0
++    flock -w "$RIVER_LOCK_WAIT" 9 || rc=$?
++    if [[ $rc -ne 0 ]]; then
++        log "ERROR: could not take $RIVER_SRC_DIR.lock (flock rc=$rc; rc 1 means another announce held it for ${RIVER_LOCK_WAIT}s)"
++        return 1
++    fi
++}
++
++# git for RIVER_REPO/RIVER_SRC_DIR: no auto-gc/maintenance, lock fd closed.
++rgit() { git -c gc.auto=0 -c maintenance.auto=false "$@" 9>&-; }
++
++# Remove git's registration of the worktree at $1 from RIVER_REPO, and nothing
++# else: other agents' registrations (river has ~90) are never pruned.
++drop_worktree_registration() {
++    local common d want
++    common=$(git -C "$RIVER_REPO" rev-parse --git-common-dir 2>/dev/null) || return 0
++    [[ "$common" == /* ]] || common="$RIVER_REPO/$common"
++    # git records the real path, so compare canonical paths on both sides (a
++    # symlinked parent or trailing slash would otherwise never match).
++    want=$(realpath -m "${1%/}/.git")
++    for d in "$common"/worktrees/*/; do
++        [[ -f "${d}gitdir" ]] || continue
++        if [[ "$(realpath -m "$(cat "${d}gitdir")")" == "$want" ]]; then
++            rm -rf "$d"
++        fi
++    done
++}
++
++# Make RIVER_SRC_DIR a detached worktree of RIVER_REPO at the latest RIVER_REF.
++# RIVER_REPO's own checkout and branch are never touched. This function only
++# ever force-checks-out a directory it created: creation writes a marker file,
++# and any existing RIVER_SRC_DIR without the marker (a human's checkout, a
++# detached one included) is refused rather than clobbered.
++#
++# A fetch failure is NOT fatal: it is logged as "ERROR: git fetch ... failed" and
++# the last fetched ref is used (an old riverctl fails safe by refusing to write;
++# a missing announcement is worse than a slightly old tree). The fetch is
++# non-interactive and time-bounded. The worktree is created at a unique
++# "$RIVER_SRC_DIR.new.XXXXXX", gets its marker, and is then moved into place, so
++# a crash never leaves a registered RIVER_SRC_DIR without the marker. Only
++# marker-carrying leftovers of ours are ever cleaned.
++RIVER_SRC_MARKER=".river-announce-worktree"
++prepare_river_src() {
++    if [[ -z "$RIVER_REPO" || ! -d "$RIVER_REPO" ]]; then
++        log "ERROR: river repo not found at $RIVER_REPO (set RIVER_REPO)"
++        return 1
++    fi
++    # Fetch through the remote named by RIVER_REF (origin/main -> remote origin).
++    # A ref that does not start w
+```
+
+**File**: `scripts/release-agent/announce-to-river_test.sh` (modified, +280/-1)
+```diff
+@@ -354,7 +354,7 @@ read_room_state() {
+ # after the subcommand) fails these assertions.
+ eval "$(awk '/^post_message\(\) \{/,/^}/' "$ANNOUNCE_SH")"
+ 
+-RIVER_DIR="$TMP"
++RIVER_SRC_DIR="$TMP"
+ SIGNING_KEY_FILE="$TMP/owner_key.bin"
+ ROOM_OWNER_VK="OWNERVK111"
+ MESSAGE="Freenet vX.Y.Z released"
+@@ -583,6 +583,285 @@ rc=0
+ ( usage() { exit 42; }; parse_args "first" "second" ) >/dev/null 2>&1 || rc=$?
+ check "parse_args: unexpected extra positional exits via usage" "$rc" "42"
+ 
++# ── prepare_river_src() ──────────────────────────────────────────────
++#
++# At the v0.2.172 rollout the announcer built riverctl from river/main, which a
++# human had left on a stale branch 415 commits behind, so riverctl refused to
++# write. prepare_river_src must build from a detached worktree at origin/main
++# that THIS SCRIPT created, and never touch anyone else's checkout.
++eval "$(awk '/^prepare_river_src\(\) \{/,/^}/' "$ANNOUNCE_SH")"
++eval "$(awk '/^acquire_announce_lock\(\) \{/,/^}/' "$ANNOUNCE_SH")"
++eval "$(grep -E '^RIVER_SRC_MARKER=' "$ANNOUNCE_SH")"
++eval "$(grep -E '^rgit\(\)' "$ANNOUNCE_SH")"
++eval "$(awk '/^drop_worktree_registration\(\) \{/,/^}/' "$ANNOUNCE_SH")"
++LOGF="$TMP/log"; : > "$LOGF"
++log() { echo "$*" >> "$LOGF"; }
++PR="$TMP/prep"; mkdir -p "$PR"
++git init -q -b main "$PR/origin" && git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m one
++git clone -q "$PR/origin" "$PR/repo"
++git -C "$PR/repo" checkout -q -b stale-human-branch
++git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m two
++new_head="$(git -C "$PR/origin" rev-parse HEAD)"
++human_head="$(git -C "$PR/repo" rev-parse HEAD)"
++RIVER_REPO="$PR/repo"; RIVER_SRC_DIR="$PR/src"; RIVER_REF="origin/main"
++RIVER_FETCH_TIMEOUT=30
++GIT_TERMINAL_PROMPT=1   # the function must override this for its own fetch
++
++prepare_river_src
++check "prepare_river_src: creates a worktree at the latest origin/main" \
++    "$(git -C "$RIVER_SRC_DIR" rev-parse HEAD)" "$new_head"
++check "prepare_river_src: writes the ownership marker" "$([[ -f "$RIVER_SRC_DIR/$RIVER_SRC_MARKER" ]] && echo yes)" "yes"
++check "prepare_river_src: leaves the human's checkout on its branch and commit" \
++    "$(git -C "$RIVER_REPO" rev-parse --abbrev-ref HEAD) $(git -C "$RIVER_REPO" rev-parse HEAD)" "stale-human-branch $human_head"
++
++git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m three
++new_head="$(git -C "$PR/origin" rev-parse HEAD)"
++prepare_river_src
++check "prepare_river_src: second run refreshes the existing worktree" \
++    "$(git -C "$RIVER_SRC_DIR" rev-parse HEAD)" "$new_head"
++
++# Never clobber a directory this script did not create: a human's checkout on a
++# branch, a human's DETACHED checkout, and a non-empty plain directory.
++rc=0; ( RIVER_SRC_DIR="$RIVER_REPO"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
++check "prepare_river_src: refuses a branch checkout it did not create" "$rc" "1"
++check "prepare_river_src: refusal leaves the branch commit untouched" \
++    "$(git -C "$RIVER_REPO" rev-parse HEAD)" "$human_head"
++git -C "$PR/repo" worktree add -q --detach "$PR/human-detached" "$human_head"
++echo "uncommitted human work" > "$PR/human-detached/notes.txt"
++git -C "$PR/human-detached" add notes.txt
++rc=0; ( RIVER_SRC_DIR="$PR/human-detached"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
++check "prepare_river_src: refuses a human's DETACHED checkout (no marker)" "$rc" "1"
++check "prepare_river_src: the detached checkout's staged work survives" \
++    "$(git -C "$PR/human-detached" status --short)" "A  notes.txt"
++mkdir -p "$PR/plain"; echo x > "$PR/plain/file"
++rc=0; ( RIVER_SRC_DIR="$PR/plain"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
++check "prepare_river_src: refuses a non-empty directory it did not create" "$rc" "1"
++
++rc=0; ( RIVER_REF="origin/no-such-branch"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
++check "prepare_river_src: unresolvable ref fails" "$rc" "1"
++
++# --force: cargo can rewrite a tracked file (Cargo.lock) in the worktree; a
++# refresh must still succeed, or the announcer wedges on its own build output.
++echo base > "$PR/origin/tracked.txt"; git -C "$PR/origin" add tracked.txt
++git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q -m tracked
++prepare_river_src >/dev/null 2>&1
++echo "build output" >> "$RIVER_SRC_DIR/tracked.txt"
++echo changed > "$PR/origin/tracked.txt"
++git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q -am tracked2
++rc=0; prepare_river_src >/dev/null 2>&1 || rc=$?
++check "prepare_river_src: refresh succeeds over a dirty tracked file (checkout --force)" "$rc" "0"
++check "prepare_river_src: the dirty file is reset to the new commit" "$(cat "$RIVER_SRC_DIR/tracked.txt")" "changed"
++
++# Never prune other people's registrations: a stale worktree entry of someone
++# else must survive our run.
++git -C "$PR/repo" worktree add -q --detach "$PR/other-agent" "$human_head"
++rm -rf "$PR/other-agent"
++git -C "$PR/repo" worktree list --porcelain | grep -q
+```
+
+---
+
+### Incident Patch 3: `f26e335a` (2026-12-05)
+**Commit Message**: fix: bypass bridge self-loop, guard P5/null-tx, scale gateway queues (#6618)
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +103/-5)
+```diff
+@@ -928,9 +928,29 @@ mod queue {
+     /// Large payloads (full state) are rate-limited to avoid uplink saturation.
+     pub(super) const DEFAULT_LARGE_PAYLOAD_CONCURRENCY: usize = 2;
+ 
+-    /// Maximum entries in the queue before oldest are dropped.
++    /// Minimum (and regular-node default) queue depth before oldest entries are dropped.
+     const DEFAULT_MAX_QUEUE_DEPTH: usize = 256;
+ 
++    /// Upper bound on connection-scaled queue depth so an unusually large
++    /// `max_connections` configuration cannot grow the queue unboundedly.
++    const MAX_SCALED_QUEUE_DEPTH: usize = 2048;
++
++    /// Derive queue depth from `max_connections`: four full-neighborhood
++    /// fan-outs fit without capacity eviction (`64 * 4 = 256` for regular
++    /// peers, `200 * 4 = 800` for default gateways), floored at
++    /// [`DEFAULT_MAX_QUEUE_DEPTH`] (256) and capped at
++    /// [`MAX_SCALED_QUEUE_DEPTH`] (2048).
++    pub(crate) const fn max_queue_depth_for_connections(max_connections: usize) -> usize {
++        let scaled = max_connections.saturating_mul(4);
++        if scaled < DEFAULT_MAX_QUEUE_DEPTH {
++            DEFAULT_MAX_QUEUE_DEPTH
++        } else if scaled > MAX_SCALED_QUEUE_DEPTH {
++            MAX_SCALED_QUEUE_DEPTH
++        } else {
++            scaled
++        }
++    }
++
+     /// Key for deduplicating broadcast entries: (contract, peer identity).
+     type DedupeKey = (ContractKey, PeerKeyLocation);
+ 
+@@ -1724,16 +1744,21 @@ mod queue {
+             )
+         }
+ 
+-        /// The same queue holding at most `depth` entries, for tests that
+-        /// need capacity eviction without filling the default depth.
+-        #[cfg(test)]
++        /// Configure the maximum number of entries held in the queue before
++        /// oldest entries are evicted. Production nodes derive this from
++        /// `max_connections` via [`max_queue_depth_for_connections`].
+         pub(crate) fn with_max_queue_depth(self, depth: usize) -> Self {
+             Self {
+                 max_queue_depth: depth,
+                 ..self
+             }
+         }
+ 
++        #[cfg(test)]
++        pub(crate) fn max_queue_depth(&self) -> usize {
++            self.max_queue_depth
++        }
++
+         /// Whether a leg for (`key`, `peer`) is queued, waiting for a permit or
+         /// sending (#6143 verify-soon: such a pair is not lost, its leg is
+         /// waiting). A contended queue lock answers `true`, the conservative
+@@ -4962,6 +4987,79 @@ mod queue {
+             assert_eq!(q.small_queued, 0, "and the small-lane count follows it");
+         }
+ 
++        #[test]
++        fn max_queue_depth_scales_proportionally_and_clamps() {
++            assert_eq!(max_queue_depth_for_connections(0), DEFAULT_MAX_QUEUE_DEPTH);
++            assert_eq!(max_queue_depth_for_connections(16), DEFAULT_MAX_QUEUE_DEPTH);
++            assert_eq!(max_queue_depth_for_connections(64), DEFAULT_MAX_QUEUE_DEPTH);
++            assert_eq!(max_queue_depth_for_connections(200), 800);
++            assert_eq!(max_queue_depth_for_connections(512), MAX_SCALED_QUEUE_DEPTH);
++            assert_eq!(
++                max_queue_depth_for_connections(10_000),
++                MAX_SCALED_QUEUE_DEPTH
++            );
++            assert_eq!(
++                max_queue_depth_for_connections(usize::MAX),
++                MAX_SCALED_QUEUE_DEPTH
++            );
++        }
++
++        #[tokio::test]
++        #[serial_test::serial(broadcast_queue_depth_gauge)]
++        async fn gateway_scaled_queue_holds_multi_contract_fanout_without_eviction() {
++            let queue =
++                BroadcastQueue::new().with_max_queue_depth(max_queue_depth_for_connections(200));
++            let mut total_evicted = 0usize;
++            for i in 0..300u16 {
++                let mut id = [0u8; 32];
++                id[..2].copy_from_slice(&i.to_le_bytes());
++                let key = ContractKey::from_id_and_code(
++                    ContractInstanceId::new(id),
++                    freenet_stdlib::prelude::CodeHash::new([1u8; 32]),
++                );
++                let outcome = queue
++                    .enqueue_in_lane(
++                        QueuedPayloadClass::Small,
++                        key,
++                        PeerKeyLocation::random(),
++                        state(16),
++                        crate::node::network_bridge::broadcast_queue::no_fanout(),
++                    )
++                    .await;
++                total_evicted += outcome.evicted.len();
++            }
++            assert_eq!(
++                total_evicted, 0,
++                "gateway-scaled queue (depth 800) must hold 300 entries with zero evictions"
++            );
++            assert_eq!(queue.queue.lock().await.entries.len(), 300);
++
++            // Enqueue past the 800 cap and confirm capacity eviction enforces 800.
++            for i in 300..805u16 {
++                let mut id = [0u8; 32];
++                id[..2].copy_from_slice(&i.to_le_bytes());
++                let key = ContractKey::from_id
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +309/-94)
+```diff
+@@ -370,36 +370,35 @@ impl P2pBridge {
+         )
+     }
+ 
+-    /// Non-blocking variant of [`NetworkBridge::send`] for callers that run
+-    /// INLINE on the network event-loop task.
++    /// Non-blocking variant of [`NetworkBridge::send`] for callers that cannot
++    /// block on `ev_listener_tx`.
+     ///
+-    /// `send` does `ev_listener_tx.send(..).await` on the cap-512 bridge channel
+-    /// that the event loop itself drains; awaiting it from an on-loop caller is a
+-    /// self-deadlock cycle under fan-out back-pressure (#4145). This variant uses
+-    /// `try_send`: on a full or closed channel it drops the message and returns
+-    /// `SendNotCompleted` so the caller can log it. The dropped message is
+-    /// recovered by the caller's own path (op retry, or the periodic
+-    /// InterestSync / subscription-renewal re-sync for interest/cache fan-out) —
+-    /// see each call site's rationale. Returns `Ok(())` on a successful enqueue.
++    /// On-loop callers on `P2pConnManager` should prefer
++    /// `P2pConnManager::try_send_to_connected_peer` to dispatch directly to
++    /// `self.connections` without looping through `ev_listener_tx`.
++    /// Reserves a channel slot first so `sending_transaction` runs before the
++    /// message is visible to the receiver (Initialize-Before-Send) and never
++    /// runs on a dropped send.
++    #[cfg_attr(not(test), allow(dead_code))]
+     fn try_send(&self, target_addr: SocketAddr, msg: NetMessage) -> super::ConnResult<()> {
+-        let target = self.resolve_target(target_addr);
+-        self.op_manager.sending_transaction(&target, &msg);
+-        match self
+-            .ev_listener_tx
+-            .try_send(P2pBridgeEvent::Message(target, Box::new(msg)))
+-        {
+-            Ok(()) => Ok(()),
+-            Err(mpsc::error::TrySendError::Full(_)) => {
++        match self.ev_listener_tx.try_reserve() {
++            Ok(permit) => {
++                let target = self.resolve_target(target_addr);
++                self.op_manager.sending_transaction(&target, &msg);
++                permit.send(P2pBridgeEvent::Message(target, Box::new(msg)));
++                Ok(())
++            }
++            Err(mpsc::error::TrySendError::Full(())) => {
+                 tracing::warn!(
+                     peer_addr = %target_addr,
+                     phase = "backpressure",
+-                    "Event-loop bridge channel full; dropped outbound message from an \
+-                     on-loop caller (will be recovered by op retry / periodic re-sync). \
++                    "Event-loop bridge channel full; dropped outbound message \
++                     (will be recovered by op retry / periodic re-sync). \
+                      Sustained occurrences indicate fan-out / migration load."
+                 );
+                 Err(ConnectionError::SendNotCompleted(target_addr))
+             }
+-            Err(mpsc::error::TrySendError::Closed(_)) => {
++            Err(mpsc::error::TrySendError::Closed(())) => {
+                 tracing::debug!(
+                     peer_addr = %target_addr,
+                     phase = "send",
+@@ -562,6 +561,54 @@ impl NetworkBridge for P2pBridge {
+ type PeerConnChannelSender = Sender<Either<NetMessage, ConnEvent>>;
+ type PeerConnChannelRecv = Receiver<Either<NetMessage, ConnEvent>>;
+ 
++/// Default (and floor) capacity of the `ev_listener_tx` bridge command channel.
++const DEFAULT_BRIDGE_CHANNEL_CAPACITY: usize = 512;
++
++/// Upper bound on connection-scaled `ev_listener_tx` bridge channel capacity.
++const MAX_BRIDGE_CHANNEL_CAPACITY: usize = 2048;
++
++/// Derive the `ev_listener_tx` bridge channel capacity from `max_connections`:
++/// `64 * 8 = 512` for regular peers, `200 * 8 = 1600` for default gateways,
++/// clamped to `[512, 2048]`.
++const fn bridge_channel_capacity(max_connections: usize) -> usize {
++    let scaled = max_connections.saturating_mul(8);
++    if scaled < DEFAULT_BRIDGE_CHANNEL_CAPACITY {
++        DEFAULT_BRIDGE_CHANNEL_CAPACITY
++    } else if scaled > MAX_BRIDGE_CHANNEL_CAPACITY {
++        MAX_BRIDGE_CHANNEL_CAPACITY
++    } else {
++        scaled
++    }
++}
++
++/// Outcome of a direct, non-blocking on-loop send to an already-connected peer.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) enum DirectSendOutcome {
++    /// Message was accepted by the peer's outbound connection channel.
++    Sent,
++    /// Peer is not currently present in `self.connections`.
++    NotConnected,
++    /// Peer's outbound connection channel is full (backpressure).
++    ChannelFull,
++    /// Peer's outbound connection channel is closed (shutting down).
++    ChannelClosed,
++}
++
++/// Returns `true` for best-effort gossip/control variants that always carry
++/// `Transaction::NULL` and whose `NetEventLog::from_outbound_msg` is
++/// `EventKind::Ignored`.
++fn is_gossip_or_control_message(msg: &NetMessage) -> bool {
++    matches!(
++        msg,
++        NetMessage::V1(
++            NetMessageV1::NeighborHosting { .. }
++                | NetMessageV1::Inter
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +30/-24)
+```diff
+@@ -137,17 +137,20 @@ impl P2pConnManager {
+         let msg =
+             crate::message::NetMessage::V1(crate::message::NetMessageV1::InterestSync { message });
+ 
+-        // Non-blocking (#4145): this handler is dispatched INLINE on the
+-        // event-loop task from the NodeEvent::SendInterestMessage arm, so
+-        // bridge.send()'s await on the cap-512 ev_listener_tx (drained by this
+-        // same task) would self-stall. A dropped InterestSync is recovered by
+-        // the next periodic InterestSync exchange / summary reconciliation.
+-        if let Err(e) = self.bridge.try_send(target, msg) {
+-            tracing::warn!(
+-                peer_addr = %target,
+-                error = %e,
+-                "Failed to send interest message to peer (will re-sync periodically)"
+-            );
++        // Direct non-blocking dispatch on `self.connections`: this handler runs
++        // inline on the event loop, so looping back through `ev_listener_tx`
++        // (which is drained at P5 below P1 Notification) caused bridge-full
++        // drops under burst load. Disconnected peers are skipped at debug level
++        // without warning or auto-dialing.
++        match self.try_send_to_connected_peer(target, msg).await {
++            DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
++            outcome @ (DirectSendOutcome::ChannelFull | DirectSendOutcome::ChannelClosed) => {
++                tracing::warn!(
++                    peer_addr = %target,
++                    ?outcome,
++                    "Failed to send interest message to peer (will re-sync periodically)"
++                );
++            }
+         }
+     }
+ 
+@@ -169,19 +172,22 @@ impl P2pConnManager {
+             "Sending net message to peer"
+         );
+ 
+-        // Non-blocking (#4145): dispatched INLINE on the event-loop task from
+-        // the NodeEvent::SendNetMessage arm, so bridge.send()'s await on the
+-        // cap-512 ev_listener_tx (drained by this same task) would self-stall.
+-        // This path carries the CONNECT joiner's upstream ConnectFailed; if the
+-        // message is dropped here, the upstream connect operation still fails on
+-        // its own OPERATION_TTL rather than hanging — so dropping is safe, and a
+-        // wedged event loop (the alternative) would be strictly worse.
+-        if let Err(e) = self.bridge.try_send(target, msg) {
+-            tracing::warn!(
+-                peer_addr = %target,
+-                error = %e,
+-                "Failed to send net message to peer (upstream op falls back to TTL)"
+-            );
++        // Direct non-blocking dispatch on `self.connections`: this handler runs
++        // inline on the event loop, so looping back through `ev_listener_tx`
++        // caused bridge-full drops of Plumtree OfferState/BroadcastPrune/
++        // OfferResponse and NeighborHosting messages. Disconnected peers are
++        // skipped at debug level without warning or auto-dialing; if a peer's
++        // own outbound channel is full/closed, upstream ops still recover via
++        // OPERATION_TTL / periodic re-sync.
++        match self.try_send_to_connected_peer(target, msg).await {
++            DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
++            outcome @ (DirectSendOutcome::ChannelFull | DirectSendOutcome::ChannelClosed) => {
++                tracing::warn!(
++                    peer_addr = %target,
++                    ?outcome,
++                    "Failed to send net message to peer (upstream op falls back to TTL)"
++                );
++            }
+         }
+     }
+ 
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +43/-33)
+```diff
+@@ -97,6 +97,14 @@ pub(super) enum Promotion {
+     Refused,
+ }
+ 
++/// Per-peer outbound command channel capacity.
++///
++/// Sized to absorb synchronous on-loop bursts directed at a single peer without
++/// dropping on `try_reserve()` (e.g. `MAX_GRAFTS_PER_DISCONNECT = 64`,
++/// `MAX_LAZY_OFFERS_PER_TICK = 64`, or 3 connection-establishment messages plus
++/// `MIGRATION_SCAN_CAP_PER_NEW_PEER = 32` `SubscribeHint`s) with headroom.
++const PEER_OUTBOUND_CHANNEL_CAPACITY: usize = 128;
++
+ impl P2pConnManager {
+     /// Report how this end's native setup ended, once per setup (gate 22).
+     /// Best effort: the event is dropped when telemetry is off or full, and
+@@ -768,26 +776,27 @@ impl P2pConnManager {
+                 Some(pkl),
+             );
+ 
+-            // tell the promoted peer about our subscriptions and cache.
+-            // Non-blocking (#4145): handle_connect_peer runs INLINE on the
+-            // event-loop task, and bridge.send() awaits the cap-512
+-            // ev_listener_tx that this same task drains, a self-stall under
+-            // the connection-churn the SubscribeHint nudge drives. Use
+-            // bridge.try_send: a dropped interest/cache message is recovered
+-            // by the periodic InterestSync exchange + subscription-renewal
+-            // background task, which re-advertise our interests to this peer.
++            // Tell the promoted peer about our subscriptions and cache directly
++            // via `self.connections` (bypassing `ev_listener_tx`, which this
++            // event loop drains at P5). A drop on a full peer channel is
++            // recovered by the periodic InterestSync exchange and subscription
++            // renewal background task.
+             for (target, msg) in self
+                 .bridge
+                 .op_manager
+                 .on_ring_connection_established(peer_addr, &key)
+             {
+-                if let Err(e) = self.bridge.try_send(target, msg) {
+-                    tracing::warn!(
+-                        %peer_addr,
+-                        error = %e,
+-                        "Failed to send interest/cache data on transient promotion \
+-                         (will re-sync via periodic InterestSync/renewal)"
+-                    );
++                match self.try_send_to_connected_peer(target, msg).await {
++                    DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
++                    outcome @ (DirectSendOutcome::ChannelFull
++                    | DirectSendOutcome::ChannelClosed) => {
++                        tracing::warn!(
++                            %peer_addr,
++                            ?outcome,
++                            "Failed to send interest/cache data on transient promotion \
++                             (will re-sync via periodic InterestSync/renewal)"
++                        );
++                    }
+                 }
+             }
+ 
+@@ -2192,7 +2201,7 @@ impl P2pConnManager {
+         // its later `TransportClosed` carries the old id and is ignored.
+         let link_use = entry.link_use.clone();
+         let connection_id = next_connection_id();
+-        let (tx, rx) = mpsc::channel(10);
++        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
+         send_native_probe(&tx, peer_addr);
+         self.held_native.insert(
+             peer_addr,
+@@ -2242,7 +2251,7 @@ impl P2pConnManager {
+         let conn_id = next_connection_id();
+         let remote_version = connection.remote_version();
+         let receipt = connection.receipt_stamp();
+-        let (tx, rx) = mpsc::channel(10);
++        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
+         let Some(entry) = self.connections.get_mut(&peer_addr) else {
+             debug_assert!(false, "swap_udp_in_beside_native without an entry");
+             return Ok(());
+@@ -2716,7 +2725,7 @@ impl P2pConnManager {
+         // version-dependent message types (e.g. SubscribeHint).
+         let remote_version = connection.remote_version();
+         let receipt = connection.receipt_stamp();
+-        let (tx, rx) = mpsc::channel(10);
++        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
+         tracing::debug!(
+             self_peer = %self.bridge.op_manager.ring.connection_manager.pub_key,
+             peer_id = ?peer_id,
+@@ -3010,26 +3019,27 @@ impl P2pConnManager {
+                     crate::node::network_status::record_nat_attempt(true);
+                 }
+ 
+-                // tell the new peer about our subscriptions and cache.
+-                // Non-blocking (#4145): handle_successful_connection runs INLINE
+-                // on the event-loop task, and bridge.send() awaits the cap-512
+-                // ev_listener_tx that this same task drains — a self-stall on
+-                // exactly the connection-establishment fan-out the SubscribeHint
+-                // nudge drives. Use bridge.try_send: a dropped interest/cache
+-                // message is recovered by the p
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +529/-0)
+```diff
+@@ -6781,3 +6781,532 @@ async fn a_native_join_without_a_connect_request_is_closed_after_the_deadline()
+     );
+     tokio::time::sleep(super::NATIVE_JOIN_REQUEST_WITHIN * 2).await;
+ }
++
++/// Helper: insert a synthetic open connection entry into `h.mgr.connections`
++/// returning the receiver end of its outbound channel so tests can assert
++/// direct delivery without spawning a real transport listener.
++fn insert_synthetic_connection(
++    h: &mut Harness,
++    addr: SocketAddr,
++    capacity: usize,
++) -> mpsc::Receiver<Either<NetMessage, ConnEvent>> {
++    h.use_addr(addr);
++    let (tx, rx) = mpsc::channel(capacity);
++    let now = Instant::now();
++    h.mgr.insert_connection(
++        addr,
++        ConnectionEntry {
++            sender: tx,
++            identity: Default::default(),
++            receipt: None,
++            connection_id: super::next_connection_id(),
++            created_at: now,
++            link_use: zombie_sweep::LinkUseStamp::new(now),
++            remote_version: None,
++            native: false,
++            frame_seen: true,
++        },
++    );
++    rx
++}
++
++/// Helper: fill `ev_listener_tx` completely so any `ev_listener_tx.try_send`
++/// fails with `TrySendError::Full`.
++fn saturate_bridge_channel(mgr: &P2pConnManager) -> usize {
++    let mut filled = 0;
++    while mgr
++        .bridge
++        .ev_listener_tx
++        .try_send(P2pBridgeEvent::NodeAction(NodeEvent::Disconnect {
++            cause: None,
++        }))
++        .is_ok()
++    {
++        filled += 1;
++    }
++    assert!(filled > 0, "bridge channel must accept at least one item");
++    filled
++}
++
++/// Regression test (Fix 1a): on-loop `handle_send_interest_message` and
++/// `handle_send_net_message` must dispatch directly to `self.connections`
++/// without looping through `ev_listener_tx`, so a saturated bridge channel
++/// cannot drop Plumtree control messages or InterestSync.
++#[tokio::test]
++async fn on_loop_send_handlers_deliver_directly_when_bridge_channel_is_full() {
++    let mut h = Harness::new("direct-send-full-bridge").await;
++    let peer_addr: SocketAddr = "192.0.2.10:9101".parse().unwrap();
++    let mut peer_rx = insert_synthetic_connection(&mut h, peer_addr, 16);
++
++    saturate_bridge_channel(&h.mgr);
++
++    h.mgr
++        .handle_send_interest_message(
++            peer_addr,
++            crate::message::InterestMessage::Interests { hashes: vec![42] },
++        )
++        .await;
++    h.mgr
++        .handle_send_net_message(
++            peer_addr,
++            NetMessage::V1(NetMessageV1::NeighborHosting {
++                message: crate::message::NeighborHostingMessage::HostingStateRequest,
++            }),
++        )
++        .await;
++
++    let first = peer_rx.try_recv().expect(
++        "InterestSync must arrive directly on peer channel even when ev_listener_tx is full",
++    );
++    assert!(matches!(
++        first,
++        Either::Left(NetMessage::V1(NetMessageV1::InterestSync { .. }))
++    ));
++
++    let second = peer_rx.try_recv().expect(
++        "SendNetMessage must arrive directly on peer channel even when ev_listener_tx is full",
++    );
++    assert!(matches!(
++        second,
++        Either::Left(NetMessage::V1(NetMessageV1::NeighborHosting { .. }))
++    ));
++}
++
++/// Regression test (Fix 1b): `promote_existing_connection` must deliver
++/// `on_ring_connection_established` messages directly to `self.connections`
++/// even when `ev_listener_tx` is completely full.
++#[tokio::test]
++async fn on_ring_connection_established_delivers_directly_when_bridge_channel_is_full() {
++    let mut h = Harness::new("direct-promote-full-bridge").await;
++    let peer_addr: SocketAddr = "192.0.2.11:9102".parse().unwrap();
++    let peer_key = crate::transport::TransportKeypair::new().public().clone();
++    let mut peer_rx = insert_synthetic_connection(&mut h, peer_addr, 16);
++
++    // Register a local interest hash so `on_ring_connection_established` emits
++    // both `InterestSync` and `NeighborHosting`.
++    let contract_key = freenet_stdlib::prelude::ContractKey::from_id_and_code(
++        freenet_stdlib::prelude::ContractInstanceId::new([7u8; 32]),
++        freenet_stdlib::prelude::CodeHash::new([8u8; 32]),
++    );
++    h.mgr
++        .bridge
++        .op_manager
++        .interest_manager
++        .register_local_hosting(&contract_key);
++
++    saturate_bridge_channel(&h.mgr);
++
++    let outcome = h
++        .mgr
++        .promote_existing_connection(peer_addr, &peer_key, None)
++        .await;
++    assert_eq!(outcome, Promotion::Promoted);
++
++    let mut received_interest = false;
++    let mut received_hosting = false;
++    while let Ok(item) = peer_rx.try_recv() {
++        match item {
++            Either::Left(NetMessage::V1(NetMessageV1::InterestSync { .. })) => {
++                received_interest = true;
++            }
++            Either::Left(NetMessage::V1(NetMessageV1::NeighborHosting { .. })) => {
++                received_hosting = true;
++            }
++            Either::Left(_) | Eithe
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/migration.rs` (modified, +10/-14)
+```diff
+@@ -137,15 +137,16 @@ impl P2pConnManager {
+         }
+         // The migration target is a connected neighbor we just looked up and
+         // version-checked, so it resolves via `get_peer_by_addr`.
+-        let Some(target_pkl) = self
++        if self
+             .bridge
+             .op_manager
+             .ring
+             .connection_manager
+             .get_peer_by_addr(addr)
+-        else {
++            .is_none()
++        {
+             return;
+-        };
++        }
+         let me = self
+             .bridge
+             .op_manager
+@@ -157,23 +158,18 @@ impl P2pConnManager {
+         ));
+         // Placement-migration telemetry (#4404 follow-up): count the dispatch of
+         // this nudge. Counted here, at the point we commit to sending, so the
+-        // `sent` total reflects nudges we attempted to dispatch (a bridge-full
++        // `sent` total reflects nudges we attempted to dispatch (a full-channel
+         // drop below is self-healing and re-tried on the next migration trigger).
+         self.bridge
+             .op_manager
+             .ring
+             .placement_migration_metrics()
+             .record_sent();
+-        self.bridge
+-            .op_manager
+-            .sending_transaction(&target_pkl, &msg);
+-        // Non-blocking dispatch: never `.send().await` from the event loop.
+-        if let Err(e) = self
+-            .bridge
+-            .ev_listener_tx
+-            .try_send(P2pBridgeEvent::Message(target_pkl, Box::new(msg)))
+-        {
+-            tracing::debug!(%addr, %key, error = %e, "SubscribeHint nudge dropped (bridge busy or closed)");
++        // Direct non-blocking dispatch on `self.connections` (bypassing
++        // `ev_listener_tx` and recording `sending_transaction` only on success).
++        let outcome = self.try_send_to_connected_peer_sync(addr, msg);
++        if outcome != DirectSendOutcome::Sent {
++            tracing::debug!(%addr, %key, ?outcome, "SubscribeHint nudge dropped (peer disconnected or channel busy)");
+         }
+     }
+ 
+```
+
+**File**: `crates/core/src/node/network_bridge/priority_select.rs` (modified, +110/-4)
+```diff
+@@ -89,6 +89,20 @@ where
+     /// the Handshake channel are force-polled first to prevent starvation.
+     high_priority_streak: u32,
+ 
++    /// Counts consecutive items returned from channels polled ahead of P5
++    /// ConnBridge (P1 Notification, P2 Handshake, P3 OpExecution, P4
++    /// PeerConnection). When this reaches MAX_PRE_BRIDGE_BURST, P5 ConnBridge
++    /// gets a bounded fair turn so sustained P1/P3/P4 traffic cannot starve
++    /// `rx_bridge_cmd` indefinitely. P2 Handshake still takes precedence over
++    /// P5 fair turns while Handshake items are ready.
++    pre_bridge_streak: u32,
++
++    /// Remaining items in the current P5 ConnBridge anti-starvation fair turn.
++    /// Reset immediately if `conn_bridge` returns Pending or closes, and still
++    /// yields to Phase 0 / Phase 1a (Handshake + Tier-2) when
++    /// `high_priority_streak` hits MAX_HIGH_PRIORITY_BURST.
++    conn_bridge_fair_remaining: u32,
++
+     /// P7/P8 items batch-drained during a Phase 1 force-poll. Returned with
+     /// absolute priority in Phase 0 so a backlog clears in O(N) rather than
+     /// O(N × burst). See `poll_next` Phase 1 for the full rationale (#4056).
+@@ -143,6 +157,8 @@ where
+             client_transaction_closed: false,
+             executor_transaction_closed: false,
+             high_priority_streak: 0,
++            pre_bridge_streak: 0,
++            conn_bridge_fair_remaining: 0,
+             p7_buffer: VecDeque::new(),
+             p8_buffer: VecDeque::new(),
+             p7_close_pending: false,
+@@ -155,6 +171,18 @@ where
+     /// of connection lifecycle events and client/executor transactions under
+     /// sustained high-priority traffic. See issues #3074, #3224.
+     pub(crate) const MAX_HIGH_PRIORITY_BURST: u32 = 32;
++
++    /// Maximum consecutive P1-P4 items before granting P5 ConnBridge a bounded
++    /// fair turn, preventing sustained P1-P4 traffic from starving
++    /// `rx_bridge_cmd` (`ev_listener_tx`). Matches `MAX_HIGH_PRIORITY_BURST`
++    /// so normal bursts below the anti-starvation threshold preserve strict
++    /// priority ordering.
++    pub(crate) const MAX_PRE_BRIDGE_BURST: u32 = 32;
++
++    /// Maximum consecutive P5 ConnBridge items drained per anti-starvation turn
++    /// (bounded so ConnBridge drains efficiently under P1-P4 load while
++    /// preserving Handshake and Tier-2 burst bounds).
++    pub(crate) const CONN_BRIDGE_FAIR_QUOTA: u32 = 8;
+ }
+ 
+ impl<H, C, E> Stream for PrioritySelectStream<H, C, E>
+@@ -336,6 +364,70 @@ where
+             // (incrementing streak past MAX) or re-enters Phase 1 directly.
+         }
+ 
++        // Phase 1b: Bounded anti-starvation fairness for P5 ConnBridge.
++        // Runs strictly AFTER Phase 0 (P7/P8 buffer drain) and Phase 1a
++        // (Handshake + Tier-2 anti-starvation), so Handshake and Tier-2 burst
++        // bounds are never loosened while sustained P1/P3/P4 traffic can no
++        // longer starve `rx_bridge_cmd` indefinitely. When `conn_bridge` has
++        // queued items, also yields to Handshake (P2) so P5 never preempts
++        // connection lifecycle events (gated on `!conn_bridge.is_empty()` so
++        // an empty bridge cannot invert P2 ahead of P1 after Phase 1a).
++        let mut conn_bridge_polled_in_phase1 = false;
++        let mut handshake_polled_in_phase1b = false;
++        if !this.conn_bridge_closed
++            && (this.conn_bridge_fair_remaining > 0
++                || this.pre_bridge_streak >= Self::MAX_PRE_BRIDGE_BURST)
++        {
++            if !force_polled_in_phase1
++                && !this.handshake_closed
++                && !this.conn_bridge.as_ref().is_empty()
++            {
++                handshake_polled_in_phase1b = true;
++                match Pin::new(&mut this.handshake_handler).poll_next(cx) {
++                    Poll::Ready(Some(event)) => {
++                        this.high_priority_streak = this.high_priority_streak.saturating_add(1);
++                        this.pre_bridge_streak = this.pre_bridge_streak.saturating_add(1);
++                        return Poll::Ready(Some(SelectResult::Handshake(Some(event))));
++                    }
++                    Poll::Ready(None) => {
++                        this.handshake_closed = true;
++                        return Poll::Ready(Some(SelectResult::Handshake(None)));
++                    }
++                    Poll::Pending => {}
++                }
++            }
++            conn_bridge_polled_in_phase1 = true;
++            match Pin::new(&mut this.conn_bridge).poll_next(cx) {
++                Poll::Ready(Some(msg)) => {
++                    if this.conn_bridge_fair_remaining > 0 {
++                        this.conn_bridge_fair_remaining -= 1;
++                    } else {
++                        this.conn_bridge_fair_remaining =
++                            Self::CONN_BRIDGE_FAIR_QUOTA.saturating_sub(1);
++                    }
++                    this.pre_bridge_streak = 0;
++                    this.high_priority_streak = this.high_
+```
+
+**File**: `crates/core/src/node/network_bridge/priority_select/tests.rs` (modified, +869/-0)
+```diff
+@@ -3089,6 +3089,875 @@ async fn test_anti_starvation_includes_handshake() {
+     );
+ }
+ 
++/// Regression test (Fix 2a): sustained P1 (Notification) traffic must not starve
++/// P5 (`ConnBridge` / `rx_bridge_cmd`). Before this fix, P5 had no anti-starvation
++/// protection, so all 200 P1 items drained before the first `ConnBridge` item.
++#[tokio::test]
++#[test_log::test]
++async fn test_anti_starvation_conn_bridge_serviced_under_p1_load() {
++    const P1_COUNT: usize = 200;
++    const P5_COUNT: usize = 20;
++
++    let (notif_tx, notif_rx) = mpsc::channel(P1_COUNT + 10);
++    let (_, op_rx) = mpsc::channel(1);
++    let (_, conn_event_rx) = mpsc::channel(1);
++    let (bridge_tx, bridge_rx) = mpsc::channel(P5_COUNT + 10);
++    let (_, node_rx) = mpsc::channel(1);
++
++    for _ in 0..P1_COUNT {
++        notif_tx.send(dummy_notif_msg()).await.unwrap();
++    }
++    for _ in 0..P5_COUNT {
++        bridge_tx
++            .send(P2pBridgeEvent::NodeAction(NodeEvent::Disconnect {
++                cause: None,
++            }))
++            .await
++            .unwrap();
++    }
++    drop(notif_tx);
++    drop(bridge_tx);
++
++    let stream = PrioritySelectStream::new(
++        notif_rx,
++        op_rx,
++        bridge_rx,
++        create_mock_handshake_stream(),
++        node_rx,
++        MockClientStream,
++        MockExecutorStream,
++        conn_event_rx,
++    );
++    tokio::pin!(stream);
++
++    let events = drain_stream(&mut stream, P1_COUNT + P5_COUNT + 20).await;
++
++    let total_notif = events.iter().filter(|&&e| e == "notification").count();
++    let total_bridge = events.iter().filter(|&&e| e == "conn_bridge").count();
++    assert_eq!(total_notif, P1_COUNT, "all P1 notifications received");
++    assert_eq!(total_bridge, P5_COUNT, "all P5 conn_bridge events received");
++
++    let first_bridge_idx = events
++        .iter()
++        .position(|&e| e == "conn_bridge")
++        .expect("ConnBridge events must be present");
++    let last_notif_idx = events
++        .iter()
++        .rposition(|&e| e == "notification")
++        .expect("Notification events must be present");
++
++    let pre_bridge_burst = PrioritySelectStream::<
++        MockHandshakeStream,
++        MockClientStream,
++        MockExecutorStream,
++    >::MAX_PRE_BRIDGE_BURST as usize;
++    let bridge_quota = PrioritySelectStream::<
++        MockHandshakeStream,
++        MockClientStream,
++        MockExecutorStream,
++    >::CONN_BRIDGE_FAIR_QUOTA as usize;
++
++    assert_eq!(
++        first_bridge_idx, pre_bridge_burst,
++        "First ConnBridge must fire at exact MAX_PRE_BRIDGE_BURST ({pre_bridge_burst}), got {first_bridge_idx}"
++    );
++    assert!(
++        first_bridge_idx < last_notif_idx,
++        "ConnBridge must interleave with P1, not wait until all P1 drain"
++    );
++    // Verify the first fair turn drains exactly `CONN_BRIDGE_FAIR_QUOTA`
++    // consecutive ConnBridge items and then yields back to P1.
++    for offset in 0..bridge_quota {
++        assert_eq!(
++            events[pre_bridge_burst + offset],
++            "conn_bridge",
++            "fair turn item {offset} should be conn_bridge"
++        );
++    }
++    assert_eq!(
++        events[pre_bridge_burst + bridge_quota],
++        "notification",
++        "after draining CONN_BRIDGE_FAIR_QUOTA ({bridge_quota}) items, stream must yield back to P1"
++    );
++}
++
++/// Regression test (Phase 1b closure): when `conn_bridge` closes while P1 has
++/// ready items, `SelectResult::ConnBridge(None)` must be emitted immediately
++/// and exactly once (never swallowed by Phase 2 returning a P1 item).
++#[tokio::test]
++#[test_log::test]
++async fn test_conn_bridge_closure_emitted_once_under_p1_load() {
++    use futures::StreamExt;
++
++    const P1_COUNT: usize = 64;
++    let pre_bridge_burst = PrioritySelectStream::<
++        MockHandshakeStream,
++        MockClientStream,
++        MockExecutorStream,
++    >::MAX_PRE_BRIDGE_BURST as usize;
++
++    let (notif_tx, notif_rx) = mpsc::channel(P1_COUNT + 4);
++    let (_, op_rx) = mpsc::channel(1);
++    let (_, conn_event_rx) = mpsc::channel(1);
++    let (bridge_tx, bridge_rx) = mpsc::channel::<P2pBridgeEvent>(1);
++    let (_, node_rx) = mpsc::channel(1);
++
++    for _ in 0..P1_COUNT {
++        notif_tx.send(dummy_notif_msg()).await.unwrap();
++    }
++    // Close conn_bridge immediately while P1 is saturated.
++    drop(bridge_tx);
++    drop(notif_tx);
++
++    let stream = PrioritySelectStream::new(
++        notif_rx,
++        op_rx,
++        bridge_rx,
++        create_mock_handshake_stream(),
++        node_rx,
++        MockClientStream,
++        MockExecutorStream,
++        conn_event_rx,
++    );
++    tokio::pin!(stream);
++
++    let mut notif_seen = 0usize;
++    let mut bridge_close_positions = Vec::new();
++    let mut step = 0usize;
++    while let Ok(Some(item)) = timeout(Duration::from_millis(100), stream.as_mut().next()).await {
++        match item {
++            SelectResult::Notification(Some(_)) => notif_seen += 1,
++            SelectResult::ConnBridge(None) => b
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6624** (2026-12-05): fix: pre-join local GET cache, delegate error logs, QUIC stall message (@sanity)
+- **PR #6622** (2026-12-05): fix: isolate delta fan-out, quarantine cost evictions, harden streams (@sanity)
+- **PR #6621** (2026-12-05): fix(release-agent): build riverctl for announcements from a refreshed detached worktree (@sanity)
+- **PR #6620** (2026-12-05): fix(gateway): single-query systemd unit check, not list-unit-files | grep -q (@sanity)
 - **PR #6619** (2026-12-05): build: sync main to 0.2.172 after release (@sanity)
-- **PR #6616** (2026-12-05): fix(release): make the extracted freenet executable before running it (@sanity)
-- **PR #6613** (2026-12-04): fix(release): find the crate where cargo publish --dry-run writes it (@sanity)
-- **PR #6612** (2026-12-04): fix: end a stream that receives nothing while its QUIC path is throttled (@sanity)
-- **PR #6610** (2026-12-04): fix(release): keep the freenet crate under crates.io's 10 MiB upload limit (@sanity)
-- **PR #6609** (2026-12-04): feat(dashboard): apply the Freenet design language to the local peer dashboard (@sanity)
+- **PR #6618** (2026-12-05): fix: bypass bridge self-loop, guard P5/null-tx, scale gateway queues (@sanity)
 
 ---
 
@@ -2206,33 +3377,48 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.172 after release
+## X. gateway): single-query systemd unit check, not list-unit-files | grep -q
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e9a00d4`: build: sync main to 0.2.172 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c51f3ea`: gateway): single-query systemd unit check, not list-unit-files | grep -q. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/bug-prevention-patterns.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.334"
-version = "0.2.172"
+candidate sites across all of `scripts/`. The gateway-tooling sites have since
+been fixed (v0.2.172 rollout): `deploy-local-gateway.sh` and
+`gateway-auto-update.sh` piped `systemctl list-unit-files` into `grep -q`, and a
+present unit read as missing, which aborted a deploy after the binary swap (SIGPIPE
+under `pipefail` is the likely cause; it was not reproduced, 0/500 at idle). They
+now ask one unpiped question (`unit_is_loaded`, `systemctl show -p LoadState`)
+with a bounded retry and four distinct outcomes (loaded, not-found, unusable,
+unknown), and their `launchctl list | grep -q`, `openssl version | grep -q` and
+`deploy-to-gateways.sh` journal-check, the cgroup read in `deploy-local-gateway.sh` and the `rustsec-watch.sh` self-test sites capture the output first. Keep it
+that way: do not re-pipe a command's output into `grep -q` under `pipefail`, and
+do not collapse "could not ask" into "no".
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.333"
-version = "0.2.171"
+candidate sites across all of `scripts/`. Two that look worth a closer read
+when someone next touches those files, neither investigated here:
+`deploy-to-gateways.sh`'s health check pipes 100 journalctl lines into
+`grep -q` and consumes the status, and `deploy-local-gateway.sh` pipes
+`systemctl list-unit-files` (47 KB on one ordinary host, and it grows with the
+machine) into `grep -q` at five sites. Both would fail in the safe direction —
+reporting a healthy service as unhealthy — which is precisely the direction
+that survives unnoticed.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e9a00d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c51f3ea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

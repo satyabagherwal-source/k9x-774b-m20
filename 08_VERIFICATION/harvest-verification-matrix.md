@@ -16351,3 +16351,11 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:41:09.382Z` | `simonschubert-kai` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-380DECD7` [Domain K] | Yes (`1097feca...`) |
 | `CYCLE-20261205-G60V` | `2026-12-05T09:51:20.191Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`36b40688...`) |
 | `CYCLE-20261205-GFSQ` | `2026-12-05T09:51:32.858Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12411` | Yes (`e1329383...`) |
+| `CYCLE-20261205-TKMM` | `2026-12-05T10:01:45.646Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12412` | Yes (`29364a23...`) |
+| `CYCLE-20261205-TP93` | `2026-12-05T10:01:51.639Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12413` | Yes (`ca313556...`) |
+| `CYCLE-20261205-TR2X` | `2026-12-05T10:01:54.009Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | Yes (`a0d2e7b1...`) |
+| `CYCLE-20261205-WKEA` | `2026-12-05T10:04:05.314Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12414, Rule 12415` | Yes (`80fa3ff6...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:04:44.741Z` | `hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-BA45EA75` [Domain B] | Yes (`ec218940...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:05:25.312Z` | `hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0724AE3F` [Domain K] | Yes (`5a9b977b...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:06:20.745Z` | `prof18-feed-flow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6422A774` [Domain K] | Yes (`f6f30b16...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:07:49.781Z` | `freenet-freenet-core` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-74213EFA` [Domain K] | Yes (`1bf3de22...`) |

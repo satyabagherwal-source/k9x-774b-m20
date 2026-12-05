@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T09:51:37.507Z",
+  "updated_at": "2026-12-05T10:07:49.945Z",
   "stats": {
-    "total_discovered": 14510,
+    "total_discovered": 14511,
     "approved_pending_harvest": 13788,
     "harvested_count": 0,
-    "rejected_count": 722,
+    "rejected_count": 723,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13789,
+      "COMMUNITY_AND_EXPERT": 13790,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314196,6 +314196,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
         "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-2366D7B1B263": {
+      "id": "SRC-2366D7B1B263",
+      "url": "http://127.0.0.1:7509/",
+      "title": "http://127.0.0.1:7509/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T10:07:49.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

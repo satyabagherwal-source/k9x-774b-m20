@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T09:51:39.218Z",
-  "total_records": 3409,
+  "last_updated": "2026-12-05T10:07:51.047Z",
+  "total_records": 3415,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 39,
+      "total": 40,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -84,7 +84,8 @@
         "DOM-B-B648300F",
         "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
         "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
-        "DOM-B-9019B0B4"
+        "DOM-B-9019B0B4",
+        "DOM-B-BA45EA75"
       ]
     },
     "C": {
@@ -2049,7 +2050,7 @@
       ]
     },
     "H": {
-      "total": 836,
+      "total": 838,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2886,7 +2887,9 @@
         "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants",
         "DOM-H-747113E6",
         "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i",
-        "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in",
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear"
       ]
     },
     "I": {
@@ -3167,7 +3170,7 @@
       ]
     },
     "K": {
-      "total": 256,
+      "total": 259,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3424,7 +3427,10 @@
         "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
         "DOM-K-63073936",
         "DOM-K-0FDB6FAB",
-        "DOM-K-380DECD7"
+        "DOM-K-380DECD7",
+        "DOM-K-0724AE3F",
+        "DOM-K-6422A774",
+        "DOM-K-74213EFA"
       ]
     },
     "L": {
@@ -10775,8 +10781,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "a214c431c8b274e3ee1091f94d80fccd2f745bcac678e7ce89f364595d1f9c94",
-      "created_at": "2026-12-05T04:31:19.460Z"
+      "content_hash": "10cf8938d2aaae5b11a7e49e2ab5705e9623717c283a06e829713fbb546ae719",
+      "created_at": "2026-12-05T10:01:52.471Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10853,8 +10859,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "67cce0b1dffd45751c63ea6e2f7762aec5c733ec41f54605c44027c2a36ed2b5",
-      "created_at": "2026-12-05T04:31:26.427Z"
+      "content_hash": "ae7be394070425c9213a626dc2c6233fcf659f0654c97941d71028be422523a8",
+      "created_at": "2026-12-05T10:07:51.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -30668,8 +30674,8 @@
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "682ba0bd728a8013253d7663ba03513b7d7a69a9756bbac843571fd267a3e505",
-      "created_at": "2026-11-28T15:36:15.883Z"
+      "content_hash": "d76b35d6c7bf2d80e1bfd927ffabc3baabcdba813e60742b2f65f16c871443d3",
+      "created_at": "2026-12-05T10:01:54.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce",
@@ -45871,8 +45877,8 @@
       "title": "Quality & Verification Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-prof18-feed-flow-quality-verification-intelligence-prof18-feed-flow-core-invaria.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "4a90331e7b6c871a8ffa88efe2662a0e213110ebe763f949026735dc0bb6ffef",
-      "created_at": "2026-11-27T23:57:33.407Z"
+      "content_hash": "74fd961b0d6bb3383291ecfc212c88d9ce0cc2f35d72d7c7d7b1169bc178cc68",
+      "created_at": "2026-12-05T10:01:46.316Z"
     },
     "domain_intelligence-quality-verification-intelligence-prof18-feed-flow-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-prof18-feed-flow-learnings-core-invariants",
@@ -45880,8 +45886,8 @@
       "title": "Quality & Verification Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-prof18-feed-flow-learnings-quality-verification-intelligence-prof18-feed-flow-le.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "98b7a3c23c7192bcf1cd011adda233474086307fb2da56fe1c104c7217a60578",
-      "created_at": "2026-11-27T23:57:46.197Z"
+      "content_hash": "20bddec12f98020d64740dc7a8c0466eb9be689320bef9285e83656bbdba2002",
+      "created_at": "2026-12-05T10:06:21.883Z"
     },
     "domain_intelligence-technical-construction-intelligence-withcoral-coral-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-withcoral-coral-core-invariants",
@@ -58938,6 +58944,176 @@
       "repository": "simonschubert-kai-learnings",
       "content_hash": "1da2e3945c2f970a40a2ad3422d91621071e32a176fa5fb0b8b079325e838db6",
       "created_at": "2026-12-05T09:41:10.411Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-technical-construction-intelligence-ista.md",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "content_hash": "9381691d0a521ff7aefbee215668b7e55b7c340307e8bbd2cdf9e094609dc114",
+      "created_at": "2026-12-05T10:04:05.915Z"
+    },
+    "DOM-B-BA45EA75": {
+      "record_id": "DOM-B-BA45EA75",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Multimodal Vision Projector Tensor Corruption During GGUF Requantization (BUG-GSQ-01)",
+      "content": "Sub-networks operating as domain translators (cross-attention, vision projectors) have near-zero redundancy and must be marked as immutable to lossy PTQ.",
+      "content_hash": "ec218940bcdbc8d124a8461db3c60a7e4cf06fa6f25c2d473e8b906302cd8fe3",
+      "summary": "Vision projection matrices contain non-isotropic feature manifolds with critical low-magnitude eigenvalues that map visual embeddings into l -> Sub-networks operating as domain translators (cross-attention, vision projectors) have near-zero redundancy and must be marked as immutable ",
+      "provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:04:09.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Noted in model architecture definition: `with a vision projector (mmproj) for multimodal use... Non-uniform GGUF quantizations produced with GSQ and RCO`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:04:44.674Z"
+    },
+    "DOM-K-0724AE3F": {
+      "record_id": "DOM-K-0724AE3F",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Multi-Token Prediction (MTP) Speculative Decoding Desynchronization (BUG-GSQ-02)",
+      "content": "Speculative draft mechanisms require higher precision than baseline decoder layers; draft error cascades into rejected speculative batches.",
+      "content_hash": "5a9b977b6c694b834b5853cad2860d6065a39ad8b483479ef952ea4e96a09722",
+      "summary": "Speculative draft verification requires tight logit margin parity between the draft and main heads. Quantization noise shifts draft logits,  -> Speculative draft mechanisms require higher precision than baseline decoder layers; draft error cascades into rejected speculative batches.",
+      "provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:04:09.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Repository explicitly highlights the plot: `Speculative decoding with the MTP head (Qwen3.8-27B-mtp_speculative_decoding.png)`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:05:25.271Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-technical-construction-intelli.md",
+      "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
+      "content_hash": "c919c9faae239957ceac6c5fee50f118f844ac4e185ace4190deae5a02bc0687",
+      "created_at": "2026-12-05T10:05:26.470Z"
+    },
+    "DOM-K-6422A774": {
+      "record_id": "DOM-K-6422A774",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+      "content": "When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f6f30b16b0172706443236cac078a4ac8664f80af3ad02404b32bfee1dc42348",
+      "summary": "Prevents defects observed in production commit `26fed06c`: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DE -> When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://prof18-feed-flow/prof18-feed-flow-learnings.md",
+        "source_version": "fe589c1c",
+        "observed_at": "2026-12-05T10:01:44.121Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (prof18-feed-flow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of prof18-feed-flow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:06:20.705Z"
+    },
+    "DOM-K-74213EFA": {
+      "record_id": "DOM-K-74213EFA",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "gateway): single-query systemd unit check, not list-unit-files | grep -q",
+      "content": "When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1bf3de2275887bf028844d451b900a75d14505db3ddcd4cf4a17bc5c52c969be",
+      "summary": "Prevents defects observed in production commit `6c51f3ea`: gateway): single-query systemd unit check, not list-unit-files | grep -q. Unvalid -> When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://freenet-freenet-core/freenet-freenet-core-learnings.md",
+        "source_version": "6c51f3ea",
+        "observed_at": "2026-12-05T10:01:50.144Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (freenet-freenet-core)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of freenet-freenet-core"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:07:49.579Z"
     }
   }
 }

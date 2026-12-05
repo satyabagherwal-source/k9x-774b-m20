@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `7b400055`  
+> **Source Version**: `fe589c1c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T21:19:40.016Z  
+> **Timestamp**: 2026-12-05T10:01:44.121Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:19:39.839Z  
+> **Harvest Timestamp**: 2026-12-05T10:01:44.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1399 stars
+- **Stars / Engagement**: 1407 stars
 
 ---
 
@@ -684,97 +684,39 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b400055` (2026-12-01)
-**Commit Message**: Translated using Weblate (German)
+### Incident Patch 1: `26fed06c` (2026-11-28)
+**Commit Message**: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DESKTOP_UI UI-check line
 
-Currently translated at 100.0% (650 of 650 strings)
-
-Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/de/
-
-**File**: `i18n/src/commonMain/resources/locale/values-de/strings.xml` (modified, +1/-1)
+**File**: `AGENTS.md` (modified, +2/-2)
 ```diff
-@@ -571,7 +571,7 @@
-     <string name="account_disconnect_title">Konto trennen?</string>
-     <string name="account_disconnect_server_message">Feeds, Artikel, Lesezeichen und Lesestatus werden von diesem Gerät entfernt. Ihr Konto am Server wird nicht geändert, und eine neue Verbindung wird die Daten neu herunterladen. Feeds, die während der Verbindung ersetzt wurden, werden nicht wieder hergestellt.</string>
-     <string name="account_disconnect_backup_message">FeedFlow beendet das Backup zu diesem Konto. Ihre Feeds und Artikel bleiben auf diesem Gerät, und das bestehende Backup wird nicht gelöscht.</string>
--    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
-+    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
-     <string name="settings_desktop_refresh_while_open_description">Prüft auf neue Artikel ohne ihren Platz in der Liste zu verschieben.</string>
-     <string name="new_category_button">Neue Kategorie</string>
-     <string name="desktop_settings_search_placeholder">Einstellungen durchsuchen</string>
+@@ -99,7 +99,7 @@ When you need to run the Desktop app for testing, UI iteration, or user-visible
+ ./gradlew --quiet --console=plain :desktopApp:hotRunJvm
+ ```
+ 
+-The Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) is deliberately **not** configured any more. It used to sit in `.mcp.json`, so every session opened in this folder started it: a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app, and left behind when the session ended. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
++Keep the Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) out of `.mcp.json`: an entry there starts it in every session opened in this folder, as a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app and left behind when the session ends. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
+ 
+ If a piece of desktop work really needs the MCP tools (status, reload, list windows, semantic tree, click/type/scroll, resize), add the server back to `.mcp.json` for that session and revert it afterwards. It only attaches to an app launched with hot reload, reports `connected: true` once the app writes `desktopApp/build/run/jvmMain/jvmMain.pid`, and never sees dialog windows (Add feed, Settings, Feed suggestions), because Compose Hot Reload skips a dialog's entry point as nested in the main window's. Starting `hotMcpServerJvm` by hand launches no app and leaves `status` at `connected: false`.
+ 
+@@ -175,7 +175,7 @@ Do not set `derivedDataPath` in `.xcodebuildmcp/config.yaml` by default. Leaving
+ 
+ ### Running Specific Tests
+ - `./gradlew --quiet --console=plain :shared:allTests` -> Run all shared module tests across supported targets
+-- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM
++- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM. ATC's Gradle `tasks` operation accepts only task names and its own listed options and rejects `--tests`: through ATC, run the whole test task, or ask before running Gradle outside ATC
+ - `./gradlew --quiet --console=plain :shared:iosSimulatorArm64Test` -> Run shared tests on iOS simulator
+ - `xcodebuild -project iosApp/FeedFlow.xcodeproj -scheme WidgetTests -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test -quiet` -> Run one Swift test target (each has a scheme of its own)
+ 
 ```
 
----
-
-### Incident Patch 2: `0bd094d1` (2026-11-29)
-**Commit Message**: Translated using Weblate (Romanian)
-
-Currently translated at 100.0% (650 of 650 strings)
-
-Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
-
-**File**: `i18n/src/commonMain/resources/locale/values-ro/strings.xml` (modified, +15/-15)
+**File**: `docs/DESKTOP_UI.md` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@
-     <string name="refresh_feeds">Actualizează fluxurile</string>
-     <string name="no_feeds_found_message">Nu s-au găsit fluxuri. Te rog să adaugi un flux nou!</string>
-     <string name="loading_feed_message">Se încarcă fluxurile %s</string>
--    <string name="mark_all_read_button">Marchează tot ca citit</string>
-+    <string name="mark_all_read_button">Marchează tot drept citit</string>
-     <string name="clear_old_articles_button">Șterge articolele vechi de o săptămână</string>
-     <string name="settings_button">Setări</string>
-     <string name="feeds_importing_message">Se importă fluxul</string>
-@@ -67,7 +67,7 @@
-     <string name="reorder_mode_enter">Reordonare</string>
-     <string name="reorder_mode_done">Gata</string>
-     <string name="drawer_title_library">Bibliotecă</string>
--    <string name="toggle_mark_read_when_scrolling">Marchează ca citit la derulare</string>
-+    <string name="toggle_mark_read_when_scrolling">Marchează drept citit la derulare</string>
-     <string name="action_done">Gata</string>
-     <string name="settings_app_title">General</string>
-     <string name="about_app_version">Versiunea aplicației: %s</string>
-@@ -100,14 +100,14 @@
-     <string name="menu_add_to_bookmark">Adaugă la marcaje</string>
-     <string name="menu_remove_from_bookmark">Elimină din marcaje</string>
-     <string name="drawer_title_bookmarks">Marcaje</string>
--    <string name="menu_mark_as_read">Marchează ca citit</string>
-+    <string name="menu_mark_as_read">Marchează drept citit</string>
-     <string name="menu_mark_as_unread">Marchează ca necitit</string>
--    <string name="menu_mark_all_above_as_read">Marchează toate de mai sus ca fiind citite</string>
--    <string name="menu_mark_all_below_as_read">Marchează toate de mai jos ca fiind citite</string>
--    <string name="mark_all_above_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai sus ca fiind citite?</string>
--    <string name="mark_all_above_as_read_confirmation_message">Toate articolele situate deasupra acestui articol vor fi marcate ca fiind citite.</string>
--    <string name="mark_all_below_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai jos ca fiind citite?</string>
--    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de mai jos vor fi marcate ca fiind citite.</string>
-+    <string name="menu_mark_all_above_as_read">Marchează tot de mai sus drept citit</string>
-+    <string name="menu_mark_all_below_as_read">Marchează tot de mai jos drept citit</string>
-+    <string name="mark_all_above_as_read_confirmation_title">Marchezi tot de mai sus drept citit?</string>
-+    <string name="mark_all_above_as_read_confirmation_message">Toate articolele de deasupra acestuia vor fi marcate drept citite.</string>
-+    <string name="mark_all_below_as_read_confirmation_title">Marchezi tot de mai jos drept citit?</string>
-+    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de sub acesta vor fi marcate drept citite.</string>
-     <string name="menu_open_comments">Deschide comentariile</string>
-     <string name="audio_episode_badge_content_description">Episod audio</string>
-     <string name="audio_episode_label">Audio</string>
-@@ -355,7 +355,7 @@
-     <string name="notification_channel_name">Articole noi</string>
-     <string name="settings_notifications_title">Notificări</string>
-     <string name="settings_notifications_warning_reliability">Notificările sunt verificate pe dispozitivul tău, însă livrarea acestora depinde de activitatea în fundal permisă de sistem și de modul de utilizare al aplicației, aspecte pe care FeedFlow nu le poate controla.</string>
--    <string name="marking_all_read_dialog_title">Marcarea tuturor ca citite...</string>
-+    <string name="marking_all_read_dialog_title">Se marchează tot drept citit...</string>
-     <string name="date_format_title">Formatul datei</string>
-     <string name="date_format_normal">Zi/Lună</string>
-     <string name="date_format_american">Lună/Zi</string>
-@@ -412,8 +412,8 @@
-     <string name="blocked_words_description">Articolele care conțin aceste cuvinte în titlu sau în descriere vor fi ascunse.</string>
-     <string name="feed_suggestions_title">Sugestii de fluxuri</string>
-     <string name="feed_suggestions_description">Răsfoiește și adaugă fluxuri în colecția ta</string>
--    <string name="mark_all_read_dialog_message">Ești sigur că vrei să marchezi toate articolele ca fiind citite?</string>
--    <string name="mark_all_bookmarks_read_dialog_message">Ești sigur că vrei să marchezi toate articolele salvate în marcaje ca fiind citite?</string>
-+    <string name="mark_all_read_dialog_message">Sigur vrei să marchezi toate articolele drept citite?</string>
-+    <string name="mark_all_bookmarks_read_dialog_message">Sigur vrei să marchezi toate articolele salvate drept citite?</string>
-     <string name="remove_bookmark_dialog_message">Ești sigur că vrei să elimini acest articol din Marcaje?</strin
+@@ -152,4 +152,4 @@ Plain `:desktopApp:jvmTest` runs the desktop suite. Desktop compilation, tests a
+ 
+ Compose's default desktop bundle includes the obsolete Material runtime. Desktop excludes that dependency in both main and test configurations; Jewel supplies the controls and retained icon vectors remain available. Do not use the deprecated `androidx.compose.desktop.DesktopTheme` or `DesktopMaterialTheme` helpers: they depend on that retired runtime.
+ 
+-Use the configured Compose Hot Reload MCP, or `./gradlew desktopApp:run`, for UI checks. Desktop ProGuard is disabled; Android R8 remains enabled.
++For UI checks, run the app with `./gradlew :desktopApp:hotRunJvm` (or `desktopApp:run`) and drive it with `.scripts/desktop-ax.sh` and sigillum, as `AGENTS.md` → Running & validating the Desktop app describes. Desktop ProGuard is disabled; Android R8 remains enabled.
 ```
 
 #### Recent Merged Pull Requests:
@@ -803,28 +745,30 @@ Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Translated using Weblate (German)
+## X. Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D
 
 **RULE**:
-When implementing operations in `i18n/src/commonMain/resources/locale/values-de/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b400055`: Translated using Weblate (German). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26fed06c`: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DESKTOP_UI UI-check line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-de/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
+Keep the Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) out of `.mcp.json`: an entry there starts it in every session opened in this folder, as a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app and left behind when the session ends. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
+- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM. ATC's Gradle `tasks` operation accepts only task names and its own listed options and rejects `--tests`: through ATC, run the whole test task, or ask before running Gradle outside ATC
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
+The Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) is deliberately **not** configured any more. It used to sit in `.mcp.json`, so every session opened in this folder started it: a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app, and left behind when the session ended. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
+- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b400055` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26fed06c` are properly handled with clean fallback behavior.

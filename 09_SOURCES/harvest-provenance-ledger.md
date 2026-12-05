@@ -16384,3 +16384,11 @@ Every entry in this ledger must capture:
 | `learn-dom-k-380decd7` | `project://simonschubert-kai` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-kai-learnings.md` | 2026-12-05T09:41:09.382Z |
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-05T09:51:20.195Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `5c2666f5` | Multi-dimensional audit evidence | 2026-12-05T09:51:32.862Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `fe589c1c` | Multi-dimensional audit evidence | 2026-12-05T10:01:45.651Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6c51f3ea` | Multi-dimensional audit evidence | 2026-12-05T10:01:51.644Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `479a43f1` | Multi-dimensional audit evidence | 2026-12-05T10:01:54.014Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T10:04:05.319Z |
+| `learn-dom-b-ba45ea75` | `project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | 2026-12-05T10:04:44.741Z |
+| `learn-dom-k-0724ae3f` | `project://hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | 2026-12-05T10:05:25.312Z |
+| `learn-dom-k-6422a774` | `project://prof18-feed-flow` | `fe589c1c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prof18-feed-flow-learnings.md` | 2026-12-05T10:06:20.745Z |
+| `learn-dom-k-74213efa` | `project://freenet-freenet-core` | `6c51f3ea` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | 2026-12-05T10:07:49.781Z |

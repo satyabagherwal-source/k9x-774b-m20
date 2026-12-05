@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
-    "lastHarvestedAt": "2026-12-01T15:01:12.792Z",
+    "contentHash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
+    "lastHarvestedAt": "2026-12-05T10:04:05.319Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "0e9a00d4",
+    "sourceVersion": "6c51f3ea",
     "license": "NOASSERTION",
-    "contentHash": "9f1d774bf63ffb278c0db8592b82a2580da6c58d7c34af6c15e18159eb455373",
-    "lastHarvestedAt": "2026-12-05T04:31:18.738Z",
+    "contentHash": "ca3135569a0b5bb713c45ef93efbe6daa8c09f41e8deccb551ffbe22485a06ac",
+    "lastHarvestedAt": "2026-12-05T10:01:51.644Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "74fc1a7d",
+    "sourceVersion": "479a43f1",
     "license": "Apache-2.0",
-    "contentHash": "c09085a395d6e53d8650dcf269b60f4bcb45a1d5f353833b9334c58e32ced698",
-    "lastHarvestedAt": "2026-12-04T07:50:11.708Z",
+    "contentHash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
+    "lastHarvestedAt": "2026-12-05T10:01:54.014Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "7b400055",
+    "sourceVersion": "fe589c1c",
     "license": "Apache-2.0",
-    "contentHash": "5adb264f5146b84e3fac1d45c1f34ec568b14b5bea73626464da3b3fede15ae8",
-    "lastHarvestedAt": "2026-12-02T21:19:41.717Z",
+    "contentHash": "29364a237688dd75d6e87db54614da1e8a5dac29e9521433d19ffa6a3df29132",
+    "lastHarvestedAt": "2026-12-05T10:01:45.651Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {

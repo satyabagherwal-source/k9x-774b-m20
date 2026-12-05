@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T09:51:39.598Z",
+  "last_updated": "2026-12-05T10:07:51.795Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T07:56:16.664Z",
@@ -603,9 +603,9 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-05T04:31:25.617Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-05T10:07:49.782Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "slatedb-slatedb-learnings.md": {
       "processed_at": "2026-12-01T08:45:17.428Z",
@@ -1253,9 +1253,9 @@
       "staged_for_review": 1
     },
     "prof18-feed-flow-learnings.md": {
-      "processed_at": "2026-12-02T21:19:53.470Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-05T10:06:20.745Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "medialab-xan-learnings.md": {
       "processed_at": "2026-12-03T07:06:23.799Z",
@@ -1953,8 +1953,8 @@
       "staged_for_review": 1
     },
     "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-01T15:01:31.994Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-05T10:05:25.312Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "a2ui-project-a2ui-learnings.md": {
@@ -4433,7 +4433,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7941,
-  "total_canonical_promoted": 745,
+  "total_dossiers_evaluated": 7944,
+  "total_canonical_promoted": 749,
   "total_staged_for_review": 5946
 }

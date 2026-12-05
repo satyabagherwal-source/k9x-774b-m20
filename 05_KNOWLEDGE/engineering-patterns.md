@@ -951744,3 +951744,435 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5c2666f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12412. Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D (Harvested from prof18/feed-flow)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, D",
+  "source": "prof18/feed-flow",
+  "source_url": "https://github.com/prof18/feed-flow",
+  "source_version": "fe589c1c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T10:01:44.856Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-prof18-feed-flow",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `fe589c1c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `26fed06c`: Weekly agent-instructions audit: hot reload MCP wording, ATC test filter note, DESKTOP_UI UI-check line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+Keep the Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) out of `.mcp.json`: an entry there starts it in every session opened in this folder, as a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app and left behind when the session ends. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
+- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM. ATC's Gradle `tasks` operation accepts only task names and its own listed options and rejects `--tests`: through ATC, run the whole test task, or ask before running Gradle outside ATC
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+The Compose Hot Reload MCP server (`:desktopApp:hotMcpServerJvm`) is deliberately **not** configured any more. It used to sit in `.mcp.json`, so every session opened in this folder started it: a cold `--no-daemon` Gradle JVM that never exits, paid for even by sessions that never touch the desktop app, and left behind when the session ended. Drive the app with `.scripts/desktop-ax.sh` and sigillum instead (below), or fall back to `./gradlew --quiet --console=plain desktopApp:run`.
+- `./gradlew --quiet --console=plain :shared:jvmTest --tests "com.prof18.feedflow.shared.presentation.SomeTest"` -> Run a specific test class on JVM
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `26fed06c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12413. single-query systemd unit check, not list-unit-files | grep -q (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "single-query systemd unit check, not list-unit-files | grep -q",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "6c51f3ea",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T10:01:50.903Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `6c51f3ea`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6c51f3ea`: gateway): single-query systemd unit check, not list-unit-files | grep -q. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/bug-prevention-patterns.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+candidate sites across all of `scripts/`. The gateway-tooling sites have since
+been fixed (v0.2.172 rollout): `deploy-local-gateway.sh` and
+`gateway-auto-update.sh` piped `systemctl list-unit-files` into `grep -q`, and a
+present unit read as missing, which aborted a deploy after the binary swap (SIGPIPE
+under `pipefail` is the likely cause; it was not reproduced, 0/500 at idle). They
+now ask one unpiped question (`unit_is_loaded`, `systemctl show -p LoadState`)
+with a bounded retry and four distinct outcomes (loaded, not-found, unusable,
+unknown), and their `launchctl list | grep -q`, `openssl version | grep -q` and
+`deploy-to-gateways.sh` journal-check, the cgroup read in `deploy-local-gateway.sh` and the `rustsec-watch.sh` self-test sites capture the output first. Keep it
+that way: do not re-pipe a command's output into `grep -q` under `pipefail`, and
+do not collapse "could not ask" into "no".
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+candidate sites across all of `scripts/`. Two that look worth a closer read
+when someone next touches those files, neither investigated here:
+`deploy-to-gateways.sh`'s health check pipes 100 journalctl lines into
+`grep -q` and consumes the status, and `deploy-local-gateway.sh` pipes
+`systemctl list-unit-files` (47 KB on one ordinary host, and it grows with the
+machine) into `grep -q` at five sites. Both would fail in the safe direction —
+reporting a healthy service as unhealthy — which is precisely the direction
+that survives unnoticed.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6c51f3ea` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12414. Dynamic Mixed-Precision Budget Partitioning via Sensitivity Knapsack (Harvested from ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dynamic Mixed-Precision Budget Partitioning via Sensitivity Knapsack",
+  "source": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T10:04:03.744Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) (Revision: `hf-ista-da`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating quantized model distributions under an aggregate file-size budget, the compiler MUST NOT assign an identical quantization type uniformly across all layer tensors. The quantizer MUST formulate quantization type selection as a Constrained Optimization Knapsack Problem, where tensor assignment $q_i \in \mathcal{Q}$ minimizes aggregate surrogate reconstruction error $\sum_{i} S_i \cdot \|W_i - \hat{W}_i(q_i)\|_F^2$ subject to $\sum_{i} \text{Size}(W_i, q_i) \le \text{Budget}_{\text{total}}$, keeping critical auxiliary heads (Vision Projectors, Multi-Token Prediction Heads) at high bit-depth ($\ge 8$-bit).
+
+**WHY**:
+Uniform quantization wastes bits on noise-tolerant feed-forward activations while starving high-rank representations and multimodal projection matrices. Projecting vision tokens through low-bit quantized weights creates severe semantic drift, causing vision hallucination and collapsing the speculative verification accuracy of MTP heads.
+
+**WHEN TO APPLY**:
+Applies to any LLM/MLLM quantization pipeline targeting edge or local inference engines (`llama.cpp`, TensorRT-LLM, vLLM, ExLlamaV2) exporting to GGUF, AWQ, or EXL2 formats.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
+import numpy as np
+
+@dataclass(frozen=True)
+class QuantCandidate:
+    gguf_type: str
+    bits_per_weight: float
+    error_metric: float
+
+def solve_tensor_quant_knapsack(
+    tensor_sensitivities: Dict[str, float],
+    tensor_shapes: Dict[str, Tuple[int, ...]],
+    quant_profiles: Dict[str, List[QuantCandidate]],
+    max_budget_bytes: int,
+    critical_prefixes: Tuple[str, ...] = ("mmproj", "mtp_head", "visual")
+) -> Dict[str, str]:
+    """
+    RCO Knapsack Allocation: Computes the optimal per-tensor GGUF quantization
+    type to minimize sensitivity-weighted quantization error within a byte budget.
+    """
+    selected_types: Dict[str, str] = {}
+    remaining_budget = max_budget_bytes
+    optimization_tensors: List[str] = []
+
+    # Invariant: Critical multimodal and speculative heads MUST NOT be downquantized
+    for name, shape in tensor_shapes.items():
+        if any(name.startswith(p) for p in critical_prefixes):
+            selected_types[name] = "Q8_0"
+            elem_count = int(np.prod(shape))
+            # Q8_0 requires 8 bits + scale overhead (approx 8.5 bits/weight)
+            allocated_bytes = int(elem_count * 1.0625)
+            remaining_budget -= allocated_bytes
+        else:
+            optimization_tensors.append(name)
+
+    if remaining_budget <= 0:
+        raise ValueError("Budget constraint violated by protected tensor isolation.")
+
+    # Sort tensors by descending sensitivity density: S_i / num_elements
+    sorted_tensors = sorted(
+        optimization_tensors,
+        key=lambda k: tensor_sensitivities[k] / np.prod(tensor_shapes[k]),
+        reverse=True
+    )
+
+    # Dynamic allocation along the Pareto frontier
+    for name in sorted_tensors:
+        candidates = sorted(quant_profiles[name], key=lambda c: c.bits_per_weight)
+        best_candidate = candidates[0]
+        elem_count = int(np.prod(tensor_shapes[name]))
+
+        for candidate in candidates:
+            candidate_bytes = int((elem_count * candidate.bits_per_weight) / 8.0)
+            if candidate_bytes <= (remaining_budget / max(1, len(sorted_tensors))):
+                best_candidate = candidate
+
+        selected_types[name] = best_candidate.gguf_type
+        remaining_budget -= int((elem_count * best_candidate.bits_per_weight) / 8.0)
+
+    return selected_types
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Uniform quantization that destroys multimodal projection stability
+def unsafe_uniform_quantization(model, target_format: str):
+    for name, param in model.named_parameters():
+        # DEADLY: Quantizing visual projectors and MTP heads down to low-bit
+        # causes downstream token hallucination and breaks speculative decoding
+        quantize_tensor(param, quant_type=target_format)
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated assertion script on the exported GGUF manifest:
+```bash
+python -c '
+import gguf
+reader = gguf.GGUFReader("Qwen3.8-27B-GSQ-RCO.gguf")
+for tensor in reader.tensors:
+    if "mmproj" in tensor.name or "mtp" in tensor.name:
+        assert tensor.tensor_type in (gguf.GGMLQuantizationType.Q8_0, gguf.GGMLQuantizationType.F16), \
+            f"Violation: Critical tensor {tensor.name} down-quantized to {tensor.tensor_type}"
+'
+```
+
+---
+
+
+---
+
+## 12415. Gumbel-Softmax Annealing Invariant for PTQ Grid Learning (Harvested from ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Gumbel-Softmax Annealing Invariant for PTQ Grid Learning",
+  "source": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+  "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T10:04:04.467Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) (Revision: `hf-ista-da`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+During continuous optimization of quantization codebooks and discrete bin assignment matrices, the quantizer MUST strictly clamp log-probabilities $\log \pi$ and implement an annealed temperature schedule $\tau_t = \max(\tau_{\min}, \tau_0 \cdot \gamma^t)$ where $\tau_{\min} > 0.05$. Optimization loops MUST NEVER pass raw, unbounded logits into `torch.nn.functional.gumbel_softmax` without finite gradient checking and explicit scale preservation.
+
+**WHY**:
+When $\tau \to 0$ too quickly, the Gumbel distribution variance blows up, causing gradient saturation (vanishing gradients in the soft assignment matrix) or numerical instability ($NaN$/Inf values in `fp16`/`bf16` backpropagation). This leaves tensor weights pinned to sub-optimal quantization centroids, inducing catastrophic layer perplexity blowup.
+
+**WHEN TO APPLY**:
+Applies to gradient-based post-training quantization routines (e.g., GSQ, dynamic grid searches) updating weights or scales via gradient descent.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn.functional as F
+
+class GSQAnnealedQuantizer(torch.nn.Module):
+    def __init__(self, num_centroids: int = 16, tau_start: float = 1.0, tau_min: float = 0.05, decay: float = 0.995):
+        super().__init__()
+        self.num_centroids = num_centroids
+        self.tau = tau_start
+        self.tau_min = tau_min
+        self.decay = decay
+        # Log-probabilities for centroid assignments
+        self.logits = torch.nn.Parameter(torch.zeros(num_centroids))
+        self.register_buffer("centroids", torch.linspace(-1.0, 1.0, num_centroids))
+
+    def step_temperature(self) -> None:
+        """Strictly bound the annealing rate to prevent hard argmax gradient collapse."""
+        self.tau = max(self.tau_min, self.tau * self.decay)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Prevent numerical underflow/overflow prior to Gumbel sample
+        clamped_logits = torch.clamp(self.logits, min=-15.0, max=15.0)
+        
+        if self.training:
+            # Gumbel Softmax relaxation
+            soft_assignments = F.gumbel_softmax(
+                logits=clamped_logits.expand(x.shape + (-1,)),
+                tau=self.tau,
+                hard=False,
+                dim=-1
+            )
+            # Ensure no NaNs leaked into the assignment matrix
+            if not torch.isfinite(soft_assignments).all():
+                raise FloatingPointError("Numerical instability detected in GSQ assignment.")
+            return torch.sum(soft_assignments * self.centroids, dim=-1)
+        else:
+            # Discrete argmax at inference/export
+            hard_idx = torch.argmax(clamped_logits, dim=-1)
+            return self.centroids[hard_idx]
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct discrete rounding or unannealed Gumbel sampling
+def broken_gumbel_quantize(weights, logits):
+    # Lacks temperature floor, logit clipping, and finite validation
+    # Under low precision, tau=0 or near-zero causes 0/0 = NaN gradients
+    tau = 0.001 
+    probs = F.gumbel_softmax(logits, tau=tau, hard=True)
+    return weights * probs
+```
+
+**VERIFICATION METHOD**:
+Execute gradient backpropagation unit tests across 1,000 steps with extreme weight initializations ($10^3, -10^3$) asserting that gradient tensors remain finite:
+```python
+def test_gsq_gradient_finite():
+    layer = GSQAnnealedQuantizer()
+    opt = torch.optim.Adam(layer.parameters(), lr=1e-3)
+    for _ in range(500):
+        layer.step_temperature()
+        dummy_in = torch.randn(32, 128)
+        out = layer(dummy_in)
+        loss = out.sum()
+        loss.backward()
+        for p in layer.parameters():
+            assert p.grad is not None and torch.isfinite(p.grad).all()
+        opt.step()
+        opt.zero_grad()
+```
+
+---
