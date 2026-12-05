@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:01:35.439Z",
-  "total_cycles_completed": 15559,
-  "total_learnings_persisted": 15559,
+  "last_updated": "2026-12-05T17:11:26.765Z",
+  "total_cycles_completed": 15560,
+  "total_learnings_persisted": 15560,
   "total_rules_promoted": 13498,
   "history": [
-    {
-      "timestamp": "2026-12-05T00:46:09.551Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:56:24.781Z",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-05T17:01:35.439Z",
       "repository": "Louis-CFM/coucou",
       "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:11:26.765Z",
+      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

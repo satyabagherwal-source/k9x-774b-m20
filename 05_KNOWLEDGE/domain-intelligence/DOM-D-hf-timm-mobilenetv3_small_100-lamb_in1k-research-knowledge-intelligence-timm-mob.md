@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
   "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T20:00:04.204Z",
+  "timestamp": "2026-12-05T17:11:27.041Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [timm/mobilenetv3_small_100.lamb_in1k](https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k) (Revision: `hf-timm-mo`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T20:00:04.204Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T17:11:27.041Z`  
 > **Learning ID**: `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k](https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:00:03.112Z  
+> **Harvest Timestamp**: 2026-12-05T17:11:25.931Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1309650 downloads | 160 likes
+- **Stars / Engagement**: 197729 downloads | 71 likes
 
 ---
 

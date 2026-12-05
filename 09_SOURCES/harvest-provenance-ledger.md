@@ -16474,3 +16474,4 @@ Every entry in this ledger must capture:
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `2123441a` | Multi-dimensional audit evidence | 2026-12-05T16:49:04.065Z |
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-05T17:01:29.687Z |
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `ff88a078` | Multi-dimensional audit evidence | 2026-12-05T17:01:35.375Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-05T17:11:26.759Z |

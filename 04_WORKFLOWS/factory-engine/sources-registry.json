@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T17:01:41.315Z",
-    "lastVerified": "2026-12-05T17:01:41.315Z",
+    "lastChecked": "2026-12-05T17:11:38.435Z",
+    "lastVerified": "2026-12-05T17:11:38.435Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T16:25:05.668Z",
+    "lastChecked": "2026-12-05T17:11:38.425Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T16:25:05.668Z"
+    "lastVerified": "2026-12-05T17:11:38.425Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -365,8 +365,8 @@
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T19:55:12.500Z",
-    "lastVerified": "2026-12-04T19:55:12.500Z",
+    "lastChecked": "2026-12-05T17:11:30.916Z",
+    "lastVerified": "2026-12-05T17:11:30.916Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nginx-kubernetes-ingress",
@@ -1490,9 +1490,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-05T11:00:44.373Z",
+    "lastChecked": "2026-12-05T17:11:33.430Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-05T11:00:44.373Z"
+    "lastVerified": "2026-12-05T17:11:33.430Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4022,12 +4022,12 @@
     "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T20:00:03.112Z",
-    "lastVerified": "2026-12-01T20:00:03.112Z",
+    "lastChecked": "2026-12-05T17:11:25.931Z",
+    "lastVerified": "2026-12-05T17:11:25.931Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-    "contentHash": "c5afb4d7a3bf10a7c4ec2c3fde2e8722e62d4035f7dde519214a9403d2c4124c",
+    "contentHash": "80d515fbb4232d295832bf7edcee4d8c280696d9080dd490d4335f4c3e6b3620",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5467,12 +5467,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rqlite-rqlite": {
-    "name": "rqlite/rqlite",
+    "name": "rqlite",
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T17:34:47.674Z",
-    "lastVerified": "2026-12-04T17:34:47.674Z",
+    "lastChecked": "2026-12-05T17:11:35.942Z",
+    "lastVerified": "2026-12-05T17:11:35.942Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
@@ -5481,7 +5481,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3e5237fa"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -6194,12 +6195,12 @@
     "lastVerified": "2026-12-04T20:24:59.010Z"
   },
   "kubearmor-kubearmor": {
-    "name": "kubearmor/KubeArmor",
+    "name": "KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:27:31.125Z",
-    "lastVerified": "2026-12-04T07:27:31.125Z",
+    "lastChecked": "2026-12-05T17:11:23.415Z",
+    "lastVerified": "2026-12-05T17:11:23.415Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubearmor-kubearmor",
@@ -6208,7 +6209,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "de250404"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -10773,9 +10775,9 @@
   "mazzzystar-queryable": {
     "name": "Queryable",
     "officialUrl": "https://github.com/mazzzystar/Queryable",
-    "lastChecked": "2026-12-03T03:01:38.366Z",
+    "lastChecked": "2026-12-05T17:11:28.572Z",
     "revisionIdentifier": "19825faa",
-    "lastVerified": "2026-12-03T03:01:38.366Z"
+    "lastVerified": "2026-12-05T17:11:28.572Z"
   },
   "cheeriojs-dom-serializer": {
     "name": "cheeriojs/dom-serializer",

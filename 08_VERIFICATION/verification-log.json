@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-UW0V",
-    "timestamp": "2026-12-04T00:55:14.335Z",
-    "repository": "nats-io/nats.go",
-    "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-UX5P",
     "timestamp": "2026-12-04T00:55:15.805Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7475,21 @@
     "repository": "Louis-CFM/coucou",
     "learningId": "learn-github-louis-cfm-coucou",
     "contentHash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-65GI",
+    "timestamp": "2026-12-05T17:11:26.754Z",
+    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "80d515fbb4232d295832bf7edcee4d8c280696d9080dd490d4335f4c3e6b3620",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
