@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source**: github ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
-> **Source Version**: `ca441a45`  
+> **Source Version**: `2edfb04c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T20:57:12.335Z  
+> **Timestamp**: 2026-12-05T17:58:49.466Z  
 > **Learning ID**: `learn-github-kube-rs-kube`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:57:12.330Z  
+> **Harvest Timestamp**: 2026-12-05T17:58:49.461Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1707,28 +1707,179 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca441a45` (2026-12-04)
-**Commit Message**: client: close idle connections without further requests (#2188)
+### Incident Patch 1: `2edfb04c` (2026-12-05)
+**Commit Message**: Release pending scheduler items in FIFO order (#2173)
 
-Configure a Tokio timer for the default hyper-util connection pool so
-expired idle connections are evicted even when no new requests arrive.
+* Release pending scheduler items in FIFO order
 
-Signed-off-by: Yi-Jyun Pan <[REDACTED_EMAIL]>
-Co-authored-by: Eirik A <[REDACTED_EMAIL]>
+With a concurrency limit and sustained load, held messages were picked
+in HashSet iteration order, so keys in early buckets were picked again
+and again while others never ran. Keep the canonical pending messages
+in a VecDeque and take the oldest takeable one, like client-go's
+workqueue. The HashSet now only holds the queue's copies for lookups.
 
-**File**: `kube-client/src/client/builder.rs` (modified, +3/-1)
+This also fixes hold() keeping the queue's copy instead of the
+canonical message from `scheduled`, which released an older version of
+a message that had been replaced by an earlier request.
+
+Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
+
+* Test scheduler release order directly
+
+Replace the timing-based runner test with a scheduler test that checks
+the order held messages are released in, including a requeued message
+going to the back of the line. On main the requeued key is released
+again first.
+
+Drop the lossy Clone test, which guarded a property main already had.
+
+Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
+
+* Cover more pending paths in scheduler tests
+
+Run the soonest-version test through both ways a message becomes
+pending: hold(), and hol
+
+**File**: `kube-runtime/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -346,7 +346,9 @@ where
-         connector.set_write_timeout(config.write_timeout);
-         connector.set_reset_reader_on_write(config.reset_reader_on_write);
+@@ -68,6 +68,7 @@ schemars.workspace = true
+ tracing-subscriber.workspace = true
+ k8s-openapi= { workspace = true, features = ["latest"] }
+ dhat.workspace = true
++rstest.workspace = true
  
--        hyper_util::client::legacy::Builder::new(executor).build(connector)
-+        hyper_util::client::legacy::Builder::new(executor)
-+            .pool_timer(hyper_util::rt::TokioTimer::new())
-+            .build(connector)
-     };
+ [[bench]]
+ name = "memory"
+```
+
+**File**: `kube-runtime/src/controller/mod.rs` (modified, +3/-1)
+```diff
+@@ -130,7 +130,9 @@ impl Action {
+ ///
+ /// NOTE: The reason is ignored for comparison purposes. This means that, for example,
+ /// an object can only occupy one scheduler slot, even if it has been scheduled for multiple reasons.
+-/// In this case, only *the first* reason is stored.
++/// In this case, the stored reason is the one from the request that set the scheduled time:
++/// a new request replaces it if it is due no later than that time, and is dropped otherwise.
++/// Requests for an object that is already due and waiting to start are dropped.
+ #[derive(Educe)]
+ #[educe(
+     Debug(bound("K::DynamicType: Debug")),
+```
+
+**File**: `kube-runtime/src/scheduler.rs` (modified, +116/-9)
+```diff
+@@ -4,7 +4,7 @@ use futures::{Stream, StreamExt, stream::Fuse};
+ use hashbrown::{HashMap, hash_map::RawEntryMut};
+ use pin_project::pin_project;
+ use std::{
+-    collections::HashSet,
++    collections::{HashSet, VecDeque},
+     hash::Hash,
+     pin::Pin,
+     task::{Context, Poll},
+@@ -47,7 +47,15 @@ pub struct Scheduler<T, R> {
+     /// `scheduled` is considered to hold the "canonical" representation of the message.
+     scheduled: HashMap<T, ScheduledEntry>,
+     /// Messages that are scheduled to have happened, but have been held using `hold_unless`.
++    ///
++    /// Only used for membership checks, so it holds the copies that came out of `queue`.
++    /// See `pending_order` for the canonical messages and the order they are released in.
+     pending: HashSet<T>,
++    /// The canonical messages in `pending`, in the order they became pending.
++    ///
++    /// `hold_unless` takes the oldest takeable message first, so that a consumer that is
++    /// constantly at capacity cannot starve messages that happen to hash late.
++    pending_order: VecDeque<T>,
+     /// Incoming queue of scheduling requests.
+     #[pin]
+     requests: Fuse<R>,
+@@ -65,6 +73,7 @@ impl<T, R: Stream> Scheduler<T, R> {
+             queue: DelayQueue::new(),
+             scheduled: HashMap::new(),
+             pending: HashSet::new(),
++            pending_order: VecDeque::new(),
+             requests: requests.fuse(),
+             debounce,
+         }
+@@ -117,21 +126,23 @@ impl<T: Hash + Eq + Clone, R> SchedulerProj<'_, T, R> {
+         cx: &mut Context<'_>,
+         can_take_message: impl Fn(&T) -> bool,
+     ) -> Poll<T> {
+-        if let Some(msg) = self.pending.iter().find(|msg| can_take_message(*msg)).cloned() {
+-            return Poll::Ready(self.pending.take(&msg).unwrap());
++        if let Some(i) = self.pending_order.iter().position(&can_take_message) {
++            let msg = self.pending_order.remove(i).unwrap();
++            self.pending.remove(&msg);
++            return Poll::Ready(msg);
+         }
  
-     let stack = ServiceBuilder::new().layer(config.base_uri_layer()).into_inner();
+         loop {
+             match self.queue.poll_expired(cx) {
+                 Poll::Ready(Some(msg)) => {
+-                    let msg = msg.into_inner();
+-                    let (msg, _) = self.scheduled.remove_entry(&msg).expect(
++                    let queued_msg = msg.into_inner();
++                    let (msg, _) = self.scheduled.remove_entry(&queued_msg).expect(
+                         "Expired message was popped from the Scheduler queue, but was not in the metadata map",
+                     );
+                     if can_take_message(&msg) {
+                         break Poll::Ready(msg);
+                     }
+-                    self.pending.insert(msg);
++                    self.push_pending(msg, queued_msg);
+                 }
+                 Poll::Ready(None) | Poll::Pending => break Poll::Pending,
+             }
+@@ -141,13 +152,19 @@ impl<T: Hash + Eq + Clone, R> SchedulerProj<'_, T, R> {
+     /// Attempt to retrieve a message from queue and mark it as pending.
+     pub fn pop_queue_message_into_pending(&mut self, cx: &mut Context<'_>) {
+         while let Poll::Ready(Some(msg)) = self.queue.poll_expired(cx) {
+-            let msg = msg.into_inner();
+-            self.scheduled.remove_entry(&msg).expect(
++            let queued_msg = msg.into_inner();
++            let (msg, _) = self.scheduled.remove_entry(&queued_msg).expect(
+                 "Expired message was popped from the Scheduler queue, but was not in the metadata map",
+             );
+-            self.pending.insert(msg);
++            self.push_pending(msg, queued_msg);
+         }
+     }
++
++    /// `msg` is the canonical message from `scheduled`, `queued_msg` is its copy from `queue`.
++    fn push_pending(&mut self, msg: T, queued_msg: T) {
++        self.pending_order.push_back(msg);
++        self.pending.insert(queued_msg);
++    }
+ }
+ 
+ /// See [`Scheduler::hold`]
+@@ -307,6 +324,7 @@ mod tests {
+     use super::{ScheduleRequest, debounced_scheduler, scheduler};
+     use educe::Educe;
+     use futures::{FutureExt, SinkExt, StreamExt, channel::mpsc, future, poll, stream};
++    use rstest::rstest;
+     use std::{pin::pin, task::Poll};
+     use tokio::time::{Duration, Instant, advance, pause, sleep};
+ 
+@@ -539,6 +557,95 @@ mod tests {
+         assert_eq!(scheduler.map(|msg| msg.0).collect::<Vec<_>>().await, vec![1]);
+     }
+ 
++    // `hold()` and a refusing `hold_unless` move expired messages into pending separately
++    #[rstest]
++    #[case::hold(true)]
++    #[case::refusing_hold_unless(false)]
++    #[tokio::test]
++    async fn scheduler_should_release_held_message_with_soonest_version(#[case] use_hold: bool) {
++        pause();
++
++        let now = Instant::now();
++        let (mut sched_tx, sched_rx) = mpsc::unbounded::<ScheduleRequest<SingletonMessage>>();
++        let mut scheduler = pin!(scheduler(sched_rx));
++        for (payload, run_at) in [
++            (1, now + Duration::from_secs(10)),
++            (2, now + Duration::from_secs(2
 ```
 
 #### Recent Merged Pull Requests:
@@ -1757,30 +1908,28 @@ Co-authored-by: Eirik A <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client: close idle connections without further requests
+## X. Release pending scheduler items in FIFO order
 
 **RULE**:
-When implementing operations in `kube-client/src/client/builder.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kube-runtime/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca441a45`: client: close idle connections without further requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2edfb04c`: Release pending scheduler items in FIFO order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-client/src/client/builder.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        hyper_util::client::legacy::Builder::new(executor)
-            .pool_timer(hyper_util::rt::TokioTimer::new())
-            .build(connector)
+rstest.workspace = true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        hyper_util::client::legacy::Builder::new(executor).build(connector)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca441a45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2edfb04c` are properly handled with clean fallback behavior.

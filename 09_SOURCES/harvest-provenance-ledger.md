@@ -16485,3 +16485,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T17:47:13.943Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `d47f9783` | Multi-dimensional audit evidence | 2026-12-05T17:47:16.776Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `8676e492` | Multi-dimensional audit evidence | 2026-12-05T17:47:30.980Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T17:58:41.713Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `2edfb04c` | Multi-dimensional audit evidence | 2026-12-05T17:58:50.783Z |

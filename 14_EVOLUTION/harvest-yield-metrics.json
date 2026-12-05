@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:47:30.988Z",
-  "total_cycles_completed": 15570,
-  "total_learnings_persisted": 15570,
-  "total_rules_promoted": 13504,
+  "last_updated": "2026-12-05T17:58:50.789Z",
+  "total_cycles_completed": 15572,
+  "total_learnings_persisted": 15572,
+  "total_rules_promoted": 13505,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:29:57.817Z",
-      "repository": "thinkingmachines/TML-d24-varloop-research",
-      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:30:00.424Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T01:30:12.613Z",
       "repository": "karmada-io/karmada",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T17:47:30.988Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:58:41.718Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:58:50.789Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

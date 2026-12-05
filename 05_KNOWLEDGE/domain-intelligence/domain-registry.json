@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T17:47:39.292Z",
+  "last_updated": "2026-12-05T17:58:57.224Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -10176,8 +10176,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "578341ec1da7b07b966fb3d74532b87ed2ee966caab67de6bb33dcd7a5b65c51",
-      "created_at": "2026-12-05T17:11:41.119Z"
+      "content_hash": "b642eeafcc7b6d5d769d573ef0af80eee68ba9dd980aaf25333051b95c434942",
+      "created_at": "2026-12-05T17:58:57.224Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -33241,8 +33241,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "3f71e4d04a36be38ea245acb553aacdda879c6b1a263384ecc81b0767abe4d98",
-      "created_at": "2026-12-01T20:44:12.767Z"
+      "content_hash": "67cda6926224c24b79498f9cd70136ed610969e08724c5d151fc196310b5ee50",
+      "created_at": "2026-12-05T17:58:41.990Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -33292,8 +33292,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "7335cafef5be70aebecc1a6a6c1d88e2ee189467912a19ff41e59093d082417e",
-      "created_at": "2026-12-01T20:44:32.525Z"
+      "content_hash": "9e09a36970cb597ff24ad8ea50c6a45adcc704ba87f0e26ccadf1ce31981884d",
+      "created_at": "2026-12-05T17:58:54.841Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",
@@ -43504,8 +43504,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "e14b0d3381390703529c280f8f052b21318133bf8d0639f55a587cf732e3795b",
-      "created_at": "2026-12-04T20:57:14.374Z"
+      "content_hash": "ec8dc71f5c30f2598e5b4a81337e84d8d86978adc88bbc6c6ae114d653b244b4",
+      "created_at": "2026-12-05T17:58:51.353Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -43555,8 +43555,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "fb37d8fa75b39bfff33d0ecacf267e22decad198eb4def8f64d1e96587e5a8fe",
-      "created_at": "2026-12-01T12:04:03.708Z"
+      "content_hash": "c38c2c254da977d5229971aa8b7b7b10f5aebe85a67606e008eaf2bfc11facf1",
+      "created_at": "2026-12-05T17:58:56.054Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",

@@ -16452,3 +16452,5 @@
 | `CYCLE-20261205-G68H` | `2026-12-05T17:47:13.937Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`1d10229f...`) |
 | `CYCLE-20261205-G8F6` | `2026-12-05T17:47:16.770Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`d0edf231...`) |
 | `CYCLE-20261205-GJDR` | `2026-12-05T17:47:30.975Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12466` | Yes (`96b4c6d6...`) |
+| `CYCLE-20261205-UWX8` | `2026-12-05T17:58:41.708Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`2af37b55...`) |
+| `CYCLE-20261205-V3X7` | `2026-12-05T17:58:50.779Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12467` | Yes (`3c7b0112...`) |

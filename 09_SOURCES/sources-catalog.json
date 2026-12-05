@@ -845,8 +845,8 @@
     "sourceUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceVersion": "hf-openai-whisper-large-v3",
     "license": "Open-Source",
-    "contentHash": "3b28278928f85c48880b02a8df0bae468c3b2fada03672291024ef35cf1f322c",
-    "lastHarvestedAt": "2026-12-01T20:44:12.357Z",
+    "contentHash": "2af37b551ac8a47cb42f1db41ad7e5fd1e6121e8033f45aff9715361dd3d5c74",
+    "lastHarvestedAt": "2026-12-05T17:58:41.713Z",
     "learningId": "learn-huggingface-openai-whisper-large-v3"
   },
   "hf-black-forest-labs-flux.1-schnell": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "ca441a45",
+    "sourceVersion": "2edfb04c",
     "license": "Apache-2.0",
-    "contentHash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
-    "lastHarvestedAt": "2026-12-04T20:57:13.804Z",
+    "contentHash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
+    "lastHarvestedAt": "2026-12-05T17:58:50.783Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T17:47:30.993Z",
+  "last_updated": "2026-12-05T17:58:50.792Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1085,14 +1085,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-whisper-large-v3",
-      "content_hash": "3b28278928f85c48880b02a8df0bae468c3b2fada03672291024ef35cf1f322c",
-      "verified_at": "2026-12-01T20:44:12.368Z",
+      "content_hash": "2af37b551ac8a47cb42f1db41ad7e5fd1e6121e8033f45aff9715361dd3d5c74",
+      "verified_at": "2026-12-05T17:58:41.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:44:12.368Z"
+      "last_updated": "2026-12-05T17:58:41.721Z"
     },
     "black-forest-labs/FLUX.1-schnell": {
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
-      "verified_at": "2026-12-04T20:57:13.816Z",
+      "content_hash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
+      "verified_at": "2026-12-05T17:58:50.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:57:13.816Z"
+      "last_updated": "2026-12-05T17:58:50.792Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
