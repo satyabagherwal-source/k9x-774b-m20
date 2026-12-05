@@ -925,8 +925,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceVersion": "hf-zai-org-glm-5.2",
     "license": "Open-Source",
-    "contentHash": "93cc6317e87dc6d640ad4363ef249125f3e3d77fc856b4882103163c727c67f8",
-    "lastHarvestedAt": "2026-12-01T22:01:35.951Z",
+    "contentHash": "e139472fe9c1bfa31911fbffb44e443a5df94214d069da91cff3d05ac85f5402",
+    "lastHarvestedAt": "2026-12-05T19:30:35.347Z",
     "learningId": "learn-huggingface-zai-org-glm-5-2"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {

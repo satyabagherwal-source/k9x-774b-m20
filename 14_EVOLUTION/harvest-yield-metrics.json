@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T19:15:52.578Z",
-  "total_cycles_completed": 15586,
-  "total_learnings_persisted": 15586,
+  "last_updated": "2026-12-05T19:30:35.353Z",
+  "total_cycles_completed": 15587,
+  "total_learnings_persisted": 15587,
   "total_rules_promoted": 13511,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:35:26.272Z",
-      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:35:32.716Z",
       "repository": "igorescodro/alkaa",
@@ -1403,6 +1396,13 @@
       "repository": "zeromicro/go-zero",
       "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:30:35.353Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

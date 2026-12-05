@@ -16469,3 +16469,4 @@
 | `CYCLE-20261205-LXRG` | `2026-12-05T19:15:41.740Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`56138ebd...`) |
 | `CYCLE-20261205-M648` | `2026-12-05T19:15:52.568Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12473` | Yes (`6187ea2a...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T19:16:27.746Z` | `hf-sliderforthewin-looped-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-62FDB942` [Domain D] | Yes (`ee0af3af...`) |
+| `CYCLE-20261205-539P` | `2026-12-05T19:30:35.342Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`e139472f...`) |
