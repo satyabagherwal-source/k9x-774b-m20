@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T01:17:56.430Z",
-  "total_records": 3374,
+  "last_updated": "2026-12-05T01:31:00.070Z",
+  "total_records": 3375,
   "domains": {
     "A": {
       "total": 34,
@@ -96,7 +96,7 @@
       ]
     },
     "D": {
-      "total": 1219,
+      "total": 1220,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1316,7 +1316,8 @@
         "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-1-core-invariants",
         "DOM-D-3283F486",
         "domain_intelligence-research-knowledge-intelligence-ai-coustics-quail-voice-focus-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-hf-ai-coustics-quail-voice-focus-learnings-core-"
+        "domain_intelligence-research-knowledge-intelligence-hf-ai-coustics-quail-voice-focus-learnings-core-",
+        "DOM-D-1274D420"
       ]
     },
     "E": {
@@ -19331,8 +19332,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "7d7db5d8d178bb5ed853221281e8a8de9eab7b29c9eab085fdf62376666e544e",
-      "created_at": "2026-12-03T17:33:56.499Z"
+      "content_hash": "b77fbf8df40520978170f3bdf2dcb9811c74e41dc465fd4fd49268c2e79ea682",
+      "created_at": "2026-12-05T01:30:00.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19340,8 +19341,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "5a9c6dd033e6225c06df35816932c462be3a07244cfdc21151e9cbccb0e7c62f",
-      "created_at": "2026-12-03T17:34:13.145Z"
+      "content_hash": "fd73473f4890e27bec3aa5f55646e647a736f32d02c1fe49c6b30c5e6306a1d4",
+      "created_at": "2026-12-05T01:30:56.655Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -32713,8 +32714,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "5f2d195466d42ecafc880059284a8fffdf43b2d8a0d9102ed007f9075d50619a",
-      "created_at": "2026-12-03T05:54:40.209Z"
+      "content_hash": "422f5d0d3e630a726a9c03b675d4983fd0673f2319a00cf4c5e0ad8e40b96299",
+      "created_at": "2026-12-05T01:30:13.343Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -32722,8 +32723,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "f4876345ade732277b09e6b35e6d8de44deaf4444c567e4388199c6f2da08bb8",
-      "created_at": "2026-12-03T05:54:46.700Z"
+      "content_hash": "d3b28ed043bcf09b41a1622950a915e0a83aaae03a7dd560c908f0c55ee08e77",
+      "created_at": "2026-12-05T01:31:00.070Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",
@@ -45548,8 +45549,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-research-knowledge-intelligence-thi.md",
       "repository": "thinkingmachines/TML-d24-varloop-research",
-      "content_hash": "517140f4580d045d9a2efabae535b0b72ef451356c146bfcde3916390ffb5e32",
-      "created_at": "2026-11-29T01:34:22.521Z"
+      "content_hash": "56db939c976de229f04a34d2b924fb44d31c10c1e0f97225f0cfa301748acb24",
+      "created_at": "2026-12-05T01:29:58.195Z"
     },
     "DOM-D-18CF46EE": {
       "record_id": "DOM-D-18CF46EE",
@@ -45599,8 +45600,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-learnings-research-knowledge-intell.md",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
-      "content_hash": "826026681d50695375d4c8f62c27d1d7cbe7a4a778117000b2b3446aeebad7eb",
-      "created_at": "2026-11-29T01:34:34.131Z"
+      "content_hash": "c7ab16aa0d14f5ffe066b3bfa670b48a7b65b63dc3882b556888976e2e84d954",
+      "created_at": "2026-12-05T01:30:57.472Z"
     },
     "DOM-H-64682323": {
       "record_id": "DOM-H-64682323",
@@ -58333,6 +58334,48 @@
       "repository": "automattic-harper-learnings",
       "content_hash": "963f79b132a056c5287f205e5f6e17cdc6d1c9d0e92633f2e71ce8b22263d649",
       "created_at": "2026-12-05T01:17:54.241Z"
+    },
+    "DOM-D-1274D420": {
+      "record_id": "DOM-D-1274D420",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): max-sixty/worktrunk",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  \n> **Source Version**: `728c677b`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "ab0e4f988540479ff41c8adde6a7cf34d2a98b2dec48e95a16ffd93aab33bff3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  \n> **Source**: github ([https://github.com/max-si",
+      "provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T01:30:17.050Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of max-sixty-worktrunk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T01:30:55.326Z"
     }
   }
 }

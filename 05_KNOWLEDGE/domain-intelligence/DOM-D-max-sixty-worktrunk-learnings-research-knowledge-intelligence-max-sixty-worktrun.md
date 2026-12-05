@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:34:12.759Z",
+  "timestamp": "2026-12-05T01:30:56.460Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:34:12.759Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T01:30:56.460Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty-worktrunk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `d3e00a74`  
+> **Source Version**: `728c677b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:33:54.504Z  
+> **Timestamp**: 2026-12-05T01:29:59.514Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:33:54.497Z  
+> **Harvest Timestamp**: 2026-12-05T01:29:59.507Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12915 stars
+- **Stars / Engagement**: 12938 stars
 
 ---
 
@@ -874,6 +874,7 @@ fn is_command_log_file(name: &str) -> bool {
 
 /// A hook-output log file discovered by walking the per-branch subtree.
 struct HookOutputEntry {
+    path: PathBuf,
     /// Path relative to `wt_logs_dir()`, used for display and JSON output.
     /// Always forward-slashed for cross-platform stability.
     relative_display: String,
@@ -921,6 +922,7 @@ fn walk_branch_dir(
             let relative = path.strip_prefix(log_dir).unwrap_or(&path);
             out.push(HookOutputEntry {
                 relative_display: relative.to_slash_lossy().into_owned(),
+                path,
                 metadata,
             });
         }
@@ -966,8 +968,7 @@ fn list_trash_entries(repo: &Repository) -> anyhow::Result<Vec<TrashEntry>> {
     }
 
     let mut out: Vec<TrashEntry> = std::fs::read_dir(&trash_dir)?
-        .filter_map(|entry| entry.ok())
-        .filter_
+        .filter
 ```
 
 ### Core Architecture Module: `src/commands/hook_announcement.rs`
@@ -1208,6 +1209,7 @@ mod tests {
             name: name.map(String::from),
             template: template.to_string(),
             context: worktrunk::config::TemplateContext::default(),
+            hook_head: None,
             template_name: label.clone(),
             label,
         }
@@ -1233,7 +1235,7 @@ mod tests {
     fn test_format_pipeline_summary_unnamed() {
         let steps = vec![
             make_sourced_step(PreparedStep::Single(make_cmd(None, "npm install"))),
-            make_sourced_step(PreparedStep::Single(make_cmd(None, "npm run b
+            make_sourced_step(PreparedStep::Sin
 ```
 
 ### Core Architecture Module: `src/commands/hook_commands.rs`
@@ -1886,7 +1888,7 @@ use super::command_executor::{
     execute_pipeline_foreground, hook_error_wrapper, prepare_steps,
 };
 use super::hook_announcement::{SourcedStep, format_pipeline_summary};
-use crate::commands::process::{HookLog, spawn_detached_exec};
+use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
 use crate::output::DirectivePassthrough;
 
 use super::hook_filter::{ParsedFilter, selected_hook_configs};
@@ -2012,7 +2014,7 @@ fn no_matching_commands_error(
     for (source, config) in sources {
         let Some(config) = config else { continue };
         // Include this source if any filter matches it
-        if !parsed_filters.iter().any(|f| f.matches_so
+        if !parsed_filters.iter().any(|f| f
 ```
 
 
@@ -2044,359 +2046,549 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `075a57ae` (2026-12-03)
-**Commit Message**: chore: remove unused ProjectListConfig::is_configured and fix stale references (#4977)
+### Incident Patch 1: `f4912754` (2026-12-04)
+**Commit Message**: chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (#4986)
 
-Small cleanups from tonight's nightly survey. None of them changes
-behavior.
+Small cleanups from tonight's nightly survey and review of recent
+commits. No behavior change on Unix.
 
-- **Dead code:** `ProjectListConfig::is_configured`
-(`src/config/project.rs`) was called only by two assertions in its own
-unit tests. Both are removed; the tests still check `list.url` directly.
-- **`src/commands/merge.rs`:** a comment named `prepare_merge_removal`
-as the authoritative removal guard. No function by that name exists in
-the tree or its history. The guards are in `finish_after_merge`
-(`src/commands/worktree/finish.rs`), and the comment now says so.
-- **`src/commands/picker/progressive_handler.rs`:** the
-`stashed_warnings` field doc said lines are kept in arrival order.
-`stash_warning` also drops repeats, so the doc now says distinct lines.
-- **`.config/clawpatch/features/feat_custom_hook_logs.json`:** its
-context file `src/commands/hook_commands.rs` and test file
-`tests/integration_tests/hook_show.rs` never touch log paths. They're
-replaced with `src/commands/run_pipeline.rs`, where `command_log_name`
-and `HookLog::hook` produce the names written to log paths, and
-`tests/integration_tests/config_state.rs
+- **`.gitattributes`**: the `tests/fixtures/*/_git/objects/**` and
+`_git/index` binary rules (and their comment) match no tracked file.
+#3620 stopped committing the standard fixture, which is now built at
+runtime under `wt-test-fixtures`; the only tracked fixture is
+`tests/fixtures/mixed-output.sh`.
+- **`src/commands/step/shared.rs`**: `list_ignored_entries` carried its
+own `path_from_git_bytes`, a copy of
+`worktrunk::git::git_path_from_bytes`. It now uses the shared helper.
+The copies differed on Windows only: the local one replaced non-UTF-8
+bytes lossily, the shared one errors. Git for Windows emits UTF-8 paths,
+so this only affects a path that couldn't be copied correctly anyway.
+- **`src/commands/command_executor.rs`**: #4921 moved a manual `wt
+hook`'s `--KEY=VALUE` bindings and forwarded `args` from `extra_vars` to
+the new `template_overrides`. The `{{ args }}` comment still said
+`extra_vars`; it now names `template_overrides`, and that field gets a
+doc saying why it is kep
 
-**File**: `.config/clawpatch/features/feat_custom_hook_logs.json` (modified, +4/-4)
+**File**: `.gitattributes` (modified, +0/-8)
 ```diff
-@@ -30,8 +30,8 @@
-   ],
-   "contextFiles": [
-     {
--      "path": "src/commands/hook_commands.rs",
--      "reason": "hook command resolution that produces the names written to log paths"
-+      "path": "src/commands/run_pipeline.rs",
-+      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
-     }
-   ],
-   "tests": [
-@@ -40,8 +40,8 @@
-       "command": "cargo test --test integration user_hooks"
-     },
-     {
--      "path": "tests/integration_tests/hook_show.rs",
--      "command": "cargo test --test integration hook_show"
-+      "path": "tests/integration_tests/config_state.rs",
-+      "command": "cargo test --test integration config_state"
-     }
-   ],
-   "tags": [
+@@ -35,11 +35,3 @@ templates/* text eol=lf
+ # checkout to CRLF regardless of the platform cloning it.
+ plugins/worktrunk/hooks/*.cmd text eol=crlf
+ plugins/worktrunk-markers/hooks/*.cmd text eol=crlf
+-# A fixture's object store and index are git's own binary formats, but git only
+-# calls a file binary when it finds a NUL in the first 8000 bytes, and a small
+-# enough zlib object may have none. Those diff as text, so `git diff` writes raw
+-# deflate into its output and any tool that decodes that output as a string
+-# fails on it — which is how `cargo affected` came to abort before running a
+-# test. The rest of `_git/` (HEAD, config, refs) is text worth reading.
+-tests/fixtures/*/_git/objects/** binary
+-tests/fixtures/*/_git/index binary
 ```
 
-**File**: `src/commands/merge.rs` (modified, +2/-2)
+**File**: `src/commands/command_executor.rs` (modified, +6/-2)
 ```diff
-@@ -305,8 +305,8 @@ fn merge_in(
-     };
- 
-     // Quick check for command approval: will removal be attempted?
--    // The authoritative guard is prepare_merge_removal (shared with wt remove),
--    // but we need a lightweight answer here to decide whether to include
-+    // The authoritative guards are in `finish_after_merge`, which shares
-+    // `wt remove`'s checks, but we need a lightweight answer here to decide whether to include
-     // pre-remove/post-remove hooks in the batch approval prompt.
-     let on_target = current_branch == target_branch;
-     let remove_requested = remove && !on_target;
-```
-
-**File**: `src/commands/picker/progressive_handler.rs` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@ pub(super) struct PickerHandler {
-     pub(super) summary_hint: Option<String>,
-     /// Pre-formatted warning lines stashed by `collect::collect` while skim
-     /// owns the terminal. The picker drains and emits these to stderr after
--    /// `Skim::run_with` returns. Lines are kept in arrival order.
-+    /// `Skim::run_with` returns. Distinct lines are kept in arrival order.
-     pub(super) stashed_warnings: Arc<Mutex<Vec<String>>>,
-     /// Items captured at `on_skeleton` and consumed at `on_collect_complete`
-     /// to fan out the bulk preview pre-compute for items 1..N. Set once
-```
-
-**File**: `src/config/project.rs` (modified, +0/-9)
-```diff
-@@ -123,13 +123,6 @@ pub struct ProjectForgeConfig {
-     pub hostname: Option<String>,
+@@ -197,6 +197,10 @@ pub struct CommandContext<'a> {
+     pub worktree_path: &'a Path,
+     pub yes: bool,
+     pub stdin: ForegroundStdin,
++    /// Template bindings applied after the base context is built: a manual
++    /// `wt hook <type>`'s `--KEY=VALUE` bindings and forwarded `args`. Kept
++    /// apart from `extra_vars` so a `--commit=…` binding can't change the
++    /// starting commit a hook log records.
+     template_overrides: &'a [(&'a str, &'a str)],
  }
  
--impl ProjectListConfig {
--    /// Returns true if any list configuration is set.
--    pub fn is_configured(&self) -> bool {
--        self.url.is_some()
--    }
+@@ -881,8 +885,8 @@ pub fn prepare_steps(
+     base_context.insert("hook_type", hook_type.to_string());
+     // `{{ args }}` is always available in hook scope. Default to an empty
+     // JSON sequence (rendered via ShellArgs rehydration) so templates can
+-    // use `{{ args }}` unconditionally. Manual `wt hook <type>` overrides
+-    // via extra_vars earlier in the chain; internal invocations (merge,
++    // use `{{ args }}` unconditionally. Manual `wt hook <type>` sets it
++    // through `template_overrides` above; internal invocations (merge,
+     // switch, etc.) leave the default in place.
+     if base_context
+         .get(worktrunk::config::ALIAS_ARGS_KEY)
+```
+
+**File**: `src/commands/picker/prs.rs` (modified, +2/-2)
+```diff
+@@ -1125,8 +1125,8 @@ fn parse_gitlab_notes(stdout: &[u8]) -> Option<Vec<CommentEntry>> {
+ }
+ 
+ /// Render the `comments` pane: each comment as a header line (author + relative
+-/// time) followed by its body as markdown in the house gutter — the same
+-/// [`pr_pane::markdown_in_gutter`] the PR/MR body uses. An empty thread renders
++/// time) followed by its body as markdown in the house gutter
++/// ([`pr_pane::markdown_in_gutter`]). An empty thread renders
+ /// an info line so `spawn_compute` caches a terminal value rather than leaving
+ /// the slot empty (an empty string is skipped, which would keep the loading placeholder).
+ fn render_comment_blocks(comments: &[CommentEntry], width: usize) -> String {
+```
+
+**File**: `src/commands/step/shared.rs` (modified, +4/-16)
+```diff
+@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
+ use anyhow::Context;
+ use ignore::gitignore::GitignoreBuilder;
+ use worktrunk::config::CopyIgnoredConfig;
+-use worktrunk::git::Repository;
++use worktrunk::git::{Repository, git_path_from_bytes};
+ use worktrunk::path::format_path_for_display;
+ use worktrunk::shell_exec::Cmd;
+ use worktrunk::styling::{format_bash_with_gutter, format_heading, format_with_gutter};
+@@ -360,26 +360,14 @@ fn list_ignored_entries(
+                 Some(relative) => (relative, true),
+                 None => (entry, false),
+             };
+-            (worktree_path.join(path_from_git_bytes(relative)), is_dir)
++            Ok((worktree_path.join(git_path_from_bytes(relative)?), is_dir))
+         })
+-        .collect();
++        .collect::<std::io::Result<_>>()
++        .context("git ls-files returned a path that isn't valid on this platform")?;
+ 
+     Ok(entries)
+ }
+ 
+-#[cfg(unix)]
+-fn path_from_git_bytes(bytes: &[u8]) -> PathBuf {
+-    use std::ffi::OsString;
+-    use std::os::unix::ffi::OsStringExt;
+-
+-    OsString::from_vec(bytes.to_vec()).into()
 -}
 -
- impl ProjectConfig {
-     /// The configured forge platform, checking `[forge]` first then `[ci]`.
-     pub fn forge_platform(&self) -> Option<&str> {
-@@ -377,7 +370,6 @@ url = "http://localhost:{{ branch | hash_port }}"
-             config.list.url.as_deref(),
-             Some("http://localhost:{{ branch | hash_port }}")
-         );
--        assert!(config.list.is_configured());
-     }
- 
-     #[test]
-@@ -387,7 +379,6 @@ url = "http://localhost:{{ branch | hash_port }}"
- "#;
-         let config: ProjectConfig = toml::from_str(contents).unwrap();
-         assert!(config.list.url.is_none());
--        assert!(!config.list.is_configured());
-     }
- 
-     #[test]
+-#[cfg(not(unix))]
+-fn path_from_git_bytes(bytes: &[u8]) -> PathBuf {
+-    String::from_utf8_lossy(bytes).into_owned().into()
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use worktrunk::git::CommandError;
 ```
 
 ---
 
-### Incident Patch 2: `d3e00a74` (2026-12-03)
-**Commit Message**: fix(config): don't point at wt config update for object-store project config (#4976)
+### Incident Patch 2: `9c928007` (2026-12-04)
+**Commit Message**: fix(claude): run marker-only plugin hooks async and retry a held config.lock (#4932)
 
-In a bare repo whose default branch is checked out in no worktree,
-project config is read from the object store (`main:.config/wt.toml`,
-#3461). From the bare root, a deprecated key in that config printed the
-deprecation warning and `To see details, run wt config show; to apply
-updates, run wt config update`. Following the hint does nothing: `wt
-config update` from the same place finds no on-disk file and reports `No
-deprecated settings found`.
+Registers the plugin's marker-only Claude Code hooks
+(`UserPromptSubmit`, `Notification`, `PreToolUse` for `AskUserQuestion`,
+`Stop`) as `"async": true`, so Claude Code stops waiting about 140 ms
+for the marker write at each of those events. A marker write that finds
+`config.lock` held now retries instead of dropping the marker. Closes
+#4618.
 
-`ProjectConfig::load` gated the warning only on "current worktree is not
-linked". The bare root passes that gate. The object-store branch of
-`load` now marks the config as not actionable, the same treatment a
-linked worktree's config already gets. That restores the invariant in
-`AGENTS.md`: deprecation warnings fire exactly when `wt config update`
-would change the file. The config still loads and is migrated in memory,
-so hooks are unaffected. `wt config show` reads the same object-store
-copy and also hinted `wt config update`; it now lists the deprecations
-and the proposed diff with a hint to commit them to `.config/wt.toml` on
-the default branch. The nei
+**One departure from the request:** `PermissionRequest` stays
+synchronous. The same hook prints the `allow` decision that lets a
+session enter a worktrunk-managed worktree without the `EnterWorktree`
+dialog
+([`handle_claude_hook`](https://github.com/max-sixty/worktrunk/blob/983b0923f46619cf0ef30b1c80d528487b67a315/src/commands/config/plugins.rs#L256-L263)).
+Claude Code drops an async hook's decisions, so making it async would
+bring that dialog back for background sessions. The marker it writes is
+for a permission prompt the user is already waiting on, so the wait
+costs little there. If you'd rather trade the auto-approval for
+consistency, it's a one-line change.
 
-**File**: `src/commands/config/show.rs` (modified, +24/-6)
+**Lock retry.** Git 2.56.0 added `core.configLockTimeout`, so `git
+config` itself now waits up t
+
+**File**: `plugins/worktrunk/AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -877,7 +877,7 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
+@@ -22,7 +22,7 @@ Repo-root skills/ is the authored set. plugins/worktrunk/skills/ is a generated,
  
-     // Match ProjectConfig::load's on-disk then object-store source order.
-     let on_disk = repo.project_config_path()?;
--    let (config_path, contents) = match &on_disk {
-+    let (config_path, contents, from_object_store) = match &on_disk {
-         Some(path) if path.exists() => {
-             let source = format!("@ {}", format_path_for_display(path));
-             write_heading_and_identifier(out, repo, &source)?;
-@@ -888,13 +888,13 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
-                     return Ok(true);
-                 }
-             };
--            (path.clone(), contents)
-+            (path.clone(), contents, false)
-         }
-         _ => match repo.default_branch_project_config_content() {
-             Some((object_store_contents, spec)) => {
-                 let source = format!("@ {} (from object store)", spec.to_string_lossy());
-                 write_heading_and_identifier(out, repo, &source)?;
--                (spec, object_store_contents)
-+                (spec, object_store_contents, true)
-             }
-             None => {
-                 let Some(path) = on_disk else {
-@@ -932,9 +932,27 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
-     ) {
-         Ok(result) => {
-             if let Some(info) = result.info {
--                out.push_str(&worktrunk::config::format_deprecation_details(
--                    &info, &contents,
--                ));
-+                if from_object_store {
-+                    // No file on disk for `wt config update` to rewrite: the
-+                    // fix is a commit to the default branch's copy.
-+                    out.push_str(&worktrunk::config::format_deprecation_warnings(&info));
-+                    let branch = repo.default_branch().unwrap_or_default();
-+                    let _ = writeln!(
-+                        out,
-+                        "{}",
-+                        hint_message(cformat!(
-+                            "To apply these updates, commit them to <underline>.config/wt.toml</> on <underline>{branch}</>"
-+                        ))
-+                    );
-+                    let migrated = worktrunk::config::compute_migrated_content(&contents);
-+                    out.push_str(&worktrunk::config::format_migration_diff_block(
-+                        &contents, &migrated, "wt.toml",
-+                    ));
-+                } else {
-+                    out.push_str(&worktrunk::config::format_deprecation_details(
-+                        &info, &contents,
-+                    ));
-+                }
-                 true
-             } else {
-                 false
+ ## Activity markers
+ 
+-Claude hooks mark working on UserPromptSubmit, waiting on Notification, AskUserQuestion, PermissionRequest, and Stop, and clear on SessionEnd. A user interrupt has no hook, so the working marker can persist. Claude resolves markers from CLAUDE_PROJECT_DIR, which also leaves EnterWorktree sessions marked on their launch worktree.
++Claude hooks mark working on UserPromptSubmit, waiting on Notification, AskUserQuestion, PermissionRequest, and Stop, and clear on SessionEnd. The marker-only events run as async hooks so Claude Code does not wait on the write; PermissionRequest stays synchronous because its output approves EnterWorktree, which Claude Code ignores from an async hook. Async writes are unordered, and a write that finds config.lock held retries for up to a second. A user interrupt has no hook, so the working marker can persist. Claude resolves markers from CLAUDE_PROJECT_DIR, which also leaves EnterWorktree sessions marked on their launch worktree.
+ 
+ Antigravity hooks mark working on PreInvocation, waiting on PreToolUse (`ask_question`) and Stop (including user cancellation). Antigravity has no SessionEnd event, so the marker rests at 💬 after a session closes until another session runs or `wt config state marker clear`. Antigravity resolves the worktree from the stdin payload's `cwd` (falling back through `workspacePaths` until one resolves to a Git repository), never the hook process working directory (which is the plugin root).
+ 
 ```
 
-**File**: `src/config/project.rs` (modified, +9/-8)
+**File**: `plugins/worktrunk/hooks/hooks.json` (modified, +8/-4)
 ```diff
-@@ -242,7 +242,7 @@ impl ProjectConfig {
-     /// via [`crate::git::Repository::warn_if_project_config_unloadable`]) can
-     /// split the file it names from the parser's complaint.
-     pub fn load(repo: &crate::git::Repository, write_hints: bool) -> anyhow::Result<Option<Self>> {
--        let (contents, config_path) = match repo
-+        let (contents, config_path, on_disk) = match repo
-             .project_config_path()
-             .map_err(|e| ConfigError::Message(format!("Failed to get config path: {}", e)))?
-         {
-@@ -255,7 +255,7 @@ impl ProjectConfig {
-                         crate::path::format_path_for_display(&path)
-                     ))
-                 })?;
--                (contents, path)
-+                (contents, path, true)
-             }
-             // No config resolved on disk. In a bare layout with the default
-             // branch checked out in no worktree, the parked primary worktree's
-@@ -264,20 +264,21 @@ impl ProjectConfig {
-             // config and every project hook (#3461). `config_path` is then a
-             // display-only revision spec, used only for diagnostics.
-             _ => match repo.default_branch_project_config_content() {
--                Some((contents, display_path)) => (contents, display_path),
-+                Some((contents, display_path)) => (contents, display_path, false),
-                 None => return Ok(None),
-             },
+@@ -6,7 +6,8 @@
+         "hooks": [
+           {
+             "type": "command",
+-            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
++            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
++            "async": true
+           }
+         ]
+       }
+@@ -17,7 +18,8 @@
+         "hooks": [
+           {
+             "type": "command",
+-            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
++            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
++            "async": true
+           }
+         ]
+       }
+@@ -28,7 +30,8 @@
+         "hooks": [
+           {
+             "type": "command",
+-            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
++            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
++            "async": true
+           }
+         ]
+       }
+@@ -49,7 +52,8 @@
+         "hooks": [
+           {
+             "type": "command",
+-            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
++            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
++            "async": true
+           }
+         ]
+       }
+```
+
+**File**: `src/commands/config/plugins.rs` (modified, +45/-11)
+```diff
+@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
+ 
+ use anyhow::{Context, bail};
+ use color_print::cformat;
+-use worktrunk::git::{Repository, WorktrunkError};
++use worktrunk::git::{CommandError, Repository, WorktrunkError};
+ use worktrunk::path::paths_match;
+ use worktrunk::shell_exec::Cmd;
+ use worktrunk::styling::{eprintln, info_message, println, progress_message, success_message};
+@@ -354,6 +354,13 @@ fn print_allow_decision() -> anyhow::Result<()> {
+ /// Sets or clears the activity marker in the given worktree directory.
+ /// Returns `true` when `dir` resolved to a Git repository (even if detached),
+ /// and `false` otherwise. Marker failures never fail a hook.
++///
++/// Claude Code runs the marker events as async hooks, so it no longer waits for
++/// one write before starting the next event's hook, and every worktree's
++/// sessions share the repository's `config.lock`. A write that finds the lock
++/// held retries briefly instead of dropping the marker. Writes are not
++/// ordered: within a session the events arrive far apart, and an
++/// out-of-order write is corrected by the next event.
+ pub(super) fn set_marker(dir: &Path, marker: Option<&str>) -> bool {
+     let Ok(repo) = Repository::at(dir) else {
+         return false;
+@@ -363,20 +370,47 @@ pub(super) fn set_marker(dir: &Path, marker: Option<&str>) -> bool {
+             return Ok(());
          };
+         let key = format!("worktrunk.state.{branch}.marker");
+-        if let Some(marker) = marker {
+-            let value = serde_json::json!({
+-                "marker": marker,
+-                "set_at": worktrunk::utils::epoch_now(),
+-            });
+-            repo.set_config(&key, &value.to_string())?;
+-        } else {
+-            repo.unset_config(&key)?;
+-        }
+-        Ok(())
++        retry_on_config_lock(|| {
++            if let Some(marker) = marker {
++                let value = serde_json::json!({
++                    "marker": marker,
++                    "set_at": worktrunk::utils::epoch_now(),
++                });
++                repo.set_config(&key, &value.to_string())
++            } else {
++                repo.unset_config(&key).map(|_| ())
++            }
++        })
+     })();
+     true
+ }
  
-         // Check for deprecated patterns. They are actionable only from the main
--        // worktree, where `wt config update` rewrites the file.
-+        // worktree, where `wt config update` rewrites the file — and only when
-+        // there is a file: the object-store copy above has none to rewrite.
-         // emit_inline_warnings=true: print per-kind warnings inline during config load
--        let is_main_worktree = !repo.current_worktree().is_linked().unwrap_or(true);
-+        let actionable = on_disk && !repo.current_worktree().is_linked().unwrap_or(true);
-         let repo_for_hints = if write_hints { Some(repo) } else { None };
-         let migrated = super::deprecation::check_and_migrate(
-             &config_path,
-             &contents,
--            is_main_worktree,
-+            actionable,
-             super::ConfigFileKind::Project,
-             repo_for_hints,
-             true, // emit_inline_warnings
-@@ -287,10 +288,10 @@ impl ProjectConfig {
- 
-         // Warn about unknown fields, from every worktree. Unlike the
-         // deprecation channel above — whose message points at `wt config
--        // update`, which needs the primary worktree — this one just reports
-+        // update`, which needs the main worktree — this one just reports
-         // that a key is being ignored, and its fix (edit the tracked file, or
-         // move the key to user config) is available from any worktree. Gating
--        // it on the primary hid it from the commands the keys govern: `wt
-+        // it on the main worktree hid it from the commands the keys govern: `wt
-         // merge` runs from the feature worktree, so a project `[merge]`
-         // section was silently dropped with nothing said (#4144).
-         //
++/// Runs a `git config` write, retrying while another writer holds
++/// `config.lock`. Git exits with -1 when it cannot take the lock (255 on Unix).
++///
++/// Git 2.56 waits for the lock itself, for `core.configLockTimeout` (1s by
++/// default); older Gits fail at once. Retrying until the same 1s deadline gives
++/// older Gits Git's own default and adds no wait on top of a newer Git's.
++fn retry_on_config_lock(mut write: impl FnMut() -> anyhow::Result<()>) -> anyhow::Result<()> {
++    const BUDGET: std::time::Duration = std::time::Duration::from_secs(1);
++    const DELAY: std::time::Duration = std::time::Duration::from_millis(25);
++    let deadline = std::time::Instant::now() + BUDGET;
++    loop {
++        match write() {
++            Err(err)
++                if std::time::Instant::now() < deadline
++                    && err
++                        .chain()
++                        .find_map(|e| e.downcast_ref::<CommandError>())
++                        .is_some_and(|e| matches!(e.exit_code, Some(255 | -1))) =>
++            {
++                std::thread::sleep(DELAY);
++            }
++            result => return result,
++        }
++    }
++}
++
+ /// The running `wt` binary, which the hook runs again for each action.
+ fn wt_binary() -> anyhow::Result<String> {
+     let exe = std::env::current_exe().context("Failed to resolve wt binary path")?;
 ```
 
-**File**: `tests/integration_tests/bare_repository.rs` (modified, +79/-0)
+**File**: `tests/integration_tests/claude_hook.rs` (modified, +23/-0)
 ```diff
-@@ -1249,6 +1249,85 @@ fn test_bare_repo_no_project_config_when_primary_off_branch_and_none_present() {
+@@ -101,6 +101,29 @@ fn test_claude_hook_marker_failure_succeeds(repo: TestRepo) {
+     assert_eq!(stdout(&output), "");
+ }
+ 
++/// The marker events run as async hooks, so writes from sessions in other
++/// worktrees can overlap and hold `config.lock`. A write that finds the lock
++/// held waits for it rather than dropping the marker. Git 2.56 waits for the
++/// lock itself; turning that off exercises wt's wait, which older Gits rely on.
++#[rstest]
++fn test_claude_hook_marker_waits_for_config_lock(repo: TestRepo) {
++    let root = repo.root_path();
++    repo.run_git(&["config", "core.configLockTimeout", "0"]);
++    let lock = root.join(".git/config.lock");
++    std::fs::write(&lock, "").unwrap();
++    let release = {
++        let lock = lock.clone();
++        std::thread::spawn(move || {
++            std::thread::sleep(std::time::Duration::from_millis(200));
++            std::fs::remove_file(&lock).unwrap();
++        })
++    };
++    let output = run_hook(&repo, root, root, r#"{"hook_event_name":"Stop"}"#);
++    release.join().unwrap();
++    assert!(output.status.success(), "{output:?}");
++    assert_eq!(marker(&repo, root), "💬");
++}
++
+ /// A detached worktree has no branch to attach a marker to.
+ #[rstest]
+ fn test_claude_hook_marker_detached_worktree(repo: TestRepo) {
+```
+
+**File**: `tests/integration_tests/config_show.rs` (modified, +15/-3)
+```diff
+@@ -6081,7 +6081,7 @@ fn test_plugin_layout_is_consolidated() {
+     assert!(skill_dirs > 0, "skills/ holds no skill directories");
+ 
+     let hooks_json = json("plugins/worktrunk/hooks/hooks.json");
+-    let commands: Vec<(&str, &str)> = hooks_json["hooks"]
++    let commands: Vec<(&str, &str, bool)> = hooks_json["hooks"]
+         .as_object()
+         .expect("hooks.json must have a `hooks` object")
+         .iter()
+@@ -6101,6 +6101,7 @@ fn test_plugin_layout_is_consolidated() {
+                         hook["command"]
+                             .as_str()
+                             .expect("each hook must define a command"),
++                        hook["async"].as_bool().unwrap_or(false),
+                     )
+                 })
+         })
+@@ -6116,8 +6117,14 @@ fn test_plugin_layout_is_consolidated() {
+     // marker events end in `|| true`: a `wt` too old to have `hook` exits 2,
+     // which Claude Code reads as blocking the prompt, tool call, permission,
+     // or stop. The worktree events must fail when `wt` does.
++    //
++    // Events that only set a marker run async, so Claude Code doesn't wait on
++    // the write. PermissionRequest stays synchronous because its output
++    // approves an EnterWorktree, and Claude Code drops an async hook's
++    // decision. SessionEnd and the worktree events stay synchronous too:
++    // Claude Code uses the worktree events' output and exit status.
+     const HOOK: &str = r#"bash "$CLAUDE_PLUGIN_ROOT/hooks/wt.sh" config plugins claude hook"#;
+-    let mut events: Vec<&str> = commands.iter().map(|(event, _)| *event).collect();
++    let mut events: Vec<&str> = commands.iter().map(|(event, ..)| *event).collect();
+     events.sort_unstable();
+     assert_eq!(
+         events,
+@@ -6132,13 +6139,18 @@ fn test_plugin_layout_is_consolidated() {
+             "WorktreeRemove",
+         ]
+     );
+-    for (event, command) in &commands {
++    for (event, command, is_async) in &commands {
+         let expected = if event.starts_with("Worktree") {
+             HOOK.to_string()
+         } else {
+             format!("{HOOK} || true")
+         };
+         assert_eq!(*command, expected, "{event} hook command drifted");
++        let expected_async = matches!(
++            *event,
++            "UserPromptSubmit" | "Notification" | "PreToolUse" | "Stop"
++        );
++        assert_eq!(*is_async, expected_async, "{event} hook async drifted");
+     }
+     // Antigravity manifest lives in plugins/worktrunk/.antigravity-plugin/plugin.json
+     // alongside Claude and Codex, with hooks at the plugin root (hooks.json)
+```
+
+---
+
+### Incident Patch 3: `f8bce081` (2026-12-04)
+**Commit Message**: fix(list): pass a GitHub Enterprise remote's host to gh api for commit check runs (#4933)
+
+On a GitHub Enterprise remote with no `forge.hostname`, `wt list` looked
+up check runs for a branch with no open PR on github.com instead of the
+Enterprise host. This PR passes the remote's host to `gh api` when gh is
+logged in to that host. `wt switch pr:N` has picked the host this way
+since #4710. A new integration test failed before the change and passes
+now.
+
+**Why it happened.** A branch with no PR falls back to `gh api
+repos/{owner}/{repo}/commits/{sha}/check-runs`
+([`detect_github_commit_checks`](https://github.com/max-sixty/worktrunk/blob/b7820d2b7c6b0b2cb3061f69022c341d8cfdcb66/src/commands/list/ci_status/github.rs#L208)).
+`gh pr list` takes its host from the git remote, but `gh api` doesn't.
+Without `--hostname` it asks gh's default host, which is github.com once
+more than one host is logged in. The fallback passed `--hostname` only
+when `forge.hostname` was configured.
+
+**What users saw.** The github.com lookup usually returns a 404, so the
+row showed the CI error indicator. If a repository with the same owner
+and name exists on github.com, the row could show that repository's
+chec
+
+**File**: `src/commands/list/ci_status/github.rs` (modified, +15/-6)
+```diff
+@@ -3,11 +3,12 @@
+ //! Detects CI status from GitHub PRs and workflow runs using the `gh` CLI.
+ 
+ use serde::Deserialize;
+-use worktrunk::git::Repository;
++use worktrunk::git::remote_ref::github;
++use worktrunk::git::{GitRemoteUrl, Repository, parse_owner_repo};
+ 
+ use super::{
+     CiBranchName, CiSource, CiStatus, MAX_PRS_TO_FETCH, PrRef, PrStatus, ReviewState,
+-    branch_owner_repo, non_interactive_cmd, parse_json,
++    branch_owner_repo, branch_remote_url, non_interactive_cmd, parse_json,
+ };
+ // CI detection primes the picker's on-disk comments cache: this `gh pr list`
+ // call already transfers the comment thread (we count it for `comment_count`),
+@@ -214,10 +215,18 @@ pub(super) fn detect_github_commit_checks(
+         return None;
+     }
+     let repo_root = repo.current_worktree().root().ok()?;
+-    let (owner, repo_name) = branch_owner_repo(repo, branch)?;
+-
+-    // Only pass --hostname when explicitly configured (for GHE / self-hosted)
+-    let hostname = repo.forge_hostname();
++    let remote_url = branch_remote_url(repo, branch)?;
++    let (owner, repo_name) = parse_owner_repo(&remote_url)?;
++
++    // `gh api` doesn't infer the host from the repository, so without
++    // `--hostname` it asks gh's default host — github.com once several hosts
++    // are logged in. A configured `forge.hostname` wins; otherwise a GitHub
++    // Enterprise remote's host, when gh holds a login there. An SSH alias
++    // (`git@github-personal:…`) has no login, so it keeps gh's default (#1790).
++    let hostname = repo.forge_hostname().or_else(|| {
++        let host = GitRemoteUrl::parse(&remote_url)?.host().to_string();
++        github::authed_enterprise_host(Some(&host))
++    });
+ 
+     // Use GitHub's check-runs API to get all checks for this commit
+     let api_path = format!("repos/{owner}/{repo_name}/commits/{local_head}/check-runs");
+```
+
+**File**: `src/git/remote_ref/github.rs` (modified, +1/-1)
+```diff
+@@ -242,7 +242,7 @@ fn use_ssh_protocol(host: &str) -> bool {
+ /// `github.com` is the no-flag default once more than one host is logged in,
+ /// so naming it would only repeat that path. No login reads as `None` and the
+ /// caller tries the next candidate.
+-fn authed_enterprise_host(host: Option<&str>) -> Option<String> {
++pub fn authed_enterprise_host(host: Option<&str>) -> Option<String> {
+     let host = host?;
+     if host.eq_ignore_ascii_case("github.com") || !is_authed_for(host) {
+         None
+```
+
+**File**: `tests/integration_tests/ci_status.rs` (modified, +63/-0)
+```diff
+@@ -965,6 +965,69 @@ fn test_list_full_with_branch_fallback_using_fork_pushremote(mut repo: TestRepo)
      );
  }
  
-+#[test]
-+fn test_bare_repo_object_store_config_deprecation_not_pointed_at_config_update() {
-+    // In the #3461 state the project config is read from the object store, so
-+    // there is no file for `wt config update` to rewrite. A deprecated key in
-+    // that config must not produce the warning and its "run `wt config
-+    // update`" hint from the bare root, which otherwise counts as the main
-+    // worktree: following the hint would change nothing.
-+    let test = BareRepoTest::new();
++/// A GitHub Enterprise remote with no `forge.hostname`: `gh pr list` takes its
++/// host from the remote, but `gh api` asks gh's default host unless told
++/// otherwise, so a branch with no PR must look up its commit's check runs with
++/// `--hostname <remote host>` when gh holds a login there. Without a login (an
++/// SSH alias such as `github-personal`, #1790) gh's default host stays.
++#[rstest]
++#[case::authed_host(true)]
++#[case::unauthed_host(false)]
++fn test_list_full_commit_checks_pass_enterprise_hostname(
++    mut repo: TestRepo,
++    #[case] gh_authed: bool,
++) {
++    repo.run_git(&[
++        "remote",
++        "set-url",
++        "origin",
++        "https://github.example.com/test-owner/test-repo.git",
++    ]);
++    repo.add_worktree("feature");
++    setup_tracking_for_all_branches(&repo, "origin");
++    let head_sha = branch_sha(&repo, "feature");
 +
-+    let main_worktree = test.create_worktree("main", "main");
-+    test.commit_in(&main_worktree, "Initial commit");
++    let mock_bin = setup_mock_gh_with_api_data(
++        &repo,
++        "[]",
++        &[(
++            &format!("api repos/test-owner/test-repo/commits/{head_sha}/check-runs"),
++            "[]",
++        )],
++    );
++    if !gh_authed {
++        MockConfig::new("gh")
++            .version("gh version 2.0.0 (mock)")
++            .command("pr list", MockResponse::output("[]"))
++            .command("api", MockResponse::output("[]"))
++            .command("_default", MockResponse::exit(1))
++            .write(&mock_bin);
++    }
 +
-+    // `main_worktree` is a deprecated template variable (renamed to `repo`).
-+    let config_dir = main_worktree.join(".config");
-+    fs::create_dir_all(&config_dir).unwrap();
-+    fs::write(
-+        config_dir.join("wt.toml"),
-+        "pre-start = \"echo {{ main_worktree }}\"\n",
-+    )
-+    .unwrap();
-+    let output = test
-+        .git_command(&main_worktree)
-+        .args(["add", ".config/wt.toml"])
-+        .run()
-+        .unwrap();
-+    assert!(output.status.success());
-+    test.commit_in(&main_worktree, "Add project config");
-+
-+    // Park the primary off the default branch, so `main` is checked out nowhere.
-+    let output = test
-+        .git_command(&main_worktree)
-+        .args(["checkout", "-b", "feature-x"])
-+        .run()
-+        .unwrap();
++    let call_log = worktrunk::testing::tempdir().unwrap();
++    let mut cmd = make_snapshot_cmd(&repo, "list", &["--full"], None);
++    configure_mock_ci_env(&mut cmd, &mock_bin);
++    cmd.env("WORKTRUNK_TEST_MOCK_CALL_LOG_DIR", call_log.path());
++    let output = cmd.output().unwrap();
 +    assert!(
 +        output.status.success(),
-+        "checkout -b feature-x failed: {}",
++        "wt list --full should succeed: {}",
 +        String::from_utf8_lossy(&output.stderr)
 +    );
 +
-+    let mut cmd = test.wt_command();
-+    cmd.arg("list").current_dir(test.bare_repo_path());
-+    let output = cmd.output().unwrap();
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert!(output.status.success(), "stderr: {stderr}");
-+    assert!(
-+        !stderr.contains("wt config update") && !stderr.contains("deprecated"),
-+        "deprecation in the object-store config must not point at `wt config update`, got: {stderr}"
-+    );
-+
-+    // `wt config show` still lists the deprecation, but points at the commit
-+    // that fixes it rather than at `wt config update`.
-+    let mut show = test.wt_command();
-+    show.args(["config", "show"])
-+        .current_dir(test.bare_repo_path());
-+    let show_out = show.output().unwrap();
-+    let show_stdout = String::from_utf8_lossy(&show_out.stdout);
-+    assert!(show_out.status.success(), "stdout: {show_stdout}");
-+    assert!(
-+        show_stdout.contains("deprecated")
-+            && show_stdout.contains("commit them to")
-+            && !show_stdout.contains("wt config update"),
-+        "expected `wt config show` to point at a commit on main, got: {show_stdout}"
-+    );
-+
-+    // And indeed `wt config update` has nothing to rewrite from here.
-+    let mut update = test.wt_command();
-+    update
-+        .args(["config", "update", "--yes"])
-+        .current_dir(test.bare_repo_path());
-+    let update_out = update.output().unwrap();
-+    let update_stderr = String::from_utf8_lossy(&update_out.stderr);
-+    assert!(update_out.status.success(), "stderr: {update_stderr}");
-+    assert!(
-+        update_stderr.contains("No deprecated settings found"),
-+        "expected `wt config update` to find nothing to update, got: {update_stderr}"
++    let calls = mock_calls(call_log.path(), "gh");
++    let check_runs = format!("api repos/test-owner/test-repo/commits/{head_sha}/check-runs");
++    let call = calls
++        .iter()
++        .find(|call| call.starts_with(&check_runs))
++        .unwrap_or_else(|| panic!("feature's check runs are looked up. calls: {calls:#?}"));
++    assert_eq!(
++        call.contains("--hostname github.example.com"),
++        gh_authed,
++        "check-runs call: {call}"
 +    );
 +}
 +
- #[test]
- fn test_bare_repo_committed_config_does_not_supersede_override() {
-     // Companion to the #3461 fix: the object-store fallback must never
+ /// A branch whose head is on no remote gets no lookup by commit SHA: the
+ /// forge has no such commit and answers with an error, which would otherwise
+ /// show the error indicator on ordinary unpushed work. A pushed branch against
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4986** (2026-12-04): chore: drop dead fixture .gitattributes rules, reuse git_path_from_bytes, fix stale comments (@worktrunk-bot)
+- **PR #4985** (2026-12-04): perf(list): check gh's login for a GitHub Enterprise host once per wt list (@worktrunk-bot)
+- **PR #4981** (2026-12-04): chore: bump jdx/packslip from 1.11.5 to 1.11.6 (@dependabot[bot])
+- **PR #4980** (2026-12-03): fix: create Claude Code WorktreeCreate worktrees in the session's current repository (@worktrunk-bot)
+- **PR #4978** (2026-12-03): Fix docs setup in detached worktrees (@max-sixty)
 - **PR #4977** (2026-12-03): chore: remove unused ProjectListConfig::is_configured and fix stale references (@worktrunk-bot)
-- **PR #4976** (2026-12-03): fix(config): don't point at wt config update for object-store project config (@worktrunk-bot)
-- **PR #4975** (2026-12-02): skills(running-tend): stop claiming the statusline renders on every redraw (@worktrunk-bot)
-- **PR #4973** (2026-12-02): test(helpers): remove unused fixtures and placeholder filters no snapshot uses (@worktrunk-bot)
-- **PR #4972** (2026-12-02): docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (@worktrunk-bot)
-- **PR #4969** (2026-12-01): docs(readme): refresh status month to December 2026 (@worktrunk-bot)
 
 ---
 
@@ -2410,43 +2602,6 @@ the default branch. The nei
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. remove unused ProjectListConfig::is_configured and fix stale references
-
-**RULE**:
-When implementing operations in `.config/clawpatch/features/feat_custom_hook_logs.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `075a57ae`: remove unused ProjectListConfig::is_configured and fix stale references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/clawpatch/features/feat_custom_hook_logs.json`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-      "path": "src/commands/run_pipeline.rs",
-      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
-      "path": "tests/integration_tests/config_state.rs",
-      "command": "cargo test --test integration config_state"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-      "path": "src/commands/hook_commands.rs",
-      "reason": "hook command resolution that produces the names written to log paths"
-      "path": "tests/integration_tests/hook_show.rs",
-      "command": "cargo test --test integration hook_show"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `075a57ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

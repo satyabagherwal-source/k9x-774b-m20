@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "d3e00a74",
+    "sourceVersion": "728c677b",
     "license": "Apache-2.0",
-    "contentHash": "8865e80c027ded9bfaa412dc1b4495d17d72f9a2203ad13e5932cac2df58933b",
-    "lastHarvestedAt": "2026-12-03T17:33:55.920Z",
+    "contentHash": "67826c9eb58b9b50f15f9a2d43b3d32f98caaa7813fc8d4c3a0651bf2ef8f0a5",
+    "lastHarvestedAt": "2026-12-05T01:30:00.416Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "01dac834",
+    "sourceVersion": "2e556991",
     "license": "Apache-2.0",
-    "contentHash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
-    "lastHarvestedAt": "2026-12-04T01:38:19.631Z",
+    "contentHash": "3190941715457a5d5f210e62e47bb06b1339f121642492eb7604edd122d8b15d",
+    "lastHarvestedAt": "2026-12-05T01:30:12.605Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -13455,8 +13455,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceVersion": "hf-thinkingmachines-tml-d24-varloop-research",
     "license": "Open-Source",
-    "contentHash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
-    "lastHarvestedAt": "2026-11-29T01:34:22.280Z",
+    "contentHash": "d11c130884d16cd091e8890c82d5311e3be7e2a71d04cbb58ea33fd14d608d9a",
+    "lastHarvestedAt": "2026-12-05T01:29:57.809Z",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research"
   },
   "withcoral-coral": {

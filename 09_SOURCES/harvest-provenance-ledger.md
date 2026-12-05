@@ -16265,3 +16265,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-05T01:17:33.972Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `ac59226a` | Multi-dimensional audit evidence | 2026-12-05T01:17:36.849Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ac52459b` | Multi-dimensional audit evidence | 2026-12-05T01:17:49.829Z |
+| `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-05T01:29:57.809Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `728c677b` | Multi-dimensional audit evidence | 2026-12-05T01:30:00.416Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `2e556991` | Multi-dimensional audit evidence | 2026-12-05T01:30:12.605Z |
+| `learn-dom-d-1274d420` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-05T01:30:55.388Z |

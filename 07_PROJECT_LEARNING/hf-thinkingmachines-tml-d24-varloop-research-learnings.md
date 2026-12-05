@@ -3,7 +3,7 @@
 > **Source Version**: `hf-thinkingm`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T01:34:21.602Z  
+> **Timestamp**: 2026-12-05T01:29:56.905Z  
 > **Learning ID**: `learn-huggingface-thinkingmachines-tml-d24-varloop-research`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thinkingmachines/TML-d24-varloop-research](https://huggingface.co/thinkingmachines/TML-d24-varloop-research))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T01:34:21.412Z  
+> **Harvest Timestamp**: 2026-12-05T01:29:56.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5594 downloads | 218 likes
+- **Stars / Engagement**: 10523 downloads | 118 likes
 
 ---
 

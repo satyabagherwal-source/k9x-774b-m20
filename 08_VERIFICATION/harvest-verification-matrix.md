@@ -16232,3 +16232,7 @@
 | `CYCLE-20261205-3GCX` | `2026-12-05T01:17:33.969Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`5db4f2e7...`) |
 | `CYCLE-20261205-3IKT` | `2026-12-05T01:17:36.845Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12335` | Yes (`74951660...`) |
 | `CYCLE-20261205-3SLD` | `2026-12-05T01:17:49.825Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12336` | Yes (`89d1dbf4...`) |
+| `CYCLE-20261205-JEAZ` | `2026-12-05T01:29:57.803Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`d11c1308...`) |
+| `CYCLE-20261205-JGBF` | `2026-12-05T01:30:00.411Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | Yes (`67826c9e...`) |
+| `CYCLE-20261205-JPPZ` | `2026-12-05T01:30:12.599Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12337` | Yes (`31909417...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T01:30:55.388Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1274D420` [Domain D] | Yes (`ab0e4f98...`) |
