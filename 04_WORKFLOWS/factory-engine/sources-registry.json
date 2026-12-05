@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T18:19:41.849Z",
+    "lastChecked": "2026-12-05T19:05:41.383Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T18:19:41.849Z"
+    "lastVerified": "2026-12-05T19:05:41.383Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T18:52:57.994Z",
-    "lastVerified": "2026-12-05T18:52:57.994Z",
+    "lastChecked": "2026-12-05T19:05:50.227Z",
+    "lastVerified": "2026-12-05T19:05:50.227Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1202,12 +1202,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pingcap-tidb": {
-    "name": "pingcap/tidb",
+    "name": "tidb",
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T22:12:49.230Z",
-    "lastVerified": "2026-12-04T22:12:49.230Z",
+    "lastChecked": "2026-12-05T19:05:34.016Z",
+    "lastVerified": "2026-12-05T19:05:34.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
@@ -1216,7 +1216,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "86e528b3"
   },
   "freenet-freenet-core": {
     "name": "freenet/freenet-core",
@@ -2306,8 +2307,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T13:02:10.476Z",
-    "lastVerified": "2026-12-05T13:02:10.476Z",
+    "lastChecked": "2026-12-05T19:05:36.445Z",
+    "lastVerified": "2026-12-05T19:05:36.445Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4621,12 +4622,12 @@
     "officialUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T21:42:48.875Z",
-    "lastVerified": "2026-12-01T21:42:48.875Z",
+    "lastChecked": "2026-12-05T19:05:28.960Z",
+    "lastVerified": "2026-12-05T19:05:28.960Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-gpt-oss-120b",
-    "contentHash": "ee6c686c513aec3c5cd35cf43f674c795983e4033afb38c2224c685bd418fc52",
+    "contentHash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6118,14 +6119,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T20:12:34.081Z",
-    "lastVerified": "2026-12-04T20:12:34.081Z",
+    "lastChecked": "2026-12-05T19:05:44.329Z",
+    "lastVerified": "2026-12-05T19:05:44.329Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "6f891c68d708e0dd89d293740ed270fe236b8067a20687ca45fd56a58c9748b6",
+    "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6813,9 +6814,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-12-04T10:39:40.440Z",
+    "lastChecked": "2026-12-05T19:05:26.392Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-12-04T10:39:40.440Z"
+    "lastVerified": "2026-12-05T19:05:26.392Z"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",
@@ -10956,12 +10957,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "superhighfives-pika": {
-    "name": "superhighfives/pika",
+    "name": "pika",
     "officialUrl": "https://github.com/superhighfives/pika",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T04:44:19.607Z",
-    "lastVerified": "2026-12-03T04:44:19.607Z",
+    "lastChecked": "2026-12-05T19:05:31.571Z",
+    "lastVerified": "2026-12-05T19:05:31.571Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-superhighfives-pika",
@@ -10970,7 +10971,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5fd0f680"
   },
   "psf-requests": {
     "name": "requests",

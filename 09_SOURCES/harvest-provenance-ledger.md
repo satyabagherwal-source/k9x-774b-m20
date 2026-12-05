@@ -16496,3 +16496,5 @@ Every entry in this ledger must capture:
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0cb46741` | Multi-dimensional audit evidence | 2026-12-05T18:39:48.201Z |
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-05T18:52:35.531Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `eb1b1699` | Multi-dimensional audit evidence | 2026-12-05T18:52:54.207Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T19:05:30.059Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `4c26c83b` | Multi-dimensional audit evidence | 2026-12-05T19:05:46.155Z |

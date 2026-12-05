@@ -915,8 +915,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceVersion": "hf-openai-gpt-oss-120b",
     "license": "Open-Source",
-    "contentHash": "ee6c686c513aec3c5cd35cf43f674c795983e4033afb38c2224c685bd418fc52",
-    "lastHarvestedAt": "2026-12-01T21:42:49.692Z",
+    "contentHash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
+    "lastHarvestedAt": "2026-12-05T19:05:30.059Z",
     "learningId": "learn-huggingface-openai-gpt-oss-120b"
   },
   "hf-zai-org-glm-5.2": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "76385898",
+    "sourceVersion": "4c26c83b",
     "license": "Apache-2.0",
-    "contentHash": "6f891c68d708e0dd89d293740ed270fe236b8067a20687ca45fd56a58c9748b6",
-    "lastHarvestedAt": "2026-12-04T20:12:35.552Z",
+    "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
+    "lastHarvestedAt": "2026-12-05T19:05:46.155Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {

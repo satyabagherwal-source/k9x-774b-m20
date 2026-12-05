@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:52:54.213Z",
-  "total_cycles_completed": 15581,
-  "total_learnings_persisted": 15581,
-  "total_rules_promoted": 13509,
+  "last_updated": "2026-12-05T19:05:46.163Z",
+  "total_cycles_completed": 15583,
+  "total_learnings_persisted": 15583,
+  "total_rules_promoted": 13510,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:14:43.789Z",
-      "repository": "sharkdp/fd",
-      "learningId": "learn-github-sharkdp-fd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T02:14:54.049Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:14:58.443Z",
       "repository": "milvus-io/milvus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T18:52:54.213Z",
       "repository": "GreptimeTeam/greptimedb",
       "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:05:30.067Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:05:46.163Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-OB3A",
-    "timestamp": "2026-12-04T02:14:06.118Z",
-    "repository": "pyannote/speaker-diarization-3.1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-    "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-ZJIX",
-    "timestamp": "2026-12-04T02:22:50.265Z",
-    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-    "contentHash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZSY8",
     "timestamp": "2026-12-04T02:23:02.480Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7460,36 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-8TS5",
+    "timestamp": "2026-12-05T19:05:30.053Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9679",
+    "timestamp": "2026-12-05T19:05:46.149Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

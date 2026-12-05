@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:16:53.237Z",
+  "timestamp": "2026-12-05T19:05:51.550Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:16:53.237Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T19:05:51.550Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `498dbdd0`  
+> **Source Version**: `4c26c83b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:16:48.127Z  
+> **Timestamp**: 2026-12-05T19:05:44.336Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:16:47.939Z  
+> **Harvest Timestamp**: 2026-12-05T19:05:44.329Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2090,487 +2090,460 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81a70da5` (2026-12-02)
-**Commit Message**: Fix FullSync blocked by group GenerationChange (#61506)
+### Incident Patch 1: `4c26c83b` (2026-12-05)
+**Commit Message**: feat: decide topic following for schema sync at create (#61761)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp` (modified, +79/-0)
+**File**: `ydb/core/protos/replication.proto` (modified, +2/-0)
 ```diff
-@@ -4,6 +4,8 @@
- #include <ydb/core/blobstorage/vdisk/hulldb/base/hullbase_barrier.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_actor.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_task.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
- #include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogmsgreader.h>
- 
- #include <util/random/random.h>
-@@ -615,6 +617,83 @@ Y_UNIT_TEST_SUITE(PhantomBlobs) {
-         UNIT_ASSERT(checked);
+@@ -183,6 +183,8 @@ message TReplicationConfig {
+     // The set of row tables under the directory roots follows the source. Decided at CREATE.
+     message TSchemaSync {
+         optional bool Enabled = 1;
++        // Topics under the roots follow too. Set with Enabled when EnableTopicReplication is on.
++        optional bool FollowTopics = 2;
      }
- 
-+    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-+        TEnvironmentSetup env{{
-+            .NodeCount = 8,
-+            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-+            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-+                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-+            },
-+            .EnablePhantomFlagStorage = true,
-+        }};
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Seconds(30));
-+        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-+        const TActorId target = info->GetActorId(1);
-+        const TVDiskID targetVDisk = info->GetVDiskId(1);
-+        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-+        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-+        env.Runtime->Send(new IEventHandle(target, edge,
-+            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-+        auto blockResult = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVBlockResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(blockResult->Get()->Record.GetStatus(), NKikimrProto::OK);
-+        constexpr ui64 requestCookie = 42;
-+        auto sendFullSync = [&](const TSyncState& syncState) {
-+            env.Runtime->Send(new IEventHandle(target, edge, new TEvBlobStorage::TEvVSyncFull(syncState,
-+                info->GetVDiskId(0), targetVDisk, 0, NKikimrBlobStorage::LogoBlobs, {}, 0, TKeyBarrier::First(),
-+                NKikimrBlobStorage::EFullSyncProtocol::UnorderedData), 0, requestCookie), edge.NodeId());
-+        };
-+
-+        // Obtain the target's GUID before starting a FullSync session.
-+        sendFullSync({});
-+        auto initial = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVSyncFullResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(initial->Get()->Record.GetStatus(), NKikimrProto::NODATA);
-+
-+        TActorId session;
-+        std::unique_ptr<IEventHandle> snapshot;
-+        std::unique_ptr<IEventHandle> response;
-+        ui32 responseCount = 0;
-+        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-+            if (!session && nodeId == target.NodeId() &&
-+                    ev->GetTypeRewrite() == NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::EventType) {
-+                session = ev->GetRecipientRewrite();
-+                snapshot = std::move(ev);
-+                return false;
-+            }
-+            if (ev->GetRecipientRewrite() == edge && ev->GetTypeRewrite() == TEvBlobStorage::EvVSyncFullResult) {
-+                ++responseCount;
-+                response = std::move(ev);
-+                return false;
-+            }
-+            return true;
-+        };
-+        sendFullSync(SyncStateFromSyncState(initial->Get()->Record.GetSyncState()));
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT_C(snapshot, "FullSync must wait for the phantom-flag snapshot");
-+        UNIT_ASSERT(!response);
-+        UNIT_ASSERT(env.Runtime->GetActor(session));
-+
-+        TBlobStorageGroupInfo::TDynamicInfo dynamic(info->GroupID, info->GroupGeneration + 1);
-+        dynamic.ServiceIdForOrderNumber = info->GetDynamicInfo().ServiceIdForOrderNumber;
-+        const auto updated = MakeIntrusive<TBlobStorageGroupInfo>(info->PickTopology(), std::move(dynamic),
-+            TString(), Nothing(), info->GetDeviceType());
-+        env.Runtime->Send(new IEventHandle(target, {},
-+            new TEvVGenerationChange(updated->GetVDiskId(1), updated)), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT(!env.Runtime->GetActor(session));
-+
-+        env.Runtime->Send(snapshot.release(), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        env.Runtime->FilterFunction = {};
-+        UNIT_ASSERT_C(response, "TEvVSyncFull must receive a response after GroupGeneration changes");
-+        UNIT_ASSERT_VALUES_EQUAL(responseCount, 1);
-+        const auto& record = response->Get<TEvBlobStorage::TEvVSyncFullResult>()->Record;
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetCookie(), 0);
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetStatus(), NKikimrProto::ERROR);
-+        UNIT_ASSERT(record.GetData().empty());
-+        UNIT_ASSERT_VALUES_EQUAL(response->Cookie, requestCookie);
-+    }
-+
-     Y_UNIT_TEST(TestLoweringMemoryLimit) {
-         aut
+     // 14 and 15 are claimed by the seeded-bootstrap and link plans.
+     optional TSchemaSync SchemaSync = 16;
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/skeleton/blobstorage_syncfull.cpp` (modified, +11/-1)
+**File**: `ydb/core/tx/schemeshard/schemeshard__operation_alter_replication.cpp` (modified, +4/-1)
 ```diff
-@@ -464,6 +464,16 @@ namespace NKikimr {
-             }
+@@ -182,6 +182,7 @@ class TConfigureParts: public TSubOperationState {
+         {
+             // The controller fell back to the fixed set of targets.
+             alterData->Description.MutableConfig()->MutableSchemaSync()->SetEnabled(false);
++            alterData->Description.MutableConfig()->MutableSchemaSync()->ClearFollowTopics();
+             context.SS->PersistReplicationAlter(db, txState->TargetPathId, *alterData);
          }
  
-+        void HandlePoison() {
-+            if (CurrentEvent) {
-+                Result->Record.SetStatus(NKikimrProto::ERROR);
-+                Result->Record.ClearData();
-+                SendVDiskResponse(TActivationContext::AsActorContext(), CurrentEvent->Sender, Result.release(),
-+                        CurrentEvent->Cookie, HullCtx->VCtx, {});
+@@ -489,7 +490,9 @@ class TAlterReplication: public TSubOperation {
+         }
+ 
+         if (schemaSyncFallback && alterData->Description.GetConfig().HasSchemaSync()) {
+-            alterData->Description.MutableConfig()->MutableSchemaSync()->SetEnabled(false);
++            auto& schemaSync = *alterData->Description.MutableConfig()->MutableSchemaSync();
++            schemaSync.SetEnabled(false);
++            schemaSync.ClearFollowTopics();
+         }
+ 
+         if (op.HasConfig()) {
+```
+
+**File**: `ydb/core/tx/schemeshard/schemeshard__operation_create_replication.cpp` (modified, +7/-1)
+```diff
+@@ -563,7 +563,13 @@ class TCreateReplication: public TSubOperation {
+             desc.MutableConfig()->SetInitialScan(AppData()->ReplicationConfig.GetInitialScan());
+         }
+         if (QualifiesForSchemaSync(desc.GetConfig())) {
+-            desc.MutableConfig()->MutableSchemaSync()->SetEnabled(true);
++            auto& schemaSync = *desc.MutableConfig()->MutableSchemaSync();
++            schemaSync.SetEnabled(true);
++            if (AppData()->FeatureFlags.GetEnableTopicReplication()) {
++                schemaSync.SetFollowTopics(true);
++            } else {
++                schemaSync.ClearFollowTopics();
 +            }
-+            PassAway();
-+        }
+         } else {
+             desc.MutableConfig()->ClearSchemaSync();
+         }
+```
+
+**File**: `ydb/core/tx/schemeshard/ut_replication/ut_replication.cpp` (modified, +82/-0)
+```diff
+@@ -692,6 +692,12 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         return config.GetSchemaSync().GetEnabled();
+     }
+ 
++    static bool IsFollowTopicsStored(TTestActorRuntime& runtime, const TString& path) {
++        const auto config = DescribeReplicationConfig(runtime, path);
++        UNIT_ASSERT(!config.GetSchemaSync().GetFollowTopics() || config.GetSchemaSync().GetEnabled());
++        return config.GetSchemaSync().GetFollowTopics();
++    }
 +
-         void Handle(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::TPtr& ev) {
-             auto* msg = ev->Get();
-             std::move(msg->Flags.begin(), msg->Flags.end(), std::back_inserter(PhantomFlagsQueue));
-@@ -475,7 +485,7 @@ namespace NKikimr {
-         STRICT_STFUNC(StateFunc,
-             hFunc(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult, Handle)
-             hFunc(TEvUnorderedFullSyncRequest, Handle)
--            cFunc(TEvents::TEvPoisonPill::EventType, PassAway)
-+            cFunc(TEvents::TEvPoisonPill::EventType, HandlePoison)
-             cFunc(TEvents::TEvWakeup::EventType, Run)
-         )
+     Y_UNIT_TEST(SchemaSyncModeAtCreate) {
+         TTestBasicRuntime runtime;
+         TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
+@@ -750,6 +756,80 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         UNIT_ASSERT(!IsSchemaSyncStored(runtime, "/MyRoot/Global"));
+     }
+ 
++    Y_UNIT_TEST(SchemaSyncFollowTopicsAtCreate) {
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
++        auto& flags = runtime.GetAppData().FeatureFlags;
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++        flags.SetEnableAsyncReplicationSchemaChanges(true);
++        ui64 txId = 100;
++
++        const TString forced = "SchemaSync { Enabled: true FollowTopics: true }";
++        auto create = [&](const TString& scheme) {
++            TestCreateReplication(runtime, ++txId, "/MyRoot", scheme);
++            env.TestWaitNotification(runtime, txId);
++        };
++
++        flags.SetEnableTopicReplication(true);
++        create(SchemaSyncScheme("Topics"));
++        UNIT_ASSERT(IsSchemaSyncStored(runtime, "/MyRoot/Topics"));
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++
++        create(SchemaSyncScheme("Global", "ConsistencySettings { Global {} } " + forced));
++        UNIT_ASSERT(!IsSchemaSyncStored(runtime, "/MyRoot/Global"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/Global"));
++
++        flags.SetEnableAsyncReplicationSchemaSync(false);
++        create(SchemaSyncScheme("FlagOff", forced));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/FlagOff"));
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++
++        flags.SetEnableTopicReplication(false);
++        create(SchemaSyncScheme("TablesOnly", forced));
++        UNIT_ASSERT(IsSchemaSyncStored(runtime, "/MyRoot/TablesOnly"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++
++        // a later flag change does not touch an existing replication
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++        flags.SetEnableTopicReplication(true);
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++
++        RebootTablet(runtime, TTestTxConfig::SchemeShard, runtime.AllocateEdgeActor());
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++    }
++
++    Y_UNIT_TEST(SchemaSyncFallbackClearsFollowTopics) {
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
++        auto& flags = runtime.GetAppData().FeatureFlags;
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++        flags.SetEnableAsyncReplicationSchemaChanges(true);
++        flags.SetEnableTopicReplication(true);
++        ui64 txId = 100;
++
++        TestCreateReplication(runtime, ++txId, "/MyRoot", SchemaSyncScheme("Synced"));
++        env.TestWaitNotification(runtime, txId);
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Synced"));
++
++        using namespace NKikimr::NReplication;
++        auto observer = runtime.AddObserver<TEvController::TEvAlterReplicationResult>([](const auto& ev) {
++            ev->Get()->Record.SetSchemaSyncEnabled(false);
++        });
++        TestAlterReplication(runtime, ++txId, "/MyRoot", R"(Name: "Synced" State { Paused {} })");
++        env.TestWaitNotification(runtime, txId);
++        observer.Remove();
++
++        auto check = [&] {
++            const auto config = DescribeReplicationConfig(runtime, "/MyRoot/Synced");
++            UNIT_ASSERT(!config.GetSchemaSync().GetEnabled());
++            UNIT_ASSERT(!config.GetSchemaSync().HasFollowTopics());
++        };
++        check();
++        RebootTablet(runtime, TTestTxConfig::SchemeShard, runtime.AllocateEdgeActor());
++        check();
++    }
++
+     Y_UNIT_TEST(SchemaSyncAlterSource) {
+         TTestBasicRuntime runtime;
+         TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
+@@ -811,6 +891,7 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+ 
+         TestCreateReplication(runtime, ++txId, "/MyRoot", SchemaSyncScheme("Synced"));
+         env.TestWaitNotification(runtime, txId);
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Synced"));
+ 
+         auto internalAlter = [&](const TString& body, TVector<TExpectedResult> expected) {
+             auto* request = AlterReplicationRequest(++txId, "/MyRoot", "Name: \"Synced\" " + body);
+@@ -831,6 +912,7 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         auto check = [&] {
  
 ```
 
 ---
 
-### Incident Patch 2: `0c1c9863` (2026-12-02)
-**Commit Message**: EXT-2660 Fix crashes on a VERIFY in TLight::Push (#60748)
+### Incident Patch 2: `fb827e1a` (2026-12-05)
+**Commit Message**: [Optimizer] Use mark hash joins for correlated IN and EXISTS (#61778)
 
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_blockdevice_async.cpp` (modified, +1/-1)
+**File**: `ydb/core/kqp/opt/logical/kqp_opt_cbo.cpp` (modified, +12/-4)
 ```diff
-@@ -223,7 +223,7 @@ class TRealBlockDevice : public IBlockDevice {
-     private:
-         TRealBlockDevice &Device;
-         const size_t MaxQueuedActions;
--        TAtomic SeqnoL7 = 0;
-+        TAtomic SeqnoL7 = 1;
-     };
+@@ -305,6 +305,17 @@ double TKqpProviderContext::ComputeJoinCost(
+     }
+ }
  
-     class TSubmitThreadBase : public TPDiskSimpleThread {
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_mon.cpp` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ TPDiskMon::TPDiskMon(const TIntrusivePtr<::NMonitoring::TDynamicCounters>& count
-     COUNTER_INIT_IF_EXTENDED(StateGroup, LastOwnerId, false);
-     COUNTER_INIT_IF_EXTENDED(StateGroup, PendingYardInits, false);
- 
--    SeqnoL6 = 0;
-+    SeqnoL6 = 1;
-     LastDoneOperationTimestamp = 0;
- 
-     // device subgroup
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_atomicblockcounter.h` (modified, +6/-0)
-```diff
-@@ -40,6 +40,12 @@ struct TAtomicBlockCounter {
- 
-     TAtomicBlockCounter() noexcept {}
- 
-+    explicit TAtomicBlockCounter(ui64 initialCounter) noexcept
-+        : Data(initialCounter)
-+    {
-+        Y_ABORT_UNLESS((initialCounter & ~CounterMask) == 0);
-+    }
++double TKqpProviderContext::ComputeTotalJoinCost(
++    const TOptimizerStatistics& leftStats,
++    const TOptimizerStatistics& rightStats,
++    double outputRows,
++    double outputByteSize,
++    EJoinAlgoType joinAlgo
++) const {
++    return ComputeJoinCost(leftStats, rightStats, outputRows, outputByteSize, joinAlgo)
++        + leftStats.Cost + CONSTS_RIGHT_SIDE_COST_MULT * rightStats.Cost;
++}
 +
-     bool IsBlocked() const noexcept;
- 
-     // Blocking
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_idlecounter.h` (modified, +2/-4)
-```diff
-@@ -11,16 +11,14 @@ namespace NPDisk {
- class TIdleCounter {
-     static constexpr ui32 InFlightThreshold = 1024;
- 
--    TAtomicBlockCounter ReversedInFlight;
-+    TAtomicBlockCounter ReversedInFlight{InFlightThreshold + 1};
-     TLight &IdleLight;
- 
- public:
- 
-     TIdleCounter(TLight &light)
-         : IdleLight(light)
--    {
--        ReversedInFlight.Add(InFlightThreshold + 1);
--    }
-+    {}
- 
-     void Increment() {
-         TAtomicBlockCounter::TResult res;
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_ut.cpp` (modified, +258/-3)
-```diff
-@@ -6,6 +6,7 @@
- #include "blobstorage_pdisk_free_chunks.h"
- #include "blobstorage_pdisk_impl.h"
- #include "blobstorage_pdisk_mon.h"
-+#include "blobstorage_pdisk_util_idlecounter.h"
- #include "blobstorage_pdisk_sectorrestorator.h"
- #include "blobstorage_pdisk_state.h"
- #include "blobstorage_pdisk_thread.h"
-@@ -20,8 +21,10 @@
- #include <ydb/library/pdisk_io/wcache.h>
- 
- #include <library/cpp/testing/unittest/registar.h>
-+#include <util/datetime/base.h>
- #include <util/stream/null.h>
- #include <util/system/tempfile.h>
-+#include <algorithm>
- #include <cstring>
- 
- #ifdef _unix_
-@@ -299,11 +302,17 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
- 
-         { // Seqno overflow and reorderings with max possible size
-             i64 cnt = count->Val();
-+            while (seqno != ui16(-100)) { // approach the overflow
-+                l.Set(false, ++seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), cnt);
-             i64 cntStart = cnt;
-             ui16 missedSeqno = ++seqno;
-+            // the farthest from the current state that the missed one is still waited for
-+            const ui16 lastSeqno = (missedSeqno - 1) + TLight::MaxReorderingDistance;
-             bool st = false;
--            UNIT_ASSERT(missedSeqno > 10);
--            while (seqno != missedSeqno - 2) { // one for missed and one for initial
-+            while (seqno != lastSeqno) {
-                 bool stPrev = st;
-                 st = (seqno % 5 == 0);
-                 l.Set(st, ++seqno);
-@@ -326,7 +335,7 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         auto count = c->GetCounter("l_count");
- 
-         { // Seqno overflow
--            ui64 seqno = 0;
-+            ui64 seqno = 1;
-             ui64 N = 3ull << 16ull;
-             for (ui64 i = 0; i < N; i++) {
-                 l.Set(false, seqno);
-@@ -336,6 +345,252 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         }
+ TOptimizerStatistics TKqpProviderContext::ComputeJoinStatsV1(
+     const TOptimizerStatistics& leftStats,
+     const TOptimizerStatistics& rightStats,
+@@ -696,10 +707,7 @@ TOptimizerStatistics TKqpProviderContext::ComputeJoinStats(
+         newCard = maybeHint->ApplyHint(newCard);
      }
  
-+    Y_UNIT_TEST(AtomicBlockCounterInitialValue) {
-+        TAtomicBlockCounter counter(1025);
-+        UNIT_ASSERT_EQUAL(counter.Get(), 1025);
-+        UNIT_ASSERT_EQUAL(counter.IsBlocked(), false);
-+
-+        TAtomicBlockCounter::TResult res;
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.PrevSeqno, 0);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 1);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdAdd(1, 1024, res), 1025);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 2);
-+        UNIT_ASSERT_EQUAL(res.A, true);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 3);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+    }
-+
-+    Y_UNIT_TEST(IdleCounterStartsAtOne) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+        TIdleCounter idle(l);
-+
-+        idle.Increment();
-+        idle.Decrement();
-+        UNIT_ASSERT_EQUAL(state->Val(), 1);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        idle.Increment();
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialEventPermutations) {
-+        TVector<ui16> seqnos{1, 2, 3, 4, 5};
-+        do {
-+            TLight l;
-+            TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+            l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+            for (ui16 seqno : seqnos) {
-+                l.Set(seqno % 2 == 1, seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_state")->Val(), 1);
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_count")->Val(), 3);
-+        } while (std::next_permutation(seqnos.begin(), seqnos.end()));
-+    }
-+
-+    Y_UNIT_TEST(LightInitialReorderingDoesNotCreateBursts) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+
-+        for (ui16 seqno = 2; seqno <= 5; ++seqno) {
-+            l.Set(false, seqno);
-+        }
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 0);
-+        l.Set(true, 1);
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+
-+        const ui64 initialRedMs = l.GetRedMs();
-+        for (ui32 seqno = 6; seqno < (2u << 16); ++seqno) {
-+            l.Set(false, ui16(seqno));
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        }
-+        l.Update();
-+        UNIT_ASSERT_EQUAL(l.GetRedMs(), initialRedMs);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialFarEvent) {
-+        TLight 
-```
-
-**File**: `ydb/core/util/light.h` (modified, +41/-27)
-```diff
-@@ -166,19 +166,30 @@ class TLight : public TLightBase {
-     TSpinLock Lock;
-     size_t HeadIdx = 0; // Index of current state
-     size_t FilledCount = 0;
--    ui16 Seqno = 0; // Current seqno
-+    ui16 Seqno = 1; // Expected first seqno, then seqno of the current state
-     TStackVec<TItem, 32> Data; // In theory should have not more than thread count items
- public:
-+    // Seqno distance from the current state, modulo ui16, tells the events ahead of it from the ones behind
-+    static constexpr ui16 MaxSeqnoDistance = (1u << 15) - 1;
-+    // The light waits for a missing event until some other event gets further ahead of the current state than this
-+    static constexpr ui16 MaxReorderingDistance = MaxSeqnoDistance / 2;
-+
-     TLight() {
-         InitData();
-     }
- 
-+    // Events must have consecutive seqnos starting with 1, modulo ui16.
-+    //
-+    // A producer gets its seqno before calling Set() and may be delayed in between while the others publish any
-+    // number of events. So when an event is missing for too long, the light drops the pending ones and goes on from
-+    // the newest; the missing one is dropped when it finally arrives. An event delayed for more than MaxSeqnoDistance
-+    // others can't be told from a fresh one: the light may take it for one, and catches up after that.
-     void Set(bool state, ui16 seqno) {
-         TGuard<TSpinLock> g(Lock);
--        Push(state, seqno);
-+        NHPTimer::STime now = Now();
-+        Push(state, seqno, now);
-         bool prevState;
-         // Note that 'state' variable is being reused
--        NHPTimer::STime now = Now();
-         while (Pop(state, prevState)) {
-             Modify(state, prevState);
-             Advance(prevState, now);
-@@ -187,7 +198,7 @@ class TLight : public TLightBase {
- 
-     void Update() {
-         TGuard<TSpinLock> g(Lock);
--        Advance(Data[HeadIdx].State, Now());
-+        Advance(Data[HeadIdx].State, Now()); // The light is OFF until the initial event arrives
-     }
- 
- private:
-@@ -198,33 +209,44 @@ class TLight : public TLightBase {
-         HeadIdx = 0;
-     }
- 
--    void Push(bool state, ui16 seqno) {
--        FilledCount++;
--        if (FilledCount == 1) { // First event must initialize seqno
--            Seqno = seqno;
--            InitData(state, true);
--            if (state) {
--                Modify(true, false);
--            }
--            return;
--        }
--        Y_ABORT_UNLESS(seqno != Seqno, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+    void Push(bool state, ui16 seqno, NHPTimer::STime now) {
-         ui16 diff = seqno;
-         diff -= Seqno; // Underflow is fine
-+        if (diff > MaxSeqnoDistance) {
-+            return; // The event is behind the current state, the light has not waited for it
-+        }
-+        if (diff > MaxReorderingDistance) {
-+            // Some event is missing for too long: the pending ones are dropped, and this one follows the current state
-+            const TItem head = Data[HeadIdx];
-+            const ui16 known = head.Filled ? 1 : 0; // No current state until the initial event
-+            InitData(head.State, head.Filled);
-+            FilledCount = known;
-+            Seqno = seqno;
-+            Seqno -= known; // Underflow is fine
-+            diff = known;
-+        }
-         size_t size = Data.size();
--        if (size <= diff) { // Buffer is full -- extend and move wrapped part
-+        while (size <= diff) { // Buffer is full -- extend and move wrapped part
-             Data.resize(size * 2);
-             for (size_t i = 0; i < HeadIdx; i++) {
-                 Data[size + i] = Data[i];
-                 Data[i].Filled = false;
-             }
-+            size = Data.size();
-         }
-         TItem& item = Data[(HeadIdx + diff) % Data.size()];
--        Y_ABORT_UNLESS(!item.Filled, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+        if (item.Filled) {
-+            return; // A duplicate, or an event delayed for too long to be told from a fresh one
-+        }
-         item.Filled = true;
-         item.State = state;
-+        ++FilledCount;
-+        if (diff == 0) { // The initial expected event has arrived, the light was OFF before it
-+            Advance(false, now);
-+            if (state) {
-+                Modify(true, false);
-+            }
-+        }
-     }
- 
-     bool Pop(bool& state, bool& prevState) {
-@@ -245,14 +267,6 @@ class TLight : public TLightBase {
-         }
-         return true;
-     }
+-    double currentCost = ComputeJoinCost(leftStats, rightStats, newCard, newByteSize, joinAlgo);
 -
--    size_t CountFilled() const {
--        size_t ret = 0;
--        for (const TItem& item : Data) {
--            ret += item.Filled;
--        }
--        return ret;
--    }
- };
+-    // cost model is dominated by inputs (i.e. not output size). Also, double counting costs.
+-    double cost = currentCost + leftStats.Cost + CONSTS_RIGHT_SIDE_COST_MULT * rightStats.Cost;
++    double cost = ComputeTotalJoinCost(leftStats, rightStats, newCard, newByteSize, joinAlgo);
  
- } // namespace NKikimr
+     if (isCrossJoin) {
+         /* in case of cross join we broadcast the right part to the left */
 ```
 
----
-
-### Incident Patch 3: `0ffe8ab8` (2026-12-02)
-**Commit Message**: dq streamlookup join: fix counters for migrated queries (YQ-5907) (#61080)
-
-**File**: `ydb/core/kqp/executer_actor/kqp_tasks_graph.cpp` (modified, +1/-0)
+**File**: `ydb/core/kqp/opt/logical/kqp_opt_cbo.h` (modified, +8/-0)
 ```diff
-@@ -2204,6 +2204,7 @@ void TKqpTasksGraph::RestoreTasksGraphInfo(const TVector<NKikimrKqp::TKqpNodeRes
-         newTask.Meta.TaskParams.insert(taskInfo.GetTaskParams().begin(), taskInfo.GetTaskParams().end());
-         newTask.Meta.ReadRanges.assign(taskInfo.GetReadRanges().begin(), taskInfo.GetReadRanges().end());
-         newTask.Meta.ExecuterId = GetMeta().ExecuterId;
-+        AddQueryPathParam(newTask, GetMeta().UserRequestContext);
+@@ -46,6 +46,14 @@ struct TKqpProviderContext : public TBaseProviderContext {
+         EJoinAlgoType joinAlgo
+     ) const override;
  
-         if (taskInfo.HasMetaId()) {
-             newTask.SetMetaId(taskInfo.GetMetaId());
++    double ComputeTotalJoinCost(
++        const TOptimizerStatistics& leftStats,
++        const TOptimizerStatistics& rightStats,
++        double outputRows,
++        double outputByteSize,
++        EJoinAlgoType joinAlgo
++    ) const;
++
+     virtual TOptimizerStatistics ComputeJoinStats(
+         const TOptimizerStatistics& leftStats,
+         const TOptimizerStatistics& rightStats,
+```
+
+**File**: `ydb/core/kqp/opt/rbo/analysis/logical_liveness.cpp` (modified, +4/-2)
+```diff
+@@ -219,8 +219,8 @@ void TOpMap::PropagateLiveness(ILivenessContext& ctx) {
+ }
+ 
+ void TOpAddDependencies::PropagateLiveness(ILivenessContext& ctx) {
+-    // Captures are never pruned: every captured outer source stays live
+-    // while the subplan is evaluated.
++    // Keep captured outer sources live during analysis. An unused IN lookup
++    // capture can be pruned later, with its source still live for the comparison.
+     ctx.AddCaptureDeps(Dependencies.MappedIUs());
+     IUnaryOperator::PropagateLiveness(ctx);
+ }
+@@ -235,6 +235,8 @@ void TOpJoin::PropagateLiveness(ILivenessContext& ctx) {
+     auto required = ctx.GetLiveOut(this);
+     required.UnionWith(JoinKeys.Left());
+     required.UnionWith(JoinKeys.Right());
++    required.UnionWith(MarkKeys.Left());
++    required.UnionWith(MarkKeys.Right());
+     for (const auto& filter : JoinFilters) {
+         ctx.AddExpressionDeps(filter, required);
+     }
+```
+
+**File**: `ydb/core/kqp/opt/rbo/copy_logical_subtree.cpp` (modified, +6/-1)
+```diff
+@@ -288,7 +288,12 @@ TIntrusivePtr<IOperator> TOpFilter::CopyImpl(TInfoUnitRegistry&, TSubstitutions&
+     return MakeIntrusive<TOpFilter>(GetInput(), Pos, TPhysicalOpProps{}, FilterExpr, PartiallyPushedDown);
+ }
+ 
+-TIntrusivePtr<IOperator> TOpJoin::CopyImpl(TInfoUnitRegistry&, TSubstitutions&) const {
++TIntrusivePtr<IOperator> TOpJoin::CopyImpl(TInfoUnitRegistry& registry, TSubstitutions& renames) const {
++    if (IsMarkJoin()) {
++        // The mark is the one column a join defines.
++        return MakeIntrusive<TOpJoin>(GetLeftInput(), GetRightInput(), Pos, JoinKeys, MarkKeys,
++            CopyDefinition(*MarkOutput, registry, renames));
++    }
+     return MakeIntrusive<TOpJoin>(GetLeftInput(), GetRightInput(), Pos, JoinKind, JoinKeys, JoinFilters);
+ }
+ 
+```
+
+**File**: `ydb/core/kqp/opt/rbo/explain/kqp_operator_explain.cpp` (modified, +11/-0)
+```diff
+@@ -310,6 +310,14 @@ TString TOpJoin::ToString(TExprContext& ctx, const TInfoUnitRegistry& registry,
+         res << separator << registry.GetDebugName(left) << (equalNulls ? " IS NOT DISTINCT FROM " : "=") << registry.GetDebugName(right);
+         separator = ", ";
+     }
++    if (MarkOutput) {
++        res << "], Mark " << registry.GetDebugName(*MarkOutput) << ": [";
++        separator = "";
++        for (const auto& [left, right, equalNulls] : MarkKeys.Items()) {
++            res << separator << registry.GetDebugName(left) << "=" << registry.GetDebugName(right);
++            separator = ", ";
++        }
++    }
+     res << "], Filters: [";
+     for (size_t i = 0; i < JoinFilters.size(); i++) {
+         res << JoinFilters[i].ToString();
+@@ -345,6 +353,9 @@ NJson::TJsonValue TOpJoin::ToJson(ui32 explainFlags, const TInfoUnitRegistry& re
+     if (!JoinKeys.Items().empty()) {
+         res["Condition"] = FormatJoinKeys(JoinKeys, registry);
+     }
++    if (IsMarkJoin()) {
++        res["MarkCondition"] = FormatJoinKeys(MarkKeys, registry);
++    }
+     if (!JoinFilters.empty()) {
+         NJson::TJsonValue filters(NJson::EJsonValueType::JSON_ARRAY);
+         for (const auto& filter : JoinFilters) {
+```
+
+**File**: `ydb/core/kqp/opt/rbo/global_pruning.cpp` (modified, +33/-4)
+```diff
+@@ -2,6 +2,29 @@
+ 
+ namespace NKikimr::NKqp {
+ 
++namespace {
++
++void PruneUnusedInLookupCaptures(TOpAddDependencies& op, const TSubplanEntry& subplan) {
++    const auto& captures = op.GetDependencies();
++    const auto& liveOut = GetLiveOut(&op);
++    auto keep = captures.Keys();
++    for (const auto& [local, capture] : captures.Items()) {
++        // The frontend may list the IN lookup as an external column. The caller
++        // supplies it for the comparison, so the subquery only needs a capture
++        // when its own operators use the local ID.
++        if (subplan.Tuple.Unordered().Contains(capture.Outer) && !liveOut.Contains(local)) {
++            keep.Remove(local);
++        }
++    }
++    if (keep != captures.Keys()) {
++        auto retained = captures;
++        retained.RetainKeys(keep);
++        op.SetDependencies(std::move(retained));
++    }
++}
++
++} // namespace
++
+ bool IOperator::PruneOutputs(const TUnorderedIUs&, TExprContext&) {
+     return false;
+ }
+@@ -67,10 +90,16 @@ void TGlobalPruningStage::RunStage(TOpRoot& root, TRBOContext& ctx) {
+                 if (Scope == EPruningScope::AllDefinitions || op.Kind == EOperator::Map) {
+                     op.PruneOutputs(GetLiveOut(&op), ctx.ExprCtx);
+                 }
+-                if (item.SubplanIU && !item.Parent) {
+-                    // Postorder: captures are now pruned, and callers have not
+-                    // been visited yet. Lookup predicates can use these IDs too.
+-                    subplans.RefreshDependencies(*item.SubplanIU);
++                if (item.SubplanIU) {
++                    const auto& subplan = subplans.At(*item.SubplanIU);
++                    if (Scope == EPruningScope::AllDefinitions && subplan.Type == ESubplanType::IN_SUBPLAN
++                        && op.Kind == EOperator::AddDependencies) {
++                        PruneUnusedInLookupCaptures(CastOperator<TOpAddDependencies>(op), subplan);
++                    }
++                    if (!item.Parent) {
++                        // This scope's captures have been pruned in postorder.
++                        subplans.RefreshDependencies(*item.SubplanIU);
++                    }
+                 }
+             }
+         }
+```
+
+**File**: `ydb/core/kqp/opt/rbo/kqp_operator.cpp` (modified, +34/-1)
+```diff
+@@ -489,7 +489,35 @@ TOpJoin::TOpJoin(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right,
+     , JoinKind(std::move(kind))
+     , JoinKeys(std::move(keys))
+     , JoinFilters(filters)
+-{}
++{
++    Y_ENSURE(JoinKind != "LeftMark", "A mark join needs its mark");
++}
++
++TOpJoin::TOpJoin(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right, TPositionHandle pos,
++    TJoinIUs keys, TJoinIUs markKeys, TInfoUnitId markOutput)
++    : IBinaryOperator(EOperator::Join, pos, std::move(left), std::move(right))
++    , JoinKind("LeftMark")
++    , JoinKeys(std::move(keys))
++    , MarkKeys(std::move(markKeys))
++    , MarkOutput(markOutput)
++{
++    // A null in a mark key is unknown, never equal.
++    Y_ENSURE(!HasEqualNullsKey(MarkKeys), "Mark keys cannot use IS NOT DISTINCT FROM");
++    Y_ENSURE(!JoinKeys.Items().empty() || !MarkKeys.Items().empty(), "A mark join needs keys");
++}
++
++TIntrusivePtr<TOpJoin> TOpJoin::WithInputs(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right, TJoinIUs keys) const {
++    if (IsMarkJoin()) {
++        return MakeIntrusive<TOpJoin>(std::move(left), std::move(right), Pos, std::move(keys), MarkKeys, *MarkOutput);
++    }
++    return MakeIntrusive<TOpJoin>(std::move(left), std::move(right), Pos, JoinKind, std::move(keys), JoinFilters);
++}
++
++TJoinIUs::TPairs TOpJoin::GetAllKeys() const {
++    auto keys = JoinKeys.Items();
++    keys.insert(keys.end(), MarkKeys.Items().begin(), MarkKeys.Items().end());
++    return keys;
++}
+ 
+ void TOpJoin::ComputeOutputIUs() {
+     Y_ENSURE(!GetLeftInput()->GetOutputIUs().HasAny(GetRightInput()->GetOutputIUs()),
+@@ -501,6 +529,9 @@ void TOpJoin::ComputeOutputIUs() {
+     if (JoinOutputsRight(JoinKind)) {
+         result.UnionWith(GetRightInput()->GetOutputIUs());
+     }
++    if (MarkOutput) {
++        result.Add(*MarkOutput);
++    }
+     Props.OutputIUs = std::move(result);
+ }
+ 
+@@ -515,6 +546,8 @@ const TUnorderedIUs& TOpJoin::GetUniqueRawInputIUs() const {
+ TUnorderedIUs TOpJoin::GetUsedIUs(TPlanProps& props) {
+     auto result = JoinKeys.Left();
+     result.UnionWith(JoinKeys.Right());
++    result.UnionWith(MarkKeys.Left());
++    result.UnionWith(MarkKeys.Right());
+     for (const auto& filter : JoinFilters) {
+         filter.BindPlanProps(&props);
+         result.UnionWith(filter.GetInputIUs(false, true));
+```
+
+**File**: `ydb/core/kqp/opt/rbo/kqp_operator.h` (modified, +18/-0)
+```diff
+@@ -1093,6 +1093,21 @@ class TOpJoin: public IBinaryOperator {
+     TOpJoin(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TPositionHandle pos, TString joinKind,
+             TJoinIUs joinKeys, const TVector<TExpression>& joinFilters);
+ 
++    // A LeftMark join keeps every left row and adds markOutput, the three-valued result of IN as an Optional<Bool>:
++    // true when a right row of the group matches on the mark keys, null when none matches but a null in a mark
++    // key leaves a match unknown, false otherwise. The join keys only group the rows. They alone shuffle the
++    // inputs, since the mark of a row depends on every right row of its group.
++    TOpJoin(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TPositionHandle pos, TJoinIUs joinKeys,
++            TJoinIUs markKeys, TInfoUnitId markOutput);
++
++    // This join over other inputs and keys, with the same kind, filters and mark, to replace it in the plan.
++    TIntrusivePtr<TOpJoin> WithInputs(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TJoinIUs joinKeys) const;
++
++    bool IsMarkJoin() const { return MarkOutput.has_value(); }
++
++    // The join keys, then the mark keys: the key order of the physical join.
++    TJoinIUs::TPairs GetAllKeys() const;
++
+     const TUnorderedIUs& GetUniqueRawInputIUs() const override;
+     virtual TUnorderedIUs GetUsedIUs(TPlanProps& props) override;
+     virtual TVector<std::reference_wrapper<const TExpression>> GetExpressions() const override;
+@@ -1112,6 +1127,9 @@ class TOpJoin: public IBinaryOperator {
+     TString JoinKind;
+     TJoinIUs JoinKeys;
+     TVector<TExpression> JoinFilters;
++    // Set only for a LeftMark join.
++    TJoinIUs MarkKeys;
++    std::optional<TInfoUnitId> MarkOutput;
+ 
+ protected:
+     TIntrusivePtr<IOperator> CopyImpl(TInfoUnitRegistry& registry, TSubstitutions& renames) const override;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61653** (2026-12-02): dq streamlookup join: fix counters for migrated queries (YQ-5907) (#6… (@yumkam)
-- **PR #61636** (2026-12-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61633** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61624** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61623** (closed): fix replication: finish EnableCdcKeyRangePartitioning rename (@naspirato)
-- **PR #61622** (2026-12-02): fix replication : restore the build after the CDC KeyRange feature flag rename (@rgnlax)
+- **PR #62007** (2026-12-05): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62006** (2026-12-05): Support shared data atomic publication with older standard libraries (@iddqdex)
+- **PR #62005** (2026-12-05): [Backport stable-26-4-1] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62004** (2026-12-05): [Backport stable-26-3] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62003** (2026-12-05): [Backport stable-26-2] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62002** (2026-12-05): [Backport stable-26-1] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
 
 ---
 
@@ -2590,41 +2563,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. FullSync blocked by group GenerationChange
+## X. decide topic following for schema sync at create
 
 **RULE**:
-When implementing operations in `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/protos/replication.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81a70da5`: FullSync blocked by group GenerationChange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c26c83b`: decide topic following for schema sync at create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/protos/replication.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
-    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-        TEnvironmentSetup env{{
-            .NodeCount = 8,
-            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-            },
-            .EnablePhantomFlagStorage = true,
-        }};
-        env.CreateBoxAndPool(1, 1);
-        env.Sim(TDuration::Seconds(30));
-        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-        const TActorId target = info->GetActorId(1);
-        const TVDiskID targetVDisk = info->GetVDiskId(1);
-        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-        env.Runtime->Send(new IEventHandle(target, edge,
-            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-        auto blockResult = env.Wai
+        // Topics under the roots follow too. Set with Enabled when EnableTopicReplication is on.
+        optional bool FollowTopics = 2;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2634,7 +2588,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81a70da5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c26c83b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

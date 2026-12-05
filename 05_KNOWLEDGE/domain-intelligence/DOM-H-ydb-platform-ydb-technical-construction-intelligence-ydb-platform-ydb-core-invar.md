@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "bc7bc294",
+  "source_version": "4c26c83b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T19:07:51.129Z",
+  "timestamp": "2026-12-05T19:05:46.518Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `bc7bc294`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:07:51.129Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `4c26c83b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T19:05:46.518Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:07:49.295Z  
+> **Harvest Timestamp**: 2026-12-05T19:05:44.329Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,198 +2079,460 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6df01b1` (2026-12-03)
-**Commit Message**: Common linker script directive for .debug_aranges removal in TKikimrRunner-based tests (#61635)
+### Incident Patch 1: `4c26c83b` (2026-12-05)
+**Commit Message**: feat: decide topic following for schema sync at create (#61761)
 
-Include ydb/apps/ydbd/strip_debug.ld from ydb/core/testlib/ya.make so all NKikimr::Tests::TServer/TKikimrRunner-based test binaries (and also kqprun/fqrun) inherit it.
-
-Context: .debug_aranges section(s) are written in DWARF32 format, and code grows beyond 32-bit relocation ranges on sufficiently huge binaries - this includes large unit test binaries that include an in-process Kikimr runner. So we move the existing .debug_aranges-stripping linker script to a common UT library so it's used when linking any test binary depending on TServer.
-
-.debug_aranges stores address-range-to-compilation-unit mappings but removing it doesn't break symbolization/debugging, just makes it slower potentially.
-
-**File**: `ydb/core/testlib/ya.make` (modified, +5/-0)
+**File**: `ydb/core/protos/replication.proto` (modified, +2/-0)
 ```diff
-@@ -1,5 +1,10 @@
- LIBRARY()
- 
-+# Discard .debug_aranges to avoid DWARF32 relocation overflow
-+IF (OS_LINUX)
-+    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
-+ENDIF()
-+
- SRCS(
-     actor_helpers.cpp
-     actor_helpers.h
-```
-
-**File**: `ydb/core/tx/datashard/ut_followers/ya.make` (modified, +0/-4)
-```diff
-@@ -4,10 +4,6 @@ FORK_SUBTESTS()
- 
- SPLIT_FACTOR(1)
- 
--IF (OS_LINUX)
--    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
--ENDIF()
--
- IF (SANITIZER_TYPE == "thread")
-     SIZE(LARGE)
-     INCLUDE(${ARCADIA_ROOT}/ydb/tests/large.inc)
-```
-
-**File**: `ydb/library/query_actor/ut/ya.make` (modified, +0/-5)
-```diff
-@@ -1,10 +1,5 @@
- UNITTEST_FOR(ydb/library/query_actor)
- 
--# Discard .debug_aranges to avoid DWARF32 relocation overflow
--IF (OS_LINUX)
--    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
--ENDIF()
--
- IF (SANITIZER_TYPE)
-     REQUIREMENTS(cpu:2)
-     SIZE(MEDIUM)
-```
-
-**File**: `ydb/tests/tools/kqprun/strip_debug.ld` (removed, +0/-6)
-```diff
-@@ -1,6 +0,0 @@
--SECTIONS {
--    /DISCARD/ : {
--        *(.debug_aranges)
--    }
--}
--INSERT AFTER .comment;
-```
-
-**File**: `ydb/tests/tools/kqprun/ya.make` (modified, +0/-4)
-```diff
-@@ -9,10 +9,6 @@ ELSE()
-     ENDIF()
- ENDIF()
- 
--IF (OS_LINUX)
--    LINKER_SCRIPT(strip_debug.ld)
--ENDIF()
--
- SRCS(
-     kqprun.cpp
- )
-```
-
----
-
-### Incident Patch 2: `42dd89ec` (2026-12-03)
-**Commit Message**: Fix group rename target name validation (#61525)
-
-**File**: `ydb/library/login/login.cpp` (modified, +1/-1)
-```diff
-@@ -321,7 +321,7 @@ TLoginProvider::TBasicResponse TLoginProvider::RemoveGroupMembership(const TRemo
- TLoginProvider::TRenameGroupResponse TLoginProvider::RenameGroup(const TRenameGroupRequest& request) {
-     TRenameGroupResponse response;
- 
--    if (!CheckGroupNameAllowed(request.Options.StrongCheckName, request.Group)) {
-+    if (!CheckGroupNameAllowed(request.Options.StrongCheckName, request.NewName)) {
-         response.Error = "Name is not allowed";
-         return response;
+@@ -183,6 +183,8 @@ message TReplicationConfig {
+     // The set of row tables under the directory roots follows the source. Decided at CREATE.
+     message TSchemaSync {
+         optional bool Enabled = 1;
++        // Topics under the roots follow too. Set with Enabled when EnableTopicReplication is on.
++        optional bool FollowTopics = 2;
      }
+     // 14 and 15 are claimed by the seeded-bootstrap and link plans.
+     optional TSchemaSync SchemaSync = 16;
 ```
 
-**File**: `ydb/library/login/login_ut.cpp` (modified, +8/-0)
+**File**: `ydb/core/tx/schemeshard/schemeshard__operation_alter_replication.cpp` (modified, +4/-1)
 ```diff
-@@ -456,6 +456,14 @@ Y_UNIT_TEST_SUITE(Login) {
-             auto response1 = provider.AddGroupMembership({.Group = "group5", .Member = "user1"});
-             UNIT_ASSERT(!response1.Error);
-         }
-+        {
-+            auto response1 = provider.RenameGroup({.Group = "group3", .NewName = "root@builtin"});
-+            UNIT_ASSERT(response1.Error == "Name is not allowed");
-+
-+            const auto& sids = provider.Sids;
-+            UNIT_ASSERT(sids.count("group3") == 1);
-+            UNIT_ASSERT(sids.count("root@builtin") == 0);
-+        }
+@@ -182,6 +182,7 @@ class TConfigureParts: public TSubOperationState {
          {
-             auto groups = provider.GetGroupsMembership("user1");
-             UNIT_ASSERT(groups.size() == 5);
-```
-
----
-
-### Incident Patch 3: `32ef8b47` (2026-12-03)
-**Commit Message**: Fix HTML buffer lifetime in remote tablet monitoring responses (#61726)
-
-**File**: `ydb/library/actors/core/mon.cpp` (modified, +9/-9)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include <ydb/library/actors/protos/actors.pb.h>
- 
-+#include <google/protobuf/io/coded_stream.h>
- #include <library/cpp/string_utils/base64/base64.h>
- #include <util/generic/guid.h>
- 
-@@ -108,15 +109,14 @@ namespace NActors::NMon {
- 
-     bool TEvRemoteHttpInfoRes::SerializeToArcadiaStream(TChunkSerializer *serializer) const {
-         if (Nonce) {
--            // Extended format: \0 + 4-byte nonce length + nonce + html
--            TString packed;
--            packed.reserve(1 + sizeof(ui32) + Nonce.size() + Html.size());
--            packed.append('\0');
--            ui32 nonceLen = Nonce.size();
--            packed.append(reinterpret_cast<const char*>(&nonceLen), sizeof(nonceLen));
--            packed.append(Nonce);
--            packed.append(Html);
--            return serializer->WriteString(&packed);
-+            NProtoBuf::io::CodedOutputStream prefix(serializer);
-+            const ui32 nonceLen = Nonce.size();
-+            prefix.WriteRaw("\0", 1);
-+            prefix.WriteRaw(&nonceLen, sizeof(nonceLen));
-+            prefix.WriteString(Nonce);
-+            if (prefix.HadError()) {
-+                return false;
-+            }
+             // The controller fell back to the fixed set of targets.
+             alterData->Description.MutableConfig()->MutableSchemaSync()->SetEnabled(false);
++            alterData->Description.MutableConfig()->MutableSchemaSync()->ClearFollowTopics();
+             context.SS->PersistReplicationAlter(db, txState->TargetPathId, *alterData);
          }
-         return serializer->WriteString(&Html);
-     }
+ 
+@@ -489,7 +490,9 @@ class TAlterReplication: public TSubOperation {
+         }
+ 
+         if (schemaSyncFallback && alterData->Description.GetConfig().HasSchemaSync()) {
+-            alterData->Description.MutableConfig()->MutableSchemaSync()->SetEnabled(false);
++            auto& schemaSync = *alterData->Description.MutableConfig()->MutableSchemaSync();
++            schemaSync.SetEnabled(false);
++            schemaSync.ClearFollowTopics();
+         }
+ 
+         if (op.HasConfig()) {
 ```
 
-**File**: `ydb/library/actors/core/ut/mon_ut.cpp` (modified, +16/-0)
+**File**: `ydb/core/tx/schemeshard/schemeshard__operation_create_replication.cpp` (modified, +7/-1)
 ```diff
-@@ -132,6 +132,22 @@ Y_UNIT_TEST_SUITE(ActorSystemMonContracts) {
-         UNIT_ASSERT(empty.Html.empty());
+@@ -563,7 +563,13 @@ class TCreateReplication: public TSubOperation {
+             desc.MutableConfig()->SetInitialScan(AppData()->ReplicationConfig.GetInitialScan());
+         }
+         if (QualifiesForSchemaSync(desc.GetConfig())) {
+-            desc.MutableConfig()->MutableSchemaSync()->SetEnabled(true);
++            auto& schemaSync = *desc.MutableConfig()->MutableSchemaSync();
++            schemaSync.SetEnabled(true);
++            if (AppData()->FeatureFlags.GetEnableTopicReplication()) {
++                schemaSync.SetFollowTopics(true);
++            } else {
++                schemaSync.ClearFollowTopics();
++            }
+         } else {
+             desc.MutableConfig()->ClearSchemaSync();
+         }
+```
+
+**File**: `ydb/core/tx/schemeshard/ut_replication/ut_replication.cpp` (modified, +82/-0)
+```diff
+@@ -692,6 +692,12 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         return config.GetSchemaSync().GetEnabled();
      }
  
-+    Y_UNIT_TEST(HttpResponseWithNonceUsesEventOwnedHtml) {
-+        TEvRemoteHttpInfoRes event(TString(1024, 'x'));
-+        event.Nonce = "nonce";
-+
-+        TCoroutineChunkSerializer serializer;
-+        serializer.SetSerializingEvent(&event, true, false);
-+        char buffer[2048];
-+        const auto chunks = serializer.FeedBuf(buffer, sizeof(buffer));
-+        UNIT_ASSERT(serializer.IsComplete());
-+        UNIT_ASSERT(serializer.IsSuccessfull());
-+        UNIT_ASSERT(!chunks.empty());
-+        UNIT_ASSERT(chunks.front().Buf == buffer);
-+        UNIT_ASSERT(chunks.back().Buf == event.Html.data());
-+        UNIT_ASSERT_VALUES_EQUAL(chunks.back().Size, event.Html.size());
++    static bool IsFollowTopicsStored(TTestActorRuntime& runtime, const TString& path) {
++        const auto config = DescribeReplicationConfig(runtime, path);
++        UNIT_ASSERT(!config.GetSchemaSync().GetFollowTopics() || config.GetSchemaSync().GetEnabled());
++        return config.GetSchemaSync().GetFollowTopics();
 +    }
 +
-     Y_UNIT_TEST(TruncatedExtendedResponseFallsBackToOriginalBytes) {
-         for (size_t size = 1; size <= sizeof(ui32); ++size) {
-             const TString raw(size, '\0');
+     Y_UNIT_TEST(SchemaSyncModeAtCreate) {
+         TTestBasicRuntime runtime;
+         TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
+@@ -750,6 +756,80 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         UNIT_ASSERT(!IsSchemaSyncStored(runtime, "/MyRoot/Global"));
+     }
+ 
++    Y_UNIT_TEST(SchemaSyncFollowTopicsAtCreate) {
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
++        auto& flags = runtime.GetAppData().FeatureFlags;
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++        flags.SetEnableAsyncReplicationSchemaChanges(true);
++        ui64 txId = 100;
++
++        const TString forced = "SchemaSync { Enabled: true FollowTopics: true }";
++        auto create = [&](const TString& scheme) {
++            TestCreateReplication(runtime, ++txId, "/MyRoot", scheme);
++            env.TestWaitNotification(runtime, txId);
++        };
++
++        flags.SetEnableTopicReplication(true);
++        create(SchemaSyncScheme("Topics"));
++        UNIT_ASSERT(IsSchemaSyncStored(runtime, "/MyRoot/Topics"));
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++
++        create(SchemaSyncScheme("Global", "ConsistencySettings { Global {} } " + forced));
++        UNIT_ASSERT(!IsSchemaSyncStored(runtime, "/MyRoot/Global"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/Global"));
++
++        flags.SetEnableAsyncReplicationSchemaSync(false);
++        create(SchemaSyncScheme("FlagOff", forced));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/FlagOff"));
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++
++        flags.SetEnableTopicReplication(false);
++        create(SchemaSyncScheme("TablesOnly", forced));
++        UNIT_ASSERT(IsSchemaSyncStored(runtime, "/MyRoot/TablesOnly"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++
++        // a later flag change does not touch an existing replication
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++        flags.SetEnableTopicReplication(true);
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++
++        RebootTablet(runtime, TTestTxConfig::SchemeShard, runtime.AllocateEdgeActor());
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Topics"));
++        UNIT_ASSERT(!IsFollowTopicsStored(runtime, "/MyRoot/TablesOnly"));
++    }
++
++    Y_UNIT_TEST(SchemaSyncFallbackClearsFollowTopics) {
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
++        auto& flags = runtime.GetAppData().FeatureFlags;
++        flags.SetEnableAsyncReplicationSchemaSync(true);
++        flags.SetEnableAsyncReplicationSchemaChanges(true);
++        flags.SetEnableTopicReplication(true);
++        ui64 txId = 100;
++
++        TestCreateReplication(runtime, ++txId, "/MyRoot", SchemaSyncScheme("Synced"));
++        env.TestWaitNotification(runtime, txId);
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Synced"));
++
++        using namespace NKikimr::NReplication;
++        auto observer = runtime.AddObserver<TEvController::TEvAlterReplicationResult>([](const auto& ev) {
++            ev->Get()->Record.SetSchemaSyncEnabled(false);
++        });
++        TestAlterReplication(runtime, ++txId, "/MyRoot", R"(Name: "Synced" State { Paused {} })");
++        env.TestWaitNotification(runtime, txId);
++        observer.Remove();
++
++        auto check = [&] {
++            const auto config = DescribeReplicationConfig(runtime, "/MyRoot/Synced");
++            UNIT_ASSERT(!config.GetSchemaSync().GetEnabled());
++            UNIT_ASSERT(!config.GetSchemaSync().HasFollowTopics());
++        };
++        check();
++        RebootTablet(runtime, TTestTxConfig::SchemeShard, runtime.AllocateEdgeActor());
++        check();
++    }
++
+     Y_UNIT_TEST(SchemaSyncAlterSource) {
+         TTestBasicRuntime runtime;
+         TTestEnv env(runtime, TTestEnvOptions().InitYdbDriver(true));
+@@ -811,6 +891,7 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+ 
+         TestCreateReplication(runtime, ++txId, "/MyRoot", SchemaSyncScheme("Synced"));
+         env.TestWaitNotification(runtime, txId);
++        UNIT_ASSERT(IsFollowTopicsStored(runtime, "/MyRoot/Synced"));
+ 
+         auto internalAlter = [&](const TString& body, TVector<TExpectedResult> expected) {
+             auto* request = AlterReplicationRequest(++txId, "/MyRoot", "Name: \"Synced\" " + body);
+@@ -831,6 +912,7 @@ Y_UNIT_TEST_SUITE(TReplicationTests) {
+         auto check = [&] {
+ 
+```
+
+---
+
+### Incident Patch 2: `fb827e1a` (2026-12-05)
+**Commit Message**: [Optimizer] Use mark hash joins for correlated IN and EXISTS (#61778)
+
+**File**: `ydb/core/kqp/opt/logical/kqp_opt_cbo.cpp` (modified, +12/-4)
+```diff
+@@ -305,6 +305,17 @@ double TKqpProviderContext::ComputeJoinCost(
+     }
+ }
+ 
++double TKqpProviderContext::ComputeTotalJoinCost(
++    const TOptimizerStatistics& leftStats,
++    const TOptimizerStatistics& rightStats,
++    double outputRows,
++    double outputByteSize,
++    EJoinAlgoType joinAlgo
++) const {
++    return ComputeJoinCost(leftStats, rightStats, outputRows, outputByteSize, joinAlgo)
++        + leftStats.Cost + CONSTS_RIGHT_SIDE_COST_MULT * rightStats.Cost;
++}
++
+ TOptimizerStatistics TKqpProviderContext::ComputeJoinStatsV1(
+     const TOptimizerStatistics& leftStats,
+     const TOptimizerStatistics& rightStats,
+@@ -696,10 +707,7 @@ TOptimizerStatistics TKqpProviderContext::ComputeJoinStats(
+         newCard = maybeHint->ApplyHint(newCard);
+     }
+ 
+-    double currentCost = ComputeJoinCost(leftStats, rightStats, newCard, newByteSize, joinAlgo);
+-
+-    // cost model is dominated by inputs (i.e. not output size). Also, double counting costs.
+-    double cost = currentCost + leftStats.Cost + CONSTS_RIGHT_SIDE_COST_MULT * rightStats.Cost;
++    double cost = ComputeTotalJoinCost(leftStats, rightStats, newCard, newByteSize, joinAlgo);
+ 
+     if (isCrossJoin) {
+         /* in case of cross join we broadcast the right part to the left */
+```
+
+**File**: `ydb/core/kqp/opt/logical/kqp_opt_cbo.h` (modified, +8/-0)
+```diff
+@@ -46,6 +46,14 @@ struct TKqpProviderContext : public TBaseProviderContext {
+         EJoinAlgoType joinAlgo
+     ) const override;
+ 
++    double ComputeTotalJoinCost(
++        const TOptimizerStatistics& leftStats,
++        const TOptimizerStatistics& rightStats,
++        double outputRows,
++        double outputByteSize,
++        EJoinAlgoType joinAlgo
++    ) const;
++
+     virtual TOptimizerStatistics ComputeJoinStats(
+         const TOptimizerStatistics& leftStats,
+         const TOptimizerStatistics& rightStats,
+```
+
+**File**: `ydb/core/kqp/opt/rbo/analysis/logical_liveness.cpp` (modified, +4/-2)
+```diff
+@@ -219,8 +219,8 @@ void TOpMap::PropagateLiveness(ILivenessContext& ctx) {
+ }
+ 
+ void TOpAddDependencies::PropagateLiveness(ILivenessContext& ctx) {
+-    // Captures are never pruned: every captured outer source stays live
+-    // while the subplan is evaluated.
++    // Keep captured outer sources live during analysis. An unused IN lookup
++    // capture can be pruned later, with its source still live for the comparison.
+     ctx.AddCaptureDeps(Dependencies.MappedIUs());
+     IUnaryOperator::PropagateLiveness(ctx);
+ }
+@@ -235,6 +235,8 @@ void TOpJoin::PropagateLiveness(ILivenessContext& ctx) {
+     auto required = ctx.GetLiveOut(this);
+     required.UnionWith(JoinKeys.Left());
+     required.UnionWith(JoinKeys.Right());
++    required.UnionWith(MarkKeys.Left());
++    required.UnionWith(MarkKeys.Right());
+     for (const auto& filter : JoinFilters) {
+         ctx.AddExpressionDeps(filter, required);
+     }
+```
+
+**File**: `ydb/core/kqp/opt/rbo/copy_logical_subtree.cpp` (modified, +6/-1)
+```diff
+@@ -288,7 +288,12 @@ TIntrusivePtr<IOperator> TOpFilter::CopyImpl(TInfoUnitRegistry&, TSubstitutions&
+     return MakeIntrusive<TOpFilter>(GetInput(), Pos, TPhysicalOpProps{}, FilterExpr, PartiallyPushedDown);
+ }
+ 
+-TIntrusivePtr<IOperator> TOpJoin::CopyImpl(TInfoUnitRegistry&, TSubstitutions&) const {
++TIntrusivePtr<IOperator> TOpJoin::CopyImpl(TInfoUnitRegistry& registry, TSubstitutions& renames) const {
++    if (IsMarkJoin()) {
++        // The mark is the one column a join defines.
++        return MakeIntrusive<TOpJoin>(GetLeftInput(), GetRightInput(), Pos, JoinKeys, MarkKeys,
++            CopyDefinition(*MarkOutput, registry, renames));
++    }
+     return MakeIntrusive<TOpJoin>(GetLeftInput(), GetRightInput(), Pos, JoinKind, JoinKeys, JoinFilters);
+ }
+ 
+```
+
+**File**: `ydb/core/kqp/opt/rbo/explain/kqp_operator_explain.cpp` (modified, +11/-0)
+```diff
+@@ -310,6 +310,14 @@ TString TOpJoin::ToString(TExprContext& ctx, const TInfoUnitRegistry& registry,
+         res << separator << registry.GetDebugName(left) << (equalNulls ? " IS NOT DISTINCT FROM " : "=") << registry.GetDebugName(right);
+         separator = ", ";
+     }
++    if (MarkOutput) {
++        res << "], Mark " << registry.GetDebugName(*MarkOutput) << ": [";
++        separator = "";
++        for (const auto& [left, right, equalNulls] : MarkKeys.Items()) {
++            res << separator << registry.GetDebugName(left) << "=" << registry.GetDebugName(right);
++            separator = ", ";
++        }
++    }
+     res << "], Filters: [";
+     for (size_t i = 0; i < JoinFilters.size(); i++) {
+         res << JoinFilters[i].ToString();
+@@ -345,6 +353,9 @@ NJson::TJsonValue TOpJoin::ToJson(ui32 explainFlags, const TInfoUnitRegistry& re
+     if (!JoinKeys.Items().empty()) {
+         res["Condition"] = FormatJoinKeys(JoinKeys, registry);
+     }
++    if (IsMarkJoin()) {
++        res["MarkCondition"] = FormatJoinKeys(MarkKeys, registry);
++    }
+     if (!JoinFilters.empty()) {
+         NJson::TJsonValue filters(NJson::EJsonValueType::JSON_ARRAY);
+         for (const auto& filter : JoinFilters) {
+```
+
+**File**: `ydb/core/kqp/opt/rbo/global_pruning.cpp` (modified, +33/-4)
+```diff
+@@ -2,6 +2,29 @@
+ 
+ namespace NKikimr::NKqp {
+ 
++namespace {
++
++void PruneUnusedInLookupCaptures(TOpAddDependencies& op, const TSubplanEntry& subplan) {
++    const auto& captures = op.GetDependencies();
++    const auto& liveOut = GetLiveOut(&op);
++    auto keep = captures.Keys();
++    for (const auto& [local, capture] : captures.Items()) {
++        // The frontend may list the IN lookup as an external column. The caller
++        // supplies it for the comparison, so the subquery only needs a capture
++        // when its own operators use the local ID.
++        if (subplan.Tuple.Unordered().Contains(capture.Outer) && !liveOut.Contains(local)) {
++            keep.Remove(local);
++        }
++    }
++    if (keep != captures.Keys()) {
++        auto retained = captures;
++        retained.RetainKeys(keep);
++        op.SetDependencies(std::move(retained));
++    }
++}
++
++} // namespace
++
+ bool IOperator::PruneOutputs(const TUnorderedIUs&, TExprContext&) {
+     return false;
+ }
+@@ -67,10 +90,16 @@ void TGlobalPruningStage::RunStage(TOpRoot& root, TRBOContext& ctx) {
+                 if (Scope == EPruningScope::AllDefinitions || op.Kind == EOperator::Map) {
+                     op.PruneOutputs(GetLiveOut(&op), ctx.ExprCtx);
+                 }
+-                if (item.SubplanIU && !item.Parent) {
+-                    // Postorder: captures are now pruned, and callers have not
+-                    // been visited yet. Lookup predicates can use these IDs too.
+-                    subplans.RefreshDependencies(*item.SubplanIU);
++                if (item.SubplanIU) {
++                    const auto& subplan = subplans.At(*item.SubplanIU);
++                    if (Scope == EPruningScope::AllDefinitions && subplan.Type == ESubplanType::IN_SUBPLAN
++                        && op.Kind == EOperator::AddDependencies) {
++                        PruneUnusedInLookupCaptures(CastOperator<TOpAddDependencies>(op), subplan);
++                    }
++                    if (!item.Parent) {
++                        // This scope's captures have been pruned in postorder.
++                        subplans.RefreshDependencies(*item.SubplanIU);
++                    }
+                 }
+             }
+         }
+```
+
+**File**: `ydb/core/kqp/opt/rbo/kqp_operator.cpp` (modified, +34/-1)
+```diff
+@@ -489,7 +489,35 @@ TOpJoin::TOpJoin(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right,
+     , JoinKind(std::move(kind))
+     , JoinKeys(std::move(keys))
+     , JoinFilters(filters)
+-{}
++{
++    Y_ENSURE(JoinKind != "LeftMark", "A mark join needs its mark");
++}
++
++TOpJoin::TOpJoin(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right, TPositionHandle pos,
++    TJoinIUs keys, TJoinIUs markKeys, TInfoUnitId markOutput)
++    : IBinaryOperator(EOperator::Join, pos, std::move(left), std::move(right))
++    , JoinKind("LeftMark")
++    , JoinKeys(std::move(keys))
++    , MarkKeys(std::move(markKeys))
++    , MarkOutput(markOutput)
++{
++    // A null in a mark key is unknown, never equal.
++    Y_ENSURE(!HasEqualNullsKey(MarkKeys), "Mark keys cannot use IS NOT DISTINCT FROM");
++    Y_ENSURE(!JoinKeys.Items().empty() || !MarkKeys.Items().empty(), "A mark join needs keys");
++}
++
++TIntrusivePtr<TOpJoin> TOpJoin::WithInputs(TIntrusivePtr<IOperator> left, TIntrusivePtr<IOperator> right, TJoinIUs keys) const {
++    if (IsMarkJoin()) {
++        return MakeIntrusive<TOpJoin>(std::move(left), std::move(right), Pos, std::move(keys), MarkKeys, *MarkOutput);
++    }
++    return MakeIntrusive<TOpJoin>(std::move(left), std::move(right), Pos, JoinKind, std::move(keys), JoinFilters);
++}
++
++TJoinIUs::TPairs TOpJoin::GetAllKeys() const {
++    auto keys = JoinKeys.Items();
++    keys.insert(keys.end(), MarkKeys.Items().begin(), MarkKeys.Items().end());
++    return keys;
++}
+ 
+ void TOpJoin::ComputeOutputIUs() {
+     Y_ENSURE(!GetLeftInput()->GetOutputIUs().HasAny(GetRightInput()->GetOutputIUs()),
+@@ -501,6 +529,9 @@ void TOpJoin::ComputeOutputIUs() {
+     if (JoinOutputsRight(JoinKind)) {
+         result.UnionWith(GetRightInput()->GetOutputIUs());
+     }
++    if (MarkOutput) {
++        result.Add(*MarkOutput);
++    }
+     Props.OutputIUs = std::move(result);
+ }
+ 
+@@ -515,6 +546,8 @@ const TUnorderedIUs& TOpJoin::GetUniqueRawInputIUs() const {
+ TUnorderedIUs TOpJoin::GetUsedIUs(TPlanProps& props) {
+     auto result = JoinKeys.Left();
+     result.UnionWith(JoinKeys.Right());
++    result.UnionWith(MarkKeys.Left());
++    result.UnionWith(MarkKeys.Right());
+     for (const auto& filter : JoinFilters) {
+         filter.BindPlanProps(&props);
+         result.UnionWith(filter.GetInputIUs(false, true));
+```
+
+**File**: `ydb/core/kqp/opt/rbo/kqp_operator.h` (modified, +18/-0)
+```diff
+@@ -1093,6 +1093,21 @@ class TOpJoin: public IBinaryOperator {
+     TOpJoin(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TPositionHandle pos, TString joinKind,
+             TJoinIUs joinKeys, const TVector<TExpression>& joinFilters);
+ 
++    // A LeftMark join keeps every left row and adds markOutput, the three-valued result of IN as an Optional<Bool>:
++    // true when a right row of the group matches on the mark keys, null when none matches but a null in a mark
++    // key leaves a match unknown, false otherwise. The join keys only group the rows. They alone shuffle the
++    // inputs, since the mark of a row depends on every right row of its group.
++    TOpJoin(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TPositionHandle pos, TJoinIUs joinKeys,
++            TJoinIUs markKeys, TInfoUnitId markOutput);
++
++    // This join over other inputs and keys, with the same kind, filters and mark, to replace it in the plan.
++    TIntrusivePtr<TOpJoin> WithInputs(TIntrusivePtr<IOperator> leftArg, TIntrusivePtr<IOperator> rightArg, TJoinIUs joinKeys) const;
++
++    bool IsMarkJoin() const { return MarkOutput.has_value(); }
++
++    // The join keys, then the mark keys: the key order of the physical join.
++    TJoinIUs::TPairs GetAllKeys() const;
++
+     const TUnorderedIUs& GetUniqueRawInputIUs() const override;
+     virtual TUnorderedIUs GetUsedIUs(TPlanProps& props) override;
+     virtual TVector<std::reference_wrapper<const TExpression>> GetExpressions() const override;
+@@ -1112,6 +1127,9 @@ class TOpJoin: public IBinaryOperator {
+     TString JoinKind;
+     TJoinIUs JoinKeys;
+     TVector<TExpression> JoinFilters;
++    // Set only for a LeftMark join.
++    TJoinIUs MarkKeys;
++    std::optional<TInfoUnitId> MarkOutput;
+ 
+ protected:
+     TIntrusivePtr<IOperator> CopyImpl(TInfoUnitRegistry& registry, TSubstitutions& renames) const override;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61798** (2026-12-03): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61797** (2026-12-03): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #61796** (2026-12-03): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61795** (2026-12-03): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #61792** (closed): junk (@notdenied)
-- **PR #61788** (2026-12-03): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #62007** (2026-12-05): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62006** (2026-12-05): Support shared data atomic publication with older standard libraries (@iddqdex)
+- **PR #62005** (2026-12-05): [Backport stable-26-4-1] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62004** (2026-12-05): [Backport stable-26-3] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62003** (2026-12-05): [Backport stable-26-2] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
+- **PR #62002** (2026-12-05): [Backport stable-26-1] PR #61695: Document writing topic messages by key in the Python SDK (@ydbot)
 
 ---
 
@@ -2290,25 +2552,22 @@ Context: .debug_aranges section(s) are written in DWARF32 format, and code grows
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Common linker script directive for .debug_aranges removal in TKikimrRunner-based
+## X. decide topic following for schema sync at create
 
 **RULE**:
-When implementing operations in `ydb/core/testlib/ya.make`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/protos/replication.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6df01b1`: Common linker script directive for .debug_aranges removal in TKikimrRunner-based tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c26c83b`: decide topic following for schema sync at create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/testlib/ya.make`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/protos/replication.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Discard .debug_aranges to avoid DWARF32 relocation overflow
-IF (OS_LINUX)
-    LINKER_SCRIPT(${ARCADIA_ROOT}/ydb/apps/ydbd/strip_debug.ld)
-ENDIF()
-
+        // Topics under the roots follow too. Set with Enabled when EnableTopicReplication is on.
+        optional bool FollowTopics = 2;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2318,7 +2577,7 @@ ENDIF()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6df01b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c26c83b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

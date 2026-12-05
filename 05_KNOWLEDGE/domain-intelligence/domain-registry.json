@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T18:53:01.080Z",
+  "last_updated": "2026-12-05T19:05:53.903Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -12834,8 +12834,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "0322fd9b882e49079e605872568067d37b4f3406a9b8c272ba60eb183c9bb526",
-      "created_at": "2026-12-05T18:09:11.411Z"
+      "content_hash": "861f1ed6adf306d968e3871953b892cbf875d1ea1f500579ade206d959082af8",
+      "created_at": "2026-12-05T19:05:53.903Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13848,8 +13848,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "93697aa9bed92d62e2c5c4ea368f00b8afc1a707ae1b655870f9a339e677c330",
-      "created_at": "2026-12-01T21:42:49.952Z"
+      "content_hash": "fc56815ef5543a7ec5118052a898b5257e5c566ae5ab91f5fcd8ee070dd995f5",
+      "created_at": "2026-12-05T19:05:30.413Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -13959,8 +13959,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "6ad5a8ecd78802c74fa63dbf3fc844412dd83aca63a1a28c8863ffb2d4c1f3eb",
-      "created_at": "2026-12-01T21:43:02.683Z"
+      "content_hash": "ed7fe39bdf04cf5ac3858e28100d735d3db61169cc71c2b48596ce69d6ac8309",
+      "created_at": "2026-12-05T19:05:50.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -18535,8 +18535,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "5b2e29fa068f61d529ea84dc62655af5bc7da604c02657ad500ec0b049faaf43",
-      "created_at": "2026-12-03T19:07:51.437Z"
+      "content_hash": "7f10c24cac9fefabb36e91b6281a1e6ba5cf7e9ac39a75db72429006fd3a6e89",
+      "created_at": "2026-12-05T19:05:46.949Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -24596,8 +24596,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "1b110688c9677ca05c04c4290a765a0b503f2e1879b95d02cef7f993052bc2b1",
-      "created_at": "2026-12-02T01:41:20.897Z"
+      "content_hash": "04a98fcd2f6515e7ee4e480688cd56dc1a818595e164481405169b6a36693623",
+      "created_at": "2026-12-05T19:05:52.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",

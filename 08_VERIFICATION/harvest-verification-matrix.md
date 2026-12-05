@@ -16463,3 +16463,5 @@
 | `CYCLE-20261205-BS2S` | `2026-12-05T18:39:48.196Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12470` | Yes (`d7f8477e...`) |
 | `CYCLE-20261205-S85I` | `2026-12-05T18:52:35.526Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`a6f7c334...`) |
 | `CYCLE-20261205-SMKA` | `2026-12-05T18:52:54.202Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12471` | Yes (`5c8fde57...`) |
+| `CYCLE-20261205-8TS5` | `2026-12-05T19:05:30.053Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`a3daa90c...`) |
+| `CYCLE-20261205-9679` | `2026-12-05T19:05:46.149Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12472` | Yes (`b7683223...`) |
