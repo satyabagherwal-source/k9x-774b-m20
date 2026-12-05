@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T12:19:06.529Z",
-    "lastVerified": "2026-12-05T12:19:06.529Z",
+    "lastChecked": "2026-12-05T12:29:14.802Z",
+    "lastVerified": "2026-12-05T12:29:14.802Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T11:47:54.062Z",
-    "lastVerified": "2026-12-05T11:47:54.062Z",
+    "lastChecked": "2026-12-05T12:29:14.794Z",
+    "lastVerified": "2026-12-05T12:29:14.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2075,8 +2075,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T06:30:39.758Z",
-    "lastVerified": "2026-12-05T06:30:39.758Z",
+    "lastChecked": "2026-12-05T12:29:09.805Z",
+    "lastVerified": "2026-12-05T12:29:09.805Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2835,12 +2835,12 @@
     "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T16:49:41.519Z",
-    "lastVerified": "2026-12-01T16:49:41.519Z",
+    "lastChecked": "2026-12-05T12:29:02.617Z",
+    "lastVerified": "2026-12-05T12:29:02.617Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-    "contentHash": "a354d9e7b4ac623e20215700a25fe18d3402f989015d8ce4d218dd8e8eadceb9",
+    "contentHash": "8e5816d14aa140d1841df7064b3d857a8d8daea3188a8d3fed2bde66136fb86a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4192,9 +4192,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-04T12:13:00.148Z",
+    "lastChecked": "2026-12-05T12:29:12.268Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-04T12:13:00.148Z"
+    "lastVerified": "2026-12-05T12:29:12.268Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4698,14 +4698,14 @@
     "officialUrl": "https://github.com/transact-rs/sqlx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T03:54:56.226Z",
-    "lastVerified": "2026-12-04T03:54:56.226Z",
+    "lastChecked": "2026-12-05T12:29:03.792Z",
+    "lastVerified": "2026-12-05T12:29:03.792Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-transact-rs-sqlx",
-    "contentHash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
+    "contentHash": "2a42da87198e155315a5c71cdf15eb09930d94f39c60ec2301afdf1a12a93f2d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6232,9 +6232,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-04T14:50:46.945Z",
+    "lastChecked": "2026-12-05T12:29:07.424Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-04T14:50:46.945Z"
+    "lastVerified": "2026-12-05T12:29:07.424Z"
   },
   "olric-data-olric": {
     "name": "olric-data/olric",
@@ -10292,12 +10292,12 @@
     "lastVerified": "2026-12-02T23:18:15.530Z"
   },
   "joreilly-confetti": {
-    "name": "joreilly/Confetti",
+    "name": "Confetti",
     "officialUrl": "https://github.com/joreilly/Confetti",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T23:18:22.332Z",
-    "lastVerified": "2026-12-02T23:18:22.332Z",
+    "lastChecked": "2026-12-05T12:29:04.959Z",
+    "lastVerified": "2026-12-05T12:29:04.959Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-joreilly-confetti",
@@ -10306,7 +10306,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8a8ff6b9"
   },
   "joshcarty-google-searchconsole": {
     "name": "google-searchconsole",

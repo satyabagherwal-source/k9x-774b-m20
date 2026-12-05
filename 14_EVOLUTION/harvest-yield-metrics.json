@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T12:19:02.987Z",
-  "total_cycles_completed": 15508,
-  "total_learnings_persisted": 15508,
-  "total_rules_promoted": 13469,
+  "last_updated": "2026-12-05T12:29:05.254Z",
+  "total_cycles_completed": 15510,
+  "total_learnings_persisted": 15510,
+  "total_rules_promoted": 13470,
   "history": [
-    {
-      "timestamp": "2026-12-04T21:49:53.030Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T21:59:45.784Z",
-      "repository": "thinkingmachines/Inkling-2-Mini",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T21:59:54.239Z",
       "repository": "emberstack/kubernetes-reflector",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T12:19:02.987Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T12:29:03.479Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T12:29:05.254Z",
+      "repository": "transact-rs/sqlx",
+      "learningId": "learn-github-transact-rs-sqlx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

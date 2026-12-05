@@ -16387,3 +16387,5 @@
 | `CYCLE-20261205-CZ3U` | `2026-12-05T12:08:49.338Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12434` | Yes (`7cb58fbf...`) |
 | `CYCLE-20261205-PT1N` | `2026-12-05T12:18:48.011Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`c7d7e7d6...`) |
 | `CYCLE-20261205-Q4LB` | `2026-12-05T12:19:02.975Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12435` | Yes (`4b4573c4...`) |
+| `CYCLE-20261205-2ZXP` | `2026-12-05T12:29:03.469Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`8e5816d1...`) |
+| `CYCLE-20261205-31AZ` | `2026-12-05T12:29:05.243Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12436` | Yes (`2a42da87...`) |

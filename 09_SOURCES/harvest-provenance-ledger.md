@@ -16420,3 +16420,5 @@ Every entry in this ledger must capture:
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b0ce34c4` | Multi-dimensional audit evidence | 2026-12-05T12:08:49.342Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-05T12:18:48.017Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `eb41b285` | Multi-dimensional audit evidence | 2026-12-05T12:19:02.981Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-05T12:29:03.474Z |
+| `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `8d44fea7` | Multi-dimensional audit evidence | 2026-12-05T12:29:05.248Z |

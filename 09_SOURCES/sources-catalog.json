@@ -545,8 +545,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-pro-rl",
     "license": "Open-Source",
-    "contentHash": "a354d9e7b4ac623e20215700a25fe18d3402f989015d8ce4d218dd8e8eadceb9",
-    "lastHarvestedAt": "2026-12-01T16:49:42.467Z",
+    "contentHash": "8e5816d14aa140d1841df7064b3d857a8d8daea3188a8d3fed2bde66136fb86a",
+    "lastHarvestedAt": "2026-12-05T12:29:03.474Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "4328d858",
+    "sourceVersion": "8d44fea7",
     "license": "Apache-2.0",
-    "contentHash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
-    "lastHarvestedAt": "2026-12-04T03:54:57.632Z",
+    "contentHash": "2a42da87198e155315a5c71cdf15eb09930d94f39c60ec2301afdf1a12a93f2d",
+    "lastHarvestedAt": "2026-12-05T12:29:05.248Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {

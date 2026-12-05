@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T12:19:02.990Z",
+  "last_updated": "2026-12-05T12:29:05.257Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -680,14 +680,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-      "content_hash": "a354d9e7b4ac623e20215700a25fe18d3402f989015d8ce4d218dd8e8eadceb9",
-      "verified_at": "2026-12-01T16:49:42.478Z",
+      "content_hash": "8e5816d14aa140d1841df7064b3d857a8d8daea3188a8d3fed2bde66136fb86a",
+      "verified_at": "2026-12-05T12:29:03.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:49:42.478Z"
+      "last_updated": "2026-12-05T12:29:03.482Z"
     },
     "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF": {
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "2d70d45e8e8338ffa748ae8c6f44a987d58d3e4a08b4a3eebe054125a65b42c6",
-      "verified_at": "2026-12-04T03:54:57.640Z",
+      "content_hash": "2a42da87198e155315a5c71cdf15eb09930d94f39c60ec2301afdf1a12a93f2d",
+      "verified_at": "2026-12-05T12:29:05.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:54:57.640Z"
+      "last_updated": "2026-12-05T12:29:05.256Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",

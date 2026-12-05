@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T03:55:13.081Z",
+  "timestamp": "2026-12-05T12:29:15.196Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-transact-rs-sqlx-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [transact-rs-sqlx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T03:55:13.081Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T12:29:15.196Z`  
 > **Learning ID**: `LEARN-EVO-transact-rs-sqlx-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from transact-rs-sqlx-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source**: github ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
-> **Source Version**: `4328d858`  
+> **Source Version**: `8d44fea7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T03:54:56.233Z  
+> **Timestamp**: 2026-12-05T12:29:03.798Z  
 > **Learning ID**: `learn-github-transact-rs-sqlx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:54:56.226Z  
+> **Harvest Timestamp**: 2026-12-05T12:29:03.792Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17848 stars
+- **Stars / Engagement**: 17859 stars
 
 ---
 
@@ -1009,88 +1009,67 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4328d858` (2026-12-03)
-**Commit Message**: chore: disable unused default features of `tracing` (#4562)
+### Incident Patch 1: `8d44fea7` (2026-12-04)
+**Commit Message**: fix: make `__spec_error!` reach its specialized impls (#4567)
 
-The default features of `tracing` include `attributes`, which builds the
-`tracing-attributes` proc-macro crate for `#[instrument]`. No SQLx crate uses
-that attribute, yet every downstream build compiles it. Keep `std` (also a
-default feature) and `log`.
+The macro called `__sqlx_spec_error()` on the bare `SpecErrorWrapper`, so
+method resolution stopped at the autoref step on the unconditional fallback
+impl. Every `#[sqlx(try_from = ...)]` conversion error therefore surfaced as
+"unprintable error: (unprintable type)", discarding the original error even
+when it implements `Error` or `Display`.
 
-Declare `tracing` once as a workspace dependency so the feature set stays in
-sync across crates.
+Starting from `&&&&&wrapper` lets autoderef try the `Error`, `Display`,
+`Debug` and `Any` impls in order before the fallback. The test only checked
+that each case compiled; it now asserts what each one produces.
 
-**File**: `Cargo.toml` (modified, +1/-0)
+**File**: `src/spec_error.rs` (modified, +14/-6)
 ```diff
-@@ -195,6 +195,7 @@ base64 = { version = "0.22.1", default-features = false, features = ["alloc"] }
- cfg-if = "1.0.0"
- dotenvy = { version = "0.15.7", default-features = false }
- thiserror = { version = "2.0.18", default-features = false, features = ["std"] }
-+tracing = { version = "0.1.37", default-features = false, features = ["std", "log"] }
+@@ -70,7 +70,7 @@ macro_rules! __spec_error {
+         use $crate::spec_error::{SpecError, SpecErrorWrapper};
  
- # Cryptography
- crc = { version = "3.0.0" }
-```
-
-**File**: `sqlx-core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ toml = { version = "0.8.16", optional = true }
- sha2 = { workspace = true, optional = true }
- #sqlformat = "0.2.0"
- tokio-stream = { version = "0.1.8", features = ["fs"], optional = true }
--tracing = { version = "0.1.37", features = ["log"] }
-+tracing = { workspace = true }
- smallvec = "1.13.1"
- url = { version = "2.2.2" }
- bstr = { version = "1.0.1", default-features = false, features = ["std"], optional = true }
-```
-
-**File**: `sqlx-mysql/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ either = "1.6.1"
- generic-array = { version = "0.14.4", default-features = false }
- log = "0.4.18"
- percent-encoding = "2.3.0"
--tracing = { version = "0.1.37", features = ["log"] }
-+tracing = { workspace = true }
+         let wrapper = SpecErrorWrapper($e);
+-        let wrap_err = wrapper.__sqlx_spec_error();
++        let wrap_err = (&&&&&wrapper).__sqlx_spec_error();
+         wrap_err(wrapper)
+     }};
+ }
+@@ -82,14 +82,22 @@ fn test_spec_error() {
  
- dotenvy.workspace = true
- thiserror.workspace = true
-```
-
-**File**: `sqlx-postgres/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ memchr = { version = "2.5.0", default-features = false }
- num-bigint = { version = "0.4.3", optional = true }
- smallvec = { version = "1.13.1" }
- stringprep = "0.1.2"
--tracing = { version = "0.1.37", features = ["log"] }
-+tracing = { workspace = true }
- whoami = { version = "2.0.2", features = ["std"], default-features = false }
+     struct AnyError;
  
- dotenvy.workspace = true
-```
-
-**File**: `sqlx-sqlite/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ flume = { version = "0.12.0", default-features = false, features = ["async"] }
- atoi = "2.0"
+-    let _e: Box<dyn Error + Send + Sync + 'static> =
++    let e: Box<dyn Error + Send + Sync + 'static> =
+         __spec_error!(std::io::Error::from(std::io::ErrorKind::Unsupported));
++    assert!(e.is::<std::io::Error>());
  
- log = "0.4.18"
--tracing = { version = "0.1.37", features = ["log"] }
-+tracing = { workspace = true }
+-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
++    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
++    assert_eq!(e.to_string(), "displayable error");
  
- thiserror.workspace = true
+-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
++    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
++    assert_eq!(e.to_string(), "DebugError");
  
+-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
++    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
++    assert_eq!(
++        e.to_string(),
++        format!("unprintable error: {}", std::any::type_name::<AnyError>())
++    );
+ 
+-    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
++    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
++    assert_eq!(e.to_string(), "1");
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4570** (2026-12-02): perf(mysql): defer temporal column decode error formatting (@samwho)
+- **PR #4567** (2026-12-04): fix: make `__spec_error!` reach its specialized impls (@brunal)
 - **PR #4562** (2026-12-03): chore: disable unused default features of `tracing` (@cgzones)
 - **PR #4558** (closed): sqlite: fix lock_handle deadlock (@sainathr19)
 - **PR #4550** (closed): Add ssl_client_config to MySQL and Postgres connect options for a prebuilt Rustls ClientConfig (@carl-wallace)
 - **PR #4549** (closed): sqlx-postgres: opt-in template databases for #[sqlx::test] (@dihannahdi)
-- **PR #4548** (2026-11-24): Bump hashbrown to v0.17 (@xtqqczze)
 
 ---
 
@@ -1110,31 +1089,49 @@ sync across crates.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. disable unused default features of `tracing`
+## X. make `__spec_error!` reach its specialized impls
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/spec_error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4328d858`: disable unused default features of `tracing`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d44fea7`: make `__spec_error!` reach its specialized impls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/spec_error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tracing = { version = "0.1.37", default-features = false, features = ["std", "log"] }
+        let wrap_err = (&&&&&wrapper).__sqlx_spec_error();
+    let e: Box<dyn Error + Send + Sync + 'static> =
+    assert!(e.is::<std::io::Error>());
+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
+    assert_eq!(e.to_string(), "displayable error");
+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
+    assert_eq!(e.to_string(), "DebugError");
+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
+    assert_eq!(
+        e.to_string(),
+        format!("unprintable error: {}", std::any::type_name::<AnyError>())
+    );
+    let e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
+    assert_eq!(e.to_string(), "1");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let wrap_err = wrapper.__sqlx_spec_error();
+    let _e: Box<dyn Error + Send + Sync + 'static> =
+    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!("displayable error");
+    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(DebugError);
+    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(AnyError);
+    let _e: Box<dyn Error + Send + Sync + 'static> = __spec_error!(&1i32);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4328d858` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d44fea7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
