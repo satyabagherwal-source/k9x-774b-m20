@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T03:25:08.853Z",
+  "last_updated": "2026-12-05T03:34:52.779Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "37cca57678ebb0420929e56688a52a9b54d8587c3ade0c656dabcb2f155427e2",
-      "verified_at": "2026-12-03T19:41:47.983Z",
+      "content_hash": "1c04081bbbf94bf63389c44e55824daac747e28e25b79b25ff7b5d22385f615a",
+      "verified_at": "2026-12-05T03:34:52.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:41:47.983Z"
+      "last_updated": "2026-12-05T03:34:52.778Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -20691,14 +20691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
-      "content_hash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
-      "verified_at": "2026-11-30T00:18:16.601Z",
+      "content_hash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
+      "verified_at": "2026-12-05T03:34:50.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:18:16.601Z"
+      "last_updated": "2026-12-05T03:34:50.427Z"
     },
     "atuinsh/atuin": {
       "repository": "atuinsh/atuin",

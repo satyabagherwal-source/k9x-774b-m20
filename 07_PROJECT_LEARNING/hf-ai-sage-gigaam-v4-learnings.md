@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ai-sage-g`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T00:18:15.783Z  
+> **Timestamp**: 2026-12-05T03:34:49.737Z  
 > **Learning ID**: `learn-huggingface-ai-sage-gigaam-v4`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ai-sage/GigaAM-v4](https://huggingface.co/ai-sage/GigaAM-v4))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:18:15.582Z  
+> **Harvest Timestamp**: 2026-12-05T03:34:49.622Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3352 downloads | 91 likes
+- **Stars / Engagement**: 11156 downloads | 192 likes
 
 ---
 

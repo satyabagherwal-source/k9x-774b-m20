@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T02:35:39.016Z",
+  "updated_at": "2026-12-05T03:35:02.258Z",
   "stats": {
-    "total_discovered": 14428,
-    "approved_pending_harvest": 13713,
+    "total_discovered": 14429,
+    "approved_pending_harvest": 13714,
     "harvested_count": 0,
     "rejected_count": 715,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13714,
+      "COMMUNITY_AND_EXPERT": 13715,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -312441,6 +312441,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
         "fileName": "igorescodro-alkaa-learnings.md"
+      }
+    },
+    "SRC-F1CD9F44182B": {
+      "id": "SRC-F1CD9F44182B",
+      "url": "https://mirrord.corp.example.com/",
+      "title": "https://mirrord.corp.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T03:35:02.258Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
+        "fileName": "metalbear-co-mirrord-learnings.md"
       }
     }
   }

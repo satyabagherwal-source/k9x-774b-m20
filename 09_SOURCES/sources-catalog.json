@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "030c4a31",
+    "sourceVersion": "71934bea",
     "license": "MIT",
-    "contentHash": "37cca57678ebb0420929e56688a52a9b54d8587c3ade0c656dabcb2f155427e2",
-    "lastHarvestedAt": "2026-12-03T19:41:47.919Z",
+    "contentHash": "1c04081bbbf94bf63389c44e55824daac747e28e25b79b25ff7b5d22385f615a",
+    "lastHarvestedAt": "2026-12-05T03:34:52.770Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -13685,8 +13685,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaAM-v4",
     "sourceVersion": "hf-ai-sage-gigaam-v4",
     "license": "Open-Source",
-    "contentHash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
-    "lastHarvestedAt": "2026-11-30T00:18:16.590Z",
+    "contentHash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
+    "lastHarvestedAt": "2026-12-05T03:34:50.418Z",
     "learningId": "learn-huggingface-ai-sage-gigaam-v4"
   },
   "atuinsh-atuin": {

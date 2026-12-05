@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-7T4P",
-    "timestamp": "2026-12-03T16:13:24.409Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "dfa0ccb9a61d48f46235f95b93e6fefe5eedb44bdcc60bf398f17a282f1b182c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-NGQ1",
-    "timestamp": "2026-12-03T16:25:34.825Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-    "contentHash": "1ed559ce584252880300ef51eca86c4dd0bb412dba6d5b90c80ee5107883c32b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-NQEG",
     "timestamp": "2026-12-03T16:25:47.368Z",
     "repository": "NihilDigit/piko",
@@ -7490,6 +7460,36 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
     "contentHash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZZN1",
+    "timestamp": "2026-12-05T03:34:50.413Z",
+    "repository": "ai-sage/GigaAM-v4",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-01GD",
+    "timestamp": "2026-12-05T03:34:52.765Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "1c04081bbbf94bf63389c44e55824daac747e28e25b79b25ff7b5d22385f615a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

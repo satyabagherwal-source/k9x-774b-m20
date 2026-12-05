@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:25:08.850Z",
-  "total_cycles_completed": 15398,
-  "total_learnings_persisted": 15398,
-  "total_rules_promoted": 13376,
+  "last_updated": "2026-12-05T03:34:52.775Z",
+  "total_cycles_completed": 15400,
+  "total_learnings_persisted": 15400,
+  "total_rules_promoted": 13377,
   "history": [
-    {
-      "timestamp": "2026-12-04T13:35:48.186Z",
-      "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T13:35:51.301Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T13:36:00.988Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T03:25:08.850Z",
       "repository": "modelcontextprotocol/kotlin-sdk",
       "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:34:50.425Z",
+      "repository": "ai-sage/GigaAM-v4",
+      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:34:52.775Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

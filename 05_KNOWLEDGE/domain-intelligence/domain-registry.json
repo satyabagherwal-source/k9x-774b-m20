@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:25:16.779Z",
+  "last_updated": "2026-12-05T03:35:05.352Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -19027,8 +19027,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f014adc9d6b9f183ebf397bd5306e421fe1888d8ef011c28cacf987d64a81932",
-      "created_at": "2026-12-05T03:25:16.779Z"
+      "content_hash": "55e732beee7dee6d563dc0f115fb40b0c892b37bf10d914499564cfa4cf238e2",
+      "created_at": "2026-12-05T03:35:05.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -20366,8 +20366,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "1c4d30c61ce0d48c99bc0c2a9562eac5f3b357f5b6ff3178b9aeeee5eb775a08",
-      "created_at": "2026-12-03T19:41:48.525Z"
+      "content_hash": "02faf4fa1e73d406bdc9ef1c92faffb808802c5601ba030a43255f3a7c5c0801",
+      "created_at": "2026-12-05T03:34:53.310Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -20393,8 +20393,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "365a588c76f207548ea5aec68ec5cca6b767fe12a9d8899a8220ae961034f52c",
-      "created_at": "2026-12-03T19:42:01.594Z"
+      "content_hash": "fad7d4e821dba77636ba2c8d3d6b2591dae229f54871ff4691d5f64eb8c520ff",
+      "created_at": "2026-12-05T03:35:02.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -51367,8 +51367,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaAM-v4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-research-knowledge-intelligence-ai-sage-gigaam-v4-core-inva.md",
       "repository": "ai-sage/GigaAM-v4",
-      "content_hash": "5616ed3847644e738078393672067ca15062806fa8b9e4d37de60d63b3e7ed46",
-      "created_at": "2026-11-30T00:18:16.942Z"
+      "content_hash": "23c2a93dddc6aef5a735b4125e0cdb04a2a8e4d2a64a81f5c529991d2ab92b5b",
+      "created_at": "2026-12-05T03:34:50.698Z"
     },
     "DOM-D-CE27DBB4": {
       "record_id": "DOM-D-CE27DBB4",
@@ -51418,8 +51418,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigaam-v4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-learnings-research-knowledge-intelligence-hf-ai-sage-gigaam.md",
       "repository": "hf-ai-sage-gigaam-v4-learnings",
-      "content_hash": "d929357ba3dfa18d367b080fbb42cda30133d8774b8187f8f7faf046652db185",
-      "created_at": "2026-11-30T00:19:08.615Z"
+      "content_hash": "9a3903d21db51223f49cbaa88c92e0dfb1e8fca320b76f2138627018b2dbc03b",
+      "created_at": "2026-12-05T03:35:03.616Z"
     },
     "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva": {
       "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",

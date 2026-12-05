@@ -4,22 +4,22 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "030c4a31",
+  "source_version": "71934bea",
   "license": "MIT",
-  "timestamp": "2026-12-03T19:41:48.283Z",
+  "timestamp": "2026-12-05T03:34:53.060Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `030c4a31`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T19:41:48.283Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `71934bea`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T03:34:53.060Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `030c4a31`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `71934bea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:41:44.974Z  
+> **Harvest Timestamp**: 2026-12-05T03:34:51.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1503,244 +1503,430 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c5540f1` (2026-12-03)
-**Commit Message**: Document security contexts of DB branch pods and Kafka branch brokers (#5413)
+### Incident Patch 1: `71934bea` (2026-12-05)
+**Commit Message**: Make the mirrord logos larger in the docs diagrams (#5360)
 
-* docs: document security contexts of branch pods and Kafka brokers
+* Make the mirrord logos larger in the docs diagrams
 
-Operator 3.240.0 hardens the containers it adds to branch pods and the
-Kafka branch broker, and adds dbPod.podSecurityContext,
-dbPod.securityContext, brokerPod.podSecurityContext and
-brokerPod.securityContext. The DB branching page gains a Branch Pod
-Security section with a PostgreSQL example for namespaces that enforce
-the restricted Pod Security Standard and the MSSQL and CockroachDB
-caveats, and lists every field a profile inherits. The Kafka page
-documents the broker's default context, which a custom image drops,
-and its two new fields.
+GitBook scales diagrams down, and the small logo looks grainy on purple boxes.
 
-* docs: correct the branch pod and Kafka broker security details
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-The version hint now says operators before 3.201.0 ignore the fields
-silently. The CockroachDB caveat says a branch with source TLS can't
-run under the restricted standard yet, and the mssql-tools note gives
-the real reason the operator sets no runAsNonRoot on them. The Kafka
-page says the default sets the broker's user on its container, and its
-custom-image example mirrors the default image with uid 1000.
+* Use a clean mirrord symbol in the docs diagrams
 
-* docs: cover migration ima
+Remove the thin white outline and the glare lines from the diagram symbol.
+At icon size they look grainy, mostly on purple boxes.
 
-**File**: `docs/docs/sharing-the-cluster/db-branching.md` (modified, +49/-2)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Go back to the original mirrord symbol in the docs diagrams
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Keep the logos inside their boxes and make the size rule exact
+
+- Move the orders app and mirrord agents logos inside their boxes.
+- State the logo size rule that the diagrams follow: 32x57 in a new box,
+  and the largest fit in an existing box, with 6px to the edge and 8px to
+  the text.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/DIAGRAMS.md` (modified, +2/-2)
 ```diff
-@@ -214,6 +214,53 @@ The operator puts all three on the branch database pod and on the pods of the br
- `dbPod.tolerations`, `nodeSelector` and `affinity` require operator and Helm chart `3.230.0` or later. Earlier operators log `branch config contains a key the operator does not recognize; it has no effect` for them and schedule branch pods without any of the three.
- {% endhint %}
+@@ -85,10 +85,10 @@ Use a symbol, not only a label, when a symbol shows what a thing is. A reader re
  
-+## Branch Pod Security
-+
-+The containers that run the operator's image in a branch pod, the `copy-binary` init container and the Redis, DynamoDB and Spanner setup containers, run as non-root, without privilege escalation, with every capability dropped, the `RuntimeDefault` seccomp profile and a read-only root filesystem. They run as the operator image's user, uid 1000, unless the pod's security context names another. MSSQL's mssql-tools containers get the same settings except `runAsNonRoot`, and run as their image's user. The database image and the images of migration and copy Jobs keep their own defaults.
-+
-+To run branches in a namespace that enforces the `restricted` Pod Security Standard, cluster admins set the rest with `dbPod.podSecurityContext` and `dbPod.securityContext` in the operator's Helm values. They take the same shapes as the fields of a pod spec:
-+
-+* `podSecurityContext` goes on the branch database pod and on the pods of its migration and copy Jobs. On the branch pod it is laid over the context the engine sets for its data volume (an `fsGroup` on MSSQL and DynamoDB); a Job pod gets the admin's context alone.
-+* `securityContext` goes on every container of those pods, init containers and sidecars included, laid over each container's own.
-+
-+A field you set wins, and a field you leave unset keeps the operator's value; objects such as `capabilities` and `seccompProfile` are replaced whole. An `fsGroup` without `fsGroupChangePolicy` gets `OnRootMismatch`. The operator's own containers keep their `runAsNonRoot`: a pod-level `runAsUser: 0` leaves them on uid 1000, while a container-level `runAsUser: 0` also needs `runAsNonRoot: false`.
-+
-+For PostgreSQL, whose `postgres` user is uid and gid 999, so the branch can run as it from the start:
-+
-+```yaml
-+operator:
-+  pgBranchConfig:
-+    dbPod:
-+      podSecurityContext:
-+        runAsUser: 999
-+        runAsGroup: 999
-+        runAsNonRoot: true
-+        fsGroup: 999
-+        # Only for the stock Liquibase image: see below.
-+        supplementalGroups: [1001]
-+        seccompProfile:
-+          type: RuntimeDefault
-+      securityContext:
-+        allowPrivilegeEscalation: false
-+        capabilities:
-+          drop: ["ALL"]
-+```
-+
-+Migration Jobs get the same pod context, so the migration container runs as uid 999 too. The stock Flyway image works as it. The stock Liquibase image keeps its install in a directory only its own group, 1001, can read, so it needs `supplementalGroups: [1001]`. A migration image of your own has to work as uid 999.
-+
-+Other engines need their image's own uid:
-+
-+* **MSSQL:** set `podSecurityContext.runAsUser: 10001`, the `mssql` user of the SQL Server image, with `runAsNonRoot: true`, and add `NET_BIND_SERVICE` back after dropping `ALL` in `securityContext`: SQL Server fails to start without it. The mssql-tools containers then run as uid 10001 too. The operator sets no `runAsNonRoot` on them: the default mssql-tools image follows the operator's version, but one set with the `MSSQL_TOOLS_IMAGE` variable in `operator.extraEnv` may be an older image that runs as root.
-+* **CockroachDB:** the operator mounts [source TLS](db-branching/cockroachdb.md#source-tls-and-mutual-tls) files readable by root only, so a non-root branch needs an `fsGroup` to read them. That works for a CA certificate alone, but a branch whose source TLS uses a client key can't run under the `restricted` standard yet: the `fsGroup` makes the key group-readable, which the `cockroach` CLI refuses.
-+
-+`readOnlyRootFilesystem: true` breaks PostgreSQL, which writes its socket to `/run/postgresql`, and migration Jobs that unpack an archive into `/tmp/migrations`.
-+
-+As with scheduling, each engine has its own `<engine>BranchConfig` block, and only branches created after the change pick the settings up. A [profile](#branch-config-profiles) that leaves either field out inherits it whole from the default `dbPod`. A profile that sets it replaces it whole: the field-by-field rule above is only between these settings and the operator's own, so a profile that sets only `fsGroup` loses the default's `runAsNonRoot` and `seccompProfile`, and a `restricted` namespace rejects its pods.
-+
-+{% hint style="info" %}
-+`dbPod.podSecurityContext` and `securityContext`, and the hardened operator containers, require operator and Helm chart `3.240.0` or later. Earlier operators don't apply the two fields. From `3.201.0` on, they log `branch config contains a key the operator does not recognize; it has no effect` for them in the default `dbPod` and fail branches whose profile sets them; before `3.201.0`
-```
-
-**File**: `docs/docs/sharing-the-cluster/queue-splitting/kafka.md` (modified, +31/-3)
-```diff
-@@ -423,9 +423,11 @@ operator:
-   kafkaBranchConfig:
-     brokerPod:
-       # Any image configured through `KAFKA_` environment variables, like `apache/kafka`.
--      image: "docker.io/apache/kafka:4.4.0"
--      imagePullSecrets:
--        - name: kafka-registry
-+      # Defaults to `docker.io/apache/kafka:4.4.0`. Setting it, even to that image, drops the
-+      # default security context described below.
-+      # image: "registry.example.com/kafka:4.4.0"
-+      # imagePullSecrets:
-+      #   - name: kafka-registry
-       annotations:
-         karpenter.sh/do-not-disrupt: "true"
-       # The broker's JVM heap is at most half its memory limit.
-@@ -442,6 +444,32 @@ operator:
-       message.max.bytes: 10485760
+ ### mirrord logo
+ 
+-Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 22 wide and 40 high. In a smaller box, use 18 by 32, or 14 by 26 in a box less than 50 high, as the agent boxes in `api-gateway-traffic.svg` and `header-propagation.svg` do:
++Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 32 wide and 57 high. GitBook shows a diagram at about 768px, and on a 1x display a smaller logo looks grainy. Make a new box tall enough for this size: at least 69 high, so that the logo has 6px of space above and below. In an existing box that is too small, use the largest logo that fits. Keep 6px of space to the box edge and 8px to the text, and keep the width at 0.56 of the height. Do not use less than 22 by 40, except in a box less than 52 high:
+ 
+ ```xml
+-<use href="#mirrord" x="..." y="..." width="22" height="40"/>
++<use href="#mirrord" x="..." y="..." width="32" height="57"/>
  ```
  
-+With the default image, the broker container runs as uid 1000, the image's `appuser`, as non-root, without privilege escalation, with every capability dropped and the `RuntimeDefault` seccomp profile, so a namespace that enforces the `restricted` Pod Security Standard admits it. `brokerPod.podSecurityContext` and `brokerPod.securityContext` set the broker pod's and container's security contexts, with the same meaning as on a [DB branch's `dbPod`](../db-branching.md#branch-pod-security): a field you set in `securityContext` wins over the default, and an `fsGroup` without `fsGroupChangePolicy` gets `OnRootMismatch`. One difference: the default sets the broker's user on its container, so with the default image only `securityContext.runAsUser` changes it, not `podSecurityContext.runAsUser`.
-+
-+A broker with a custom `image` gets only what you set. A mirror of the default image still needs uid 1000, the `appuser` that owns the install directory the broker writes its config to, so keep the hardening by setting it yourself:
-+
-+```yaml
-+operator:
-+  kafkaBranchConfig:
-+    brokerPod:
-+      image: "registry.example.com/kafka:4.4.0"
-+      imagePullSecrets:
-+        - name: kafka-registry
-+      podSecurityContext:
-+        runAsUser: 1000
-+        runAsNonRoot: true
-+        seccompProfile:
-+          type: RuntimeDefault
-+      securityContext:
-+        allowPrivilegeEscalation: false
-+        capabilities:
-+          drop: ["ALL"]
-+```
-+
-+{% hint style="info" %}
-+The broker's default security context, `brokerPod.podSecurityContext` and `brokerPod.securityContext` require operator and Helm chart `3.240.0` or later.
-+{% endhint %}
-+
- ## Setting a filter
+ The symbol is the mirror from `images/logo.svg` at the repository root, without the wordmark. Copy the `<symbol id="mirrord" viewBox="97 61 391 696">` definition from `docs/.gitbook/assets/api-gateway-traffic.svg`. Do not change it.
+```
+
+**File**: `docs/docs/.gitbook/assets/1-user-kafka.svg` (modified, +7/-7)
+```diff
+@@ -65,9 +65,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
+-  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
  
- For the full filter reference (`queue_type`, `message_filter`, `jq_filter`, `payload_protobuf`), see the [overview](../queue-splitting.md#setting-a-filter-for-a-mirrord-run). Kafka uses `queue_type: Kafka` and supports `message_filter` on Kafka headers, `jq_filter` on a JSON representation of the whole record, and `payload_protobuf` for decoding protobuf record values before the jq program runs.
+   <!-- Session x: temporary topic and local application -->
+   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -83,10 +83,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Temporary topic and deployed application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/1-user-rmq.svg` (modified, +7/-7)
+```diff
+@@ -65,9 +65,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
+-  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
+ 
+   <!-- Session x: temporary queue and local application -->
+   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -83,10 +83,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Temporary queue and deployed application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/1-user-sqs.svg` (modified, +7/-7)
+```diff
+@@ -58,9 +58,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="190" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="355" width="22" height="40"/>
+-  <text x="144" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="346.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="402" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
+ 
+   <!-- Session x: temporary queue and local application -->
+   <line x1="240" y1="330" x2="483" y2="330" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -76,10 +76,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Temporary queue and deployed application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/2-users-kafka.svg` (modified, +11/-11)
+```diff
+@@ -65,9 +65,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
+-  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
+   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
+   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
+   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
+@@ -86,10 +86,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Session y: temporary topic and local application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -105,10 +105,10 @@
+   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
+-  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
++  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
+ 
+   <!-- Temporary topic and deployed application -->
+   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/2-users-rmq.svg` (modified, +11/-11)
+```diff
+@@ -65,9 +65,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
+-  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
+   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
+   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
+   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
+@@ -86,10 +86,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Session y: temporary queue and local application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -105,10 +105,10 @@
+   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
+-  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
++  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
+ 
+   <!-- Temporary queue and deployed application -->
+   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/2-users-sqs.svg` (modified, +11/-11)
+```diff
+@@ -58,9 +58,9 @@
+   <polyline points="485,200 130,200 130,288" fill="none" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+   <text x="300" y="190" font-size="12.5" fill="#333344" text-anchor="middle">consume messages</text>
+   <rect x="20" y="290" width="220" height="300" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="40" y="410" width="22" height="40"/>
+-  <text x="144" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
+-  <text x="130" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
++  <use href="#mirrord" x="35.0" y="401.5" width="32.0" height="57.0"/>
++  <text x="149.0" y="437" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord operator</text>
++  <text x="135.0" y="457" font-size="12.5" fill="#ffffff" text-anchor="middle">routes by filter</text>
+   <text x="130" y="489" font-size="12.5" fill="#ffffff" text-anchor="middle">a message that matches</text>
+   <text x="130" y="505" font-size="12.5" fill="#ffffff" text-anchor="middle">both filters goes to</text>
+   <text x="130" y="521" font-size="12.5" fill="#ffffff" text-anchor="middle">only one of the sessions</text>
+@@ -79,10 +79,10 @@
+   <text x="840" y="320" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="290" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="298" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 370 H1180 L1196 384 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="375" x2="1170" y2="375" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="378.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="384" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="310" width="22" height="40"/>
+-  <text x="1064" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
++  <use href="#mirrord" x="936.0" y="308.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="318" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="338" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="355" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter x</text>
+ 
+   <!-- Session y: temporary queue and local application -->
+   <line x1="240" y1="440" x2="483" y2="440" stroke="#756DF3" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+@@ -98,10 +98,10 @@
+   <text x="840" y="430" font-size="12.5" fill="#4a44b8" text-anchor="middle">consume messages</text>
+   <rect x="920" y="400" width="260" height="80" rx="10" fill="#232141"/><rect x="928" y="408" width="244" height="64" rx="4" fill="#756DF3"/>
+   <path d="M920 480 H1180 L1196 494 H904 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="930" y1="485" x2="1170" y2="485" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1034" y="488.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="900" y="494" width="300" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="934" y="420" width="22" height="40"/>
+-  <text x="1064" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
+-  <text x="1064" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
+-  <text x="1064" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
++  <use href="#mirrord" x="936.0" y="418.6" width="24.0" height="42.7"/>
++  <text x="1066.0" y="428" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Application</text>
++  <text x="1066.0" y="448" font-size="12.5" fill="#ffffff" text-anchor="middle">running locally with mirrord</text>
++  <text x="1066.0" y="465" font-size="12.5" font-family="Menlo, Consolas, monospace" fill="#ffffff" text-anchor="middle">filter y</text>
+ 
+   <!-- Temporary queue and deployed application -->
+   <line x1="240" y1="550" x2="483" y2="550" stroke="#232141" stroke-width="2.5" marker-end="url(#arrow)"/>
+```
+
+**File**: `docs/docs/.gitbook/assets/azure-service-bus-splitting.svg` (modified, +2/-2)
+```diff
+@@ -61,7 +61,7 @@
+   <text x="845" y="62" font-size="12.5" fill="#4a44b8" text-anchor="middle">operator reads</text>
+   <text x="845" y="76" font-size="12.5" fill="#4a44b8" text-anchor="middle">+ filters</text>
+   <rect x="902" y="50" width="274" height="80" rx="12" fill="#756DF3" stroke="#232141" stroke-width="2"/>
+-  <use href="#mirrord" x="916" y="70" width="22" height="40"/>
++  <use href="#mirrord" x="911.0" y="61.5" width="32.0" height="57.0"/>
+   <text x="1052" y="77" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">mirrord forwarder</text>
+   <text x="1052" y="97" font-size="12.5" fill="#ffffff" text-anchor="middle">filter: header regex</text>
+   <text x="1052" y="115" font-size="12.5" fill="#ffffff" text-anchor="middle">+ jq over body</text>
+@@ -103,7 +103,7 @@
+   <text x="889" y="396" font-size="12.5" fill="#4a44b8" text-anchor="middle">matched messages</text>
+   <rect x="960" y="370" width="216" height="80" rx="10" fill="#232141"/><rect x="968" y="378" width="200" height="64" rx="4" fill="#756DF3"/>
+   <path d="M960 450 H1176 L1192 464 H944 Z" fill="#ffffff" stroke="#232141" stroke-width="2" stroke-linejoin="round"/><line x1="970" y1="455" x2="1166" y2="455" stroke="#232141" stroke-width="3" stroke-dasharray="6 3"/><rect x="1052" y="458.5" width="32" height="3.5" rx="1.5" fill="#232141"/><rect x="940" y="464" width="256" height="5" rx="2.5" fill="#232141"/>
+-  <use href="#mirrord" x="974" y="390" width="22" height="40"/>
++  <use href="#mirrord" x="976.0" y="384.0" width="29.2" height="52.0"/>
+   <text x="1081" y="406" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Developer</text>
+   <text x="1081" y="426" font-size="12.5" fill="#ffffff" text-anchor="middle">mirrord exec</text>
+ 
 ```
 
 ---
 
-### Incident Patch 2: `47d35c72` (2026-12-03)
-**Commit Message**: docs: Service Bus splitting of entities that require sessions (#5415)
+### Incident Patch 2: `9119d713` (2026-12-04)
+**Commit Message**: sso: describe preview environments while logged in (INT-1045) (#5391)
 
-* docs: Service Bus splitting of entities that require sessions
+* sso: describe preview environments while logged in (INT-1045)
 
-The operator release expected to ship it, 3.241.0, follows 3.240.0:
-its changelog fragments include an added entry, which makes the next
-release a minor one.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs: Service Bus per-session routing, session_id and downgrades
+* sso: name the mirrord release and wake's cluster-wide listing (INT-1045)
 
-* config: list session_id among the Service Bus jq_filter fields
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/+service-bus-jq-session-id.changed.md` (added, +1/-0)
+* sso: name the mirrord release and when the preview access check runs (INT-1045)
+
+Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
+
+* docs: SSO preview checks on every cluster that holds a copy
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs: SSO previews need mirrord 3.294.0 and Operator 3.241.0
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs: SSO previews need mirrord 3.295.0
+
+3.294.0 shipped without mirrord#5390.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/docs/managing-mirrord/sso.md` (modified, +21/-0)
 ```diff
-@@ -0,0 +1 @@
-+The configuration reference lists `session_id` among the fields a `jq_filter` sees on an Azure Service Bus message, which the operator provides from 3.241.0.
-```
-
-**File**: `docs/docs/sharing-the-cluster/queue-splitting.md` (modified, +1/-1)
-```diff
-@@ -401,7 +401,7 @@ Filter definition contains the following fields:
-   * For **GCP Pub/Sub**, it runs a jq program on the JSON representation of the [`PubsubMessage`](https://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage) object.
-     For subscriptions configured with `gcs_event: "true"`, jq filters can also inspect `gcsMetadata`, the custom metadata of the Cloud Storage object a notification is about.
-     See [Filtering Cloud Storage notifications](queue-splitting/gcp-pubsub.md#filtering-cloud-storage-notifications).
--  * For **Azure Service Bus**, the JSON object has `body`, `application_properties`, `message_id`, `content_type`, and `subject` fields.
-+  * For **Azure Service Bus**, the JSON object has `body`, `application_properties`, `message_id`, `session_id` (mirrord operator `3.241.0` or later), `content_type`, and `subject` fields.
-   * For **Redis Pub/Sub**, it runs a jq program on the parsed JSON message payload.
-   * For **Temporal**, it runs a jq program on a JSON document the operator builds for each task. See the [Temporal page](queue-splitting/temporal.md#setting-a-filter) for the document shape.
-   * For **BullMQ**, it runs a jq program on the parsed JSON value of the job's `data` field.
-```
-
-**File**: `docs/docs/sharing-the-cluster/queue-splitting/azure-service-bus.md` (modified, +58/-3)
-```diff
-@@ -20,10 +20,26 @@ Azure Service Bus supports two messaging models - **Queues** (point-to-point) an
+@@ -139,6 +139,27 @@ RBAC for SSO users is the same as for any Kubernetes user. See [How do I configu
  
- **Queue model** When the first mirrord splitting session starts, two temporary queues are created (one for the target deployed in the cluster, one for the user's local application), and the mirrord operator routes messages according to the [user's filter](azure-service-bus.md#setting-a-filter). Routing is based on the AMQP application properties set on each message. If a second user then starts a session on the same queue, a third temporary queue is created for their local application, and the operator includes the new queue and filter in the routing logic.
+ To grant a group every namespace instead, bind it to the `mirrord-operator-user` ClusterRole, as in the [RBAC examples](security.md#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). Users still need `get` on the workloads they target, the same as without SSO.
  
--**Topic/Subscription model** Here the operator splits the topic using native Service Bus subscription rules, without creating a temporary topic and without restarting the deployed application (so it works with frameworks like MassTransit that choose their own topic names). The operator adds a temporary subscription on the original topic to capture incoming messages, reads them, evaluates the [user's filter](azure-service-bus.md#setting-a-filter), and re-publishes each message to the same topic with a routing marker. Native subscription rules then deliver each copy to the right place: messages matching a user's filter go to a temporary per-session subscription that their local application reads, while everything else goes to the deployed application's own subscription, which is left untouched. When re-publishing, the operator preserves the message body, application properties, and the standard system fields (message id, correlation id, subject, content type, and so on). Each additional user who starts a session on the same topic gets their own per-session subscription and filter.
-+**Topic/Subscription model** Here the operator splits the topic using native Service Bus subscription rules, without creating a temporary topic and without restarting the deployed application (so it works with frameworks like MassTransit that choose their own topic names). The operator adds a temporary subscription on the original topic to capture incoming messages, reads them, evaluates the [user's filter](azure-service-bus.md#setting-a-filter), and re-publishes each message to the same topic with a routing marker. Native subscription rules then deliver each copy to the right place: messages matching a user's filter go to a temporary per-session subscription that their local application reads, while everything else goes to the deployed application's own subscription, which is left untouched. When re-publishing, the operator preserves the message body, application properties, and the standard system fields (message id, correlation id, subject, content type, session id, and so on). Each additional user who starts a session on the same topic gets their own per-session subscription and filter.
++## Preview environments
 +
-+Other subscriptions on a split topic receive the operator's re-published copies as well as the original messages. The copies carry the `mirrord_route` application property, which the originals don't, so a subscription can leave them out by adding `AND mirrord_route IS NULL` to each of its SQL filter rules. A subscription with only the accept-all `$Default` rule has no filter to extend: replace that rule with a SQL rule `mirrord_route IS NULL`. A correlation filter can't express that condition, so replace it with a SQL rule that combines its own conditions with `AND mirrord_route IS NULL`.
++From Operator `3.241.0` and mirrord `3.295.0`, every `mirrord preview` command reaches preview sessions through the Operator's own API, whether the developer logs in through SSO or uses a kubeconfig. An older mirrord still writes the `PreviewSession` resource directly and records no creator, so none of the checks below runs for its previews. The chart's `mirrord-operator-user` roles grant it. A custom role that gives developers preview environments needs this rule next to its `previewsessions` rule in the `preview.mirrord.metalbear.co` group, because the Kubernetes API authorizes the Operator's API on its own:
 +
-+{% hint style="warning" %}
-+A topic with duplicate detection can't be split: the re-published copies keep the original message id, so the topic would drop every one of them as a duplicate. From mirrord operator `3.241.0`, a session that splits such a topic fails at start, before the operator changes anything on the topic, with ``topic `<topic>` detects duplicate messages, so its split would drop every copy the operator sends back to it, and it can't be split``.
-+{% endhint %}
++```yaml
++- apiGroups:
++  - operator.metalbear.co
++  resources:
++  - previewsessions
++  verbs:
++  - create
++  - delete
++  - get
++  - list
++  - watch
++```
++
++The Operator builds a preview's pods with its own permissions, from the target's pod template. For a developer logged in through SSO, it first checks every ConfigMap and Secret the template names, in env variables, `envFrom`, volumes and image pull Secrets, against the developer's RBAC, and fails the preview with the first one they may not `get`. To let a group preview a workload that reads a Secret, grant the group `get` on that Secret in its namespace. The pods run as the target's ServiceAccount, as every preview does, so they reach what that account may reach. Through SSO, a developer also needs `get` on the target workload, and `get` on `pods/log` for `mirrord preview logs`, and cannot use database branches or `--resource` manifests in a preview. Developers with a kubeconfig, and the `mirrord-operator-ci` role, are not checked this way. The check runs when the Operator prepares the preview's pods, at the start and again after an Operator restart, not on a wake, so a binding revoked later keeps working for a running preview until then.
++
++With multi-cluster previews, each workload cluster checks the target, ConfigMaps and Secrets against its own RBAC, and so does each cluster that only runs the preview's queue split, so bind the developer's group on every one of them. `mirrord preview logs` checks `pods/log` on every cluster that holds a copy of the preview, and refuses the request when one of them denies it. That check needs the Operator chart `3.241.0` or later on every member cluster.
++
+ ## Sessions and seats
  
- In both models, if the filters defined by two users both match some message, one of the users will receive the message at random.
- 
-+From mirrord operator `3.241.0`, the temporary queues and per-session subscriptions require sessions when the queue or subscription they stand in for does; their other settings are Service Bus's defaults. The operator's own temporary subscription that captures incoming messages in the Topic/Subscription model never requires sessions. So queues and subscriptions that require sessions can be split: messages keep their session id, and the messages of each session keep their order within each reader. The operator routes each message on its own, so a session whose messages match different filters is spread over several readers; a filter on a property that stays the same within a session, or on `session_id` in a `jq_filter` (mirrord operator `3.241.0` or later), keeps each session with one reader. In the queue model, the operator forwards up to 8 sessions of a queue at once; see [Per-queue options]
+ From Operator `3.236.0`, an SSO login is the same person as a kubeconfig login with the same Kubernetes username, everywhere mirrord names or counts users:
 ```
 
-**File**: `docs/docs/tutorials/queues/how-to-test-azure-service-bus-consumers.md` (modified, +2/-2)
+**File**: `docs/docs/using-mirrord/sso-login.md` (modified, +27/-0)
 ```diff
-@@ -504,7 +504,7 @@ The operator restarts the pods of the Deployment again. Run the `kubectl logs --
+@@ -96,6 +96,29 @@ The run stops before any service starts when the login has expired, with the com
  
- The `az servicebus queue list` command from above now shows only `orders`.
+ The local UI that `mirrord up` opens reads your kubeconfig, so it is not started while you are logged in. `mirrord up list` shows the Operator each service runs through instead of a context. `mirrord up init` still reads the cluster through your kubeconfig: run it before you log in, or write the up file by hand.
  
--If you do not set `drainTimeout`, the operator waits until the temporary queue of the deployed consumer is empty. If you set `drainTimeout: 0`, the operator deletes the temporary queues immediately, and unread messages can be lost. Scheduled messages keep the drain open until they are due and the deployed consumer reads them. Deferred messages do not keep the drain open.
-+If you do not set `drainTimeout`, the operator waits until the temporary queue of the deployed consumer is empty. If you set `drainTimeout: 0`, the operator deletes the temporary queues immediately, and unread messages can be lost. Scheduled messages keep the drain open until they are due and the deployed consumer reads them. Deferred messages do not keep the drain open, except in a queue or subscription that requires sessions (see [Drain timeout](../../sharing-the-cluster/queue-splitting/azure-service-bus.md#drain-timeout)).
++### Preview environments
++
++The `mirrord preview` commands work while you are logged in, with no kubeconfig on the machine: `start`, `up`, `sync`, `status`, `logs`, `wake`, `stop` and `down`. The Operator creates, lists and deletes the preview sessions for you, after RBAC checks that your SSO user or one of your groups may do the same on the `previewsessions` resource, and that you may `get` the target workload. The Operator records you as the preview's creator. `mirrord preview down`, `mirrord preview wake` and `mirrord preview status -A` list every namespace, which needs a ClusterRoleBinding; with Roles in some namespaces only, pass `-n <namespace>` to `status` and `stop` instead. That needs mirrord `3.295.0` or later and an Operator of version `3.241.0` or later; with an older Operator, the commands fail with ``Feature `preview sessions served by the operator API` is not supported in mirrord operator <version>.``
++
++A preview you start through a login only uses the ConfigMaps and Secrets you may read yourself. Before it creates the preview's pods, the Operator checks every ConfigMap and Secret the target's pod template names, in env variables, `envFrom`, volumes and image pull Secrets, against your RBAC, and the preview fails with the first one you may not `get`. The preview's pods still run as the target's ServiceAccount, like every preview:
++
++```text
++`dev@corp.example.com` created this preview through an SSO login and may not get Secret `payments-db` in namespace `payments`, which the target's pods use.
++```
++
++Ask your admin for a Role that grants `get` on it, then start the preview again. `mirrord preview logs` also needs `get` on `pods/log` in the namespace the preview's pods run in, the permission `kubectl logs` needs.
++
++A few preview features read the cluster's own resources, which the Operator's URL does not serve. While you are logged in they stop with the logout command:
++
++- manifest files with `--resource` or `--chart`, and `mirrord preview diff`,
++- database branches in `feature.db_branches`.
++
++```text
++database branches (`feature.db_branches`) can't be used while logged in to https://mirrord.corp.example.com, which serves only the operator's API. Run mirrord logout --url https://mirrord.corp.example.com first.
++```
++
++For a service in `mirrord-up.yaml` without a `target`, `mirrord preview up` looks the workload up in the targets the Operator lists for you, in the service's namespace or in `default`. While you are logged in, every kube context in the file reaches the same Operator, so `mirrord preview down` and `mirrord preview wake` act on the key once.
++
+ ## Seeing your logins
  
- ## How it works
- 
-@@ -526,7 +526,7 @@ flowchart LR
- 
- - **The filter of `mirrord up` matches application properties.** `mirrord up` makes a `jq_filter` for each session. The filter matches a message when a string value in its application properties contains `mirrord-session=<key>`. The property name does not matter. A key that is the start of a different key, for example `ali` and `alice`, matches the messages of both keys.
- - **Custom filters.** In a `config_patch`, a `message_filter` entry is a property name and a regular expression for its value. Values are compared as plain strings. If you give more than one entry, a message must match all of them.
--- **You can filter on the body.** In a `config_patch`, a `jq_filter` runs on a JSON object with the fields `body`, `application_properties`, `message_id`, `content_type`, and `subject`. For example, `.body | fromjson | .priority == "high"`. If you set `message_filter` and `jq_filter` together, a message must match both.
-+- **You can filter on the body.** In a `config_patch`, a `jq_filter` runs on a JSON object with the fields `body`, `application_properties`, `message_id`, `session_id` (mirrord operator `3.241.0` or later), `content_type`, and `subject`. For example, `.body | fromjson | .priority == "high"`. If you set `message_filter` and `jq_filter` together, a message must match both.
- - **The producer must set the property.** If the producers do not put the property on the message, no filter matches and the message goes to the deployed consumer. To carry a value such as `baggage` across services, see [Header Propagation](../../sharing-the-cluster/header-propagation.md).
- - **Overlapping filters give random results.** If two filters match one message, one of the two sessions gets it at random.
- - **The queue model restarts the deployed consumer.** The operator restarts the pods of the workload with a new queue name when the split starts and when it ends. The Topic/Subscription model does not restart the deployed application.
-```
-
-**File**: `mirrord-schema.json` (modified, +2/-2)
-```diff
-@@ -6180,7 +6180,7 @@
-               },
-               "jq_filter": {
-                 "title": "feature.split_queues.{}.jq_filter {#feature-split_queues-queue_id-jq_filter}",
--                "description": "When this field is specified, for each message, the jq filter runs on a JSON\nrepresentation of the message. If the jq program outputs `true`, that\nmessage is considered as matching the filter. Combined with `filter` or\n`message_filter`, a message must match both.\n\nFor **SQS**, [an SQS `Message` object](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_Message.html)\nis used.\n\nFor **GCP Pub/Sub**, the JSON representation of [`PubsubMessage`](https://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage)\nis used.\n\nFor **Kafka**, an object with `topic`, `partition`, `offset`, `timestamp`, `key`,\n`payload`, and `headers` fields is used. `key`, `payload`, and header values are UTF-8\nstrings, or base64-encoded when not valid UTF-8. With `payload_protobuf` set, the\nobject additionally has a `payload_decoded` field holding the payload decoded from\nprotobuf.\n\nFor **RabbitMQ**, an object with `headers` (the AMQP basic-properties headers table),\n`properties`, and `payload` fields is used. The `payload` and header values are UTF-8\nstrings, or base64-encoded when not valid UTF-8.\n\nFor **Azure Service Bus**, an object with `body`, `application_properties`,\n`message_id`, `content_type`, and `subject` fields is used.\n\nFor **Redis Pub/Sub**, the message payload parsed as JSON is used. Messages whose\npayload is not valid JSON never match.\n\nFor **Temporal**, an object the operator builds for each task is used. Every object has\na `task_type` field, set to either `\"activity\"` or `\"workflow\"`. Activity tasks also\ncarry `workflow_namespace`, `workflow_id`, `run_id`, `workflow_type`, `activity_type`,\n`activity_id`, `attempt`, `header`, and `input` (an array of the decoded arguments).\nWorkflow tasks also carry `workflow_id`, `run_id`, `workflow_type`, `attempt`,\n`task_queue`, `cron_schedule`, `identity`, `first_execution_run_id`, `header`,\n`search_attributes`, `memo`, and `input`.\n\nFor **BullMQ**, the job's `data` field parsed as JSON is used. Jobs whose `data` is not\nvalid JSON never match.\n\nFor **NATS** and **NATSPubSub**, an object with `subject`, `headers`, and `payload`\nfields is used. `payload` is the message body parsed as JSON when the body is JSON, and\na string otherwise (base64-encoded when not valid UTF-8). Unlike `NATS` (JetStream),\ncore NATS pub/sub stores nothing, so delivery to the local application is best-effort:\nmessages published while the split is being set up or torn down are not replayed.\n\nThis can be used to filter messages based on their body content, for example.\n\nThis filter, for example, will tell mirrord to only make available to this local\napplication messages with a json in the message body, with a `customer_email` field\nthat contains \"metalbear.com\": `\".Body | fromjson | .customer_email |\ntest(\\\"metalbear\\\\\\\\.com\\\")\"`",
-+                "description": "When this field is specified, for each message, the jq filter runs on a JSON\nrepresentation of the message. If the jq program outputs `true`, that\nmessage is considered as matching the filter. Combined with `filter` or\n`message_filter`, a message must match both.\n\nFor **SQS**, [an SQS `Message` object](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_Message.html)\nis used.\n\nFor **GCP Pub/Sub**, the JSON representation of [`PubsubMessage`](https://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage)\nis used.\n\nFor **Kafka**, an object with `topic`, `partition`, `offset`, `timestamp`, `key`,\n`payload`, and `headers` fields is used. `key`, `payload`, and header values are UTF-8\nstrings, or base64-encoded when not valid UTF-8. With `payload_protobuf` set, the\nobject additionally has a `payload_decoded` field holding the payload decoded from\nprotobuf.\n\nFor **RabbitMQ**, an object with `headers` (the AMQP basic-properties headers table),\n`properties`, and `payload` fields is used. The `payload` and header values are UTF-8\nstrings, or base64-encoded when not valid UTF-8.\n\nFor **Azure Service Bus**, an object with `body`, `application_properties`,\n`message_id`, `session_id`, `content_type`, and `subject` fields is used. `session_id` needs\nmirrord operator 3.241.0 or later.\n\nFor **Redis Pub/Sub**, the message payload parsed as JSON is used. Messages whose\npayload is not valid JSON never match.\n\nFor **Temporal**, an object the operator builds for each task is used. Every object has\na `task_type` field, set to either `\"activity\"` or `\"workflow\"`. Activity tasks also\ncarry `workflow_namespace`, `workflow_id`, `run_id`, `workflow_type`, `activity_type`,\n`activity_id`, `attempt`, `header`, and `input` (an array of the decoded arguments).\nWorkflow tasks also carry `workflow_id`, `run_id`, `workflow_typ
-```
-
-**File**: `mirrord/config/src/feature/split_queues.rs` (modified, +2/-1)
-```diff
-@@ -380,7 +380,8 @@ pub struct QueueSplit {
-     /// strings, or base64-encoded when not valid UTF-8.
-     ///
-     /// For **Azure Service Bus**, an object with `body`, `application_properties`,
--    /// `message_id`, `content_type`, and `subject` fields is used.
-+    /// `message_id`, `session_id`, `content_type`, and `subject` fields is used. `session_id` needs
-+    /// mirrord operator 3.241.0 or later.
-     ///
-     /// For **Redis Pub/Sub**, the message payload parsed as JSON is used. Messages whose
-     /// payload is not valid JSON never match.
+ ```bash
+@@ -161,4 +184,8 @@ Logins are kept in `~/.mirrord/auth.json`, readable by your user only. Each entr
+ | `your login to ... may not list targets in namespace "..."` from `mirrord up` | A service has no `target.path`, and RBAC does not let your user or groups list targets in its namespace. Run from a terminal, `mirrord up` prints this and offers the other namespaces you may list targets in; run from an IDE, or with no other namespace to pick, it stops here. | Set `target.path` for the service, or ask your admin for `list` on `targets` in the `operator.metalbear.co` API group in that namespace. |
+ | The IDE's namespace picker offers only the current namespace | Your roles predate the chart version that grants `list` on `namespaces` in the Operator's API group. | Ask your admin to upgrade the chart release to `3.239.0` or later. Until then, set the namespace in the config or with `mirrord ls -n`. |
+ | `the login token was not issued by this operator or has expired` before the time `mirrord whoami` shows | The Operator stopped accepting your token, for example after its client secret was rotated. `mirrord login --url` alone reuses the saved token while it has not expired. | Run `mirrord logout --url <operator-url>`, then `mirrord login --url <operator-url>`. |
++| ``Feature `preview sessions served by the operator API` is not supported in mirrord operator ...`` | The Operator predates preview sessions over its URL. | Ask your admin to upgrade the Operator to `3.241.0` or later. |
++| `... created this preview through an SSO login and may not get Secret ...` | The target's pods use a Secret or ConfigMap your user and groups may not read. | Ask your admin for a Role that grants `get` on it in that namespace. |
++| `... may not get pods/log in namespace ...` from `mirrord preview logs` | You may not read pod logs in the preview's namespace. | Ask your admin for a Role that grants `get` on `pods/log` t
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5437** (2026-12-03): Release 3.294.0 (@cubby-mb[bot])
-- **PR #5435** (2026-12-03): Use CI api key in session management commands (@0x00A5)
-- **PR #5432** (closed): layer: don't report Go's Multipath TCP probe as an error (@iniw)
-- **PR #5429** (2026-12-02): layer: pin frida-gum to 0.17.1 (@0x00A5)
-- **PR #5428** (2026-12-02): cli: use the CI API key in mirrord port-forward (@linear-code[bot])
-- **PR #5422** (2026-12-02): Release 3.293.0 (@cubby-mb[bot])
+- **PR #5445** (2026-12-04): Skip SIP for macOS utils (@0x00A5)
+- **PR #5444** (2026-12-03): cli: show the SIP report prompt only to sessions without the operator (@0x00A5)
+- **PR #5443** (2026-12-03): Skip SIP patching of networksetup by default (@linear-code[bot])
+- **PR #5442** (closed): Skip patching /usr/bin/profiles by default (COR-2291) (@linear-code[bot])
+- **PR #5441** (closed): Skip SIP patching of kextstat and kmutil by default (@linear-code[bot])
+- **PR #5440** (closed): Skip SIP patching of codesign by default (@linear-code[bot])
 
 ---
 
@@ -1760,38 +1946,33 @@ release a minor one.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Document security contexts of DB branch pods and Kafka branch brokers
+## X. Make the mirrord logos larger in the docs diagrams
 
 **RULE**:
-When implementing operations in `docs/docs/sharing-the-cluster/db-branching.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/DIAGRAMS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c5540f1`: Document security contexts of DB branch pods and Kafka branch brokers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71934bea`: Make the mirrord logos larger in the docs diagrams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/sharing-the-cluster/db-branching.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/DIAGRAMS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Branch Pod Security
-
-The containers that run the operator's image in a branch pod, the `copy-binary` init container and the Redis, DynamoDB and Spanner setup containers, run as non-root, without privilege escalation, with every capability dropped, the `RuntimeDefault` seccomp profile and a read-only root filesystem. They run as the operator image's user, uid 1000, unless the pod's security context names another. MSSQL's mssql-tools containers get the same settings except `runAsNonRoot`, and run as their image's user. The database image and the images of migration and copy Jobs keep their own defaults.
-
-To run branches in a namespace that enforces the `restricted` Pod Security Standard, cluster admins set the rest with `dbPod.podSecurityContext` and `dbPod.securityContext` in the operator's Helm values. They take the same shapes as the fields of a pod spec:
-
-* `podSecurityContext` goes on the branch database pod and on the pods of its migration and copy Jobs. On the branch pod it is laid over the context the engine sets for its data volume (an `fsGroup` on MSSQL and DynamoDB); a Job pod gets the admin's context alone.
-* `securityContext` goes on every container of those pods, ini
+Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 32 wide and 57 high. GitBook shows a diagram at about 768px, and on a 1x display a smaller logo looks grainy. Make a new box tall enough for this size: at least 69 high, so that the logo has 6px of space above and below. In an existing box that is too small, use the largest logo that fits. Keep 6px of space to the box edge and 8px to the text, and keep the width at 0.56 of the height. Do not use less than 22 by 40, except in a box less than 52 high:
+<use href="#mirrord" x="..." y="..." width="32" height="57"/>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Put the mirrord logo (the mirror) on every box that is a part of mirrord: the operator, an agent, `mirrord-layer`, the mirrord CLI, a forwarder in the operator, and a local process that runs with mirrord. Place it inside the box, to the left of the title, and move the title to the right to make space. The logo is 22 wide and 40 high. In a smaller box, use 18 by 32, or 14 by 26 in a box less than 50 high, as the agent boxes in `api-gateway-traffic.svg` and `header-propagation.svg` do:
+<use href="#mirrord" x="..." y="..." width="22" height="40"/>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c5540f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71934bea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

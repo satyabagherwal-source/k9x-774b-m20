@@ -16261,3 +16261,5 @@
 | `CYCLE-20261205-AX7Q` | `2026-12-05T03:15:20.870Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12349` | Yes (`c9bba57a...`) |
 | `CYCLE-20261205-NDLY` | `2026-12-05T03:25:01.990Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md` | Yes (`92d794be...`) |
 | `CYCLE-20261205-NIW7` | `2026-12-05T03:25:08.839Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12350` | Yes (`7e9f4956...`) |
+| `CYCLE-20261205-ZZN1` | `2026-12-05T03:34:50.413Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`1ba6108f...`) |
+| `CYCLE-20261205-01GD` | `2026-12-05T03:34:52.765Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12351` | Yes (`1c04081b...`) |

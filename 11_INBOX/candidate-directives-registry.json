@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:25:15.287Z",
+  "last_updated": "2026-12-05T03:35:03.871Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108331,6 +108331,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2B34B3-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-091R",
+      "directive_title": "Make the mirrord logos larger in the docs diagrams",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-091R-make-the-mirrord-logos-larger-in-the-docs-diagrams.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E2C2C7",
+      "directive_title": "Make the mirrord logos larger in the docs diagrams",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E2C2C7-make-the-mirrord-logos-larger-in-the-doc.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-172EA5",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-172EA5-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-05"
     }
   ]
