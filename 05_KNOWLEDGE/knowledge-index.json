@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T16:49:13.239Z",
+  "last_updated": "2026-12-05T17:01:45.333Z",
   "total_verified_learnings": 9229,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31045,
+  "total_items": 31046,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219882,7 +219882,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
+      "content_hash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "promoted_rules": [
@@ -219907,7 +219907,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:51:26.155Z",
+      "verified_at": "2026-12-05T17:01:29.362Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219924,9 +219924,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "repository": "Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "ced8928f6015e202101709e492bfd092e2e79af8714858c6743bbb7cb1248177",
+      "content_hash": "a211e46c0b4c4571ebf104415338e21b229e967dace4c171da83da2bb6052b8b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:51:26.890Z"
+      "persisted_at": "2026-12-05T17:01:29.959Z"
     },
     "learn-github-vercel-labs-agent-desktop": {
       "learning_id": "learn-github-vercel-labs-agent-desktop",
@@ -220241,9 +220241,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "repository": "hf-comfy-org-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3028b80a1f3916fb2da3630ab51fb0279f73d8dd4992a13a902c782d8974de8",
+      "content_hash": "74584993d8af53c89a51c91ccca91cefd6638f2cec851fdd0e7913e157000425",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:51:43.574Z"
+      "persisted_at": "2026-12-05T17:01:41.812Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -220888,9 +220888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a45a0773963eaab65197a0cce78ed0d9e8a7aca33554772b4c8b34a032f4d019",
+      "content_hash": "9908f2e80447fc280682543fef3ab57f49fb9f2959144a1807cc3b136e93b462",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T15:37:01.266Z"
+      "persisted_at": "2026-12-05T17:01:45.094Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220900,9 +220900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "847e9b77fa955ccd73bf3eaf798fa3c3f71c1d718afdb956abb71f45d43b0097",
+      "content_hash": "23f0d5c9d637fa9992f619b1612a401742ee95f7c68faae3abf6397dd0192559",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:37:01.506Z"
+      "persisted_at": "2026-12-05T17:01:45.333Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -268728,8 +268728,8 @@
       "slug": "louis-cfm-coucou",
       "platform": "github",
       "source_url": "https://github.com/Louis-CFM/coucou",
-      "source_version": "f4414181",
-      "content_hash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
+      "source_version": "ff88a078",
+      "content_hash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
       "dossier_path": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "promoted_rules": [
@@ -268749,7 +268749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:51:24.717Z",
+      "verified_at": "2026-12-05T17:01:35.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268765,10 +268765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "repository": "Louis-CFM/coucou",
-      "source_version": "f4414181",
-      "content_hash": "0bf68d30e07d0b39255bed20452b8211a49d1ff8d1474f7ab276b18b4db09e08",
+      "source_version": "ff88a078",
+      "content_hash": "43d7e1f4174b9347abb1f765e8cc9f514d510e488eb39b39b46e2be103e3ac6a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:51:25.509Z"
+      "persisted_at": "2026-12-05T17:01:36.003Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou",
@@ -268777,10 +268777,10 @@
       "relative_path": "12_DECISIONS/ADR-louis-cfm-coucou-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "f4414181",
-      "content_hash": "70a8e4e0f91d9cde794af2085ff99b0d886610705c07eb5cccd335f585005077",
+      "source_version": "ff88a078",
+      "content_hash": "4de47b4814bece1bce34fdb9673675e1e5292a5269fa93d4406e1a928fb73c72",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:51:25.733Z"
+      "persisted_at": "2026-12-05T17:01:36.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou",
@@ -268789,10 +268789,10 @@
       "relative_path": "08_VERIFICATION/louis-cfm-coucou-verification-protocol-empirical-defect-shield-for-louis-cfm-cou.md",
       "title": "Verification Protocol: Empirical Defect Shield for Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "f4414181",
-      "content_hash": "92bcd1920995067a26b59b9144283cca2117cd23b32928e0fd46482b9b93b7bb",
+      "source_version": "ff88a078",
+      "content_hash": "4a19cfa372a0092de4418e6b1c6a22e9aaa6627e42c7e4c173d5d93e62a074d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:51:25.930Z"
+      "persisted_at": "2026-12-05T17:01:36.497Z"
     },
     "rule-8757": {
       "learning_id": "rule-8757",
@@ -268905,9 +268905,9 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d3ac36f243706774dafbb592521a161ed0412fc0b990fa2e0332c810259414f",
+      "content_hash": "72cb1e1a87b1c76be95d99aa7c460650e41bb2f7fdef9b38e6729c7ed117b6b1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:51:40.099Z"
+      "persisted_at": "2026-12-05T17:01:43.649Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings",
@@ -268917,9 +268917,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "b79976389f2e71664d61de38742dd6aaf74e205ae2ae398e674a73410b3cb0ff",
+      "content_hash": "c83f3f8fd0639078ddd671c5c28f8e88cc0eabaf493c146ca943bec8f4d907b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:51:40.331Z"
+      "persisted_at": "2026-12-05T17:01:43.895Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings",
@@ -268929,9 +268929,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1b9c71a42980d4887bd8ce707fe0c6a0954e8265f46b698d53e9859b3c680ec",
+      "content_hash": "cb2c6e2f37691207bc10a9b5c139e9fa597eacdbaed3433f026134968a144a7d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:51:40.530Z"
+      "persisted_at": "2026-12-05T17:01:44.114Z"
     },
     "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql": {
       "item_id": "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql",
@@ -357748,13 +357748,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SPR6-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TOG0-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d067c4f4a11e46963772b8f305365a593503884a7456659ec5370a90dcc29089",
+      "content_hash": "9d18ca83d6bbc3f24777230f21fd71f9a6317a5807386ab3c038716dd8350bbb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T15:37:01.026Z"
+      "persisted_at": "2026-12-05T17:01:44.833Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -430747,6 +430747,18 @@
       "content_hash": "027f5572617620bde642212a24010a492d403b05fd62059b1b5a159ea7dd6ab7",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T16:49:12.562Z"
+    },
+    "candidate_directive-coucou-0-10-0-windows-and-linux-0-7-0-and-the-plans-on-the-website": {
+      "item_id": "candidate_directive-coucou-0-10-0-windows-and-linux-0-7-0-and-the-plans-on-the-website",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TNBR-coucou-0-10-0-windows-and-linux-0-7-0-and-the-plans-on-the-website.md",
+      "title": "Coucou 0.10.0, Windows and Linux 0.7.0, and the plans on the website",
+      "repository": "louis-cfm-coucou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9fe0156585490396adff941d4ade2fb32e524ab2fd171665705b8cb2fbb4fe71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T17:01:43.387Z"
     }
   },
   "ai-builder-brain": {

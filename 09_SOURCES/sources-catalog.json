@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
-    "lastHarvestedAt": "2026-12-01T19:51:26.547Z",
+    "contentHash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
+    "lastHarvestedAt": "2026-12-05T17:01:29.687Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "f4414181",
+    "sourceVersion": "ff88a078",
     "license": "MIT",
-    "contentHash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
-    "lastHarvestedAt": "2026-12-03T02:51:24.995Z",
+    "contentHash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
+    "lastHarvestedAt": "2026-12-05T17:01:35.375Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {

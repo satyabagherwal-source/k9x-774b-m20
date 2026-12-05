@@ -16439,3 +16439,5 @@
 | `CYCLE-20261205-D7ZE` | `2026-12-05T16:48:57.002Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`58173c50...`) |
 | `CYCLE-20261205-D92E` | `2026-12-05T16:48:58.406Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12459` | Yes (`09d5e2a0...`) |
 | `CYCLE-20261205-DDFG` | `2026-12-05T16:49:04.060Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12460` | Yes (`907a59c6...`) |
+| `CYCLE-20261205-TCR6` | `2026-12-05T17:01:29.682Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`443c91dd...`) |
+| `CYCLE-20261205-TH56` | `2026-12-05T17:01:35.370Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`bf3f5158...`) |

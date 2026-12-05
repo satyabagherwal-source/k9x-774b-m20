@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:49:12.562Z",
+  "last_updated": "2026-12-05T17:01:44.833Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-SPR6",
+      "id": "CD-TOG0",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SPR6-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TOG0-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -110637,6 +110637,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-TNBR",
+      "directive_title": "Coucou 0.10.0, Windows and Linux 0.7.0, and the plans on the website",
+      "source_repo": "louis-cfm-coucou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TNBR-coucou-0-10-0-windows-and-linux-0-7-0-and-the-plans-on-the-website.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9E27E4",
+      "directive_title": "Coucou 0.10.0, Windows and Linux 0.7.0, and the plans on the website",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "louis-cfm-coucou",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E27E4-coucou-0-10-0-windows-and-linux-0-7-0-an.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-9D8334",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D8334-bump-version-number.md",
+      "staged_date": "2026-12-05"
     }
   ]
 }

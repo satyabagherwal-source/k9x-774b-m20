@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T16:49:12.099Z",
+  "updated_at": "2026-12-05T17:01:43.041Z",
   "stats": {
-    "total_discovered": 14578,
-    "approved_pending_harvest": 13853,
+    "total_discovered": 14585,
+    "approved_pending_harvest": 13860,
     "harvested_count": 0,
     "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13856,
+      "COMMUNITY_AND_EXPERT": 13863,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -315671,6 +315671,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
         "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-81F97C28D225": {
+      "id": "SRC-81F97C28D225",
+      "url": "https://louis-cfm.github.io/coucou",
+      "title": "https://louis-cfm.github.io/coucou",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-9D871689A724": {
+      "id": "SRC-9D871689A724",
+      "url": "https://buy.stripe.com/dRm6oGbfa7Kqcqs0hxes003",
+      "title": "https://buy.stripe.com/dRm6oGbfa7Kqcqs0hxes003",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-A4A68B54068F": {
+      "id": "SRC-A4A68B54068F",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-52D6AB017D75": {
+      "id": "SRC-52D6AB017D75",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-58C78E1E88CE": {
+      "id": "SRC-58C78E1E88CE",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.770Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-79E4306C8E19": {
+      "id": "SRC-79E4306C8E19",
+      "url": "https://github.com/Louis-CFM/coucou/releases/latest",
+      "title": "https://github.com/Louis-CFM/coucou/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:42.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-52BD69125197": {
+      "id": "SRC-52BD69125197",
+      "url": "https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi",
+      "title": "https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T17:01:43.041Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
       }
     }
   }

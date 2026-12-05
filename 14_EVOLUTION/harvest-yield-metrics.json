@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:49:04.073Z",
-  "total_cycles_completed": 15557,
-  "total_learnings_persisted": 15557,
+  "last_updated": "2026-12-05T17:01:35.439Z",
+  "total_cycles_completed": 15559,
+  "total_learnings_persisted": 15559,
   "total_rules_promoted": 13498,
   "history": [
-    {
-      "timestamp": "2026-12-05T00:45:55.483Z",
-      "repository": "ai-coustics/quail-voice-focus",
-      "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:45:57.970Z",
-      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:46:09.551Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1403,6 +1389,20 @@
       "repository": "0xCUB3/wBlock",
       "learningId": "learn-github-0xcub3-wblock",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:01:29.693Z",
+      "repository": "Comfy-Org/MiniMax-H3",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:01:35.439Z",
+      "repository": "Louis-CFM/coucou",
+      "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

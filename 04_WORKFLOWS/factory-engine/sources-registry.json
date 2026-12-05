@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T16:49:08.360Z",
-    "lastVerified": "2026-12-05T16:49:08.360Z",
+    "lastChecked": "2026-12-05T17:01:41.315Z",
+    "lastVerified": "2026-12-05T17:01:41.315Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -129,12 +129,12 @@
     "lastVerified": "2026-12-05T01:30:06.726Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:04:15.037Z",
-    "lastVerified": "2026-12-05T16:04:15.037Z",
+    "lastChecked": "2026-12-05T17:01:41.306Z",
+    "lastVerified": "2026-12-05T17:01:41.306Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -143,7 +143,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7696a59f"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -281,9 +282,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-04T19:41:05.666Z",
+    "lastChecked": "2026-12-05T17:01:33.833Z",
     "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-04T19:41:05.666Z"
+    "lastVerified": "2026-12-05T17:01:33.833Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -1403,12 +1404,12 @@
     "revisionIdentifier": "6e7c5c23"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T10:46:40.108Z",
-    "lastVerified": "2026-12-05T10:46:40.108Z",
+    "lastChecked": "2026-12-05T17:01:36.449Z",
+    "lastVerified": "2026-12-05T17:01:36.449Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1417,7 +1418,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5f186a8d"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -3943,12 +3945,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T19:51:25.493Z",
-    "lastVerified": "2026-12-01T19:51:25.493Z",
+    "lastChecked": "2026-12-05T17:01:28.883Z",
+    "lastVerified": "2026-12-05T17:01:28.883Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
+    "contentHash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5403,8 +5405,8 @@
     "officialUrl": "https://github.com/cockroachdb/cockroach",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T17:23:15.364Z",
-    "lastVerified": "2026-12-04T17:23:15.364Z",
+    "lastChecked": "2026-12-05T17:01:39.061Z",
+    "lastVerified": "2026-12-05T17:01:39.061Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cockroachdb-cockroach",
@@ -6125,12 +6127,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "u-root-u-root": {
-    "name": "u-root/u-root",
+    "name": "u-root",
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:17:42.844Z",
-    "lastVerified": "2026-12-04T07:17:42.844Z",
+    "lastChecked": "2026-12-05T17:01:26.327Z",
+    "lastVerified": "2026-12-05T17:01:26.327Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -6139,7 +6141,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b42b8ab7"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
     "name": "Qwen/Qwen3-VL-8B-Instruct",
@@ -10738,14 +10741,14 @@
     "officialUrl": "https://github.com/Louis-CFM/coucou",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T02:51:23.645Z",
-    "lastVerified": "2026-12-03T02:51:23.645Z",
+    "lastChecked": "2026-12-05T17:01:34.654Z",
+    "lastVerified": "2026-12-05T17:01:34.654Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-louis-cfm-coucou",
-    "contentHash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "contentHash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

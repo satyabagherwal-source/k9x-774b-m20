@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T16:49:04.078Z",
+  "last_updated": "2026-12-05T17:01:35.443Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -995,14 +995,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3",
-      "content_hash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
-      "verified_at": "2026-12-01T19:51:26.557Z",
+      "content_hash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
+      "verified_at": "2026-12-05T17:01:29.696Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:51:26.557Z"
+      "last_updated": "2026-12-05T17:01:29.696Z"
     },
     "timm/mobilenetv3_small_100.lamb_in1k": {
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -14001,14 +14001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-louis-cfm-coucou",
-      "content_hash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
-      "verified_at": "2026-12-03T02:51:25.003Z",
+      "content_hash": "bf3f51588dc7fc795a2059bb579da5f576982b24cd2ee0e00e21b6c53421c1b2",
+      "verified_at": "2026-12-05T17:01:35.442Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:51:25.003Z"
+      "last_updated": "2026-12-05T17:01:35.442Z"
     },
     "lxml/lxml": {
       "repository": "lxml/lxml",
