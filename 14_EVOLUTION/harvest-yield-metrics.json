@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:14:49.099Z",
-  "total_cycles_completed": 15351,
-  "total_learnings_persisted": 15351,
-  "total_rules_promoted": 13351,
+  "last_updated": "2026-12-05T00:26:12.306Z",
+  "total_cycles_completed": 15354,
+  "total_learnings_persisted": 15354,
+  "total_rules_promoted": 13353,
   "history": [
-    {
-      "timestamp": "2026-12-04T06:45:54.776Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T06:57:16.317Z",
-      "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T06:57:24.398Z",
-      "repository": "react-native-webrtc/react-native-webrtc",
-      "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T07:08:02.743Z",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T00:14:49.099Z",
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:25:57.129Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Preview",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:26:04.457Z",
+      "repository": "github/CopilotForXcode",
+      "learningId": "learn-github-github-copilotforxcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:26:12.306Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

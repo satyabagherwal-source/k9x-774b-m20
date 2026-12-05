@@ -8033,10 +8033,10 @@
     "repository": "github/CopilotForXcode",
     "platform": "github",
     "sourceUrl": "https://github.com/github/CopilotForXcode",
-    "sourceVersion": "748413c7",
+    "sourceVersion": "318e6ed2",
     "license": "MIT",
-    "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
-    "lastHarvestedAt": "2026-12-02T12:30:57.370Z",
+    "contentHash": "c13a2cd62aee74e6b4baed483a72efb46d555cfe5efe327c362d68329a0610fb",
+    "lastHarvestedAt": "2026-12-05T00:26:04.451Z",
     "learningId": "learn-github-github-copilotforxcode"
   },
   "tableproapp-tablepro": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "984a19be",
+    "sourceVersion": "fbf1cf6e",
     "license": "Apache-2.0",
-    "contentHash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
-    "lastHarvestedAt": "2026-12-03T23:08:15.401Z",
+    "contentHash": "bb80cf9a76af7e21f170ea92f227bb65ae55c78b46e97c1223979a0347508b7b",
+    "lastHarvestedAt": "2026-12-05T00:26:12.300Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
@@ -13375,8 +13375,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-preview",
     "license": "Open-Source",
-    "contentHash": "4b1bb68e82c342dbcd3ec49d1d2866e25cf6d08e39bdd740fcc20a50282d694b",
-    "lastHarvestedAt": "2026-11-28T02:13:12.543Z",
+    "contentHash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
+    "lastHarvestedAt": "2026-12-05T00:25:57.123Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview"
   },
   "hf-atomicchat-inkling-2-mini-gguf": {

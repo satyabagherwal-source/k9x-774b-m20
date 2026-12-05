@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T00:14:52.645Z",
-    "lastVerified": "2026-12-05T00:14:52.645Z",
+    "lastChecked": "2026-12-05T00:26:15.832Z",
+    "lastVerified": "2026-12-05T00:26:15.832Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -315,8 +315,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T23:45:03.241Z",
-    "lastVerified": "2026-12-04T23:45:03.241Z",
+    "lastChecked": "2026-12-05T00:26:08.418Z",
+    "lastVerified": "2026-12-05T00:26:08.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -331,9 +331,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-03T16:25:31.320Z",
+    "lastChecked": "2026-12-05T00:25:53.454Z",
     "revisionIdentifier": "e8d7d970",
-    "lastVerified": "2026-12-03T16:25:31.320Z"
+    "lastVerified": "2026-12-05T00:25:53.454Z"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
     "name": "sentence-transformers/all-MiniLM-L6-v2",
@@ -1538,9 +1538,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-04T18:40:09.595Z",
+    "lastChecked": "2026-12-05T00:26:03.603Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-04T18:40:09.595Z"
+    "lastVerified": "2026-12-05T00:26:03.603Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2273,9 +2273,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-04T00:32:44.500Z",
+    "lastChecked": "2026-12-05T00:26:00.898Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-04T00:32:44.500Z"
+    "lastVerified": "2026-12-05T00:26:00.898Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -7430,14 +7430,14 @@
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-03T23:08:13.978Z",
-    "lastVerified": "2026-12-03T23:08:13.978Z",
+    "lastChecked": "2026-12-05T00:26:10.834Z",
+    "lastVerified": "2026-12-05T00:26:10.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
-    "contentHash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
+    "contentHash": "bb80cf9a76af7e21f170ea92f227bb65ae55c78b46e97c1223979a0347508b7b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8994,13 +8994,13 @@
     "officialUrl": "https://github.com/github/CopilotForXcode",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-02T12:30:56.817Z",
-    "lastVerified": "2026-12-02T12:30:56.817Z",
+    "lastChecked": "2026-12-05T00:26:03.025Z",
+    "lastVerified": "2026-12-05T00:26:03.025Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-github-copilotforxcode",
-    "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
-    "promotedRulesCount": 0,
+    "contentHash": "c13a2cd62aee74e6b4baed483a72efb46d555cfe5efe327c362d68329a0610fb",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -15173,6 +15173,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
     "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-ernie-5.5-flash-preview": {
+    "name": "baidu/ERNIE-5.5-Flash-Preview",
+    "officialUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T00:25:56.283Z",
+    "lastVerified": "2026-12-05T00:25:56.283Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+    "contentHash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

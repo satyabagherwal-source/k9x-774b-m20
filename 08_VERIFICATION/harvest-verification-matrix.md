@@ -16212,3 +16212,6 @@
 | `CYCLE-20261205-URCZ` | `2026-12-05T00:14:49.091Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12326` | Yes (`37f7effa...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:15:19.615Z` | `hf-aleph-alpha-kolibri-1.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3283F486` [Domain D] | Yes (`62b30e16...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:15:54.426Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-68059917` [Domain H] | Yes (`3192e43e...`) |
+| `CYCLE-20261205-92T9` | `2026-12-05T00:25:57.117Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`1c9f2e1d...`) |
+| `CYCLE-20261205-98GT` | `2026-12-05T00:26:04.445Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12327` | Yes (`c13a2cd6...`) |
+| `CYCLE-20261205-9EIU` | `2026-12-05T00:26:12.294Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12328` | Yes (`bb80cf9a...`) |

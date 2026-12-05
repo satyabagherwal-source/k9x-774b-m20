@@ -16245,3 +16245,6 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `2b687402` | Multi-dimensional audit evidence | 2026-12-05T00:14:49.095Z |
 | `learn-dom-d-3283f486` | `project://hf-aleph-alpha-kolibri-1.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md` | 2026-12-05T00:15:19.615Z |
 | `learn-dom-h-68059917` | `project://volcengine-openviking` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-12-05T00:15:54.426Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-05T00:25:57.123Z |
+| `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `318e6ed2` | Multi-dimensional audit evidence | 2026-12-05T00:26:04.451Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `fbf1cf6e` | Multi-dimensional audit evidence | 2026-12-05T00:26:12.300Z |

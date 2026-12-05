@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `984a19be`  
+> **Source Version**: `fbf1cf6e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:08:13.983Z  
+> **Timestamp**: 2026-12-05T00:26:10.839Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:08:13.978Z  
+> **Harvest Timestamp**: 2026-12-05T00:26:10.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1972,14 +1972,14 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20371** (2026-11-26): **Register time-series plan node types and validate worker expressions**
-  *Symptoms*: ## Changes  Resolve time-series plan nodes by their existing wire names using the built-in leaf type and the types declared by installed language plugins. M3QL registers its `KeepLastValuePlanNode` and `TransformNullPlanNode`. The broker and worker continue to use the same plan format.  Validate leaf expressions during worker planning. Groovy calls in filter, grouping, time, and value expressions now produce a planning error. Ordinary transforms remain supported.  ## Plugin compatibility  Upgrade the M3QL plugin with the worker. A third-party language that dispatches custom nodes must supply a `TimeSeriesPlanNodeProvider` on the worker classpath and list its implementation in `META-INF/services/org.apache.pinot.tsdb.spi.plan.serde.TimeSeriesPlanNodeProvider`.  ## Regression coverage  The decoder test checks the same unregistered type at the root and in a child node. The worker planner test checks the four expression positions. Both exercise local Java APIs.  ```sh ./mvnw -pl :pinot-query-runtime,:pinot-timeseries-m3ql -am \   -Dtest=TimeSeriesPlanSerdeTest,PhysicalTimeSeriesServerPlanVisitorTest,M3qlParserTest \   -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+- **Issue #20428** (2026-12-04): **Validate metadata upload staging sources**
+  *Symptoms*: Apply the same staging check to single, batch, and reingestion metadata copies. The controller accepts files directly in the destination table's deep-store directory by default.  ### Upgrade  Before upgrading controllers, add each nested or external staging directory to `controller.segment.upload.allowedSources`. For example, `orders=file:///srv/pinot/staging/orders` grants the `orders` table access to that staging tree. A plain directory URI grants that staging tree to all tables. Use the exact stored raw table name, including case. Separate entries with commas and write a comma inside a URI path as `%2C`. Use a directory dedicated to trusted staging data.  ### Verification  Run `PinotSegmentUploadAuthorizationTest` and `SegmentValidationUtilsTest`. The endpoint test checks the HTTP response for an unconfigured staging directory and verifies no segment is registered. Both classes passed locally (24 tests).  This is the shared metadata-copy policy used by #20427. Please merge this PR first. 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `76.66667%` with `7 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.46%. Comparing base ([`ed05b38`](https://app.codecov.io/gh/apache/pinot/commit/ed05b3875971a63ffad9fc1c0f738f152809383b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`0e170da`](https://app.codecov.io/gh/apache/pinot/commit/0e170da8bfb3c6e7e950bfb278d64b6390dd569e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)).  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_c
-  > Documentation follow-up (merged): https://github.com/pinot-contrib/pinot-docs/pull/1223
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `53.00000%` with `47 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.26%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`720247e`](https://app.codecov.io/gh/apache/pinot/commit/720247e6efcacff1b40201ed82a603dd658d5882?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 24 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=tree&utm_medi
+  > The metadata copy paths now share one staging rule and setting with the follow-up in #20427. This PR supplies the common implementation and should merge first. Added a real single-metadata endpoint check for a denied staging directory, including the 400 and unchanged segment registration. Both focused classes passed locally (24 tests).
 
-- **Issue #20370** (2026-11-24): **Reuse broker principal validation for requests without a table**
-  *Symptoms*: ## Summary  Use the existing empty-table-set authorization path when a broker request has no table context. This gives the ZooKeeper-backed provider one place to validate the caller and apply table restrictions.  ## How to reproduce in the unit test  Run `ZkBasicAuthAccessControlFactoryTest#testQueryAuthorization` with the updated assertions. The test covers the identity-only overload for valid, missing, and incorrect credentials, along with the existing named-table cases.  ```sh ./mvnw -pl pinot-broker -am -Dtest=ZkBasicAuthAccessControlFactoryTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+- **Issue #20427** (2026-12-05): **Validate segment upload source URIs**
+  *Symptoms*: Validate source locations across segment upload modes using the staging setting introduced in #20428.  ### Upgrade  Before upgrading controllers, configure `controller.segment.upload.allowedSources` on every controller for nested or external staging used by Spark, Hadoop, and standalone push jobs and minion tasks that use METADATA push. This includes the default no-copy mode. Files directly in the destination table's deep-store directory are allowed by default.  Use entries such as `orders=file:///srv/pinot/staging/orders` to scope a staging directory to the exact stored raw table name, including case. Plain directory URIs apply to all tables. Separate entries with commas and encode any comma within a URI path as `%2C`. Use the same HDFS authority in staging entries and upload URIs. A no-copy METADATA upload can reference an explicitly configured HDFS staging prefix when the controller deep store uses another filesystem.  Move HTTP(S) no-copy workflows to approved filesystem staging or URI-mode upload with a configured HTTP(S) prefix and a copy into deep storage. A metadata-only refresh can retain the controller-issued download URL for the same segment.  ### Verification  Run the controller upload authorization and validation tests and the Spark and segment upload integration suites.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1996,94 +1996,491 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce315731` (2026-12-03)
-**Commit Message**: Fix CVE-2026-59171 in the Confluent JSON plugin (#20411)
+### Incident Patch 1: `fbf1cf6e` (2026-12-05)
+**Commit Message**: Validate segment upload source URIs (#20427)
 
-* Fix CVE-2026-59171 in the Confluent JSON plugin
+* Validate segment upload source URIs
 
-Manage JSON-java at 20260719 in pinot-confluent-json. Confluent 8.4.0 brings in JSON-java 20250107 through Everit 1.14.6. Update the binary license inventory to reflect the version included in the shaded plugin.
+Use one source policy for segment uploads, validate configured staging prefixes on startup, and exercise the supported upload modes with the focused authorization and ingestion suites.
 
-Upstream fix: https://github.com/stleary/JSON-java/releases/tag/20260719
+* Preserve HDFS staging support for metadata uploads
 
-* Manage JSON-java centrally in the Pinot parent POM
-
-Apply the 20260719 version to all reactor modules that resolve org.json:json. Remove the Confluent JSON plugin override now that it inherits the root setting.
-
-**File**: `LICENSE-binary` (modified, +1/-1)
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java` (modified, +8/-0)
 ```diff
-@@ -744,4 +744,4 @@ com.jcraft:jsch:0.1.55
- Public Domain
- ------------
+@@ -1039,6 +1039,14 @@ public int downloadFile(URI uri, File dest, AuthProvider authProvider, List<Head
+     return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders);
+   }
  
--org.json:json:20250107
-+org.json:json:20260719
++  /// Download a file without following redirects, using the configured transport and authentication.
++  public int downloadFileWithoutRedirects(URI uri, File dest, AuthProvider authProvider, List<Header> httpHeaders,
++      int connectionRequestTimeoutMs, int socketTimeoutMs)
++      throws IOException, HttpErrorStatusException {
++    return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders,
++        false);
++  }
++
+   /// Download and untar a file in a streamed way with rate limit
+   ///
+   /// @param uri URI
 ```
 
-**File**: `pom.xml` (modified, +7/-0)
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/fetcher/HttpSegmentFetcher.java` (modified, +53/-8)
 ```diff
-@@ -224,6 +224,7 @@
-     <hadoop.version>3.4.3</hadoop.version>
-     <jsonpath.version>2.10.0</jsonpath.version>
-     <jsonsmart.version>2.6.1</jsonsmart.version>
-+    <json-java.version>20260719</json-java.version>
-     <quartz.version>2.5.2</quartz.version>
-     <calcite.version>1.42.0</calcite.version>
-     <joou.version>0.9.6</joou.version>
-@@ -1610,6 +1611,12 @@
-         <artifactId>json-smart</artifactId>
-         <version>${jsonsmart.version}</version>
-       </dependency>
-+      <!-- Confluent's Everit dependency pulls in a version affected by CVE-2026-59171. -->
-+      <dependency>
-+        <groupId>org.json</groupId>
-+        <artifactId>json</artifactId>
-+        <version>${json-java.version}</version>
-+      </dependency>
+@@ -22,6 +22,8 @@
+ import com.google.common.net.InetAddresses;
+ import java.io.File;
+ import java.io.IOException;
++import java.net.Inet4Address;
++import java.net.InetAddress;
+ import java.net.URI;
+ import java.util.LinkedList;
+ import java.util.List;
+@@ -79,16 +81,31 @@ protected void doInit(PinotConfiguration config) {
+   @Override
+   public void fetchSegmentToLocal(URI downloadURI, File dest)
+       throws Exception {
++    fetchSegmentToLocal(downloadURI, dest, false);
++  }
++
++  void fetchSegmentToLocalForUpload(URI downloadURI, File dest)
++      throws Exception {
++    fetchSegmentToLocal(downloadURI, dest, true);
++  }
++
++  private void fetchSegmentToLocal(URI downloadURI, File dest, boolean forUpload)
++      throws Exception {
+     // Create a RoundRobinURIProvider to round robin IP addresses when retry uploading. Otherwise may always try to
+     // download from a same broken host as: 1) DNS may not RR the IP addresses 2) OS cache the DNS resolution result.
+     RoundRobinURIProvider uriProvider = new RoundRobinURIProvider(List.of(downloadURI), true);
++    if (forUpload) {
++      validateUploadAddresses(downloadURI.getHost(), uriProvider);
++    }
  
-       <dependency>
-         <groupId>org.apache.calcite</groupId>
+     int retryCount = getRetryCount(uriProvider);
+ 
+     _logger.info("Retry downloading for {} times. retryCount from pinot server config: {}, number of IP addresses for "
+-        + "download URI: {}", retryCount, _retryCount, uriProvider.numAddresses());
++        + "download source {}", retryCount, _retryCount, uriProvider.numAddresses(),
++        forUpload ? downloadURI.getHost() : downloadURI);
+     RetryPolicies.exponentialBackoffRetryPolicy(retryCount, _retryWaitMs, _retryDelayScaleFactor).attempt(() -> {
+       URI uri = uriProvider.next();
++      Object source = forUpload ? downloadURI.getHost() : uri;
+       try {
+         String hostName = downloadURI.getHost();
+         int port = downloadURI.getPort();
+@@ -99,9 +116,12 @@ public void fetchSegmentToLocal(URI downloadURI, File dest)
+         if (!InetAddresses.isInetAddress(hostName)) {
+           httpHeaders.add(new BasicHeader(HttpHeaders.HOST, hostName + ":" + port));
+         }
+-        int statusCode = _httpClient.downloadFile(uri, dest, _authProvider, httpHeaders, _connectionRequestTimeoutMs,
+-            _socketTimeoutMs);
+-        _logger.info("Downloaded segment from: {} to: {} of size: {}; Response status code: {}", uri, dest,
++        int statusCode = forUpload
++            ? _httpClient.downloadFileWithoutRedirects(uri, dest, _authProvider, httpHeaders,
++                _connectionRequestTimeoutMs, _socketTimeoutMs)
++            : _httpClient.downloadFile(uri, dest, _authProvider, httpHeaders, _connectionRequestTimeoutMs,
++                _socketTimeoutMs);
++        _logger.info("Downloaded segment from: {} to: {} of size: {}; Response status code: {}", source, dest,
+             dest.length(), statusCode);
+         return true;
+       } catch (HttpErrorStatusException e) {
+@@ -110,22 +130,47 @@ public void fetchSegmentToLocal(URI downloadURI, File dest)
+           // Temporary exception
+           // 404 is treated as a temporary exception, as the downloadURI may be backed by multiple hosts,
+           // if singe host is down, can retry with another host.
+-          _logger.warn("Got temporary error status code: {} while downloading segment from: {} to: {}", statusCode, uri,
+-              dest, e);
++          _logger.warn("Got temporary error status code: {} while downloading segment from: {} to: {}", statusCode,
++              source, dest, e);
+           return false;
+         } else {
+           // Permanent exception
+           _logger.error("Got permanent error status code: {} while downloading segment from: {} to: {}, won't retry",
+-              statusCode, uri, dest, e);
++              statusCode, source, dest, e);
+           throw e;
+         }
+       } catch (Exception e) {
+-        _logger.warn("Caught exception while downloading segment from: {} to: {}", uri, dest, e);
++        if (forUpload) {
++          _logger.warn("Could not download segment from {}: {}", source, e.getClass().getSimpleName());
++        } else {
++          _logger.warn("Caught exception while downloading segment from: {} to: {}", source, dest, e);
++        }
+         return false;
+       }
+     });
+   }
+ 
++  private static void validateUploadAddresses(String host, RoundRobinURIProvider uriProvider) {
++    // The caller approves the URI's origin. A loopback address is usable only as a literal in that origin.
++    boolean literalHost = InetAddresses.isUriInetAddress(host);
++    for (int i = 0; i < uriProvider.numAddresses(); i++) {
++      InetAddress address = InetAddresses.forUriString(uriProvider.next().getHost());
++      if (address.isAnyLocalAddress() || address.isLinkLocalAddress() || address.isMulticastAddress()
++          || (address.isLoopbackAddress() && !literalHost) || isReservedIPv4Address(address)) {
++        throw new IllegalArgumentException("HTTP upload source resolves to a restricted ad
+```
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/fetcher/SegmentFetcherFactory.java` (modified, +21/-0)
+```diff
+@@ -22,6 +22,7 @@
+ import java.net.URI;
+ import java.util.HashMap;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Map;
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.function.Supplier;
+@@ -124,6 +125,26 @@ public static void fetchSegmentToLocal(URI uri, File dest)
+     getSegmentFetcher(uri.getScheme()).fetchSegmentToLocal(uri, dest);
+   }
+ 
++  /// Fetches a segment for an upload after the caller validates the source against its upload policy.
++  /// HTTP(S) uploads require a built-in fetcher so the transport can enforce destination checks and disable redirects.
++  public static void fetchSegmentToLocalForUpload(URI uri, File dest)
++      throws Exception {
++    String scheme = uri.getScheme();
++    if (CommonConstants.HTTP_PROTOCOL.equalsIgnoreCase(scheme)
++        || CommonConstants.HTTPS_PROTOCOL.equalsIgnoreCase(scheme)) {
++      if (uri.getHost() == null || uri.getRawUserInfo() != null) {
++        throw new IllegalArgumentException("Invalid HTTP upload source");
++      }
++      SegmentFetcher fetcher = getSegmentFetcher(scheme.toLowerCase(Locale.ROOT));
++      if (fetcher.getClass() != HttpSegmentFetcher.class && fetcher.getClass() != HttpsSegmentFetcher.class) {
++        throw new IllegalArgumentException("HTTP uploads require a built-in segment fetcher");
++      }
++      ((HttpSegmentFetcher) fetcher).fetchSegmentToLocalForUpload(uri, dest);
++    } else {
++      fetchSegmentToLocal(uri, dest);
++    }
++  }
++
+   /// Fetches a segment from URI location to local.
+   public static void fetchSegmentToLocal(String uri, File dest)
+       throws Exception {
+```
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/http/HttpClient.java` (modified, +11/-2)
+```diff
+@@ -394,18 +394,27 @@ public SimpleHttpResponse sendMultipartPutRequest(String url, String body, @Null
+   public int downloadFile(URI uri, int connectionRequestTimeoutMs, int socketTimeoutMs, File dest,
+       AuthProvider authProvider, List<Header> httpHeaders)
+       throws IOException, HttpErrorStatusException {
++    return downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders, true);
++  }
++
++  /// Download a file with an explicit redirect policy for this request.
++  public int downloadFile(URI uri, int connectionRequestTimeoutMs, int socketTimeoutMs, File dest,
++      AuthProvider authProvider, List<Header> httpHeaders, boolean followRedirects)
++      throws IOException, HttpErrorStatusException {
+     ClassicHttpRequest request = getDownloadFileRequest(uri, authProvider, httpHeaders);
+ 
+     RequestConfig requestConfig =
+         RequestConfig.custom().setConnectionRequestTimeout(Timeout.ofMilliseconds(connectionRequestTimeoutMs))
+-            .setResponseTimeout(Timeout.ofMilliseconds(socketTimeoutMs)).build();
++            .setResponseTimeout(Timeout.ofMilliseconds(socketTimeoutMs)).setRedirectsEnabled(followRedirects).build();
+     HttpClientContext clientContext = HttpClientContext.create();
+     clientContext.setRequestConfig(requestConfig);
+ 
+     try (CloseableHttpResponse response = _httpClient.execute(request, clientContext)) {
+       int statusCode = response.getCode();
+       if (statusCode >= 300) {
+-        throw new HttpErrorStatusException(HttpClient.getErrorMessage(request, response), statusCode);
++        String message = followRedirects ? HttpClient.getErrorMessage(request, response)
++            : "Unexpected HTTP download status: " + statusCode;
++        throw new HttpErrorStatusException(message, statusCode);
+       }
+ 
+       HttpEntity entity = response.getEntity();
+```
+
+**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/fetcher/HttpSegmentFetcherTest.java` (modified, +43/-0)
+```diff
+@@ -18,16 +18,22 @@
+  */
+ package org.apache.pinot.common.utils.fetcher;
+ 
++import com.sun.net.httpserver.HttpServer;
+ import java.io.File;
+ import java.io.IOException;
++import java.net.InetSocketAddress;
+ import java.net.URI;
++import java.nio.file.Files;
+ import java.util.List;
+ import java.util.concurrent.ThreadLocalRandom;
+ import java.util.function.Supplier;
+ import org.apache.commons.io.FileUtils;
++import org.apache.hc.core5.http.HttpStatus;
++import org.apache.pinot.common.exception.HttpErrorStatusException;
+ import org.apache.pinot.common.utils.FileUploadDownloadClient;
+ import org.apache.pinot.spi.env.PinotConfiguration;
+ import org.apache.pinot.spi.utils.retry.AttemptsExceededException;
++import org.apache.pinot.spi.utils.retry.RetriableOperationException;
+ import org.testng.Assert;
+ import org.testng.annotations.BeforeClass;
+ import org.testng.annotations.Test;
+@@ -130,6 +136,43 @@ public void testFetchSegmentToLocalFailureWithNoPeerServers()
+     segmentFetcher.fetchSegmentToLocal(SEGMENT_NAME, () -> uris, SEGMENT_FILE);
+   }
+ 
++  @Test
++  public void testUploadFetchDoesNotFollowRedirects()
++      throws Exception {
++    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
++    File dest = Files.createTempFile("upload-segment", ".tar.gz").toFile();
++    try (FileUploadDownloadClient client = new FileUploadDownloadClient()) {
++      server.createContext("/redirect", exchange -> {
++        exchange.getResponseHeaders().set("Location", "/segment");
++        exchange.sendResponseHeaders(HttpStatus.SC_MOVED_TEMPORARILY, -1);
++        exchange.close();
++      });
++      server.createContext("/segment", exchange -> {
++        exchange.sendResponseHeaders(HttpStatus.SC_OK, 1);
++        exchange.getResponseBody().write(0);
++        exchange.close();
++      });
++      server.start();
++      HttpSegmentFetcher fetcher = new HttpSegmentFetcher();
++      fetcher.setHttpClient(client);
++      fetcher.init(_fetcherConfig);
++      URI redirect = URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/redirect");
++
++      RetriableOperationException exception = Assert.expectThrows(RetriableOperationException.class,
++          () -> fetcher.fetchSegmentToLocalForUpload(redirect, dest));
++      Assert.assertTrue(exception.getCause() instanceof HttpErrorStatusException);
++      Assert.assertEquals(((HttpErrorStatusException) exception.getCause()).getStatusCode(),
++          HttpStatus.SC_MOVED_TEMPORARILY);
++      Assert.assertEquals(dest.length(), 0L);
++
++      fetcher.fetchSegmentToLocal(redirect, dest);
++      Assert.assertEquals(dest.length(), 1L);
++    } finally {
++      server.stop(0);
++      FileUtils.deleteQuietly(dest);
++    }
++  }
++
+   @Test
+   public void testFetchUntarSegmentToLocalStreamedSucceedAtFirstAttempt()
+       throws Exception {
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/BaseControllerStarter.java` (modified, +2/-0)
+```diff
+@@ -101,6 +101,7 @@
+ import org.apache.pinot.controller.api.events.MetadataEventNotifierFactory;
+ import org.apache.pinot.controller.api.resources.ControllerFilePathProvider;
+ import org.apache.pinot.controller.api.resources.InvalidControllerConfigException;
++import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy;
+ import org.apache.pinot.controller.helix.RealtimeConsumerMonitor;
+ import org.apache.pinot.controller.helix.SegmentStatusChecker;
+ import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
+@@ -266,6 +267,7 @@ public void init(PinotConfiguration pinotConfiguration)
+     applyCustomConfigs(_config);
+     _config.validateSegmentMetadataEntryLimits();
+     _config.validateSegmentUploadArchivePathLimits();
++    SegmentUploadSourcePolicy.validateConfiguredSources(_config);
+     _config.setClusterIngestionGroovyDisabled(ingestionGroovyDisabled);
+ 
+     PinotInsecureMode.setPinotInInsecureMode(_config.getProperty(CommonConstants.CONFIG_OF_PINOT_INSECURE_MODE, false));
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/ControllerConf.java` (modified, +12/-1)
+```diff
+@@ -1343,14 +1343,25 @@ public void setSegmentUploadTimeoutInMillis(long segmentUploadTimeoutInMillis) {
+   }
+ 
+   public List<String> getSegmentUploadAllowedSources(@Nullable String rawTableName) {
++    return getSegmentUploadAllowedSources(rawTableName, false);
++  }
++
++  /// Returns every configured source prefix for startup validation, regardless of table scope.
++  public List<String> getAllSegmentUploadAllowedSources() {
++    return getSegmentUploadAllowedSources(null, true);
++  }
++
++  private List<String> getSegmentUploadAllowedSources(@Nullable String rawTableName, boolean includeAllTables) {
+     List<String> allowed = new ArrayList<>();
+     for (String entry : getCommaSeparatedList(SEGMENT_UPLOAD_ALLOWED_SOURCES, List.of())) {
+       // An equals sign after the URI scheme is part of the URI, not a table selector.
+       int selector = entry.indexOf('=');
+       int scheme = entry.indexOf(':');
+       if (selector < 0 || (scheme >= 0 && scheme < selector)) {
+         allowed.add(entry);
+-      } else if (rawTableName != null && entry.substring(0, selector).equals(rawTableName)) {
++      } else if (selector == 0) {
++        throw new IllegalArgumentException("Empty table name in " + SEGMENT_UPLOAD_ALLOWED_SOURCES);
++      } else if (includeAllTables || entry.substring(0, selector).equals(rawTableName)) {
+         allowed.add(entry.substring(selector + 1));
+       }
+     }
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResource.java` (modified, +85/-70)
+```diff
+@@ -38,6 +38,7 @@
+ import java.io.OutputStream;
+ import java.net.InetAddress;
+ import java.net.URI;
++import java.net.URISyntaxException;
+ import java.net.UnknownHostException;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+@@ -71,6 +72,7 @@
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.commons.lang3.tuple.ImmutablePair;
+ import org.apache.commons.lang3.tuple.Pair;
++import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
+ import org.apache.pinot.common.metrics.ControllerGauge;
+ import org.apache.pinot.common.metrics.ControllerMeter;
+ import org.apache.pinot.common.metrics.ControllerMetrics;
+@@ -94,6 +96,8 @@
+ import org.apache.pinot.controller.api.exception.ControllerApplicationException;
+ import org.apache.pinot.controller.api.upload.SegmentMetadataInfo;
+ import org.apache.pinot.controller.api.upload.SegmentUploadMetadata;
++import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy;
++import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy.Mode;
+ import org.apache.pinot.controller.api.upload.SegmentValidationUtils;
+ import org.apache.pinot.controller.api.upload.ZKOperator;
+ import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
+@@ -288,7 +292,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+       boolean uploadedSegmentIsEncrypted = StringUtils.isNotEmpty(crypterClassNameInHeader);
+       FileUploadType uploadType = getUploadType(uploadTypeStr);
+       File destFile = uploadedSegmentIsEncrypted ? tempEncryptedFile : tempDecryptedFile;
+-      long segmentSizeInBytes = -1;
++      long segmentSizeInBytes;
+       switch (uploadType) {
+         case SEGMENT:
+           if (multiPart == null) {
+@@ -311,7 +315,15 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+                 "Source download URI is required in header field 'DOWNLOAD_URI' for URI upload mode",
+                 Response.Status.BAD_REQUEST);
+           }
+-          downloadSegmentFileFromURI(sourceDownloadURIStr, destFile, requestedTableName);
++          if (requestedTableName != null) {
++            ResourceUtils.checkPermissionAndAccess(requestedTableName, request, headers, AccessType.CREATE,
++                Actions.Table.UPLOAD_SEGMENT, _accessControlFactory, LOGGER);
++          }
++          URI source = validateSource(provider, sourceDownloadURIStr, requestedTableName,
++              copySegmentToFinalLocation ? Mode.URI_COPY : Mode.URI_REFERENCE);
++          sourceDownloadURIStr = source.toString();
++          segmentDownloadURIStr = sourceDownloadURIStr;
++          fetchUploadSource(source, destFile);
+           segmentSizeInBytes = destFile.length();
+           break;
+         case METADATA:
+@@ -331,6 +343,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+               extractHttpHeader(headers, FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE);
+           copySegmentToFinalLocation = Boolean.parseBoolean(copySegmentToDeepStore);
+           createSegmentFileFromMultipart(multiPart, destFile);
++          segmentSizeInBytes = -1;
+           break;
+         default:
+           throw new ControllerApplicationException(LOGGER, "Unsupported upload type: " + uploadType,
+@@ -356,6 +369,17 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+       ResourceUtils.checkPermissionAndAccess(rawTableName, request, headers, AccessType.CREATE,
+           Actions.Table.UPLOAD_SEGMENT, _accessControlFactory, LOGGER);
+ 
++      if (uploadType == FileUploadType.METADATA) {
++        URI source = validateMetadataSource(provider, sourceDownloadURIStr, rawTableName,
++            tableNameWithType, segmentName, copySegmentToFinalLocation);
++        sourceDownloadURIStr = source.toString();
++        segmentDownloadURIStr = sourceDownloadURIStr;
++        segmentSizeInBytes = SegmentValidationUtils.getSegmentSizeFromFile(source);
++      } else if (uploadType == FileUploadType.SEGMENT && !copySegmentToFinalLocation) {
++        segmentDownloadURIStr =
++            validateSource(provider, sourceDownloadURIStr, rawTableName, Mode.SEGMENT_REFERENCE).toString();
++      }
++
+       if (UploadedRealtimeSegmentName.isUploadedRealtimeSegmentName(segmentName) && tableType != TableType.REALTIME) {
+         throw new ControllerApplicationException(LOGGER, "Cannot upload segment: " + segmentName
+             + " to OFFLINE table as this format is reserved for uploaded real-time segment",
+@@ -378,12 +402,6 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+       SegmentValidationUtils.validateUpsertSegmentPartitionMetadata(segmentMetadata, tableConfig);
+       SegmentValidationUtils.rejectUploadIfOutOfRetention(segmentMetadata, tableConfig, System.currentTimeMillis(),
+           _controllerConf.isSegmentUploadRejectOutOfRetention(), _controllerMetrics);
+-      if (uploadType == FileUploadType.ME
 ```
 
 ---
 
-### Incident Patch 2: `28267e89` (2026-12-03)
-**Commit Message**: Bump org.codehaus.mojo:build-helper-maven-plugin from 3.8.0 to 3.9.0 (#20450)
+### Incident Patch 2: `21659399` (2026-12-04)
+**Commit Message**: Wait for query server readiness in failure detector test (#20454)
 
-Bumps [org.codehaus.mojo:build-helper-maven-plugin](https://github.com/mojohaus/build-helper-maven-plugin) from 3.8.0 to 3.9.0.
-- [Release notes](https://github.com/mojohaus/build-helper-maven-plugin/releases)
-- [Commits](https://github.com/mojohaus/build-helper-maven-plugin/compare/3.8.0...3.9.0)
-
----
-updated-dependencies:
-- dependency-name: org.codehaus.mojo:build-helper-maven-plugin
-  dependency-version: 3.9.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/requesthandler/SingleConnectionBrokerRequestHandlerFailureDetectorTest.java` (modified, +24/-10)
 ```diff
-@@ -2646,7 +2646,7 @@
-         <plugin>
-           <groupId>org.codehaus.mojo</groupId>
-           <artifactId>build-helper-maven-plugin</artifactId>
--          <version>3.8.0</version>
-+          <version>3.9.0</version>
-         </plugin>
-         <plugin>
-           <groupId>com.github.eirslett</groupId>
+@@ -70,6 +70,7 @@
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertFalse;
+ import static org.testng.Assert.assertTrue;
+ 
+ 
+@@ -205,15 +206,15 @@ private ServerInstance startStuckQueryEngineServer() {
+ 
+   /// Starts a server that answers queries straight away.
+   private ServerInstance startRespondingServer(int port) {
+-    DataTable dataTable = DataTableBuilderFactory.getEmptyDataTable();
+-    dataTable.getMetadata().put(MetadataKey.REQUEST_ID.getName(), Long.toString(REQUEST_ID));
+-    DataBuffer response;
+-    try {
+-      response = dataTable.toDataBuffer();
+-    } catch (IOException e) {
+-      throw new RuntimeException(e);
+-    }
+-    return startQueryServer(port, queryRequest -> Futures.immediateFuture(response));
++    return startQueryServer(port, queryRequest -> {
++      DataTable dataTable = DataTableBuilderFactory.getEmptyDataTable();
++      dataTable.getMetadata().put(MetadataKey.REQUEST_ID.getName(), Long.toString(queryRequest.getRequestId()));
++      try {
++        return Futures.immediateFuture(dataTable.toDataBuffer());
++      } catch (IOException e) {
++        return Futures.immediateFailedFuture(e);
++      }
++    });
+   }
+ 
+   private ServerInstance startQueryServer(int port,
+@@ -244,7 +245,13 @@ private static TableRouteInfo offlineRouteTo(ServerInstance... servers) {
+ 
+   private SingleConnectionBrokerRequestHandler.ScatterResult scatter(TableRouteInfo route)
+       throws Exception {
+-    return _requestHandler.doScatter(REQUEST_ID, RAW_TABLE_NAME, route, QUERY_TIMEOUT_MS,
++    return scatter(REQUEST_ID, route, QUERY_TIMEOUT_MS);
++  }
++
++  private SingleConnectionBrokerRequestHandler.ScatterResult scatter(long requestId, TableRouteInfo route,
++      long timeoutMs)
++      throws Exception {
++    return _requestHandler.doScatter(requestId, RAW_TABLE_NAME, route, timeoutMs,
+         new BaseSingleStageBrokerRequestHandler.ServerStats());
+   }
+ 
+@@ -439,6 +446,13 @@ public void testEveryFrozenServerIsTakenOutOfRouting()
+     ServerInstance frozenServer2 = startFrozenServer();
+     ServerInstance respondingServer = startRespondingServer(0);
+ 
++    // Binding the socket does not warm up the query path. Complete a setup query before testing the short deadline,
++    // using a separate request ID so a late setup response cannot satisfy the query under test.
++    SingleConnectionBrokerRequestHandler.ScatterResult warmup =
++        scatter(REQUEST_ID + 1, offlineRouteTo(respondingServer), 10_000L);
++    assertFalse(warmup.isTimedOut());
++    assertEquals(warmup.getDataTableMap().size(), 1);
++
+     SingleConnectionBrokerRequestHandler.ScatterResult result =
+         scatter(offlineRouteTo(frozenServer1, frozenServer2, respondingServer));
+     assertTrue(result.isTimedOut());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20463** (2026-12-04): Bump org.json:json from 20260719 to 20260814 (@dependabot[bot])
+- **PR #20461** (2026-12-04): Bump software.amazon.awssdk:bom from 2.59.13 to 2.59.14 (@dependabot[bot])
+- **PR #20454** (2026-12-04): Wait for query server readiness in failure detector test (@Jackie-Jiang)
 - **PR #20453** (2026-12-03): Bump com.puppycrawl.tools:checkstyle from 14.4.0 to 14.5.0 (@dependabot[bot])
 - **PR #20452** (2026-12-03): Bump software.amazon.awssdk:bom from 2.59.11 to 2.59.13 (@dependabot[bot])
 - **PR #20451** (2026-12-03): Bump org.codehaus.mojo:exec-maven-plugin from 3.7.0 to 3.8.0 (@dependabot[bot])
-- **PR #20450** (2026-12-03): Bump org.codehaus.mojo:build-helper-maven-plugin from 3.8.0 to 3.9.0 (@dependabot[bot])
-- **PR #20449** (2026-12-03): Bump org.codehaus.mojo:javacc-maven-plugin from 3.3.0 to 3.3.1 (@dependabot[bot])
-- **PR #20448** (2026-12-03): Count every value of a raw multi-value column when sealing a realtime segment (@arunkumarucet)
 
 ---
 
@@ -2103,28 +2500,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CVE-2026-59171 in the Confluent JSON plugin
+## X. Validate segment upload source URIs
 
 **RULE**:
-When implementing operations in `LICENSE-binary`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce315731`: CVE-2026-59171 in the Confluent JSON plugin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbf1cf6e`: Validate segment upload source URIs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE-binary`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-org.json:json:20260719
+  /// Download a file without following redirects, using the configured transport and authentication.
+  public int downloadFileWithoutRedirects(URI uri, File dest, AuthProvider authProvider, List<Header> httpHeaders,
+      int connectionRequestTimeoutMs, int socketTimeoutMs)
+      throws IOException, HttpErrorStatusException {
+    return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders,
+        false);
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-org.json:json:20250107
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce315731` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbf1cf6e` are properly handled with clean fallback behavior.

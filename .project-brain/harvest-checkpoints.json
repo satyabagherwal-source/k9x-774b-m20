@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:14:49.103Z",
+  "last_updated": "2026-12-05T00:26:12.309Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12081,14 +12081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-github-copilotforxcode",
-      "content_hash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
-      "verified_at": "2026-12-02T12:30:57.376Z",
+      "content_hash": "c13a2cd62aee74e6b4baed483a72efb46d555cfe5efe327c362d68329a0610fb",
+      "verified_at": "2026-12-05T00:26:04.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:30:57.376Z"
+      "last_updated": "2026-12-05T00:26:04.460Z"
     },
     "TableProApp/TablePro": {
       "repository": "TableProApp/TablePro",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "094910b492d7eacaf91f1faca7cfb650d3ee79d73bde9a6a6cad663762b8f9df",
-      "verified_at": "2026-12-03T23:08:15.409Z",
+      "content_hash": "bb80cf9a76af7e21f170ea92f227bb65ae55c78b46e97c1223979a0347508b7b",
+      "verified_at": "2026-12-05T00:26:12.309Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:08:15.409Z"
+      "last_updated": "2026-12-05T00:26:12.309Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",
@@ -20181,14 +20181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "content_hash": "4b1bb68e82c342dbcd3ec49d1d2866e25cf6d08e39bdd740fcc20a50282d694b",
-      "verified_at": "2026-11-28T02:13:12.554Z",
+      "content_hash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
+      "verified_at": "2026-12-05T00:25:57.132Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:13:12.554Z"
+      "last_updated": "2026-12-05T00:25:57.132Z"
     },
     "AtomicChat/Inkling-2-Mini-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
