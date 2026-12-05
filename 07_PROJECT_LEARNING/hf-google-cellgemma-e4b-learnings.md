@@ -3,7 +3,7 @@
 > **Source Version**: `hf-google-ce`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:24:35.624Z  
+> **Timestamp**: 2026-12-05T20:55:53.739Z  
 > **Learning ID**: `learn-huggingface-google-cellgemma-e4b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:24:35.467Z  
+> **Harvest Timestamp**: 2026-12-05T20:55:53.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 36 downloads | 121 likes
+- **Stars / Engagement**: 12619 downloads | 565 likes
 
 ---
 

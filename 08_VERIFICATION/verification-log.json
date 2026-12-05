@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-WFQF",
-    "timestamp": "2026-12-04T03:44:24.231Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-    "contentHash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-WMFN",
     "timestamp": "2026-12-04T03:44:32.915Z",
     "repository": "dragonflyoss/dragonfly",
@@ -7492,6 +7477,21 @@
     "contentHash": "17777cbd44027205dfab9a84cce0206ad3bb217e5400d5fa84345c1abe5a4f0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-6TBW",
+    "timestamp": "2026-12-05T20:55:54.620Z",
+    "repository": "google/cellgemma-e4b",
+    "learningId": "learn-huggingface-google-cellgemma-e4b",
+    "contentHash": "fdd0b8804745f3d0d275fcb8980e4bd66b6a9483dd871b7761936cbe7bbb788b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

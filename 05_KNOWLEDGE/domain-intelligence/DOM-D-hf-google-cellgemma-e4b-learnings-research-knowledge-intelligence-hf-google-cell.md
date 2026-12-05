@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T23:25:36.882Z",
+  "timestamp": "2026-12-05T20:56:06.373Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-google-cellgemma-e4b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-google-cellgemma-e4b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T23:25:36.882Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T20:56:06.373Z`  
 > **Learning ID**: `LEARN-EVO-hf-google-cellgemma-e4b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-google-ce`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:24:35.624Z  
+> **Timestamp**: 2026-12-05T20:55:53.739Z  
 > **Learning ID**: `learn-huggingface-google-cellgemma-e4b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:24:35.467Z  
+> **Harvest Timestamp**: 2026-12-05T20:55:53.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 36 downloads | 121 likes
+- **Stars / Engagement**: 12619 downloads | 565 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T20:42:51.356Z",
+  "last_updated": "2026-12-05T20:55:54.636Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20976,14 +20976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-cellgemma-e4b",
-      "content_hash": "60b124b2fa6337e3455383a80eb36f7c94cc3c6f04bd949fc78f974291fc031e",
-      "verified_at": "2026-12-01T23:24:36.565Z",
+      "content_hash": "fdd0b8804745f3d0d275fcb8980e4bd66b6a9483dd871b7761936cbe7bbb788b",
+      "verified_at": "2026-12-05T20:55:54.635Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:24:36.565Z"
+      "last_updated": "2026-12-05T20:55:54.635Z"
     },
     "different-ai/openwork": {
       "repository": "different-ai/openwork",

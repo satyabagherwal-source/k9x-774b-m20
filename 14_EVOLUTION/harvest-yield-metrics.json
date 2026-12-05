@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T20:42:51.353Z",
-  "total_cycles_completed": 15601,
-  "total_learnings_persisted": 15601,
+  "last_updated": "2026-12-05T20:55:54.632Z",
+  "total_cycles_completed": 15602,
+  "total_learnings_persisted": 15602,
   "total_rules_promoted": 13517,
   "history": [
-    {
-      "timestamp": "2026-12-05T03:46:03.290Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T03:46:08.845Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1403,6 +1396,13 @@
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T20:55:54.632Z",
+      "repository": "google/cellgemma-e4b",
+      "learningId": "learn-huggingface-google-cellgemma-e4b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

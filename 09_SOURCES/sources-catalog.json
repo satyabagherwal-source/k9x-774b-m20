@@ -13875,8 +13875,8 @@
     "sourceUrl": "https://huggingface.co/google/cellgemma-e4b",
     "sourceVersion": "hf-google-cellgemma-e4b",
     "license": "Open-Source",
-    "contentHash": "60b124b2fa6337e3455383a80eb36f7c94cc3c6f04bd949fc78f974291fc031e",
-    "lastHarvestedAt": "2026-12-01T23:24:36.553Z",
+    "contentHash": "fdd0b8804745f3d0d275fcb8980e4bd66b6a9483dd871b7761936cbe7bbb788b",
+    "lastHarvestedAt": "2026-12-05T20:55:54.625Z",
     "learningId": "learn-huggingface-google-cellgemma-e4b"
   },
   "different-ai-openwork": {

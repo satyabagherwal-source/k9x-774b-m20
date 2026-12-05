@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T20:43:29.396Z",
+  "last_updated": "2026-12-05T20:56:09.166Z",
   "total_records": 3447,
   "domains": {
     "A": {
@@ -10180,8 +10180,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d9d01088a4ed1304f5b7973dd063717d50e6c27dfb08a20c9aa196e237e6b65d",
-      "created_at": "2026-12-05T19:30:48.500Z"
+      "content_hash": "2740a41f8f13ddff42987fea5612739ecf3bb3907f99f2fd2b34822dd23ddb9b",
+      "created_at": "2026-12-05T20:56:09.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12838,8 +12838,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "861f1ed6adf306d968e3871953b892cbf875d1ea1f500579ade206d959082af8",
-      "created_at": "2026-12-05T19:05:53.903Z"
+      "content_hash": "b18aee9035f91150c0e120e676cf907a6964a36cf3986cb4bed95dfbeea5811a",
+      "created_at": "2026-12-05T20:56:07.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -53924,8 +53924,8 @@
       "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
       "repository": "google/cellgemma-e4b",
-      "content_hash": "0e8b4390469cfaba14449617a36069509b00f2b991d75d2e689824597141ec7b",
-      "created_at": "2026-12-01T23:24:36.881Z"
+      "content_hash": "8aaa5709603bbcadbdba947cbb46dbc27ee35228598065107430008c75d3d21a",
+      "created_at": "2026-12-05T20:55:54.970Z"
     },
     "DOM-D-53652A48": {
       "record_id": "DOM-D-53652A48",
@@ -53975,8 +53975,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
       "repository": "hf-google-cellgemma-e4b-learnings",
-      "content_hash": "f14fd4b06e6b176fa1d83b5d1b7fb6ecb8cca520a6717cfa3bc6099b8e4ea57d",
-      "created_at": "2026-12-01T23:25:37.063Z"
+      "content_hash": "5c4c9ad722de5c09528cf6a9deba3eaf1bc4f2b00a02c29f8520d6604cbe2bc7",
+      "created_at": "2026-12-05T20:56:06.540Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",

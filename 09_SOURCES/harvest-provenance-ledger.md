@@ -16518,3 +16518,4 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `2741e36b` | Multi-dimensional audit evidence | 2026-12-05T20:42:38.758Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `9e7e7a5c` | Multi-dimensional audit evidence | 2026-12-05T20:42:51.347Z |
 | `learn-dom-h-9ed8140f` | `project://restatedev-restate` | `2741e36b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-05T20:43:26.048Z |
+| `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T20:55:54.625Z |

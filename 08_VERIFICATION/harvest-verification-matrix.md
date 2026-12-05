@@ -16485,3 +16485,4 @@
 | `CYCLE-20261205-PR8H` | `2026-12-05T20:42:38.753Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12478` | Yes (`f85f12f0...`) |
 | `CYCLE-20261205-Q0Y5` | `2026-12-05T20:42:51.341Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`17777cbd...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T20:43:26.048Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9ED8140F` [Domain H] | Yes (`01d38556...`) |
+| `CYCLE-20261205-6TBW` | `2026-12-05T20:55:54.620Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`fdd0b880...`) |
