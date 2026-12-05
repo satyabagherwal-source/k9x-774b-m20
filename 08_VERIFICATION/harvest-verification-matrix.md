@@ -16400,3 +16400,5 @@
 | `CYCLE-20261205-9ML6` | `2026-12-05T13:02:12.378Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12441` | Yes (`8a0dc5ed...`) |
 | `CYCLE-20261205-9QQM` | `2026-12-05T13:02:17.758Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12442` | Yes (`68b189d5...`) |
 | `CYCLE-20261205-Q68P` | `2026-12-05T13:15:04.345Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`c78ef733...`) |
+| `CYCLE-20261205-H3TQ` | `2026-12-05T13:36:00.926Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`ffea0a3b...`) |
+| `CYCLE-20261205-HC8J` | `2026-12-05T13:36:11.827Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12443` | Yes (`345c5aba...`) |

@@ -605,8 +605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
-    "lastHarvestedAt": "2026-12-01T17:41:11.002Z",
+    "contentHash": "ffea0a3b0935504ad3ebd6a46af8a51dcf2c5871d10e147019aaa5aa80bc75d4",
+    "lastHarvestedAt": "2026-12-05T13:36:00.931Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "e6263817",
+    "sourceVersion": "32b340d9",
     "license": "Apache-2.0",
-    "contentHash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
-    "lastHarvestedAt": "2026-12-04T16:17:54.496Z",
+    "contentHash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
+    "lastHarvestedAt": "2026-12-05T13:36:11.831Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T13:15:04.359Z",
+  "last_updated": "2026-12-05T13:36:11.841Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -755,14 +755,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
-      "verified_at": "2026-12-01T17:41:11.010Z",
+      "content_hash": "ffea0a3b0935504ad3ebd6a46af8a51dcf2c5871d10e147019aaa5aa80bc75d4",
+      "verified_at": "2026-12-05T13:36:00.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T17:41:11.010Z"
+      "last_updated": "2026-12-05T13:36:00.940Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
-      "verified_at": "2026-12-04T16:17:54.508Z",
+      "content_hash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
+      "verified_at": "2026-12-05T13:36:11.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:17:54.508Z"
+      "last_updated": "2026-12-05T13:36:11.841Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",

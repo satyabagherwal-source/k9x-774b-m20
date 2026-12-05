@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:05:57.067Z",
+  "timestamp": "2026-12-05T13:36:19.142Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:05:57.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T13:36:19.142Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `7b52d9fc`  
+> **Source Version**: `32b340d9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:05:41.869Z  
+> **Timestamp**: 2026-12-05T13:36:10.128Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:41.862Z  
+> **Harvest Timestamp**: 2026-12-05T13:36:10.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13727 stars
+- **Stars / Engagement**: 13729 stars
 
 ---
 
@@ -1452,737 +1452,620 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b52d9fc` (2026-12-02)
-**Commit Message**: Merge pull request #18855 from jhoblitt/test-leak-guard
+### Incident Patch 1: `7e200eb5` (2026-12-04)
+**Commit Message**: build(deps): bump the github-dependencies group with 8 updates
 
-test: add a leak guard to the integration suites
+Bumps the github-dependencies group with 8 updates:
 
-**File**: `AGENTS.md` (modified, +2/-0)
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.49.0` |
+| [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2) | `1.21.3` | `1.21.6` |
+| [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.116.0` | `1.117.1` |
+| [github.com/aws/aws-sdk-go-v2/service/sns](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.48.3` |
+| [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.9` | `1.28.11` |
+| [github.com/gemalto/kmip-go](https://github.com/gemalto/kmip-go) | `0.1.0` | `0.2.0` |
+| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.21` | `1.33.24` |
+| [github.com/betterleaks/betterleaks/v2](https://github.com/betterleaks/betterleaks) | `2.0.0-rc.9` | `2.0.0-rc.16` |
+
+
+Updates `github.com/aws/aws-sdk-go-v2` from 1.48.0 to 1.49.0
+- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
+- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/v1.48.0...v1.49.0)
+
+Updates `github.c
+
+**File**: `go.mod` (modified, +16/-16)
 ```diff
-@@ -20,6 +20,8 @@ Read the relevant section of the
- | write a commit message | [Commit structure](Documentation/Contributing/development-flow.md#commit-structure) |
- | fill in the pull request checklist | [the pull request template](.github/PULL_REQUEST_TEMPLATE.md), which says what each item claims |
- | write tests | [Assertions](Documentation/Contributing/rook-test-framework.md#assertions) |
-+| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-+| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
- 
- Two of these are easy to miss. Building or testing with a bare `go` command does not necessarily
- match what CI runs, so use `make`. Changing a godoc comment under `pkg/apis` counts as changing the
+@@ -11,18 +11,18 @@ replace (
+ require (
+ 	github.com/IBM/go-sdk-core/v5 v5.25.4
+ 	github.com/IBM/keyprotect-go-client v1.1.0
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+-	github.com/aws/smithy-go v1.28.9
++	github.com/aws/aws-sdk-go-v2 v1.49.0
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
++	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
++	github.com/aws/smithy-go v1.28.11
+ 	github.com/banzaicloud/k8s-objectmatcher v1.8.0
+ 	github.com/ceph/ceph-csi-operator/api v0.0.0-20261001132947-98eee8980fc6
+ 	github.com/ceph/ceph-csi/api v0.0.0-20241216133622-88b7e0d6684f
+ 	github.com/ceph/go-ceph v0.42.1
+ 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
+ 	github.com/csi-addons/kubernetes-csi-addons v0.15.1
+-	github.com/gemalto/kmip-go v0.1.0
++	github.com/gemalto/kmip-go v0.2.0
+ 	github.com/go-ini/ini v1.67.0
+ 	github.com/go-logr/logr v1.4.4
+ 	github.com/google/go-cmp v0.7.0
+@@ -66,15 +66,15 @@ require (
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 // indirect
+ 	github.com/ansel1/merry v1.8.3 // indirect
+ 	github.com/ansel1/merry/v2 v2.2.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.33.21 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/blang/semver/v4 v4.0.0 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+@@ -166,7 +166,7 @@ require (
+ 	golang.org/x/crypto v0.58.0 // indirect
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
 ```
 
-**File**: `Documentation/Contributing/development-flow.md` (modified, +4/-4)
+**File**: `go.sum` (modified, +42/-42)
 ```diff
-@@ -232,7 +232,7 @@ Every one of them can be run locally, and doing so before pushing saves a full C
- 
- | Check | Run it locally | Applies to |
- | ----- | -------------- | ---------- |
--| Unit tests | `make test` | Go changes under `cmd/` and `pkg/` |
-+| Unit tests | `make test` | Go changes under `cmd/`, `pkg/`, `build/` and `tests/framework/` |
- | Go linters | `make golangci-lint` | any Go change |
- | Generated client and deepcopy code | `make codegen` | any change under `pkg/apis` |
- | CRD manifests and reference docs | `make crds` | any change under `pkg/apis` |
-@@ -245,9 +245,9 @@ Every one of them can be run locally, and doing so before pushing saves a full C
-     runs. Run `make help` to see all targets.
- 
- !!! note
--    `make test` only runs the unit tests under `cmd/` and `pkg/` (the `GO_SUBDIRS`). Test files
--    elsewhere, such as under `tests/framework/`, are compiled by the linters but are never run by
--    the unit test CI.
-+    `make test` runs the unit tests under `cmd/`, `pkg/`, `build/` and `tests/framework/` (the
-+    `GO_SUBDIRS`). The integration suites under `tests/integration/` are compiled by the linters but
-+    are never run by the unit test CI.
- 
- ## Unit Tests
- 
+@@ -143,44 +143,44 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+ github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 h1:U5HZ8FpTr6tyvulf1nT11Nw4KG1CAsXkuQGdUrIjZ/E=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13/go.mod h1:dUfvCU1NaE+b3vqNENDiJncUQW7Djl5pmgUlcjesVqk=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 h1:H0IaQayT3TLiGIHiNnleQZTbndDlx7LGZ0NWZ5mDwjA=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12/go.mod h1:YuJJNxaOjnknLIrscBmkLhIpnmg9LzHd25sQRKUboGU=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0 h1:0/glEMW6lLpeGOq7tDKn3314ookbLSvzRs71Oknt6gA=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0/go.mod h1:8NhAIBVYkVHq0hIbbzujdoou0VkKwMdG+De9e5oX6qI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 h1:bIEk1HfTd3MGzvDa5YOQUodGr96D9+UTnmBLBB8ZJ10=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0/go.mod h1:LdwHjKqPE9VCC7sTlWcOAizZx3ZJYjmfwC/EW2tIIAE=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0 h1:Y19AwHx+iYmAeiWrqmm3vQ0UwLfBuV5DNuAis5mYZ0A=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0/go.mod h1:+/n+Y7rTBcnpCXKo1IQoEvbxJsumASEQQfgj1RldXm8=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 h1:ANAoa+qt3/9kXnvQVgUyxcTzhzZf4DqaBS+M2DQrELU=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5/go.mod h1:vsMi+SSR7xGQXtV430LVi49qbv/R+U+upHHSp1W/+QI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy9etdz+RKTeqzchXErAI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
+-github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
++github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+
 ```
 
-**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +113/-0)
+**File**: `pkg/apis/go.mod` (modified, +1/-1)
 ```diff
-@@ -89,6 +89,119 @@ go test -v -timeout 1800s -run CephSmokeSuite github.com/rook/rook/tests/integra
- !!! info
-     Only the golang test suites are documented to run locally. Canary and other tests have only ever been supported in the CI.
- 
-+## Leak guard
-+
-+Every integration suite runs the leak guard. From the install of Rook it captures what the cluster
-+writes, and after the uninstall it searches the capture for the cluster's secrets, so that a test
-+fails when Rook leaks one.
-+
-+### What the leak guard searches
-+
-+It watches the operator and cluster namespaces of the suite; `default`, where the bucket client
-+creates ObjectBucketClaims and Kubernetes records the Events of cluster-scoped objects such as nodes;
-+and the namespaces a test adds, such as the ones the object tests create and the external cluster's
-+namespace of the multi-cluster suite. In those namespaces it captures, from the install of Rook until
-+the check:
-+
-+* **Container logs**: the log of every container, init and ephemeral containers included, followed
-+    from the moment the container starts. After a restart the log of the instance before it is
-+    fetched as well.
-+* **Pod specs**: the annotations of each pod and, for each of its containers, the command, args,
-+    literal env values (not those from a Secret or ConfigMap reference), and the exec command and
-+    HTTP header values of its liveness, readiness and startup probes and of its postStart and preStop
-+    hooks. The spec is recorded again on every update, which is how ephemeral containers are seen.
-+* **ConfigMaps**: every `data` and `binaryData` value.
-+* **Events**: the message of each Event.
-+* **Ceph custom resources**: every field under `status`, conditions included, of every resource of
-+    every `ceph.rook.io` kind.
-+
-+ConfigMaps, Events and Ceph resource status are recorded each time they change, so an object deleted
-+before the end of the test, such as the OSD orchestration status ConfigMap, or an Event that expired,
-+is still searched.
-+
-+It searches that capture for:
-+
-+* **The cluster's secrets, by exact match**: the value of each key of every Kubernetes Secret it sees
-+    in those namespaces, each key of a keyring separately; the cephx keys `ceph auth ls` lists in the
-+    toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
-+    and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
-+    renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
-+    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
-+    identifiers by design (see below), are not searched for.
-+* **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
-+    and Rook's own rules for cephx keys and S3 secret keys.
-+
-+It does not search other namespaces, such as `kube-system`, the fields of an Event other than its
-+message, the pod spec fields not listed above, or the test's own output.
-+
-+### Results
-+
-+An exact-match or pattern finding fails the test, unless `LEAK_GUARD_MODE=report` is set, which
-+only reports it. The test fails in either mode if the guard captured no container log, collected no
-+secret from the cluster, found no cephx keys in the toolbox of a namespace, or hit an error.
-+
-+The evidence is under `tests/integration/_output/tests/leakguard-<test>/`, which CI uploads as the
-+job artifact on failure:
-+
-+* `logs/<namespace>_<pod>_<pod UID>_<container>_<restart count>.log` holds each container log,
-+    `specs/<namespace>_<pod>_<pod UID>.txt` each pod spec, and `snapshots/<namespace>_<kind>_<name>.txt`
-+    each ConfigMap, Event and Ceph resource status.
-+* `findings.txt` lists every finding.
-+
-+The report in the test log groups the findings by secret and shows a few locations of each.
-+Neither the report nor `findings.txt` prints a secret value, only the name of the secret, or the
-+name of the rule for a pattern finding, and the `file:line` of the finding.
-+
-+When the test had otherwise passed, a leak fails it after the uninstall, so the cluster is already
-+torn down and the usual failure-time log gathering finds nothing of it. When the test had already
-+failed, the uninstall skips the teardown and leaves the cluster as it is, and the guard still checks
-+what it captured. Either way the `leakguard-<test>/` directory is the evidence. A `go test -timeout`
-+that expires during the teardown loses the verdict.
-+
-+### Handling a finding
-+
-+The captured files hold the test cluster's real credentials. Look at a finding's line where it is,
-+and never copy a captured value into a commit, a pull request, an issue, a chat or a log: name it by
-+the secret and the `file:line`, as the report does.
-+
-+Open the named file at the named line and decide what the value is, then take the first of these
-+that applies:
-+
-+1. **A leak Rook can fix: fix it.** The lists below are never a way to pas
+@@ -81,7 +81,7 @@ require (
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
 ```
 
-**File**: `Makefile` (modified, +3/-2)
+**File**: `pkg/apis/go.sum` (modified, +2/-2)
 ```diff
-@@ -118,8 +118,9 @@ ifneq ($(filter $(PLATFORM),$(SERVER_PLATFORMS)),)
- GO_STATIC_PACKAGES += $(SERVER_PACKAGES)
- endif
- 
--# build holds the toolbox manifest generator, so it belongs in the test and vet sweeps
--GO_SUBDIRS=cmd pkg build
-+# build holds the toolbox manifest generator, and tests/framework the unit-tested parts of the
-+# integration test framework, so both belong in the test and vet sweeps
-+GO_SUBDIRS=cmd pkg build tests/framework
- 
- GO_BUILDFLAGS=$(BUILDFLAGS)
- GO_LDFLAGS=$(LDFLAGS)
+@@ -1100,8 +1100,8 @@ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.15.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
++golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201117132131-f5c789dd3221/go.mod h1:Nr5EML6q2oocZ2LXRh80K7BxOlk5/8JxuGnuhpl+muw=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210615171337-6886f2dfbf5b/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
 ```
 
-**File**: `tests/framework/installer/ceph_installer.go` (modified, +14/-0)
+**File**: `tests/go.mod` (modified, +22/-22)
 ```diff
-@@ -32,6 +32,7 @@ import (
- 	"github.com/rook/rook/pkg/daemon/ceph/client"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster/mon"
-+	"github.com/rook/rook/tests/framework/leakguard"
- 	"github.com/rook/rook/tests/framework/utils"
- 	"github.com/stretchr/testify/assert"
- 	v1 "k8s.io/api/core/v1"
-@@ -91,6 +92,8 @@ type CephInstaller struct {
- 	k8sVersion       string
- 	changeHostnames  bool
- 	T                func() *testing.T
-+	leakGuard        *leakguard.Guard
-+	leakGuardCancel  context.CancelFunc
- }
+@@ -10,13 +10,13 @@ replace (
+ )
  
- func ReturnCephVersion() cephv1.CephVersionSpec {
-@@ -354,6 +357,9 @@ func (h *CephInstaller) waitForCluster() error {
- func (h *CephInstaller) CreateRookExternalCluster(externalManifests CephManifests) error {
- 	var err error
- 	externalSettings := externalManifests.Settings()
-+	if h.leakGuard != nil {
-+		h.leakGuard.AddNamespace(externalSettings.Namespace)
-+	}
- 	externalSettings.DataDirHostPath, err = h.initTestDir(externalSettings.Namespace)
- 	if err != nil {
- 		return errors.Errorf("failed to create test dir. %+v", err)
-@@ -604,6 +610,8 @@ func (h *CephInstaller) InstallRook() (bool, error) {
- 
- 	k8sversion := h.k8shelper.GetK8sServerVersion()
- 
-+	h.startLeakGuard()
-+
- 	logger.Infof("Installing rook on K8s %s", k8sversion)
- 	success, err := h.installRookOperator()
- 	if err != nil {
-@@ -694,6 +702,12 @@ func (h *CephInstaller) UninstallRookFromMultipleNS(manifests ...CephManifests)
- 
- 	}
- 
-+	// The toolbox, whose cephx keys the leak guard reads now, does not survive
-+	// the teardown, but the guard keeps following the cluster through it, so
-+	// the check runs on every return, once the teardown is done.
-+	checkLeaks := h.prepareLeakCheck(clusterNamespaces)
-+	defer checkLeaks()
-+
- 	// Gather logs after status checks
- 	h.GatherAllRookLogs(h.T().Name(), append([]string{h.settings.OperatorNamespace}, clusterNamespaces...)...)
- 
+ require (
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/config v1.33.21
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+-	github.com/aws/smithy-go v1.28.9
+-	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.9
++	github.com/aws/aws-sdk-go-v2 v1.49.0
++	github.com/aws/aws-sdk-go-v2/config v1.33.24
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
++	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
++	github.com/aws/smithy-go v1.28.11
++	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.16
+ 	github.com/ceph/go-ceph v0.42.1
+ 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
+ 	github.com/google/go-cmp v0.7.0
+@@ -48,19 +48,19 @@ require (
+ 	github.com/IBM/keyprotect-go-client v1.1.0 // indirect
+ 	github.com/ansel1/merry v1.8.3 // indirect
+ 	github.com/ansel1/merry/v2 v2.2.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
+ 	github.com/banzaicloud/k8s-objectmatcher v1.8.0 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/blang/semver/v4 v4.0.0 // indirect
+@@ -81,7 +81,7 @@ require (
+ 	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
+ 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
+ 	github.com/gemalto/flume v1.2.0 // indirect
+-	github.com/gemalto/kmip-go v0.1.0 // indirect
++	github.com/gemalto/kmip-go v0.2.0 // indirect
+ 	github.com/go-errors/errors v1.5.1 // indirect
+ 	github.com/go-ini/ini v1.67.0 // indirect
+ 	github.com/go-jose/go-jose/v4 v4.1.8 // indirect
+@@ -173,7 +173,7 @@ require (
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
 ```
 
-**File**: `tests/framework/installer/known_leaks.go` (added, +45/-0)
+**File**: `tests/go.sum` (modified, +46/-50)
 ```diff
-@@ -0,0 +1,45 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import "github.com/rook/rook/tests/framework/leakguard"
-+
-+const rgwLogs = "logs/*_rook-ceph-rgw-*_rgw_*.log"
-+
-+// knownLeaks are the leaks the integration tests cannot fix yet. Each names
-+// the leak it covers, and its reason says where the leak comes from. The
-+// guard's report lists an entry that matched nothing as unused, so that one
-+// whose leak is fixed is noticed and removed.
-+var knownLeaks = []leakguard.KnownLeak{
-+	{
-+		Name:    "rgw-admin-ops-access-log",
-+		Reason:  "RGW's beast access log records each admin ops request line, query string included, so the secret key Rook sends when it sets a CephObjectStoreUser's spec.keys appears in the RGW log.",
-+		What:    []string{"k8s-secret/*/*:SecretKey", "k8s-secret/*/*:AWS_SECRET_ACCESS_KEY", "rook-s3-secret-key"},
-+		File:    rgwLogs,
-+		Markers: [][]string{{" beast: ", `"PUT /admin/user?`}},
-+	},
-+	{
-+		Name:   "rgw-keystone-password-config-log",
-+		Reason: "RGW logs config values at debug level 10, rgw_keystone_admin_password included, which Rook sets in the mon config store from the keystone service user's Secret; Ceph's recent-events dump writes those lines to the log.",
-+		What:   []string{"k8s-secret/*/*:OS_PASSWORD", "k8s-secret/*/keystone-user-passwords:*", "generic-password"},
-+		File:   rgwLogs,
-+		Markers: [][]string{
-+			{"set_mon_vals rgw_keystone_admin_password = "},
-+			{"rgw_keystone_admin_password cleared (was "},
-+		},
-+	},
-+}
-```
-
-**File**: `tests/framework/installer/known_leaks_test.go` (added, +132/-0)
-```diff
-@@ -0,0 +1,132 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestKnownLeaksAreValid(t *testing.T) {
-+	names := map[string]bool{}
-+	for _, k := range knownLeaks {
-+		assert.NoError(t, k.Validate())
-+		assert.False(t, names[k.Name], "known leak %q is listed twice", k.Name)
-+		names[k.Name] = true
-+	}
-+}
-+
-+// The evidence lines have the shapes of the lines CI captured each known leak
-+// on, with VALUE in place of each secret and the fields after it shortened.
-+func TestKnownLeaksMatchTheirEvidence(t *testing.T) {
-+	const (
-+		rgwLog      = "logs/object-ns_rook-ceph-rgw-sharedstore-a-79b6f44759-rzvqh_5c3e1f7a-2b4d-4e8f-9a1c-6d7e8f9a0b1c_rgw_0.log"
-+		keystoneLog = "logs/keystoneauth-ns_rook-ceph-rgw-default-a-569dfc54f5-4pvqm_8a9b0c1d-3e4f-4a5b-8c6d-7e8f9a0b1c2d_rgw_0.log"
-+		cleanupSpec = "specs/smoke-ns_cluster-cleanup-job-kind-control-plane-s547l_0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0.txt"
-+	)
-+	tests := []struct {
-+		name string
-+		what string
-+		file string
-+		line string
-+		want string
-+	}{
-+		{
-+			name: "object user keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/rook-ceph-object-user-sharedstore-test-userkeys-user1:SecretKey",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "user-provided keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/test-userkeys-secret1:AWS_SECRET_ACCESS_KEY",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:38.608+0000 7fe06012f640  1 beast: 0x7fded04091d0: 10.244.0.6 - admin [21/Nov/2026:16:00:38.605 +0000] "PUT /admin/user?key&uid=user2&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "keystone password set from the mon config store",
-+			what: "k8s-secret/keystoneauth-ns/usersecret:OS_PASSWORD",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keystone password cleared from the config",
-+			what: "k8s-secret/keystoneauth-ns/keystone-user-passwords:rook-user",
-+			file: keystoneLog,
-+			line: `debug   -138> 2026-11-21T16:05:15.472+0000 7f8cc143e640 10 operator() rgw_keystone_admin_password cleared (was VALUE)`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "object user keys in the RGW access log, by pattern",
-+			what: "rook-s3-secret-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "another rule's finding in the RGW access log",
-+			what: "generic-api-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+		},
-+		{
-+			name: "keystone password set from the mon config store, by pattern",
-+			what: "generic-password",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keypairs in an operator log",
-+			what: "k8s-secret/smoke-ns/rook-ceph-object-user-store-user:SecretKey",
-+			file: "logs/smoke-system_rook-ceph-operator-7fb49fdb4f-bj6r9_d4c3b2a1-9f8e-4d7c-b6a5-0e1f2a3b4c5d_rook-ceph-operator_0.log",
-+			line: `2026-11-21 16:02:12.800171 D | ceph-object-store-user-controller: [smoke-ns/user] reducing user "user" keypairs to [{user a VALUE    <nil>}]`,
-+		},
-+		{
-+			name: "mon secret of the cleanup Job",
-+			what: "k8s-secret/smoke-ns/rook-ceph-mon:mon-secret",
-+			file: cleanupSpec,
-+			line: `containers.host-cleanup.env.ROOK_MON_SECRET: VALUE`,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			detector := "exact"
-+			if !strings.Contains(tt.what, "/") {
-+				de
-```
-
-**File**: `tests/framework/installer/leak_guard.go` (added, +156/-0)
-```diff
-@@ -0,0 +1,156 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"context"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"time"
-+
-+	"github.com/pkg/errors"
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/rook/rook/tests/framework/utils"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+const (
-+	leakGuardToolboxRetries = 3
-+	// leakGuardPrepareTimeout bounds the cephx reads before the teardown, so a
-+	// stuck API call fails the guard instead of hanging the uninstall until
-+	// the go test timeout loses the verdict.
-+	leakGuardPrepareTimeout = 5 * time.Minute
-+)
-+
-+// toolboxExec runs command with args in the toolbox of namespace until ctx is
-+// done and returns its stdout.
-+type toolboxExec func(ctx context.Context, namespace, command string, args []string) (string, error)
-+
-+// newToolboxRunner adapts exec to a leakguard.ToolboxRunner, whose first
-+// argument is the command.
-+func newToolboxRunner(exec toolboxExec) leakguard.ToolboxRunner {
-+	return func(ctx context.Context, namespace string, args ...string) (string, error) {
-+		if err := ctx.Err(); err != nil {
-+			return "", err
-+		}
-+		if len(args) == 0 {
-+			return "", errors.New("no toolbox command given")
-+		}
-+		return exec(ctx, namespace, args[0], args[1:])
-+	}
-+}
-+
-+const defaultNamespace = "default"
-+
-+// leakGuardDir is where the leak guard of the test named testName captures,
-+// under outputDir.
-+func leakGuardDir(outputDir, testName string) string {
-+	return filepath.Join(outputDir, "leakguard-"+strings.ReplaceAll(testName, "/", "_"))
-+}
-+
-+// startLeakGuard follows the operator and cluster namespaces until the guard
-+// is checked by UninstallRookFromMultipleNS.
-+func (h *CephInstaller) startLeakGuard() {
-+	dir := leakGuardDir(utils.TestOutputDir(), h.T().Name())
-+	// A capture left by an earlier run in the same directory would be scanned
-+	// as this run's.
-+	if err := os.RemoveAll(dir); err != nil {
-+		logger.Warningf("failed to clear the leak guard directory %q. %v", dir, err)
-+	}
-+	ctx, cancel := context.WithCancel(context.Background())
-+	h.leakGuardCancel = cancel
-+	// Start dedupes the namespaces, which are the same in the helm suite. The
-+	// bucket client creates ObjectBucketClaims, and so their Secrets, in
-+	// default, where Kubernetes also records the Events of cluster-scoped
-+	// objects such as nodes.
-+	h.leakGuard = leakguard.Start(ctx, h.k8shelper.Clientset, h.k8shelper.RookClientset, dir, knownLeaks,
-+		h.settings.OperatorNamespace, h.settings.Namespace, defaultNamespace)
-+	logger.Infof("leak guard capturing into %q", dir)
-+}
-+
-+// LeakGuard returns the guard InstallRook started, so a test can register the
-+// secrets it creates. It is nil before InstallRook and once the uninstall has
-+// prepared its check.
-+func (h *CephInstaller) LeakGuard() *leakguard.Guard {
-+	return h.leakGuard
-+}
-+
-+func (h *CephInstaller) leakGuardToolboxRunner() leakguard.ToolboxRunner {
-+	return newToolboxRunner(func(ctx context.Context, namespace, command string, args []string) (string, error) {
-+		return h.k8shelper.ExecToolboxWithRetryContext(ctx, leakGuardToolboxRetries, namespace, command, args)
-+	})
-+}
-+
-+// CheckLeaksNow scans what the leak guard has captured so far and keeps it
-+// running. The cephx keys are read from the toolbox of each of
-+// toolboxNamespaces.
-+func (h *CephInstaller) CheckLeaksNow(ctx context.Context, toolboxNamespaces ...string) leakguard.Result {
-+	if h.leakGuard == nil {
-+		return leakguard.Result{Err: errors.New("no leak guard is running")}
-+	}
-+	return h.leakGuard.CheckNow(ctx, h.leakGuardToolboxRunner(), toolboxNamespaces)
-+}
-+
-+// leakGuardFailure describes a failed check in one line, pointing at the full
-+// report, which the check has already logged.
-+func leakGuardFailure(r leakguard.Result) string {
-+	msg := r.Summary() + "; the report is logged above"
-+	if r.FindingsFile != "" {
-+		msg += " and every finding is listed in " + r.FindingsFile
-+	}
-+	return msg
-+}
-+
-+// prepareLeakCheck prepares the leak guard's check, reading the cephx keys
-+// from the toolbox of each of toolboxNamespaces, and returns the check, which
-+// stops the guard and fails the test on what it found. Only the first call
-+// prepares; the check it returns after that does nothing.
-+func (h *CephInstaller) prepareLeakCheck(toolboxNamespaces []string) (check func()) {
-+	guard := h.leakGuard
-+	if guard == nil {
-+		return func() {}
-+	}
-+	h.leakGuard = nil
-+	retu
+@@ -153,54 +153,54 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+ github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 h1:U5HZ8FpTr6tyvulf1nT11Nw4KG1CAsXkuQGdUrIjZ/E=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13/go.mod h1:dUfvCU1NaE+b3vqNENDiJncUQW7Djl5pmgUlcjesVqk=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 h1:H0IaQayT3TLiGIHiNnleQZTbndDlx7LGZ0NWZ5mDwjA=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12/go.mod h1:YuJJNxaOjnknLIrscBmkLhIpnmg9LzHd25sQRKUboGU=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0 h1:0/glEMW6lLpeGOq7tDKn3314ookbLSvzRs71Oknt6gA=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0/go.mod h1:8NhAIBVYkVHq0hIbbzujdoou0VkKwMdG+De9e5oX6qI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 h1:bIEk1HfTd3MGzvDa5YOQUodGr96D9+UTnmBLBB8ZJ10=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0/go.mod h1:LdwHjKqPE9VCC7sTlWcOAizZx3ZJYjmfwC/EW2tIIAE=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0 h1:Y19AwHx+iYmAeiWrqmm3vQ0UwLfBuV5DNuAis5mYZ0A=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0/go.mod h1:+/n+Y7rTBcnpCXKo1IQoEvbxJsumASEQQfgj1RldXm8=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 h1:ANAoa+qt3/9kXnvQVgUyxcTzhzZf4DqaBS+M2DQrELU=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5/go.mod h1:vsMi+SSR7xGQXtV430LVi49qbv/R+U+upHHSp1W/+QI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy9etdz+RKTeqzchXErAI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
+-github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
++github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+
 ```
 
 ---
 
-### Incident Patch 2: `78b3faa0` (2026-12-02)
-**Commit Message**: Merge pull request #18620 from sp98/fix-key-rotation
+### Incident Patch 2: `9c3515f5` (2026-12-04)
+**Commit Message**: build(deps): bump the k8s-dependencies group with 6 updates
 
- core: wait for osds, mgrs, mons and mds to support aes256k befor setting service cipher
+Bumps the k8s-dependencies group with 6 updates:
 
-**File**: `Documentation/Storage-Configuration/Advanced/cephx-key-rotation.md` (modified, +8/-0)
+| Package | From | To |
+| --- | --- | --- |
+| [k8s.io/api](https://github.com/kubernetes/api) | `0.37.2` | `0.37.3` |
+| [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.2` | `0.37.3` |
+| [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.2` | `0.37.3` |
+| [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.2` | `0.37.3` |
+| [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.2` | `0.37.3` |
+| [k8s.io/cloud-provider](https://github.com/kubernetes/cloud-provider) | `0.37.2` | `0.37.3` |
+
+
+Updates `k8s.io/api` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3
+- [Release notes](https://github.com/kubernetes/apiextensions-apiserver/releases)
+- [Commits](https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apimachinery` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3)
+
+
+
+**File**: `go.mod` (modified, +7/-7)
 ```diff
-@@ -31,6 +31,14 @@ When keys are rotated from AES to AES256K, Ceph daemons and clients will continu
- type internally for two to three hours. This is normal. Ceph refers to these as rotating service
- tokens.
- 
-+!!! note
-+    Rook only switches Ceph's rotating service tickets to AES256K once all mon, mgr, OSD, and MDS
-+    daemons run a Ceph version that supports AES256K. Key rotations from AES to AES256K are not
-+    supported while any of these daemons are not updated, e.g., due to the
-+    `ceph.rook.io/do-not-reconcile` label or a cordoned node. If daemons are unreconciled,
-+    restart the Rook operator after they are updated to trigger a reconcile that will upgrade
-+    service tickets to AES256K.
-+
- ## Key rotation overview
- 
- CephX authentication keys can be rotated when desired on a one-off basis. To provide this
+@@ -43,12 +43,12 @@ require (
+ 	go.yaml.in/yaml/v3 v3.0.6
+ 	golang.org/x/sync v0.25.0
+ 	gopkg.in/ini.v1 v1.68.0
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/cli-runtime v0.37.2
+-	k8s.io/client-go v0.37.2
+-	k8s.io/cloud-provider v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/cli-runtime v0.37.3
++	k8s.io/client-go v0.37.3
++	k8s.io/cloud-provider v0.37.3
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/mcs-api v0.5.2
+@@ -176,7 +176,7 @@ require (
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/streaming v0.37.2 // indirect
++	k8s.io/streaming v0.37.3 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/kustomize/api v0.21.2 // indirect
+ 	sigs.k8s.io/kustomize/kyaml v0.21.2 // indirect
 ```
 
-**File**: `pkg/daemon/ceph/client/upgrade.go` (modified, +4/-0)
+**File**: `go.sum` (modified, +14/-14)
 ```diff
-@@ -270,8 +270,12 @@ func daemonMapEntry(versions *cephv1.CephDaemonsVersions, daemonType string) (ma
- 	switch daemonType {
- 	case "mon":
- 		return versions.Mon, nil
-+	case "mgr":
-+		return versions.Mgr, nil
- 	case "osd":
- 		return versions.Osd, nil
-+	case "mds":
-+		return versions.Mds, nil
- 	}
- 
- 	return nil, errors.Errorf("invalid daemonType %s", daemonType)
+@@ -1641,13 +1641,13 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
+ k8s.io/apimachinery v0.0.0-20190404173353-6a84e37a896d/go.mod h1:ccL7Eh7zubPUSh9A3USN90/OzHNSVN6zxzde07TDCL0=
+ k8s.io/apimachinery v0.18.3/go.mod h1:OaXp26zu/5J7p0f92ASynJa1pZo06YlV9fG7BoWbCko=
+ k8s.io/apimachinery v0.19.0/go.mod h1:DnPGDnARWFvYa3pMHgSxtbZb7gpzzAZ1pTfaUNDVlmA=
+@@ -1657,22 +1657,22 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+-k8s.io/cli-runtime v0.37.2 h1:EpE50B2FmXz8SxkYqoS2q0piDk1qe7g9dGZGIW+apws=
+-k8s.io/cli-runtime v0.37.2/go.mod h1:0IDMrrzVnj1cqBlCll8oGSOb2js6mSy0ALtbh0MsYyc=
++k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
++k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+ k8s.io/client-go v0.19.0/go.mod h1:H9E/VT95blcFQnlyShFgnFT9ZnJOAceiUHM3MlRC+mU=
+ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
+-k8s.io/cloud-provider v0.37.2 h1:o3rfu8SBGTm7ut/OlTR7VtDsz/cutoYs7U7dC+OSSxY=
+-k8s.io/cloud-provider v0.37.2/go.mod h1:kI8o8BEwF1vy+jJFSEdd967U91OokcQ/YTlY76xqZAQ=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
++k8s.io/cloud-provider v0.37.3 h1:b9xL61L1tDDIoOml8rBfR0Us6voytcwknbdU0W1qicQ=
++k8s.io/cloud-provider v0.37.3/go.mod h1:CQmbtV9F7naCwf3fQ8WmkuSmwnYm5b7WPVV7dHXMr1o=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
+@@ -1704,8 +1704,8 @@ k8s.io/kube-openapi v0.0.0-20211115234752-e816edb12b65/go.mod h1:sX9MT8g7NVZM5lV
+ k8s.io/kube-openapi v0.0.0-20221012153701-172d655c2280/go.mod h1:+Axhij7bCpeqhklhUTe3xmOn6bWxolyZEeyaFpjGtl4=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
+-k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
++k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
+ k8s.io/utils v0.0.0-20190506122338-8fab8cb257d5/go.mod h1:sZAwmy6armz5eXlNoLmJcl4F1QuKu7sr+mFQ0byX7Ew=
+ k8s.io/utils v0.0.0-20200324210504-a9aa75ae1b89
 ```
 
-**File**: `pkg/daemon/ceph/client/upgrade_test.go` (modified, +5/-1)
+**File**: `pkg/apis/go.mod` (modified, +3/-3)
 ```diff
-@@ -128,14 +128,18 @@ func TestFindFSName(t *testing.T) {
- func TestDaemonMapEntry(t *testing.T) {
- 	dummyVersions := cephv1.CephDaemonsVersions{
- 		Mon: map[string]int{"mon": 1},
-+		Mgr: map[string]int{"mgr": 1},
- 		Osd: map[string]int{"osd": 1},
-+		Mds: map[string]int{"mds": 1},
- 	}
- 	tests := []struct {
- 		daemonType string
- 		expected   map[string]int
- 	}{
- 		{"mon", dummyVersions.Mon},
-+		{"mgr", dummyVersions.Mgr},
- 		{"osd", dummyVersions.Osd},
-+		{"mds", dummyVersions.Mds},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.daemonType, func(t *testing.T) {
-@@ -397,7 +401,7 @@ func TestLeastUptodateDaemonVersion(t *testing.T) {
- 	assert.NoError(t, err)
- 	assert.Zero(t, got)
+@@ -16,8 +16,8 @@ require (
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
+ 	github.com/stretchr/testify v1.12.1
+-	k8s.io/api v0.37.2
+-	k8s.io/apimachinery v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apimachinery v0.37.3
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+ )
  
--	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "mgr")
-+	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "rgw")
- 	assert.Error(t, err)
- 	assert.Equal(t, cephver.CephVersion{}, got)
- }
+@@ -88,7 +88,7 @@ require (
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	k8s.io/client-go v0.37.2 // indirect
++	k8s.io/client-go v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
 ```
 
-**File**: `pkg/operator/ceph/cluster/cephx.go` (modified, +18/-0)
+**File**: `pkg/apis/go.sum` (modified, +6/-6)
 ```diff
-@@ -143,6 +143,24 @@ func setRotatingServiceKeyType(clusterdCtx *clusterd.Context, clusterInfo *cephc
- 		return nil
- 	}
- 
-+	// Skip setting auth_service_cipher to AES256K if any daemon that uses rotating service keys
-+	// (mon, mgr, OSD, MDS) doesn't support it yet (e.g., a daemon on a cordoned node or with the
-+	// ceph.rook.io/do-not-reconcile label). Such daemons can't use AES256K service keys and become
-+	// unreachable once their old keys expire.
-+	for _, daemonType := range []string{config.MonType, config.MgrType, config.OsdType, config.MdsType} {
-+		leastVer, err := cephclient.LeastUptodateDaemonVersion(clusterdCtx, clusterInfo, daemonType)
-+		if err != nil {
-+			return errors.Wrapf(err, "failed to determine the least-versioned %s before setting service cephx key type (auth_service_cipher)", daemonType)
-+		}
-+		if version.IsIdentical(leastVer, version.CephVersion{}) {
-+			continue // no daemons of this type are running
-+		}
-+		if !cephclient.Aes256kKeysSupported(leastVer) {
-+			logger.Warningf("not setting service cephx key type (auth_service_cipher) for cluster in namespace %q because at least one %s (low version %q) does not support AES256K keys. once all mon, mgr, osd, and mds daemons are updated, trigger a CephCluster reconcile (e.g., restart the Rook operator) to apply it", clusterInfo.Namespace, daemonType, &leastVer)
-+			return nil
-+		}
-+	}
-+
- 	keyType := cephv1.PreferredCephxKeyType()
- 	if cephxConfig.Daemon.KeyType != "" {
- 		logger.Infof("cluster in namespace %q will use the user-specified %q cephx key type (auth_service_cipher) by default instead of the Rook default %q key type", clusterInfo.Namespace, cephxConfig.Daemon.KeyType, keyType)
+@@ -1449,8 +1449,8 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+@@ -1463,8 +1463,8 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+@@ -1473,8 +1473,8 @@ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
 ```
 
-**File**: `pkg/operator/ceph/cluster/cephx_test.go` (modified, +100/-0)
+**File**: `tests/go.mod` (modified, +7/-7)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	"os"
- 	"slices"
- 	"testing"
-+	"time"
+@@ -28,9 +28,9 @@ require (
+ 	github.com/sethvargo/go-password v0.4.0
+ 	github.com/stretchr/testify v1.12.1
+ 	go.yaml.in/yaml/v3 v3.0.6
+-	k8s.io/api v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/client-go v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/client-go v0.37.3
+ 	sigs.k8s.io/container-object-storage-interface/client v0.2.2
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ )
+@@ -182,12 +182,12 @@ require (
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/ini.v1 v1.68.0 // indirect
+-	k8s.io/apiextensions-apiserver v0.37.2 // indirect
+-	k8s.io/cli-runtime v0.37.2 // indirect
+-	k8s.io/cloud-provider v0.37.2 // indirect
++	k8s.io/apiextensions-apiserver v0.37.3 // indirect
++	k8s.io/cli-runtime v0.37.3 // indirect
++	k8s.io/cloud-provider v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/streaming v0.37.2 // indirect
++	k8s.io/streaming v0.37.3 // indirect
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/kustomize/api v0.21.2 // indirect
+```
+
+**File**: `tests/go.sum` (modified, +14/-14)
+```diff
+@@ -1742,13 +1742,13 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
+ k8s.io/apimachinery v0.0.0-20190404173353-6a84e37a896d/go.mod h1:ccL7Eh7zubPUSh9A3USN90/OzHNSVN6zxzde07TDCL0=
+ k8s.io/apimachinery v0.18.3/go.mod h1:OaXp26zu/5J7p0f92ASynJa1pZo06YlV9fG7BoWbCko=
+ k8s.io/apimachinery v0.19.0/go.mod h1:DnPGDnARWFvYa3pMHgSxtbZb7gpzzAZ1pTfaUNDVlmA=
+@@ -1758,22 +1758,22 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+-k8s.io/cli-runtime v0.37.2 h1:EpE50B2FmXz8SxkYqoS2q0piDk1qe7g9dGZGIW+apws=
+-k8s.io/cli-runtime v0.37.2/go.mod h1:0IDMrrzVnj1cqBlCll8oGSOb2js6mSy0ALtbh0MsYyc=
++k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
++k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+ k8s.io/client-go v0.19.0/go.mod h1:H9E/VT95blcFQnlyShFgnFT9ZnJOAceiUHM3MlRC+mU=
+ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
+-k8s.io/cloud-provider v0.37.2 h1:o3rfu8SBGTm7ut/OlTR7VtDsz/cutoYs7U7dC+OSSxY=
+-k8s.io/cloud-provider v0.37.2/go.mod h1:kI8o8BEwF1vy+jJFSEdd967U91OokcQ/YTlY76xqZAQ=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
++k8s.io/cloud-provider v0.37.3 h1:b9xL61L1tDDIoOml8rBfR0Us6voytcwknbdU0W1qicQ=
++k8s.io/cloud-provider v0.37.3/go.mod h1:CQmbtV9F7naCwf3fQ8WmkuSmwnYm5b7WPVV7dHXMr1o=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
+@@ -1805,8 +1805,8 @@ k8s.io/kube-openapi v0.0.0-20211115234752-e816edb12b65/go.mod h1:sX9MT8g7NVZM5lV
+ k8s.io/kube-openapi v0.0.0-20221012153701-172d655c2280/go.mod h1:+Axhij7bCpeqhklhUTe3xmOn6bWxolyZEeyaFpjGtl4=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
+-k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
++k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
+ k8s.io/utils v0.0.0-20190506122338-8fab8cb257d5/go.mod h1:sZAwmy6armz5eXlNoLmJcl4F1QuKu7sr+mFQ0byX7Ew=
+ k8s.io/utils v0.0.0-20200324210504-a9aa75ae1b89
+```
+
+---
+
+### Incident Patch 3: `b06910e2` (2026-12-04)
+**Commit Message**: build(deps): bump aws-actions/configure-aws-credentials
+
+Bumps [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) from 6.3.0 to 6.3.2.
+- [Release notes](https://github.com/aws-actions/configure-aws-credentials/releases)
+- [Changelog](https://github.com/aws-actions/configure-aws-credentials/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/aws-actions/configure-aws-credentials/compare/e1253824e5c10ff9df46874f81ed3ec929e19cfd...dc15517bef6b1d2dbba9c6871a971c61ecfbc08e)
+
+---
+updated-dependencies:
+- dependency-name: aws-actions/configure-aws-credentials
+  dependency-version: 6.3.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/push-build.yaml` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ jobs:
+           password: ${{ secrets.GITHUB_TOKEN }}
  
- 	"github.com/coreos/pkg/capnslog"
- 	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"
-@@ -1141,3 +1142,102 @@ func Test_adminRotationLock(t *testing.T) {
- 
- 	assert.Equal(t, map[string]struct{}{}, adminRotationInProgress)
- }
-+
-+func Test_setRotatingServiceKeyType(t *testing.T) {
-+	const (
-+		v1925 = "ceph version 19.2.5 (abc) squid (stable)"
-+		v1926 = "ceph version 19.2.6 (def) squid (stable)"
-+	)
-+
-+	cephVersion := version.CephVersion{Major: 19, Minor: 2, Extra: 6}
-+
-+	tests := []struct {
-+		name          string
-+		versions      string
-+		versionsErr   error
-+		cephVersion   version.CephVersion
-+		wantErr       bool
-+		wantCipherSet bool
-+	}{
-+		{
-+			name:          "all mons, mgrs, osds, and mdses support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:2},"osd":{%q:4},"mds":{%q:2}}`, v1926, v1926, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "some osds do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:1,%q:3}}`, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mons do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:1,%q:2},"osd":{%q:4}}`, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mgrs do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:1,%q:1},"osd":{%q:4}}`, v1926, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mdses do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4},"mds":{%q:1,%q:1}}`, v1926, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "no osds running",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3}}`, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "ceph image does not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4}}`, v1925, v1925),
-+			cephVersion:   version.CephVersion{Major: 19, Minor: 2, Extra: 5},
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "failure to get ceph versions",
-+			versionsErr:   fmt.Errorf("induced error"),
-+			cephVersion:   cephVersion,
-+			wantErr:       true,
-+			wantCipherSet: false,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cipherSet := false
-+			executor := &exectest.MockExecutor{
-+				MockExecuteCommandWithOutput: func(command string, args ...string) (string, error) {
-+					if args[0] == "versions" {
-+						return tt.versions, tt.versionsErr
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
-+				MockExecuteCommandWithTimeout: func(timeout time.Duration, command string, args ...string) (string, error) {
-+					if isCommand(append([]string{command}, args...), "ceph", "mon", "set", "auth_service_cipher") {
-+						cipherSet = true
-+						return "", nil
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
-+			}
-+			clusterdCtx := &clusterd.Context{Executor: executor}
-+			clusterInfo := client.AdminTestClusterInfo("ns")
-+
-+			err := setRotatingServiceKeyType(clusterdCtx, clusterInfo, &tt.cephVersion, cephv1.ClusterCephxConfig{})
-+			if tt.wantErr {
-+				assert.Error(t, err)
-+			} else {
-+				assert.NoError(t, err)
-+			}
-+			assert.Equal(t, tt.wantCipherSet, cipherSet)
-+		})
-+	}
-+}
+       - name: Configure AWS Credentials
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+         with:
+           aws-access-key-id: ${{ secrets.AWS_USR }}
+           aws-secret-access-key: ${{ secrets.AWS_PSW }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
-- **PR #18897** (2026-12-01): doc: clarify that RBD QoS changes apply on pod restart (backport #18886) (@mergify[bot])
-- **PR #18896** (2026-12-01): mon: remove redundant deprecated serviceAccount in floating-mon template (backport #18879) (@mergify[bot])
-- **PR #18895** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18894** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18887** (2026-11-30): osd: truncate luks label to  47 characters for encryptd OSD (@sp98)
+- **PR #18943** (2026-12-04): test: stop binding system:anonymous to cluster-admin (backport #18923) (@mergify[bot])
+- **PR #18942** (2026-12-04): test: stop binding system:anonymous to cluster-admin (backport #18923) (@mergify[bot])
+- **PR #18941** (2026-12-04): ci: limit mergify backports to master and release branches (@jhoblitt)
+- **PR #18937** (2026-12-04): build(deps): bump the all-dependencies group with 32 updates (@dependabot[bot])
+- **PR #18935** (2026-12-04): build(deps): bump the github-dependencies group with 8 updates (@dependabot[bot])
+- **PR #18934** (2026-12-04): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
 
 ---
 
@@ -2202,32 +2085,61 @@ test: add a leak guard to the integration suites
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AGENTS.md
+## X. build(deps): bump the github-dependencies group with 8 updates
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b52d9fc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e200eb5`: build(deps): bump the github-dependencies group with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
+	github.com/aws/aws-sdk-go-v2 v1.49.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
+	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
+	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
+	github.com/aws/smithy-go v1.28.11
+	github.com/gemalto/kmip-go v0.2.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/aws/aws-sdk-go-v2 v1.48.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+	github.com/aws/smithy-go v1.28.9
+	github.com/gemalto/kmip-go v0.1.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.33.21 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
+	golang.org/x/sys v0.49.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b52d9fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e200eb5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

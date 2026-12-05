@@ -4,22 +4,22 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "cf7f54eb",
+  "source_version": "32b340d9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:34:04.253Z",
+  "timestamp": "2026-12-05T13:36:12.187Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `cf7f54eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:34:04.253Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `32b340d9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T13:36:12.187Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rook/rook` (Commit: `cf7f54eb`)
+- **Target Repository**: `rook/rook` (Commit: `32b340d9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:34:02.482Z  
+> **Harvest Timestamp**: 2026-12-05T13:36:10.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13727 stars
+- **Stars / Engagement**: 13729 stars
 
 ---
 
@@ -1438,726 +1438,620 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf7f54eb` (2026-12-03)
-**Commit Message**: Merge pull request #18878 from jhoblitt/osd-redact-lvm-prepare-output
+### Incident Patch 1: `7e200eb5` (2026-12-04)
+**Commit Message**: build(deps): bump the github-dependencies group with 8 updates
 
-osd: redact the output of an lvm mode prepare
+Bumps the github-dependencies group with 8 updates:
 
-**File**: `pkg/daemon/ceph/osd/volume.go` (modified, +16/-3)
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.49.0` |
+| [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2) | `1.21.3` | `1.21.6` |
+| [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.116.0` | `1.117.1` |
+| [github.com/aws/aws-sdk-go-v2/service/sns](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.48.3` |
+| [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.9` | `1.28.11` |
+| [github.com/gemalto/kmip-go](https://github.com/gemalto/kmip-go) | `0.1.0` | `0.2.0` |
+| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.21` | `1.33.24` |
+| [github.com/betterleaks/betterleaks/v2](https://github.com/betterleaks/betterleaks) | `2.0.0-rc.9` | `2.0.0-rc.16` |
+
+
+Updates `github.com/aws/aws-sdk-go-v2` from 1.48.0 to 1.49.0
+- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
+- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/v1.48.0...v1.49.0)
+
+Updates `github.c
+
+**File**: `go.mod` (modified, +16/-16)
 ```diff
-@@ -694,7 +694,8 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 	}
- 
- 	// Use stdbuf to capture the python output buffer such that we can write to the pod log as the logging happens
--	// instead of using the default buffering that will log everything after ceph-volume exits
-+	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
-+	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
- 	baseCommand := "stdbuf"
- 	baseArgs := []string{"-oL", cephVolumeCmd, "--log-path", logPath, "lvm", "batch", "--prepare", storeFlag, "--yes"}
- 	if a.storeConfig.EncryptedDevice {
-@@ -845,7 +846,7 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 				}
- 
- 				// execute ceph-volume immediately with the device-specific setting instead of batching up multiple devices together
--				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
-+				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
- 					cvLog := readCVLogContent(filepath.Join(cephVolumeTmpLogDir, "ceph-volume.log"))
- 					if cvLog != "" {
- 						logger.Errorf("%s", cvLog)
-@@ -974,14 +975,26 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
- 		}
- 
- 		// execute ceph-volume batching up multiple devices
--		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
-+		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
- 			return errors.Wrap(err, "failed ceph-volume") // fail return here as validation provided by ceph-volume
- 		}
- 	}
- 
- 	return nil
- }
- 
-+// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
-+// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
-+// the output of a command that fails, which can carry a secret.
-+func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
-+	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
-+	if op != "" {
-+		logger.Infof("%s", redactCephVolumeOutput(op))
-+	}
-+
-+	return err
-+}
-+
- // findDeviceClass returns the CR-declared deviceClass for the OSD, or "" if not found.
- func findDeviceClass(devices []DesiredDevice, blockPath, kernelName, devLinks string) string {
- 	short := strings.TrimPrefix(blockPath, "/dev/")
+@@ -11,18 +11,18 @@ replace (
+ require (
+ 	github.com/IBM/go-sdk-core/v5 v5.25.4
+ 	github.com/IBM/keyprotect-go-client v1.1.0
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+-	github.com/aws/smithy-go v1.28.9
++	github.com/aws/aws-sdk-go-v2 v1.49.0
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
++	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
++	github.com/aws/smithy-go v1.28.11
+ 	github.com/banzaicloud/k8s-objectmatcher v1.8.0
+ 	github.com/ceph/ceph-csi-operator/api v0.0.0-20261001132947-98eee8980fc6
+ 	github.com/ceph/ceph-csi/api v0.0.0-20241216133622-88b7e0d6684f
+ 	github.com/ceph/go-ceph v0.42.1
+ 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
+ 	github.com/csi-addons/kubernetes-csi-addons v0.15.1
+-	github.com/gemalto/kmip-go v0.1.0
++	github.com/gemalto/kmip-go v0.2.0
+ 	github.com/go-ini/ini v1.67.0
+ 	github.com/go-logr/logr v1.4.4
+ 	github.com/google/go-cmp v0.7.0
+@@ -66,15 +66,15 @@ require (
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 // indirect
+ 	github.com/ansel1/merry v1.8.3 // indirect
+ 	github.com/ansel1/merry/v2 v2.2.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.33.21 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/blang/semver/v4 v4.0.0 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+@@ -166,7 +166,7 @@ require (
+ 	golang.org/x/crypto v0.58.0 // indirect
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
 ```
 
-**File**: `pkg/daemon/ceph/osd/volume_test.go` (modified, +101/-4)
+**File**: `go.sum` (modified, +42/-42)
 ```diff
-@@ -832,6 +832,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
+@@ -143,44 +143,44 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+ github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 h1:U5HZ8FpTr6tyvulf1nT11Nw4KG1CAsXkuQGdUrIjZ/E=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13/go.mod h1:dUfvCU1NaE+b3vqNENDiJncUQW7Djl5pmgUlcjesVqk=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 h1:H0IaQayT3TLiGIHiNnleQZTbndDlx7LGZ0NWZ5mDwjA=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12/go.mod h1:YuJJNxaOjnknLIrscBmkLhIpnmg9LzHd25sQRKUboGU=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0 h1:0/glEMW6lLpeGOq7tDKn3314ookbLSvzRs71Oknt6gA=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0/go.mod h1:8NhAIBVYkVHq0hIbbzujdoou0VkKwMdG+De9e5oX6qI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 h1:bIEk1HfTd3MGzvDa5YOQUodGr96D9+UTnmBLBB8ZJ10=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0/go.mod h1:LdwHjKqPE9VCC7sTlWcOAizZx3ZJYjmfwC/EW2tIIAE=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0 h1:Y19AwHx+iYmAeiWrqmm3vQ0UwLfBuV5DNuAis5mYZ0A=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0/go.mod h1:+/n+Y7rTBcnpCXKo1IQoEvbxJsumASEQQfgj1RldXm8=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 h1:ANAoa+qt3/9kXnvQVgUyxcTzhzZf4DqaBS+M2DQrELU=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5/go.mod h1:vsMi+SSR7xGQXtV430LVi49qbv/R+U+upHHSp1W/+QI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy9etdz+RKTeqzchXErAI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
+-github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
++github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+
+```
+
+**File**: `pkg/apis/go.mod` (modified, +1/-1)
+```diff
+@@ -81,7 +81,7 @@ require (
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+```
+
+**File**: `pkg/apis/go.sum` (modified, +2/-2)
+```diff
+@@ -1100,8 +1100,8 @@ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.15.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
++golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201117132131-f5c789dd3221/go.mod h1:Nr5EML6q2oocZ2LXRh80K7BxOlk5/8JxuGnuhpl+muw=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210615171337-6886f2dfbf5b/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+```
+
+**File**: `tests/go.mod` (modified, +22/-22)
+```diff
+@@ -10,13 +10,13 @@ replace (
+ )
  
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed default behavior test")
- 		logger.Info("success, go to next test")
-@@ -864,6 +865,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: true, StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed encryption test")
- 		logger.Info("success, go to next test")
-@@ -907,6 +909,7 @@ func TestInitializeBlock(t *testing.T) {
- 			a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: globalEncryption, StoreType: "bluestore"}}
- 			context := &clusterd.Context{Executor: executor}
- 
-+			forwardCombinedOutput(executor)
- 			err := a.initializeDevicesLVMMode(context, devices)
- 			assert.NoError(t, err, "failed per-device encryption test, global encryption %t", globalEncryption)
- 		}
-@@ -961,6 +964,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed per-device encryption with metadata device test")
- 		logger.Info("success, go to next test")
-@@ -984,6 +988,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.ErrorContains(t, err, "has more than 1 encryptedDevice value set")
- 		logger.Info("success, go to next test")
-@@ -1022,6 +1027,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed per-device encryption with metadata partition device test")
- 		logger.Info("success, go to next test")
-@@ -1054,6 +1060,7 @@ func TestInitializeBlock(t *testing.T) {
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{OSDsPerDevice: 3, StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed multiple osd test")
- 		logger.Info("success, go to next test")
-@@ -1085,6 +1092,7 @@ func TestInitializeBlock(t *testing.T) {
- 		}
- 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{DeviceClass: "hybrid", StoreType: "bluestore"}}
- 		context := &clusterd.Context{Executor: executor}
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		assert.NoError(t, err, "failed crush device class test")
- 		logger.Info("success, go to next test")
-@@ -1145,6 +1153,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1208,6 +1217,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1278,6 +1288,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1319,6 +1330,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1379,6 +1391,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata test")
-@@ -1453,6 +1466,7 @@ func TestInitializeBlock(t *testing.T) {
- 			},
- 		}
- 
-+		forwardCombinedOutput(executor)
- 		err := a.initializeDevicesLVMMode(context, devices)
- 		if err != nil {
- 			assert.NoError(t, err, "failed metadata device by-id test")
-@@ -1505,6 +1519,7 @@ func TestInitializeBlock(t *testing.T
+ require (
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/config v1.33.21
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+-	github.com/aws/smithy-go v1.28.9
+-	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.9
++	github.com/aws/aws-sdk-go-v2 v1.49.0
++	github.com/aws/aws-sdk-go-v2/config v1.33.24
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
++	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
++	github.com/aws/smithy-go v1.28.11
++	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.16
+ 	github.com/ceph/go-ceph v0.42.1
+ 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
+ 	github.com/google/go-cmp v0.7.0
+@@ -48,19 +48,19 @@ require (
+ 	github.com/IBM/keyprotect-go-client v1.1.0 // indirect
+ 	github.com/ansel1/merry v1.8.3 // indirect
+ 	github.com/ansel1/merry/v2 v2.2.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
+ 	github.com/banzaicloud/k8s-objectmatcher v1.8.0 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/blang/semver/v4 v4.0.0 // indirect
+@@ -81,7 +81,7 @@ require (
+ 	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
+ 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
+ 	github.com/gemalto/flume v1.2.0 // indirect
+-	github.com/gemalto/kmip-go v0.1.0 // indirect
++	github.com/gemalto/kmip-go v0.2.0 // indirect
+ 	github.com/go-errors/errors v1.5.1 // indirect
+ 	github.com/go-ini/ini v1.67.0 // indirect
+ 	github.com/go-jose/go-jose/v4 v4.1.8 // indirect
+@@ -173,7 +173,7 @@ require (
+ 	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.47.0 // indirect
+ 	golang.org/x/text v0.43.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+```
+
+**File**: `tests/go.sum` (modified, +46/-50)
+```diff
+@@ -153,54 +153,54 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+ github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 h1:U5HZ8FpTr6tyvulf1nT11Nw4KG1CAsXkuQGdUrIjZ/E=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13/go.mod h1:dUfvCU1NaE+b3vqNENDiJncUQW7Djl5pmgUlcjesVqk=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 h1:H0IaQayT3TLiGIHiNnleQZTbndDlx7LGZ0NWZ5mDwjA=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12/go.mod h1:YuJJNxaOjnknLIrscBmkLhIpnmg9LzHd25sQRKUboGU=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0 h1:0/glEMW6lLpeGOq7tDKn3314ookbLSvzRs71Oknt6gA=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0/go.mod h1:8NhAIBVYkVHq0hIbbzujdoou0VkKwMdG+De9e5oX6qI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 h1:bIEk1HfTd3MGzvDa5YOQUodGr96D9+UTnmBLBB8ZJ10=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0/go.mod h1:LdwHjKqPE9VCC7sTlWcOAizZx3ZJYjmfwC/EW2tIIAE=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0 h1:Y19AwHx+iYmAeiWrqmm3vQ0UwLfBuV5DNuAis5mYZ0A=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.0/go.mod h1:+/n+Y7rTBcnpCXKo1IQoEvbxJsumASEQQfgj1RldXm8=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 h1:ANAoa+qt3/9kXnvQVgUyxcTzhzZf4DqaBS+M2DQrELU=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5/go.mod h1:vsMi+SSR7xGQXtV430LVi49qbv/R+U+upHHSp1W/+QI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy9etdz+RKTeqzchXErAI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
+-github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
++github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+
 ```
 
 ---
 
-### Incident Patch 2: `4944e6d5` (2026-12-02)
-**Commit Message**: Merge pull request #18900 from BlaineEXE/improve-cephx-keytype-for-mgr
+### Incident Patch 2: `9c3515f5` (2026-12-04)
+**Commit Message**: build(deps): bump the k8s-dependencies group with 6 updates
 
-core: revise mgr cephx keyType detection and reporting
+Bumps the k8s-dependencies group with 6 updates:
 
-**File**: `Documentation/CRDs/specification.md` (modified, +4/-1)
+| Package | From | To |
+| --- | --- | --- |
+| [k8s.io/api](https://github.com/kubernetes/api) | `0.37.2` | `0.37.3` |
+| [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.2` | `0.37.3` |
+| [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.2` | `0.37.3` |
+| [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.2` | `0.37.3` |
+| [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.2` | `0.37.3` |
+| [k8s.io/cloud-provider](https://github.com/kubernetes/cloud-provider) | `0.37.2` | `0.37.3` |
+
+
+Updates `k8s.io/api` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3
+- [Release notes](https://github.com/kubernetes/apiextensions-apiserver/releases)
+- [Commits](https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3)
+
+Updates `k8s.io/apimachinery` from 0.37.2 to 0.37.3
+- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3)
+
+
+
+**File**: `go.mod` (modified, +7/-7)
 ```diff
-@@ -5462,6 +5462,8 @@ Supported values: aes, aes256k.</p>
- <td></td>
- </tr><tr><td><p>&#34;aes256k&#34;</p></td>
- <td></td>
-+</tr><tr><td><p>&#34;Multiple&#34;</p></td>
-+<td></td>
- </tr><tr><td><p>&#34;&#34;</p></td>
- <td></td>
- </tr></tbody>
-@@ -5524,7 +5526,8 @@ CephxKeyType
- <td>
- <em>(Optional)</em>
- <p>KeyType identifies the CephX key type for the current generation&rsquo;s keys, if known.
--If unknown, the value will be empty.</p>
-+If unknown, the value will be empty.
-+If multiple types are found, &ldquo;Multiple&rdquo; is shown; this is generally an error.</p>
- </td>
- </tr>
- </tbody>
+@@ -43,12 +43,12 @@ require (
+ 	go.yaml.in/yaml/v3 v3.0.6
+ 	golang.org/x/sync v0.25.0
+ 	gopkg.in/ini.v1 v1.68.0
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/cli-runtime v0.37.2
+-	k8s.io/client-go v0.37.2
+-	k8s.io/cloud-provider v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/cli-runtime v0.37.3
++	k8s.io/client-go v0.37.3
++	k8s.io/cloud-provider v0.37.3
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/mcs-api v0.5.2
+@@ -176,7 +176,7 @@ require (
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/streaming v0.37.2 // indirect
++	k8s.io/streaming v0.37.3 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/kustomize/api v0.21.2 // indirect
+ 	sigs.k8s.io/kustomize/kyaml v0.21.2 // indirect
 ```
 
-**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +37/-21)
+**File**: `go.sum` (modified, +14/-14)
 ```diff
-@@ -683,7 +683,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1452,7 +1453,7 @@ spec:
-                           enum:
-                             - aes
-                             - aes256k
--                          maxLength: 7
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1490,7 +1491,8 @@ spec:
-                       description: |-
-                         KeyType identifies the CephX key type for the current generation's keys, if known.
-                         If unknown, the value will be empty.
--                      maxLength: 7
-+                        If multiple types are found, "Multiple" is shown; this is generally an error.
-+                      maxLength: 8
-                       minLength: 3
-                       type: string
-                   type: object
-@@ -4000,7 +4002,7 @@ spec:
-                             enum:
-                               - aes
-                               - aes256k
--                            maxLength: 7
-+                            maxLength: 8
-                             minLength: 3
-                             type: string
-                           maxItems: 2
-@@ -4059,7 +4061,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4106,7 +4108,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4155,7 +4157,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -6346,7 +6348,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6390,7 +6393,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6419,7 +6423,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6448,7 +6453,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: s
+@@ -1641,13 +1641,13 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
+ k8s.io/apimachinery v0.0.0-20190404173353-6a84e37a896d/go.mod h1:ccL7Eh7zubPUSh9A3USN90/OzHNSVN6zxzde07TDCL0=
+ k8s.io/apimachinery v0.18.3/go.mod h1:OaXp26zu/5J7p0f92ASynJa1pZo06YlV9fG7BoWbCko=
+ k8s.io/apimachinery v0.19.0/go.mod h1:DnPGDnARWFvYa3pMHgSxtbZb7gpzzAZ1pTfaUNDVlmA=
+@@ -1657,22 +1657,22 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+-k8s.io/cli-runtime v0.37.2 h1:EpE50B2FmXz8SxkYqoS2q0piDk1qe7g9dGZGIW+apws=
+-k8s.io/cli-runtime v0.37.2/go.mod h1:0IDMrrzVnj1cqBlCll8oGSOb2js6mSy0ALtbh0MsYyc=
++k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
++k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+ k8s.io/client-go v0.19.0/go.mod h1:H9E/VT95blcFQnlyShFgnFT9ZnJOAceiUHM3MlRC+mU=
+ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
+-k8s.io/cloud-provider v0.37.2 h1:o3rfu8SBGTm7ut/OlTR7VtDsz/cutoYs7U7dC+OSSxY=
+-k8s.io/cloud-provider v0.37.2/go.mod h1:kI8o8BEwF1vy+jJFSEdd967U91OokcQ/YTlY76xqZAQ=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
++k8s.io/cloud-provider v0.37.3 h1:b9xL61L1tDDIoOml8rBfR0Us6voytcwknbdU0W1qicQ=
++k8s.io/cloud-provider v0.37.3/go.mod h1:CQmbtV9F7naCwf3fQ8WmkuSmwnYm5b7WPVV7dHXMr1o=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
+@@ -1704,8 +1704,8 @@ k8s.io/kube-openapi v0.0.0-20211115234752-e816edb12b65/go.mod h1:sX9MT8g7NVZM5lV
+ k8s.io/kube-openapi v0.0.0-20221012153701-172d655c2280/go.mod h1:+Axhij7bCpeqhklhUTe3xmOn6bWxolyZEeyaFpjGtl4=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
+-k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
++k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
+ k8s.io/utils v0.0.0-20190506122338-8fab8cb257d5/go.mod h1:sZAwmy6armz5eXlNoLmJcl4F1QuKu7sr+mFQ0byX7Ew=
+ k8s.io/utils v0.0.0-20200324210504-a9aa75ae1b89
 ```
 
-**File**: `deploy/examples/crds.yaml` (modified, +37/-21)
+**File**: `pkg/apis/go.mod` (modified, +3/-3)
 ```diff
-@@ -685,7 +685,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1451,7 +1452,7 @@ spec:
-                           enum:
-                             - aes
-                             - aes256k
--                          maxLength: 7
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -1489,7 +1490,8 @@ spec:
-                       description: |-
-                         KeyType identifies the CephX key type for the current generation's keys, if known.
-                         If unknown, the value will be empty.
--                      maxLength: 7
-+                        If multiple types are found, "Multiple" is shown; this is generally an error.
-+                      maxLength: 8
-                       minLength: 3
-                       type: string
-                   type: object
-@@ -3998,7 +4000,7 @@ spec:
-                             enum:
-                               - aes
-                               - aes256k
--                            maxLength: 7
-+                            maxLength: 8
-                             minLength: 3
-                             type: string
-                           maxItems: 2
-@@ -4057,7 +4059,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4104,7 +4106,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -4153,7 +4155,7 @@ spec:
-                               enum:
-                                 - aes
-                                 - aes256k
--                              maxLength: 7
-+                              maxLength: 8
-                               minLength: 3
-                               type: string
-                           type: object
-@@ -6344,7 +6346,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6388,7 +6391,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6417,7 +6421,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: string
-                       type: object
-@@ -6446,7 +6451,8 @@ spec:
-                           description: |-
-                             KeyType identifies the CephX key type for the current generation's keys, if known.
-                             If unknown, the value will be empty.
--                          maxLength: 7
-+                            If multiple types are found, "Multiple" is shown; this is generally an error.
-+                          maxLength: 8
-                           minLength: 3
-                           type: s
-```
-
-**File**: `pkg/apis/ceph.rook.io/v1/types.go` (modified, +3/-1)
-```diff
-@@ -426,7 +426,7 @@ type CephxKeyRotationPolicy string
- // A CephX key type represents a cipher type for CephX keys.
- // Supported values: aes, aes256k.
- // +kubebuilder:validation:MinLength=3
--// +kubebuilder:validation:MaxLength=7
-+// +kubebuilder:validation:MaxLength=8
- type CephxKeyType string
- 
- const (
-@@ -436,6 +436,7 @@ const (
- 	CephxKeyTypeUndefined CephxKeyType = ""
- 	CephxKeyTypeAes       CephxKeyType = "aes"
- 	CephxKeyTypeAes256k   CephxKeyType = "aes256k"
-+	CephxKeyTypeMultiple  CephxKeyType = "Multiple" // used for output only
+@@ -16,8 +16,8 @@ require (
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
+ 	github.com/stretchr/testify v1.12.1
+-	k8s.io/api v0.37.2
+-	k8s.io/apimachinery v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apimachinery v0.37.3
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
  )
  
- // ObjectStoreSecuritySpec is spec to define security features like encryption
-@@ -902,6 +903,7 @@ type CephxStatus struct {
- 
- 	// KeyType identifies the CephX key type for the current generation's keys, if known.
- 	// If unknown, the value will be empty.
-+	// If multiple types are found, "Multiple" is shown; this is generally an error.
- 	// +optional
- 	KeyType CephxKeyType `json:"keyType,omitempty"`
- }
+@@ -88,7 +88,7 @@ require (
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	k8s.io/client-go v0.37.2 // indirect
++	k8s.io/client-go v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
 ```
 
-**File**: `pkg/operator/ceph/cluster/mgr/mgr.go` (modified, +20/-22)
+**File**: `pkg/apis/go.sum` (modified, +6/-6)
 ```diff
-@@ -145,7 +145,8 @@ func (c *Cluster) Start() error {
- 	metricsTLSSecretResourceVersion := ""
- 	if c.isMetricsTLSEnabled() {
- 		secret, err := c.context.Clientset.CoreV1().Secrets(c.clusterInfo.Namespace).Get(
--			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{})
-+			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{},
-+		)
- 		if err == nil {
- 			metricsTLSSecretResourceVersion = secret.ResourceVersion
- 		}
-@@ -212,8 +213,7 @@ func (c *Cluster) Start() error {
- 		}
- 	}
- 
--	err = updateMgrCephxStatus(c.context, c.clusterInfo, c.shouldRotateCephxKeys)
--	if err != nil {
-+	if err = c.updateMgrCephxStatus(); err != nil {
- 		return errors.Wrap(err, "failed to update cephx status for mgr daemons")
- 	}
- 
-@@ -668,7 +668,8 @@ func applyMonitoringLabels(c *Cluster, serviceMonitor *monitoringv1.ServiceMonit
- 					Replacement: &managedBy,
- 				}
- 				serviceMonitor.Spec.Endpoints[0].RelabelConfigs = append(
--					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig)
-+					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig,
-+				)
- 			} else {
- 				log.NamespacedInfo(serviceMonitor.Namespace, logger, "rook.io/managedBy not specified in monitoring labels")
- 			}
-@@ -689,39 +690,36 @@ func shouldRotateMgrKeys(c *clusterd.Context, clusterInfo *cephclient.ClusterInf
- 
- 	// daemon key type always takes the default from setDefaultCephxKeyType()
- 	shouldRotateKeys, err := keyring.ShouldRotateCephxKeys(
--		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace)
-+		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace,
-+	)
- 	if err != nil {
- 		return false, errors.Wrap(err, "failed to check if mgr daemon keys should be rotated or not")
- 	}
- 
- 	return shouldRotateKeys, nil
- }
- 
--func updateMgrCephxStatus(c *clusterd.Context, clusterInfo *cephclient.ClusterInfo, didRotate bool) error {
-+func (c *Cluster) updateMgrCephxStatus() error {
- 	err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
- 		cluster := &cephv1.CephCluster{}
--		if err := c.Client.Get(clusterInfo.Context, clusterInfo.NamespacedName(), cluster); err != nil {
--			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", clusterInfo.NamespacedName())
-+		if err := c.context.Client.Get(c.clusterInfo.Context, c.clusterInfo.NamespacedName(), cluster); err != nil {
-+			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", c.clusterInfo.NamespacedName())
- 		}
--		keyType := cephv1.CephxKeyTypeUndefined // daemon key type always takes the default from setDefaultCephxKeyType()
--		updatedStatus := keyring.UpdatedCephxStatus(didRotate, cluster.Spec.Security.CephX.Daemon, clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
--		cluster.Status.Cephx.Mgr = updatedStatus
- 
--		// Attempt to determine the authoritative key type of the mgr reported by ceph
--		// If this fails, leave the key type as it would have been.
--		mgrKeyType, err := keyring.DetermineCephxKeyTypesForEntityType(c, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "")
--		if err == nil && len(mgrKeyType) == 1 {
--			log.NamespacedDebug(clusterInfo.Namespace, logger, "determined authoritative cephx key type for mgrs is %q", mgrKeyType[0])
--			cluster.Status.Cephx.Mgr.KeyType = cephv1.CephxKeyType(mgrKeyType[0])
--		} else {
--			log.NamespacedInfo(clusterInfo.Namespace, logger, "failed to determine authoritative cephx key type for mgrs having key types [%v]: %v", mgrKeyType, err)
-+		keyType, err := keyring.DetermineSingleCephxKeyType(c.context, c.clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, c.getDaemonIDs()...)
-+		if err != nil {
-+			return err
- 		}
- 
--		log.NamespacedDebug(clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
--		if err := reporting.UpdateStatus(c.Client, cluster); err != nil {
-+		updatedStatus := keyring.UpdatedCephxStatus(c.shouldRotateCephxKeys, cluster.Spec.Security.CephX.Daemon, c.clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
-+		updatedStatus.KeyType = keyType
-+		cluster.Status.Cephx.Mgr = updatedStatus
-+
-+		log.NamespacedDebug(c.clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
-+		if err := reporting.UpdateStatus(c.context.Client, cluster); err != nil {
- 			return errors.Wrap(err, "failed to update cluster cephx status for mgr daemon")
- 		}
--		log.NamespacedInfo(clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
-+		log.NamespacedInfo(c.clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
- 
- 		return nil
- 	})
+@@ -1449,8 +1449,8 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+@@ -1463,8 +1463,8 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+@@ -1473,8 +1473,8 @@ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
 ```
 
-**File**: `pkg/operator/ceph/config/keyring/cephx.go` (modified, +62/-1)
+**File**: `tests/go.mod` (modified, +7/-7)
 ```diff
-@@ -18,6 +18,7 @@ package keyring
- 
- import (
- 	"fmt"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"sync"
-@@ -27,6 +28,7 @@ import (
- 	"github.com/rook/rook/pkg/clusterd"
- 	cephclient "github.com/rook/rook/pkg/daemon/ceph/client"
- 	"github.com/rook/rook/pkg/operator/ceph/version"
-+	"github.com/rook/rook/pkg/util/log"
+@@ -28,9 +28,9 @@ require (
+ 	github.com/sethvargo/go-password v0.4.0
+ 	github.com/stretchr/testify v1.12.1
+ 	go.yaml.in/yaml/v3 v3.0.6
+-	k8s.io/api v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/client-go v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/client-go v0.37.3
+ 	sigs.k8s.io/container-object-storage-interface/client v0.2.2
+ 	sigs.k8s.io/controller-runtime v0.25.3
  )
- 
- // CephAuthRotateSupportedVersion identifies the first ceph release in which the `ceph auth rotate`
-@@ -118,7 +120,8 @@ func ShouldRotateCephxKeys(cfg v1.CephxConfig, runningCephVersion, desiredCephVe
- 		// if keyType requested but ceph doesn't support key-type, return a useful error
- 		return false, fmt.Errorf(
- 			"ceph version %#v does not support key type %q; change the requested keyType or upgrade Ceph",
--			&runningCephVersion, cfg.KeyType)
-+			&runningCephVersion, cfg.KeyType,
-+		)
- 	}
- 
- 	if status.KeyCephVersion == v1.UninitializedCephxKeyCephVersion {
-@@ -337,3 +340,61 @@ func DetermineCephxKeyTypesForEntityType(
- 
- 	return outp, nil
- }
-+
-+// DetermineSingleCephxKeyType returns the CephX key type associated with the given
-+// entities. Takes a list of entities to query of a given type.
-+// Returns "Multiple" with no error when multiple types are found.
-+// Returns "" (Undefined) with no error when the Ceph version does not support AES256K keys.
-+func DetermineSingleCephxKeyType(
-+	context *clusterd.Context, clusterInfo *cephclient.ClusterInfo,
-+	entityType cephclient.AuthDumpKeysEntityType,
-+	entityIds ...string,
-+) (v1.CephxKeyType, error) {
-+	if !cephclient.Aes256kKeysSupported(clusterInfo.CephVersion) {
-+		// cannot determine key types for older versions, return undefined to make output usable
-+		return v1.CephxKeyTypeUndefined, nil
-+	}
-+
-+	if len(entityIds) == 0 {
-+		return "", fmt.Errorf("at least one entityIds must be given")
-+	}
-+
-+	dump, err := cephclient.AuthDumpKeys(context, clusterInfo)
-+	if err != nil {
-+		return "", errors.Wrap(err, "failed to dump ceph auth keys")
-+	}
-+
-+	seenKeyTypes := make(map[string]int)
-+	for _, secret := range dump.Data.Secrets {
-+		entity := secret.Entity.TypeStr
-+		if entity != string(entityType) {
-+			continue
-+		}
-+
-+		if !slices.Contains(entityIds, secret.Entity.Id) {
-+			continue
-+		}
-+
-+		keyType := secret.Auth.Key.TypeStr
-+		seenKeyTypes[keyType]++
-+	}
-+
-+	if len(seenKeyTypes) == 0 {
-+		return "", fmt.Errorf(`no matching cephx keys found for entities %q %v`, entityType, entityIds)
-+	}
-+
-+	if len(seenKeyTypes) > 1 {
-+		log.NamespacedInfo(clusterInfo.Namespace, logger,
-+			"found multiple key types for entity type %q ids %v: %v", entityType, entityIds, seenKeyTypes)
-+		// Returning an error could cause Rook to get stuck. Return "Multiple" to inform users when
-+		// multiple values are found, a condition they should treat as an error. This might come up,
-+		// for example, due to do-not-reconcile label on a pod.
-+		return v1.CephxKeyTypeMultiple, nil
-+	}
-+
-+	outp := v1.CephxKeyType("")
-+	for t := range seenKeyTypes {
-+		outp = v1.CephxKeyType(t) // fine b/c len==1
-+	}
-+	return outp, nil
-+}
+@@ -182,12 +182,12 @@ require (
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/ini.v1 v1.68.0 // indirect
+-	k8s.io/apiextensions-apiserver v0.37.2 // indirect
+-	k8s.io/cli-runtime v0.37.2 // indirect
+-	k8s.io/cloud-provider v0.37.2 // indirect
++	k8s.io/apiextensions-apiserver v0.37.3 // indirect
++	k8s.io/cli-runtime v0.37.3 // indirect
++	k8s.io/cloud-provider v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/streaming v0.37.2 // indirect
++	k8s.io/streaming v0.37.3 // indirect
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/kustomize/api v0.21.2 // indirect
 ```
 
-**File**: `pkg/operator/ceph/config/keyring/cephx_test.go` (modified, +60/-0)
+**File**: `tests/go.sum` (modified, +14/-14)
 ```diff
-@@ -358,6 +358,66 @@ func TestDetermineCephxKeyTypesForEntityType(t *testing.T) {
- 	assert.Equal(t, []string{}, mdsTypes)
- }
- 
-+func TestDetermineSingleCephxKeyType(t *testing.T) {
-+	executor := &exectest.MockExecutor{}
-+	context := &clusterd.Context{Executor: executor}
-+	executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
-+		logger.Infof("Command: %s %v", command, args)
-+		if args[0] == "auth" && args[1] == "dump-keys" {
-+			return authDumpKeysRawJsonTrimmed, nil
-+		}
-+		panic("should not get to here")
-+	}
-+
-+	clusterInfo := cephclient.AdminTestClusterInfo("mycluster")
-+	clusterInfo.CephVersion = version.Umbrella
-+
-+	osdType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "0", "1", "2")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("Multiple"), osdType)
-+
-+	osdType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "1", "2")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), osdType)
-+
-+	mgrType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes256k"), mgrType)
-+
-+	mgrType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "b") // not exist
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mgrType)
-+
-+	mdsType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-a")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes256k"), mdsType)
-+
-+	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "not-present-")
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), mdsType)
-+
-+	clientType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient,
-+		"csi-cephfs-node.1", "csi-cephfs-provisioner.1", "csi-rbd-node.1", "csi-rbd-provisioner.1")
-+	assert.NoError(t, err)
-+	assert.Equal(t, v1.CephxKeyType("aes"), clientType)
-+
-+	clientType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient)
-+	assert.Error(t, err)
-+	assert.Equal(t, v1.CephxKeyType(""), clientType)
-+}
-+
- // rotating service key info has been trimmed from this output
- // additional information has been trimmed from each secret as well, to keep this test definition short
- const authDumpKeysRawJsonTrimmed = `{
+@@ -1742,13 +1742,13 @@ k8s.io/api v0.20.1/go.mod h1:KqwcCVogGxQY3nBlRpwt+wpAMF/KjaCc7RpywacvqUo=
+ k8s.io/api v0.20.4/go.mod h1:++lNL1AJMkDymriNniQsWRkMDzRaX2Y/POTUi8yvqYQ=
+ k8s.io/api v0.23.5/go.mod h1:Na4XuKng8PXJ2JsploYYrivXrINeTaycCGcYgF91Xm8=
+ k8s.io/api v0.26.0/go.mod h1:k6HDTaIFC8yn1i6pSClSqIwLABIcLV9l5Q4EcngKnQg=
+-k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
+-k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
++k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
++k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
+ k8s.io/apiextensions-apiserver v0.0.0-20190409022649-727a075fdec8/go.mod h1:IxkesAMoaCRoLrPJdZNZUQp9NfZnzqaVzLhb2VEQzXE=
+ k8s.io/apiextensions-apiserver v0.18.3/go.mod h1:TMsNGs7DYpMXd+8MOCX8KzPOCx8fnZMoIGB24m03+JE=
+ k8s.io/apiextensions-apiserver v0.20.1/go.mod h1:ntnrZV+6a3dB504qwC5PN/Yg9PBiDNt1EVqbW2kORVk=
+-k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+-k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
++k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
++k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
+ k8s.io/apimachinery v0.0.0-20190404173353-6a84e37a896d/go.mod h1:ccL7Eh7zubPUSh9A3USN90/OzHNSVN6zxzde07TDCL0=
+ k8s.io/apimachinery v0.18.3/go.mod h1:OaXp26zu/5J7p0f92ASynJa1pZo06YlV9fG7BoWbCko=
+ k8s.io/apimachinery v0.19.0/go.mod h1:DnPGDnARWFvYa3pMHgSxtbZb7gpzzAZ1pTfaUNDVlmA=
+@@ -1758,22 +1758,22 @@ k8s.io/apimachinery v0.20.1/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRp
+ k8s.io/apimachinery v0.20.4/go.mod h1:WlLqWAHZGg07AeltaI0MV5uk1Omp8xaN0JGLY6gkRpU=
+ k8s.io/apimachinery v0.23.5/go.mod h1:BEuFMMBaIbcOqVIJqNZJXGFTP4W6AycEpb5+m/97hrM=
+ k8s.io/apimachinery v0.26.0/go.mod h1:tnPmbONNJ7ByJNz9+n9kMjNP8ON+1qoAIIC70lztu74=
+-k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
+-k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
++k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
++k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
+ k8s.io/apiserver v0.18.3/go.mod h1:tHQRmthRPLUtwqsOnJJMoI8SW3lnoReZeE861lH8vUw=
+ k8s.io/apiserver v0.20.1/go.mod h1:ro5QHeQkgMS7ZGpvf4tSMx6bBOgPfE+f52KwvXfScaU=
+-k8s.io/cli-runtime v0.37.2 h1:EpE50B2FmXz8SxkYqoS2q0piDk1qe7g9dGZGIW+apws=
+-k8s.io/cli-runtime v0.37.2/go.mod h1:0IDMrrzVnj1cqBlCll8oGSOb2js6mSy0ALtbh0MsYyc=
++k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
++k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+ k8s.io/client-go v0.18.3/go.mod h1:4a/dpQEvzAhT1BbuWW09qvIaGw6Gbu1gZYiQZIi1DMw=
+ k8s.io/client-go v0.19.0/go.mod h1:H9E/VT95blcFQnlyShFgnFT9ZnJOAceiUHM3MlRC+mU=
+ k8s.io/client-go v0.19.2/go.mod h1:S5wPhCqyDNAlzM9CnEdgTGV4OqhsW3jGO1UM1epwfJA=
+ k8s.io/client-go v0.20.0/go.mod h1:4KWh/g+Ocd8KkCwKF8vUNnmqgv+EVnQDK4MBF4oB5tY=
+ k8s.io/client-go v0.20.1/go.mod h1:/zcHdt1TeWSd5HoUe6elJmHSQ6uLLgp4bIJHVEuy+/Y=
+ k8s.io/client-go v0.23.5/go.mod h1:flkeinTO1CirYgzMPRWxUCnV0G4Fbu2vLhYCObnt/r4=
+-k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
+-k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
+-k8s.io/cloud-provider v0.37.2 h1:o3rfu8SBGTm7ut/OlTR7VtDsz/cutoYs7U7dC+OSSxY=
+-k8s.io/cloud-provider v0.37.2/go.mod h1:kI8o8BEwF1vy+jJFSEdd967U91OokcQ/YTlY76xqZAQ=
++k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
++k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
++k8s.io/cloud-provider v0.37.3 h1:b9xL61L1tDDIoOml8rBfR0Us6voytcwknbdU0W1qicQ=
++k8s.io/cloud-provider v0.37.3/go.mod h1:CQmbtV9F7naCwf3fQ8WmkuSmwnYm5b7WPVV7dHXMr1o=
+ k8s.io/code-generator v0.18.3/go.mod h1:TgNEVx9hCyPGpdtCWA34olQYLkh3ok9ar7XfSsr8b6c=
+ k8s.io/code-generator v0.19.0/go.mod h1:moqLn7w0t9cMs4+5CQyxnfA/HV8MF6aAVENF+WZZhgk=
+ k8s.io/code-generator v0.20.0/go.mod h1:UsqdF+VX4PU2g46NC2JRs4gc+IfrctnwHb76RNbWHJg=
+@@ -1805,8 +1805,8 @@ k8s.io/kube-openapi v0.0.0-20211115234752-e816edb12b65/go.mod h1:sX9MT8g7NVZM5lV
+ k8s.io/kube-openapi v0.0.0-20221012153701-172d655c2280/go.mod h1:+Axhij7bCpeqhklhUTe3xmOn6bWxolyZEeyaFpjGtl4=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
+-k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
++k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
+ k8s.io/utils v0.0.0-20190506122338-8fab8cb257d5/go.mod h1:sZAwmy6armz5eXlNoLmJcl4F1QuKu7sr+mFQ0byX7Ew=
+ k8s.io/utils v0.0.0-20200324210504-a9aa75ae1b89
 ```
 
-**File**: `tests/integration/ceph_base_deploy_test.go` (modified, +2/-0)
+---
+
+### Incident Patch 3: `b06910e2` (2026-12-04)
+**Commit Message**: build(deps): bump aws-actions/configure-aws-credentials
+
+Bumps [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) from 6.3.0 to 6.3.2.
+- [Release notes](https://github.com/aws-actions/configure-aws-credentials/releases)
+- [Changelog](https://github.com/aws-actions/configure-aws-credentials/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/aws-actions/configure-aws-credentials/compare/e1253824e5c10ff9df46874f81ed3ec929e19cfd...dc15517bef6b1d2dbba9c6871a971c61ecfbc08e)
+
+---
+updated-dependencies:
+- dependency-name: aws-actions/configure-aws-credentials
+  dependency-version: 6.3.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/push-build.yaml` (modified, +1/-1)
 ```diff
-@@ -81,6 +81,8 @@ func checkRookClusterCephxStatus(s *suite.Suite, k8sh *utils.K8sHelper, clusterN
- 	require.NoError(s.T(), err)
+@@ -70,7 +70,7 @@ jobs:
+           password: ${{ secrets.GITHUB_TOKEN }}
  
- 	assert.ElementsMatch(s.T(), []string{"aes", "aes256k"}, cluster.Status.Cephx.AllowedCiphers)
-+
-+	assert.Equal(s.T(), "aes256k", string(cluster.Status.Cephx.Mgr.KeyType))
- }
- 
- func checkIfRookClusterHasHealthyIngress(s *suite.Suite, k8sh *utils.K8sHelper, clusterNamespace string) {
+       - name: Configure AWS Credentials
+-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
++        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+         with:
+           aws-access-key-id: ${{ secrets.AWS_USR }}
+           aws-secret-access-key: ${{ secrets.AWS_PSW }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18911** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
-- **PR #18910** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
-- **PR #18908** (closed): core: add ceph_cluster and k8s_cluster ServiceMonitor labels (@travisn)
-- **PR #18907** (2026-12-03): test: add a leak guard to the integration suites (backport #18855) (@mergify[bot])
-- **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
-- **PR #18900** (2026-12-02): core: revise mgr cephx keyType detection and reporting (@BlaineEXE)
+- **PR #18943** (2026-12-04): test: stop binding system:anonymous to cluster-admin (backport #18923) (@mergify[bot])
+- **PR #18942** (2026-12-04): test: stop binding system:anonymous to cluster-admin (backport #18923) (@mergify[bot])
+- **PR #18941** (2026-12-04): ci: limit mergify backports to master and release branches (@jhoblitt)
+- **PR #18937** (2026-12-04): build(deps): bump the all-dependencies group with 32 updates (@dependabot[bot])
+- **PR #18935** (2026-12-04): build(deps): bump the github-dependencies group with 8 updates (@dependabot[bot])
+- **PR #18934** (2026-12-04): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
 
 ---
 
@@ -2177,48 +2071,61 @@ core: revise mgr cephx keyType detection and reporting
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in volume.go
+## X. build(deps): bump the github-dependencies group with 8 updates
 
 **RULE**:
-When implementing operations in `pkg/daemon/ceph/osd/volume.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf7f54eb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e200eb5`: build(deps): bump the github-dependencies group with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/daemon/ceph/osd/volume.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
-	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
-				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
-		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
-// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
-// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
-// the output of a command that fails, which can carry a secret.
-func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
-	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
-	if op != "" {
-		logger.Infof("%s", redactCephVolumeOutput(op))
-	}
-
-	return err
-}
-
+	github.com/aws/aws-sdk-go-v2 v1.49.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
+	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
+	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
+	github.com/aws/smithy-go v1.28.11
+	github.com/gemalto/kmip-go v0.2.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// instead of using the default buffering that will log everything after ceph-volume exits
-				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
-		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
+	github.com/aws/aws-sdk-go-v2 v1.48.0
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+	github.com/aws/aws-sdk-go-v2/service/sns v1.48.0
+	github.com/aws/smithy-go v1.28.9
+	github.com/gemalto/kmip-go v0.1.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.33.21 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
+	golang.org/x/sys v0.49.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf7f54eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e200eb5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

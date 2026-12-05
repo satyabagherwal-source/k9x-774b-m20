@@ -16433,3 +16433,5 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `cc0332b8` | Multi-dimensional audit evidence | 2026-12-05T13:02:12.384Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `603f2576` | Multi-dimensional audit evidence | 2026-12-05T13:02:17.763Z |
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-05T13:15:04.350Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-05T13:36:00.931Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `32b340d9` | Multi-dimensional audit evidence | 2026-12-05T13:36:11.831Z |

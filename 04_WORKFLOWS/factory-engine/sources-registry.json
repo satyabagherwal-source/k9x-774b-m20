@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T13:15:15.815Z",
-    "lastVerified": "2026-12-05T13:15:15.815Z",
+    "lastChecked": "2026-12-05T13:36:15.932Z",
+    "lastVerified": "2026-12-05T13:36:15.932Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,9 +198,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-05T07:23:19.252Z",
+    "lastChecked": "2026-12-05T13:36:07.174Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-05T07:23:19.252Z"
+    "lastVerified": "2026-12-05T13:36:07.174Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T12:41:05.000Z",
+    "lastChecked": "2026-12-05T13:36:12.374Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T12:41:05.000Z"
+    "lastVerified": "2026-12-05T13:36:12.374Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -3152,12 +3152,12 @@
     "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T17:41:10.226Z",
-    "lastVerified": "2026-12-01T17:41:10.226Z",
+    "lastChecked": "2026-12-05T13:35:59.979Z",
+    "lastVerified": "2026-12-05T13:35:59.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-    "contentHash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
+    "contentHash": "ffea0a3b0935504ad3ebd6a46af8a51dcf2c5871d10e147019aaa5aa80bc75d4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4459,9 +4459,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-04T13:35:57.052Z",
+    "lastChecked": "2026-12-05T13:36:09.697Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-04T13:35:57.052Z"
+    "lastVerified": "2026-12-05T13:36:09.697Z"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -5090,9 +5090,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-04T04:44:13.516Z",
+    "lastChecked": "2026-12-05T13:35:57.247Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-04T04:44:13.516Z"
+    "lastVerified": "2026-12-05T13:35:57.247Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -6542,14 +6542,14 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T16:17:53.625Z",
-    "lastVerified": "2026-12-04T16:17:53.625Z",
+    "lastChecked": "2026-12-05T13:36:10.122Z",
+    "lastVerified": "2026-12-05T13:36:10.122Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "49cad3a1006b818dc1946a9e3a4fef1a265e089c6deb94674ee48ac0635eb361",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10377,9 +10377,9 @@
   "gonzalezreal-swift-markdown-ui": {
     "name": "swift-markdown-ui",
     "officialUrl": "https://github.com/gonzalezreal/swift-markdown-ui",
-    "lastChecked": "2026-12-03T00:08:46.518Z",
+    "lastChecked": "2026-12-05T13:36:02.371Z",
     "revisionIdentifier": "8371aeb3",
-    "lastVerified": "2026-12-03T00:08:46.518Z"
+    "lastVerified": "2026-12-05T13:36:02.371Z"
   },
   "scrapy-scrapy": {
     "name": "scrapy/scrapy",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T13:15:18.506Z",
+  "last_updated": "2026-12-05T13:36:22.109Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -11170,8 +11170,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "content_hash": "55afa8a4a5572a4361b7839e8eee8a995d001d2c723800dc57262cf64acf263f",
-      "created_at": "2026-12-01T17:41:11.264Z"
+      "content_hash": "65a7b669749364a31936c242c14c6c6cf793c4e4b7e1b01fb11f36219f92109b",
+      "created_at": "2026-12-05T13:36:01.259Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants",
@@ -11224,8 +11224,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-learnings-research-knowledg.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
-      "content_hash": "b3b43da735e75d6567e7700dbf11779d1eb012bfff1e2ea677d8f39ad9af1e22",
-      "created_at": "2026-12-01T17:41:31.935Z"
+      "content_hash": "0b04287fcde8a2449f62ed638c587bf7745facb2be1e6a4fef6c9e24e807cd76",
+      "created_at": "2026-12-05T13:36:16.506Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -11269,8 +11269,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "2ce3883fb3d7faf9a2118f9a8fa92b3e27b642c1063122c33101b334a600bee6",
-      "created_at": "2026-12-02T02:47:51.734Z"
+      "content_hash": "2365995b709db8cd21f1120ac2f25ded1608ef572f1ecd0c5c32d6f16ae133a8",
+      "created_at": "2026-12-05T13:36:12.476Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -19079,8 +19079,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "72686e66e19e252ca9ed91f0acb39ac85fd8515c1473c1f966ee37bb956671f6",
-      "created_at": "2026-12-05T12:19:10.190Z"
+      "content_hash": "e7e35f2614e27b0ecf8b6c5f7f308f81a5b72a4619f69b8bd419e3cf08f6d1bf",
+      "created_at": "2026-12-05T13:36:22.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -20850,8 +20850,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "9aaed590910386d318d41df81cd6c63c4868f1842ceedc8055604af99c454a58",
-      "created_at": "2026-12-02T02:48:00.316Z"
+      "content_hash": "e3c712d22f78ee649906e5ff6348066bd1e7bef8ba939ed359897e08e94e2ba9",
+      "created_at": "2026-12-05T13:36:19.596Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",

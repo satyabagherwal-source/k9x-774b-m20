@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T13:15:04.356Z",
-  "total_cycles_completed": 15521,
-  "total_learnings_persisted": 15521,
-  "total_rules_promoted": 13477,
+  "last_updated": "2026-12-05T13:36:11.837Z",
+  "total_cycles_completed": 15523,
+  "total_learnings_persisted": 15523,
+  "total_rules_promoted": 13478,
   "history": [
-    {
-      "timestamp": "2026-12-04T22:54:37.004Z",
-      "repository": "Lakonik/pi-H3",
-      "learningId": "learn-huggingface-lakonik-pi-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T22:54:40.868Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T22:54:46.287Z",
       "repository": "nats-io/nats-server",
@@ -1403,6 +1389,20 @@
       "repository": "PSRben/VisionHOPE",
       "learningId": "learn-huggingface-psrben-visionhope",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T13:36:00.937Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T13:36:11.837Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
