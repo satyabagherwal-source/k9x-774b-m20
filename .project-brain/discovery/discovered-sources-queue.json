@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T01:30:58.900Z",
+  "updated_at": "2026-12-05T02:02:57.291Z",
   "stats": {
-    "total_discovered": 14400,
-    "approved_pending_harvest": 13687,
+    "total_discovered": 14409,
+    "approved_pending_harvest": 13694,
     "harvested_count": 0,
-    "rejected_count": 713,
+    "rejected_count": 715,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13686,
+      "COMMUNITY_AND_EXPERT": 13695,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -311839,6 +311839,190 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
         "fileName": "karmada-io-karmada-learnings.md"
+      }
+    },
+    "SRC-1468DD97AD0E": {
+      "id": "SRC-1468DD97AD0E",
+      "url": "https://github.com/sharkdp/bat/actions?query=workflow%3ACICD",
+      "title": "https://github.com/sharkdp/bat/actions?query=workflow%3ACICD",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-E0791ED12EEE": {
+      "id": "SRC-E0791ED12EEE",
+      "url": "https://github.com/sharkdp/bat/workflows/CICD/badge.svg",
+      "title": "https://github.com/sharkdp/bat/workflows/CICD/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-2D7C1B7CD18C": {
+      "id": "SRC-2D7C1B7CD18C",
+      "url": "https://img.shields.io/crates/l/bat.svg",
+      "title": "https://img.shields.io/crates/l/bat.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-8376E2524F7D": {
+      "id": "SRC-8376E2524F7D",
+      "url": "https://crates.io/crates/bat",
+      "title": "https://crates.io/crates/bat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-5C61AB531912": {
+      "id": "SRC-5C61AB531912",
+      "url": "https://img.shields.io/crates/v/bat.svg?colorB=319e8c",
+      "title": "https://img.shields.io/crates/v/bat.svg?colorB=319e8c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-6CAFB634BF12": {
+      "id": "SRC-6CAFB634BF12",
+      "url": "https://score.getplumber.io/github.com/sharkdp/bat",
+      "title": "https://score.getplumber.io/github.com/sharkdp/bat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:53.978Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-4651F366A363": {
+      "id": "SRC-4651F366A363",
+      "url": "https://score.getplumber.io/github.com/sharkdp/bat.svg",
+      "title": "https://score.getplumber.io/github.com/sharkdp/bat.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:02:54.131Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-22C2EBD5587B": {
+      "id": "SRC-22C2EBD5587B",
+      "url": "http://$localhost:3030/",
+      "title": "http://$localhost:3030/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T02:02:57.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-479BF38BA1DD": {
+      "id": "SRC-479BF38BA1DD",
+      "url": "http://$localhost:3030/v2/$network_name/transaction/confirmed/$rejected_tx",
+      "title": "http://$localhost:3030/v2/$network_name/transaction/confirmed/$rejected_tx",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T02:02:57.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
       }
     }
   }

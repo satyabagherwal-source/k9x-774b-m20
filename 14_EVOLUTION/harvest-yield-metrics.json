@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T01:51:34.938Z",
-  "total_cycles_completed": 15377,
-  "total_learnings_persisted": 15377,
-  "total_rules_promoted": 13364,
+  "last_updated": "2026-12-05T02:02:48.874Z",
+  "total_cycles_completed": 15380,
+  "total_learnings_persisted": 15380,
+  "total_rules_promoted": 13366,
   "history": [
-    {
-      "timestamp": "2026-12-04T10:18:38.358Z",
-      "repository": "meituan-longcat/LongCat-2.5",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T10:18:45.481Z",
-      "repository": "amir1376/ab-download-manager",
-      "learningId": "learn-github-amir1376-ab-download-manager",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T10:39:44.443Z",
-      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T10:39:56.357Z",
       "repository": "gocd/gocd",
@@ -1403,6 +1382,27 @@
       "repository": "KRAFTON/Raon-1-mini",
       "learningId": "learn-huggingface-krafton-raon-1-mini",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:02:37.056Z",
+      "repository": "sand-ai/MAGI-2-preview",
+      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:02:39.127Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T02:02:48.874Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

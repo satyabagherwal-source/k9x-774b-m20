@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T01:51:50.465Z",
+  "last_updated": "2026-12-05T02:02:58.057Z",
   "total_records": 3375,
   "domains": {
     "A": {
@@ -9481,8 +9481,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "77e1796e128a7911dd5f4ec55aa6acb1305f486b34cface40e37fe40a6348256",
-      "created_at": "2026-12-04T06:16:47.619Z"
+      "content_hash": "156ffe1ab6710fa867718957a1be63454a00d60fdc6d1c13c8c8c2ae6a2f9246",
+      "created_at": "2026-12-05T02:02:49.594Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24897,8 +24897,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "07ae00334ba0cd0e4d8d348fd38670b56ee2ad3aca73ebbc0490e8affc00d13e",
-      "created_at": "2026-12-04T06:16:59.108Z"
+      "content_hash": "9c7ff92e9dd9c6b8423a279f489871a5e0e1c2249e7050e1e1a63b04653c71d6",
+      "created_at": "2026-12-05T02:02:58.057Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -25909,8 +25909,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "69db03e51c686f98f025a442c654ec0d3b702f19c04ae9d50de754acd627b749",
-      "created_at": "2026-12-03T18:05:04.815Z"
+      "content_hash": "69c69076a7456fa8f58eb720f70719f5a28411a37728e06ce833941c6ab48f4a",
+      "created_at": "2026-12-05T02:02:39.834Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -25927,8 +25927,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "5c5b6c5cc2b57e40e08c88741dcca346fdbd200877b9b77a90f302362d2556d4",
-      "created_at": "2026-12-03T18:05:16.984Z"
+      "content_hash": "20b2e87f25d1c097ae5ae45306b0e2b8d2150d7d7c71d4bf1d4e7cfd4c401e9e",
+      "created_at": "2026-12-05T02:02:54.916Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -46671,8 +46671,8 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-research-knowledge-intelligence-sand-ai-magi-2-preview.md",
       "repository": "sand-ai/MAGI-2-preview",
-      "content_hash": "97502bacc8d3e7ffcca3f3d0a3e64a9ec58d19931782c28cfd81e231adf8940a",
-      "created_at": "2026-11-29T21:48:46.453Z"
+      "content_hash": "4b42a528c8bb7daa9a203e629442307a5ce6ebe3b20bdb4fb3a566cb8d971a9c",
+      "created_at": "2026-12-05T02:02:37.452Z"
     },
     "DOM-D-B8D29B23": {
       "record_id": "DOM-D-B8D29B23",
@@ -46722,8 +46722,8 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-learnings-research-knowledge-intelligence-hf-sand-ai-m.md",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
-      "content_hash": "6e0b2081816ced0f53ae8e7a7cc15e5493343fe6211ddd542165b045a94bbb24",
-      "created_at": "2026-11-29T21:49:27.682Z"
+      "content_hash": "6ba18e5b3f7a3fcf4ab8cfa0a8c531e1b3077ba174edeb92ce1c3a41f575e26b",
+      "created_at": "2026-12-05T02:02:56.256Z"
     },
     "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-",

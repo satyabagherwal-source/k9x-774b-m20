@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "59332d73",
+    "sourceVersion": "b8d52708",
     "license": "Apache-2.0",
-    "contentHash": "c527755d05b1077b79fbc2b5679b2b19332888dada0aa892211bcfa0681c00ca",
-    "lastHarvestedAt": "2026-12-04T06:16:47.072Z",
+    "contentHash": "1bae2711b603d37ca5d52182ed69cc605c57685a0b06f1e737a96946a64627e0",
+    "lastHarvestedAt": "2026-12-05T02:02:48.867Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "4a27eafb",
+    "sourceVersion": "384e6667",
     "license": "Apache-2.0",
-    "contentHash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
-    "lastHarvestedAt": "2026-12-03T18:05:03.931Z",
+    "contentHash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
+    "lastHarvestedAt": "2026-12-05T02:02:39.120Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -13515,8 +13515,8 @@
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2-preview",
     "sourceVersion": "hf-sand-ai-magi-2-preview",
     "license": "Open-Source",
-    "contentHash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
-    "lastHarvestedAt": "2026-11-29T21:48:46.216Z",
+    "contentHash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
+    "lastHarvestedAt": "2026-12-05T02:02:37.048Z",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview"
   },
   "kividbio-kividb": {

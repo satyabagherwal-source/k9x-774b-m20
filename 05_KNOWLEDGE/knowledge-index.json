@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T01:51:50.730Z",
+  "last_updated": "2026-12-05T02:02:58.388Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30674,
+  "total_items": 30679,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112821,10 +112821,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "59332d73",
-      "content_hash": "77e1796e128a7911dd5f4ec55aa6acb1305f486b34cface40e37fe40a6348256",
+      "source_version": "b8d52708",
+      "content_hash": "156ffe1ab6710fa867718957a1be63454a00d60fdc6d1c13c8c8c2ae6a2f9246",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:16:47.619Z"
+      "persisted_at": "2026-12-05T02:02:49.594Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112833,10 +112833,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "59332d73",
-      "content_hash": "96de9d5605c05934054ead57599439370b407724b374c98c102304635f705d8e",
+      "source_version": "b8d52708",
+      "content_hash": "4329a28868c39498e77e4dc5b938944c8218629ed735a5f8fec26765b439d80f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:16:47.855Z"
+      "persisted_at": "2026-12-05T02:02:49.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216966,8 +216966,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "59332d73",
-      "content_hash": "c527755d05b1077b79fbc2b5679b2b19332888dada0aa892211bcfa0681c00ca",
+      "source_version": "b8d52708",
+      "content_hash": "1bae2711b603d37ca5d52182ed69cc605c57685a0b06f1e737a96946a64627e0",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -217160,6 +217160,11 @@
           "number": 12166,
           "title": "Recheck the deployment freeze inside the memory pool's fee check",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12341,
+          "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217167,7 +217172,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:16:46.760Z",
+      "verified_at": "2026-12-05T02:02:48.493Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265192,9 +265197,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "07ae00334ba0cd0e4d8d348fd38670b56ee2ad3aca73ebbc0490e8affc00d13e",
+      "content_hash": "9c7ff92e9dd9c6b8423a279f489871a5e0e1c2249e7050e1e1a63b04653c71d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:16:59.108Z"
+      "persisted_at": "2026-12-05T02:02:58.057Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -265204,9 +265209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7536570b6ea57a28bcada6d9cf8eb2e5b31ef0e4f4d345f3d4311cdd3fac8045",
+      "content_hash": "6a687bdfd5f3511fde31c3f4b8189e33f8fcb5f589dadb1a70d4826611ba244b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:16:59.337Z"
+      "persisted_at": "2026-12-05T02:02:58.388Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -271299,8 +271304,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "4a27eafb",
-      "content_hash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
+      "source_version": "384e6667",
+      "content_hash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -271323,6 +271328,11 @@
           "number": 11800,
           "title": "Avoid compiling builtin GlobMatchers in --list-languages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12340,
+          "title": "add Plumber workflow security check",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271330,7 +271340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:05:03.484Z",
+      "verified_at": "2026-12-05T02:02:38.742Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271372,10 +271382,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "4a27eafb",
-      "content_hash": "69db03e51c686f98f025a442c654ec0d3b702f19c04ae9d50de754acd627b749",
+      "source_version": "384e6667",
+      "content_hash": "69c69076a7456fa8f58eb720f70719f5a28411a37728e06ce833941c6ab48f4a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T18:05:04.815Z"
+      "persisted_at": "2026-12-05T02:02:39.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -271384,10 +271394,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "4a27eafb",
-      "content_hash": "55ede9fc5da1da88ee53aa69a0523bf2b1dcfbec6d24a317bcdf28423d1a5b83",
+      "source_version": "384e6667",
+      "content_hash": "0a4e503486263a362cd17a2bf8fd2f72d509fae51bcfd2d2059d304f9af5f3d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:05:05.435Z"
+      "persisted_at": "2026-12-05T02:02:40.466Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -271532,9 +271542,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c5b6c5cc2b57e40e08c88741dcca346fdbd200877b9b77a90f302362d2556d4",
+      "content_hash": "20b2e87f25d1c097ae5ae45306b0e2b8d2150d7d7c71d4bf1d4e7cfd4c401e9e",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T18:05:16.984Z"
+      "persisted_at": "2026-12-05T02:02:54.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -271544,9 +271554,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a7a9ff0023e0264a413cccc444bcc70950c51e6d74c17b5264dc5acbc5220e3",
+      "content_hash": "71606870e7773b84c2fa0b0de8c809b47c8c1ebc65756112d35935b93673789c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:05:17.550Z"
+      "persisted_at": "2026-12-05T02:02:55.525Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -361236,7 +361246,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
+      "content_hash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
       "dossier_path": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "promoted_rules": [],
@@ -361245,7 +361255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T21:48:45.955Z",
+      "verified_at": "2026-12-05T02:02:36.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361262,9 +361272,9 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "repository": "sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "97502bacc8d3e7ffcca3f3d0a3e64a9ec58d19931782c28cfd81e231adf8940a",
+      "content_hash": "4b42a528c8bb7daa9a203e629442307a5ce6ebe3b20bdb4fb3a566cb8d971a9c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:48:46.453Z"
+      "persisted_at": "2026-12-05T02:02:37.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria",
@@ -361274,9 +361284,9 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e0b2081816ced0f53ae8e7a7cc15e5493343fe6211ddd542165b045a94bbb24",
+      "content_hash": "6ba18e5b3f7a3fcf4ab8cfa0a8c531e1b3077ba174edeb92ce1c3a41f575e26b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:49:27.682Z"
+      "persisted_at": "2026-12-05T02:02:56.256Z"
     },
     "rule-10637": {
       "learning_id": "rule-10637",
@@ -414940,10 +414950,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/sharkdp-bat-agent-contract-sharkdp-bat-autonomous-specialist-persona.md",
       "title": "Agent Contract: sharkdp/bat Autonomous Specialist Persona",
       "repository": "sharkdp/bat",
-      "source_version": "4a27eafb",
-      "content_hash": "fe3fd2cc23ab8f974177e857ec80db4a66fea3fccdd6f430a3108f9c0449f889",
+      "source_version": "384e6667",
+      "content_hash": "2bc26e293a8ff729f1cd62987ec705397fe0c848e47f78e6ad00cd08c2b117a9",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T18:05:05.147Z"
+      "persisted_at": "2026-12-05T02:02:40.151Z"
     },
     "rule-12063": {
       "learning_id": "rule-12063",
@@ -414979,9 +414989,9 @@
       "title": "Agent Contract: sharkdp-bat-learnings Autonomous Specialist Persona",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "57409fe9e64c0b0bdaaee8fec9003e6dee35fd3716655431eb0edeb7c09c3d39",
+      "content_hash": "49a89e7842f7947ff713cb5d48758a2c4d26515408dfd517233899cc591ebe56",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T18:05:17.282Z"
+      "persisted_at": "2026-12-05T02:02:55.245Z"
     },
     "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns": {
       "item_id": "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns",
@@ -425320,6 +425330,70 @@
       "content_hash": "f302238f05f723e2098ca3d00c6b6f7462981603790614df6156fff96511a06d",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T01:41:45.569Z"
+    },
+    "rule-12340": {
+      "learning_id": "rule-12340",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12340,
+      "title": "add Plumber workflow security check",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "384e6667",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:02:38.742Z"
+    },
+    "candidate_directive-add-plumber-workflow-security-check": {
+      "item_id": "candidate_directive-add-plumber-workflow-security-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PFYO-add-plumber-workflow-security-check.md",
+      "title": "add Plumber workflow security check",
+      "repository": "sharkdp/bat",
+      "source_version": "384e6667",
+      "content_hash": "d7c11a6cb0e6b6fc9438bb35bb91d4db28fc776aa4a31fc3c5609f1790a593b8",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-05T02:02:39.505Z"
+    },
+    "rule-12341": {
+      "learning_id": "rule-12341",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12341,
+      "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "b8d52708",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:02:48.493Z"
+    },
+    "candidate_directive-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown": {
+      "item_id": "candidate_directive-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PU0U-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
+      "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e52f9141735a02d6d24eb7c7e932675e0795e4c6528592f418f6dc9d56b7cf8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T02:02:57.733Z"
+    },
+    "candidate_directive-ci-add-plumber-workflow-security-check": {
+      "item_id": "candidate_directive-ci-add-plumber-workflow-security-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PRLM-ci-add-plumber-workflow-security-check.md",
+      "title": "ci: add Plumber workflow security check",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51b653dd0ef29d2206aaf74f3501d0909ad4b3a6bc4df957263761f2b5b99029",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-05T02:02:54.587Z"
     }
   },
   "ai-builder-brain": {

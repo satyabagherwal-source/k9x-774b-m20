@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T01:51:34.942Z",
+  "last_updated": "2026-12-05T02:02:48.879Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "c527755d05b1077b79fbc2b5679b2b19332888dada0aa892211bcfa0681c00ca",
-      "verified_at": "2026-12-04T06:16:47.081Z",
+      "content_hash": "1bae2711b603d37ca5d52182ed69cc605c57685a0b06f1e737a96946a64627e0",
+      "verified_at": "2026-12-05T02:02:48.878Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:16:47.081Z"
+      "last_updated": "2026-12-05T02:02:48.878Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "ede63a2a1452e3c84d11260306d95f9660f55ee8d11fb5b0064d4f56ad3aaea1",
-      "verified_at": "2026-12-03T18:05:03.946Z",
+      "content_hash": "8395d6008516c78e6988cb9be35c9007ed2b37876f6bccb20e5f7589526752a9",
+      "verified_at": "2026-12-05T02:02:39.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:05:03.946Z"
+      "last_updated": "2026-12-05T02:02:39.131Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -20391,14 +20391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sand-ai-magi-2-preview",
-      "content_hash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
-      "verified_at": "2026-11-29T21:48:46.224Z",
+      "content_hash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
+      "verified_at": "2026-12-05T02:02:37.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:48:46.224Z"
+      "last_updated": "2026-12-05T02:02:37.060Z"
     },
     "kividbio/kividb": {
       "repository": "kividbio/kividb",

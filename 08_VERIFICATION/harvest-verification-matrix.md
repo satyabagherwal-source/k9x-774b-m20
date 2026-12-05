@@ -16240,3 +16240,6 @@
 | `CYCLE-20261205-YEXH` | `2026-12-05T01:41:38.453Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12338` | Yes (`adbdae25...`) |
 | `CYCLE-20261205-YGQO` | `2026-12-05T01:41:40.800Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12339` | Yes (`955684b8...`) |
 | `CYCLE-20261205-B766` | `2026-12-05T01:51:34.926Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`c6214935...`) |
+| `CYCLE-20261205-PE2B` | `2026-12-05T02:02:37.043Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`4cb144ab...`) |
+| `CYCLE-20261205-PFNU` | `2026-12-05T02:02:39.114Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12340` | Yes (`8395d600...`) |
+| `CYCLE-20261205-PN6M` | `2026-12-05T02:02:48.862Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12341` | Yes (`1bae2711...`) |

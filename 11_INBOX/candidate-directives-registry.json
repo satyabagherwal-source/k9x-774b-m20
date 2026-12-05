@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T01:51:50.113Z",
+  "last_updated": "2026-12-05T02:02:57.733Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108029,6 +108029,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BB7499-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-PFYO",
+      "directive_title": "add Plumber workflow security check",
+      "source_repo": "sharkdp/bat",
+      "source_commit": "384e6667",
+      "staged_file": "11_INBOX/candidate-directives/CD-PFYO-add-plumber-workflow-security-check.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (UNSUPPORTED_ASSUMPTIONS: Absolute infallibility claim lacks failure boundary)",
+      "date_staged": "2026-12-05",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-PU0U",
+      "directive_title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PU0U-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PRLM",
+      "directive_title": "ci: add Plumber workflow security check",
+      "source_repo": "sharkdp-bat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PRLM-ci-add-plumber-workflow-security-check.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; UNSUPPORTED_ASSUMPTIONS: Absolute infallibility claim lacks failure boundary",
+      "date_staged": "2026-12-05",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-B2D2A6",
+      "directive_title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B2D2A6-stop-the-metrics-exporter-on-every-exit-.md",
       "staged_date": "2026-12-05"
     }
   ]

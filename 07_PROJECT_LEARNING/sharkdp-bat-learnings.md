@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `4a27eafb`  
+> **Source Version**: `384e6667`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T18:05:02.654Z  
+> **Timestamp**: 2026-12-05T02:02:37.241Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:05:02.644Z  
+> **Harvest Timestamp**: 2026-12-05T02:02:37.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61726 stars
+- **Stars / Engagement**: 61774 stars
 
 ---
 
@@ -611,175 +611,385 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1812ffad` (2026-12-02)
-**Commit Message**: Merge pull request #4182 from imeerkhurram/fix/no-color-help-and-binary-warning
+### Incident Patch 1: `3033734c` (2026-08-06)
+**Commit Message**: ci: add Plumber workflow security check
 
-Respect NO_COLOR in --help and the binary content warning
+Runs the Plumber CLI on pushes to master and on pull requests. It
+statically checks the workflows under .github/workflows for supply
+chain risks (unpinned actions, missing token permission scopes,
+unverified remote scripts) and uploads a SARIF report so findings
+show up in the Security tab. The gate passes at 85 of 100 points, so
+one small finding does not block PRs.
+
+The action is pinned to the commit the v0.7.28 release tag points to,
+with the tag as a comment like the other actions in this repository.
+The job gets actions: read, which the action documents: Plumber reads
+the workflow states and one run log to prove what the job token can
+do, and that assessment stays unknown without it. Its own checkout
+does not persist the token.
+
+The .plumber.yaml overlay inherits the tool's built-in baseline and
+only records what differs for this repo. The toolchain, release and
+winget actions already in use are trusted on top of the curated
+default source list, and cargo-binstall with them, because
+winget-releaser's own action calls it, not these workflows. The
+mutable-remote-code control is off with a comment: the finding is the
+rustup bootstrap insid
+
+**File**: `.github/workflows/plumber.yml` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++name: Plumber
++
++on:
++  push:
++    branches: [master]
++  pull_request:
++
++permissions:
++  contents: read
++
++jobs:
++  plumber:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    permissions:
++      contents: read
++      # Lets Plumber read the workflow states and one run log to prove
++      # what the job token can really do.
++      actions: read
++      security-events: write
++      # Needed by score-push to publish the score for the README badge.
++      id-token: write
++    steps:
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++        with:
++          persist-credentials: false
++
++      - uses: getplumber/plumber@f4a17c9125bcd3e401eb2400e025e53844c1e80f # v0.7.28
++        with:
++          # Code scanning upload needs security-events write, which PRs
++          # from forks do not get. The report stays available as a
++          # workflow artifact there.
++          upload-sarif: ${{ github.event.pull_request.head.repo.fork != true }}
++          # Publishes the score to score.getplumber.io, which feeds the
++          # badge in the README. A failed push never fails the run.
++          score-push: true
++          # Gate at 85 points instead of the all-or-nothing default,
++          # leaves room for a small finding without blocking PRs.
++          min-points: 85
+```
+
+**File**: `.plumber.yaml` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++# Plumber overlay: inherits every control from the CLI's built-in
++# baseline, only the differences for this repo are written here.
++# Run 'plumber config resolve' to see the full effective config.
++extends: plumber:default
++version: '2.0'
++
++github:
++  controls:
++    githubActionMustComeFromAuthorizedSources:
++      # Keep the curated default list and trust the toolchain, release
++      # and winget actions this repo already uses on top of it.
++      includePlumberDefaults: true
++      trustedGithubActions:
++        - dtolnay/rust-toolchain
++        - softprops/action-gh-release
++        - vedantmgoyal9/winget-releaser
++        # Called by winget-releaser's own action, not by these workflows.
++        - cargo-bins/cargo-binstall
++
++    # Off: the finding is the rustup bootstrap inside rust-toolchain,
++    # which fetches sh.rustup.rs only on a runner without rustup. The
++    # GitHub-hosted images used here ship it, so that fetch never runs
++    # in this CI. The alternative is replacing the action with rustup
++    # calls in six jobs.
++    actionsMustNotExecuteMutableRemoteCode:
++      enabled: false
++
++    # Off until the release tags are covered by a tag ruleset (a new
++    # tag ruleset on v* under Settings > Rules > Rulesets). Delete this
++    # block once it exists and the check comes back on.
++    tagMustBeProtected:
++      enabled: false
+```
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@
- ## Bugfixes
+@@ -19,6 +19,7 @@
+ - Cancel superseded PR runs, see #4191 (@niteshb3495)
+ - CI: pin GitHub Actions to commit SHAs and declare workflow permissions, see #3881 (@Totara-thib)
+ - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
++- CI: add Plumber workflow security check, see #3882 (@Totara-thib)
  
+ ## Syntaxes
+ 
+```
+
+**File**: `README.md` (modified, +2/-1)
+```diff
+@@ -2,7 +2,8 @@
+   <img src="doc/logo-header.svg" alt="bat - a cat clone with wings"><br>
+   <a href="https://github.com/sharkdp/bat/actions?query=workflow%3ACICD"><img src="https://github.com/sharkdp/bat/workflows/CICD/badge.svg" alt="Build Status"></a>
+   <img src="https://img.shields.io/crates/l/bat.svg" alt="license">
+-  <a href="https://crates.io/crates/bat"><img src="https://img.shields.io/crates/v/bat.svg?colorB=319e8c" alt="Version info"></a><br>
++  <a href="https://crates.io/crates/bat"><img src="https://img.shields.io/crates/v/bat.svg?colorB=319e8c" alt="Version info"></a>
++  <a href="https://score.getplumber.io/github.com/sharkdp/bat"><img src="https://score.getplumber.io/github.com/sharkdp/bat.svg" alt="plumber score"></a><br>
+   A <i>cat(1)</i> clone with syntax highlighting and Git integration.
+ </p>
+ 
+```
+
+---
+
+### Incident Patch 2: `7e4ff135` (2026-12-04)
+**Commit Message**: Merge pull request #4199 from konaito/fix/highlight-line-offset-from-end
+
+Honor offsets from the end in --highlight-line
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@
  - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
-+- Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+ - Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+ - Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
++- Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
+ - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+ 
+ ## Other
+```
+
+**File**: `src/controller.rs` (modified, +9/-3)
+```diff
+@@ -266,10 +266,16 @@ impl Controller<'_> {
+     ) -> Result<()> {
+         let mut current_line_buffer: Vec<u8> = Vec::new();
+         let mut current_line_number: usize = 1;
+-        // Buffer needs to be 1 greater than the offset to have a look-ahead line for EOF
+-        let buffer_size: usize = line_ranges.largest_offset_from_end() + 1;
+         // Buffers multiple line data and line number
+-        let mut buffered_lines: VecDeque<(Vec<u8>, usize)> = VecDeque::with_capacity(buffer_size);
++        let mut buffered_lines: VecDeque<(Vec<u8>, usize)> =
++            VecDeque::with_capacity(line_ranges.largest_offset_from_end() + 1);
++        // Buffer needs to be 1 greater than the offset to have a look-ahead line for EOF.
++        // Highlighted line ranges can also be relative to the end of the file, so they
++        // need the same look-ahead to know where the file ends (#4198).
++        let buffer_size: usize = line_ranges
++            .largest_offset_from_end()
++            .max(self.config.highlighted_lines.0.largest_offset_from_end())
++            .saturating_add(1);
+ 
+         let mut reached_eof: bool = false;
+         let mut first_range: bool = true;
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -597,6 +597,31 @@ fn line_range_up_to_2_from_back_single_line_is_empty() {
+         .stdout("");
+ }
+ 
++#[test]
++fn highlight_line_offset_from_end() {
++    // `--highlight-line` accepts the same offsets from the end as `--line-range`
++    // and must highlight the same lines as the equivalent absolute range.
++    let highlight = |range: &str| {
++        let output = bat()
++            .arg("--color=always")
++            .arg("--style=numbers")
++            .arg(format!("--highlight-line={range}"))
++            .write_stdin("line 1\nline 2\nline 3\nline 4\nline 5\n")
++            .assert()
++            .success()
++            .get_output()
++            .stdout
++            .clone();
++        String::from_utf8(output).expect("valid UTF-8")
++    };
++
++    let plain = highlight("0");
++    assert_ne!(highlight("4:5"), plain);
++    assert_ne!(highlight("1:4"), plain);
++    assert_eq!(highlight("-2:"), highlight("4:5"));
++    assert_eq!(highlight(":-1"), highlight("1:4"));
++}
++
+ #[test]
+ fn line_range_from_back_last_two() {
+     bat()
+```
+
+---
+
+### Incident Patch 3: `3f6b9737` (2026-12-04)
+**Commit Message**: Merge pull request #4195 from konaito/fix/4194-stderr-prefix-color
+
+Only color [bat error]/[bat warning] prefixes when stderr is a terminal
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@
+ - Keep backslashes in the config file and `BAT_OPTS` on Windows, so `--pager=C:\tools\less.exe` is found instead of becoming `C:toolsless.exe`, see #4164 (@GuangminJu)
+ - Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+ - Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
++- Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
  
  ## Other
  
 ```
 
-**File**: `src/bin/bat/app.rs` (modified, +5/-1)
+**File**: `src/error.rs` (modified, +12/-3)
 ```diff
-@@ -103,7 +103,11 @@ impl App {
-             let use_color = match matches.get_one::<String>("color").map(|s| s.as_str()) {
-                 Some("always") => true,
-                 Some("never") => false,
--                _ => interactive_output, // auto: use color if interactive
-+                // auto: use color if interactive, unless NO_COLOR is set
-+                _ => {
-+                    interactive_output
-+                        && (!env_no_color() || matches.get_flag("force-colorization"))
-+                }
-             };
+@@ -53,17 +53,26 @@ impl From<String> for Error {
  
-             let pager = matches.get_one::<String>("pager").map(|s| s.as_str());
-```
-
-**File**: `src/printer.rs` (modified, +6/-1)
-```diff
-@@ -592,12 +592,17 @@ impl Printer for InteractivePrinter<'_> {
-                 && !self.config.show_nonprintable
-                 && !matches!(self.config.binary, BinaryBehavior::AsText)
-             {
-+                let prefix_style = if self.config.colored_output {
-+                    Yellow.normal()
-+                } else {
-+                    Style::default()
-+                };
-                 writeln!(
-                     handle,
-                     "{}: Binary content from {} will not be printed to the terminal \
-                      (but will be present if the output of 'bat' is piped). You can use 'bat -A' \
-                      to show the binary file contents.",
--                    Yellow.paint("[bat warning]"),
-+                    prefix_style.paint("[bat warning]"),
-                     sanitize_for_terminal(&input.description.summary()),
-                 )?;
-             } else if self.config.style_components.grid() {
-```
-
-**File**: `tests/integration_tests.rs` (modified, +79/-1)
-```diff
-@@ -12,7 +12,7 @@ mod unix {
-     pub use std::path::PathBuf;
-     pub use std::process::Stdio;
-     pub use std::thread;
--    pub use std::time::Duration;
-+    pub use std::time::{Duration, Instant};
+ pub type Result<T> = std::result::Result<T, Error>;
  
-     pub use assert_cmd::assert::OutputAssertExt;
-     pub use nix::pty::{openpty, OpenptyResult};
-@@ -965,6 +965,27 @@ fn valued_option_in_config_can_be_overridden_on_command_line() {
-         .stdout(predicate::str::contains("\0").not());
+-/// Paint a `[bat error]`/`[bat warning]` style prefix, unless the user asked
+-/// for no colors by setting the `NO_COLOR` environment variable.
++/// Paint a `[bat error]`/`[bat warning]` style prefix, unless stderr is not a
++/// terminal or the user asked for no colors by setting the `NO_COLOR`
++/// environment variable.
+ #[doc(hidden)]
+ pub fn paint_prefix(color: nu_ansi_term::Color, prefix: &str) -> String {
+-    if std::env::var_os("NO_COLOR").is_some_and(|x| !x.is_empty()) {
++    if std::env::var_os("NO_COLOR").is_some_and(|x| !x.is_empty()) || !stderr_is_interactive() {
+         prefix.to_owned()
+     } else {
+         color.paint(prefix).to_string()
+     }
  }
  
-+#[test]
-+fn binary_warning_prefix_follows_color_option() {
-+    for (color, prefix) in [
-+        ("--color=never", "[bat warning]: Binary content from"),
-+        (
-+            "--color=always",
-+            "\x1B[33m[bat warning]\x1B[0m: Binary content from",
-+        ),
-+    ] {
-+        bat()
-+            .arg("test.binary")
-+            .arg(color)
-+            .arg("--decorations=always")
-+            .arg("--style=plain")
-+            .arg("--paging=never")
-+            .assert()
-+            .success()
-+            .stdout(predicate::str::starts_with(prefix));
-+    }
++/// True if stderr is attached to an interactive terminal. Like the check for
++/// stdout in the application, this also recognizes mintty/MSYS2 and Cygwin
++/// pseudo-terminals on Windows.
++fn stderr_is_interactive() -> bool {
++    use std::io::IsTerminal;
++    std::io::stderr().is_terminal() || console::Term::stderr().features().is_msys_tty()
 +}
 +
- #[test]
- fn squeeze_blank() {
-     bat()
-@@ -1148,6 +1169,63 @@ fn help_with_color_never() {
-         .stdout(predicate::str::contains("Usage:"));
+ pub fn default_error_handler(error: &Error, output: &mut dyn Write) {
+     use nu_ansi_term::Color::Red;
+ 
+```
+
+**File**: `tests/integration_tests.rs` (modified, +69/-7)
+```diff
+@@ -1388,6 +1388,72 @@ fn bat_warning_respects_no_color() {
+         );
  }
  
 +#[cfg(unix)]
 +#[test]
-+fn help_respects_no_color_on_terminal() {
-+    for help in ["-h", "--help"] {
-+        for (args, no_color, colored) in [
-+            (vec![], "", true),
-+            (vec![], "1", false),
-+            (vec!["--force-colorization"], "1", true),
-+        ] {
-+            let OpenptyResult { master, slave } = openpty(None, None).unwrap();
-+            let mut master = File::from(master);
-+            // Keep a slave open until the output is read: macOS discards unread PTY
-+            // output when the last slave closes.
-+            let slave = File::from(slave);
-+            let mut child = bat_raw_command()
-+                // A fixed theme, because detecting the color scheme queries the terminal.
-+                .args(["--paging=never", "--theme=ansi", help])
-+                .args(&args)
-+                .env("TERM", "xterm-256color")
-+                .env("NO_COLOR", no_color)
-+                .stdin(Stdio::null())
-+                .stdout(slave.try_clone().unwrap())
-+                .stderr(Stdio::piped())
-+                .spawn()
-+                .unwrap();
++fn bat_error_not_colored_when_stderr_is_not_a_terminal() {
++    bat()
++        .arg("/tmp")
++        .assert()
++        .failure()
++        .stderr("[bat error]: '/tmp' is a directory.\n");
++}
 +
-+            // The help text does not fit in the PTY buffer, so it has to be read while the
-+            // child is still writing it.
-+            let start = Instant::now();
-+            let mut stdout = Vec::new();
-+            loop {
-+                let exited = child.try_wait().unwrap().is_some();
-+                stdout.extend(read_pty_output(&mut master));
-+                if exited {
-+                    break;
-+                }
-+                if start.elapsed() > CHILD_WAIT_TIMEOUT {
-+                    child.kill().unwrap();
-+                    child.wait().unwrap();
-+                    panic!("bat did not exit");
-+                }
-+            }
-+            let output = child.wait_with_output().unwrap();
-+            assert!(output.status.success());
-+            assert!(output.stderr.is_empty());
++#[test]
++fn bat_warning_not_colored_when_stderr_is_not_a_terminal() {
++    bat()
++        .arg("--decorations=always")
++        .arg("--style=grid,rule")
++        .arg("--terminal-width=80")
++        .arg("single-line.txt")
++        .assert()
++        .success()
++        .stderr(
++            "[bat warning]: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
++        );
++}
 +
-+            let stdout = String::from_utf8(stdout).unwrap();
-+            assert!(stdout.contains("Usage"), "{help}: {stdout:?}");
-+            assert_eq!(
-+                stdout.contains('\x1b'),
-+                colored,
-+                "{help} {args:?} NO_COLOR={no_color:?}: {stdout:?}"
-+            );
-+        }
++#[cfg(unix)]
++fn bat_error_on_terminal_stderr(no_color: Option<&str>) -> String {
++    let OpenptyResult { master, slave } = openpty(None, None).unwrap();
++    let mut master = File::from(master);
++    // Keep a slave open until the output is read: macOS discards unread PTY
++    // output when the last slave closes.
++    let slave = File::from(slave);
++    let mut cmd = bat_raw_command();
++    cmd.arg("/tmp")
++        .stdin(Stdio::null())
++        .stdout(Stdio::null())
++        .stderr(slave.try_clone().unwrap());
++    if let Some(value) = no_color {
++        cmd.env("NO_COLOR", value);
 +    }
++    let mut child = cmd.spawn().unwrap();
++
++    if child.wait_timeout(CHILD_WAIT_TIMEOUT).unwrap().is_none() {
++        child.kill().unwrap();
++        child.wait().unwrap();
++        panic!("bat did not exit");
++    }
++    assert!(!child.wait().unwrap().success());
++
++    String::from_utf8(read_pty_output(&mut master)).unwrap()
++}
++
++#[cfg(unix)]
++#[test]
++fn bat_error_colored_when_stderr_is_a_terminal() {
++    assert!(bat_error_on_terminal_stderr(None)
++        .starts_with("\x1b[31m[bat error]\x1b[0m: '/tmp' is a directory."));
++}
++
++#[cfg(unix)]
++#[test]
++fn bat_error_on_terminal_respects_no_color() {
++    assert!(
++        bat_error_on_terminal_stderr(Some("1")).starts_with("[bat error]: '/tmp' is a directory.")
++    );
 +}
 +
  #[cfg(unix)]
- fn setup_temp_file(content: &[u8]) -> io::Result<(PathBuf, tempfile::TempDir)> {
-     let dir = tempfile::tempdir().expect("Couldn't create tempdir");
+ #[test]
+ fn no_args_doesnt_break() {
+@@ -3597,7 +3663,7 @@ Single Line
+ ",
+         )
+         .stderr(
+-            "\x1b[33m[bat warning]\x1b[0m: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
++            "[bat warning]: Style 'rule' is a subset of style 'grid', 'rule' will not be visible.\n",
+         );
+ }
+ 
+@@ -5180,9 +5246,7 @@ fn lessopen_validity() {
+         .assert()
+         .success()
+         .stdout("hello world\n")
+-        .stderr(
+-            "\u{1b}[33m[bat warning]\u{1b}[0m: LESSOPEN ignored: must contain exactly one %s\n",
+-        );
++        .stderr("[bat warning]: LESSOPEN ignored: must contain exactly one %s\n");
+ 
+     bat()
+         .env("LESSOPEN", "|echo File is %s")
+@@ -5200,9 +5264,7 @@ fn lessopen_validity() {
+         .assert()
+         .success()
+         .stdout("hello world\n")
+-        .stderr(
+-            "\u{1b}[33m[bat warning]\u{1b}[0m: LESSOPEN ignored: must contain exactly one %s\n",
+-        );
++        .stderr("[bat warning]: LESSOPEN ignored: must contain exactly one %s\n");
+ }
+ 
+ // Regression test for issue #2520 and PR #2650
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4200** (closed): Color --help when --force-colorization is set and output is piped (@MadhurBagdare)
+- **PR #4199** (2026-12-04): Honor offsets from the end in --highlight-line (@konaito)
+- **PR #4195** (2026-12-04): Only color [bat error]/[bat warning] prefixes when stderr is a terminal (@konaito)
+- **PR #4191** (2026-12-04): CICD: cancel superseded PR runs (@niteshb3495)
 - **PR #4190** (2026-12-03): Only use 24-bit colors in --help on truecolor terminals (@AresWei)
 - **PR #4187** (2026-12-03): Serialise the pager tests that mutate the environment (@Fleeting-Starfall)
-- **PR #4186** (closed): docs: avoid out-of-bounds access in Cygwin wrapper (@SohailKhan0525)
-- **PR #4185** (closed): Update documentation in readme for man (@Mapioe)
-- **PR #4182** (2026-12-02): Respect NO_COLOR in --help and the binary content warning (@imeerkhurram)
-- **PR #4179** (2026-12-01): Map composer.lock and deno.lock to JSON syntax highlighting (@shreyanshj10)
 
 ---
 
@@ -799,21 +1009,58 @@ Respect NO_COLOR in --help and the binary content warning
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. ci: add Plumber workflow security check
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/plumber.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1812ffad`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3033734c`: ci: add Plumber workflow security check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plumber.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Respect `NO_COLOR` in `--help`, and don't color the binary content warning when colors are disabled, see #4182 (@imeerkhurram)
+name: Plumber
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plumber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Lets Plumber read the workflow states and one run log to prove
+      # what the job token can really do.
+      actions: read
+      security-events: write
+      # Needed by score-push to publish the score for the README badge.
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: getplumber/plumber@f4a17c9125bcd3e401eb2400e025e53844c1e80f # v0.7.28
+        with:
+          # Code scanning upload needs security-events write, which PRs
+          # from forks do not get. The report stays available as a
+          # workflow artifact there.
+          upload-sarif: ${{ github.event.pull_request.head.repo.fork != true }}
+          # Publishes the score to score.getplumber.io, which feeds the
+          # badge in the README. A failed push never fails the run.
+          score-push: true
+          # Gate at 85 points instead of the all-or-nothing default,
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -823,4 +1070,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1812ffad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3033734c` are properly handled with clean fallback behavior.

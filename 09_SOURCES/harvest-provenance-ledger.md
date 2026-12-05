@@ -16273,3 +16273,6 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `112724b0` | Multi-dimensional audit evidence | 2026-12-05T01:41:38.459Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `67489a95` | Multi-dimensional audit evidence | 2026-12-05T01:41:40.805Z |
 | `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-05T01:51:34.931Z |
+| `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-05T02:02:37.048Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `384e6667` | Multi-dimensional audit evidence | 2026-12-05T02:02:39.120Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `b8d52708` | Multi-dimensional audit evidence | 2026-12-05T02:02:48.867Z |
