@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T15:27:03.296Z",
+  "last_updated": "2026-12-05T15:37:01.506Z",
   "total_verified_learnings": 9229,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -216718,7 +216718,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
+      "content_hash": "3f68435b99393be4aa13705d47b53ed8681dce49bf72aef5937ce3d59897d41e",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "promoted_rules": [],
@@ -216727,7 +216727,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:52:37.805Z",
+      "verified_at": "2026-12-05T15:36:46.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216744,9 +216744,9 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "repository": "google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "70f0bef68e85afe57f4683a8d04be6536338adacb97d3b4786ee64b9df3ffd4b",
+      "content_hash": "a4dfaceb29f0f4f07de603b6450cbc1bb3f4816866d2a86f9ab540bcbdbc8267",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:52:38.359Z"
+      "persisted_at": "2026-12-05T15:36:47.471Z"
     },
     "learn-github-react-navigation-react-navigation": {
       "learning_id": "learn-github-react-navigation-react-navigation",
@@ -217449,9 +217449,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "repository": "hf-google-electra-base-discriminator-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ff795ababc0acca162672c615972fbfaf2950aa666a45141ceceff9f0cfafc8",
+      "content_hash": "782c1fa9b99c635dffa81b93fec1af0179d24ce1892cd3c51c57a7b8dd9ba376",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:53:27.111Z"
+      "persisted_at": "2026-12-05T15:36:59.040Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar": {
       "item_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar",
@@ -220883,9 +220883,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "abd6463e40937e7dcf6ce565545f5c4e5e9dc2cc10a9ffee1c95efa9f7d12623",
+      "content_hash": "a45a0773963eaab65197a0cce78ed0d9e8a7aca33554772b4c8b34a032f4d019",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T13:15:18.506Z"
+      "persisted_at": "2026-12-05T15:37:01.266Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220895,9 +220895,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "399266c66eb8f6a3aa34856640f6e78b6c09b2e505270c08f6f908fbe02d9541",
+      "content_hash": "847e9b77fa955ccd73bf3eaf798fa3c3f71c1d718afdb956abb71f45d43b0097",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:15:18.746Z"
+      "persisted_at": "2026-12-05T15:37:01.506Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -232888,9 +232888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d95f672eacc964b7d061b4c0dab90e46db07e72f63f72556714afc053d0414c8",
+      "content_hash": "002074d732e630409aa00af6f49b2ee0d98c6085bc7f23ad38a533439cb3f34f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T13:15:17.350Z"
+      "persisted_at": "2026-12-05T15:37:00.103Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232900,9 +232900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0da89d1fe671ba68a4352c09e6432e947cff38d96ad3a048f60eb0d8b6a40c9f",
+      "content_hash": "1f39a393d56bc5e0eb9f9331d37d2924d30733928492858d1d55264eaa9892c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T13:15:17.576Z"
+      "persisted_at": "2026-12-05T15:37:00.333Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -357708,13 +357708,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QGZD-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPR6-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf28f6f166b9a8b6893459005dacee7757bb1caad69cf46f5fcec352c31b3707",
+      "content_hash": "d067c4f4a11e46963772b8f305365a593503884a7456659ec5370a90dcc29089",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T13:15:18.265Z"
+      "persisted_at": "2026-12-05T15:37:01.026Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

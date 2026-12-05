@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T15:27:02.796Z",
+  "last_updated": "2026-12-05T15:37:01.026Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-QGZD",
+      "id": "CD-SPR6",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QGZD-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPR6-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -110454,6 +110454,24 @@
       "source_repo": "duongductrong-snapzy",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A064BD-report-ocr-engine-failures-and-slow-runs.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-D98A5E",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D98A5E-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-E108E2",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E108E2-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]

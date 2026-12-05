@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
-    "lastHarvestedAt": "2026-12-01T18:52:38.099Z",
+    "contentHash": "3f68435b99393be4aa13705d47b53ed8681dce49bf72aef5937ce3d59897d41e",
+    "lastHarvestedAt": "2026-12-05T15:36:47.186Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {

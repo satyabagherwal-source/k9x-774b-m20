@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-60UN",
-    "timestamp": "2026-12-03T23:39:54.959Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "956c3488b3bfbdfb2aea719e91007d276ecebd006624b544ea70faf50b2274c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-H8ZJ",
     "timestamp": "2026-12-03T23:48:38.719Z",
     "repository": "LiquidAI/LFM3-1.7B-GGUF",
@@ -7492,6 +7477,21 @@
     "contentHash": "9127d18c5fba51436e3a9f454e09f1f4a94c267fca8f6c5081366857517c8d41",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-SF2L",
+    "timestamp": "2026-12-05T15:36:47.181Z",
+    "repository": "google/electra-base-discriminator",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "3f68435b99393be4aa13705d47b53ed8681dce49bf72aef5937ce3d59897d41e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

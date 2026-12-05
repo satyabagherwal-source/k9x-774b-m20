@@ -16456,3 +16456,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-05T15:26:48.590Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `03b79fa0` | Multi-dimensional audit evidence | 2026-12-05T15:26:50.403Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `297751f2` | Multi-dimensional audit evidence | 2026-12-05T15:26:55.160Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T15:36:47.186Z |
