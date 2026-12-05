@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T22:18:12.150Z",
+  "timestamp": "2026-12-05T05:47:49.675Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T22:18:12.150Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T05:47:49.675Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `cb90037b`  
+> **Source Version**: `702a0536`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T22:17:52.296Z  
+> **Timestamp**: 2026-12-05T05:47:36.828Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T22:17:52.292Z  
+> **Harvest Timestamp**: 2026-12-05T05:47:36.822Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19437 stars
+- **Stars / Engagement**: 19462 stars
 
 ---
 
@@ -766,11 +766,16 @@ use std::path::{Component, Path, PathBuf};
 /// Represents the contextual directories used to run a Hurl file.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ContextDir {
-    /// The current working directory.
+    /// The base directory used to resolve relative file paths referenced inside a Hurl file
+    /// (e.g. `file,data.bin;`). Usually, it's initialized with the parent directory of the executed
+    /// Hurl file or the current directory if input file is stdin.
+    base_dir: PathBuf,
+
+    /// (Deprecated) The current working directory.
     /// If current directory is a relative path, the `is_access_allowed` method
     /// is not guaranteed to be correct.
     current_dir: PathBuf,
-    /// The file root, either inferred or explicitly positioned by the user.
+    /// (Deprecated) The file root, either inferred or explicitly positioned by the user.
     /// As a consequence, it is always defined (and can't be replaced by a `Option<PathBuf>`).
     /// It can be relative (to the current directory) or absolute.
     file_root: PathBuf,
@@ -779,6 +784,7 @@ pub struct ContextDir {
 impl Default for ContextDir {
     fn default() -> Self {
         ContextDir {
+            base_dir: PathBuf::new(),
             current_dir: PathBuf::new(),
             file_root: PathBuf::new(),
         }
@@ -787,15 +793,16 @@ impl Default for ContextDir {
 
 impl ContextDir {
     /// Returns a context directory with the given current directory and file root.
-    pub fn new(current_dir: &Path, file_root: &Path) -> ContextDir {
+    pub fn new(base_dir: &Path, current_dir: &Path, file_root: &Path) -> ContextDir {
         ContextDir {
+            base_dir: PathBuf::from(base_dir),
             current_dir: PathBuf::from(current_dir),
             file_root: PathBuf::from(file_root),
         }
     }
 
     /// Returns a path (absolute or relative), given a filename.
-    pub fn resolved_path(&self, filename: &Path) -> PathBuf {
+    pub fn resolved_path_from_file_root(&self, filename: &Path) -> PathBuf {
         self.file_root.join(filename)
     }
 
@@ -803,7 +810,7 @@ impl ContextDir {
     /// This method is used to check if a local file can be included in POST request or if a
     /// response can be outputted to a given file when using `output` option in \[Options\] sections.
     pub fn is_access_allowed(&self, filename: &Path) -> bool {
-        let file = self.resolved_path(filename);
+        let file = self.resolved_path_from_file_root(filename);
         let absolute_file = self.current_dir.join(file);
         let absolute_file_root = self.current_dir.join(&self.file_root);
         is_descendant(absolute_file.as_path(), absolute_file_root.as_path())
@@ -900,9 +907,10 @@ mod tests {
         // $ cd /dir
         // $ hurl test.hurl
         // ```
+        let base_dir = Path::new("/dir");
         let current_dir = Path::new("/dir");
         let file_root = Path::new("");
-        let ctx = ContextDir::new(current_dir, file_root);
+        let ctx = ContextDir::new(base_dir, current_dir, file_root);
         assert!(ctx.is_access_allowed(Path::new("foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("/dir/foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
@@ -922,9 +930,10 @@ mod tests {
         // $ cd /dir
         // $ hurl --file-root /file test.hurl
         // ```
+        let base_dir = Path::new("/dir");
         let current_dir = Path::new("/dir");
         let file_root = Path::new("/file");
-        let ctx = ContextDir::new(current_dir, file_root);
+        let ctx = ContextDir::new(base_dir, current_dir, file_root);
         assert!(ctx.is_access_allowed(Path::new("foo.bin"))); // absolute path is /file/foo.bin
         assert!(ctx.is_access_allowed(Path::new("/file/foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
@@ -937,9 +946,10 @@ mod tests {
         assert!(!ctx.is_access_allowed(Path::new("../../foo.bin")));
         assert!(!ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
 
+        let base_dir = Path::new("/dir");
         let current_dir = Path::new("/dir");
         let file_root = Path::new("../file");
-        let ctx = ContextDir::new(current_dir, file_root);
+        let ctx = ContextDir::new(base_dir, current_dir, file_root);
         assert!(ctx.is_access_allowed(Path::new("foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("/file/foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
@@ -959,9 +969,10 @@ mod tests {
         // $ cd /dir
         // $ hurl a/b/test.hurl
         // ```
+        let base_dir = Path::new("/dir");
         let current_dir = Path::new("/dir");
         let file_root = Path::new("a/b");
-        let ctx = ContextDir::new(current_dir, file_root);
+        let ctx = ContextDir::new(base_dir, current_dir, file_root);
         assert!(ctx.is_access_allowed(Path::new("foo.bin")));
         assert!(ctx.is_access_allowed(Path::new("c/foo.bin"))); // absolute path is /dir/a/b/c/foo.bin
         assert!(ctx.is_access_allowed(Path::new("/dir/a/b/foo.bin")));
@@ -977,19 +988,8 @@ mod tests {
         // $ cd /dir
         // $ hurl --file-root ../dir test.hurl
         // ```
-        let current_dir = Path::new("/dir");
-        let file_root = Path::new("../dir");
-        let ctx = ContextDir::new(current_dir, file_root);
-        assert!(ctx.is_access_allowed(Path::new("foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("/dir/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../dir/a/b/foo.bin")));
-        assert!(ctx.is_access_allowed(Path::new("../../../dir/a/b/foo.bin")));
-
-        assert!(!ctx.is_access_allowed(Path::new("/file/foo.bin")));
-        assert!(!ctx.is_access_allowed(Path::new("../foo.bin")));
-        
+        let base_dir = Path::new("/dir");
+        let
 ```
 
 ### Core Architecture Module: `packages/hurl/src/util/redacted.rs`
@@ -1893,173 +1893,103 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb90037b` (2026-12-03)
-**Commit Message**: Use PathBuf instead of String in unix_socket field.
+### Incident Patch 1: `ee5e9bef` (2026-12-04)
+**Commit Message**: Patch prerequisites for Alpine (waiting for apk paquet update).
 
-**File**: `packages/hurl/src/cli/options/args.rs` (modified, +4/-2)
+**File**: `bin/install_mitmproxy.sh` (modified, +1/-1)
 ```diff
-@@ -958,8 +958,10 @@ fn to_entry(arg_matches: &ArgMatches, default_value: Option<usize>) -> Option<us
-         .or(default_value)
- }
+@@ -2,7 +2,7 @@
+ set -Eeuo pipefail
  
--fn unix_socket(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
--    get::<String>(arg_matches, "unix_socket").or(default_value)
-+fn unix_socket(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
-+    get::<String>(arg_matches, "unix_socket")
-+        .map(PathBuf::from)
-+        .or(default_value)
- }
+ # Install mitmproxy standalone binaries (mitmproxy, mitmdump, mitmweb) on glibc-based Linux.
+-# Alpine (musl) can't run these binaries and uses its own mitmproxy package instead.
++# Alpine (musl) can't run these binaries and installs mitmproxy from PyPI instead.
+ # See <https://docs.mitmproxy.org/stable/overview/installation/>
  
- fn user(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+ version="${MITMPROXY_VERSION:-12.3.1}"
 ```
 
-**File**: `packages/hurl/src/cli/options/mod.rs` (modified, +1/-1)
+**File**: `bin/install_patch_mitmproxy_alpine.sh` (added, +44/-0)
 ```diff
-@@ -127,7 +127,7 @@ pub struct CliOptions {
-     pub tls_max: Option<TlsVersion>,
-     pub tls_min: Option<TlsVersion>,
-     pub to_entry: Option<usize>,
--    pub unix_socket: Option<String>,
-+    pub unix_socket: Option<PathBuf>,
-     pub user: Option<String>,
-     pub user_agent: Option<String>,
-     pub variables: HashMap<String, Value>,
+@@ -0,0 +1,44 @@
++#!/bin/bash
++set -Eeuo pipefail
++
++venv_dir="${MITMPROXY_VENV_DIR:-/opt/mitmproxy}"
++install_dir="${MITMPROXY_INSTALL_DIR:-/usr/local/bin}"
++
++echo "----- install mitmproxy -----"
++
++# mitmproxy imports `compression.zstd`, whose native `_zstd` module is packaged separately on Alpine.
++# mitmproxy-rs is built from source and requires cargo.
++apk add --quiet python3 python3-dev python3-zstd cargo
++
++python3 -m venv "${venv_dir}"
++pip="${venv_dir}/bin/pip"
++python="${venv_dir}/bin/python3"
++"${pip}" install --quiet --upgrade pip
++
++# mitmproxy-rs depends on mitmproxy-linux (only used for local redirect mode) which has no musl wheel and
++# requires bpf-linker to be built from source: we skip it by installing mitmproxy and mitmproxy-rs without
++# their dependencies, then install mitmproxy's remaining dependencies.
++"${pip}" install --quiet --no-deps mitmproxy
++mitmproxy_rs_req=$("${python}" -c "
++from importlib.metadata import requires
++print(next(r for r in requires('mitmproxy') if r.startswith('mitmproxy-rs')))
++")
++
++# mitmproxy-rs has no musl wheel and is built from source: we disable LTO to reduce build time and memory,
++# and enable the `docs` feature, whose only effect is to skip importing mitmproxy_linux at module load.
++CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 MATURIN_PEP517_ARGS="--features docs" \
++    "${pip}" install --quiet --no-deps "${mitmproxy_rs_req}"
++
++requirements=$(mktemp)
++"${python}" -c "
++from importlib.metadata import requires
++from pip._vendor.packaging.requirements import Requirement
++for r in map(Requirement, requires('mitmproxy')):
++    if r.name != 'mitmproxy-rs' and (r.marker is None or r.marker.evaluate()):
++        print(r)
++" > "${requirements}"
++"${pip}" install --quiet --requirement "${requirements}"
++rm -f "${requirements}"
++
++ln -sf "${venv_dir}/bin/mitmproxy" "${venv_dir}/bin/mitmdump" "${venv_dir}/bin/mitmweb" "${install_dir}"
++mitmdump --version
 ```
 
-**File**: `packages/hurl/src/http/client.rs` (modified, +2/-2)
+**File**: `bin/install_prerequisites_alpine.sh` (modified, +12/-1)
 ```diff
-@@ -466,7 +466,7 @@ impl Client {
-             self.handle.noproxy(no_proxy)?;
-         }
-         if let Some(unix_socket) = &options.unix_socket {
--            self.handle.unix_socket(unix_socket)?;
-+            self.handle.unix_socket(&unix_socket.to_string_lossy())?;
-         }
-         if let Some(filename) = &options.netrc_file {
-             easy_ext::netrc_file(&mut self.handle, filename)?;
-@@ -1196,7 +1196,7 @@ mod tests {
-             path_as_is: true,
-             proxy: Some("localhost:3128".to_string()),
-             no_proxy: None,
--            unix_socket: Some("/var/run/example.sock".to_string()),
-+            unix_socket: Some(PathBuf::from("/var/run/example.sock")),
-             user: Some("user:password".to_string()),
-             user_agent: Some("my-useragent".to_string()),
-             verbosity: Some(Verbosity::VeryVerbose),
-```
-
-**File**: `packages/hurl/src/http/curl_cmd.rs` (modified, +2/-2)
-```diff
-@@ -597,7 +597,7 @@ impl ClientOptions {
-         }
-         if let Some(ref unix_socket) = self.unix_socket {
-             args.push(Arg::plain("--unix-socket"));
--            args.push(Arg::quoted(unix_socket));
-+            args.push(Arg::quoted(&unix_socket.to_string_lossy()));
-         }
-         if let Some(ref user) = self.user {
-             args.push(Arg::plain("--user"));
-@@ -802,7 +802,7 @@ mod tests {
-             timeout: Duration::from_secs(10),
-             tls_max: TlsVersion::Tls12,
-             tls_min: TlsVersion::Tls10,
--            unix_socket: Some("/var/run/example.sock".to_string()),
-+            unix_socket: Some(PathBuf::from("/var/run/example.sock")),
-             use_cookie_store: true,
-             user: Some("user:password".to_string()),
-             user_agent: Some("my-useragent".to_string()),
-```
-
-**File**: `packages/hurl/src/http/options.rs` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ pub struct ClientOptions {
-     pub timeout: Duration,
-     pub tls_max: TlsVersion,
-     pub tls_min: TlsVersion,
--    pub unix_socket: Option<String>,
-+    pub unix_socket: Option<PathBuf>,
-     pub use_cookie_store: bool,
-     pub user: Option<String>,
-     pub user_agent: Option<String>,
-```
-
-**File**: `packages/hurl/src/runner/hurl_file.rs` (modified, +1/-1)
-```diff
-@@ -564,7 +564,7 @@ fn get_non_default_options(options: &RunnerOptions) -> Vec<(&'static str, String
-     if options.unix_socket != default_options.unix_socket
-         && let Some(unix_socket) = &options.unix_socket
-     {
--        non_default_options.push(("unix socket", unix_socket.to_string()));
-+        non_default_options.push(("unix socket", unix_socket.to_string_lossy().to_string()));
-     }
+@@ -18,8 +18,19 @@ apk add --quiet \
+     python3 \
+     python3-dev \
+     cargo \
+-    mitmproxy \
+     jq
  
-     non_default_options
-```
-
-**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-1)
-```diff
-@@ -333,7 +333,7 @@ pub fn get_entry_options(
-             }
-             OptionKind::UnixSocket(value) => {
-                 let value = eval_template(value, variables)?;
--                entry_options.unix_socket = Some(value);
-+                entry_options.unix_socket = Some(PathBuf::from(value));
-             }
-             OptionKind::User(value) => {
-                 let value = eval_template(value, variables)?;
-```
-
-**File**: `packages/hurl/src/runner/runner_options.rs` (modified, +3/-3)
-```diff
-@@ -80,7 +80,7 @@ pub struct RunnerOptionsBuilder {
-     tls_max: TlsVersion,
-     tls_min: TlsVersion,
-     to_entry: Option<usize>,
--    unix_socket: Option<String>,
-+    unix_socket: Option<PathBuf>,
-     use_cookie_store: bool,
-     use_jsonpath_coercion: bool,
-     user: Option<String>,
-@@ -503,7 +503,7 @@ impl RunnerOptionsBuilder {
-     }
- 
-     /// Sets the specified unix domain socket to connect through, instead of using the network.
--    pub fn unix_socket(&mut self, unix_socket: Option<String>) -> &mut Self {
-+    pub fn unix_socket(&mut self, unix_socket: Option<PathBuf>) -> &mut Self {
-         self.unix_socket = unix_socket;
-         self
-     }
-@@ -702,7 +702,7 @@ pub struct RunnerOptions {
-     /// Executes Hurl file to to_entry (starting at 1), ignores the remaining of the file.
-     pub(crate) to_entry: Option<usize>,
-     /// Sets the specified unix domain socket to connect through, instead of using the network.
--    pub(crate) unix_socket: Option<String>,
-+    pub(crate) unix_socket: Option<PathBuf>,
-     /// Activates the cookie support for a single file.
-     pub(crate) use_cookie_store: bool,
-     /// Enables/disables JSONPath coercion behavior.
-```
-
----
-
-### Incident Patch 2: `c6dcb9ef` (2026-12-03)
-**Commit Message**: Switch to a local test server for test --repeat
-
-**File**: `integration/hurl/tests_ok/test/test_repeat.hurl` (modified, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
--GET https://unpkg.com/vue@3.4.27/dist/vue.global.prod.js
-+GET http://localhost:8000/hello
- HTTP 200
+ # libxml crate >= 0.3.4 uses bindgen
+ apk add --quiet clang-dev
++
++# Alpine >= 3.25 mitmproxy package depends on an outdated py3-mitmproxy-rs, so we install a patched mitmproxy.
++# TODO: revert to the Alpine mitmproxy package (`apk add mitmproxy`) as soon as py3-mitmproxy-rs is updated.
++alpine_version=$(cut -d. -f1,2 /etc/alpine-release)
++alpine_major=${alpine_version%%.*}
++alpine_minor=${alpine_version#*.}
++alpine_minor=${alpine_minor%%_*}
++if (( alpine_major > 3 || (alpine_major == 3 && alpine_minor >= 25) )); then
++    "$(dirname "$0")"/install_patch_mitmproxy_alpine.sh
++else
++    apk add --quiet mitmproxy
++fi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5485** (2026-12-04): Refacto on context dir (@jcamiel)
+- **PR #5483** (2026-12-04): Update crates (@hurl-bot)
 - **PR #5482** (2026-12-03): Switch to a local test server for test --repeat (@jcamiel)
 - **PR #5481** (2026-12-03): Use PathBuf instead of String in unix_socket field. (@jcamiel)
 - **PR #5480** (2026-12-03): Update crates (@hurl-bot)
 - **PR #5479** (2026-12-02): Update npm tar dependencies to fix multiple CVEs. (@jcamiel)
-- **PR #5478** (2026-12-02): Update crates (@hurl-bot)
-- **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
 
 ---
 
@@ -2079,35 +2009,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use PathBuf instead of String in unix_socket field.
+## X. Patch prerequisites for Alpine (waiting for apk paquet update).
 
 **RULE**:
-When implementing operations in `packages/hurl/src/cli/options/args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/install_mitmproxy.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb90037b`: Use PathBuf instead of String in unix_socket field.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee5e9bef`: Patch prerequisites for Alpine (waiting for apk paquet update).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/cli/options/args.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/install_mitmproxy.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-fn unix_socket(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
-    get::<String>(arg_matches, "unix_socket")
-        .map(PathBuf::from)
-        .or(default_value)
+# Alpine (musl) can't run these binaries and installs mitmproxy from PyPI instead.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn unix_socket(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
-    get::<String>(arg_matches, "unix_socket").or(default_value)
+# Alpine (musl) can't run these binaries and uses its own mitmproxy package instead.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb90037b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee5e9bef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

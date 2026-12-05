@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T05:37:42.495Z",
+  "last_updated": "2026-12-05T05:47:38.376Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -96,14 +96,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "f6478dd65d39c2b4d2e85a8de9cae1e0f8593d7fd43a5177e60cc0ea19f00377",
-      "verified_at": "2026-12-01T11:32:09.310Z",
+      "content_hash": "15f2acff402a3ac5cc1c3d7c556030510b381678eb0d9c67fbd5fb40bd1ffeae",
+      "verified_at": "2026-12-05T05:47:36.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:32:09.310Z"
+      "last_updated": "2026-12-05T05:47:36.805Z"
     },
     "epicweb-dev/advanced-react-patterns": {
       "repository": "epicweb-dev/advanced-react-patterns",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "d4df0e95f1ac373f451c698230e3d7c162b0e05774d8599cd677e83804fb84a4",
-      "verified_at": "2026-12-03T22:17:53.707Z",
+      "content_hash": "7f802a7bf169a327d312c1b4e570ac469d2ee24ba672f79634c890c5e5a3e134",
+      "verified_at": "2026-12-05T05:47:38.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:17:53.707Z"
+      "last_updated": "2026-12-05T05:47:38.375Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",

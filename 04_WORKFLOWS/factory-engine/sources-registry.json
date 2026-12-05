@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T05:37:46.399Z",
-    "lastVerified": "2026-12-05T05:37:46.399Z",
+    "lastChecked": "2026-12-05T05:47:48.298Z",
+    "lastVerified": "2026-12-05T05:47:48.298Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T05:05:07.611Z",
-    "lastVerified": "2026-12-05T05:05:07.611Z",
+    "lastChecked": "2026-12-05T05:47:48.283Z",
+    "lastVerified": "2026-12-05T05:47:48.283Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -415,12 +415,12 @@
     "officialUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T11:32:08.315Z",
-    "lastVerified": "2026-12-01T11:32:08.315Z",
+    "lastChecked": "2026-12-05T05:47:35.826Z",
+    "lastVerified": "2026-12-05T05:47:35.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "f6478dd65d39c2b4d2e85a8de9cae1e0f8593d7fd43a5177e60cc0ea19f00377",
+    "contentHash": "15f2acff402a3ac5cc1c3d7c556030510b381678eb0d9c67fbd5fb40bd1ffeae",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1705,12 +1705,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "zama-ai/tfhe-rs",
+    "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T00:46:08.182Z",
-    "lastVerified": "2026-12-05T00:46:08.182Z",
+    "lastChecked": "2026-12-05T05:47:43.281Z",
+    "lastVerified": "2026-12-05T05:47:43.281Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -1719,7 +1719,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "27ccb85d"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2089,9 +2090,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-04T04:14:50.740Z",
+    "lastChecked": "2026-12-05T05:47:45.766Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-04T04:14:50.740Z"
+    "lastVerified": "2026-12-05T05:47:45.766Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -2882,14 +2883,14 @@
     "officialUrl": "https://github.com/Orange-OpenSource/hurl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T22:17:52.292Z",
-    "lastVerified": "2026-12-03T22:17:52.292Z",
+    "lastChecked": "2026-12-05T05:47:36.822Z",
+    "lastVerified": "2026-12-05T05:47:36.822Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "d4df0e95f1ac373f451c698230e3d7c162b0e05774d8599cd677e83804fb84a4",
+    "contentHash": "7f802a7bf169a327d312c1b4e570ac469d2ee24ba672f79634c890c5e5a3e134",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4188,9 +4189,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-04T05:45:09.961Z",
+    "lastChecked": "2026-12-05T05:47:40.930Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-04T05:45:09.961Z"
+    "lastVerified": "2026-12-05T05:47:40.930Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -9641,9 +9642,9 @@
   "sergdort-moderncleanarchitectureswiftui": {
     "name": "ModernCleanArchitectureSwiftUI",
     "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
-    "lastChecked": "2026-12-02T17:48:33.281Z",
+    "lastChecked": "2026-12-05T05:47:38.440Z",
     "revisionIdentifier": "4fd07daa",
-    "lastVerified": "2026-12-02T17:48:33.281Z"
+    "lastVerified": "2026-12-05T05:47:38.440Z"
   },
   "searchsolved-search-solved-public-seo": {
     "name": "search-solved-public-seo",

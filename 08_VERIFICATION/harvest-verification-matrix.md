@@ -16290,3 +16290,5 @@
 | `CYCLE-20261205-DOY2` | `2026-12-05T05:37:28.202Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`6e6950ec...`) |
 | `CYCLE-20261205-DTVG` | `2026-12-05T05:37:34.588Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12363` | Yes (`1bb2ea07...`) |
 | `CYCLE-20261205-DZYL` | `2026-12-05T05:37:42.477Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12364` | Yes (`0765057f...`) |
+| `CYCLE-20261205-QQJ9` | `2026-12-05T05:47:36.789Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`15f2acff...`) |
+| `CYCLE-20261205-QRQV` | `2026-12-05T05:47:38.359Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12365` | Yes (`7f802a7b...`) |

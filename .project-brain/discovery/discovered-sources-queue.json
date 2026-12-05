@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T05:37:50.955Z",
+  "updated_at": "2026-12-05T05:47:49.412Z",
   "stats": {
-    "total_discovered": 14454,
-    "approved_pending_harvest": 13739,
+    "total_discovered": 14455,
+    "approved_pending_harvest": 13740,
     "harvested_count": 0,
     "rejected_count": 715,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 13740,
-      "OFFICIAL_DOCUMENTATION": 413,
+      "OFFICIAL_DOCUMENTATION": 414,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 93,
@@ -313013,6 +313013,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-6ADC22C1F86D": {
+      "id": "SRC-6ADC22C1F86D",
+      "url": "https://docs.mitmproxy.org/stable/overview/installation",
+      "title": "https://docs.mitmproxy.org/stable/overview/installation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T05:47:49.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
+        "fileName": "orange-opensource-hurl-learnings.md"
       }
     }
   }

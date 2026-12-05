@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:37:51.733Z",
+  "last_updated": "2026-12-05T05:47:52.262Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10110,8 +10110,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1f5b150ab021e8207df4acd12e6501f26d2a27dbf822c88762db9d17a460b61d",
-      "created_at": "2026-12-05T05:26:39.666Z"
+      "content_hash": "d477191a4f63863d42143f35e73026578224f0c8c0002b05bf70981117e19b47",
+      "created_at": "2026-12-05T05:47:52.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -30153,8 +30153,8 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-research-knowledge-intelligence-cross-enc.md",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-      "content_hash": "771773d5f410ce903e92a93eb956736028cf55cce7938e4c61032b39134c8b01",
-      "created_at": "2026-12-01T11:32:09.604Z"
+      "content_hash": "cbf972fab8d52598025782e2bb5543e2daf15f867161503213537942f03a4d22",
+      "created_at": "2026-12-05T05:47:37.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
@@ -30162,8 +30162,8 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-research-knowledge-intelligence.md",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
-      "content_hash": "00d7d12a2b9bd1fae38125d2b27ac9aefb870f4a4a3216484b5b89dfade979c9",
-      "created_at": "2026-12-01T11:32:28.527Z"
+      "content_hash": "38f041e7c5af33fd6a5aaf28429599ff707f85c85a8872545df58a68d665fc18",
+      "created_at": "2026-12-05T05:47:51.104Z"
     },
     "DOM-D-6018CADD": {
       "record_id": "DOM-D-6018CADD",
@@ -31336,8 +31336,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "8d79ead1473b78354d8562c88d11133f7215dcf1cf8767636e03b92feea8ed2d",
-      "created_at": "2026-12-03T22:17:54.226Z"
+      "content_hash": "e64cde94e1599b0a21c04a9f6474508b5023ea45666fca213cdb536b0caedb8d",
+      "created_at": "2026-12-05T05:47:38.991Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31354,8 +31354,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "d5a4e03baa9052389aefcc9892b9cb3c06de9d80450b13441f7aedc3e25bdf8d",
-      "created_at": "2026-12-03T22:18:12.551Z"
+      "content_hash": "f35e79c45eac89fd8a7dcbf1da7e12a7c3546667cbd87e8ca18ad44648d74daa",
+      "created_at": "2026-12-05T05:47:50.137Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

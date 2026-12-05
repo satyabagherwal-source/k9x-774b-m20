@@ -16323,3 +16323,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T05:37:28.208Z |
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `9a8666ee` | Multi-dimensional audit evidence | 2026-12-05T05:37:34.593Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `858d0140` | Multi-dimensional audit evidence | 2026-12-05T05:37:42.483Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-05T05:47:36.794Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `702a0536` | Multi-dimensional audit evidence | 2026-12-05T05:47:38.365Z |
