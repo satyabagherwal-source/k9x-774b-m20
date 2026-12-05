@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T22:42:32.616Z",
+    "lastChecked": "2026-12-05T23:27:54.961Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T22:42:32.616Z"
+    "lastVerified": "2026-12-05T23:27:54.961Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T23:17:57.877Z",
-    "lastVerified": "2026-12-05T23:17:57.877Z",
+    "lastChecked": "2026-12-05T23:27:54.969Z",
+    "lastVerified": "2026-12-05T23:27:54.969Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2006,8 +2006,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T18:19:36.882Z",
-    "lastVerified": "2026-12-05T18:19:36.882Z",
+    "lastChecked": "2026-12-05T23:27:49.982Z",
+    "lastVerified": "2026-12-05T23:27:49.982Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -3062,9 +3062,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-12-05T02:24:44.651Z",
+    "lastChecked": "2026-12-05T23:27:47.518Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-12-05T02:24:44.651Z"
+    "lastVerified": "2026-12-05T23:27:47.518Z"
   },
   "xerj-org-xerj": {
     "name": "xerj-org/xerj",
@@ -6027,12 +6027,12 @@
     "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T01:25:48.297Z",
-    "lastVerified": "2026-12-02T01:25:48.297Z",
+    "lastChecked": "2026-12-05T23:27:42.803Z",
+    "lastVerified": "2026-12-05T23:27:42.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
+    "contentHash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7585,8 +7585,8 @@
     "officialUrl": "https://github.com/vcaesar/riot",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T00:46:07.190Z",
-    "lastVerified": "2026-12-05T00:46:07.190Z",
+    "lastChecked": "2026-12-05T23:27:52.695Z",
+    "lastVerified": "2026-12-05T23:27:52.695Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vcaesar-riot",
@@ -8119,9 +8119,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-04T17:23:02.729Z",
+    "lastChecked": "2026-12-05T23:27:39.967Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-04T17:23:02.729Z"
+    "lastVerified": "2026-12-05T23:27:39.967Z"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
     "name": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -11495,14 +11495,14 @@
     "officialUrl": "https://github.com/rafsoh/dimeApp",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T09:05:59.355Z",
-    "lastVerified": "2026-12-03T09:05:59.355Z",
+    "lastChecked": "2026-12-05T23:27:49.833Z",
+    "lastVerified": "2026-12-05T23:27:49.833Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rafsoh-dimeapp",
-    "contentHash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+    "contentHash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

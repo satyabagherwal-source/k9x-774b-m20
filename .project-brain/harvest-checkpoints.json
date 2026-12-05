@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T23:17:54.368Z",
+  "last_updated": "2026-12-05T23:27:51.207Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1505,14 +1505,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
-      "content_hash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
-      "verified_at": "2026-12-02T01:25:49.071Z",
+      "content_hash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
+      "verified_at": "2026-12-05T23:27:43.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:25:49.071Z"
+      "last_updated": "2026-12-05T23:27:43.581Z"
     },
     "openai-community/gpt2": {
       "repository": "openai-community/gpt2",
@@ -15081,14 +15081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rafsoh-dimeapp",
-      "content_hash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
-      "verified_at": "2026-12-03T09:06:00.777Z",
+      "content_hash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
+      "verified_at": "2026-12-05T23:27:51.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:06:00.777Z"
+      "last_updated": "2026-12-05T23:27:51.207Z"
     },
     "exyte/Chat": {
       "repository": "exyte/Chat",

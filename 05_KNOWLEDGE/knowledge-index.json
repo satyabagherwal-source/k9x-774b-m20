@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T23:18:00.773Z",
+  "last_updated": "2026-12-05T23:27:57.993Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31136,
+  "total_items": 31138,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e35fa0432f3ee39f60d4ff81d21b5fd6400c6d4d00331e54398d72d903a4064",
+      "content_hash": "c02dda5047821f881311436303c39e9fbd3c5ed9954f722978bb0f9e737ae165",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T21:18:55.082Z"
+      "persisted_at": "2026-12-05T23:27:57.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -232866,7 +232866,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
+      "content_hash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "promoted_rules": [],
@@ -232875,7 +232875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:25:48.751Z",
+      "verified_at": "2026-12-05T23:27:43.271Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232892,9 +232892,9 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "repository": "FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "10ef635dc53f77295a05ceed857537b122e630d37cb2c8895b85a1a2bc1ccbd9",
+      "content_hash": "05b6e6394f95d6e227579812c9b2c6c26b8184f4b558fb5fbab95480cd997c74",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:25:49.327Z"
+      "persisted_at": "2026-12-05T23:27:43.834Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in",
@@ -232904,9 +232904,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "24bef1eeb72d2b3c97c90a78612cd36e35e389a38d58fa023f4b9ab0dd686a39",
+      "content_hash": "477ea87d9ec3134e6d2c8a631116c8973960bba02b05479baf47f0bdfd2b0ba5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:26:08.993Z"
+      "persisted_at": "2026-12-05T23:27:55.427Z"
     },
     "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12": {
       "item_id": "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12",
@@ -321711,8 +321711,8 @@
       "slug": "rafsoh-dimeapp",
       "platform": "github",
       "source_url": "https://github.com/rafsoh/dimeApp",
-      "source_version": "a7791cd4",
-      "content_hash": "a1c1736c93362005748a68a9846124a3d532e6d8e8421faadd72e27257ca4c6b",
+      "source_version": "060d532a",
+      "content_hash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
       "dossier_path": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "promoted_rules": [
@@ -321745,6 +321745,11 @@
           "number": 11955,
           "title": "Bump 3.1.3 to build 33",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12493,
+          "title": "the list range crash, two main-thread hangs and CloudKit event noise",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -321752,7 +321757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:06:00.479Z",
+      "verified_at": "2026-12-05T23:27:50.912Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321858,10 +321863,10 @@
       "relative_path": "08_VERIFICATION/rafsoh-dimeapp-verification-protocol-empirical-defect-shield-for-rafsoh-dimeapp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh/dimeApp",
       "repository": "rafsoh/dimeApp",
-      "source_version": "a7791cd4",
-      "content_hash": "285ecb03338e07cbafe0883172e79b3ed3e14fe26332495c0ab643635d73fee3",
+      "source_version": "060d532a",
+      "content_hash": "62a9ccfe1ab280bf13b74dab6ece887a5c3a6fd2e87ea91a237e1ba3f1ff5ec5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:06:01.523Z"
+      "persisted_at": "2026-12-05T23:27:51.910Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -321883,9 +321888,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh-dimeapp-learnings",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba5e356bc9c93e1ccc830e7c8bf3bbc08b01e751be8a3e61e2c4299a40885968",
+      "content_hash": "b29555206b13ee067c6ef46d6d0c1efc6fd89363a9d3593c441ed2df881d6e6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:06:07.587Z"
+      "persisted_at": "2026-12-05T23:27:56.717Z"
     },
     "learn-github-parcel-bundler-parcel": {
       "learning_id": "learn-github-parcel-bundler-parcel",
@@ -341761,10 +341766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "repository": "rafsoh/dimeApp",
-      "source_version": "a7791cd4",
-      "content_hash": "bfb0f58950c6eecc32356df64ced7c30c106f5234324474b9cdfc2d0c6b2ec7d",
+      "source_version": "060d532a",
+      "content_hash": "d3dfc46ac2e6c34e77660cc571820f95902e414f6e1a0ed3b248e05b82696b59",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T09:06:01.292Z"
+      "persisted_at": "2026-12-05T23:27:51.695Z"
     },
     "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun": {
       "item_id": "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun",
@@ -341786,9 +341791,9 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "633286d6b1d92c97f397b1d3248a224ea38ad0e2de0525fd5f200c61106a88e9",
+      "content_hash": "88c0c58379a12dbcf8ae792a433d9e98ff2fede872248f33c0db9a798cf3a923",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T09:06:07.342Z"
+      "persisted_at": "2026-12-05T23:27:56.499Z"
     },
     "rule-10138": {
       "learning_id": "rule-10138",
@@ -365960,9 +365965,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e3a5e72c3a1886b2ee1d61e3fd5a596650800c96eab3e8ff492650179db2e58",
+      "content_hash": "467191a132faa340f6561e278d7d9a5e12c25f21d6ef4f877f2ef31852e9d905",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T21:18:54.838Z"
+      "persisted_at": "2026-12-05T23:27:57.764Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -416570,13 +416575,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0E3R-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCM8-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "18adb23bcc36b5d0fa9d29c035ad49d233f5a457a7da15428134ae7394356bd2",
+      "content_hash": "79cf280fbcf9010ebca65a462ba3b0d55f6fc79c6aafdfeb9e58ef694c8c4b62",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T21:18:54.583Z"
+      "persisted_at": "2026-12-05T23:27:57.539Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",
@@ -432094,6 +432099,32 @@
       "content_hash": "d3bc20f84e4c6fd2200d4ba54cb5fd3bcb18fc9f920e649d343019c7d4b7e70d",
       "domain_letter": "D",
       "persisted_at": "2026-12-05T23:17:59.034Z"
+    },
+    "rule-12493": {
+      "learning_id": "rule-12493",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12493,
+      "title": "the list range crash, two main-thread hangs and CloudKit event noise",
+      "source_url": "https://github.com/rafsoh/dimeApp",
+      "source_version": "060d532a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T23:27:50.912Z"
+    },
+    "candidate_directive-the-list-range-crash-two-main-thread-hangs-and-cloudkit-event-noise": {
+      "item_id": "candidate_directive-the-list-range-crash-two-main-thread-hangs-and-cloudkit-event-noise",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MBMY-the-list-range-crash-two-main-thread-hangs-and-cloudkit-event-noise.md",
+      "title": "the list range crash, two main-thread hangs and CloudKit event noise",
+      "repository": "rafsoh-dimeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "674b6b69d19c5728cc4037f8c71496d3ba2104a4d6a93cc65072506ccc639e92",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-05T23:27:56.269Z"
     }
   },
   "ai-builder-brain": {

@@ -16551,3 +16551,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `94cd9fbb` | Multi-dimensional audit evidence | 2026-12-05T23:07:45.091Z |
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-05T23:17:39.212Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `fc56446e` | Multi-dimensional audit evidence | 2026-12-05T23:17:54.358Z |
+| `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-05T23:27:43.572Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `060d532a` | Multi-dimensional audit evidence | 2026-12-05T23:27:51.198Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:17:54.365Z",
-  "total_cycles_completed": 15631,
-  "total_learnings_persisted": 15631,
-  "total_rules_promoted": 13531,
+  "last_updated": "2026-12-05T23:27:51.204Z",
+  "total_cycles_completed": 15633,
+  "total_learnings_persisted": 15633,
+  "total_rules_promoted": 13532,
   "history": [
-    {
-      "timestamp": "2026-12-05T06:08:45.544Z",
-      "repository": "Qwen/Qwen3.8-27B",
-      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T06:08:47.807Z",
-      "repository": "asciinema/asciinema",
-      "learningId": "learn-github-asciinema-asciinema",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T06:09:00.725Z",
       "repository": "databendlabs/databend",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T23:17:54.365Z",
       "repository": "datalevin/datalevin",
       "learningId": "learn-github-datalevin-datalevin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:27:43.578Z",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:27:51.204Z",
+      "repository": "rafsoh/dimeApp",
+      "learningId": "learn-github-rafsoh-dimeapp",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

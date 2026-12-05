@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T23:18:00.518Z",
+  "last_updated": "2026-12-05T23:27:57.764Z",
   "total_records": 3454,
   "domains": {
     "A": {
@@ -16185,8 +16185,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "10ef635dc53f77295a05ceed857537b122e630d37cb2c8895b85a1a2bc1ccbd9",
-      "created_at": "2026-12-02T01:25:49.327Z"
+      "content_hash": "05b6e6394f95d6e227579812c9b2c6c26b8184f4b558fb5fbab95480cd997c74",
+      "created_at": "2026-12-05T23:27:43.834Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -16236,8 +16236,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "24bef1eeb72d2b3c97c90a78612cd36e35e389a38d58fa023f4b9ab0dd686a39",
-      "created_at": "2026-12-02T01:26:08.993Z"
+      "content_hash": "477ea87d9ec3134e6d2c8a631116c8973960bba02b05479baf47f0bdfd2b0ba5",
+      "created_at": "2026-12-05T23:27:55.427Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
@@ -42234,8 +42234,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "bfb0f58950c6eecc32356df64ced7c30c106f5234324474b9cdfc2d0c6b2ec7d",
-      "created_at": "2026-12-03T09:06:01.292Z"
+      "content_hash": "d3dfc46ac2e6c34e77660cc571820f95902e414f6e1a0ed3b248e05b82696b59",
+      "created_at": "2026-12-05T23:27:51.695Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -42243,8 +42243,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "633286d6b1d92c97f397b1d3248a224ea38ad0e2de0525fd5f200c61106a88e9",
-      "created_at": "2026-12-03T09:06:07.342Z"
+      "content_hash": "88c0c58379a12dbcf8ae792a433d9e98ff2fede872248f33c0db9a798cf3a923",
+      "created_at": "2026-12-05T23:27:56.499Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",
@@ -47401,8 +47401,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3e3a5e72c3a1886b2ee1d61e3fd5a596650800c96eab3e8ff492650179db2e58",
-      "created_at": "2026-12-05T21:18:54.838Z"
+      "content_hash": "467191a132faa340f6561e278d7d9a5e12c25f21d6ef4f877f2ef31852e9d905",
+      "created_at": "2026-12-05T23:27:57.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
