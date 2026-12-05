@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "d15bc75b",
+    "sourceVersion": "4337af8d",
     "license": "Apache-2.0",
-    "contentHash": "fa946c9c3fc6fbc381f2137a7037549f643e3ac64400c2a2f1d6ef0b57c24998",
-    "lastHarvestedAt": "2026-12-01T15:01:24.643Z",
+    "contentHash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
+    "lastHarvestedAt": "2026-12-05T00:05:44.084Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -13335,8 +13335,8 @@
     "sourceUrl": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
     "sourceVersion": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
     "license": "Open-Source",
-    "contentHash": "8f3a7cf4813327f1048f2b4c7473d9e5d3b6188d79c70128695ca76f6ed24cbe",
-    "lastHarvestedAt": "2026-11-27T20:09:49.572Z",
+    "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+    "lastHarvestedAt": "2026-12-05T00:05:34.043Z",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf"
   },
   "nihildigit-piko": {

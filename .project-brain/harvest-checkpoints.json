@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T23:55:05.896Z",
+  "last_updated": "2026-12-05T00:05:44.093Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "fa946c9c3fc6fbc381f2137a7037549f643e3ac64400c2a2f1d6ef0b57c24998",
-      "verified_at": "2026-12-01T15:01:24.654Z",
+      "content_hash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
+      "verified_at": "2026-12-05T00:05:44.092Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:01:24.654Z"
+      "last_updated": "2026-12-05T00:05:44.092Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -20121,14 +20121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "content_hash": "8f3a7cf4813327f1048f2b4c7473d9e5d3b6188d79c70128695ca76f6ed24cbe",
-      "verified_at": "2026-11-27T20:09:49.581Z",
+      "content_hash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+      "verified_at": "2026-12-05T00:05:34.052Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T20:09:49.581Z"
+      "last_updated": "2026-12-05T00:05:34.052Z"
     },
     "NihilDigit/piko": {
       "repository": "NihilDigit/piko",

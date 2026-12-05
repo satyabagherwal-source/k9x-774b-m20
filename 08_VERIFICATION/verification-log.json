@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-KKDI",
-    "timestamp": "2026-12-03T13:07:22.278Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "4511482b0be889d424a6c0ca6b48926203b9fdb9872aebec4aa933cbc9ed2a7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-XPQ9",
-    "timestamp": "2026-12-03T13:17:35.745Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "c2c4280560cbb903f28a4b4678e72035bdd8279128b22a1b1186c04b1d10ee42",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-XUNE",
     "timestamp": "2026-12-03T13:17:42.122Z",
     "repository": "infracost/infracost",
@@ -7492,6 +7462,36 @@
     "contentHash": "257c05442562d78c849c899cf0cded71c6a1c453a15748d1889e9bfa027ff1a6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IV2U",
+    "timestamp": "2026-12-05T00:05:34.038Z",
+    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+    "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-J2TQ",
+    "timestamp": "2026-12-05T00:05:44.078Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "5bcbfd3e886c37dc315fcbea5382253fb9d05d53d21e03e58aae14359d868937",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

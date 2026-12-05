@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:55:10.098Z",
+  "last_updated": "2026-12-05T00:05:51.195Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107669,6 +107669,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-J31T",
+      "directive_title": "bump github.com/jackc/pgx/v5 from 5.9.2 to 5.13.0",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "4337af8d",
+      "staged_file": "11_INBOX/candidate-directives/CD-J31T-bump-github-com-jackc-pgx-v5-from-5-9-2-to-5-13-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J7QV",
+      "directive_title": "go: bump github.com/jackc/pgx/v5 from 5.9.2 to 5.13.0",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J7QV-go-bump-github-com-jackc-pgx-v5-from-5-9-2-to-5-13-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1F8219",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F8219-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
     }
   ]
 }

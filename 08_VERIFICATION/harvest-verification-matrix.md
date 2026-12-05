@@ -16206,3 +16206,5 @@
 | `CYCLE-20261204-58IO` | `2026-12-04T23:54:58.272Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`562ec4b5...`) |
 | `CYCLE-20261204-5ECE` | `2026-12-04T23:55:05.822Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md` | Yes (`257c0544...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T23:55:44.136Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-23C3CBB9` [Domain D] | Yes (`8721638e...`) |
+| `CYCLE-20261205-IV2U` | `2026-12-05T00:05:34.038Z` | `nari-labs/Qwen3.8-27B-NariQ-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md` | Yes (`be820872...`) |
+| `CYCLE-20261205-J2TQ` | `2026-12-05T00:05:44.078Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12325` | Yes (`5bcbfd3e...`) |

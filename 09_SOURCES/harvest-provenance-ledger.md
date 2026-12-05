@@ -16239,3 +16239,5 @@ Every entry in this ledger must capture:
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `cbc62b7b` | Multi-dimensional audit evidence | 2026-12-04T23:54:58.277Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `28d743b4` | Multi-dimensional audit evidence | 2026-12-04T23:55:05.827Z |
 | `learn-dom-d-23c3cbb9` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-04T23:55:44.136Z |
+| `learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf` | `https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF` | `hf-nari-la` | Multi-dimensional audit evidence | 2026-12-05T00:05:34.043Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `4337af8d` | Multi-dimensional audit evidence | 2026-12-05T00:05:44.084Z |

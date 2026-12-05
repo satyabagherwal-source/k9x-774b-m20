@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T23:55:44.605Z",
-  "total_records": 3364,
+  "last_updated": "2026-12-05T00:05:52.734Z",
+  "total_records": 3366,
   "domains": {
     "A": {
       "total": 34,
@@ -2030,7 +2030,7 @@
       ]
     },
     "H": {
-      "total": 819,
+      "total": 821,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2850,7 +2850,9 @@
         "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian",
         "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-",
         "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria"
       ]
     },
     "I": {
@@ -19014,8 +19016,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "64edab13ffc1409af02753a5e785c7ff6c3479eeabe501b63f84b69c03ec3313",
-      "created_at": "2026-12-04T22:22:53.705Z"
+      "content_hash": "fdbfa7163fecf523479ffb67c6e4e5b8ee5aff727f62b348296f01cfbbc6aaf4",
+      "created_at": "2026-12-05T00:05:52.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -43062,8 +43064,8 @@
       "title": "Research & Knowledge Intelligence: nari-labs/Qwen3.8-27B-NariQ-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-research-knowledge-intelligence-nari-labs-qw.md",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "content_hash": "a85aa74dcb433e74c07fc813a1a497f90d89b7b7fb70d659542a14619876c2de",
-      "created_at": "2026-11-27T20:09:49.812Z"
+      "content_hash": "aae4e3e9322e7169c0cc7bfb14502974e73212e4f1c7ae6367412c73f44ff862",
+      "created_at": "2026-12-05T00:05:34.316Z"
     },
     "DOM-D-07A2BC67": {
       "record_id": "DOM-D-07A2BC67",
@@ -43113,8 +43115,8 @@
       "title": "Research & Knowledge Intelligence: hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings",
-      "content_hash": "04616df51f5e6450510f9c47b1e8bcd468aa15043d0b0ee1ecad9ce5527550a0",
-      "created_at": "2026-11-27T20:10:09.514Z"
+      "content_hash": "35e60c5458a08db8419b66f47a5d0e63b49c69aca2da898f4fd37a652e48f4f3",
+      "created_at": "2026-12-05T00:05:48.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants",
@@ -58136,6 +58138,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T23:55:44.085Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-technical-construction-intelligence-chaos-mesh-chaos-mesh-.md",
+      "repository": "chaos-mesh/chaos-mesh",
+      "content_hash": "a1f6fad23eeef435514fec41ef1790003ff6dcfbfc83698033331ba75e9f8438",
+      "created_at": "2026-12-05T00:05:44.615Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-learnings-technical-construction-intelligence-chaos-mesh-c.md",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "content_hash": "114b990c116290fb59fa92f0e4d5014fd7e69f83c825393b278814c7bb4dffa1",
+      "created_at": "2026-12-05T00:05:50.714Z"
     }
   }
 }

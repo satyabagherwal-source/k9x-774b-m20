@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:55:05.892Z",
-  "total_cycles_completed": 15347,
-  "total_learnings_persisted": 15347,
-  "total_rules_promoted": 13349,
+  "last_updated": "2026-12-05T00:05:44.090Z",
+  "total_cycles_completed": 15349,
+  "total_learnings_persisted": 15349,
+  "total_rules_promoted": 13350,
   "history": [
-    {
-      "timestamp": "2026-12-04T06:26:45.081Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T06:35:27.255Z",
-      "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T06:35:29.571Z",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
@@ -1403,6 +1389,20 @@
       "repository": "tickernelz/opencode-mem",
       "learningId": "learn-github-tickernelz-opencode-mem",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:05:34.049Z",
+      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:05:44.090Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
