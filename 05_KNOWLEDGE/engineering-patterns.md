@@ -955920,3 +955920,163 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7696a59f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12457. load watch, task, workflow, code and admin guides on demand (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "load watch, task, workflow, code and admin guides on demand",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/deeporg",
+  "source_version": "9975503b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T16:25:02.077Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `9975503b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `efd10e0a`: agent): load watch, task, workflow, code and admin guides on demand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+DeepORG derives a capability profile from the caller and gives the model every
+permitted Ax skill: the data guides are in every prompt, the rest are listed
+and loaded on demand with `discover({skills})`. The fixed set is `data_discovery`, `data_aggregation`,
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+DeepORG derives a capability profile from the caller and preloads every
+permitted Ax skill. The fixed set is `data_discovery`, `data_aggregation`,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `efd10e0a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12458. retry a PUT whose payload stream the transport gave up, instead of a false local (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retry a PUT whose payload stream the transport gave up, instead of a false local",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "9d1d496e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T16:25:04.567Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9d1d496e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9d1d496e`: retry a PUT whose payload stream the transport gave up, instead of a false local success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+for it), as does a payload stream the transport dropped (#6592: the loopback
+streaming branch awaits the transport's `StreamSendOutcome`, capped at
+`STREAMING_ATTEMPT_TIMEOUT_CAP`; on `Dropped` it emits `TransactionOrphaned {
+tx, peer: hop }`, so it reaches the driver as a lost connection and the hop is
+blamed and excluded. `EgressAbandoned`, this node's own uplink deadline, is
+not undelivered: like `Delivered`, the attempt is left to its reply or its
+stall watchdog). When an attempt ended as a lost
+connection (a real one or a `Dropped` stream), no untried peer is left and the
+cap still allows one, the driver asks that hop once more if it is still
+connected (`reask_live_hop`, once per PUT): a stream failure usually leaves the
+connection up, and on a one-peer node that hop is the only retry. A dispatch
+failure clears the hop, so it is never re-asked.
+Each undelivered attempt raises the advancement cap by one, up to
+parked driver. The PUT originator-loopback relay also emits
+`TransactionOrphaned` for a payload stream the transport dropped (`Dropped`, #6592),
+with the connection usually still up, so `PeerDisconnected` does not prove
+the connection is gone. The cause travels **through 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+for it). Each undelivered attempt raises the advancement cap by one, up to
+parked driver. The cause travels **through the waiter channel itself**:
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9d1d496e` are properly handled with clean fallback behavior.

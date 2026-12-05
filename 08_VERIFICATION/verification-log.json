@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-69EO",
-    "timestamp": "2026-12-04T00:08:05.664Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-IU5V",
-    "timestamp": "2026-12-04T00:17:52.435Z",
-    "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-    "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-    "contentHash": "299707471593d79576bf5eba80231d4cc6a6689dfc3486536b98c89aa03b07ee",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-1VGR",
-    "timestamp": "2026-12-04T00:32:40.587Z",
-    "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-    "contentHash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-25PE",
     "timestamp": "2026-12-04T00:32:53.858Z",
     "repository": "sigstore/cosign",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "1e15836269a3ca7d24ba38799d172517381cb43e608a91e3ace797a6cde290e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IADZ",
+    "timestamp": "2026-12-05T16:24:53.783Z",
+    "repository": "Qwen/Qwen3-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "e30ed8a18fba8801a492282510c770f57a41aa7020a72a26dc09e6b463684357",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IHD3",
+    "timestamp": "2026-12-05T16:25:02.823Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "a9406519d36e6c9f39f1fd35464cd1b437c12bf4c6a100f40886db3a119e12fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IJAH",
+    "timestamp": "2026-12-05T16:25:05.321Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

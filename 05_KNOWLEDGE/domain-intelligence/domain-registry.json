@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T16:04:53.158Z",
-  "total_records": 3438,
+  "last_updated": "2026-12-05T16:25:12.107Z",
+  "total_records": 3440,
   "domains": {
     "A": {
       "total": 34,
@@ -2911,7 +2911,7 @@
       ]
     },
     "I": {
-      "total": 201,
+      "total": 203,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3113,7 +3113,9 @@
         "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
         "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-rook-rook-core-invariants",
-        "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-rook-rook-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
+        "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10804,8 +10806,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "10cf8938d2aaae5b11a7e49e2ab5705e9623717c283a06e829713fbb546ae719",
-      "created_at": "2026-12-05T10:01:52.471Z"
+      "content_hash": "4ef5ae3ea2694462855e0c34c42e6fe38a1cb18c81ab846af6d65e8cadf1f139",
+      "created_at": "2026-12-05T16:25:06.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10882,8 +10884,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "ae7be394070425c9213a626dc2c6233fcf659f0654c97941d71028be422523a8",
-      "created_at": "2026-12-05T10:07:51.047Z"
+      "content_hash": "bc457ffdd421ca7fc99778ad354f19af2c9ec64ef8107f3d1c5384fc6e5b3b64",
+      "created_at": "2026-12-05T16:25:12.107Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12271,8 +12273,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "7026c20418d3df401a538eaaae6c4f65097979232d6a8c1728999a97f4f4bf89",
-      "created_at": "2026-12-01T19:20:42.320Z"
+      "content_hash": "b4306295855da1094a2b7f524fa1d29ce5b9bb2cf096e064e22ec0bfcf1461a0",
+      "created_at": "2026-12-05T16:24:54.127Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -12322,8 +12324,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "e0e7eeec4a3b1b93c310611f824a4483df09e2a9882991ec33f934bd22f3fd44",
-      "created_at": "2026-12-01T19:20:59.001Z"
+      "content_hash": "61fd6e8ae58084c419d9d73b0c4dcf0726609979092e4332a7b9db3095fceb9d",
+      "created_at": "2026-12-05T16:25:09.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -59551,6 +59553,24 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T16:04:52.382Z"
+    },
+    "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
+      "repository": "dosco/deeporg",
+      "content_hash": "7ee120c805e7652ba40fa0518255d33a157d89a5beec16b38e721f87538140ff",
+      "created_at": "2026-12-05T16:25:03.515Z"
+    },
+    "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: dosco-deeporg-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-learnings-content-information-intelligence-dosco-deeporg-learnings.md",
+      "repository": "dosco-deeporg-learnings",
+      "content_hash": "6180d44593af56069719e8a7ae9828cfc29c34ca2b12504b8a698368fc952f25",
+      "created_at": "2026-12-05T16:25:10.848Z"
     }
   }
 }

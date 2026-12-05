@@ -16430,3 +16430,6 @@
 | `CYCLE-20261205-RK5Y` | `2026-12-05T16:04:06.742Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12455` | Yes (`673725a8...`) |
 | `CYCLE-20261205-RRJV` | `2026-12-05T16:04:16.315Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12456` | Yes (`1e158362...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T16:04:52.429Z` | `revenuecat-purchases-ios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-98572027` [Domain K] | Yes (`1e02319b...`) |
+| `CYCLE-20261205-IADZ` | `2026-12-05T16:24:53.783Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`e30ed8a1...`) |
+| `CYCLE-20261205-IHD3` | `2026-12-05T16:25:02.823Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12457` | Yes (`a9406519...`) |
+| `CYCLE-20261205-IJAH` | `2026-12-05T16:25:05.321Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12458` | Yes (`9f2bbbe1...`) |

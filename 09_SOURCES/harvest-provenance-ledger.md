@@ -16463,3 +16463,6 @@ Every entry in this ledger must capture:
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `c94b7263` | Multi-dimensional audit evidence | 2026-12-05T16:04:06.746Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7696a59f` | Multi-dimensional audit evidence | 2026-12-05T16:04:16.319Z |
 | `learn-dom-k-98572027` | `project://revenuecat-purchases-ios` | `c94b7263` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md` | 2026-12-05T16:04:52.429Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T16:24:53.788Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `9975503b` | Multi-dimensional audit evidence | 2026-12-05T16:25:02.828Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9d1d496e` | Multi-dimensional audit evidence | 2026-12-05T16:25:05.326Z |

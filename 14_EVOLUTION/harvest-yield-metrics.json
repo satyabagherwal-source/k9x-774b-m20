@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:04:16.324Z",
-  "total_cycles_completed": 15548,
-  "total_learnings_persisted": 15548,
-  "total_rules_promoted": 13492,
+  "last_updated": "2026-12-05T16:25:05.334Z",
+  "total_cycles_completed": 15551,
+  "total_learnings_persisted": 15551,
+  "total_rules_promoted": 13494,
   "history": [
-    {
-      "timestamp": "2026-12-05T00:05:44.090Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:14:33.682Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:14:49.099Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:25:57.129Z",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T16:04:16.324Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:24:53.795Z",
+      "repository": "Qwen/Qwen3-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:25:02.835Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:25:05.334Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

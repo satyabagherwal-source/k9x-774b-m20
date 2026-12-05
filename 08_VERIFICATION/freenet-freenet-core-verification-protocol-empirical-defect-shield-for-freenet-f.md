@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "6c51f3ea",
+  "source_version": "9d1d496e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T10:01:52.013Z",
+  "timestamp": "2026-12-05T16:25:05.705Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `6c51f3ea`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T10:01:52.013Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9d1d496e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T16:25:05.705Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `6c51f3ea`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `9d1d496e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T10:01:50.138Z  
+> **Harvest Timestamp**: 2026-12-05T16:25:03.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,11 +1749,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6624** (2026-12-05): **fix: pre-join local GET cache, delegate error logs, QUIC stall message**
-  *Symptoms*: ## Summary  Combines four client-event, delegate-logging, and QUIC diagnostic fixes identified from live gateway/hosted-node logs:  1. **Pre-join local-cache GET fallback for HTTP gateway requests (`client_events.rs`)**:    - Allow pre-join local-cache GETs when `!subscribe || (!blocking_subscribe && subscription_listener.is_none())`, letting HTTP gateway requests serve locally cached state before network join completes while keeping WebSocket subscribing GETs (`subscription_listener.is_some()`) and `blocking_subscribe = true` gated on `ensure_peer_ready`.    - Record `record_get_served_locally()` alongside `emit_local_get_terminal_event()` on pre-join cache hits. 2. **Typed delegate deserialization classification and single-origin error logging (`contract/executor.rs`, `contract/executor/runtime/delegates.rs`, `contract.rs`, `client_events.rs`, `wasm_runtime.rs`)**:    - Stamp `ExecutorError::delegate_deser` from the typed `RuntimeInnerError::DelegateExecError(DelegateExecError::DelegateError(DelegateError::Deser(_)))` variant (unforgeable from error text) and log it once at `WARN` (`phase = "deser_failed"`) in `delegates.rs`.    - Keep every error logged once at its origin/classification boundary (adding `ERROR` on `NodeQueries` closed callbacks and `WARN` on unsupported `DelegateRequest` variants) and demote downstream duplicate log sites in `delegate_response_values`, `delegate_request_outcome`, and `client_event_handling` to `DEBUG`. 3. **Demote expected client-side disc
+- **Issue #6627** (2026-12-05): **fix: retry a PUT whose payload stream the transport gave up, instead of a false local success**
+  *Symptoms*: ## Problem  In the v0.2.172 rerun of #6592, a 5 MB PUT reported success after 261 s, and a GET from a fresh node 7 s later returned NotFound. The writer had streamed the payload to its first hop, and the QUIC send ended in `Failed(TimedOut)` after 26 s: the stream was reset and the hop never got the whole payload.  The PUT driver never heard about that failure. The originator-loopback relay sends the payload with `send_stream_with_progress`, which passed no completion channel. So the attempt ended only on the 240 s stall watchdog. A stall is ambiguous (#5458), and a streaming PUT has no peer advancement left, so the PUT finished as a local success. The contract was held by the writer and one far peer, nowhere near its key, and the reader's GET found nothing.  ## Approach  `send_stream_with_progress` now takes an optional `completion_tx` and passes it to the transport. The loopback streaming branch waits for the answer on its own task:  - `Dropped`: the hop did not get the payload, or the transport cannot say it did. The branch ends the attempt through `NodeEvent::TransactionOrphaned { tx, peer: next_addr }`. This is the same channel the connection-prune path uses. `drive_retry_loop` blames the hop, `PutRetryDriver` counts the attempt undelivered and excludes the hop, and the next candidate is tried within the streaming budget. If every candidate fails this way, the PUT fails and does not report a local success. - `Delivered`, `EgressAbandoned`, a sender dropped without an ans
 
-- **Issue #6622** (2026-12-05): **fix: isolate delta fan-out, quarantine cost evictions, harden streams**
-  *Symptoms*: ## Problem  Production gateway and hosted peer logs surfaced four high-impact bugs in update fan-out, hosting eviction, resync recovery, and stream cleanup:  1. **Single bad subscriber summary aborts update fan-out**: In `send_update_notification` (`executor_impl.rs`, both shared and local storage arms), a `get_state_delta` error on one subscriber propagated via `?`, aborting notification delivery for all remaining healthy subscribers, skipping `resync_clients`/`failures` cleanup, and leaving the invalid summary cached indefinitely. 2. **Cost-pressure eviction transit re-admission churn**: Zero-subscriber storm contracts shed by `evict_cost_pressure` were immediately re-cached by the next passive `TransitGet` passing through the node (`cache_contract_locally`), resetting `last_genuine_access` and shielding them for another `COST_RATE_MIN_WINDOW` (5 min) while they continued flooding broadcasts before being evicted again. 3. **Delta `missing contract parameters` resync loop and post-eviction `ResyncResponse` race**: In `drive_relay_broadcast_to`, a delta failing with `missing contract parameters` entered the `is_delta` branch and emitted `ResyncRequest` (whose `ResyncResponse` carries only state and summary, never contract parameters) instead of triggering `try_auto_fetch_contract`. In addition, evicted contracts did not clear `outstanding_resync_requests`, and `ResyncResponse` / queue-full resync paths did not re-check `may_merge_relayed_update`. 4. **Stream bounds and assemb
+- **Issue #6625** (2026-12-05): **fix(network): fix startup join, bootstrap rounds, and reservation leaks**
+  *Symptoms*: ## Summary  Combines four startup-join, bootstrap-pacer, reservation-lifecycle, and transient-unsubscribe fixes identified from live gateway and hosted-node logs:  1. **Cached-peer fast-reconnect target resolution, transient dialing, and accurate success/jitter accounting (`op_state_manager.rs`, `p2p_protoc.rs`, `connection_lifecycle.rs`, `operations/connect.rs`, `operations/connect/op_ctx_task.rs`)**:    - Track outbound target `PeerKeyLocation`s for `ClientConnectKind::Bootstrap` transactions in `OpManager::outbound_target_peers` (with RAII cleanup on drop and address-matched lookup in `resolve_unconnected_outbound_target`), so cached-peer fast-reconnects resolve and dial instead of dropping without dialing.    - Dial our own outbound `ConnectMsg::Request` targets (gateways and cached peers) as transient (`is_gw = is_configured_gw || is_own_connect_request`) while keeping `origin: unconnected_dial_origin(is_configured_gw)` and `dial_origin` gateway-only so cached peers do not prematurely promote into the ring or pollute `NatAttemptOrigin::Gateway` / `gateway_join`.    - Gate `completed(tx)` and `orphan_transaction` on `is_outbound_request_awaiting_reply` in `OutboundMessageWithTarget`'s `None` fallback so unresolvable outbound requests wake waiters promptly while fire-and-forget responses/rejections (`ConnectMsg::Rejected`, `SubscribeMsg::Response`, `UpdateMsg::*`, `PutMsg::ProbeReconcile`) cannot tear down live drivers sharing `tx`.    - Count cached-peer fast-reconnect su
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,1580 +1770,1128 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c51f3ea` (2026-12-05)
-**Commit Message**: fix(gateway): single-query systemd unit check, not list-unit-files | grep -q (#6620)
+### Incident Patch 1: `9d1d496e` (2026-12-05)
+**Commit Message**: fix: retry a PUT whose payload stream the transport gave up, instead of a false local success (#6627)
 
-**File**: `.claude/rules/bug-prevention-patterns.md` (modified, +11/-8)
+**File**: `.claude/rules/operations.md` (modified, +17/-2)
 ```diff
-@@ -773,14 +773,17 @@ small-fixture test cannot see this class at all.
+@@ -319,7 +319,19 @@ an empty pick. A dropped connection counts as an undelivered attempt (the hop
+ may have stored the PUT, but the originator cannot tell), as does a loopback
+ dispatch failure (`PUT_FORWARD_UNDELIVERED_CAUSE`, reported instead of the old
+ local success of #3465; the hop is cleared, so no peer is blamed or excluded
+-for it). Each undelivered attempt raises the advancement cap by one, up to
++for it), as does a payload stream the transport dropped (#6592: the loopback
++streaming branch awaits the transport's `StreamSendOutcome`, capped at
++`STREAMING_ATTEMPT_TIMEOUT_CAP`; on `Dropped` it emits `TransactionOrphaned {
++tx, peer: hop }`, so it reaches the driver as a lost connection and the hop is
++blamed and excluded. `EgressAbandoned`, this node's own uplink deadline, is
++not undelivered: like `Delivered`, the attempt is left to its reply or its
++stall watchdog). When an attempt ended as a lost
++connection (a real one or a `Dropped` stream), no untried peer is left and the
++cap still allows one, the driver asks that hop once more if it is still
++connected (`reask_live_hop`, once per PUT): a stream failure usually leaves the
++connection up, and on a one-peer node that hop is the only retry. A dispatch
++failure clears the hop, so it is never re-asked.
++Each undelivered attempt raises the advancement cap by one, up to
+ `MAX_PEER_ADVANCEMENTS_NON_STREAMING`, and a streaming PUT's retries share one
+ `STREAMING_ATTEMPT_TIMEOUT_CAP` wall-clock budget. A timeout alone stays
+ ambiguous and never raises the cap (#5458). A `Stored { hop_count: 0 }` or
+@@ -634,7 +646,10 @@ at the dispatch site. Do NOT treat as an error.
+ ### WHEN awaiting a reply on `pending_op_results[tx]` (#4313)
  
- **The rest of `scripts/` is NOT pinned and has not been audited site by site.**
- As of #5236 the greps above return 20 scripts setting `pipefail` and ~69
--candidate sites across all of `scripts/`. Two that look worth a closer read
--when someone next touches those files, neither investigated here:
--`deploy-to-gateways.sh`'s health check pipes 100 journalctl lines into
--`grep -q` and consumes the status, and `deploy-local-gateway.sh` pipes
--`systemctl list-unit-files` (47 KB on one ordinary host, and it grows with the
--machine) into `grep -q` at five sites. Both would fail in the safe direction —
--reporting a healthy service as unhealthy — which is precisely the direction
--that survives unnoticed.
-+candidate sites across all of `scripts/`. The gateway-tooling sites have since
-+been fixed (v0.2.172 rollout): `deploy-local-gateway.sh` and
-+`gateway-auto-update.sh` piped `systemctl list-unit-files` into `grep -q`, and a
-+present unit read as missing, which aborted a deploy after the binary swap (SIGPIPE
-+under `pipefail` is the likely cause; it was not reproduced, 0/500 at idle). They
-+now ask one unpiped question (`unit_is_loaded`, `systemctl show -p LoadState`)
-+with a bounded retry and four distinct outcomes (loaded, not-found, unusable,
-+unknown), and their `launchctl list | grep -q`, `openssl version | grep -q` and
-+`deploy-to-gateways.sh` journal-check, the cgroup read in `deploy-local-gateway.sh` and the `rustsec-watch.sh` self-test sites capture the output first. Keep it
-+that way: do not re-pipe a command's output into `grep -q` under `pipefail`, and
-+do not collapse "could not ask" into "no".
- 
- 
- ## A count cap enforced by REFUSAL, over entries that ordinary use refreshes
+ When a connection is pruned, `handle_orphaned_transactions` wakes each
+-parked driver. The cause travels **through the waiter channel itself**:
++parked driver. The PUT originator-loopback relay also emits
++`TransactionOrphaned` for a payload stream the transport dropped (`Dropped`, #6592),
++with the connection usually still up, so `PeerDisconnected` does not prove
++the connection is gone. The cause travels **through the waiter channel itself**:
+ the `TransactionOrphaned { tx, peer }` event-loop handler does
+ `sender.try_send(WaiterReply::PeerDisconnected { peer })` and *then*
+ drops the sender. tokio mpsc delivers a buffered item before the
 ```
 
-**File**: `scripts/deploy-local-gateway.sh` (modified, +109/-6)
+**File**: `.claude/rules/transport.md` (modified, +1/-1)
 ```diff
-@@ -260,7 +260,7 @@ stop_service() {
-             ;;
-         launchd)
-             # macOS launchd support
--            if launchctl list | grep -q "$SERVICE_NAME" 2>/dev/null; then
-+            if launchd_has_service; then
-                 echo -n "  Stopping launchd service... "
-                 if [[ "$DRY_RUN" == "true" ]]; then
-                     echo "[DRY RUN]"
-@@ -283,13 +283,104 @@ stop_service() {
-     esac
- }
+@@ -93,7 +93,7 @@ Global pool mode (default on regular peers at 1 MB/s per #6045; can be toggled l
+ - `StreamPacing` checks the gap BEFORE every take, after every sleep and every cwnd-wait poll; at `PACED_WAIT_DEADLINE` the stream fails stream-scoped, flight released (first fragment too).
+ - Unpaced debt is capped at `DEBT_LIMIT`. `poll_admit` is `Ready` exactly when `try_take` would succeed (`admits`) and takes nothing.
+ - Every take is at most one datagram within the burst (QUIC: one segment per transmit, debug-asserted); the node sends at most burst + rate x interval + bytes forgiven.
+-- A deadline death signals `StreamSendOutcome::EgressAbandoned`, not `Dropped`; every consumer treats anything but `Delivered` as not delivered; keep it that way when adding a variant (#6143).
++- A deadline death signals `StreamSendOutcome::EgressAbandoned`, not `Dropped`; every consumer treats anything but `Delivered` as not delivered; keep it that way when adding a variant (#6143). The PUT loopback relay's verdict (`loopback_stream_verdict`) takes no action on `EgressAbandoned` (only `Dropped` ends the attempt against the hop): a local deadline says nothing against the hop, so the attempt waits for its reply or stall watchdog.
+ - The QUIC endpoint MUST run on the cap's clock. Tests assert on per-cap `EgressCap::stats()`, never the global counters.
  
-+# unit_is_loaded <unit>: ask systemd whether <unit> is loaded and usable.
-+#
-+# Return codes (callers MUST handle all four; 3 is never "absent"):
-+#   0  LoadState=loaded
-+#   1  LoadState=not-found: definitively no such unit (returned at once)
-+#   2  the unit exists but cannot be used (masked, bad-setting, error, merged,
-+#      stub...): returned at once, UNIT_CHECK_DETAIL names the LoadState
-+#   3  UNKNOWN: systemctl kept failing or printed nothing after all retries
-+# UNIT_CHECK_DETAIL always holds a human-readable reason after a non-zero return.
-+#
-+# Replaces `systemctl list-unit-files X | grep -q X`. Under `set -o pipefail`
-+# `grep -q` exits on the first match, systemctl can die of SIGPIPE (141) before
-+# finishing its output, and pipefail turned that into "unit not found" for a
-+# unit that exists. That is the LIKELY cause of the false "unit file not found"
-+# seen at the v0.2.172 and v0.2.167 rollouts; it was not reproduced (0/500 at
-+# idle), and `2>/dev/null` also hid any transient systemctl error, so the
-+# single query below plus a bounded retry covers both explanations. This is ONE unpiped query. Only stdout is
-+# compared; stderr is kept apart and only logged. UNIT_CHECK_RETRIES (min 1,
-+# default 3) and UNIT_CHECK_RETRY_SLEEP (default 1s) tune the retry.
-+unit_is_loaded() {
-+    local unit="$1" out="" err="" rc=0 attempt errf
-+    local tries="${UNIT_CHECK_RETRIES:-3}"
-+    [[ "$tries" =~ ^[0-9]+$ ]] && ((tries >= 1)) || tries=1
-+    errf=$(mktemp 2>/dev/null) || errf=/dev/null
-+    UNIT_CHECK_DETAIL=""
-+    for ((attempt = 1; attempt <= tries; attempt++)); do
-+        rc=0
-+        out=$(systemctl show -p LoadState --value "$unit" 2>"$errf") || rc=$?
-+        err=$(head -c 400 "$errf" 2>/dev/null | tr '\n\r' '  ' || true)
-+        out="${out//[$'\r\n']/ }"
-+        if [[ $rc -eq 0 ]]; then
-+            case "$out" in
-+                loaded) [[ "$errf" == /dev/null ]] || rm -f "$errf"; return 0 ;;
-+                not-found)
-+                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+                    UNIT_CHECK_DETAIL="LoadState=not-found"
-+                    return 1 ;;
-+                masked | bad-setting | error | merged | stub)
-+                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+                    UNIT_CHECK_DETAIL="LoadState=$out (the unit exists but cannot be used)"
-+                    echo "  unit_is_loaded($unit): $UNIT_CHECK_DETAIL" >&2
-+                    return 2 ;;
-+            esac
-+        fi
-+        UNIT_CHECK_DETAIL="systemctl show rc=$rc stdout='$out' stderr='$err'"
-+        echo "  unit_is_loaded($unit): attempt $attempt/$tries: $UNIT_CHECK_DETAIL" >&2
-+        if ((attempt < tries)); then sleep "${UNIT_CHECK_RETRY_SLEEP:-1}"; fi
-+    done
-+    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+    return 3
-+}
-+
-+# launchd_has_service: is $SERVICE_NAME known to launchctl? Captures the list
-+# first: `launchctl list | grep -q` under pipefail reads a present service as
-+# absent when grep exits before launchctl finishes writing (SIGPIPE).
-+launchd_has_service() {
-+    local listing
-+    listing=$(launchctl list 2>/dev/null) || true
-+    grep -q "$SERVICE_NAME" <<<"$listing"
-+}
-+
- start_service() {
-     local service_arg="$1"
- 
-     case "$SERVICE_MANAGER" in
-         systemd)
-             # Check if unit file exists by querying systemctl directly
--            if systemctl list-unit-files "$service_arg.service" 2>/dev/null | grep -q "$service_arg.service"; then
-+            local unit_rc=0
-+            unit_is_loaded "$service_arg.service" || unit_rc=$?
-+            if [[ $unit_rc -eq 2 ]]; then
-+                # Exists but unusable (masked etc.). Do NOT abort (set -e): with
-+                # --all-instances the later units were already stopped (and
-+                # disabled) and would stay down. Record the failure, keep
-+                # starting the rest, fail at the end.
-+                echo "  ❌ Cannot start $service_arg: $UNIT_CHECK_DETAIL"
-+                echo "     $service_arg was left STOPPED, and DISABLED if it was enabled before this deploy."
-+                START_FAILED=true
-+                return 0
-+            fi
-+            if [[ $unit_rc -eq 3 ]]; then
-+                # UNKNOWN: systemctl kept failing, but the unit almost certainly
-+                # exists. Re-enable and try to start it anyway; only a failed
-+                # start counts as a failure.
-+                echo "  ⚠️  State of $service_arg unknown ($UNIT_CHECK_DETAIL); attempting to start it anyway"
-+                if [[ "$DRY_RUN" != "
+ Mechanism detail: docs/architecture/transport/rules-reference.md § Node-wide egress cap (#5940 decision 3)
 ```
 
-**File**: `scripts/deploy-to-gateways.sh` (modified, +1/-1)
+**File**: `crates/core/src/config.rs` (modified, +13/-0)
 ```diff
-@@ -258,7 +258,7 @@ verify_deployment() {
-     test_output=$(ssh $ssh_opts freenet@$hostname "sudo journalctl -u freenet-gateway -n 100 --no-pager" 2>&1 || true)
-     
-     # Look for successful startup and no critical errors
--    if echo "$test_output" | grep -q "Opening network listener" && ! echo "$test_output" | grep -i "panic\|crash\|error.*failed"; then
-+    if grep -q "Opening network listener" <<<"$test_output" && ! echo "$test_output" | grep -i "panic\|crash\|error.*failed"; then
-         echo -e "  ${GREEN}✓${NC} Version: $version"
-         echo -e "  ${GREEN}✓${NC} Service: Running"
-         return 0
-```
-
-**File**: `scripts/gateway-auto-update.sh` (modified, +63/-4)
-```diff
-@@ -779,7 +779,58 @@ cleanup() {
-     fi
- }
- 
--# Main function
-+# unit_is_loaded <unit>: ask systemd whether <unit> is loaded and usable.
-+#
-+# Return codes (callers MUST handle all four; 3 is never "absent"):
-+#   0  LoadState=loaded
-+#   1  LoadState=not-found: definitively no such unit (returned at once)
-+#   2  the unit exists but cannot be used (masked, bad-setting, error, merged,
-+#      stub...): returned at once, UNIT_CHECK_DETAIL names the LoadState
-+#   3  UNKNOWN: systemctl kept failing or printed nothing after all retries
-+# UNIT_CHECK_DETAIL always holds a human-readable reason after a non-zero return.
-+#
-+# Replaces `systemctl list-unit-files X | grep -q X`. Under `set -o pipefail`
-+# `grep -q` exits on the first match, systemctl can die of SIGPIPE (141) before
-+# finishing its output, and pipefail turned that into "unit not found" for a
-+# unit that exists. That is the LIKELY cause of the false "unit file not found"
-+# seen at the v0.2.172 and v0.2.167 rollouts; it was not reproduced (0/500 at
-+# idle), and `2>/dev/null` also hid any transient systemctl error, so the
-+# single query below plus a bounded retry covers both explanations. This is ONE unpiped query. Only stdout is
-+# compared; stderr is kept apart and only logged. UNIT_CHECK_RETRIES (min 1,
-+# default 3) and UNIT_CHECK_RETRY_SLEEP (default 1s) tune the retry.
-+unit_is_loaded() {
-+    local unit="$1" out="" err="" rc=0 attempt errf
-+    local tries="${UNIT_CHECK_RETRIES:-3}"
-+    [[ "$tries" =~ ^[0-9]+$ ]] && ((tries >= 1)) || tries=1
-+    errf=$(mktemp 2>/dev/null) || errf=/dev/null
-+    UNIT_CHECK_DETAIL=""
-+    for ((attempt = 1; attempt <= tries; attempt++)); do
-+        rc=0
-+        out=$(systemctl show -p LoadState --value "$unit" 2>"$errf") || rc=$?
-+        err=$(head -c 400 "$errf" 2>/dev/null | tr '\n\r' '  ' || true)
-+        out="${out//[$'\r\n']/ }"
-+        if [[ $rc -eq 0 ]]; then
-+            case "$out" in
-+                loaded) [[ "$errf" == /dev/null ]] || rm -f "$errf"; return 0 ;;
-+                not-found)
-+                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+                    UNIT_CHECK_DETAIL="LoadState=not-found"
-+                    return 1 ;;
-+                masked | bad-setting | error | merged | stub)
-+                    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+                    UNIT_CHECK_DETAIL="LoadState=$out (the unit exists but cannot be used)"
-+                    echo "  unit_is_loaded($unit): $UNIT_CHECK_DETAIL" >&2
-+                    return 2 ;;
-+            esac
-+        fi
-+        UNIT_CHECK_DETAIL="systemctl show rc=$rc stdout='$out' stderr='$err'"
-+        echo "  unit_is_loaded($unit): attempt $attempt/$tries: $UNIT_CHECK_DETAIL" >&2
-+        if ((attempt < tries)); then sleep "${UNIT_CHECK_RETRY_SLEEP:-1}"; fi
-+    done
-+    [[ "$errf" == /dev/null ]] || rm -f "$errf"
-+    return 3
-+}
-+
- # Hosts with a companion gateway (nova: freenet-gateway-2) install
- # freenet-gateway-stagger.service. The companion is deliberately NOT tied to the
- # primary's stop/start, so after a successful primary update this queues a
-@@ -795,16 +846,24 @@ schedule_companion_restart() {
-     if [[ "$ALL_INSTANCES" != "true" && "$SERVICE_NAME" != "freenet-gateway" ]]; then
-         return 0
-     fi
--    if ! systemctl list-unit-files "$stagger_unit" 2>/dev/null | grep -q "$stagger_unit"; then
--        return 0
--    fi
-+    local unit_rc=0
-+    unit_is_loaded "$stagger_unit" || unit_rc=$?
-+    case "$unit_rc" in
-+        0) ;;
-+        1) return 0 ;;  # no stagger unit on this host
-+        *)
-+            log ERROR "Cannot queue $stagger_unit ($UNIT_CHECK_DETAIL); the companion gateway is still on the OLD binary"
-+            return 1
-+            ;;
-+    esac
-     if ! systemctl start --no-block "$stagger_unit"; then
-         log ERROR "Could not queue $stagger_unit; the companion gateway is still on the OLD binary"
-         return 1
-     fi
-     log INFO "Queued $stagger_unit: the companion gateway restarts once '$SERVICE_NAME' has been healthy for ~10 min (journalctl -u $stagger_unit)"
- }
- 
-+# Main function
- main() {
-     log INFO "Freenet Gateway Auto-Update starting..."
- 
-```
-
-**File**: `scripts/install-auto-update.sh` (modified, +4/-1)
-```diff
-@@ -40,7 +40,10 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
- fi
- # gateway-auto-update.sh verifies each release's signed SHA256SUMS.txt with
- # `openssl pkeyutl -rawin` (OpenSSL >= 3.0) and refuses every update without it.
--if ! openssl version 2>/dev/null | grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.'; then
-+# Capture first: `openssl version | grep -q` under pipefail can read a good
-+# version as bad when grep exits before openssl finishes writing (SIGPIPE).
-+openssl_version=$(openssl version 2>/dev/null || true)
-+if ! grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.' <<<"$openssl_version"; then
-     echo -e "${RED}Error: OpenSSL >= 3.0 is required (found: $(openssl version 2>/dev/null || echo none))${NC}"
-     exit 1
- fi
-```
-
-**File**: `scripts/release-agent/deploy-local-gateway_test.sh` (modified, +177/-5)
-```diff
-@@ -72,6 +72,9 @@ case "\$1" in
-     else
-         cat "$TMP/cgroup-content" 2>/dev/null || true
-     fi
-+    # Optionally die of SIGPIPE after writing, like a producer whose consumer
-+    # (grep -q) has already exited: a pipe-into-grep consumer of this read sees 141.
-+    [[ -f "$TMP/cgroup-sigpipe" ]] && { trap - PIPE; kill -PIPE \$\$; }
-     exit 0
-     ;;
-   *) exec "\$@" ;;
-@@ -101,7 +104,7 @@ export PATH="$TMP/bin:$PATH"
- # $3=mainpid.
- write_systemctl() {
-     local active_exit="$1" unit_found="$2" mainpid="$3"
--    local unit_line=""
-+    local unit_line=":"
-     [[ "$unit_found" == "true" ]] && unit_line='echo "freenet-gateway.service enabled"'
-     cat > "$TMP/bin/systemctl" <<EOF
- #!/bin/bash
-@@ -110,10 +113,26 @@ case "\$1" in
-     [[ "\$*" == *"--quiet"* ]] || echo "active"
-     exit $active_exit
-     ;;
--  list-unit-files) $unit_line ; exit 0 ;;
--  is-enabled) exit 1 ;;
--  show) echo "$mainpid" ;;
--  start|stop|restart|disable|enable|daemon-reload) exit 0 ;;
-+  # Legacy query (the old list-unit-files|grep -q form): emit the line, then die
-+  # of SIGPIPE like systemctl does when grep -q closes the pipe early. Any code
-+  # still using that form sees status 141 under pipefail => false negative.
-+  list-unit-files) $unit_line ; trap - PIPE; kill -PIPE \$\$ ;;
-+  is-enabled) [[ -f "$TMP/is-enabled-yes" ]] && exit 0; exit 1 ;;
-+  show)
-+    if [[ "\$*" == *LoadState* ]]; then
-+      n=\$(cat "$TMP/loadstate-calls" 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > "$TMP/loadstate-calls"
-+      if [[ -f "$TMP/loadstate-fail-first" && \$n -le \$(cat "$TMP/loadstate-fail-first") ]]; then
-+        echo "Failed to connect to bus: transient" >&2 ; exit 1
-+      fi
-+      [[ -f "$TMP/loadstate-stderr" ]] && cat "$TMP/loadstate-stderr" >&2
-+      u="\${@: -1}"
-+      if [[ -f "$TMP/loadstate-value-\$u" ]]; then cat "$TMP/loadstate-value-\$u"
-+      elif [[ -f "$TMP/loadstate-value" ]]; then cat "$TMP/loadstate-value"
-+      elif [[ "$unit_found" == "true" ]]; then echo loaded; else echo not-found; fi
-+      exit 0
-+    fi
-+    echo "$mainpid" ;;
-+  start|stop|restart|disable|enable|daemon-reload) echo "\$*" >> "$TMP/systemctl-calls"; exit 0 ;;
-   *) exit 0 ;;
- esac
- EOF
-@@ -194,6 +213,159 @@ else
-     fail "verify_service: missing unit must NOT exit 0 (got $rc)"
- fi
- 
-+# ── unit check survives SIGPIPE-style systemctl and one transient failure ──
-+# v0.2.172 rollout: `systemctl list-unit-files | grep -q` under pipefail reported a
-+# present unit as missing. The stub's list-unit-files dies of SIGPIPE; a
-+# single-query LoadState check is unaffected.
-+export UNIT_CHECK_RETRY_SLEEP=0
-+rm -f "$TMP/loadstate-calls" "$TMP/loadstate-fail-first"
-+write_systemctl 0 true 4242
-+write_pgrep found
-+rc=$(run_deploy)
-+if [[ "$rc" == "0" ]]; then
-+    pass "unit check: systemctl list-unit-files dying of SIGPIPE does not hide a present unit"
-+else
-+    fail "unit check: SIGPIPE-prone list-unit-files must not cause a false 'unit not found' (got $rc)"
-+fi
-+
-+rm -f "$TMP/loadstate-calls"; echo 1 > "$TMP/loadstate-fail-first"
-+write_systemctl 0 true 4242
-+rc=$(run_deploy)
-+if [[ "$rc" == "0" ]]; then
-+    pass "unit check: one transient systemctl failure is retried, deploy exits 0"
-+else
-+    fail "unit check: a single transient systemctl failure must be retried (got $rc)"
-+fi
-+
-+# Persistent failure = UNKNOWN: bounded retries (3 calls from start_service, 3
-+# more from verify_service, which the deploy now reaches because start_service no
-+# longer aborts), logs systemctl's stderr, and must NOT claim the unit file is
-+# missing. verify_service's own "cannot determine" branch must be what fails it.
-+rm -f "$TMP/loadstate-calls"; echo 99 > "$TMP/loadstate-fail-first"
-+write_systemctl 0 true 4242
-+rc=$(run_deploy)
-+if [[ "$rc" != "0" ]] && grep -q "Failed to connect to bus: transient" "$TMP/last-output" \
-+    && [[ "$(cat "$TMP/loadstate-calls")" == "6" ]] && ! grep -q "unit file not found" "$TMP/last-output" \
-+    && grep -q "State of freenet-gateway unknown" "$TMP/last-output" \
-+    && grep -q "Cannot determine the state of freenet-gateway.service" "$TMP/last-output"; then
-+    pass "unit check: persistent failure = unknown: bounded tries, start_service and verify_service both fail it, never 'not found'"
-+else
-+    fail "unit check: persistent failure must be bounded (3+3 calls), reach verify_service, logged, non-zero and not 'not found' (rc=$rc calls=$(cat "$TMP/loadstate-calls" 2>/dev/null))"
-+fi
-+rm -f "$TMP/loadstate-fail-first"
-+
-+# UNIT_CHECK_RETRIES=0 still makes one attempt.
-+rm -f "$TMP/loadstate-calls"; echo 99 > "$TMP/loadstate-fail-first"
-+rc=$(UNIT_CHECK_RETRIES=0 run_deploy)
-+if [[ "$rc" != "0" && "$(cat "$TMP/loadstate-calls")" == "2" ]]; then
-+    pass "unit check: UNIT_CHECK_RETRIES=0 makes exactly one attempt per check"
-+else
-+    fail "unit check: UNIT_CHECK_RETRIES=0 should make one attempt (rc=$rc calls=$(cat "$TMP/loadstate-calls" 2>/dev/null))"
-+fi
-+rm -f "$TMP/loadstate-fail-first"
-+
-+# stderr noise nex
-```
-
-**File**: `scripts/release-agent/gateway-auto-update_test.sh` (modified, +76/-3)
-```diff
-@@ -67,6 +67,14 @@ case "\$1" in
-     echo "\$state"
-     [[ "\$state" == "active" ]] && exit 0 || exit 3
-     ;;
-+  show)
-+    # LoadState: not-found unless a test marks a unit loaded.
-+    if [[ "\$*" == *LoadState* ]]; then
-+      unit="\${@: -1}"
-+      if [[ -f "$TMP/loaded-\$unit" ]]; then echo loaded; else echo not-found; fi
-+    fi
-+    exit 0 ;;
-+  start) echo "\$*" >> "$TMP/started"; exit 0 ;;
-   *) exit 0 ;;
- esac
- EOF
-@@ -237,15 +245,24 @@ mkdir -p "$SC"
- cat > "$SC/systemctl" <<EOF
- #!/bin/bash
- case "\$1" in
--  list-unit-files) [[ -f "$SC/has-unit" ]] && echo "\$2 static"; exit 0 ;;
-+  # Legacy form: emit the line, then die of SIGPIPE like systemctl under grep -q.
-+  list-unit-files) [[ -f "$SC/has-unit" ]] && echo "\$2 static"; trap - PIPE; kill -PIPE \$\$ ;;
-+  show)
-+    n=\$(cat "$SC/calls" 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > "$SC/calls"
-+    if [[ -f "$SC/fail-first" && \$n -le \$(cat "$SC/fail-first") ]]; then echo "transient bus error" >&2; exit 1; fi
-+    [[ -f "$SC/stderr-noise" ]] && cat "$SC/stderr-noise" >&2
-+    if [[ -f "$SC/loadstate" ]]; then cat "$SC/loadstate"
-+    elif [[ -f "$SC/has-unit" ]]; then echo loaded; else echo not-found; fi
-+    exit 0 ;;
-   start) echo "\$*" >> "$SC/started"; [[ -f "$SC/start-fails" ]] && exit 1; exit 0 ;;
- esac
- exit 0
- EOF
- chmod +x "$SC/systemctl"
--sc_reset() { rm -f "$SC/has-unit" "$SC/started" "$SC/start-fails"; }
-+sc_reset() { rm -f "$SC/has-unit" "$SC/started" "$SC/start-fails" "$SC/calls" "$SC/fail-first" "$SC/loadstate" "$SC/stderr-noise" "$SC/out"; }
-+export UNIT_CHECK_RETRY_SLEEP=0
- # shellcheck disable=SC2030  # subshell-local on purpose
--sc_run() { ( PATH="$SC:$PATH"; SERVICE_NAME="${1:-freenet-gateway}"; ALL_INSTANCES="${2:-false}"; schedule_companion_restart >/dev/null 2>&1 ); }
-+sc_run() { ( PATH="$SC:$PATH"; SERVICE_NAME="${1:-freenet-gateway}"; ALL_INSTANCES="${2:-false}"; schedule_companion_restart >"$SC/out" 2>&1 ); }
- 
- sc_reset; touch "$SC/has-unit"
- if sc_run && grep -q 'start --no-block freenet-gateway-stagger.service' "$SC/started" 2>/dev/null; then
-@@ -275,6 +292,62 @@ else
-     fail "schedule_companion_restart: --all-instances deploys the primary too, so it must queue the stagger"
- fi
- 
-+sc_reset; touch "$SC/has-unit"; echo 1 > "$SC/fail-first"
-+if sc_run && grep -q 'start --no-block freenet-gateway-stagger.service' "$SC/started" 2>/dev/null; then
-+    pass "schedule_companion_restart: a transient systemctl failure is retried, unit still found"
-+else
-+    fail "schedule_companion_restart: one transient systemctl failure must not hide the stagger unit"
-+fi
-+
-+sc_reset; touch "$SC/has-unit"
-+if sc_run && grep -q 'start --no-block' "$SC/started" 2>/dev/null; then
-+    pass "schedule_companion_restart: survives a systemctl whose list-unit-files dies of SIGPIPE"
-+else
-+    fail "schedule_companion_restart: SIGPIPE-prone list-unit-files must not hide the stagger unit"
-+fi
-+
-+# UNKNOWN (systemctl keeps failing) must be loud: ERROR + return 1, bounded tries.
-+sc_reset; touch "$SC/has-unit"; echo 99 > "$SC/fail-first"
-+if ! sc_run && grep -q 'ERROR' "$SC/out" && grep -q 'OLD binary' "$SC/out" && [[ ! -e "$SC/started" ]] \
-+    && [[ "$(cat "$SC/calls")" == "3" ]]; then
-+    pass "schedule_companion_restart: unknown unit state -> ERROR + return 1 after 3 bounded tries"
-+else
-+    fail "schedule_companion_restart: an unknown unit state must log ERROR and return 1, not skip silently"
-+fi
-+sc_reset; echo 99 > "$SC/fail-first"
-+if ! UNIT_CHECK_RETRIES=0 sc_run && [[ "$(cat "$SC/calls")" == "1" ]]; then
-+    pass "unit check: UNIT_CHECK_RETRIES=0 makes one attempt"
-+else
-+    fail "unit check: UNIT_CHECK_RETRIES=0 should make exactly one attempt"
-+fi
-+
-+# not-found: definitive, no retry, quiet skip.
-+sc_reset
-+if sc_run && [[ "$(cat "$SC/calls")" == "1" && ! -e "$SC/started" ]]; then
-+    pass "unit check: not-found is not retried (1 call) and skips quietly"
-+else
-+    fail "unit check: not-found must return at once"
-+fi
-+
-+# masked / bad-setting / error: exists but unusable -> loud failure, no retry.
-+for st in masked bad-setting error; do
-+    sc_reset; echo "$st" > "$SC/loadstate"
-+    if ! sc_run && [[ "$(cat "$SC/calls")" == "1" ]] && grep -q "ERROR" "$SC/out" \
-+        && grep -q "LoadState=$st" "$SC/out" && [[ ! -e "$SC/started" ]]; then
-+        pass "unit check: LoadState=$st returns at once and fails loudly with an accurate message"
-+    else
-+        fail "unit check: LoadState=$st must fail at once with ERROR and its own name"
-+    fi
-+done
-+
-+# stderr noise beside a successful exit is not a bad state.
-+sc_reset; touch "$SC/has-unit"; echo "Warning: unit changed on disk" > "$SC/stderr-noise"
-+if sc_run && [[ "$(cat "$SC/calls")" == "1" ]] && grep -q 'start --no-block' "$SC/started" 2>/dev/null; then
-+    pass "unit check: stderr noise with exit 0 still reads as loaded"
-+else
-+    fail "unit check: stderr noise must not hide a loaded unit"
-+fi
-+
- sc_reset; touch "$SC/has-unit" "$SC/start-fails"
- if ! sc_run; th
-```
-
-**File**: `scripts/release-agent/install.sh` (modified, +2/-1)
-```diff
-@@ -84,7 +84,8 @@ fi
- install -m 0755 -o root -g root \
-     "$SCRIPT_DIR/../deploy-local-gateway.sh" \
-     "$DEPLOY_SCRIPT"
--if ! openssl version 2>/dev/null | grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.'; then
-+openssl_version=$(openssl version 2>/dev/null || true)  # not piped: SIGPIPE under pipefail
-+if ! grep -qE '^OpenSSL ([3-9]|[1-9][0-9])\.' <<<"$openssl_version"; then
-     echo "WARNING: OpenSSL >= 3.0 not found; gateway-auto-update.sh will refuse every update until it is installed." >&2
- fi
- 
-```
-
----
-
-### Incident Patch 2: `0ce9b8a8` (2026-12-05)
-**Commit Message**: fix(release-agent): build riverctl for announcements from a refreshed detached worktree (#6621)
-
-**File**: `docs/release-agent-deployment.md` (modified, +25/-0)
-```diff
-@@ -74,9 +74,34 @@ sudo -n -u ian /usr/local/bin/announce-to-river.sh "<message>"
-         │  (sudoers: `freenet-update ALL=(ian) NOPASSWD: ...`)
-         ▼
- cargo run -p riverctl message send <ROOM_VK> "<message>"
-+   (built from the dedicated worktree RIVER_SRC_DIR, refreshed to origin/main)
-    via local Freenet node at http://127.0.0.1:7509/
- ```
- 
-+`announce-to-river.sh` never builds riverctl from a human's River checkout. On
-+each run it takes a lock (`$RIVER_SRC_DIR.lock`, via `flock`; a missing
-+`flock` binary is reported as such), fetches, and checks out RIVER_REF in a
-+detached worktree it owns. The worktree is created at a unique `$RIVER_SRC_DIR.new.XXXXXX` and
-+moved into place after a marker file (`.river-announce-worktree`) is written,
-+so ownership is always recorded. It refuses any non-empty directory, or any
-+checkout, that lacks the marker; an existing EMPTY directory is accepted and
-+filled. Leftover `.new.*` directories are removed only if they carry the marker. It never prunes other worktree registrations of `RIVER_REPO`. Settings, via the unit's `Environment=` or
-+`/etc/freenet-release-agent/announce.env`:
-+
-+| Variable | Default | Meaning |
-+|---|---|---|
-+| `RIVER_REPO` | `$HOME/code/freenet/river/main` | River git repo to fetch through and add the worktree to. Its checkout and branch are never touched. A legacy `RIVER_DIR` is read as this when `RIVER_REPO` is unset. |
-+| `RIVER_SRC_DIR` | `$HOME/.cache/river-announce-src` | The build worktree. Created and owned by the script; the first run does a cold riverctl build (about 3 minutes, `RIVER_BUILD_TIMEOUT` 1800s) and keeps a cargo `target/` here. |
-+| `RIVER_REF` | `origin/main` | What to build. A failed fetch is logged at ERROR and the last fetched ref is used. |
-+
-+The release agent does not time the announce script out after its first second
-+(it only checks for an early failed exit), so the cold build does not hit an
-+agent-side limit. The flip side: a failure after that first second (a refused
-+directory, an unresolvable ref, a lock timeout, a build failure) is logged by the
-+script (journal) but is not reported back to the agent, so read the announce log
-+if an announcement does not appear. A failed fetch is not fatal: it is logged as
-+`ERROR: git fetch ... failed` and the last fetched ref is built.
-+
- This endpoint is **opt-in via config** (`river_announce_command` and
- `river_announce_user` in `config.toml`). Gateways without a local
- Freenet node + room signing key leave both fields blank;
-```
-
-**File**: `scripts/release-agent/announce-to-river.sh` (modified, +164/-14)
-```diff
-@@ -21,7 +21,27 @@ if [[ -f /etc/freenet-release-agent/announce.env ]]; then
-     source /etc/freenet-release-agent/announce.env
- fi
- 
--RIVER_DIR="${RIVER_DIR:-$HOME/code/freenet/river/main}"
-+# riverctl is built from a DEDICATED detached worktree (RIVER_SRC_DIR) of the
-+# River repo, refreshed to RIVER_REF on every run (see prepare_river_src). It
-+# must not build from the repo's own checkout: that is a working copy humans and
-+# agents leave on arbitrary branches. At the v0.2.172 rollout it sat on a Nov 20
-+# publish branch, 415 commits behind, and its riverctl refused to write
-+# ("River's room contract is NEWER than this riverctl"), so the announcement
-+# failed. The source build (not the installed binary) is deliberate: see
-+# post_message.
-+#
-+#   RIVER_REPO     the git repo to fetch through and add the worktree to. Legacy
-+#                  RIVER_DIR (nova's announce.env sets it to the river checkout)
-+#                  is read as this; RIVER_REPO wins if both are set.
-+#   RIVER_SRC_DIR  the build worktree. Created and owned by this script.
-+#   RIVER_REF      what to build (default origin/main).
-+RIVER_REPO="${RIVER_REPO:-${RIVER_DIR:-$HOME/code/freenet/river/main}}"
-+RIVER_SRC_DIR="${RIVER_SRC_DIR:-$HOME/.cache/river-announce-src}"
-+RIVER_SRC_DIR="${RIVER_SRC_DIR%/}"
-+RIVER_REF="${RIVER_REF:-origin/main}"
-+RIVER_LOCK_WAIT="${RIVER_LOCK_WAIT:-1800}"
-+RIVER_BUILD_TIMEOUT="${RIVER_BUILD_TIMEOUT:-1800}"
-+RIVER_FETCH_TIMEOUT="${RIVER_FETCH_TIMEOUT:-120}"
- ROOM_OWNER_VK="${ROOM_OWNER_VK:-4uNUKFzZQCnzo4K2ecZ16cMsYEEfoaRS35z6exEsbvm4}"
- SIGNING_KEY_FILE="${SIGNING_KEY_FILE:-$HOME/.config/freenet-river-official/room_owner_signing_key.bin}"
- ROOMS_JSON="${ROOMS_JSON:-$HOME/.local/share/river/rooms.json}"
-@@ -148,6 +168,136 @@ EOF
-     exit 1
- }
- 
-+# Serialise whole announce runs on RIVER_SRC_DIR: two concurrent runs would
-+# fight over the same worktree and cargo target dir (one rewriting sources under
-+# the other's running cargo). The lock fd stays open for the life of the script.
-+#
-+# fd 9 is the lock. Every child command below is started with `9>&-` so that no
-+# straggler (a detached git gc, a cargo/rustc process that outlives `timeout`)
-+# inherits it and keeps the lock after this script exits; git is also told not
-+# to auto-gc or run background maintenance.
-+acquire_announce_lock() {
-+    if ! command -v flock >/dev/null 2>&1; then
-+        log "ERROR: flock is not installed (util-linux); cannot serialise announces"
-+        return 1
-+    fi
-+    mkdir -p "$(dirname "$RIVER_SRC_DIR")" || return 1
-+    exec 9>"$RIVER_SRC_DIR.lock" || return 1
-+    local rc=0
-+    flock -w "$RIVER_LOCK_WAIT" 9 || rc=$?
-+    if [[ $rc -ne 0 ]]; then
-+        log "ERROR: could not take $RIVER_SRC_DIR.lock (flock rc=$rc; rc 1 means another announce held it for ${RIVER_LOCK_WAIT}s)"
-+        return 1
-+    fi
-+}
-+
-+# git for RIVER_REPO/RIVER_SRC_DIR: no auto-gc/maintenance, lock fd closed.
-+rgit() { git -c gc.auto=0 -c maintenance.auto=false "$@" 9>&-; }
-+
-+# Remove git's registration of the worktree at $1 from RIVER_REPO, and nothing
-+# else: other agents' registrations (river has ~90) are never pruned.
-+drop_worktree_registration() {
-+    local common d want
-+    common=$(git -C "$RIVER_REPO" rev-parse --git-common-dir 2>/dev/null) || return 0
-+    [[ "$common" == /* ]] || common="$RIVER_REPO/$common"
-+    # git records the real path, so compare canonical paths on both sides (a
-+    # symlinked parent or trailing slash would otherwise never match).
-+    want=$(realpath -m "${1%/}/.git")
-+    for d in "$common"/worktrees/*/; do
-+        [[ -f "${d}gitdir" ]] || continue
-+        if [[ "$(realpath -m "$(cat "${d}gitdir")")" == "$want" ]]; then
-+            rm -rf "$d"
-+        fi
-+    done
-+}
-+
-+# Make RIVER_SRC_DIR a detached worktree of RIVER_REPO at the latest RIVER_REF.
-+# RIVER_REPO's own checkout and branch are never touched. This function only
-+# ever force-checks-out a directory it created: creation writes a marker file,
-+# and any existing RIVER_SRC_DIR without the marker (a human's checkout, a
-+# detached one included) is refused rather than clobbered.
-+#
-+# A fetch failure is NOT fatal: it is logged as "ERROR: git fetch ... failed" and
-+# the last fetched ref is used (an old riverctl fails safe by refusing to write;
-+# a missing announcement is worse than a slightly old tree). The fetch is
-+# non-interactive and time-bounded. The worktree is created at a unique
-+# "$RIVER_SRC_DIR.new.XXXXXX", gets its marker, and is then moved into place, so
-+# a crash never leaves a registered RIVER_SRC_DIR without the marker. Only
-+# marker-carrying leftovers of ours are ever cleaned.
-+RIVER_SRC_MARKER=".river-announce-worktree"
-+prepare_river_src() {
-+    if [[ -z "$RIVER_REPO" || ! -d "$RIVER_REPO" ]]; then
-+        log "ERROR: river repo not found at $RIVER_REPO (set RIVER_REPO)"
-+        return 1
-+    fi
-+    # Fetch through the remote named by RIVER_REF (origin/main -> remote origin).
-+    # A ref that does not start w
-```
-
-**File**: `scripts/release-agent/announce-to-river_test.sh` (modified, +280/-1)
-```diff
-@@ -354,7 +354,7 @@ read_room_state() {
- # after the subcommand) fails these assertions.
- eval "$(awk '/^post_message\(\) \{/,/^}/' "$ANNOUNCE_SH")"
- 
--RIVER_DIR="$TMP"
-+RIVER_SRC_DIR="$TMP"
- SIGNING_KEY_FILE="$TMP/owner_key.bin"
- ROOM_OWNER_VK="OWNERVK111"
- MESSAGE="Freenet vX.Y.Z released"
-@@ -583,6 +583,285 @@ rc=0
- ( usage() { exit 42; }; parse_args "first" "second" ) >/dev/null 2>&1 || rc=$?
- check "parse_args: unexpected extra positional exits via usage" "$rc" "42"
- 
-+# ── prepare_river_src() ──────────────────────────────────────────────
-+#
-+# At the v0.2.172 rollout the announcer built riverctl from river/main, which a
-+# human had left on a stale branch 415 commits behind, so riverctl refused to
-+# write. prepare_river_src must build from a detached worktree at origin/main
-+# that THIS SCRIPT created, and never touch anyone else's checkout.
-+eval "$(awk '/^prepare_river_src\(\) \{/,/^}/' "$ANNOUNCE_SH")"
-+eval "$(awk '/^acquire_announce_lock\(\) \{/,/^}/' "$ANNOUNCE_SH")"
-+eval "$(grep -E '^RIVER_SRC_MARKER=' "$ANNOUNCE_SH")"
-+eval "$(grep -E '^rgit\(\)' "$ANNOUNCE_SH")"
-+eval "$(awk '/^drop_worktree_registration\(\) \{/,/^}/' "$ANNOUNCE_SH")"
-+LOGF="$TMP/log"; : > "$LOGF"
-+log() { echo "$*" >> "$LOGF"; }
-+PR="$TMP/prep"; mkdir -p "$PR"
-+git init -q -b main "$PR/origin" && git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m one
-+git clone -q "$PR/origin" "$PR/repo"
-+git -C "$PR/repo" checkout -q -b stale-human-branch
-+git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m two
-+new_head="$(git -C "$PR/origin" rev-parse HEAD)"
-+human_head="$(git -C "$PR/repo" rev-parse HEAD)"
-+RIVER_REPO="$PR/repo"; RIVER_SRC_DIR="$PR/src"; RIVER_REF="origin/main"
-+RIVER_FETCH_TIMEOUT=30
-+GIT_TERMINAL_PROMPT=1   # the function must override this for its own fetch
-+
-+prepare_river_src
-+check "prepare_river_src: creates a worktree at the latest origin/main" \
-+    "$(git -C "$RIVER_SRC_DIR" rev-parse HEAD)" "$new_head"
-+check "prepare_river_src: writes the ownership marker" "$([[ -f "$RIVER_SRC_DIR/$RIVER_SRC_MARKER" ]] && echo yes)" "yes"
-+check "prepare_river_src: leaves the human's checkout on its branch and commit" \
-+    "$(git -C "$RIVER_REPO" rev-parse --abbrev-ref HEAD) $(git -C "$RIVER_REPO" rev-parse HEAD)" "stale-human-branch $human_head"
-+
-+git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q --allow-empty -m three
-+new_head="$(git -C "$PR/origin" rev-parse HEAD)"
-+prepare_river_src
-+check "prepare_river_src: second run refreshes the existing worktree" \
-+    "$(git -C "$RIVER_SRC_DIR" rev-parse HEAD)" "$new_head"
-+
-+# Never clobber a directory this script did not create: a human's checkout on a
-+# branch, a human's DETACHED checkout, and a non-empty plain directory.
-+rc=0; ( RIVER_SRC_DIR="$RIVER_REPO"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
-+check "prepare_river_src: refuses a branch checkout it did not create" "$rc" "1"
-+check "prepare_river_src: refusal leaves the branch commit untouched" \
-+    "$(git -C "$RIVER_REPO" rev-parse HEAD)" "$human_head"
-+git -C "$PR/repo" worktree add -q --detach "$PR/human-detached" "$human_head"
-+echo "uncommitted human work" > "$PR/human-detached/notes.txt"
-+git -C "$PR/human-detached" add notes.txt
-+rc=0; ( RIVER_SRC_DIR="$PR/human-detached"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
-+check "prepare_river_src: refuses a human's DETACHED checkout (no marker)" "$rc" "1"
-+check "prepare_river_src: the detached checkout's staged work survives" \
-+    "$(git -C "$PR/human-detached" status --short)" "A  notes.txt"
-+mkdir -p "$PR/plain"; echo x > "$PR/plain/file"
-+rc=0; ( RIVER_SRC_DIR="$PR/plain"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
-+check "prepare_river_src: refuses a non-empty directory it did not create" "$rc" "1"
-+
-+rc=0; ( RIVER_REF="origin/no-such-branch"; prepare_river_src ) >/dev/null 2>&1 || rc=$?
-+check "prepare_river_src: unresolvable ref fails" "$rc" "1"
-+
-+# --force: cargo can rewrite a tracked file (Cargo.lock) in the worktree; a
-+# refresh must still succeed, or the announcer wedges on its own build output.
-+echo base > "$PR/origin/tracked.txt"; git -C "$PR/origin" add tracked.txt
-+git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q -m tracked
-+prepare_river_src >/dev/null 2>&1
-+echo "build output" >> "$RIVER_SRC_DIR/tracked.txt"
-+echo changed > "$PR/origin/tracked.txt"
-+git -C "$PR/origin" -c user.email=t@t -c user.name=t commit -q -am tracked2
-+rc=0; prepare_river_src >/dev/null 2>&1 || rc=$?
-+check "prepare_river_src: refresh succeeds over a dirty tracked file (checkout --force)" "$rc" "0"
-+check "prepare_river_src: the dirty file is reset to the new commit" "$(cat "$RIVER_SRC_DIR/tracked.txt")" "changed"
-+
-+# Never prune other people's registrations: a stale worktree entry of someone
-+# else must survive our run.
-+git -C "$PR/repo" worktree add -q --detach "$PR/other-agent" "$human_head"
-+rm -rf "$PR/other-agent"
-+git -C "$PR/repo" worktree list --porcelain | grep -q
-```
-
----
-
-### Incident Patch 3: `f26e335a` (2026-12-05)
-**Commit Message**: fix: bypass bridge self-loop, guard P5/null-tx, scale gateway queues (#6618)
-
-**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +103/-5)
-```diff
-@@ -928,9 +928,29 @@ mod queue {
-     /// Large payloads (full state) are rate-limited to avoid uplink saturation.
-     pub(super) const DEFAULT_LARGE_PAYLOAD_CONCURRENCY: usize = 2;
- 
--    /// Maximum entries in the queue before oldest are dropped.
-+    /// Minimum (and regular-node default) queue depth before oldest entries are dropped.
-     const DEFAULT_MAX_QUEUE_DEPTH: usize = 256;
- 
-+    /// Upper bound on connection-scaled queue depth so an unusually large
-+    /// `max_connections` configuration cannot grow the queue unboundedly.
-+    const MAX_SCALED_QUEUE_DEPTH: usize = 2048;
-+
-+    /// Derive queue depth from `max_connections`: four full-neighborhood
-+    /// fan-outs fit without capacity eviction (`64 * 4 = 256` for regular
-+    /// peers, `200 * 4 = 800` for default gateways), floored at
-+    /// [`DEFAULT_MAX_QUEUE_DEPTH`] (256) and capped at
-+    /// [`MAX_SCALED_QUEUE_DEPTH`] (2048).
-+    pub(crate) const fn max_queue_depth_for_connections(max_connections: usize) -> usize {
-+        let scaled = max_connections.saturating_mul(4);
-+        if scaled < DEFAULT_MAX_QUEUE_DEPTH {
-+            DEFAULT_MAX_QUEUE_DEPTH
-+        } else if scaled > MAX_SCALED_QUEUE_DEPTH {
-+            MAX_SCALED_QUEUE_DEPTH
-+        } else {
-+            scaled
-+        }
-+    }
-+
-     /// Key for deduplicating broadcast entries: (contract, peer identity).
-     type DedupeKey = (ContractKey, PeerKeyLocation);
- 
-@@ -1724,16 +1744,21 @@ mod queue {
-             )
-         }
- 
--        /// The same queue holding at most `depth` entries, for tests that
--        /// need capacity eviction without filling the default depth.
--        #[cfg(test)]
-+        /// Configure the maximum number of entries held in the queue before
-+        /// oldest entries are evicted. Production nodes derive this from
-+        /// `max_connections` via [`max_queue_depth_for_connections`].
-         pub(crate) fn with_max_queue_depth(self, depth: usize) -> Self {
-             Self {
-                 max_queue_depth: depth,
-                 ..self
-             }
-         }
- 
-+        #[cfg(test)]
-+        pub(crate) fn max_queue_depth(&self) -> usize {
-+            self.max_queue_depth
-+        }
-+
-         /// Whether a leg for (`key`, `peer`) is queued, waiting for a permit or
-         /// sending (#6143 verify-soon: such a pair is not lost, its leg is
-         /// waiting). A contended queue lock answers `true`, the conservative
-@@ -4962,6 +4987,79 @@ mod queue {
-             assert_eq!(q.small_queued, 0, "and the small-lane count follows it");
-         }
- 
-+        #[test]
-+        fn max_queue_depth_scales_proportionally_and_clamps() {
-+            assert_eq!(max_queue_depth_for_connections(0), DEFAULT_MAX_QUEUE_DEPTH);
-+            assert_eq!(max_queue_depth_for_connections(16), DEFAULT_MAX_QUEUE_DEPTH);
-+            assert_eq!(max_queue_depth_for_connections(64), DEFAULT_MAX_QUEUE_DEPTH);
-+            assert_eq!(max_queue_depth_for_connections(200), 800);
-+            assert_eq!(max_queue_depth_for_connections(512), MAX_SCALED_QUEUE_DEPTH);
-+            assert_eq!(
-+                max_queue_depth_for_connections(10_000),
-+                MAX_SCALED_QUEUE_DEPTH
-+            );
-+            assert_eq!(
-+                max_queue_depth_for_connections(usize::MAX),
-+                MAX_SCALED_QUEUE_DEPTH
-+            );
-+        }
-+
-+        #[tokio::test]
-+        #[serial_test::serial(broadcast_queue_depth_gauge)]
-+        async fn gateway_scaled_queue_holds_multi_contract_fanout_without_eviction() {
-+            let queue =
-+                BroadcastQueue::new().with_max_queue_depth(max_queue_depth_for_connections(200));
-+            let mut total_evicted = 0usize;
-+            for i in 0..300u16 {
-+                let mut id = [0u8; 32];
-+                id[..2].copy_from_slice(&i.to_le_bytes());
-+                let key = ContractKey::from_id_and_code(
-+                    ContractInstanceId::new(id),
-+                    freenet_stdlib::prelude::CodeHash::new([1u8; 32]),
-+                );
-+                let outcome = queue
-+                    .enqueue_in_lane(
-+                        QueuedPayloadClass::Small,
-+                        key,
-+                        PeerKeyLocation::random(),
-+                        state(16),
-+                        crate::node::network_bridge::broadcast_queue::no_fanout(),
-+                    )
-+                    .await;
-+                total_evicted += outcome.evicted.len();
-+            }
-+            assert_eq!(
-+                total_evicted, 0,
-+                "gateway-scaled queue (depth 800) must hold 300 entries with zero evictions"
-+            );
-+            assert_eq!(queue.queue.lock().await.entries.len(), 300);
-+
-+            // Enqueue past the 800 cap and confirm capacity eviction enforces 800.
-+            for i in 300..805u16 {
-+                let mut id = [0u8; 32];
-+                id[..2].copy_from_slice(&i.to_le_bytes());
-+                let key = ContractKey::from_id
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +309/-94)
-```diff
-@@ -370,36 +370,35 @@ impl P2pBridge {
-         )
+@@ -6953,6 +6953,7 @@ std::thread_local! {
+     static GLOBAL_CLIENT_PUT_FAILURES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+     static GLOBAL_PUT_UNDELIVERED_ATTEMPTS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+     static GLOBAL_PUT_RETRY_ADVANCES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
++    static GLOBAL_PUT_LIVE_HOP_REASKS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+     static GLOBAL_PUT_PROBE_NEW_CONTRACT_BYTES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+     // Count + bytes for the existing-mesh case (holder found; only a
+     // `StateDelta` ships via `ProbeReconcile`).
+@@ -7064,6 +7065,7 @@ impl GlobalTestMetrics {
+         GLOBAL_CLIENT_PUT_FAILURES.with(|c| c.set(0));
+         GLOBAL_PUT_UNDELIVERED_ATTEMPTS.with(|c| c.set(0));
+         GLOBAL_PUT_RETRY_ADVANCES.with(|c| c.set(0));
++        GLOBAL_PUT_LIVE_HOP_REASKS.with(|c| c.set(0));
+         GLOBAL_PUT_PROBE_NEW_CONTRACT_BYTES.with(|c| c.set(0));
+         GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_COUNT.with(|c| c.set(0));
+         GLOBAL_PUT_PROBE_EXISTING_MESH_DELTA_BYTES.with(|c| c.set(0));
+@@ -7535,6 +7537,17 @@ impl GlobalTestMetrics {
+         GLOBAL_PUT_RETRY_ADVANCES.with(|c| c.set(c.get() + 1));
      }
  
--    /// Non-blocking variant of [`NetworkBridge::send`] for callers that run
--    /// INLINE on the network event-loop task.
-+    /// Non-blocking variant of [`NetworkBridge::send`] for callers that cannot
-+    /// block on `ev_listener_tx`.
-     ///
--    /// `send` does `ev_listener_tx.send(..).await` on the cap-512 bridge channel
--    /// that the event loop itself drains; awaiting it from an on-loop caller is a
--    /// self-deadlock cycle under fan-out back-pressure (#4145). This variant uses
--    /// `try_send`: on a full or closed channel it drops the message and returns
--    /// `SendNotCompleted` so the caller can log it. The dropped message is
--    /// recovered by the caller's own path (op retry, or the periodic
--    /// InterestSync / subscription-renewal re-sync for interest/cache fan-out) —
--    /// see each call site's rationale. Returns `Ok(())` on a successful enqueue.
-+    /// On-loop callers on `P2pConnManager` should prefer
-+    /// `P2pConnManager::try_send_to_connected_peer` to dispatch directly to
-+    /// `self.connections` without looping through `ev_listener_tx`.
-+    /// Reserves a channel slot first so `sending_transaction` runs before the
-+    /// message is visible to the receiver (Initialize-Before-Send) and never
-+    /// runs on a dropped send.
-+    #[cfg_attr(not(test), allow(dead_code))]
-     fn try_send(&self, target_addr: SocketAddr, msg: NetMessage) -> super::ConnResult<()> {
--        let target = self.resolve_target(target_addr);
--        self.op_manager.sending_transaction(&target, &msg);
--        match self
--            .ev_listener_tx
--            .try_send(P2pBridgeEvent::Message(target, Box::new(msg)))
--        {
--            Ok(()) => Ok(()),
--            Err(mpsc::error::TrySendError::Full(_)) => {
-+        match self.ev_listener_tx.try_reserve() {
-+            Ok(permit) => {
-+                let target = self.resolve_target(target_addr);
-+                self.op_manager.sending_transaction(&target, &msg);
-+                permit.send(P2pBridgeEvent::Message(target, Box::new(msg)));
-+                Ok(())
-+            }
-+            Err(mpsc::error::TrySendError::Full(())) => {
-                 tracing::warn!(
-                     peer_addr = %target_addr,
-                     phase = "backpressure",
--                    "Event-loop bridge channel full; dropped outbound message from an \
--                     on-loop caller (will be recovered by op retry / periodic re-sync). \
-+                    "Event-loop bridge channel full; dropped outbound message \
-+                     (will be recovered by op retry / periodic re-sync). \
-                      Sustained occurrences indicate fan-out / migration load."
-                 );
-                 Err(ConnectionError::SendNotCompleted(target_addr))
-             }
--            Err(mpsc::error::TrySendError::Closed(_)) => {
-+            Err(mpsc::error::TrySendError::Closed(())) => {
-                 tracing::debug!(
-                     peer_addr = %target_addr,
-                     phase = "send",
-@@ -562,6 +561,54 @@ impl NetworkBridge for P2pBridge {
- type PeerConnChannelSender = Sender<Either<NetMessage, ConnEvent>>;
- type PeerConnChannelRecv = Receiver<Either<NetMessage, ConnEvent>>;
- 
-+/// Default (and floor) capacity of the `ev_listener_tx` bridge command channel.
-+const DEFAULT_BRIDGE_CHANNEL_CAPACITY: usize = 512;
-+
-+/// Upper bound on connection-scaled `ev_listener_tx` bridge channel capacity.
-+const MAX_BRIDGE_CHANNEL_CAPACITY: usize = 2048;
-+
-+/// Derive the `ev_listener_tx` bridge channel capacity from `max_connections`:
-+/// `64 * 8 = 512` for regular peers, `200 * 8 = 1600` for default gateways,
-+/// clamped to `[512, 2048]`.
-+const fn bridge_channel_capacity(max_connections: usize) -> usize {
-+    let scaled = max_connections.saturating_mul(8);
-+    if scaled < DEFAULT_BRIDGE_CHANNEL_CAPACITY {
-+        DEFAULT_BRIDGE_CHANNEL_CAPACITY
-+    } else if scaled > MAX_BRIDGE_CHANNEL_CAPACITY {
-+        MAX_BRIDGE_CHANNEL_CAPACITY
-+    } else {
-+        scaled
++    /// Record a client PUT asking the still-connected hop of its failed
++    /// attempt once more, because no untried peer was left (#6592).
++    pub fn record_put_live_hop_reask() {
++        GLOBAL_PUT_LIVE_HOP_REASKS.with(|c| c.set(c.get() + 1));
 +    }
-+}
 +
-+/// Outcome of a direct, non-blocking on-loop send to an already-connected peer.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(super) enum DirectSendOutcome {
-+    /// Message was accepted by the peer's outbound connection channel.
-+    Sent,
-+    /// Peer is not currently present in `self.connections`.
-+    NotConnected,
-+    /// Peer's outbound connection channel is full (backpressure).
-+    ChannelFull,
-+    /// Peer's outbound connection channel is closed (shutting down).
-+    ChannelClosed,
-+}
++    /// Times a client PUT re-asked a still-connected hop since the last reset.
++    pub fn put_live_hop_reasks() -> u64 {
++        GLOBAL_PUT_LIVE_HOP_REASKS.with(|c| c.get())
++    }
 +
-+/// Returns `true` for best-effort gossip/control variants that always carry
-+/// `Transaction::NULL` and whose `NetEventLog::from_outbound_msg` is
-+/// `EventKind::Ignored`.
-+fn is_gossip_or_control_message(msg: &NetMessage) -> bool {
-+    matches!(
-+        msg,
-+        NetMessage::V1(
-+            NetMessageV1::NeighborHosting { .. }
-+                | NetMessageV1::Inter
+     /// Times a client PUT moved on to another candidate since the last reset.
+     pub fn put_retry_advances() -> u64 {
+         GLOBAL_PUT_RETRY_ADVANCES.with(|c| c.get())
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +30/-24)
+**File**: `crates/core/src/node/network_bridge.rs` (modified, +9/-3)
 ```diff
-@@ -137,17 +137,20 @@ impl P2pConnManager {
-         let msg =
-             crate::message::NetMessage::V1(crate::message::NetMessageV1::InterestSync { message });
+@@ -69,17 +69,23 @@ pub(crate) trait NetworkBridge: Send + Sync {
  
--        // Non-blocking (#4145): this handler is dispatched INLINE on the
--        // event-loop task from the NodeEvent::SendInterestMessage arm, so
--        // bridge.send()'s await on the cap-512 ev_listener_tx (drained by this
--        // same task) would self-stall. A dropped InterestSync is recovered by
--        // the next periodic InterestSync exchange / summary reconciliation.
--        if let Err(e) = self.bridge.try_send(target, msg) {
--            tracing::warn!(
--                peer_addr = %target,
--                error = %e,
--                "Failed to send interest message to peer (will re-sync periodically)"
--            );
-+        // Direct non-blocking dispatch on `self.connections`: this handler runs
-+        // inline on the event loop, so looping back through `ev_listener_tx`
-+        // (which is drained at P5 below P1 Notification) caused bridge-full
-+        // drops under burst load. Disconnected peers are skipped at debug level
-+        // without warning or auto-dialing.
-+        match self.try_send_to_connected_peer(target, msg).await {
-+            DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
-+            outcome @ (DirectSendOutcome::ChannelFull | DirectSendOutcome::ChannelClosed) => {
-+                tracing::warn!(
-+                    peer_addr = %target,
-+                    ?outcome,
-+                    "Failed to send interest message to peer (will re-sync periodically)"
-+                );
-+            }
-         }
+     /// Like [`Self::send_stream`] but attaches an optional stream-progress
+     /// liveness handle (#4001) so the transport records a tick per dispatched
+-    /// fragment. Used ONLY by the originator-loopback PUT relay so the
+-    /// retry-loop task can apply a true stream-inactivity timeout. The default
+-    /// delegates to [`Self::send_stream`] (handle dropped), keeping mock and
++    /// fragment, and an optional `completion_tx` the transport answers with
++    /// how the transfer ended. Used ONLY by the originator-loopback PUT relay:
++    /// the progress handle lets the retry-loop task apply a true
++    /// stream-inactivity timeout, and the completion tells it promptly when the
++    /// transport gave the transfer up (#6592). The default delegates to
++    /// [`Self::send_stream`] (handle and `completion_tx` dropped, so a waiter
++    /// sees the channel close and learns nothing), keeping mock and
+     /// non-streaming bridges unchanged.
++    #[allow(clippy::too_many_arguments)]
+     fn send_stream_with_progress(
+         &self,
+         target_addr: SocketAddr,
+         stream_id: crate::transport::StreamId,
+         data: bytes::Bytes,
+         metadata: Option<bytes::Bytes>,
+         _progress: Option<crate::operations::stream_progress::StreamProgressHandle>,
++        _completion_tx: Option<tokio::sync::oneshot::Sender<crate::transport::StreamSendOutcome>>,
+         stream_kind: outbound_message_mix::OutboundStreamKind,
+     ) -> impl Future<Output = ConnResult<()>> + Send {
+         self.send_stream(target_addr, stream_id, data, metadata, stream_kind)
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +6/-7)
+```diff
+@@ -5730,8 +5730,8 @@ pub(super) const LARGE_LANE_PERMITS: usize = queue::DEFAULT_LARGE_PAYLOAD_CONCUR
+ /// The argument is the result of `timeout(.., completion_rx).await`:
+ /// - `Ok(Ok(Delivered))` → delivered.
+ /// - `Ok(Ok(Dropped))`   → dropped (an explicit drop path signaled the permit).
+-/// - `Ok(Err(_))`        → dropped (oneshot dropped without a signal, e.g. the
+-///   cwnd-wait early return in `outbound_stream.rs`).
++/// - `Ok(Err(_))`        → dropped (oneshot dropped without a signal, e.g. a
++///   stream task torn down with its connection).
+ /// - `Err(_)`            → dropped (we timed out waiting for completion).
+ fn streaming_completion_delivered(completion: StreamCompletionResult) -> bool {
+     matches!(completion, Ok(Ok(StreamSendOutcome::Delivered)))
+@@ -7603,9 +7603,9 @@ mod tests {
+         PeerKey(TransportKeypair::new().public().clone())
      }
  
-@@ -169,19 +172,22 @@ impl P2pConnManager {
-             "Sending net message to peer"
+-    /// A `RecvError` modeling the oneshot being dropped without a signal — the
+-    /// path `outbound_stream.rs` takes on a cwnd-wait early return. Awaiting a
+-    /// oneshot whose sender was dropped resolves to `Err(RecvError)`.
++    /// A `RecvError` modeling the oneshot being dropped without a signal (a
++    /// stream task torn down with its connection). Awaiting a oneshot whose
++    /// sender was dropped resolves to `Err(RecvError)`.
+     async fn dropped_oneshot() -> Result<StreamSendOutcome, tokio::sync::oneshot::error::RecvError>
+     {
+         let (tx, rx) = tokio::sync::oneshot::channel::<StreamSendOutcome>();
+@@ -7648,8 +7648,7 @@ mod tests {
+             "an explicit Dropped outcome must NOT be treated as a delivery (#4235)"
          );
  
--        // Non-blocking (#4145): dispatched INLINE on the event-loop task from
--        // the NodeEvent::SendNetMessage arm, so bridge.send()'s await on the
--        // cap-512 ev_listener_tx (drained by this same task) would self-stall.
--        // This path carries the CONNECT joiner's upstream ConnectFailed; if the
--        // message is dropped here, the upstream connect operation still fails on
--        // its own OPERATION_TTL rather than hanging — so dropping is safe, and a
--        // wedged event loop (the alternative) would be strictly worse.
--        if let Err(e) = self.bridge.try_send(target, msg) {
--            tracing::warn!(
--                peer_addr = %target,
--                error = %e,
--                "Failed to send net message to peer (upstream op falls back to TTL)"
--            );
-+        // Direct non-blocking dispatch on `self.connections`: this handler runs
-+        // inline on the event loop, so looping back through `ev_listener_tx`
-+        // caused bridge-full drops of Plumtree OfferState/BroadcastPrune/
-+        // OfferResponse and NeighborHosting messages. Disconnected peers are
-+        // skipped at debug level without warning or auto-dialing; if a peer's
-+        // own outbound channel is full/closed, upstream ops still recover via
-+        // OPERATION_TTL / periodic re-sync.
-+        match self.try_send_to_connected_peer(target, msg).await {
-+            DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
-+            outcome @ (DirectSendOutcome::ChannelFull | DirectSendOutcome::ChannelClosed) => {
-+                tracing::warn!(
-+                    peer_addr = %target,
-+                    ?outcome,
-+                    "Failed to send net message to peer (upstream op falls back to TTL)"
-+                );
-+            }
-         }
-     }
- 
+-        // Oneshot dropped without a signal (cwnd-wait early return) →
+-        // NOT a delivery.
++        // Oneshot dropped without a signal → NOT a delivery.
+         assert!(
+             !streaming_completion_delivered(Ok(dropped_oneshot().await)),
+             "a dropped completion oneshot must NOT be treated as a delivery (#4235)"
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +43/-33)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +7/-4)
 ```diff
-@@ -97,6 +97,14 @@ pub(super) enum Promotion {
-     Refused,
+@@ -501,30 +501,33 @@ impl NetworkBridge for P2pBridge {
+         Ok(())
+     }
+ 
++    #[allow(clippy::too_many_arguments)]
+     async fn send_stream_with_progress(
+         &self,
+         target_addr: SocketAddr,
+         stream_id: StreamId,
+         data: bytes::Bytes,
+         metadata: Option<bytes::Bytes>,
+         progress: Option<crate::operations::stream_progress::StreamProgressHandle>,
++        completion_tx: Option<tokio::sync::oneshot::Sender<StreamSendOutcome>>,
+         stream_kind: super::outbound_message_mix::OutboundStreamKind,
+     ) -> super::ConnResult<()> {
+         // Enqueues the streaming send carrying the #4001 progress handle so
+-        // `outbound_stream::send_stream` records a tick per fragment.
++        // `outbound_stream::send_stream` records a tick per fragment, and the
++        // caller's `completion_tx`, which the transport answers when the
++        // transfer ends (#6592).
+         // channel-safety: ok — sole caller is the originator-loopback PUT relay
+         // (drive_relay_put), which runs on a spawned op task, not the event
+         // loop; the StreamSend it enqueues is drained by the loop, so it cannot
+         // self-stall it. Identical send path to the grandfathered `send_stream`
+-        // above; completion_tx stays None (no broadcast-queue concurrency on
+-        // the originator PUT path).
++        // above.
+         self.ev_listener_tx
+             .send(P2pBridgeEvent::StreamSend {
+                 target_addr,
+                 stream_id,
+                 data,
+                 metadata,
+-                completion_tx: None,
++                completion_tx,
+                 progress,
+                 stream_kind,
+             })
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +292/-3)
+```diff
+@@ -286,6 +286,74 @@ fn exhausted_attempt_is_local_success(
+     is_streaming && local_store_committed && !forward_undelivered
  }
  
-+/// Per-peer outbound command channel capacity.
++/// The peer to ask once more when an attempt's connection was reported lost,
++/// no untried peer is left, and the advancement cap allowed another attempt
++/// (#6592).
 +///
-+/// Sized to absorb synchronous on-loop bursts directed at a single peer without
-+/// dropping on `try_reserve()` (e.g. `MAX_GRAFTS_PER_DISCONNECT = 64`,
-+/// `MAX_LAZY_OFFERS_PER_TICK = 64`, or 3 connection-establishment messages plus
-+/// `MIGRATION_SCAN_CAP_PER_NEW_PEER = 32` `SubscribeHint`s) with headroom.
-+const PEER_OUTBOUND_CHANNEL_CAPACITY: usize = 128;
++/// A lost connection and a payload stream the transport dropped (`Dropped`) both reach the
++/// driver as `PeerDisconnected`. After a real disconnect the hop is no longer
++/// connected and `connected_peer` finds nothing. After a stream failure the
++/// connection is usually still up (the failure is scoped to the stream), and
++/// on a node whose only peer that is, asking it again is the only retry there
++/// is: without it the PUT failed after one stream. One re-ask per PUT. A
++/// disconnect followed by a reconnect at the same address also finds the
++/// peer, which is harmless: it is a connected peer.
++///
++/// The returned peer becomes the driver's `current_target`, but nothing pins
++/// the loopback relay to it: the hop stays in the first-pick exclusions, and
++/// the relay ignores those only when they would exclude every candidate. So on
++/// a node whose every candidate was excluded this way the relay picks among
++/// all of them, and with one peer that is the hop asked again. The router
++/// labels by the hop the relay actually used, so attribution is unaffected.
++fn reask_live_hop(
++    cap_allowed: bool,
++    reasked: &mut bool,
++    disconnected_hop: Option<std::net::SocketAddr>,
++    connected_peer: impl FnOnce(std::net::SocketAddr) -> Option<PeerKeyLocation>,
++) -> Option<PeerKeyLocation> {
++    if !cap_allowed || *reasked {
++        return None;
++    }
++    let peer = connected_peer(disconnected_hop?)?;
++    *reasked = true;
++    crate::config::GlobalTestMetrics::record_put_live_hop_reask();
++    Some(peer)
++}
 +
- impl P2pConnManager {
-     /// Report how this end's native setup ended, once per setup (gate 22).
-     /// Best effort: the event is dropped when telemetry is off or full, and
-@@ -768,26 +776,27 @@ impl P2pConnManager {
-                 Some(pkl),
-             );
++/// What the transport's answer for the originator-loopback payload stream
++/// means for the attempt (#6592).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum LoopbackStreamVerdict {
++    /// `Dropped`: the hop did not get the whole payload, or the transport
++    /// cannot say it did (a QUIC stream whose acknowledgement never came back,
++    /// which the hop may in fact hold; the same position as a first hop whose
++    /// connection drops before it replies, except that the connection is
++    /// usually still up). The attempt ends as a lost connection to that hop:
++    /// it is blamed and excluded, and may be asked once more (`reask_live_hop`).
++    HopFailed,
++    /// `Delivered`, `EgressAbandoned`, a sender dropped without an answer, or
++    /// no answer within the wait: nothing is known against the hop, so the
++    /// attempt is left to its reply or its stall watchdog, as before #6592.
++    /// `EgressAbandoned` is this node's own uplink deadline: blaming the hop
++    /// would be wrong, and an immediate retry would resend the payload into
++    /// the same capped uplink.
++    NoVerdict,
++}
++
++fn loopback_stream_verdict(
++    outcome: Option<
++        Result<crate::transport::StreamSendOutcome, tokio::sync::oneshot::error::RecvError>,
++    >,
++) -> LoopbackStreamVerdict {
++    use crate::transport::StreamSendOutcome;
++    match outcome {
++        Some(Ok(StreamSendOutcome::Dropped)) => LoopbackStreamVerdict::HopFailed,
++        Some(Ok(StreamSendOutcome::Delivered | StreamSendOutcome::EgressAbandoned))
++        | Some(Err(_))
++        | None => LoopbackStreamVerdict::NoVerdict,
++    }
++}
++
+ /// Cause reported to the client when a PUT never left this node and no peer
+ /// was left to try. It says the state IS stored locally, so a client that
+ /// re-PUTs the same version is not surprised by "version must be higher" (#3465).
+@@ -550,6 +618,14 @@ async fn drive_client_put_inner(
+         /// while another candidate exists; `retry_failure_label` then
+         /// consumes it.
+         last_reply_wrong_key: bool,
++        /// The first hop of the attempt that just ended with its connection
++        /// reported lost (`on_attempt_peer_disconnected`). Cleared when the
++        /// next attempt starts. Read by `advance`, which may ask that hop
++        /// once more when no other candidate is left and its connection is
++        /// in fact still up (#6592).
++        last_disconnected_hop: Option<std::net::SocketAddr>,
++        /// The one same-hop re-ask has been used (#6592).
++        reasked_live_hop: bool,
+     }
  
--            // tell the promoted peer about our subscriptions and cache.
--            // Non-blocking (#4145): handle_connect_peer runs INLINE on the
--            // event-loop task, and bridge.send() awaits the cap-512
--            // ev_listener_tx that this same task drains, a self-stall under
--            // the connection-churn the SubscribeHint nudge drives. Use
--            // bridge.try_send: a dropped interest/cache message is recovered
--            // by the periodic InterestSync exchange + subscription-renewal
--            // background task, which re-advertise our interests to this peer.
-+            // Tell the promoted peer about our subscriptions and cache directly
-+            // via `self.connections` (bypassing `ev_listener_tx`, which this
-+            // event loop drains at P5). A drop on a full peer channel is
-+            // recovered by the periodic InterestSync exchange and subscription
-+            // renewal background task.
-             for (target, msg) in self
-                 .bridge
-                 .op_manager
-                 .on_ring_connection_established(peer_addr, &key)
-             {
--                if let Err(e) = self.bridge.try_send(target, msg) {
--                    tracing::warn!(
--                        %peer_addr,
--                        error = %e,
--                        "Failed to send interest/cache data on transient promotion \
--                         (will re-sync via periodic InterestSync/renewal)"
--                    );
-+                match self.try_send_to_connected_peer(target, msg).await {
-+                    DirectSendOutcome::Sent | DirectSendOutcome::NotConnected => {}
-+                    outcome @ (DirectSendOutcome::ChannelFull
-+                    | DirectSendOutcome::ChannelClosed) => {
-+                        tracing::warn!(
-+                            %peer_addr,
-+                            ?outcome,
-+                            "Failed to send interest/cache data on transient promotion \
-+                             (will re-sync via periodic InterestSync/renewal)"
-+                        );
-+                    }
+     impl PutRetryDriver<'_> {
+@@ -577,6 +653,7 @@ async fn drive_client_put_inner(
+ 
+         fn new_attempt_tx(&mut self) -> Transaction {
+             self.last_failure_undelivered = false;
++            self.last_disconnected_hop = None;
+             Transaction::new::<PutMsg>()
+         }
+ 
+@@ -665,14 +742,34 @@ async fn drive_client_put_inner(
                  }
+                 None => None,
+             };
+-            match advance_to_next_peer(
++            let retries_before = self.retries;
++            let next = advance_to_next_peer(
+                
+```
+
+**File**: `crates/core/src/transport/peer_connection/outbound_stream.rs` (modified, +26/-12)
+```diff
+@@ -594,14 +594,16 @@ pub(super) async fn send_stream<S: super::super::Socket, T: TimeSource>(
+                         congestion_controller.as_ref(),
+                     );
+                     //
+-                    // NOTE: `completion_tx` is intentionally NOT signaled here — it
+-                    // is dropped by this early return. broadcast_queue awaits it with
+-                    // a timeout and treats the resulting oneshot RecvError as a
+-                    // *drop, not a delivery* (broadcast_queue.rs: `Ok(Err(_))` arm,
+-                    // #4235), releasing the permit immediately without refreshing
+-                    // peer interest. Do NOT "fix" this by adding a blocking
+-                    // `tx.send(..)` here — a blocking send in this stream task is the
+-                    // backpressure pattern channel-safety.md warns against.
++                    // Say so on `completion_tx`. A oneshot send never blocks.
++                    // broadcast_queue reads `Dropped` exactly as it read the
++                    // dropped sender this path used to leave (a drop, not a
++                    // delivery, #4235; the same `wire_stream_failed` fate), but
++                    // the originator-loopback PUT relay acts only on an explicit
++                    // answer: a dropped sender tells it nothing, and the PUT
++                    // waited for its 240 s stall watchdog (#6592).
++                    if let Some(tx) = completion_tx {
++                        let _ignored = tx.send(crate::transport::StreamSendOutcome::Dropped);
++                    }
+                     return Err(TransportError::OutboundStreamFailed(destination_addr));
+                 }
+ 
+@@ -2472,6 +2474,7 @@ mod tests {
+ 
+         let sent_tracker = Arc::new(parking_lot::Mutex::new(SentPacketTracker::new()));
+         let token_bucket = Arc::new(TokenBucket::new(1_000_000, 100_000_000));
++        let (completion_tx, completion_rx) = oneshot::channel();
+ 
+         let send_task = GlobalExecutor::spawn(send_stream(
+             StreamId::next_transport_internal(),
+@@ -2485,7 +2488,7 @@ mod tests {
+             congestion_controller,
+             time_source,
+             None,
+-            None,
++            Some(completion_tx),
+             None,
+         ));
+ 
+@@ -2494,6 +2497,17 @@ mod tests {
+             .expect("join error")
+             .expect_err("cwnd wait should time out");
+ 
++        // (0) The abort answers its completion with `Dropped` (#6592): the
++        // originator-loopback PUT relay acts only on an explicit answer, and a
++        // dropped sender left the PUT to its 240 s stall watchdog.
++        assert!(
++            matches!(
++                completion_rx.await,
++                Ok(crate::transport::StreamSendOutcome::Dropped)
++            ),
++            "a cwnd-wait abort must answer its completion with Dropped"
++        );
++
+         // (1) The new stream-scoped variant, carrying the destination addr.
+         assert!(
+             matches!(err, TransportError::OutboundStreamFailed(addr) if addr == remote_addr),
+@@ -3132,8 +3146,8 @@ mod tests {
+     /// The failure is induced by dropping the outbound socket receiver before the
+     /// stream starts: `TestSocket::send_to` then returns `ConnectionAborted`, so
+     /// the first `packet_sending` call errors and the error arm runs. A large
+-    /// cwnd ensures the cwnd-wait early return (which drops the oneshot instead
+-    /// of signaling) is NOT taken — we want the explicit `Dropped` send.
++    /// cwnd ensures the cwnd-wait early return is NOT taken, so this checks the
++    /// error arm's own `Dropped` send.
+     #[tokio::test]
+     async fn send_stream_failure_signals_dropped() -> Result<(), Box<dyn std::error::Error>> {
+         let (outbound_sender, outbound_receiver) = mpsc::channel(1);
+@@ -3154,7 +3168,7 @@ mod tests {
+             SentPacketTracker::new_with_time_source(time_source.clone()),
+         ));
+         // Large cwnd so we reach packet_sending immediately rather than the
+-        // cwnd-wait early return (which would drop the oneshot, not send Dropped).
++        // cwnd-wait early return.
+         let congestion_controller = CongestionControlConfig::from_ledbat_config(LedbatConfig {
+             initial_cwnd: 1_000_000,
+             min_cwnd: 1_000_000,
+```
+
+---
+
+### Incident Patch 2: `7cdebf32` (2026-12-05)
+**Commit Message**: fix(network): fix startup join, bootstrap rounds, and reservation leaks (#6625)
+
+**File**: `.claude/rules/operations.md` (modified, +6/-3)
+```diff
+@@ -24,14 +24,17 @@ locals. Drivers publish their own `HostResult` via `result_router_tx`
+ and own routing/retry state in task locals. `OpManager` carries no
+ per-op state DashMaps; the only `Transaction`-keyed registries are the
+ RAII-guarded handoffs between a client retry loop and its own
+-originator-loopback relay (`stream_progress_registry`, `attempt_hop_registry`),
+-whose entries are removed by the loop's guard on every exit.
++originator-loopback relay (`stream_progress_registry`, `attempt_hop_registry`)
++and the RAII-guarded `outbound_target_peers` handoff (`register_target_peer` /
++`peek_target_peer` / `unregister_target_peer`) used by `ClientConnectKind::Bootstrap`
++so unconnected cached-peer fast-reconnects resolve their target key,
++whose entries are removed by the guard on every exit (and by `completed`).
+ 
+ Driver entry points:
+ 
+ | Op | Entry points |
+ |----|--------------|
+-| CONNECT | `connect/op_ctx_task.rs::start_client_connect`, `start_relay_connect` |
++| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, VersionProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect` |
+ | GET | `get/op_ctx_task.rs::start_client_get`, `start_relay_get`, `start_sub_op_get`, `start_targeted_sub_op_get` |
+ | PUT | `put/op_ctx_task.rs::start_client_put`, `start_relay_put`, `start_relay_put_streaming` |
+ | UPDATE | `update/op_ctx_task.rs::start_client_update`, `start_relay_request_update`, `start_relay_broadcast_to`, `start_relay_request_update_streaming`, `start_relay_broadcast_to_streaming` |
+```
+
+**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +1/-1)
+```diff
+@@ -2245,7 +2245,7 @@ mod tests {
+     fn the_resend_waiter_still_waits_what_the_join_budget_assumes() {
+         const SOURCE: &str = include_str!("p2p_protoc.rs");
+         let after = SOURCE
+-            .find("origin: unconnected_dial_origin(is_gw),")
++            .find("origin: unconnected_dial_origin(is_configured_gw),")
+             .expect("the unconnected dial");
+         let waiter = &SOURCE[after..];
+         let at = waiter
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +268/-17)
+```diff
+@@ -1610,9 +1610,14 @@ impl P2pConnManager {
+             return None;
+         }
+ 
+-        // Try to get full peer info from operation state (needed for handshake)
+-        // Uses peek method to avoid pop/push overhead
+-        let target_peer = self.bridge.op_manager.peek_target_peer(&tx);
++        // Try to get full peer info from operation state (needed for handshake).
++        // Filter by target_addr so a secondary hop in the same transaction
++        // cannot resolve to the initial peer's key.
++        let target_peer = self
++            .bridge
++            .op_manager
++            .peek_target_peer(&tx)
++            .filter(|p| p.socket_addr() == Some(target_addr));
+ 
+         // If peek_target_peer returns None (e.g., for Put/Get operations which
+         // only store addresses, not full peer info), try looking up the peer
+@@ -1650,7 +1655,13 @@ impl P2pConnManager {
+                 "Cannot establish connection - peer not found in connection_manager. \
+                  Connection likely dropped before response could be routed."
+             );
+-            self.bridge.op_manager.completed(tx);
++            // Only mark the transaction completed when this message is an
++            // outbound request awaiting a reply from `target_addr`. Fire-and-forget
++            // responses or rejections (e.g. `ConnectMsg::Rejected` to a disconnected
++            // sibling branch) must NOT tear down a live driver sharing `tx` (#6512).
++            if is_outbound_request_awaiting_reply(msg) {
++                self.bridge.op_manager.completed(tx);
++            }
+         }
+ 
+         target_peer
+@@ -2622,6 +2633,14 @@ impl P2pConnManager {
+                                     let Some(target_peer) = ctx
+                                         .resolve_unconnected_outbound_target(tx, target_addr, &msg)
+                                     else {
++                                        if is_outbound_request_awaiting_reply(&msg) {
++                                            orphan_transaction(
++                                                &mut state,
++                                                &ctx.bridge.op_manager.ring.live_tx_tracker,
++                                                tx,
++                                                target_addr,
++                                            );
++                                        }
+                                         continue;
+                                     };
+ 
+@@ -2640,12 +2659,21 @@ impl P2pConnManager {
+                                     let bridge_sender = ctx.bridge.ev_listener_tx.clone();
+                                     let gateways = ctx.gateways.clone();
+ 
+-                                    // Mark gateway connections as transient to prevent
+-                                    // premature ring promotion (should only happen via
+-                                    // ConnectResponse).
+-                                    let is_gw = gateways
++                                    // Mark configured gateway connections and our own outbound
++                                    // ConnectMsg::Request dials (including cached-peer fast
++                                    // reconnects) as transient to prevent premature ring
++                                    // promotion before the peer actually accepts via ConnectResponse.
++                                    let is_configured_gw = gateways
+                                         .iter()
+                                         .any(|gw| gw.socket_addr() == Some(target_addr));
++                                    let is_own_connect_request = unsent_message_notice(
++                                        &msg,
++                                        tx,
++                                        target_addr,
++                                        &ctx.bridge.op_manager.ring.connection_manager.pub_key,
++                                    )
++                                    .is_some();
++                                    let is_gw = is_configured_gw || is_own_connect_request;
+ 
+                                     // Non-blocking enqueue to avoid self-deadlocking the
+                                     // event loop (#4145). ev_listener_tx is drained by THIS
+@@ -2672,7 +2700,7 @@ impl P2pConnManager {
+                                             tx,
+                                             callback,
+                                             is_gw,
+-                                            origin: unconnected_dial_origin(is_gw),
++                                            origin: unconnected_dial_origin(is_configured_gw),
+                                             transport: crate::operations::connect::native::DialTransport::Udp,
+                                         }),
+                                     ) {
+@@ -3860,13 +3888,69 @@ fn orphan_transaction(
+     live_tx_tracker.remove_finished_transaction(tx);
+ }
+ 
++/// Whether an outbound m
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +70/-25)
+```diff
+@@ -866,6 +866,7 @@ impl P2pConnManager {
+         let mut peer_addr = peer
+             .socket_addr()
+             .unwrap_or_else(|| SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 0));
++        let advertised_addr = peer_addr;
+         #[cfg(any(test, feature = "testing"))]
+         if transport == crate::operations::connect::native::DialTransport::Udp {
+             crate::operations::connect::native_wire_trace::record_at(
+@@ -938,6 +939,13 @@ impl P2pConnManager {
+                         );
+                     })
+                     .ok();
++                let cm = &self.bridge.op_manager.ring.connection_manager;
++                if !has_in_flight_dial(state, &peer_addr) {
++                    cm.release_pending_reservation(peer_addr);
++                }
++                if advertised_addr != peer_addr && !has_in_flight_dial(state, &advertised_addr) {
++                    cm.release_pending_reservation(advertised_addr);
++                }
+                 return Ok(());
+             }
+             tracing::debug!(
+@@ -1035,6 +1043,13 @@ impl P2pConnManager {
+                     .await;
+                     fail_awaiting_connection_callbacks(state, peer_addr).await;
+                 }
++                let cm = &self.bridge.op_manager.ring.connection_manager;
++                if !has_in_flight_dial(state, &peer_addr) {
++                    cm.release_pending_reservation(peer_addr);
++                }
++                if advertised_addr != peer_addr && !has_in_flight_dial(state, &advertised_addr) {
++                    cm.release_pending_reservation(advertised_addr);
++                }
+                 return Ok(());
              }
  
-@@ -2192,7 +2201,7 @@ impl P2pConnManager {
-         // its later `TransportClosed` carries the old id and is ignored.
-         let link_use = entry.link_use.clone();
-         let connection_id = next_connection_id();
--        let (tx, rx) = mpsc::channel(10);
-+        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
-         send_native_probe(&tx, peer_addr);
-         self.held_native.insert(
-             peer_addr,
-@@ -2242,7 +2251,7 @@ impl P2pConnManager {
-         let conn_id = next_connection_id();
-         let remote_version = connection.remote_version();
-         let receipt = connection.receipt_stamp();
--        let (tx, rx) = mpsc::channel(10);
-+        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
-         let Some(entry) = self.connections.get_mut(&peer_addr) else {
-             debug_assert!(false, "swap_udp_in_beside_native without an entry");
+@@ -1088,6 +1103,13 @@ impl P2pConnManager {
+                     );
+                 })
+                 .ok();
++            let cm = &self.bridge.op_manager.ring.connection_manager;
++            if !has_in_flight_dial(state, &peer_addr) {
++                cm.release_pending_reservation(peer_addr);
++            }
++            if advertised_addr != peer_addr && !has_in_flight_dial(state, &advertised_addr) {
++                cm.release_pending_reservation(advertised_addr);
++            }
              return Ok(());
-@@ -2716,7 +2725,7 @@ impl P2pConnManager {
-         // version-dependent message types (e.g. SubscribeHint).
-         let remote_version = connection.remote_version();
-         let receipt = connection.receipt_stamp();
--        let (tx, rx) = mpsc::channel(10);
-+        let (tx, rx) = mpsc::channel(PEER_OUTBOUND_CHANNEL_CAPACITY);
-         tracing::debug!(
-             self_peer = %self.bridge.op_manager.ring.connection_manager.pub_key,
-             peer_id = ?peer_id,
-@@ -3010,26 +3019,27 @@ impl P2pConnManager {
-                     crate::node::network_status::record_nat_attempt(true);
-                 }
+         }
  
--                // tell the new peer about our subscriptions and cache.
--                // Non-blocking (#4145): handle_successful_connection runs INLINE
--                // on the event-loop task, and bridge.send() awaits the cap-512
--                // ev_listener_tx that this same task drains — a self-stall on
--                // exactly the connection-establishment fan-out the SubscribeHint
--                // nudge drives. Use bridge.try_send: a dropped interest/cache
--                // message is recovered by the p
+@@ -1126,6 +1148,12 @@ impl P2pConnManager {
+                         );
+                     })
+                     .ok();
++                if !has_in_flight_dial(state, &peer_addr) {
++                    connection_manager.release_pending_reservation(peer_addr);
++                }
++                if advertised_addr != peer_addr && !has_in_flight_dial(state, &advertised_addr) {
++                    connection_manager.release_pending_reservation(advertised_addr);
++                }
+                 return Ok(());
+             }
+         }
+@@ -1155,7 +1183,7 @@ impl P2pConnManager {
+                     .udp_beside_native
+                     .insert(peer_addr, vec![(tx, callback)]);
+                 state.expected_inbound.expect_incoming(peer_addr);
+-                let origin = dial_origin(origin, transient, peer_addr, &self.gateways);
++                let origin = dial_origin(origin, peer_addr, &self.gateways);
+                 if !handshake_commands.try_send(HandshakeCommand::Connect {
+                     peer: peer.clone(),
+                     transaction: tx,
+@@ -1246,7 +1274,7 @@ impl P2pConnManager {
+         // `dial_origin` widens it: a CONNECT acceptor's dial to a gateway's
+         // address does not.
+         let gateway_join = origin == crate::transport::NatAttemptOrigin::Gateway;
+-        let origin = dial_origin(origin, transient, peer_addr, &self.gateways);
++        let origin = dial_origin(origin, peer_addr, &self.gateways);
+         if !handshake_commands.try_send(HandshakeCommand::Connect {
+             peer: peer.clone(),
+             transaction: tx,
+@@ -2931,9 +2959,11 @@ impl P2pConnManager {
+                 crate::node::network_status::record_peer_connected(peer_addr, None, None);
+             }
+             if promote_to_ring {
+-                // Only prune reservation when promoting to ring - transient connections
+-                // don't go through should_accept() so they have no reservation to prune
+-                let pending_loc = connection_manager.prune_in_transit_connection(peer_addr);
++                // Consume any pending reservation silently before the cap check
++                // so a real reservation (including gateway-to-gateway bootstrap)
++                // is neither double-counted at cap nor leaked on cap rejection,
++                // while an unreserved transient connection incurs no warn noise.
++                let pending_loc = connection_manager.take_pending_reservation(peer_addr);
+                 // Safe to unwrap: promote_to_ring is only true when peer_id.is_some()
+                 let peer = peer_id
+                     .as_ref()
+@@ -3071,9 +3101,10 @@ impl P2pConnManager {
+                 // 4. We resume and would register as transient (re-inserting a dropped entry)
+               
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +529/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +587/-0)
 ```diff
-@@ -6781,3 +6781,532 @@ async fn a_native_join_without_a_connect_request_is_closed_after_the_deadline()
+@@ -7310,3 +7310,590 @@ async fn try_send_to_connected_peer_sync_covers_all_outcomes() {
+         "try_send_to_connected_peer_sync must never touch ev_listener_tx"
      );
-     tokio::time::sleep(super::NATIVE_JOIN_REQUEST_WITHIN * 2).await;
  }
 +
-+/// Helper: insert a synthetic open connection entry into `h.mgr.connections`
-+/// returning the receiver end of its outbound channel so tests can assert
-+/// direct delivery without spawning a real transport listener.
-+fn insert_synthetic_connection(
-+    h: &mut Harness,
-+    addr: SocketAddr,
-+    capacity: usize,
-+) -> mpsc::Receiver<Either<NetMessage, ConnEvent>> {
-+    h.use_addr(addr);
-+    let (tx, rx) = mpsc::channel(capacity);
-+    let now = Instant::now();
-+    h.mgr.insert_connection(
-+        addr,
-+        ConnectionEntry {
-+            sender: tx,
-+            identity: Default::default(),
-+            receipt: None,
-+            connection_id: super::next_connection_id(),
-+            created_at: now,
-+            link_use: zombie_sweep::LinkUseStamp::new(now),
-+            remote_version: None,
-+            native: false,
-+            frame_seen: true,
-+        },
-+    );
-+    rx
-+}
-+
-+/// Helper: fill `ev_listener_tx` completely so any `ev_listener_tx.try_send`
-+/// fails with `TrySendError::Full`.
-+fn saturate_bridge_channel(mgr: &P2pConnManager) -> usize {
-+    let mut filled = 0;
-+    while mgr
-+        .bridge
-+        .ev_listener_tx
-+        .try_send(P2pBridgeEvent::NodeAction(NodeEvent::Disconnect {
-+            cause: None,
-+        }))
-+        .is_ok()
-+    {
-+        filled += 1;
-+    }
-+    assert!(filled > 0, "bridge channel must accept at least one item");
-+    filled
-+}
-+
-+/// Regression test (Fix 1a): on-loop `handle_send_interest_message` and
-+/// `handle_send_net_message` must dispatch directly to `self.connections`
-+/// without looping through `ev_listener_tx`, so a saturated bridge channel
-+/// cannot drop Plumtree control messages or InterestSync.
 +#[tokio::test]
-+async fn on_loop_send_handlers_deliver_directly_when_bridge_channel_is_full() {
-+    let mut h = Harness::new("direct-send-full-bridge").await;
-+    let peer_addr: SocketAddr = "192.0.2.10:9101".parse().unwrap();
-+    let mut peer_rx = insert_synthetic_connection(&mut h, peer_addr, 16);
++async fn transient_gateway_with_pending_reservation_still_registers_transient() {
++    let mut h = Harness::with_non_gateway_ring("transient-with-pending-res").await;
++    let gw_addr: SocketAddr = "198.51.100.240:9410".parse().unwrap();
++    let gw_key = TransportKeypair::new().public().clone();
++    let cm = h.mgr.bridge.op_manager.ring.connection_manager.clone();
 +
-+    saturate_bridge_channel(&h.mgr);
++    assert!(cm.should_accept(Location::from_address(&gw_addr), gw_addr));
++    assert!(cm.has_connection_or_pending(gw_addr));
++    assert!(!cm.is_in_ring(gw_addr));
 +
-+    h.mgr
-+        .handle_send_interest_message(
-+            peer_addr,
-+            crate::message::InterestMessage::Interests { hashes: vec![42] },
-+        )
++    let (logs, guard) = crate::util::test_log_capture::install();
++    h.establish(gw_addr, Some(PeerKeyLocation::new(gw_key, gw_addr)), true)
 +        .await;
-+    h.mgr
-+        .handle_send_net_message(
-+            peer_addr,
-+            NetMessage::V1(NetMessageV1::NeighborHosting {
-+                message: crate::message::NeighborHostingMessage::HostingStateRequest,
-+            }),
-+        )
-+        .await;
++    drop(guard);
 +
-+    let first = peer_rx.try_recv().expect(
-+        "InterestSync must arrive directly on peer channel even when ev_listener_tx is full",
++    assert!(
++        cm.is_transient(gw_addr),
++        "transient gateway connection with a pending reservation must still register as transient"
 +    );
-+    assert!(matches!(
-+        first,
-+        Either::Left(NetMessage::V1(NetMessageV1::InterestSync { .. }))
-+    ));
-+
-+    let second = peer_rx.try_recv().expect(
-+        "SendNetMessage must arrive directly on peer channel even when ev_listener_tx is full",
++    let captured = logs.lock().unwrap();
++    assert!(
++        captured.iter().any(|line| {
++            line.contains("Registered transient connection") && line.contains(&gw_addr.to_string())
++        }),
++        "pending reservation must still allow transient registration; captured: {captured:?}"
 +    );
-+    assert!(matches!(
-+        second,
-+        Either::Left(NetMessage::V1(NetMessageV1::NeighborHosting { .. }))
-+    ));
++    assert!(
++        !captured
++            .iter()
++            .any(|line| line.contains("Skipping transient registration")),
++        "pending reservation must NOT skip transient registration; captured: {captured:?}"
++    );
 +}
 +
-+/// Regression test (Fix 1b): `promote_existing_connection` must deliver
-+/// `on_ring_connection_established` messages directly to `self.connections`
-+/// even when `ev_listener_tx` is completely full.
 +#[tokio::test]
-+async fn on_ring_connection_established_delivers_directly_when_bridge_channel_is_full() {
-+    let mut h = Harness::new("direct-promote-full-bridge").await;
-+    let peer_addr: SocketAddr = "192.0.2.11:9102".parse().unwrap();
-+    let peer_key = crate::transport::TransportKeypair::new().public().clone();
-+    let mut peer_rx = insert_synthetic_connection(&mut h, peer_addr, 16);
++async fn handle_connect_peer_early_returns_release_pending_reservation() {
++    let blocked_addr: SocketAddr = "198.51.100.240:9411".parse().unwrap();
++    let backoff_addr: SocketAddr = "198.51.100.240:9412".parse().unwrap();
++    let cap_addr: SocketAddr = "198.51.100.240:9413".parse().unwrap();
 +
-+    // Register a local interest hash so `on_ring_connection_established` emits
-+    // both `InterestSync` and `NeighborHosting`.
-+    let contract_key = freenet_stdlib::prelude::ContractKey::from_id_and_code(
-+        freenet_stdlib::prelude::ContractInstanceId::new([7u8; 32]),
-+        freenet_stdlib::prelude::CodeHash::new([8u8; 32]),
-+    );
++    let mut h = Harness::with_config("connect-peer-early-release", |cfg| {
++        cfg.blocked_addresses = Some(std::collections::HashSet::from([blocked_addr]));
++        cfg.max_number_conn = Some(1);
++    })
++    .await;
++    h.use_addr(blocked_addr);
++    h.use_addr(backoff_addr);
++    h.use_addr(cap_addr);
++
++    let cm = h.mgr.bridge.op_manager.ring.connection_manager.clone();
++
++    // 1. Blocked address early return releases pending reservation.
++    let blocked_peer = PeerKeyLocation::new(TransportKeypair::new().public().clone(), blocked_addr);
++    assert!(cm.should_accept(Location::from_address(&blocked_addr), blocked_addr));
++    assert!(cm.has_connection_or_pending(blocked_addr));
++    let (cb_tx, _cb_rx) = mpsc::channel(1);
 +    h.mgr
-+        .bridge
-+        .op_manager
-+        .interest_manager
-+        .register_local_hosting(&contract_key);
++        .handle_connect_peer(
++            blocked_peer,
++            Box::new(cb_tx),
++            Transaction::new::<crate::operations::connect::ConnectMsg>(),
++            &h.handshake,
++            &mut h.state,
++            false,
++            crate::transport::NatAttemptOrigin::ConnectAcceptor,
++            crate::operations::connect::native::DialTransport::Udp,
++        )
++        .await
++        .expect("handle_connect_peer blocked");
++    assert!(
++        !cm.has_connection_or_pending(blocked_addr),
++        "blocked early return must release pending reservation"
++    );
 +
-+    saturate_bridge_channel(&h.mgr);
++    // 2. Peer in backoff early return releases pending reservation.
++    let backoff_peer = PeerKeyLocation::new(TransportKeypair::new().public().clone(), backoff_addr);
++    assert!(cm.should_accept(Location::from_address(&backoff_addr), backoff_addr));
++    assert!(cm.has_connection_or_pending(backoff_addr));
++    h.state.peer_backoff.record_failure(backoff_addr);
++    let (cb_tx, _cb_rx) = mpsc::channel(1);
++    h.mgr
++        .handle_connect_peer(
++            backoff_peer,
++            Box::new(cb_tx),
++            Transaction::new::<crate::operations::connect::ConnectMsg>(),
++            &h.handshake,
++            &mut h.state,
++            false,
++            crate::transport::NatAttemptOrigin::ConnectAcceptor,
++            crate::operations::connect::native::DialTransport::Udp,
++        )
++        .await
++        .expect("handle_connect_peer backoff");
++    assert!(
++        !cm.has_connection_or_pending(backoff_addr),
++        "backoff early return must release pending reservation"
++    );
 +
-+    let outcome = h
-+        .mgr
-+        .promote_existing_connection(peer_addr, &peer_key, None)
-+        .await;
-+    assert_eq!(outcome, Promotion::Promoted);
-+
-+    let mut received_interest = false;
-+    let mut received_hosting = false;
-+    while let Ok(item) = peer_rx.try_recv() {
-+        match item {
-+            Either::Left(NetMessage::V1(NetMessageV1::InterestSync { .. })) => {
-+                received_interest = true;
-+            }
-+            Either::Left(NetMessage::V1(NetMessageV1::NeighborHosting { .. })) => {
-+                received_hosting = true;
-+            }
-+            Either::Left(_) | Eithe
++    // 3. Pre-flight max_connections refusal releases pending reservation when no
++    //    dial is already in flight, and PRESERVES it when a dial IS in flight.
++    let cap_peer = PeerKeyLocation::new(TransportKeypair::new().public().clone(), cap_addr);
++    cm.inject_reservation(
++        cap_addr,
++        Location::from_address(&cap_addr),
++        tokio::time::Instant::now(),
++    );
++    assert!(cm.has_connection_or_pending(cap_addr));
++    for i in 0..8u16 {
++        let filler: SocketAddr = format!("198.51.100.241:{}", 9500 + i).parse().unwrap();
++        let _ = cm.add_connection(
++            Location::from_address(&filler),
++            filler,
++            TransportKeypai
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/migration.rs` (modified, +10/-14)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +77/-7)
 ```diff
-@@ -137,15 +137,16 @@ impl P2pConnManager {
+@@ -458,6 +458,12 @@ pub(crate) struct OpManager {
+     /// as shutdown begins — any in-flight op already past the
+     /// check at that moment is still covered by the drain wait.
+     pub(crate) shutting_down: Arc<AtomicBool>,
++    /// Target peer info (including public key) for outbound self-initiated
++    /// CONNECT transactions that may need to dial an unconnected peer absent
++    /// from `connection_manager` and `configured_gateways` (such as cached
++    /// peer fast-reconnects). Registered before sending and removed via an
++    /// RAII guard on exit or in `completed()`.
++    outbound_target_peers: Arc<DashMap<Transaction, PeerKeyLocation>>,
+     /// Per-node live upload bandwidth cap controller (#6375), populated when
+     /// `P2pConnManager` builds and wired to the socket's `EgressCap` on bind.
+     live_bandwidth: Arc<
+@@ -525,6 +531,7 @@ impl Clone for OpManager {
+             inflight_client_ops: self.inflight_client_ops.clone(),
+             inflight_client_op_deadlines: self.inflight_client_op_deadlines.clone(),
+             shutting_down: self.shutting_down.clone(),
++            outbound_target_peers: self.outbound_target_peers.clone(),
+             live_bandwidth: self.live_bandwidth.clone(),
          }
-         // The migration target is a connected neighbor we just looked up and
-         // version-checked, so it resolves via `get_peer_by_addr`.
--        let Some(target_pkl) = self
-+        if self
-             .bridge
-             .op_manager
-             .ring
-             .connection_manager
-             .get_peer_by_addr(addr)
--        else {
-+            .is_none()
-+        {
-             return;
--        };
-+        }
-         let me = self
-             .bridge
-             .op_manager
-@@ -157,23 +158,18 @@ impl P2pConnManager {
+     }
+@@ -1044,6 +1051,7 @@ impl OpManager {
+             ),
+             request_router,
+             delegate_capabilities: Arc::new(OnceLock::new()),
++            outbound_target_peers: Arc::new(crate::util::compact_dashmap()),
+             live_bandwidth: Arc::new(parking_lot::RwLock::new(None)),
+             orphan_stream_registry,
+             stream_progress_registry: Arc::new(StreamProgressRegistry::new()),
+@@ -2224,16 +2232,29 @@ impl OpManager {
+         None
+     }
+ 
++    /// Register the target peer (including public key) for an outbound
++    /// self-initiated CONNECT transaction so `p2p_protoc` can dial an
++    /// unconnected non-gateway peer (such as a cached peer).
++    pub(crate) fn register_target_peer(&self, id: Transaction, peer: PeerKeyLocation) {
++        self.outbound_target_peers.insert(id, peer);
++    }
++
++    /// Remove any registered target peer for `id`.
++    pub(crate) fn unregister_target_peer(&self, id: &Transaction) {
++        self.outbound_target_peers.remove(id);
++    }
++
+     /// Peek at the full target peer (including public key) for an
+     /// outbound initial request.
+     ///
+-    /// Always returns `None` — same rationale as
+-    /// [`Self::peek_next_hop_addr`]. The caller in `p2p_protoc` falls
+-    /// back to `connection_manager.get_peer_location_by_addr` and the
+-    /// configured-gateway list to recover the public key needed for
+-    /// the handshake.
+-    pub fn peek_target_peer(&self, _id: &Transaction) -> Option<PeerKeyLocation> {
+-        None
++    /// Returns the peer registered via [`Self::register_target_peer`], if any.
++    /// When absent, `p2p_protoc` falls back to
++    /// `connection_manager.get_peer_location_by_addr` and the configured
++    /// gateway list to recover the public key needed for the handshake.
++    pub fn peek_target_peer(&self, id: &Transaction) -> Option<PeerKeyLocation> {
++        self.outbound_target_peers
++            .get(id)
++            .map(|entry| entry.value().clone())
+     }
+ 
+     /// Emit a `NodeEvent::TransactionCompleted(tx)` to the event loop,
+@@ -2292,6 +2313,7 @@ impl OpManager {
+     pub fn completed(&self, id: Transaction) {
+         self.ring.live_tx_tracker.remove_finished_transaction(id);
+         self.ops.under_progress.remove(&id);
++        self.outbound_target_peers.remove(&id);
+ 
+         // Clean up request router to prevent stale entries from blocking subsequent requests
+         if let Some(router) = self.request_router.get() {
+@@ -7253,6 +7275,54 @@ mod tests {
+             LocalCodeLookup::Miss
          ));
-         // Placement-migration telemetry (#4404 follow-up): count the dispatch of
-         // this nudge. Counted here, at the point we commit to sending, so the
--        // `sent` total reflects nudges we attempted to dispatch (a bridge-full
-+        // `sent` total reflects nudges we attempted to dispatch (a full-channel
-         // drop below is self-healing and re-tried on the next migration trigger).
-         self.bridge
-             .op_manager
-             .ring
-             .placement_migration_metrics()
-             .record_sent();
--        self.bridge
--            .op_manager
--            .sending_transaction(&target_pkl, &msg);
--        // Non-blocking dispatch: never `.send().await` from the event loop.
--        if let Err(e) = self
--            .bridge
--            .ev_listener_tx
--            .try_send(P2pBridgeEvent::Message(target_pkl, Box::new(msg)))
--        {
--            tracing::debug!(%addr, %key, error = %e, "SubscribeHint nudge dropped (bridge busy or closed)");
-+        // Direct non-blocking dispatch on `self.connections` (bypassing
-+        // `ev_listener_tx` and recording `sending_transaction` only on success).
-+        let outcome = self.try_send_to_connected_peer_sync(addr, msg);
-+        if outcome != DirectSendOutcome::Sent {
-+            tracing::debug!(%addr, %key, ?outcome, "SubscribeHint nudge dropped (peer disconnected or channel busy)");
+     }
++
++    #[tokio::test]
++    async fn outbound_target_peer_register_peek_unregister_and_completed() {
++        let config_args = crate::config::ConfigArgs {
++            id: Some("op-mgr-target-peer-test".to_string()),
++            mode: Some(crate::contract::OperationMode::Local),
++            ..Default::default()
++        };
++        let node_config = crate::node::NodeConfig::new(config_args.build().await.expect("Config"))
++            .await
++            .expect("NodeConfig");
++        let (_notification_rx, notification_tx) = crate::node::event_loop_notification_channel();
++        let (ops_ch_channel, _ch_channel, _wait_for_event) =
++            crate::contract::contract_handler_channel();
++        let connection_manager = crate::ring::ConnectionManager::new(&node_config);
++        let (result_router_tx, _result_router_rx) = mpsc::channel(16);
++        let task_monitor = crate::node::background_task_monitor::BackgroundTaskMonitor::new();
++        let op_manager = OpManager::new(
++            notification_tx,
++            ops_ch_channel,
++            &node_config,
++            crate::tracing::DynamicRegister::new(vec![]),
++            connection_manager,
++            
+```
+
+**File**: `crates/core/src/operations/connect.rs` (modified, +534/-32)
+```diff
+@@ -2249,13 +2249,58 @@ pub(crate) fn prepare_join_request(
+     }
+ }
+ 
++/// RAII guard that releases a pending reservation acquired by
++/// `join_ring_request_inner` only if the address still carries the exact
++/// monotonic reservation token we created. Prevents an exiting or timed-out
++/// round from wiping a fresher reservation made by an overlapping round.
++struct OwnedReservationGuard<'a> {
++    op_manager: &'a OpManager,
++    addr: SocketAddr,
++    token: u64,
++}
++
++impl<'a> OwnedReservationGuard<'a> {
++    fn new(op_manager: &'a OpManager, addr: SocketAddr, token: u64) -> Self {
++        Self {
++            op_manager,
++            addr,
++            token,
++        }
++    }
++}
++
++impl Drop for OwnedReservationGuard<'_> {
++    fn drop(&mut self) {
++        self.op_manager
++            .ring
++            .connection_manager
++            .release_pending_reservation_if_token(self.addr, self.token);
++    }
++}
++
+ #[tracing::instrument(fields(peer = %op_manager.ring.connection_manager.pub_key), skip_all)]
+ pub(crate) async fn join_ring_request(
+     gateway: &PeerKeyLocation,
+     op_manager: &OpManager,
+     overall_timeout: Option<std::time::Duration>,
++    round_cancel: Option<tokio_util::sync::CancellationToken>,
+ ) -> Result<(), OpError> {
++    join_ring_request_inner(gateway, op_manager, overall_timeout, true, round_cancel)
++        .await
++        .map(|_| ())
++}
++
++async fn join_ring_request_inner(
++    gateway: &PeerKeyLocation,
++    op_manager: &OpManager,
++    overall_timeout: Option<std::time::Duration>,
++    count_jitter_failure: bool,
++    round_cancel: Option<tokio_util::sync::CancellationToken>,
++) -> Result<usize, OpError> {
+     use crate::node::ConnectionError;
++    if round_cancel.as_ref().is_some_and(|c| c.is_cancelled()) {
++        return Ok(0);
++    }
+     let gateway_location = gateway.location().ok_or_else(|| {
+         tracing::error!(
+             phase = "error",
+@@ -2269,13 +2314,14 @@ pub(crate) async fn join_ring_request(
+         OpError::ConnError(ConnectionError::LocationUnknown)
+     })?;
+ 
+-    if !op_manager
++    let Some(token) = op_manager
+         .ring
+         .connection_manager
+-        .should_accept(gateway_location, gateway_addr)
+-    {
++        .should_accept_with_token(gateway_location, gateway_addr)
++    else {
+         return Err(OpError::ConnError(ConnectionError::UnwantedConnection));
+-    }
++    };
++    let _reservation_guard = OwnedReservationGuard::new(op_manager, gateway_addr, token);
+ 
+     let own = op_manager.ring.connection_manager.own_location();
+     let base_location = own.location().unwrap_or_else(Location::random);
+@@ -2441,11 +2487,15 @@ pub(crate) async fn join_ring_request(
+         op_manager,
+         own,
+         desired_location,
++        round_cancel,
+         overall_timeout,
+-        op_ctx_task::ClientConnectKind::Standard,
++        op_ctx_task::ClientConnectKind::Bootstrap,
+     )
+     .await;
+-    if jittered.load(std::sync::atomic::Ordering::Relaxed) && !matches!(connected, Ok(n) if n > 0) {
++    if count_jitter_failure
++        && jittered.load(std::sync::atomic::Ordering::Relaxed)
++        && !matches!(connected, Ok(n) if n > 0)
++    {
+         // A jittered attempt ended without a connection: the next one
+         // jitters further (#4362). Gap-targeted attempts never touched the
+         // counter, as before.
+@@ -2454,7 +2504,7 @@ pub(crate) async fn join_ring_request(
+             .connection_manager
+             .increment_connect_jitter_failures(Instant::now());
+     }
+-    connected.map(|_| ())
++    connected
+ }
+ 
+ /// Resolve the socket address of a gateway selected for a version probe.
+@@ -2632,12 +2682,30 @@ pub(crate) async fn initial_join_procedure(
+                             // Driver returns Ok(()) on internal timeout
+                             // — same outcome as the legacy "timed out"
+                             // branch.
+-                            match join_ring_request(&peer, &op_mgr, Some(CACHED_PEER_TIMEOUT)).await
++                            match join_ring_request_inner(
++                                &peer,
++                                &op_mgr,
++                                Some(CACHED_PEER_TIMEOUT),
++                                false,
++                                None,
++                            )
++                            .await
+                             {
+-                                Ok(()) => {
+-                                    tracing::info!(peer = %peer, "Reconnected to cached peer");
++                                Ok(n) if n > 0 => {
++                                    tracing::info!(
++                                        peer = %peer,
++                                        connected = n,
++                                        "Reconnected to cached peer"
++                                    );
+                                     true
+                                 }
++                                Ok(_) => {
++                          
+```
+
+**File**: `crates/core/src/operations/connect/bootstrap.rs` (modified, +292/-25)
+```diff
+@@ -5,7 +5,9 @@
+ //! TTL before sending the next, so a joiner whose first CONNECTs went nowhere
+ //! sat idle for a full TTL. Live replies are too slow to cut a CONNECT short
+ //! instead (first reply p50 3.5 s but p95 41 s; 37% of CONNECTs that are
+-//! answered at all are answered after 6 s), so nothing here abandons one:
++//! answered at all are answered after 6 s), so active rounds normally run to
++//! completion unless cancelled on host suspend/resume or saturated isolation
++//! recovery (where only the oldest round is cancelled):
+ //!
+ //! - [`BootstrapPacer`]: rounds overlap. The join loop and the maintenance
+ //!   loop share one pacer; a round may start once the backoff since the last
+@@ -34,8 +36,8 @@
+ //! Paced rounds put at most [`MAX_OUTSTANDING_BOOTSTRAP_ROUNDS`] of this
+ //! peer's bootstrap CONNECTs on a gateway at once; a join-loop round started
+ //! while the peer still had a connection is unpaced and can add one more. The
+-//! cost in a healthy mass join is up to three times the relayed CONNECT state
+-//! at gateways, and three times the acceptor reservations, per joiner while it
++//! cost in a healthy mass join is up to four times the relayed CONNECT state
++//! at gateways, and four times the acceptor reservations, per joiner while it
+ //! has no connection.
+ 
+ use std::collections::{HashMap, VecDeque};
+@@ -45,6 +47,7 @@ use std::time::Duration;
+ 
+ use parking_lot::Mutex;
+ use tokio::time::Instant;
++use tokio_util::sync::CancellationToken;
+ 
+ use crate::config::GlobalRng;
+ use crate::util::backoff::ExponentialBackoff;
+@@ -63,12 +66,11 @@ pub(crate) const MAX_CONCURRENT_ACCEPTOR_DIALS: usize = 4;
+ ///
+ /// A round sends one CONNECT per gateway, so this is also the most of this
+ /// peer's paced bootstrap CONNECTs any one gateway sees at a time (an unpaced
+-/// round started while the peer still had a connection can add one). Three
+-/// lets the
+-/// joiner retry twice while its first CONNECTs are still in the slow tail of
+-/// live replies (p90 27 s), and stops it there: more rounds into gateways that
+-/// have not answered three only multiply the load on them.
+-pub(crate) const MAX_OUTSTANDING_BOOTSTRAP_ROUNDS: usize = 3;
++/// round started while the peer still had a connection can add one). Four lets
++/// the joiner retry three times while earlier CONNECTs are still in the slow
++/// tail of live replies (p90 27 s), and stops it there: more rounds into
++/// gateways that have not answered four only multiply the load on them.
++pub(crate) const MAX_OUTSTANDING_BOOTSTRAP_ROUNDS: usize = 4;
+ 
+ /// Consecutive bootstrapping CONNECTs through one gateway that must miss its
+ /// `ObservedAddress` deadline before the link is treated as dead and
+@@ -202,6 +204,14 @@ struct GatewayLiveness {
+     backed_off: Option<Instant>,
+ }
+ 
++/// An in-flight bootstrap round tracked by [`BootstrapPacer`].
++#[derive(Debug)]
++struct ActiveRound {
++    id: u64,
++    started_at: Instant,
++    cancel: CancellationToken,
++}
++
+ /// Spacing of bootstrap rounds, shared by `initial_join_procedure` and the
+ /// maintenance loop's zero-connection bootstrap.
+ ///
+@@ -239,6 +249,11 @@ pub(crate) struct BootstrapPacer {
+     /// [`CONNECTION_PERSISTS`]: it answers "how many rounds in a row have
+     /// brought nothing", which the update check on handshake failure reads.
+     rounds_without_connection: u32,
++    /// Monotonic id allocator for active bootstrap rounds.
++    next_round_id: u64,
++    /// Per-round cancellation tokens for currently running bootstrap rounds,
++    /// allocated under the pacer mutex in `try_begin` and removed on guard drop.
++    active_rounds: Vec<ActiveRound>,
+ }
+ 
+ impl BootstrapPacer {
+@@ -257,6 +272,34 @@ impl BootstrapPacer {
+             connected_since: None,
+             last_issued: None,
+             rounds_without_connection: 0,
++            next_round_id: 1,
++            active_rounds: Vec::with_capacity(MAX_OUTSTANDING_BOOTSTRAP_ROUNDS),
++        }
++    }
++
++    /// Cancel all active rounds older than `OPERATION_TTL`, or the single
++    /// oldest uncancelled round if none are that old yet. Keeps younger rounds
++    /// inside the slow reply tail alive while freeing at least one saturated
++    /// slot.
++    fn cancel_oldest_rounds(&mut self, now: Instant) {
++        let mut cancelled_any = false;
++        for round in &self.active_rounds {
++            if now.saturating_duration_since(round.started_at) >= crate::config::OPERATION_TTL
++                && !round.cancel.is_cancelled()
++            {
++                round.cancel.cancel();
++                cancelled_any = true;
++            }
++        }
++        if !cancelled_any {
++            if let Some(oldest) = self
++                .active_rounds
++                .iter()
++                .filter(|r| !r.cancel.is_cancelled())
++                .min_by_key(|r| (r.started_at, r.id))
++            {
++                oldest.cancel.cancel();
++            }
          }
      }
  
-```
-
-**File**: `crates/core/src/node/network_bridge/priority_select.rs` (modified, +110/-4)
-```diff
-@@ -89,6 +89,20 @@ where
-     /// the Handshake channel are force-polled first to prevent starvation.
-     high_priority_streak: u32,
+@@ -378,6 +421,22 @@ impl BootstrapPacer {
+         if recent {
  
-+    /// Counts consecutive items returned from channels polled ahead of P5
-+    /// ConnBridge (P1 Notification, P2 Handshake, P3 OpExecution, P4
-+    /// PeerConnection). When this reaches MAX_PRE_BRIDGE_BURST, P5 ConnBridge
-+    /// gets a bounded fair turn so sustained P1/P3/P4 traffic cannot starve
-+    /// `rx_bridge_cmd` indefinitely. P2 Handshake still takes precedence over
-+    /// P5 fair turns while Handshake items are ready.
-+    pre_bridge_streak: u32,
-+
-+    /// Remaining items in the current P5 ConnBridge anti-starvation fair turn.
-+    /// Reset immediately if `conn_bridge` returns Pending or closes, and still
-+    /// yields to Phase 0 / Phase 1a (Handshake + Tier-2) when
-+    /// `high_priority_streak` hits MAX_HIGH_PRIORITY_BURST.
-+    conn_bridge_fair_remaining: u32,
-+
-     /// P7/P8 items batch-drained during a Phase 1 force-poll. Returned with
-     /// absolute priority in Phase 0 so a backlog clears in O(N) rather than
-     /// O(N × burst). See `poll_next` Phase 1 for the full rationale (#4056).
-@@ -143,6 +157,8 @@ where
-             client_transaction_closed: false,
-             executor_transaction_closed: false,
-             high_priority_streak: 0,
-+            pre_bridge_streak: 0,
-+            conn_bridge_fair_remaining: 0,
-             p7_buffer: VecDeque::new(),
-             p8_buffer: VecDeque::new(),
-             p7_close_pending: false,
-@@ -155,6 +171,18 @@ where
-     /// of connection lifecycle events and client/executor transactions under
-     /// sustained high-priority traffic. See issues #3074, #3224.
-     pub(crate) const MAX_HIGH_PRIORITY_BURST: u32 = 32;
-+
-+    /// Maximum consecutive P1-P4 items before granting P5 ConnBridge a bounded
-+    /// fair turn, preventing sustained P1-P4 traffic from starving
-+    /// `rx_bridge_cmd` (`ev_listener_tx`). Matches `MAX_HIGH_PRIORITY_BURST`
-+    /// so normal bursts below the anti-starvation threshold preserve strict
-+    /// priority ordering.
-+    pub(crate) const MAX_PRE_BRIDGE_BURST: u32 = 32;
-+
-+    /// Maximum consecutive P5 ConnBridge items drained per anti-starvation turn
-+    /// (bounded so ConnBridge drains efficiently under P1-P4 load while
-+    /// preserving Handshake and Tier-2 burst bounds).
-+    pub(crate) const CONN_BRIDGE_FAIR_QUOTA: u32 = 8;
- }
- 
- impl<H, C, E> Stream for PrioritySelectStream<H, C, E>
-@@ -336,6 +364,70 @@ where
-             // (incrementing streak past MAX) or re-enters Phase 1 directly.
-         }
- 
-+        // Phase 1b: Bounded anti-starvation fairness for P5 ConnBridge.
-+        // Runs strictly AFTER Phase 0 (P7/P8 buffer drain) and Phase 1a
-+        // (Handshake + Tier-2 anti-starvation), so Handshake and Tier-2 burst
-+        // bounds are never loosened while sustained P1/P3/P4 traffic can no
-+        // longer starve `rx_bridge_cmd` indefinitely. When `conn_bridge` has
-+        // queued items, also yields to Handshake (P2) so P5 never preempts
-+        // connection lifecycle events (gated on `!conn_bridge.is_empty()` so
-+        // an empty bridge cannot invert P2 ahead of P1 after Phase 1a).
-+        let mut conn_bridge_polled_in_phase1 = false;
-+        let mut handshake_polled_in_phase1b = false;
-+        if !this.conn_bridge_closed
-+            && (this.conn_bridge_fair_remaining > 0
-+                || this.pre_bridge_streak >= Self::MAX_PRE_BRIDGE_BURST)
-+        {
-+            if !force_polled_in_phase1
-+                && !this.handshake_closed
-+                && !this.conn_bridge.as_ref().is_empty()
-+            {
-+                handshake_polled_in_phase1b = true;
-+                match Pin::new(&mut this.handshake_handler).poll_next(cx) {
-+                    Poll::Ready(Some(event)) => {
-+                        this.high_priority_streak = this.high_priority_streak.saturating_add(1);
-+                        this.pre_bridge_streak = this.pre_bridge_streak.saturating_add(1);
-+                        return Poll::Ready(Some(SelectResult::Handshake(Some(event))));
-+                    }
-+                    Poll::Ready(None) => {
-+                        this.handshake_closed = true;
-+                        return Poll::Ready(Some(SelectResult::Handshake(None)));
-+                    }
-+                    Poll::Pending => {}
-+                }
-+            }
-+            conn_bridge_polled_in_phase1 = true;
-+            match Pin::new(&mut this.conn_bridge).poll_next(cx) {
-+                Poll::Ready(Some(msg)) => {
-+                    if this.conn_bridge_fair_remaining > 0 {
-+                        this.conn_bridge_fair_remaining -= 1;
-+                    } else {
-+                        this.conn_bridge_fair_remaining =
-+                            Self::CONN_BRIDGE_FAIR_QUOTA.saturating_sub(1);
-+                    }
-+                    this.pre_bridge_streak = 0;
-+                    this.high_priority_streak = this.high_
-```
-
-**File**: `crates/core/src/node/network_bridge/priority_select/tests.rs` (modified, +869/-0)
-```diff
-@@ -3089,6 +3089,875 @@ async fn test_anti_starvation_includes_handshake() {
-     );
- }
- 
-+/// Regression test (Fix 2a): sustained P1 (Notification) traffic must not starve
-+/// P5 (`ConnBridge` / `rx_bridge_cmd`). Before this fix, P5 had no anti-starvation
-+/// protection, so all 200 P1 items drained before the first `ConnBridge` item.
-+#[tokio::test]
-+#[test_log::test]
-+async fn test_anti_starvation_conn_bridge_serviced_under_p1_load() {
-+    const P1_COUNT: usize = 200;
-+    const P5_COUNT: usize = 20;
-+
-+    let (notif_tx, notif_rx) = mpsc::channel(P1_COUNT + 10);
-+    let (_, op_rx) = mpsc::channel(1);
-+    let (_, conn_event_rx) = mpsc::channel(1);
-+    let (bridge_tx, bridge_rx) = mpsc::channel(P5_COUNT + 10);
-+    let (_, node_rx) = mpsc::channel(1);
-+
-+    for _ in 0..P1_COUNT {
-+        notif_tx.send(dummy_notif_msg()).await.unwrap();
-+    }
-+    for _ in 0..P5_COUNT {
-+        bridge_tx
-+            .send(P2pBridgeEvent::NodeAction(NodeEvent::Disconnect {
-+                cause: None,
-+            }))
-+            .await
-+            .unwrap();
-+    }
-+    drop(notif_tx);
-+    drop(bridge_tx);
-+
-+    let stream = PrioritySelectStream::new(
-+        notif_rx,
-+        op_rx,
-+        bridge_rx,
-+        create_mock_handshake_stream(),
-+        node_rx,
-+        MockClientStream,
-+        MockExecutorStream,
-+        conn_event_rx,
-+    );
-+    tokio::pin!(stream);
-+
-+    let events = drain_stream(&mut stream, P1_COUNT + P5_COUNT + 20).await;
-+
-+    let total_notif = events.iter().filter(|&&e| e == "notification").count();
-+    let total_bridge = events.iter().filter(|&&e| e == "conn_bridge").count();
-+    assert_eq!(total_notif, P1_COUNT, "all P1 notifications received");
-+    assert_eq!(total_bridge, P5_COUNT, "all P5 conn_bridge events received");
-+
-+    let first_bridge_idx = events
-+        .iter()
-+        .position(|&e| e == "conn_bridge")
-+        .expect("ConnBridge events must be present");
-+    let last_notif_idx = events
-+        .iter()
-+        .rposition(|&e| e == "notification")
-+        .expect("Notification events must be present");
-+
-+    let pre_bridge_burst = PrioritySelectStream::<
-+        MockHandshakeStream,
-+        MockClientStream,
-+        MockExecutorStream,
-+    >::MAX_PRE_BRIDGE_BURST as usize;
-+    let bridge_quota = PrioritySelectStream::<
-+        MockHandshakeStream,
-+        MockClientStream,
-+        MockExecutorStream,
-+    >::CONN_BRIDGE_FAIR_QUOTA as usize;
-+
-+    assert_eq!(
-+        first_bridge_idx, pre_bridge_burst,
-+        "First ConnBridge must fire at exact MAX_PRE_BRIDGE_BURST ({pre_bridge_burst}), got {first_bridge_idx}"
-+    );
-+    assert!(
-+        first_bridge_idx < last_notif_idx,
-+        "ConnBridge must interleave with P1, not wait until all P1 drain"
-+    );
-+    // Verify the first fair turn drains exactly `CONN_BRIDGE_FAIR_QUOTA`
-+    // consecutive ConnBridge items and then yields back to P1.
-+    for offset in 0..bridge_quota {
-+        assert_eq!(
-+            events[pre_bridge_burst + offset],
-+            "conn_bridge",
-+            "fair turn item {offset} should be conn_bridge"
-+        );
-+    }
-+    assert_eq!(
-+        events[pre_bridge_burst + bridge_quota],
-+        "notification",
-+        "after draining CONN_BRIDGE_FAIR_QUOTA ({bridge_quota}) items, stream must yield back to P1"
-+    );
-+}
-+
-+/// Regression test (Phase 1b closure): when `conn_bridge` closes while P1 has
-+/// ready items, `SelectResult::ConnBridge(None)` must be emitted immediately
-+/// and exactly once (never swallowed by Phase 2 returning a P1 item).
-+#[tokio::test]
-+#[test_log::test]
-+async fn test_conn_bridge_closure_emitted_once_under_p1_load() {
-+    use futures::StreamExt;
-+
-+    const P1_COUNT: usize = 64;
-+    let pre_bridge_burst = PrioritySelectStream::<
-+        MockHandshakeStream,
-+        MockClientStream,
-+        MockExecutorStream,
-+    >::MAX_PRE_BRIDGE_BURST as usize;
-+
-+    let (notif_tx, notif_rx) = mpsc::channel(P1_COUNT + 4);
-+    let (_, op_rx) = mpsc::channel(1);
-+    let (_, conn_event_rx) = mpsc::channel(1);
-+    let (bridge_tx, bridge_rx) = mpsc::channel::<P2pBridgeEvent>(1);
-+    let (_, node_rx) = mpsc::channel(1);
-+
-+    for _ in 0..P1_COUNT {
-+        notif_tx.send(dummy_notif_msg()).await.unwrap();
-+    }
-+    // Close conn_bridge immediately while P1 is saturated.
-+    drop(bridge_tx);
-+    drop(notif_tx);
-+
-+    let stream = PrioritySelectStream::new(
-+        notif_rx,
-+        op_rx,
-+        bridge_rx,
-+        create_mock_handshake_stream(),
-+        node_rx,
-+        MockClientStream,
-+        MockExecutorStream,
-+        conn_event_rx,
-+    );
-+    tokio::pin!(stream);
-+
-+    let mut notif_seen = 0usize;
-+    let mut bridge_close_positions = Vec::new();
-+    let mut step = 0usize;
-+    while let Ok(Some(item)) = timeout(Duration::from_millis(100), stream.as_mut().next()).await {
-+        match item {
-+            SelectResult::Notification(Some(_)) => notif_seen += 1,
-+            SelectResult::ConnBridge(None) => b
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6627** (2026-12-05): fix: retry a PUT whose payload stream the transport gave up, instead of a false local success (@sanity)
+- **PR #6625** (2026-12-05): fix(network): fix startup join, bootstrap rounds, and reservation leaks (@sanity)
 - **PR #6624** (2026-12-05): fix: pre-join local GET cache, delegate error logs, QUIC stall message (@sanity)
 - **PR #6622** (2026-12-05): fix: isolate delta fan-out, quarantine cost evictions, harden streams (@sanity)
 - **PR #6621** (2026-12-05): fix(release-agent): build riverctl for announcements from a refreshed detached worktree (@sanity)
 - **PR #6620** (2026-12-05): fix(gateway): single-query systemd unit check, not list-unit-files | grep -q (@sanity)
-- **PR #6619** (2026-12-05): build: sync main to 0.2.172 after release (@sanity)
-- **PR #6618** (2026-12-05): fix: bypass bridge self-loop, guard P5/null-tx, scale gateway queues (@sanity)
 
 ---
 
@@ -3363,48 +2911,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway): single-query systemd unit check, not list-unit-files | grep -q
+## X. retry a PUT whose payload stream the transport gave up, instead of a false local
 
 **RULE**:
-When implementing operations in `.claude/rules/bug-prevention-patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c51f3ea`: gateway): single-query systemd unit check, not list-unit-files | grep -q. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d1d496e`: retry a PUT whose payload stream the transport gave up, instead of a false local success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/bug-prevention-patterns.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-candidate sites across all of `scripts/`. The gateway-tooling sites have since
-been fixed (v0.2.172 rollout): `deploy-local-gateway.sh` and
-`gateway-auto-update.sh` piped `systemctl list-unit-files` into `grep -q`, and a
-present unit read as missing, which aborted a deploy after the binary swap (SIGPIPE
-under `pipefail` is the likely cause; it was not reproduced, 0/500 at idle). They
-now ask one unpiped question (`unit_is_loaded`, `systemctl show -p LoadState`)
-with a bounded retry and four distinct outcomes (loaded, not-found, unusable,
-unknown), and their `launchctl list | grep -q`, `openssl version | grep -q` and
-`deploy-to-gateways.sh` journal-check, the cgroup read in `deploy-local-gateway.sh` and the `rustsec-watch.sh` self-test sites capture the output first. Keep it
-that way: do not re-pipe a command's output into `grep -q` under `pipefail`, and
-do not collapse "could not ask" into "no".
+for it), as does a payload stream the transport dropped (#6592: the loopback
+streaming branch awaits the transport's `StreamSendOutcome`, capped at
+`STREAMING_ATTEMPT_TIMEOUT_CAP`; on `Dropped` it emits `TransactionOrphaned {
+tx, peer: hop }`, so it reaches the driver as a lost connection and the hop is
+blamed and excluded. `EgressAbandoned`, this node's own uplink deadline, is
+not undelivered: like `Delivered`, the attempt is left to its reply or its
+stall watchdog). When an attempt ended as a lost
+connection (a real one or a `Dropped` stream), no untried peer is left and the
+cap still allows one, the driver asks that hop once more if it is still
+connected (`reask_live_hop`, once per PUT): a stream failure usually leaves the
+connection up, and on a one-peer node that hop is the only retry. A dispatch
+failure clears the hop, so it is never re-asked.
+Each undelivered attempt raises the advancement cap by one, up to
+parked driver. The PUT originator-loopback relay also emits
+`TransactionOrphaned` for a payload stream the transport dropped (`Dropped`, #6592),
+with the connection usually still up, so `PeerDisconnected` does not prove
+the connection is gone. The cause travels **through 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-candidate sites across all of `scripts/`. Two that look worth a closer read
-when someone next touches those files, neither investigated here:
-`deploy-to-gateways.sh`'s health check pipes 100 journalctl lines into
-`grep -q` and consumes the status, and `deploy-local-gateway.sh` pipes
-`systemctl list-unit-files` (47 KB on one ordinary host, and it grows with the
-machine) into `grep -q` at five sites. Both would fail in the safe direction —
-reporting a healthy service as unhealthy — which is precisely the direction
-that survives unnoticed.
+for it). Each undelivered attempt raises the advancement cap by one, up to
+parked driver. The cause travels **through the waiter channel itself**:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c51f3ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d1d496e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

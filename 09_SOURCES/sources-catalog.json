@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "d49f08d1a16636fe3cdcfe5195fec1921588a3927a72c3648d32d60534dd7310",
-    "lastHarvestedAt": "2026-12-01T19:20:42.087Z",
+    "contentHash": "e30ed8a18fba8801a492282510c770f57a41aa7020a72a26dc09e6b463684357",
+    "lastHarvestedAt": "2026-12-05T16:24:53.788Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "6c51f3ea",
+    "sourceVersion": "9d1d496e",
     "license": "NOASSERTION",
-    "contentHash": "ca3135569a0b5bb713c45ef93efbe6daa8c09f41e8deccb551ffbe22485a06ac",
-    "lastHarvestedAt": "2026-12-05T10:01:51.644Z",
+    "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
+    "lastHarvestedAt": "2026-12-05T16:25:05.326Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "1a966bc4",
+    "sourceVersion": "9975503b",
     "license": "Apache-2.0",
-    "contentHash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
-    "lastHarvestedAt": "2026-12-04T18:58:37.800Z",
+    "contentHash": "a9406519d36e6c9f39f1fd35464cd1b437c12bf4c6a100f40886db3a119e12fa",
+    "lastHarvestedAt": "2026-12-05T16:25:02.828Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {
