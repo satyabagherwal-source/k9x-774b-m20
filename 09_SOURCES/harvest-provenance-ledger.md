@@ -16425,3 +16425,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T12:40:53.772Z |
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `d9304863` | Multi-dimensional audit evidence | 2026-12-05T12:40:56.834Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `057cb155` | Multi-dimensional audit evidence | 2026-12-05T12:41:06.661Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-05T12:51:11.626Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `19242b38` | Multi-dimensional audit evidence | 2026-12-05T12:51:13.116Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `96f268ee` | Multi-dimensional audit evidence | 2026-12-05T12:51:22.719Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ee52b9a7` | Multi-dimensional audit evidence | 2026-12-05T12:51:27.285Z |

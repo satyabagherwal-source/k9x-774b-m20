@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T12:41:15.693Z",
+  "last_updated": "2026-12-05T12:51:35.078Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -9421,8 +9421,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "7f3a9b1923887338e9430a448ff16f5043b551ea9539324d2f2dd7f6402bb190",
-      "created_at": "2026-12-04T20:39:09.872Z"
+      "content_hash": "da59449b44ae91eed49a86b06686d98c36f9c68dbb8a0caef24a7d38a0365d86",
+      "created_at": "2026-12-05T12:51:23.262Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -9499,8 +9499,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "89262336f2359c9e8c20d49e88b49800e8371fa1b90f9c43d92fbff1423fa12b",
-      "created_at": "2026-12-04T20:40:23.711Z"
+      "content_hash": "b85a89e0da85baf147cb7ece59c2f4ba25cbed76cb97bec68770442b7a527429",
+      "created_at": "2026-12-05T12:51:35.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -10936,8 +10936,8 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-research-knowledge-intelligence-alissonerdx-bf.md",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
-      "content_hash": "6592b2c11b3ad4820d8ceea8d7e5d623bb353927fe196a0751b8cf657f05db3b",
-      "created_at": "2026-12-01T17:10:37.007Z"
+      "content_hash": "eff7634a84f0f49e127b701a0f23cbd177f5f169d6c9a8b51eee0831f88b725f",
+      "created_at": "2026-12-05T12:51:11.916Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants",
@@ -11242,8 +11242,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "0986a126b2859167db1eb262bd5fea92922e97cf343da92e2872173721472bc8",
-      "created_at": "2026-12-04T04:14:43.889Z"
+      "content_hash": "86580a0cbbcf0fcb85c5d884707dbeb11d554dbcd71fe74861f501af304dd280",
+      "created_at": "2026-12-05T12:51:13.671Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11287,8 +11287,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "26b66da1c16428d65878e9553f75dbd627df29ac855a4896ac931eb61ad73608",
-      "created_at": "2026-12-04T04:14:55.432Z"
+      "content_hash": "b3a6cb9a4d23f2cd9669c1261cd6f9cf1fc354d53070806250b2840ae02f12bc",
+      "created_at": "2026-12-05T12:51:31.773Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -15494,8 +15494,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "b0e5a8435fac873cae407a65c047fb0f622636d3705227c011a890e3ff03d03a",
-      "created_at": "2026-12-04T12:45:34.572Z"
+      "content_hash": "e5e1de6ab9ffd7b062c5152ec661821d5b38e3808f6df5d689f9746752c89d1a",
+      "created_at": "2026-12-05T12:51:27.810Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -31307,8 +31307,8 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
-      "content_hash": "6f3359e16afc248187ae8f91c4eefa50b8578b00ae37bab23c5fb184cc372828",
-      "created_at": "2026-12-01T17:10:52.497Z"
+      "content_hash": "d1b3f474a88b157caff333fe4408e8e55f5ecc93034192e3419f13feba55fded",
+      "created_at": "2026-12-05T12:51:32.528Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants",

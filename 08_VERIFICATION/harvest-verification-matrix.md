@@ -16392,3 +16392,7 @@
 | `CYCLE-20261205-I806` | `2026-12-05T12:40:53.766Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`cd1187a7...`) |
 | `CYCLE-20261205-IAD8` | `2026-12-05T12:40:56.828Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12437` | Yes (`7da28d32...`) |
 | `CYCLE-20261205-IHY7` | `2026-12-05T12:41:06.655Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12438` | Yes (`646798bf...`) |
+| `CYCLE-20261205-VGQS` | `2026-12-05T12:51:11.620Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`90d751a7...`) |
+| `CYCLE-20261205-VHW6` | `2026-12-05T12:51:13.110Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`7b042463...`) |
+| `CYCLE-20261205-VPAY` | `2026-12-05T12:51:22.714Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12439` | Yes (`7434553d...`) |
+| `CYCLE-20261205-VSTS` | `2026-12-05T12:51:27.280Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12440` | Yes (`9b09b445...`) |

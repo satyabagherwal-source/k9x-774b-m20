@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "2d0bd37e396c7f532155beae606acab2b0263305c55b806764b86ed1d16d2820",
-    "lastHarvestedAt": "2026-12-01T17:10:36.735Z",
+    "contentHash": "90d751a703b61ffef7971616a57659f38b1634a1286faa87858d52f5e7dd95ba",
+    "lastHarvestedAt": "2026-12-05T12:51:11.626Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "aee2aad4",
+    "sourceVersion": "96f268ee",
     "license": "MIT",
-    "contentHash": "9764b4fb75a5ca1c9ddf6d1d6cb1a6f035d054973a61df4283095b6375400466",
-    "lastHarvestedAt": "2026-12-04T20:39:09.330Z",
+    "contentHash": "7434553dec58c0cff42d595a1082522fc3cd1023c02c5c6629ca151f79f55d08",
+    "lastHarvestedAt": "2026-12-05T12:51:22.719Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "cfdd612d",
+    "sourceVersion": "ee52b9a7",
     "license": "NOASSERTION",
-    "contentHash": "3a79a92147f64069155d8f2f2b5562ef0c84712286868a25ebe7ce5a3880561e",
-    "lastHarvestedAt": "2026-12-04T12:45:34.025Z",
+    "contentHash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
+    "lastHarvestedAt": "2026-12-05T12:51:27.285Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "c135b62a",
+    "sourceVersion": "19242b38",
     "license": "Apache-2.0",
-    "contentHash": "fd13e4dc841fef62ce8df8cd9e876cf30b21565af1a26aa551dfdabac457d576",
-    "lastHarvestedAt": "2026-12-04T04:14:43.341Z",
+    "contentHash": "7b04246303105ae24ad8a381b181f037235b7386b2eb03137f1857e10048c0cb",
+    "lastHarvestedAt": "2026-12-05T12:51:13.116Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
