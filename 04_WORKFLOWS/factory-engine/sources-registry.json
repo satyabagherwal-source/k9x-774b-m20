@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T12:18:59.362Z",
+    "lastChecked": "2026-12-05T13:02:15.603Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T12:18:59.362Z"
+    "lastVerified": "2026-12-05T13:02:15.603Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T12:51:30.968Z",
-    "lastVerified": "2026-12-05T12:51:30.968Z",
+    "lastChecked": "2026-12-05T13:02:21.251Z",
+    "lastVerified": "2026-12-05T13:02:21.251Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2298,12 +2298,12 @@
     "lastVerified": "2026-12-05T00:26:00.898Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T07:02:33.192Z",
-    "lastVerified": "2026-12-05T07:02:33.192Z",
+    "lastChecked": "2026-12-05T13:02:10.476Z",
+    "lastVerified": "2026-12-05T13:02:10.476Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2312,7 +2312,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1c437cb9"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3030,12 +3031,12 @@
     "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T17:22:07.241Z",
-    "lastVerified": "2026-12-01T17:22:07.241Z",
+    "lastChecked": "2026-12-05T13:02:03.055Z",
+    "lastVerified": "2026-12-05T13:02:03.055Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "f5d46a46b4b497b9a958cb9b1294574d232edad02f690f4235bb3ae4cdd631ef",
+    "contentHash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4338,14 +4339,14 @@
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:06:40.338Z",
-    "lastVerified": "2026-12-04T13:06:40.338Z",
+    "lastChecked": "2026-12-05T13:02:16.364Z",
+    "lastVerified": "2026-12-05T13:02:16.364Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
+    "contentHash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4912,9 +4913,9 @@
   "telemt-telemt": {
     "name": "telemt",
     "officialUrl": "https://github.com/telemt/telemt",
-    "lastChecked": "2026-12-04T04:24:21.489Z",
+    "lastChecked": "2026-12-05T13:02:00.435Z",
     "revisionIdentifier": "dac7aeee",
-    "lastVerified": "2026-12-04T04:24:21.489Z"
+    "lastVerified": "2026-12-05T13:02:00.435Z"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
     "name": "stabilityai/stable-diffusion-3-medium",
@@ -6418,14 +6419,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T15:41:57.352Z",
-    "lastVerified": "2026-12-04T15:41:57.352Z",
+    "lastChecked": "2026-12-05T13:02:10.978Z",
+    "lastVerified": "2026-12-05T13:02:10.978Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
+    "contentHash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10346,9 +10347,9 @@
   "aakira-napier": {
     "name": "Napier",
     "officialUrl": "https://github.com/AAkira/Napier",
-    "lastChecked": "2026-12-02T23:48:19.038Z",
+    "lastChecked": "2026-12-05T13:02:05.577Z",
     "revisionIdentifier": "50835e2e",
-    "lastVerified": "2026-12-02T23:48:19.038Z"
+    "lastVerified": "2026-12-05T13:02:05.577Z"
   },
   "agamm-pseo-next": {
     "name": "pseo-next",

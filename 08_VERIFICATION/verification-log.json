@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-8Q2L",
-    "timestamp": "2026-12-03T22:18:02.109Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-8U3N",
-    "timestamp": "2026-12-03T22:18:07.331Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "9980484fd190d52302505904638dcb58bb1e795880a9c72cffa9855d8644d3a2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-LGGU",
-    "timestamp": "2026-12-03T22:27:56.190Z",
-    "repository": "LiquidAI/LFM3-VL-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-    "contentHash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-Y1D5",
     "timestamp": "2026-12-03T22:37:43.145Z",
     "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9FZW",
+    "timestamp": "2026-12-05T13:02:03.836Z",
+    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9ML6",
+    "timestamp": "2026-12-05T13:02:12.378Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-9QQM",
+    "timestamp": "2026-12-05T13:02:17.758Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

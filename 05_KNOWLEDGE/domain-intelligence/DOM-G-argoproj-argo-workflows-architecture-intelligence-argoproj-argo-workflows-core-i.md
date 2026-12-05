@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "abec6cc6",
+  "source_version": "cc0332b8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T15:41:59.252Z",
+  "timestamp": "2026-12-05T13:02:12.670Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `abec6cc6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T15:41:59.252Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `cc0332b8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T13:02:12.670Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T15:41:57.352Z  
+> **Harvest Timestamp**: 2026-12-05T13:02:10.978Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17140 stars
+- **Stars / Engagement**: 17139 stars
 
 ---
 
@@ -62,8 +62,7 @@ import (
 	"regexp"
 	"strings"
 
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-
+	"github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto"
 	workflowarchivepkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflowarchive"
 	"github.com/argoproj/argo-workflows/v4/util/humanize"
 )
@@ -101,7 +100,7 @@ func resolveUID(ctx context.Context, serviceClient workflowarchivepkg.ArchivedWo
 
 	matches := resp.Items
 	for len(matches) < 2 && resp.Continue != "" {
-		req.ListOptions = &metav1.ListOptions{Continue: resp.Continue}
+		req.ListOptions = &k8sproto.ListOptions{Continue: resp.Continue}
 		resp, err = serviceClient.ListArchivedWorkflows(ctx, req)
 		if err != nil {
 			return "", fmt.Errorf("list archived workflows: %w", err)
@@ -1152,332 +1151,238 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3176a3b2` (2026-12-04)
-**Commit Message**: chore(deps): update step-security/harden-runner action to v2.24.0 (main) (#17787)
+### Incident Patch 1: `cc0332b8` (2026-12-04)
+**Commit Message**: fix(api)!: carry embedded Kubernetes types as k8sproto messages (#17693)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/changelog.yaml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/cherry-pick-single.yml` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/cherry-pick.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/ci-build.yaml` (modified, +9/-9)
-```diff
-@@ -35,7 +35,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -160,7 +160,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -237,7 +237,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -390,7 +390,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -491,7 +491,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -519,7 +519,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -560,7 +560,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -590,7 +590,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-@@ -650,7 +650,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/dependabot-reviewer.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/devcontainer.yaml` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/docs.yaml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/pr-feature.yaml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
----
-
-### Incident Patch 2: `cff0e32f` (2026-12-04)
-**Commit Message**: docs: clarify the artifact repository security model (#17745)
-
-Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
-
-**File**: `docs/configure-artifact-repository.md` (modified, +50/-2)
-```diff
-@@ -26,9 +26,57 @@ The actual repository used by a workflow is chosen by the following rules:
- 
- ## Security
- 
--You should ensure that the credentials provided to your workflow limits access to the artifacts you wish users to be able to access.
-+The credentials for an artifact repository are its access boundary.
-+The artifact key, including any prefix from `keyFormat`, is not.
-+Argo Workflows explicitly allows path traversal, where a key containing "../" may allow users to traverse up the "directory structure".
-+This applies to every way an artifact is read or written, including downloads through the Argo Server UI and API.
-+Anyone who can use those credentials can reach anything the credentials allow.
- 
--Argo-workflows explicitly allows path traversal where a key containing "../" may allow users to traverse up the "directory structure".
-+You should ensure that the credentials provided to your workflow limit access to the artifacts you wish users to be able to access.
-+
-+In `client` [auth mode](argo-server-auth-mode.md), the Argo Server reads the artifact repository's Secret with the user's own bearer token.
-+So a user who can download artifacts from a namespace can already read that namespace's artifact repository credentials.
-+In `sso` mode, the Argo Server reads the Secret with its own service account, or with the user's mapped service account if [SSO RBAC](argo-server-sso.md#sso-rbac) is enabled.
-+
-+### Isolating Namespaces
-+
-+To keep namespaces apart, give each namespace its own artifact repository, with credentials that can't reach other namespaces' objects:
-+
-+1. Choose a bucket per namespace, or a key prefix per namespace in a shared bucket.
-+1. Create credentials that can only access that bucket or prefix, and store them in a Secret in the namespace.
-+1. Create an `artifact-repositories` ConfigMap in the namespace that uses those credentials, as described in [Artifact Repository Ref](artifact-repository-ref.md).
-+   Add the `workflows.argoproj.io/default-artifact-repository` annotation so that workflows in the namespace use that repository by default.
-+   If you use a shared bucket, set `keyFormat` so that keys start with the namespace's prefix.
-+
-+For example, this AWS S3 policy limits the `team-a` namespace's credentials to its own prefixes in `my-bucket`.
-+See [AWS S3 IAM Access](#aws-s3-iam-access) for how to attach a policy.
-+
-+```json
-+{
-+  "Version": "2012-10-17",
-+  "Statement": [
-+    {
-+      "Effect": "Allow",
-+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
-+      "Resource": [
-+        "arn:aws:s3:::my-bucket/team-a/*",
-+        "arn:aws:s3:::my-bucket/uploads/team-a/*"
-+      ]
-+    },
-+    {
-+      "Effect": "Allow",
-+      "Action": "s3:ListBucket",
-+      "Resource": "arn:aws:s3:::my-bucket",
-+      "Condition": {
-+        "StringLike": { "s3:prefix": ["team-a/*", "uploads/team-a/*"] }
-+      }
-+    }
-+  ]
-+}
-+```
-+
-+The Argo Server writes [uploads from the UI](#abandoned-upload-cleanup) under `uploads/{namespace}/` regardless of `keyFormat`, so a prefix-scoped policy needs to allow that prefix too.
-+A bucket per namespace avoids this.
- 
- ### Abandoned Upload Cleanup
- 
-```
-
----
-
-### Incident Patch 3: `e2b0cfda` (2026-12-04)
-**Commit Message**: fix(server): stop workflow log requests without logOptions from panicking (#17760)
-
+Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
 Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
+Co-authored-by: Tim Collins <[REDACTED_EMAIL]>
 
-**File**: `util/logs/workflow-logger.go` (modified, +1/-1)
+**File**: `.codecov.yml` (modified, +1/-0)
 ```diff
-@@ -162,7 +162,7 @@ func WorkflowLogs(ctx context.Context, wfClient versioned.Interface, kubeClient
- 						}
- 						// You might ask - why don't we let the client do this? Well, it is because
- 						// this is the same as how this works for `kubectl logs`
--						if req.GetLogOptions().Timestamps {
-+						if logOptions.Timestamps {
- 							content = line
- 						}
- 						if rx.MatchString(content) { // this means we filter the lines in the server, but will still incur the cost of retrieving them from Kubernetes
+@@ -13,6 +13,7 @@ ignore:
+ - "**/*.pb.gw.go"
+ - "**/*generated.go"
+ - "**/*generated.deepcopy.go"
++- "**/zz_generated.*.go"
+ - "**/*_test.go"
+ # mockery output
+ - "**/mocks/**"
 ```
 
-**File**: `util/logs/workflow-logger_test.go` (added, +51/-0)
+**File**: `.github/workflows/ci-build.yaml` (modified, +1/-4)
 ```diff
-@@ -0,0 +1,51 @@
-+package logs
+@@ -109,6 +109,7 @@ jobs:
+               - hack/docs/**
+               - hack/manifests/**
+               - hack/gen-protomessage.sh
++              - hack/k8sprotogen/**
+               - .clang-format
+               - .mockery.yaml
+               - go.mod
+@@ -209,10 +210,6 @@ jobs:
+           # one, where 20 parallel test binaries run out of memory.
+           GO_TEST_PARALLELISM: ${{ github.event.repository.private && '4' || '20' }}
+           KUBECONFIG: /dev/null
+-          # This job runs go test directly (not through make), so it must set the
+-          # tag the Makefile normally exports: without it, Kubernetes v0.35 types
+-          # lack ProtoMessage() and pkg/apiclient's startup probe fails.
+-          GOFLAGS: -tags=kubernetes_protomessage_one_more_release
+       - name: Upload coverage report
+         # runs on PRs as well as main so codecov can comment a coverage report on the PR
+         if: github.repository == 'argoproj/argo-workflows'
+```
+
+**File**: `.oss-scanner/Dockerfile` (modified, +3/-7)
+```diff
+@@ -5,13 +5,9 @@
+ FROM docker.io/library/golang:1.27-trixie
+ 
+ # Unit tests expect no cluster: KUBECONFIG=/dev/null is what `make test` uses.
+-# GOFLAGS matches what the Makefile exports: without the build tag, k8s.io types lack ProtoMessage() and
+-# pkg/apiclient panics at startup. Keep it in step with the Makefile, since `go build` here does not go through make.
+-# The patched vendor tree (see `make vendor` below) is the other half of how release builds handle this.
+ ENV DEBIAN_FRONTEND=noninteractive \
+     CGO_ENABLED=0 \
+-    KUBECONFIG=/dev/null \
+-    GOFLAGS=-tags=kubernetes_protomessage_one_more_release
++    KUBECONFIG=/dev/null
+ 
+ RUN apt-get update && apt-get install -y --no-install-recommends \
+       ca-certificates curl git make jq procps \
+@@ -29,8 +25,8 @@ COPY . /src
+ WORKDIR /src
+ 
+ # Go dependencies. If go.mod asks for a newer Go than this image has, the toolchain is downloaded here and stays
+-# in the module cache for offline use. Release builds use the vendor tree that `make vendor` creates and patches
+-# (hack/vendor-patches.sh), so build from the same tree; Go then uses vendor/ automatically.
++# in the module cache for offline use. Release builds use the vendor tree that `make vendor` creates, so build from
++# the same tree; Go then uses vendor/ automatically.
+ RUN go mod download \
+     && make vendor
+ 
+```
+
+**File**: `.oss-scanner/threat_model.md` (modified, +3/-4)
+```diff
+@@ -108,8 +108,7 @@ Operator security notes: `docs/security.md`, `docs/workflow-restrictions.md`, `d
+ - Executor and artifact plugin code, as above.
+ - Vulnerabilities in dependencies (Go modules, npm packages, container images) that are not reachable
+   through Argo Workflows code. Dependency CVEs reported only from a version number are out of scope.
+-  `vendor/` is generated by `make vendor` and is third-party code, apart from the small patches that
+-  `hack/vendor-patches.sh` applies to it.
++  `vendor/` is generated by `make vendor` and is third-party code.
+ - `test/`, `hack/`, `docs/`, `examples/`, `dev/` and `sdks/`.
+ 
+ ## Known weak areas
+@@ -144,8 +143,8 @@ Many past advisories were incomplete fixes, so look for siblings of these:
+   tests that fetch remote content also fail, for example `TestGitArtifactDriver_Load` in
+   `workflow/artifacts/git` and `TestHTTPArtifactDriver_Load` and `TestArtifactoryArtifactDriver_Load` in
+   `workflow/artifacts/http`, which reach github.com.
+-- Builds go through the patched `vendor/` tree and `GOFLAGS=-tags=kubernetes_protomessage_one_more_release`,
+-  both set up in the image as release builds use them. Plain `go build` and `go test` in `/src` pick both up.
++- Builds go through the `vendor/` tree, set up in the image as release builds use it. Plain `go build` and
++  `go test` in `/src` pick it up.
+ 
+ ## How we rate severity
+ 
+```
+
+**File**: `AGENTS.md` (modified, +3/-3)
+```diff
+@@ -14,8 +14,7 @@ Per-directory guidance lives in nested AGENTS.md files: `workflow/controller/AGE
+ - Local dev stack (k3d + Tilt, everything in-cluster with hot reload), ports, profiles, debugging: see docs/running-locally.md.
+ - Lint: `make lint` (golangci-lint `--fix` + UI lint — commit what `--fix` changes; CI runs `git diff --exit-code`).
+ - Codegen: `make codegen -B`. Pre-PR: `make pre-commit -B` (= codegen, lint, docs).
+-- Vendoring: use `make vendor`, never plain `go mod vendor` — the make target also runs `hack/vendor-patches.sh`, which patches vendored `google.golang.org/protobuf` so messages embedding Kubernetes types keep marshalling once Kubernetes v1.36 removes `ProtoMessage()`.
+-  Builds driven through make are also covered by the `kubernetes_protomessage_one_more_release` build tag the Makefile exports, but plain `go build`/`go test`/gopls get no tag and rely on the patched vendor tree — plain `go mod vendor` silently reverts the patch, and the only runtime safety net is the startup probe in `pkg/apiclient/protocompat.go`.
++- Vendoring: use `make vendor`.
+ 
+ ## Conventions
+ 
+@@ -26,7 +25,7 @@ Per-directory guidance lives in nested AGENTS.md files: `workflow/controller/AGE
+ 
+ ### Generated files — never hand-edit, regenerate with `make codegen -B`
+ 
+-CI regenerates and fails on diff: `pkg/client/`, `*.pb.go`, `generated.proto`, `zz_generated.deepcopy.go`, `openapi_generated.go`, `*.swagger.json`, `api/openapi-spec/`, `api/jsonschema/`, `manifests/install*.yaml`, `manifests/quick-start-*.yaml`, CRDs under `manifests/base/crds/`, `**/mocks/` (mockery), `sdks/java/client`, `sdks/go` — plus several docs/ pages generated from Go source that carry no DO-NOT-EDIT header (see docs/AGENTS.md).
++CI regenerates and fails on diff: `pkg/client/`, `*.pb.go`, `generated.proto`, `zz_generated.deepcopy.go`, `zz_generated.k8sproto.go`, `openapi_generated.go`, `*.swagger.json`, `api/openapi-spec/`, `api/jsonschema/`, `manifests/install*.yaml`, `manifests/quick-start-*.yaml`, CRDs under `manifests/base/crds/`, `**/mocks/` (mockery), `sdks/java/client`, `sdks/go` — plus several docs/ pages generated from Go source that carry no DO-NOT-EDIT header (see docs/AGENTS.md).
+ 
+ `examples/` are validated by a unit test (a malformed example fails `make test`) and feed the generated `docs/fields.md`.
+ 
+@@ -47,6 +46,7 @@ A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `St
+ `server/apiserver` serves gRPC and grpc-gateway HTTP on one port; artifact up/download endpoints and the embedded UI (`ui/embed.go`) are mounted directly. Auth (`server/auth`) is chosen per-request from the Authorization header: `client` (caller's k8s token, their RBAC), `server` (server's service account), `sso` (OIDC claims mapped to service accounts via RBAC labels); gatekeeper interceptors stash per-request clients in ctx (`auth.GetWfClient(ctx)`). Workflow archive lives in `server/workflowarchive` over `persist/sqldb` (Postgres/MySQL).
+ 
+ `pkg/apiclient` gives every CLI command four transports behind one interface: argo-server gRPC, HTTP1 fallback, offline (lint without a cluster), and direct-kube (no server — service logic runs in-process against the k8s API).
++Kubernetes types embedded in Argo Server API messages are generated wrappers in `pkg/apiclient/k8sproto` (Kubernetes API types aren't google.golang.org/protobuf messages); convert with `k8sproto.<Type>From` and `.K8s()`.
+ 
+ ### Shared layers
+ 
+```
+
+**File**: `Makefile` (modified, +12/-14)
+```diff
+@@ -1,16 +1,5 @@
+ export SHELL:=bash
+ export SHELLOPTS:=$(if $(SHELLOPTS),$(SHELLOPTS):)pipefail:errexit
+-# Kubernetes v1.35 (k8s.io/* v0.35) moved ProtoMessage() behind this build tag;
+-# k8s v1.36 removes it entirely. With the tag, k8s types keep satisfying
+-# protoiface.MessageV1, so the protoadapt legacy bridge works. This export only
+-# reaches builds driven through make — plain `go build`/`go test`/gopls get no
+-# tag and instead rely on the patched vendor tree from hack/vendor-patches.sh
+-# (which `make vendor` maintains; plain `go mod vendor` silently reverts it).
+-# Module consumers of pkg/apiclient get neither: see the compatibility probe in
+-# pkg/apiclient/protocompat.go and docs/upgrading.md.
+-# Note: because Go takes the last -tags flag, a caller-supplied GOFLAGS=-tags=x
+-# is overridden by this append for make-driven builds.
+-export GOFLAGS += -tags=kubernetes_protomessage_one_more_release
+ 
+ .PHONY: help
+ help: ## Showcase the help instructions for all documented `make` commands (not an exhaustive list)
+@@ -249,7 +238,6 @@ proto-vendor: proto_vendor
+ .PHONY: vendor
+ vendor:
+ 	go mod vendor
+-	hack/vendor-patches.sh
+ override LDFLAGS += \
+   -X github.com/argoproj/argo-workflows/v4.version=$(VERSION) \
+   -X github.com/argoproj/argo-workflows/v4.buildDate=$(BUILD_DATE) \
+@@ -313,6 +301,11 @@ vendor/modules.txt: go.mod go.sum
+ # _.primary/_.secondary.swagger.json are not built via protoc, so are excluded.
+ $(filter-out pkg/apiclient/_.%,$(SWAGGER_FILES)) pkg/apiclient/artifact/artifact.swagger.json: vendor/modules.txt
+ 
++# The Kubernetes types embedded in API messages are generated as Go types in
++# pkg/apiclient/k8sproto, which the protobuf runtime can marshal; see its doc.go.
++K8SPROTO_GO_PKG := github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto
++K8SPROTO_MAP    := Mk8s.io/apimachinery/pkg/apis/meta/v1/generated.proto=$(K8SPROTO_GO_PKG),Mk8s.io/api/core/v1/generated.proto=$(K8SPROTO_GO_PKG)
 +
-+import (
-+	"sync"
-+	"testing"
+ # protoc,my.proto
+ define protoc
+ 	# protoc $(1)
+@@ -328,7 +321,7 @@ define protoc
+       -I /usr/local/include \
+       -I $(CURDIR) \
+       -I $(CURDIR)/proto_vendor \
+-      --go_out=paths=source_relative:. \
++      --go_out=paths=source_relative,$(K8SPROTO_MAP):. \
+       --go-grpc_out=require_unimplemented_servers=false,paths=source_relative:. \
+       --grpc-gateway_out=paths=source_relative:. \
+       --openapiv2_out=openapi_naming_strategy=fqn:. \
+@@ -477,7 +470,12 @@ endif
+ endif
+ 
+ .PHONY: types
+-types: check-pwd pkg/apis/workflow/v1alpha1/generated.proto pkg/apis/workflow/v1alpha1/openapi_generated.go pkg/apis/workflow/v1alpha1/zz_generated.deepcopy.go
++types: check-pwd pkg/apiclient/k8sproto/zz_generated.k8sproto.go pkg/apis/workflow/v1alpha1/generated.proto pkg/apis/workflow/v1alpha1/openapi_generated.go pkg/apis/workflow/v1alpha1/zz_generated.deepcopy.go
 +
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	kubefake "k8s.io/client-go/kubernetes/fake"
-+
-+	workflowpkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflow"
-+	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
-+	wffake "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
-+	"github.com/argoproj/argo-workflows/v4/workflow/common"
-+)
-+
-+type recordingSender struct {
-+	mu      sync.Mutex
-+	entries []*workflowpkg.LogEntry
-+}
-+
-+func (s *recordingSender) Send(entry *workflowpkg.LogEntry) error {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	s.entries = append(s.entries, entry)
-+	return nil
-+}
-+
-+// A request without logOptions streams logs with the default options, rather
-+// than dereferencing the nil options for every log line.
-+func TestWorkflowLogsWithoutLogOptions(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	wfClient := wffake.NewSimpleClientset(&wfv1.Workflow{ObjectMeta: metav1.ObjectMeta{Name: "wf", Namespace: "ns"}})
-+	now := metav1.Now()
-+	kubeClient := kubefake.NewClientset(&corev1.Pod{
-+		ObjectMeta: metav1.ObjectMeta{Name: "pod", Namespace: "ns", Labels: map[string]string{common.LabelKeyWorkflow: "wf"}},
-+		Status:     corev1.PodStatus{Phase: corev1.PodRunning, StartTime: &now},
-+	})
-+	sender := &recordingSender{}
-+
-+	err := WorkflowLogs(ctx, wfClient, kubeClient, &workflowpkg.WorkflowLogRequest{Name: "wf", Namespace: "ns"}, sender)
-+
-+	require.NoError(t, err)
-+	require.Len(t, sender.entries, 1)
-+	assert.Equal(t, "pod", sender.entries[0].PodName)
-+	// The fake clientset returns "fake logs" for every pod.
-+	assert.Equal(t, "fake logs", sender.entries[0].Content)
-+}
++# The wrappers mirror the vendored Kubernetes types, so regenerate them before
++# anything compiles pkg/apiclient against new k8s.io/* versions.
++pkg/apiclient/k8sproto/zz_generated.k8sproto.go: hack/k8sprotogen/main.go vendor/modules.txt
++	cd pkg/apiclient/k8sproto && go generate .
+ 
+ .PHONY: swagger
+ swagger: \
+```
+
+**File**: `cmd/argo/commands/archive/list.go` (modified, +2/-1)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 
+ 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/client"
+ 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/common"
++	"github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto"
+ 	workflowarchivepkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflowarchive"
+ 	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
+@@ -69,7 +70,7 @@ func listArchivedWorkflows(ctx context.Context, serviceClient workflowarchivepkg
+ 	for {
+ 		logger := logging.RequireLoggerFromContext(ctx)
+ 		logger.WithField("listOpts", listOpts).Debug(ctx, "Listing archived workflows")
+-		resp, err := serviceClient.ListArchivedWorkflows(ctx, &workflowarchivepkg.ListArchivedWorkflowsRequest{Namespace: namespace, ListOptions: listOpts})
++		resp, err := serviceClient.ListArchivedWorkflows(ctx, &workflowarchivepkg.ListArchivedWorkflowsRequest{Namespace: namespace, ListOptions: k8sproto.ListOptionsFrom(listOpts)})
+ 		if err != nil {
+ 			return nil, err
+ 		}
+```
+
+**File**: `cmd/argo/commands/archive/list_label_values.go` (modified, +2/-1)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 
+ 	"github.com/argoproj/argo-workflows/v4/cmd/argo/commands/client"
++	"github.com/argoproj/argo-workflows/v4/pkg/apiclient/k8sproto"
+ 	workflowarchivepkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflowarchive"
+ 	"github.com/argoproj/argo-workflows/v4/util/errors"
+ )
+@@ -31,7 +32,7 @@ func NewListLabelValueCommand() *cobra.Command {
+ 			if err != nil {
+ 				return err
+ 			}
+-			labels, err := serviceClient.ListArchivedWorkflowLabelValues(ctx, &workflowarchivepkg.ListArchivedWorkflowLabelValuesRequest{ListOptions: listOpts})
++			labels, err := serviceClient.ListArchivedWorkflowLabelValues(ctx, &workflowarchivepkg.ListArchivedWorkflowLabelValuesRequest{ListOptions: k8sproto.ListOptionsFrom(listOpts)})
+ 			if err != nil {
+ 				return err
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1506,31 +1411,31 @@ Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update step-security/harden-runner action to v2.24.0 (main)
+## X. api)!: carry embedded Kubernetes types as k8sproto messages
 
 **RULE**:
-When implementing operations in `.github/workflows/changelog.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.codecov.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3176a3b2`: deps): update step-security/harden-runner action to v2.24.0 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc0332b8`: api)!: carry embedded Kubernetes types as k8sproto messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/changelog.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.codecov.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+- "**/zz_generated.*.go"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3176a3b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc0332b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

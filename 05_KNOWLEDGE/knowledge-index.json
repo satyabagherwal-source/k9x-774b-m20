@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T12:51:35.298Z",
+  "last_updated": "2026-12-05T13:02:24.649Z",
   "total_verified_learnings": 9227,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30986,
+  "total_items": 30991,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115066,9 +115066,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "679cd4bacde9638047de7ec2ca786bf878192d41f6f6d4db4f2ec13d7f069c7f",
+      "content_hash": "fe0efe0fbcda962ef9aa9a5b7778afbd69f706db9942c43738c7301b3e4473c2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T17:22:08.657Z"
+      "persisted_at": "2026-12-05T13:02:04.116Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -212389,8 +212389,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "abec6cc6",
-      "content_hash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
+      "source_version": "cc0332b8",
+      "content_hash": "8a0dc5edba5dc5f67f25045b9757062c56865776f6492083ec6893ac12f9a610",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212478,6 +212478,11 @@
           "number": 12237,
           "title": "update step-security/harden-runner action to v2.24.0 (main)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12441,
+          "title": "!: carry embedded Kubernetes types as k8sproto messages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212485,7 +212490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:41:58.555Z",
+      "verified_at": "2026-12-05T13:02:12.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212539,10 +212544,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "abec6cc6",
-      "content_hash": "9689b661d130b1b2824ce210ae431669dd31876c7f21e2d6fdf9d7a2b4b0b34c",
+      "source_version": "cc0332b8",
+      "content_hash": "ce3ffe30053b6be1270df08745c641b4d049d24049196cb894613a889a382d29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:41:59.813Z"
+      "persisted_at": "2026-12-05T13:02:13.164Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212588,9 +212593,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ca9cc5e20f34f5115c4f4be39bde74a2dfc196e30a609275e00479018357e7a",
+      "content_hash": "df831fb70d18ddd4f64892c9835a9ca92e1fde120bc8bb23607c903850a1424b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:47:20.493Z"
+      "persisted_at": "2026-12-05T13:02:23.585Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -231208,8 +231213,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "cf83ed2d",
-      "content_hash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
+      "source_version": "603f2576",
+      "content_hash": "68b189d50c6d69f9cb4927233589d9018fe44857bfb7756d49689caad7f45c6a",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -231282,6 +231287,11 @@
           "number": 12222,
           "title": "Port to SlateDB v0.18.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12442,
+          "title": "Test deadlines inside the native count program; document its memory contract",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231289,7 +231299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:06:41.521Z",
+      "verified_at": "2026-12-05T13:02:17.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231331,10 +231341,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "52f377c3",
-      "content_hash": "851c1382faf78bbb7fdb903737b8112b27cd75061035177632be51c2b52f56d1",
+      "source_version": "603f2576",
+      "content_hash": "46fcaeae727d0dd55b45e585297c35d58738044d967aac612187e14399577b5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:00:00.018Z"
+      "persisted_at": "2026-12-05T13:02:18.284Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -231343,10 +231353,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "cf83ed2d",
-      "content_hash": "847190752bf9f2a1b0ab3fd562a4544553d158cb7ab50a01d95987207bc07035",
+      "source_version": "603f2576",
+      "content_hash": "9d638aabdec44895bca92dbf75d09a8b0c2c27430d87e592c131245d3c26e921",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:06:42.620Z"
+      "persisted_at": "2026-12-05T13:02:18.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -231380,9 +231390,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "da926f74b3fb93a0616ce3c44ff6ce4e79a7975c7626f06d066dc0293a30cb5c",
+      "content_hash": "85bc286c0199b4115c731ae213f657f7a2f89903797d3fb6d32c365e1a4cd3eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T14:00:05.901Z"
+      "persisted_at": "2026-12-05T13:02:24.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -231392,9 +231402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "328c29054860b1e41a2a5a249b33630c377f04432eaa34911fe90ce2ba54c805",
+      "content_hash": "5e7682fca51f1378fcf796fb56fdb45385fdf093722795b9c5326cb15f229990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:06:48.640Z"
+      "persisted_at": "2026-12-05T13:02:24.649Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -296938,7 +296948,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "f5d46a46b4b497b9a958cb9b1294574d232edad02f690f4235bb3ae4cdd631ef",
+      "content_hash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -296947,7 +296957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T17:22:07.839Z",
+      "verified_at": "2026-12-05T13:02:03.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296964,9 +296974,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f939585452db770f603eb58fd19eb135c998dc5363551c4351671e93b5d1887",
+      "content_hash": "e32993b7c2642ee7a10af79b835aa902eb996e315eab0b048e16232b3c206d4d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T17:22:28.880Z"
+      "persisted_at": "2026-12-05T13:02:21.743Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -338685,10 +338695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "abec6cc6",
-      "content_hash": "934ad2ecb4a6b337405377e309f76f8741fddd3d282cc754ea975b3e319f04df",
+      "source_version": "cc0332b8",
+      "content_hash": "a6e3f2c165010d2f11584ed8fb76d43518a38d32d3ef24d407204e210794b94c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T15:41:59.536Z"
+      "persisted_at": "2026-12-05T13:02:12.926Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -338710,9 +338720,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "33ca16371be8b49d298092047d754cde9c229826b0558bfaced57f66fb8df0b7",
+      "content_hash": "658bd7f60fc9bc52cc993a748573a4a2caa377bf7854658e37f6e4fa81fdddb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T15:47:20.195Z"
+      "persisted_at": "2026-12-05T13:02:23.345Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -429858,6 +429868,70 @@
       "content_hash": "7d982c4c3232b023f6dd7bc8ebd904e71d790cfacd31c77e6f6e94c98473fd8b",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T12:51:27.575Z"
+    },
+    "rule-12441": {
+      "learning_id": "rule-12441",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12441,
+      "title": "!: carry embedded Kubernetes types as k8sproto messages",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "cc0332b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T13:02:12.076Z"
+    },
+    "candidate_directive-carry-embedded-kubernetes-types-as-k8sproto-messages": {
+      "item_id": "candidate_directive-carry-embedded-kubernetes-types-as-k8sproto-messages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9MT9-carry-embedded-kubernetes-types-as-k8sproto-messages.md",
+      "title": "!: carry embedded Kubernetes types as k8sproto messages",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "cc0332b8",
+      "content_hash": "b0991825a5aa114bf6cadb10404204fa23e4e018e3a6723dff0344458b0595fe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T13:02:12.671Z"
+    },
+    "rule-12442": {
+      "learning_id": "rule-12442",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12442,
+      "title": "Test deadlines inside the native count program; document its memory contract",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "603f2576",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T13:02:17.479Z"
+    },
+    "candidate_directive-test-deadlines-inside-the-native-count-program-document-its-memory-contract": {
+      "item_id": "candidate_directive-test-deadlines-inside-the-native-count-program-document-its-memory-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9VO7-test-deadlines-inside-the-native-count-program-document-its-memory-contract.md",
+      "title": "Test deadlines inside the native count program; document its memory contract",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6daf55af5a42d4f6bd58de851afcfbf9a3ed0f19e4ecc0acd4b97711bcc53baf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T13:02:24.155Z"
+    },
+    "candidate_directive-api-carry-embedded-kubernetes-types-as-k8sproto-messages": {
+      "item_id": "candidate_directive-api-carry-embedded-kubernetes-types-as-k8sproto-messages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9UUF-api-carry-embedded-kubernetes-types-as-k8sproto-messages.md",
+      "title": "api)!: carry embedded Kubernetes types as k8sproto messages",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70f448d046efaeae3a5de90eb5ad049e922b63632badc86fee4052b8a4902bfb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T13:02:23.083Z"
     }
   },
   "ai-builder-brain": {

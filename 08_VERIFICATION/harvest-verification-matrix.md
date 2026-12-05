@@ -16396,3 +16396,6 @@
 | `CYCLE-20261205-VHW6` | `2026-12-05T12:51:13.110Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`7b042463...`) |
 | `CYCLE-20261205-VPAY` | `2026-12-05T12:51:22.714Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12439` | Yes (`7434553d...`) |
 | `CYCLE-20261205-VSTS` | `2026-12-05T12:51:27.280Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12440` | Yes (`9b09b445...`) |
+| `CYCLE-20261205-9FZW` | `2026-12-05T13:02:03.836Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`6594d4ec...`) |
+| `CYCLE-20261205-9ML6` | `2026-12-05T13:02:12.378Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12441` | Yes (`8a0dc5ed...`) |
+| `CYCLE-20261205-9QQM` | `2026-12-05T13:02:17.758Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12442` | Yes (`68b189d5...`) |

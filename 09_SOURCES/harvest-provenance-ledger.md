@@ -16429,3 +16429,6 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `19242b38` | Multi-dimensional audit evidence | 2026-12-05T12:51:13.116Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `96f268ee` | Multi-dimensional audit evidence | 2026-12-05T12:51:22.719Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ee52b9a7` | Multi-dimensional audit evidence | 2026-12-05T12:51:27.285Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-05T13:02:03.842Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `cc0332b8` | Multi-dimensional audit evidence | 2026-12-05T13:02:12.384Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `603f2576` | Multi-dimensional audit evidence | 2026-12-05T13:02:17.763Z |

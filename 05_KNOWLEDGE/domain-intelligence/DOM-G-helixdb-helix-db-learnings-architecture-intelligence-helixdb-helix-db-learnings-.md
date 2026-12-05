@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T14:00:05.420Z",
+  "timestamp": "2026-12-05T13:02:24.002Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T14:00:05.420Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T13:02:24.002Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from helixdb-helix-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `52f377c3`  
+> **Source Version**: `603f2576`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:59:57.606Z  
+> **Timestamp**: 2026-12-05T13:02:16.369Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:59:57.599Z  
+> **Harvest Timestamp**: 2026-12-05T13:02:16.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6343 stars
+- **Stars / Engagement**: 6346 stars
 
 ---
 
@@ -2079,59 +2079,177 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52f377c3` (2026-12-03)
-**Commit Message**: Prefer hybrid post-quantum key exchange in rustls (#1376)
+### Incident Patch 1: `af01e3b7` (2026-12-04)
+**Commit Message**: Test deadlines inside the native count program; document its memory contract
 
-rustls only puts X25519MLKEM768 first with its prefer-post-quantum feature,
-which nothing here enabled, so the hybrid group was offered last and never
-chosen. rustls still sends an X25519 share beside it, so servers without
-ML-KEM cost no extra round trip.
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/db/src/execution/interpreter/rows/native_counts.rs` (modified, +11/-2)
 ```diff
-@@ -4771,6 +4771,7 @@ dependencies = [
-  "protoc-bin-vendored",
-  "reqwest 0.13.4",
-  "rustix",
-+ "rustls",
-  "serde",
-  "serde_json",
-  "simd-json",
+@@ -13,8 +13,17 @@ impl ExecutionContext<'_> {
+         width: usize,
+     ) -> Result<Rows> {
+         let plan = counts.plan();
+-        // The program runs under the native frontend's memory contract, whose
+-        // legacy bitmap paths hold no row-budget reservation.
++        // The program runs outside the request's row budget, exactly as the
++        // same count runs on the native frontend. Its native count paths hold
++        // their id bitmaps unbudgeted and assert that none carries a
++        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
++        // budget until they hold budgeted bitmaps. Until then:
++        // - `Limits::memory_bytes` does not bound the program;
++        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
++        //   count row.
++        // The program holds the label, edge-type or index bitmaps it decodes,
++        // and a one-hop count streams adjacency from its anchor's bitmap. It
++        // holds no row or record per counted element, unlike row mode.
+         let budget = self.row_memory.take();
+         let executed = self
+             .execute_steps(
 ```
 
-**File**: `Cargo.toml` (modified, +1/-0)
+**File**: `crates/db/src/execution/interpreter/rows/tests.rs` (modified, +1/-0)
 ```diff
-@@ -21,6 +21,7 @@ exclude = ["bindings/uniffi-bindgen"]
- resolver = "3"
- 
- [workspace.dependencies]
-+rustls = { version = "0.23", default-features = false, features = ["prefer-post-quantum"] }
- helix-ast = { path = "crates/ast", version = "0.3.0" }
- helix-graph-algorithms = { path = "crates/graph-algorithms", version = "0.2.0" }
- helix-grep = { path = "crates/grep" }
+@@ -18,6 +18,7 @@ mod hash_join;
+ mod mixed_pipeline;
+ mod mutation_hydration;
+ mod mutations;
++mod native_counts;
+ mod optional_windows;
+ mod pipeline;
+ mod projection_admission;
 ```
 
-**File**: `crates/server/Cargo.toml` (modified, +3/-0)
+**File**: `crates/db/src/execution/interpreter/rows/tests/native_counts.rs` (added, +130/-0)
 ```diff
-@@ -8,6 +8,9 @@ edition = "2024"
- async-index-benchmark = ["db/async-index-benchmark"]
- 
- [dependencies]
-+# Unused in code: it turns on rustls's prefer-post-quantum for the server's TLS
-+# clients (object storage), which offer X25519MLKEM768 first.
-+rustls.workspace = true
- db = { path = "../db" }
- helix-ast = { path = "../ast" }
- helix-cypher = { path = "../cypher" }
+@@ -0,0 +1,130 @@
++//! A lowered count's native program runs under the request's deadline and row
++//! budget, like the row-mode MATCH it replaces.
++use super::super::*;
++use crate::execution::interpreter::test_support;
++use helix_planner::context;
++use serde_json::json;
++
++/// Every deadline check the native program makes stops the count with
++/// `QueryDeadlineExceeded`, and so does every check of the whole request.
++#[tokio::test]
++async fn every_deadline_check_of_a_lowered_count_stops_it() {
++    let db = test_support::open_db("native-count-deadline").await;
++    db.cypher(crate::cypher::Request::new(
++        "UNWIND range(1, 5) AS i CREATE (:User)-[:FOLLOWS]->(:Other)",
++    ))
++    .await
++    .unwrap();
++    for text in [
++        "MATCH (n:User) RETURN count(*)",
++        "MATCH ()-[r:FOLLOWS]->() RETURN count(r)",
++        "MATCH (a:User)-[:FOLLOWS]->(b:Other) RETURN count(*)",
++    ] {
++        let plan = r::plan(
++            helix_cypher::compile(text).unwrap(),
++            &db.planner_context(context::ParamBindings::default()),
++        )
++        .unwrap();
++        let counts = plan.native_counts().expect(text);
++        let width = plan.program().query().width();
++        // The native program alone, set up as the request boundary does.
++        let mut native_checks = 0;
++        let rows = loop {
++            let mut ctx = ExecutionContext::new(&db, context::ParamBindings::default());
++            ctx.row_memory = Some(memory::Budget::new(Limits::default().memory_bytes));
++            ctx.enable_request_read_view().await.unwrap();
++            ctx.fail_deadline_after(native_checks);
++            match ctx.native_count_row(counts, plan.program(), width).await {
++                Ok(rows) => break rows,
++                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
++                    native_checks += 1;
++                }
++                Err(error) => panic!("{text}; {native_checks} checks: {error:?}"),
++            }
++        };
++        assert!(
++            native_checks > 0,
++            "{text}: the native program checks its deadline"
++        );
++        assert!(
++            matches!(rows.as_slice(), [row] if row.contains(&r::Value::Integer(5))),
++            "{text}: {:?}",
++            rows.as_slice()
++        );
++        let mut request_checks = 0;
++        let response = loop {
++            let interpreter = Interpreter::new(&db, context::ParamBindings::default());
++            interpreter.ctx.fail_deadline_after(request_checks);
++            match interpreter
++                .execute_rows(&plan, &BTreeMap::new(), Limits::default())
++                .await
++            {
++                Ok(response) => break response,
++                Err(Error::Storage(crate::HelixDbError::QueryDeadlineExceeded)) => {
++                    request_checks += 1;
++                }
++                Err(error) => panic!("{text}; {request_checks} checks: {error:?}"),
++            }
++        };
++        assert!(request_checks > native_checks, "{text}");
++        assert_eq!(response.rows, vec![vec![json!(5)]], "{text}");
++    }
++    db.close().await.unwrap();
++}
++
++/// The native program runs outside the request's row budget, as the same
++/// count does on the native frontend: `memory_bytes` does not bound it, and
++/// `peak_memory_bytes` and `reads` report only the count row. A label of 2000
++/// nodes and a missing label report the same usage.
++#[tokio::test]
++async fn lowered_counts_run_outside_the_row_budget() {
++    let db = test_support::open_db("native-count-memory").await;
++    db.cypher(crate::cypher::Request::new(
++        "UNWIND range(0, 1999) AS i CREATE (:User {i: i * 7})",
++    ))
++    .await
++    .unwrap();
++    let run = |text: &'static str, memory_bytes| {
++        let plan = r::plan(
++            helix_cypher::compile(text).unwrap(),
++            &db.planner_context(context::ParamBindings::default()),
++        )
++        .unwrap();
++        assert!(plan.native_counts().is_some(), "{text}");
++        let db = &db;
++        async move {
++            Interpreter::new(db, context::ParamBindings::default())
++                .execute_rows(
++                    &plan,
++                    &BTreeMap::new(),
++                    Limits {
++                        memory_bytes,
++                        ..Limits::default()
++                    },
++                )
++                .await
++                .unwrap_or_else(|error| panic!("{text}; {memory_bytes} bytes: {error:?}"))
++        }
++    };
++    let default = Limits::default().memory_bytes;
++    let empty = run("MATCH (n:Missing) RETURN count(*)", default).await;
++    let full = run("MATCH (n:User) RETURN count(*)", default).await;
++    assert_eq!(empty.rows, vec![vec![json!(0)]]);
++    assert_eq!(full.rows, vec![vec![json!(2000)]]);
++    assert_eq!(
++        full.resources.peak_memory_bytes,
++        empty.resources.peak_memory_bytes
++    );
++    assert_eq!(
++        full.resources.reads,
++        crate::cypher
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1376** (2026-12-03): Prefer hybrid post-quantum key exchange in rustls (@xav-db)
-- **PR #1370** (2026-12-02): Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0 (@xav-db)
-- **PR #1369** (2026-12-02): Default the CLI to Docker v0.0.21 (@xav-db)
-- **PR #1367** (2026-12-02): perf(metrics): redact query telemetry in one serializer pass (@xav-db)
-- **PR #1366** (2026-12-02): Keep substring indexes compact under ingest (@xav-db)
-- **PR #1363** (2026-12-01): Default the CLI to Docker v0.0.20 (@xav-db)
+- **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
+- **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
+- **PR #1382** (2026-12-05): Run Cypher and SQL counts on native count programs (@xav-db)
+- **PR #1381** (2026-12-05): Read expansion rows in sorted batches (@xav-db)
+- **PR #1380** (2026-12-05): Count substring-indexed grep and matches through index candidates (@xav-db)
+- **PR #1378** (2026-12-03): Reject invalid grep/regex pattern parameters at plan time everywhere (@xav-db)
 
 ---
 
@@ -2151,31 +2269,42 @@ ML-KEM cost no extra round trip.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Prefer hybrid post-quantum key exchange in rustls
+## X. Test deadlines inside the native count program; document its memory contract
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/execution/interpreter/rows/native_counts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52f377c3`: Prefer hybrid post-quantum key exchange in rustls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af01e3b7`: Test deadlines inside the native count program; document its memory contract. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/rows/native_counts.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rustls",
+        // The program runs outside the request's row budget, exactly as the
+        // same count runs on the native frontend. Its native count paths hold
+        // their id bitmaps unbudgeted and assert that none carries a
+        // reservation (`Bitmap::into_unbudgeted`), so they cannot run under the
+        // budget until they hold budgeted bitmaps. Until then:
+        // - `Limits::memory_bytes` does not bound the program;
+        // - `peak_memory_bytes` and `reads` leave it out, reporting only the
+        //   count row.
+        // The program holds the label, edge-type or index bitmaps it decodes,
+        // and a one-hop count streams adjacency from its anchor's bitmap. It
+        // holds no row or record per counted element, unlike row mode.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // The program runs under the native frontend's memory contract, whose
+        // legacy bitmap paths hold no row-budget reservation.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52f377c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af01e3b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

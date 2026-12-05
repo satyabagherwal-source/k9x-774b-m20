@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T12:51:35.501Z",
+  "last_updated": "2026-12-05T13:02:24.857Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T10:49:18.661Z",
@@ -98,7 +98,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-04T15:47:17.714Z",
+      "processed_at": "2026-12-05T13:02:22.040Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2473,7 +2473,7 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-04T13:06:47.470Z",
+      "processed_at": "2026-12-05T13:02:23.837Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3398,7 +3398,7 @@
       "staged_for_review": 0
     },
     "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-01T17:22:28.495Z",
+      "processed_at": "2026-12-05T13:02:21.429Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4443,7 +4443,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7983,
+  "total_dossiers_evaluated": 7986,
   "total_canonical_promoted": 753,
-  "total_staged_for_review": 5972
+  "total_staged_for_review": 5974
 }
