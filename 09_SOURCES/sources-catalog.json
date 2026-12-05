@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
-    "lastHarvestedAt": "2026-12-01T15:22:08.099Z",
+    "contentHash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
+    "lastHarvestedAt": "2026-12-05T10:48:41.920Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "13ef7915",
+    "sourceVersion": "5f186a8d",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "76eaed3e63b8ca6d91c8c1de1f97fda4e4b1e30f34827d58c382de5aad1decaa",
-    "lastHarvestedAt": "2026-12-01T13:23:37.982Z",
+    "contentHash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
+    "lastHarvestedAt": "2026-12-05T10:48:37.326Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {

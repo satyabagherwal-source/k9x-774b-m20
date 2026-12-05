@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T10:34:30.998Z",
+  "last_updated": "2026-12-05T10:49:19.953Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30928,
+  "total_items": 30942,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "64ec45739a753c2cb684ed069bd30e4306826457cdac5c7ce3afaca2fbff0ebd",
+      "content_hash": "a0deb04dcd01a75f013b57468c9c48c4283dc5b8943f8d362390a8d8efa84070",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:56:18.234Z"
+      "persisted_at": "2026-12-05T10:49:19.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -295393,16 +295393,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
+      "content_hash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12423,
+          "title": "Hybrid Linear-Full Attention Context Cache Alignment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12424,
+          "title": "Multi-EOS Array Tokenizer Stop-Condition Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12425,
+          "title": "Spatial 3D M-RoPE Dimension Conservation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:22:07.795Z",
+      "verified_at": "2026-12-05T10:48:41.581Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302578,8 +302594,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "13ef7915",
-      "content_hash": "76eaed3e63b8ca6d91c8c1de1f97fda4e4b1e30f34827d58c382de5aad1decaa",
+      "source_version": "5f186a8d",
+      "content_hash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -302612,6 +302628,16 @@
           "number": 11409,
           "title": "fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endia",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12421,
+          "title": "Invariant Sub-Slice Tail Extraction for Truncated Output Serialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12422,
+          "title": "Endian-Safe Wire/State Boundary Translation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302619,7 +302645,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:23:37.658Z",
+      "verified_at": "2026-12-05T10:48:36.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302661,10 +302687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "13ef7915",
-      "content_hash": "7231df6801fce0253b2674f3554d1d2bbbbb86e5ce47e65a50775df97ed8df42",
+      "source_version": "5f186a8d",
+      "content_hash": "af06323dc874bd5021025b037a86b2ad5ee47abd7ab725773803903177be038b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:23:38.614Z"
+      "persisted_at": "2026-12-05T10:48:38.141Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -302673,10 +302699,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "13ef7915",
-      "content_hash": "204e995cf7481dc22267f7569698562e13306afaa2c7262143bfc7c75a29fc42",
+      "source_version": "5f186a8d",
+      "content_hash": "bd08162f80dc0373af1999cb552408385a31168e2ffc7f9b3958cd771941595d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:23:38.915Z"
+      "persisted_at": "2026-12-05T10:48:38.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -302710,9 +302736,9 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e7967b54e931ca26fecaf840fd4033c74e7fd731c1efcb7970c1737b86cc8f2",
+      "content_hash": "92e2979b5aa952adecfeb762fe304f299585f80d1c504747292b7953c75da136",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:35.773Z"
+      "persisted_at": "2026-12-05T10:49:18.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings",
@@ -302722,9 +302748,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustcrypto-hashes-learnings",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "71ba621404b84f9e96c3a791315255c9cb6790795f3b13b595a26c98cfa10f5d",
+      "content_hash": "ae64a005fe25f3684127628f20ae8f0109babc5b3a6e9230d1704f4d8199f4e9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:26:36.078Z"
+      "persisted_at": "2026-12-05T10:49:18.401Z"
     },
     "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct": {
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
@@ -365613,9 +365639,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "43e9ab065e67e2afa10807f7cd96d699109b3f5850cd5b28df6f6aa893157d5d",
+      "content_hash": "f63151812a25b535f1adf3eec531ad33f5ffeff702caa2c0cbe98c65b1880223",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T07:56:17.901Z"
+      "persisted_at": "2026-12-05T10:49:19.699Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -416223,13 +416249,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C7WD-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IQKY-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2da7af3a8796ff690230f2d34c1dc8522c4b41143074a248d0eeda1957665ae9",
+      "content_hash": "b09078cc0325bd001a808934a7238cda23e56d55063e7f9c16113852137b9602",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T07:56:17.540Z"
+      "persisted_at": "2026-12-05T10:49:19.384Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",
@@ -429005,6 +429031,184 @@
       "content_hash": "669f78d35cabef6d2c61f007259dfa2a5c57c81af7e825d83246731a2a169430",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T10:34:30.182Z"
+    },
+    "rule-12421": {
+      "learning_id": "rule-12421",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12421,
+      "title": "Invariant Sub-Slice Tail Extraction for Truncated Output Serialization",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "5f186a8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:48:36.951Z"
+    },
+    "rule-12422": {
+      "learning_id": "rule-12422",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12422,
+      "title": "Endian-Safe Wire/State Boundary Translation",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "5f186a8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:48:36.951Z"
+    },
+    "candidate_directive-invariant-sub-slice-tail-extraction-for-truncated-output-serialization": {
+      "item_id": "candidate_directive-invariant-sub-slice-tail-extraction-for-truncated-output-serialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IP6J-invariant-sub-slice-tail-extraction-for-truncated-output-serialization.md",
+      "title": "Invariant Sub-Slice Tail Extraction for Truncated Output Serialization",
+      "repository": "rustcrypto-hashes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "991a74af36f0002386130bcb308f2b89db6fa02edd2c7b71861ce5f392f9698e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:49:17.564Z"
+    },
+    "candidate_directive-endian-safe-wire-state-boundary-translation": {
+      "item_id": "candidate_directive-endian-safe-wire-state-boundary-translation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IP6K-endian-safe-wire-state-boundary-translation.md",
+      "title": "Endian-Safe Wire/State Boundary Translation",
+      "repository": "rustcrypto-hashes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11a30ac184be185d6c5077f21759b3130508419afdb6850952e1ec4d6a7a072e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T10:49:17.867Z"
+    },
+    "rule-12423": {
+      "learning_id": "rule-12423",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12423,
+      "title": "Hybrid Linear-Full Attention Context Cache Alignment Invariant",
+      "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
+      "source_version": "hf-taichuai-zdtaichu5.0-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:48:41.581Z"
+    },
+    "rule-12424": {
+      "learning_id": "rule-12424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12424,
+      "title": "Multi-EOS Array Tokenizer Stop-Condition Invariant",
+      "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
+      "source_version": "hf-taichuai-zdtaichu5.0-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:48:41.581Z"
+    },
+    "rule-12425": {
+      "learning_id": "rule-12425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12425,
+      "title": "Spatial 3D M-RoPE Dimension Conservation Invariant",
+      "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
+      "source_version": "hf-taichuai-zdtaichu5.0-9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:48:41.581Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-taichuai-zdtaichu5-0-9b-technical-construction-intelligence-taichuai-zdtaichu.md",
+      "title": "Technical Construction Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "source_version": "hf-taichuai-zdtaichu5.0-9b",
+      "content_hash": "6503dc1fe79d547e399f4eee14d0b2418178f76ad57fb221ab575b6e71fbd424",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:48:42.630Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-taichuai-zdtaichu5-0-9b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-taichuai-zdtaichu5-0-9b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-taichuai-zdtaichu5-0-9b-verification-protocol-empirical-defect-shield-for-tai.md",
+      "title": "Verification Protocol: Empirical Defect Shield for TaichuAI/ZDTaichu5.0-9B",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "source_version": "hf-taichuai-zdtaichu5.0-9b",
+      "content_hash": "d62d53717a79fef0e1c305db8a37eba6e48e33c9521259200ab517ef96c13249",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:48:42.941Z"
+    },
+    "candidate_directive-hybrid-linear-full-attention-context-cache-alignment-invariant": {
+      "item_id": "candidate_directive-hybrid-linear-full-attention-context-cache-alignment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1CD-hybrid-linear-full-attention-context-cache-alignment-invariant.md",
+      "title": "Hybrid Linear-Full Attention Context Cache Alignment Invariant",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30882413f69e126a4176c1cdfca60cf31412367e134650e9e0ae6ed6c3f92c62",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:48:46.671Z"
+    },
+    "candidate_directive-multi-eos-array-tokenizer-stop-condition-invariant": {
+      "item_id": "candidate_directive-multi-eos-array-tokenizer-stop-condition-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1CE-multi-eos-array-tokenizer-stop-condition-invariant.md",
+      "title": "Multi-EOS Array Tokenizer Stop-Condition Invariant",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ea4ae496328f785c9ce203347b995f922b58a2c97c8725e3f30c754dc9f3c1f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:48:46.986Z"
+    },
+    "candidate_directive-spatial-3d-m-rope-dimension-conservation-invariant": {
+      "item_id": "candidate_directive-spatial-3d-m-rope-dimension-conservation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1CE-spatial-3d-m-rope-dimension-conservation-invariant.md",
+      "title": "Spatial 3D M-RoPE Dimension Conservation Invariant",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "994e957e4da99206322f983e2a8d59c32080fec9b3cfd46bab58a9824a795f1e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:48:47.266Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-taichuai-zdtaichu5-0-9b-learnings-technical-construction-intelligence-hf-taic.md",
+      "title": "Technical Construction Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19a567d34dbe15ff178e3334e366bfed8e9037d325d2edf50f7e7191aabd0f3b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:48:47.546Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-taichuai-zdtaichu5-0-9b-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-taichuai-zdtaichu5-0-9b-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-taichuai-zdtaichu5-0-9b-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-taichuai-zdtaichu5.0-9b-learnings",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e5752a64cdc49362098446d60548e7bdceaa2188643a2ed7266d0d8613ad0ee",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T10:48:47.790Z"
     }
   },
   "ai-builder-brain": {

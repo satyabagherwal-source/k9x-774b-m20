@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:34:22.305Z",
-  "total_cycles_completed": 15489,
-  "total_learnings_persisted": 15489,
-  "total_rules_promoted": 13453,
+  "last_updated": "2026-12-05T10:48:41.926Z",
+  "total_cycles_completed": 15491,
+  "total_learnings_persisted": 15491,
+  "total_rules_promoted": 13458,
   "history": [
-    {
-      "timestamp": "2026-12-04T20:25:03.211Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:38:55.221Z",
-      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T20:38:57.792Z",
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
@@ -1403,6 +1389,20 @@
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:48:37.332Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:48:41.926Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

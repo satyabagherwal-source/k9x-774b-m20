@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-2IQM",
-    "timestamp": "2026-12-03T20:49:13.822Z",
-    "repository": "FastVideo/FastH3-Omni-Comfy",
-    "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-    "contentHash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-2PR6",
-    "timestamp": "2026-12-03T20:49:22.914Z",
-    "repository": "feathersjs/feathers",
-    "learningId": "learn-github-feathersjs-feathers",
-    "contentHash": "38f5adf6756990f0a9acf9d4f77e79b6f3b7f18fec63544793b4b691ff7910a2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-2V9O",
     "timestamp": "2026-12-03T20:49:30.060Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7462,36 @@
     "contentHash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HU4Q",
+    "timestamp": "2026-12-05T10:48:37.322Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-HXOB",
+    "timestamp": "2026-12-05T10:48:41.915Z",
+    "repository": "TaichuAI/ZDTaichu5.0-9B",
+    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+    "contentHash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

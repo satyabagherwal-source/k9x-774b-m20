@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T10:34:30.484Z",
-  "total_records": 3420,
+  "last_updated": "2026-12-05T10:49:19.699Z",
+  "total_records": 3423,
   "domains": {
     "A": {
       "total": 34,
@@ -2050,7 +2050,7 @@
       ]
     },
     "H": {
-      "total": 841,
+      "total": 844,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2892,7 +2892,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-lear",
         "domain_intelligence-technical-construction-intelligence-ashmotv-h3-style-transfer-lora-core-invarian",
         "DOM-H-7EA34ED1",
-        "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-"
+        "domain_intelligence-technical-construction-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-",
+        "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in",
+        "DOM-H-B48615D9"
       ]
     },
     "I": {
@@ -32984,8 +32987,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "7231df6801fce0253b2674f3554d1d2bbbbb86e5ce47e65a50775df97ed8df42",
-      "created_at": "2026-12-01T13:23:38.614Z"
+      "content_hash": "af06323dc874bd5021025b037a86b2ad5ee47abd7ab725773803903177be038b",
+      "created_at": "2026-12-05T10:48:38.141Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -32993,8 +32996,8 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-learnings-architecture-intelligence-rustcrypto-hashes-learning.md",
       "repository": "rustcrypto-hashes-learnings",
-      "content_hash": "8e7967b54e931ca26fecaf840fd4033c74e7fd731c1efcb7970c1737b86cc8f2",
-      "created_at": "2026-11-30T18:26:35.773Z"
+      "content_hash": "92e2979b5aa952adecfeb762fe304f299585f80d1c504747292b7953c75da136",
+      "created_at": "2026-12-05T10:49:18.153Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-",
@@ -47367,8 +47370,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "43e9ab065e67e2afa10807f7cd96d699109b3f5850cd5b28df6f6aa893157d5d",
-      "created_at": "2026-12-05T07:56:17.901Z"
+      "content_hash": "f63151812a25b535f1adf3eec531ad33f5ffeff702caa2c0cbe98c65b1880223",
+      "created_at": "2026-12-05T10:49:19.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
@@ -59189,6 +59192,58 @@
       "repository": "diggerhq-digger-learnings",
       "content_hash": "3e8611563eeb9428b474ba4c141786c1af9a39e953d091f31069b3c2ee16690b",
       "created_at": "2026-12-05T10:34:28.508Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-taichuai-zdtaichu5-0-9b-technical-construction-intelligence-taichuai-zdtaichu.md",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "content_hash": "6503dc1fe79d547e399f4eee14d0b2418178f76ad57fb221ab575b6e71fbd424",
+      "created_at": "2026-12-05T10:48:42.630Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-taichuai-zdtaichu5-0-9b-learnings-technical-construction-intelligence-hf-taic.md",
+      "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
+      "content_hash": "19a567d34dbe15ff178e3334e366bfed8e9037d325d2edf50f7e7191aabd0f3b",
+      "created_at": "2026-12-05T10:48:47.546Z"
+    },
+    "DOM-H-B48615D9": {
+      "record_id": "DOM-H-B48615D9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Cross-Platform Endianness Inversion in BLAKE2b (BUG-BLAKE-02)",
+      "content": "Code tested exclusively on `x86_64` and `AArch64` can conceal native-endian assumptions. Big-endian architectures must be part of the automated CI matrix via `cross`.",
+      "content_hash": "aa02fd3c27ef258f9d732b5efe7470d2b44ac24ade160535cf8148d6b65a826f",
+      "summary": "BLAKE2 specification specifies 64-bit words in little-endian order. The internal block ingestion cast buffer blocks directly using native-en -> Code tested exclusively on `x86_64` and `AArch64` can conceal native-endian assumptions. Big-endian architectures must be part of the automa",
+      "provenance": {
+        "source_uri": "project://rustcrypto-hashes/rustcrypto-hashes-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:48:47.992Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rustcrypto-hashes)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "GitHub Issue #356, xmpp-rs downstream breakage, PR introducing endian-aware byte swaps."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T10:49:17.145Z"
     }
   }
 }

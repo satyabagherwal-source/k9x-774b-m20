@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T10:20:52.054Z",
+  "updated_at": "2026-12-05T10:49:17.187Z",
   "statistics": {
-    "total_nodes": 754,
+    "total_nodes": 755,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
-      "H": 156,
+      "H": 157,
       "J": 23,
       "K": 58,
       "L": 12,
@@ -16826,6 +16826,28 @@
       ],
       "created_at": "2026-12-05T10:20:52.054Z",
       "updated_at": "2026-12-05T10:20:52.054Z"
+    },
+    "DOM-H-B48615D9": {
+      "id": "DOM-H-B48615D9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Cross-Platform Endianness Inversion in BLAKE2b (BUG-BLAKE-02)",
+      "summary": "BLAKE2 specification specifies 64-bit words in little-endian order. The internal block ingestion cast buffer blocks directly using native-en -> Code tested exclusively on `x86_64` and `AArch64` can conceal native-endian assumptions. Big-endian architectures must be part of the automa",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://rustcrypto-hashes/rustcrypto-hashes-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T10:48:47.992Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rustcrypto-hashes)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-05T10:49:17.187Z",
+      "updated_at": "2026-12-05T10:49:17.187Z"
     }
   },
   "edges": [

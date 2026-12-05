@@ -16398,3 +16398,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T10:34:10.530Z |
 | `learn-github-diggerhq-digger` | `https://github.com/diggerhq/digger` | `b77c1832` | Multi-dimensional audit evidence | 2026-12-05T10:34:17.861Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7b7a9a6d` | Multi-dimensional audit evidence | 2026-12-05T10:34:22.299Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `5f186a8d` | Multi-dimensional audit evidence | 2026-12-05T10:48:37.326Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-05T10:48:41.920Z |
+| `learn-dom-h-b48615d9` | `project://rustcrypto-hashes` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | 2026-12-05T10:49:17.195Z |

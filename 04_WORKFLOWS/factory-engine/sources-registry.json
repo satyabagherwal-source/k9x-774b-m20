@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T10:34:26.293Z",
-    "lastVerified": "2026-12-05T10:34:26.293Z",
+    "lastChecked": "2026-12-05T10:48:46.078Z",
+    "lastVerified": "2026-12-05T10:48:46.078Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T09:51:31.526Z",
-    "lastVerified": "2026-12-05T09:51:31.526Z",
+    "lastChecked": "2026-12-05T10:46:40.709Z",
+    "lastVerified": "2026-12-05T10:46:40.709Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1404,22 +1404,21 @@
     "revisionIdentifier": "6e7c5c23"
   },
   "rustcrypto-hashes": {
-    "name": "hashes",
+    "name": "RustCrypto/hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T05:05:02.607Z",
-    "lastVerified": "2026-12-05T05:05:02.607Z",
+    "lastChecked": "2026-12-05T10:46:40.108Z",
+    "lastVerified": "2026-12-05T10:46:40.108Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "76eaed3e63b8ca6d91c8c1de1f97fda4e4b1e30f34827d58c382de5aad1decaa",
-    "promotedRulesCount": 0,
+    "contentHash": "7d40eb4f7bcef88b00f905f7c31645d3e0401a7cdadd99741c51c899d8ecb1a0",
+    "promotedRulesCount": 2,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "13ef7915"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2273,13 +2272,13 @@
     "officialUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T15:22:07.332Z",
-    "lastVerified": "2026-12-01T15:22:07.332Z",
+    "lastChecked": "2026-12-05T10:46:28.266Z",
+    "lastVerified": "2026-12-05T10:46:28.266Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-    "contentHash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
-    "promotedRulesCount": 0,
+    "contentHash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3718,9 +3717,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-04T08:49:21.871Z",
+    "lastChecked": "2026-12-05T10:46:38.127Z",
     "revisionIdentifier": "4bb74f4c",
-    "lastVerified": "2026-12-04T08:49:21.871Z"
+    "lastVerified": "2026-12-05T10:46:38.127Z"
   },
   "nasiko-labs-nasiko": {
     "name": "Nasiko-Labs/nasiko",
@@ -4300,9 +4299,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-12-04T02:22:46.923Z",
+    "lastChecked": "2026-12-05T10:46:25.667Z",
     "revisionIdentifier": "c262c330",
-    "lastVerified": "2026-12-04T02:22:46.923Z"
+    "lastVerified": "2026-12-05T10:46:25.667Z"
   },
   "hf-black-forest-labs-flux.1-schnell": {
     "name": "black-forest-labs/FLUX.1-schnell",
@@ -5710,9 +5709,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-04T12:30:55.486Z",
+    "lastChecked": "2026-12-05T10:46:33.122Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-04T12:30:55.486Z"
+    "lastVerified": "2026-12-05T10:46:33.122Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -10133,9 +10132,9 @@
   "seabdulbasit-musicapp-kmp": {
     "name": "MusicApp-KMP",
     "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
-    "lastChecked": "2026-12-02T21:49:56.110Z",
+    "lastChecked": "2026-12-05T10:46:30.629Z",
     "revisionIdentifier": "3048f024",
-    "lastVerified": "2026-12-02T21:49:56.110Z"
+    "lastVerified": "2026-12-05T10:46:30.629Z"
   },
   "giuucmp-seoaudit": {
     "name": "seoaudit",

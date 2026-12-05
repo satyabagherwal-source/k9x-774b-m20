@@ -16365,3 +16365,6 @@
 | `CYCLE-20261205-Z9B1` | `2026-12-05T10:34:10.525Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`0421866b...`) |
 | `CYCLE-20261205-ZEYP` | `2026-12-05T10:34:17.857Z` | `diggerhq/digger` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12419` | Yes (`cc3b687b...`) |
 | `CYCLE-20261205-ZIDY` | `2026-12-05T10:34:22.294Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12420` | Yes (`3af6576c...`) |
+| `CYCLE-20261205-HU4Q` | `2026-12-05T10:48:37.322Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12421, Rule 12422` | Yes (`7d40eb4f...`) |
+| `CYCLE-20261205-HXOB` | `2026-12-05T10:48:41.915Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12423, Rule 12424, Rule 12425` | Yes (`3f30c7e1...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:49:17.195Z` | `rustcrypto-hashes` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B48615D9` [Domain H] | Yes (`aa02fd3c...`) |
