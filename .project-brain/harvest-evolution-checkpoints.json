@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T04:54:06.648Z",
+  "last_updated": "2026-12-05T05:05:17.886Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-05T04:41:44.392Z",
+      "processed_at": "2026-12-05T05:05:16.371Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2153,7 +2153,7 @@
       "staged_for_review": 1
     },
     "alibaba-zvec-learnings.md": {
-      "processed_at": "2026-12-04T03:33:29.058Z",
+      "processed_at": "2026-12-05T05:05:14.867Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4173,8 +4173,8 @@
       "staged_for_review": 0
     },
     "hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md": {
-      "processed_at": "2026-12-01T05:57:02.293Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T05:05:14.075Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "android-kotlin-multiplatform-samples-learnings.md": {
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7866,
+  "total_dossiers_evaluated": 7869,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5904
+  "total_staged_for_review": 5906
 }

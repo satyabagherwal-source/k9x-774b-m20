@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T04:54:06.374Z",
+  "last_updated": "2026-12-05T05:05:17.602Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30729,
+  "total_items": 30732,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e5d41fb7a5cac900db531747832e4af8ce755d6f91c66f56845bf119cb7dc31",
+      "content_hash": "234be020e55bb16ab6abef8a915bf8a700086690ca349c88b9b0076d39b31ce9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:41:45.279Z"
+      "persisted_at": "2026-12-05T05:05:17.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cffbc728611035b8d93b83304cbe119c63b0b0f0f1c5b3610603502289e5c4bd",
+      "content_hash": "ac71cbc223f95d7ec5914f3bca7e2bd684d3f5c510354ebac5a764063ed06b3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:41:45.595Z"
+      "persisted_at": "2026-12-05T05:05:17.602Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216461,8 +216461,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "feb863d8",
-      "content_hash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
+      "source_version": "19b6ad83",
+      "content_hash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -216520,6 +216520,11 @@
           "number": 12161,
           "title": "revert turbo rabitq quantizer integration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12360,
+          "title": "expose the per-segment document limit in Python",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216527,7 +216532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T03:33:24.480Z",
+      "verified_at": "2026-12-05T05:05:09.563Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216569,10 +216574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-content-information-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Content & Information Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "0c2e67a2",
-      "content_hash": "845e7ace5388cdcec648b598051eb8e27389a15e5fd9d48535f7c5742ae5fe32",
+      "source_version": "19b6ad83",
+      "content_hash": "d5273357e15fa59d10bc8e7b32dd12c4bf4006e99850488d237e21ad9d8b60f1",
       "domain_letter": "I",
-      "persisted_at": "2026-11-13T20:47:16.937Z"
+      "persisted_at": "2026-12-05T05:05:10.657Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec",
@@ -216581,10 +216586,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "feb863d8",
-      "content_hash": "c4070c90c96b34e5ab1cbccc824cfdd9610d0bc8af25868db68c11af6f2378f6",
+      "source_version": "19b6ad83",
+      "content_hash": "c492b8a1b54d9613fc747e6c1297f0af6064d0562c1b78ec01a6a7258e1c0326",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:33:25.581Z"
+      "persisted_at": "2026-12-05T05:05:10.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -216642,9 +216647,9 @@
       "title": "Content & Information Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "51923df6ccda23a7fd2a752daf240a73ce4f2fc3ffb8b77181012819f8a0b35d",
+      "content_hash": "8ffd51ffa519ed59725a92aaa7a5ac4cc7297071ef6d34e3f1395e1f7b42f1fd",
       "domain_letter": "I",
-      "persisted_at": "2026-11-13T20:47:21.142Z"
+      "persisted_at": "2026-12-05T05:05:15.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec-learnings",
@@ -216654,9 +216659,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd8a751cc1923aa834c0170f8ba1a929929fb16f203a07646de3f4adc06bb617",
+      "content_hash": "49f7bbf905dcd7bd1e72da413ff59fe910d57cc59f4b0f78f60a09ca1081b0f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:33:29.930Z"
+      "persisted_at": "2026-12-05T05:05:16.005Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -368243,13 +368248,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E188-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ARM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "617d95bb3a6c1208c199c0c58ae2cb237ab59972ea4e888484a24ef03883fcfb",
+      "content_hash": "0a05ee9cddbfb0e18e1b9e366dadec531702e9d2080bfa43d16e599a064db361",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T04:41:44.894Z"
+      "persisted_at": "2026-12-05T05:05:16.937Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394739,7 +394744,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
+      "content_hash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "promoted_rules": [],
@@ -394748,7 +394753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:56:15.194Z",
+      "verified_at": "2026-12-05T05:04:55.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394765,9 +394770,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "fc35b54cee32c5f2793a4756e8879d1ea72888acb4edc12315f4d23b2f3095b7",
+      "content_hash": "c2ae44bc6bb97d3ca194f00f17c0172cb170cec8f39144c76c2e30e99c54bbc9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T05:56:15.747Z"
+      "persisted_at": "2026-12-05T05:04:56.566Z"
     },
     "rule-11517": {
       "learning_id": "rule-11517",
@@ -394829,9 +394834,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "062b3bf5b9f8399d0462eeae2a594fa80afca422c70e9c592484fec4f185dd85",
+      "content_hash": "64a014e4d115e28f70e19981cb993bab91345b436cfae7e3428dd48e28f624d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T05:57:02.678Z"
+      "persisted_at": "2026-12-05T05:05:14.505Z"
     },
     "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
       "item_id": "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates",
@@ -426141,6 +426146,44 @@
       "content_hash": "3bab293fc1dbbb37db14f06e5c7b0dbc774d0ef2b35900a2cd46922674972a82",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T04:41:43.477Z"
+    },
+    "rule-12360": {
+      "learning_id": "rule-12360",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12360,
+      "title": "expose the per-segment document limit in Python",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "19b6ad83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T05:05:09.563Z"
+    },
+    "candidate_directive-expose-the-per-segment-document-limit-in-python": {
+      "item_id": "candidate_directive-expose-the-per-segment-document-limit-in-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85O7-expose-the-per-segment-document-limit-in-python.md",
+      "title": "expose the per-segment document limit in Python",
+      "repository": "alibaba/zvec",
+      "source_version": "19b6ad83",
+      "content_hash": "b40896fa9f06935587a9c016b2d94a7fa30359b2533ce1599e1eb0985cd974bb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T05:05:10.328Z"
+    },
+    "candidate_directive-schema-expose-the-per-segment-document-limit-in-python": {
+      "item_id": "candidate_directive-schema-expose-the-per-segment-document-limit-in-python",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-89JY-schema-expose-the-per-segment-document-limit-in-python.md",
+      "title": "schema): expose the per-segment document limit in Python",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4af49b880251368680a530664bbf11cf668154efd95e0b4ee84ef26f7fad700",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T05:05:15.358Z"
     }
   },
   "ai-builder-brain": {

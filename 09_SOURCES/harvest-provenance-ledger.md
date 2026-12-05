@@ -16314,3 +16314,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-05T04:41:22.235Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `f6fe07db` | Multi-dimensional audit evidence | 2026-12-05T04:41:37.988Z |
 | `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-05T04:53:51.295Z |
+| `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-05T05:04:56.166Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `19b6ad83` | Multi-dimensional audit evidence | 2026-12-05T05:05:09.938Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T04:54:05.718Z",
+  "last_updated": "2026-12-05T05:05:16.937Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-E188",
+      "id": "CD-8ARM",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E188-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8ARM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -108593,6 +108593,37 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-95B096-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-85O7",
+      "directive_title": "expose the per-segment document limit in Python",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "19b6ad83",
+      "staged_file": "11_INBOX/candidate-directives/CD-85O7-expose-the-per-segment-document-limit-in-python.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-89JY",
+      "directive_title": "schema): expose the per-segment document limit in Python",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-89JY-schema-expose-the-per-segment-document-limit-in-python.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-3C5E17",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3C5E17-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
     }
   ]

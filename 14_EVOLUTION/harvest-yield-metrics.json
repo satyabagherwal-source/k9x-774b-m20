@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T04:53:51.303Z",
-  "total_cycles_completed": 15418,
-  "total_learnings_persisted": 15418,
-  "total_rules_promoted": 13387,
+  "last_updated": "2026-12-05T05:05:09.946Z",
+  "total_cycles_completed": 15420,
+  "total_learnings_persisted": 15420,
+  "total_rules_promoted": 13388,
   "history": [
-    {
-      "timestamp": "2026-12-04T16:06:34.287Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T16:06:42.768Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T16:17:44.580Z",
       "repository": "internlm/Sage-S2.1-Flash",
@@ -1403,6 +1389,20 @@
       "repository": "baidu/Unlimited-SVG",
       "learningId": "learn-huggingface-baidu-unlimited-svg",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:04:56.174Z",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:05:09.946Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

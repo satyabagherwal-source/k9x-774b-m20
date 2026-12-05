@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T04:53:51.308Z",
+  "last_updated": "2026-12-05T05:05:09.950Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
-      "verified_at": "2026-12-04T03:33:24.793Z",
+      "content_hash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
+      "verified_at": "2026-12-05T05:05:09.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:33:24.793Z"
+      "last_updated": "2026-12-05T05:05:09.949Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -20871,14 +20871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
-      "verified_at": "2026-12-01T05:56:15.500Z",
+      "content_hash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
+      "verified_at": "2026-12-05T05:04:56.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T05:56:15.500Z"
+      "last_updated": "2026-12-05T05:04:56.178Z"
     },
     "netease-youdao/LobsterAI": {
       "repository": "netease-youdao/LobsterAI",

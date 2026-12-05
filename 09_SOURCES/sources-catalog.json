@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "feb863d8",
+    "sourceVersion": "19b6ad83",
     "license": "Apache-2.0",
-    "contentHash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
-    "lastHarvestedAt": "2026-12-04T03:33:24.785Z",
+    "contentHash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
+    "lastHarvestedAt": "2026-12-05T05:05:09.938Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -13805,8 +13805,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
     "sourceVersion": "hf-harness-hub-inkling-2-mini-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
-    "lastHarvestedAt": "2026-12-01T05:56:15.491Z",
+    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
+    "lastHarvestedAt": "2026-12-05T05:04:56.166Z",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
   },
   "netease-youdao-lobsterai": {

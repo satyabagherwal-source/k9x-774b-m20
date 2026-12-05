@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-3D57",
-    "timestamp": "2026-12-03T17:33:55.915Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "8865e80c027ded9bfaa412dc1b4495d17d72f9a2203ad13e5932cac2df58933b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-3HR2",
-    "timestamp": "2026-12-03T17:34:01.886Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-3JCO",
     "timestamp": "2026-12-03T17:34:03.960Z",
     "repository": "rook/rook",
@@ -7492,6 +7462,36 @@
     "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-7UQP",
+    "timestamp": "2026-12-05T05:04:56.161Z",
+    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-85D9",
+    "timestamp": "2026-12-05T05:05:09.933Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

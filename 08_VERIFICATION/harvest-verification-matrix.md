@@ -16281,3 +16281,5 @@
 | `CYCLE-20261205-DJQU` | `2026-12-05T04:41:22.230Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`f374407b...`) |
 | `CYCLE-20261205-DVVZ` | `2026-12-05T04:41:37.967Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12359` | Yes (`5447f0bd...`) |
 | `CYCLE-20261205-TLQ2` | `2026-12-05T04:53:51.290Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f630f516...`) |
+| `CYCLE-20261205-7UQP` | `2026-12-05T05:04:56.161Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`4899e46f...`) |
+| `CYCLE-20261205-85D9` | `2026-12-05T05:05:09.933Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12360` | Yes (`e3245efe...`) |

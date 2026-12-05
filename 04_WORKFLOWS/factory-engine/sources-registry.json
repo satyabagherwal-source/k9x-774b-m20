@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T04:54:02.258Z",
-    "lastVerified": "2026-12-05T04:54:02.258Z",
+    "lastChecked": "2026-12-05T05:05:13.839Z",
+    "lastVerified": "2026-12-05T05:05:13.839Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T04:19:58.715Z",
-    "lastVerified": "2026-12-05T04:19:58.715Z",
+    "lastChecked": "2026-12-05T05:05:07.611Z",
+    "lastVerified": "2026-12-05T05:05:07.611Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1407,8 +1407,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T00:05:40.484Z",
-    "lastVerified": "2026-12-05T00:05:40.484Z",
+    "lastChecked": "2026-12-05T05:05:02.607Z",
+    "lastVerified": "2026-12-05T05:05:02.607Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1726,14 +1726,14 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T03:33:23.361Z",
-    "lastVerified": "2026-12-04T03:33:23.361Z",
+    "lastChecked": "2026-12-05T05:05:08.201Z",
+    "lastVerified": "2026-12-05T05:05:08.201Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
+    "contentHash": "e3245efe42d9d2f356224f798272df363d397f765ee99987f2f6bf93b4cb20d6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2629,9 +2629,9 @@
   "sharkdp-hyperfine": {
     "name": "hyperfine",
     "officialUrl": "https://github.com/sharkdp/hyperfine",
-    "lastChecked": "2026-12-03T21:32:26.447Z",
+    "lastChecked": "2026-12-05T05:04:52.588Z",
     "revisionIdentifier": "c5161524",
-    "lastVerified": "2026-12-03T21:32:26.447Z"
+    "lastVerified": "2026-12-05T05:04:52.588Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -3932,12 +3932,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-events": {
-    "name": "argoproj/argo-events",
+    "name": "argo-events",
     "officialUrl": "https://github.com/argoproj/argo-events",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:05:25.688Z",
-    "lastVerified": "2026-12-04T05:05:25.688Z",
+    "lastChecked": "2026-12-05T05:05:00.074Z",
+    "lastVerified": "2026-12-05T05:05:00.074Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-events",
@@ -3946,7 +3946,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc3f2ab6"
   },
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
@@ -9573,9 +9574,9 @@
   "emergetools-pow": {
     "name": "Pow",
     "officialUrl": "https://github.com/EmergeTools/Pow",
-    "lastChecked": "2026-12-02T17:04:29.498Z",
+    "lastChecked": "2026-12-05T05:04:57.777Z",
     "revisionIdentifier": "1b4b1dda",
-    "lastVerified": "2026-12-02T17:04:29.498Z"
+    "lastVerified": "2026-12-05T05:04:57.777Z"
   },
   "codetot-web-schema-test": {
     "name": "schema-test",
@@ -15698,6 +15699,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-unlimited-svg",
     "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-inkling-2-mini-pi-adapted": {
+    "name": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T05:04:55.172Z",
+    "lastVerified": "2026-12-05T05:04:55.172Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

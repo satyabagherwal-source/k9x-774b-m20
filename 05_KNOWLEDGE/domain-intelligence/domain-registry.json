@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T04:54:06.046Z",
+  "last_updated": "2026-12-05T05:05:17.259Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -10110,8 +10110,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3e5d41fb7a5cac900db531747832e4af8ce755d6f91c66f56845bf119cb7dc31",
-      "created_at": "2026-12-05T04:41:45.279Z"
+      "content_hash": "234be020e55bb16ab6abef8a915bf8a700086690ca349c88b9b0076d39b31ce9",
+      "created_at": "2026-12-05T05:05:17.259Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11775,8 +11775,8 @@
       "title": "Content & Information Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-content-information-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "845e7ace5388cdcec648b598051eb8e27389a15e5fd9d48535f7c5742ae5fe32",
-      "created_at": "2026-11-13T20:47:16.937Z"
+      "content_hash": "d5273357e15fa59d10bc8e7b32dd12c4bf4006e99850488d237e21ad9d8b60f1",
+      "created_at": "2026-12-05T05:05:10.657Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -11802,8 +11802,8 @@
       "title": "Content & Information Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-learnings-content-information-intelligence-alibaba-zvec-learnings-c.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "51923df6ccda23a7fd2a752daf240a73ce4f2fc3ffb8b77181012819f8a0b35d",
-      "created_at": "2026-11-13T20:47:21.142Z"
+      "content_hash": "8ffd51ffa519ed59725a92aaa7a5ac4cc7297071ef6d34e3f1395e1f7b42f1fd",
+      "created_at": "2026-12-05T05:05:15.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-electra-base-discriminator-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-electra-base-discriminator-core-invariant",
@@ -52787,8 +52787,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "content_hash": "fc35b54cee32c5f2793a4756e8879d1ea72888acb4edc12315f4d23b2f3095b7",
-      "created_at": "2026-12-01T05:56:15.747Z"
+      "content_hash": "c2ae44bc6bb97d3ca194f00f17c0172cb170cec8f39144c76c2e30e99c54bbc9",
+      "created_at": "2026-12-05T05:04:56.566Z"
     },
     "DOM-D-41170248": {
       "record_id": "DOM-D-41170248",
@@ -52838,8 +52838,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
-      "content_hash": "062b3bf5b9f8399d0462eeae2a594fa80afca422c70e9c592484fec4f185dd85",
-      "created_at": "2026-12-01T05:57:02.678Z"
+      "content_hash": "64a014e4d115e28f70e19981cb993bab91345b436cfae7e3428dd48e28f624d5",
+      "created_at": "2026-12-05T05:05:14.505Z"
     },
     "DOM-H-80E0B335": {
       "record_id": "DOM-H-80E0B335",
