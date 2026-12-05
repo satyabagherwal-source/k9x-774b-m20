@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T02:24:54.531Z",
+  "updated_at": "2026-12-05T02:35:39.016Z",
   "stats": {
-    "total_discovered": 14425,
-    "approved_pending_harvest": 13710,
+    "total_discovered": 14428,
+    "approved_pending_harvest": 13713,
     "harvested_count": 0,
     "rejected_count": 715,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13711,
+      "COMMUNITY_AND_EXPERT": 13714,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -312375,6 +312375,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
         "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-DBF6F0E9FC4C": {
+      "id": "SRC-DBF6F0E9FC4C",
+      "url": "https://github.com/igorescodro/alkaa",
+      "title": "https://github.com/igorescodro/alkaa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:35:38.741Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
+        "fileName": "igorescodro-alkaa-learnings.md"
+      }
+    },
+    "SRC-0AA27E4C6094": {
+      "id": "SRC-0AA27E4C6094",
+      "url": "https://github.com/user-attachments/assets/20f7f776-1b08-479f-9897-de4d931f186d",
+      "title": "https://github.com/user-attachments/assets/20f7f776-1b08-479f-9897-de4d931f186d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:35:38.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
+        "fileName": "igorescodro-alkaa-learnings.md"
+      }
+    },
+    "SRC-5BD13E1F0A85": {
+      "id": "SRC-5BD13E1F0A85",
+      "url": "https://github.com/mikepenz/AboutLibraries?tab=readme-ov-file",
+      "title": "https://github.com/mikepenz/AboutLibraries?tab=readme-ov-file",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T02:35:39.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
+        "fileName": "igorescodro-alkaa-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T02:24:42.977Z",
+  "last_updated": "2026-12-05T02:35:32.720Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "aa645f5ecd0b4e05c58f556659a730be57b240d1802373394e2d0fb6705e4168",
-      "verified_at": "2026-10-19T14:14:59.753Z",
+      "content_hash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
+      "verified_at": "2026-12-05T02:35:32.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T14:14:59.753Z"
+      "last_updated": "2026-12-05T02:35:32.719Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",
@@ -20511,14 +20511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "content_hash": "72039c2c06df9f61ea2f0ce87557066c1e692910a8cb5c1577faae30b969eaf1",
-      "verified_at": "2026-11-27T01:54:53.525Z",
+      "content_hash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
+      "verified_at": "2026-12-05T02:35:26.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:54:53.525Z"
+      "last_updated": "2026-12-05T02:35:26.275Z"
     },
     "GeoPortApp/GeoPort": {
       "repository": "GeoPortApp/GeoPort",

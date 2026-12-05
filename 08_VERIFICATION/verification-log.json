@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-VI5H",
-    "timestamp": "2026-12-03T15:35:50.693Z",
-    "repository": "Comfy-Org/MOSS-Image",
-    "learningId": "learn-huggingface-comfy-org-moss-image",
-    "contentHash": "5171ec8aef82239b72b3b26b8314af6230a0c35bd045bc6c379d7f916ff6523d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-VO7Z",
-    "timestamp": "2026-12-03T15:35:58.559Z",
-    "repository": "yazinsai/OpenOats",
-    "learningId": "learn-github-yazinsai-openoats",
-    "contentHash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-VS34",
     "timestamp": "2026-12-03T15:36:03.568Z",
     "repository": "Checkmarx/kics",
@@ -7490,6 +7460,36 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-VLIT",
+    "timestamp": "2026-12-05T02:35:26.261Z",
+    "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+    "contentHash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-VQHS",
+    "timestamp": "2026-12-05T02:35:32.704Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

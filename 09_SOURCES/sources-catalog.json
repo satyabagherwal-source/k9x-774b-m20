@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "8524e062",
+    "sourceVersion": "4a81670f",
     "license": "Apache-2.0",
-    "contentHash": "aa645f5ecd0b4e05c58f556659a730be57b240d1802373394e2d0fb6705e4168",
-    "lastHarvestedAt": "2026-10-19T14:14:59.747Z",
+    "contentHash": "cbd9f170c349974717d4896734b04ebb54d0225673deaf6bf7e99dae458067d3",
+    "lastHarvestedAt": "2026-12-05T02:35:32.709Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {
@@ -13595,8 +13595,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "72039c2c06df9f61ea2f0ce87557066c1e692910a8cb5c1577faae30b969eaf1",
-    "lastHarvestedAt": "2026-11-27T01:54:53.511Z",
+    "contentHash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
+    "lastHarvestedAt": "2026-12-05T02:35:26.266Z",
     "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf"
   },
   "geoportapp-geoport": {
