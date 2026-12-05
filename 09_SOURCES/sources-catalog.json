@@ -13485,8 +13485,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini",
     "sourceVersion": "hf-krafton-raon-1-mini",
     "license": "Open-Source",
-    "contentHash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
-    "lastHarvestedAt": "2026-11-29T06:11:51.998Z",
+    "contentHash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
+    "lastHarvestedAt": "2026-12-05T01:51:34.931Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini"
   },
   "oshai-kotlin-logging": {

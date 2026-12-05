@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T01:41:40.811Z",
-  "total_cycles_completed": 15376,
-  "total_learnings_persisted": 15376,
+  "last_updated": "2026-12-05T01:51:34.938Z",
+  "total_cycles_completed": 15377,
+  "total_learnings_persisted": 15377,
   "total_rules_promoted": 13364,
   "history": [
-    {
-      "timestamp": "2026-12-04T10:01:20.068Z",
-      "repository": "thinkingmachines/Inkling-2-Small",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T10:18:38.358Z",
       "repository": "meituan-longcat/LongCat-2.5",
@@ -1403,6 +1396,13 @@
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T01:51:34.938Z",
+      "repository": "KRAFTON/Raon-1-mini",
+      "learningId": "learn-huggingface-krafton-raon-1-mini",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

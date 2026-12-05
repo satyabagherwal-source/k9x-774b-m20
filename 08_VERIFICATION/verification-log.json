@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-MBEV",
-    "timestamp": "2026-12-03T15:00:42.439Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "64cdf43faf8cd7161daa154ab3c1ab9d3d9b0317c9977cdcbbfe7f3fcea36a1e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-MGBH",
     "timestamp": "2026-12-03T15:00:48.797Z",
     "repository": "jithin-sabu/purge-app",
@@ -7492,6 +7477,21 @@
     "contentHash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-B766",
+    "timestamp": "2026-12-05T01:51:34.926Z",
+    "repository": "KRAFTON/Raon-1-mini",
+    "learningId": "learn-huggingface-krafton-raon-1-mini",
+    "contentHash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

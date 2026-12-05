@@ -16272,3 +16272,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-05T01:41:28.837Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `112724b0` | Multi-dimensional audit evidence | 2026-12-05T01:41:38.459Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `67489a95` | Multi-dimensional audit evidence | 2026-12-05T01:41:40.805Z |
+| `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-05T01:51:34.931Z |

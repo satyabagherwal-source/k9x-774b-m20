@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T01:41:40.814Z",
+  "last_updated": "2026-12-05T01:51:34.942Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20346,14 +20346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
-      "content_hash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
-      "verified_at": "2026-11-29T06:11:52.007Z",
+      "content_hash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
+      "verified_at": "2026-12-05T01:51:34.941Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:11:52.007Z"
+      "last_updated": "2026-12-05T01:51:34.941Z"
     },
     "oshai/kotlin-logging": {
       "repository": "oshai/kotlin-logging",

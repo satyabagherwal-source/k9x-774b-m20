@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T01:41:47.206Z",
+  "last_updated": "2026-12-05T01:51:50.730Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -232702,9 +232702,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a94407182724b68e894f10d784f8a537c6eb54f55aa4a5dee3f0cbec7bcf5a2f",
+      "content_hash": "6ce49b4b87bc09944bed70fd4cbc1add5defb1d09948c218a894927f13fa6246",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:43:30.993Z"
+      "persisted_at": "2026-12-05T01:51:50.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232714,9 +232714,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "179120ca598fd5fcd2149b66fd6dc5621413a084f2f0cee5e0bce2c489204f3b",
+      "content_hash": "fd5bbc1aff2112544b406424cb444f3ae3429326114a46463a528b60fe2bfe74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:43:31.212Z"
+      "persisted_at": "2026-12-05T01:51:50.730Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243543,9 +243543,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1968b512b105e6a13f8ab26217b5c3b6f4a69043129fbedd6e55a0096c11e43",
+      "content_hash": "51553f952441723bd5481cb6e83b2a3951dc8ce0e518f8717b57c41d3887fee5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T00:15:59.565Z"
+      "persisted_at": "2026-12-05T01:51:49.124Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -357180,13 +357180,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LD4M-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BIW1-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdb2dc4f48977890319d2f39ab8bde9e160304376d600de4497f78700da946bd",
+      "content_hash": "0a05b784c31a3b43ec8b072355b766e058746d97c18620151e0e9e0000a67b64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:43:31.894Z"
+      "persisted_at": "2026-12-05T01:51:50.113Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -357927,7 +357927,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
+      "content_hash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "promoted_rules": [],
@@ -357936,7 +357936,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:11:51.700Z",
+      "verified_at": "2026-12-05T01:51:34.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357953,9 +357953,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "repository": "KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "ede39f8b9066610b36300537b29d3893bbe13aa66f4923e0f38beadd89b1cb0f",
+      "content_hash": "83239df65943ae894726dc722593aab97ad07052eef657503c47f45a6ae9b1b3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:11:52.249Z"
+      "persisted_at": "2026-12-05T01:51:35.259Z"
     },
     "rule-10553": {
       "learning_id": "rule-10553",
@@ -358055,9 +358055,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "f09b79a1a960efcc0f49472c96946454d8f8bf874f1a74a34d55f026955ce455",
+      "content_hash": "d29c7ea8e7174d695bba2144484a6265044a9e6a1dbedc5f535d9616a1f14055",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:12:03.893Z"
+      "persisted_at": "2026-12-05T01:51:46.996Z"
     },
     "rule-10556": {
       "learning_id": "rule-10556",
