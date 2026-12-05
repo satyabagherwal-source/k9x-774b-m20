@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `ab12a30f`  
+> **Source Version**: `5762f54e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T19:41:14.933Z  
+> **Timestamp**: 2026-12-05T01:08:16.371Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:41:14.928Z  
+> **Harvest Timestamp**: 2026-12-05T01:08:16.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25962 stars
+- **Stars / Engagement**: 25957 stars
 
 ---
 
@@ -1257,13 +1257,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50503** (2026-12-04): **DONOTMERGE: test commit**
-  *Symptoms*: https://github.com/cilium/cilium/pull/50414 test PR
+- **Issue #50504** (2026-12-04): **policy/compute: Retry GC in superseded policy leak test**
+  *Symptoms*: A single forced collection can miss the old policy if a temporary reference is still live. Waiting for the finalizer alone does not trigger another collection, so the test can time out without a leak.  Retry collection within the existing five-second deadline so the test tolerates temporary references but still fails if the policy stays reachable.  Related flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/47368914831/job/145166195790  Related PR: https://github.com/cilium/cilium/pull/49639
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50498** (2026-12-04): **ci: Raise Go cache build timeout to 30 minutes**
-  *Symptoms*: Raise the cap to give unusually slow builds more time.  e.g.  - https://github.com/cilium/cilium/actions/runs/39420512330/job/118619990443 - https://github.com/cilium/cilium/actions/runs/28929714912/job/85825579623 
+- **Issue #50503** (2026-12-04): **DONOTMERGE: test commit**
+  *Symptoms*: https://github.com/cilium/cilium/pull/50414 test PR
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1282,162 +1282,54 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af171c58` (2026-12-04)
-**Commit Message**: ci: Raise Go cache build timeout to 30 minutes
+### Incident Patch 1: `426878b9` (2026-12-04)
+**Commit Message**: policy/compute: Retry GC in superseded policy leak test
 
-Raise the cap to give unusually slow builds more time.
+A single forced collection can miss the old policy if a temporary
+reference is still live. Waiting for the finalizer alone does not
+trigger another collection, so the test can time out without a leak.
 
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/build-go-caches.yaml` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ jobs:
-     # A pull request can run its own workflow under the cleaner's name.
-     if: github.event_name != 'workflow_run' || contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event)
-     runs-on: ${{ vars.UBUNTU_2604_AMD64_4CPU_16GB || 'ubuntu-26.04' }}
--    timeout-minutes: 20
-+    timeout-minutes: 30
-     strategy:
-       matrix:
-         include:
-```
-
----
-
-### Incident Patch 2: `59ea7645` (2026-12-04)
-**Commit Message**: loadbalancer: start script timeouts after acquiring a parallel slot
-
-The shared deadline included time spent waiting for a parallel slot.
-On a busy runner, a script could start with too little time left for
-reflector relists and retries.
-
-Give each script its own 10-second timeout after it acquires a slot.
+Retry collection within the existing five-second deadline so the test
+tolerates temporary references but still fails if the policy stays
+reachable.
 
 Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
-**File**: `pkg/loadbalancer/tests/script_test.go` (modified, +44/-31)
+**File**: `pkg/policy/compute/compute_test.go` (modified, +11/-6)
 ```diff
-@@ -87,38 +87,51 @@ func testScript(t *testing.T) {
- 	// Set the node name
- 	nodeTypes.SetName("testnode")
+@@ -212,12 +212,17 @@ func TestRecomputeIdentityPolicy(t *testing.T) {
+ 		// the next batch.
+ 		computeFor(t, computer, idmgr, identity.NumericIdentity(33))
  
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
--	scripttest.Test(t,
--		ctx,
--		func(t testing.TB, args []string) *script.Engine {
--			var opts []hivetest.LogOption
--			if *debug {
--				opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
--				logging.SetLogLevel(slog.LevelDebug)
-+	files, err := filepath.Glob("testdata/*.txtar")
-+	require.NoError(t, err)
-+	require.NotEmpty(t, files, "no script testdata")
-+
-+	for _, file := range files {
-+		t.Run(filepath.Base(file), func(t *testing.T) {
-+			// Keep interactive debugging sequential, as in scripttest.Test.
-+			if f := flag.Lookup("scripttest.break"); f == nil || f.Value.String() != "true" {
-+				t.Parallel()
- 			}
--			log := hivetest.Logger(t, opts...)
--			conds := map[string]script.Cond{
--				"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
--			}
--			rt := &scriptRuntime{
--				t:        t,
--				log:      log,
--				baseArgs: append([]string(nil), args...),
--				workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
--			}
--			rt.engine = &script.Engine{
--				Conds:            conds,
--				RetryInterval:    20 * time.Millisecond,
--				MaxRetryInterval: 500 * time.Millisecond,
--			}
--			require.NoError(t, rt.recreate(), "create initial hive")
--			return rt.engine
--		},
--		[]string{
--			/* empty environment */
--		}, "testdata/*.txtar")
-+
-+			// Start the timeout after acquiring a parallel slot so each script
-+			// has the full budget for startup and retries.
-+			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-+			t.Cleanup(cancel)
-+			scripttest.Test(t, ctx, newScriptEngine, []string{
-+				/* empty environment */
-+			}, file, scripttest.NoParallel)
-+		})
-+	}
-+}
-+
-+func newScriptEngine(t testing.TB, args []string) *script.Engine {
-+	var opts []hivetest.LogOption
-+	if *debug {
-+		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
-+		logging.SetLogLevel(slog.LevelDebug)
-+	}
-+	log := hivetest.Logger(t, opts...)
-+	conds := map[string]script.Cond{
-+		"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
-+	}
-+	rt := &scriptRuntime{
-+		t:        t,
-+		log:      log,
-+		baseArgs: append([]string(nil), args...),
-+		workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
-+	}
-+	rt.engine = &script.Engine{
-+		Conds:            conds,
-+		RetryInterval:    20 * time.Millisecond,
-+		MaxRetryInterval: 500 * time.Millisecond,
-+	}
-+	require.NoError(t, rt.recreate(), "create initial hive")
-+	return rt.engine
- }
+-		runtime.GC()
+-		select {
+-		case <-collected:
+-		case <-time.After(5 * time.Second):
+-			t.Fatal("superseded policy is still reachable after its replacement committed")
+-		}
++		// A single GC can run while a transient reference is still live.
++		// Force another collection if the finalizer has not run yet.
++		require.Eventually(t, func() bool {
++			runtime.GC()
++			select {
++			case <-collected:
++				return true
++			default:
++				return false
++			}
++		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
+ 	})
  
- // scriptRuntime owns the application instance used by a single script. Recreating
-```
-
----
-
-### Incident Patch 3: `b8656bd1` (2026-12-04)
-**Commit Message**: images: update cilium-{runtime,builder}
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
-\ No newline at end of file
-+quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
-\ No newline at end of file
-```
-
-**File**: `images/cilium/Dockerfile` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- # SPDX-License-Identifier: Apache-2.0
- 
- ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
--ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
-+ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
- #
- # cilium-envoy from github.com/cilium/proxy
- #
+ 	// A failed computation is requeued with enqueueLocked, so it merges with a
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50504** (2026-12-04): policy/compute: Retry GC in superseded policy leak test (@mhofstetter)
 - **PR #50503** (closed): DONOTMERGE: test commit (@Artyop)
 - **PR #50498** (2026-12-04): ci: Raise Go cache build timeout to 30 minutes (@mhofstetter)
 - **PR #50492** (2026-12-04):  loadbalancer: start script timeouts after acquiring a parallel slot (@mhofstetter)
 - **PR #50488** (closed): Test #50486 (@giorio94)
 - **PR #50486** (2026-12-04): ci: Authenticate image pulls in scheduled scale-100 runs (@utaal)
-- **PR #50485** (2026-12-04): cilium-cli: Fix sysdump panic without network driver CRDs (@aanm)
 
 ---
 
@@ -1457,28 +1349,43 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: Raise Go cache build timeout to 30 minutes
+## X. policy/compute: Retry GC in superseded policy leak test
 
 **RULE**:
-When implementing operations in `.github/workflows/build-go-caches.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/policy/compute/compute_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af171c58`: ci: Raise Go cache build timeout to 30 minutes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `426878b9`: policy/compute: Retry GC in superseded policy leak test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-go-caches.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/policy/compute/compute_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    timeout-minutes: 30
+		// A single GC can run while a transient reference is still live.
+		// Force another collection if the finalizer has not run yet.
+		require.Eventually(t, func() bool {
+			runtime.GC()
+			select {
+			case <-collected:
+				return true
+			default:
+				return false
+			}
+		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    timeout-minutes: 20
+		runtime.GC()
+		select {
+		case <-collected:
+		case <-time.After(5 * time.Second):
+			t.Fatal("superseded policy is still reachable after its replacement committed")
+		}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af171c58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `426878b9` are properly handled with clean fallback behavior.

@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "2895f22b",
+    "sourceVersion": "0c4e78ad",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "1a0017b70d222f0220ff5604c872b7b515c167a19d5f8cfa9c2797158a37c73a",
-    "lastHarvestedAt": "2026-12-03T17:11:26.418Z",
+    "contentHash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
+    "lastHarvestedAt": "2026-12-05T01:08:07.196Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "ab12a30f",
+    "sourceVersion": "5762f54e",
     "license": "Apache-2.0",
-    "contentHash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
-    "lastHarvestedAt": "2026-12-04T19:41:16.390Z",
+    "contentHash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
+    "lastHarvestedAt": "2026-12-05T01:08:18.234Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -13425,8 +13425,8 @@
     "sourceUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
     "sourceVersion": "hf-memtensor-memt-1.0-pro",
     "license": "Open-Source",
-    "contentHash": "646879a7fd3f6228d5fcd0f16d585b5539587bf9caac24eefd025e9992c77642",
-    "lastHarvestedAt": "2026-11-28T15:05:55.475Z",
+    "contentHash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
+    "lastHarvestedAt": "2026-12-05T01:08:04.668Z",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro"
   },
   "alejandrobujan-tendedero": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "9905c582",
+    "sourceVersion": "440232a3",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
-    "lastHarvestedAt": "2026-12-02T05:44:17.474Z",
+    "contentHash": "31c9d32eb0d11d6c72efe5c6843226abfbc8b202e14e37d3a76b23e7e4b2cab8",
+    "lastHarvestedAt": "2026-12-05T01:08:18.225Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

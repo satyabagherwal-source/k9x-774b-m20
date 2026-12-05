@@ -16258,3 +16258,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-05T00:56:24.774Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `066e43e0` | Multi-dimensional audit evidence | 2026-12-05T00:56:30.963Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `382af66f` | Multi-dimensional audit evidence | 2026-12-05T00:56:39.764Z |
+| `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2026-12-05T01:08:04.668Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `0c4e78ad` | Multi-dimensional audit evidence | 2026-12-05T01:08:07.196Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `440232a3` | Multi-dimensional audit evidence | 2026-12-05T01:08:18.225Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `5762f54e` | Multi-dimensional audit evidence | 2026-12-05T01:08:18.234Z |

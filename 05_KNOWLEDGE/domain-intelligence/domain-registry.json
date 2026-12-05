@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T00:56:46.134Z",
+  "last_updated": "2026-12-05T01:08:28.125Z",
   "total_records": 3372,
   "domains": {
     "A": {
@@ -9115,8 +9115,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "d8dbdfb27a3fdf2ecd1cf17deeae08af256066018fbfa2f16e0f8d509cf6c726",
-      "created_at": "2026-12-04T19:41:16.959Z"
+      "content_hash": "796dcc3d9a49397517a3b7f360554d9cd74eaeb5dd740d49bd08725aed4ad9a7",
+      "created_at": "2026-12-05T01:08:19.048Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9133,8 +9133,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "ca56bad0b23c7bfb19400ff8ab297c9305c9cf583cf0ff10a94689d0c6b53954",
-      "created_at": "2026-12-04T19:41:26.616Z"
+      "content_hash": "f10476d7712a9285dc8c880d0202000547af21f6bf17366e1d96671d03329aa1",
+      "created_at": "2026-12-05T01:08:28.125Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -19146,8 +19146,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "d9bd929a68ac2029ba9ac78dc4773625fa696df6efa030cd0010b4e97886fb14",
-      "created_at": "2026-12-03T17:11:26.982Z"
+      "content_hash": "7a756d986aad1976f04276bb8082193eb0a8e8e6917e61603123d71c28f3f528",
+      "created_at": "2026-12-05T01:08:08.018Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19155,8 +19155,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "8872069ab6d0e7054246a4d1c7c3587503ec279e748dd1a480b121a4c851a348",
-      "created_at": "2026-12-03T17:11:43.331Z"
+      "content_hash": "1082c497a1a86e2f05959f8335621b1dfef419b916bb9b6c856b88c691416a60",
+      "created_at": "2026-12-05T01:08:25.095Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -44718,8 +44718,8 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-research-knowledge-intelligence-memtensor-memt-1-0-pro.md",
       "repository": "MemTensor/MemT-1.0-Pro",
-      "content_hash": "c8763221ef2feb65ca68d8e0e5c6dea6dc68c2e93d0772dac35e8a6db12e94d9",
-      "created_at": "2026-11-28T15:05:55.706Z"
+      "content_hash": "92fe1ab8d0a6c58f2b1d7b686e87e28818001a3d9618bb580a5258d4ce1325b2",
+      "created_at": "2026-12-05T01:08:05.075Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants",
@@ -44778,8 +44778,8 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-learnings-research-knowledge-intelligence-hf-memtensor.md",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
-      "content_hash": "416cd17f68e67aedf198f0a208d76502c2dbcd4ddaf5472d6fcefb9cdc4c1e17",
-      "created_at": "2026-11-28T15:06:08.275Z"
+      "content_hash": "016a6eced190848ca61d6e977375eafd49485f0f99a1aa0405dcef2f68c60459",
+      "created_at": "2026-12-05T01:08:26.564Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",

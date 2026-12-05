@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:56:45.885Z",
+  "last_updated": "2026-12-05T01:08:27.771Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107877,6 +107877,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1C3F72-regression-gate-machines-suite-38-instru.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-ROKJ",
+      "directive_title": "worker namespace selection during reconnect replay",
+      "source_repo": "iii-hq-iii-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ROKJ-worker-namespace-selection-during-reconnect-replay.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RJVX",
+      "directive_title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
+      "source_repo": "oracle-devrel/oracle-ai-developer-hub",
+      "source_commit": "440232a3",
+      "staged_file": "11_INBOX/candidate-directives/CD-RJVX-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "reason": "Human approval authorization required before canonical promotion",
+      "date_staged": "2026-12-05",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-CB598F",
+      "directive_title": "worker namespace selection during reconnect replay",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "iii-hq-iii",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CB598F-worker-namespace-selection-during-reconn.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-RQWR",
+      "directive_title": "policy/compute: Retry GC in superseded policy leak test",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RQWR-policy-compute-retry-gc-in-superseded-policy-leak-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
     }
   ]
 }

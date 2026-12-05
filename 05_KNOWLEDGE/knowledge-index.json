@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T00:56:46.393Z",
+  "last_updated": "2026-12-05T01:08:28.484Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30656,
+  "total_items": 30661,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "ab12a30f",
-      "content_hash": "d8dbdfb27a3fdf2ecd1cf17deeae08af256066018fbfa2f16e0f8d509cf6c726",
+      "source_version": "5762f54e",
+      "content_hash": "796dcc3d9a49397517a3b7f360554d9cd74eaeb5dd740d49bd08725aed4ad9a7",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T19:41:16.959Z"
+      "persisted_at": "2026-12-05T01:08:19.048Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "ab12a30f",
-      "content_hash": "19fc0845f61c0db7021adc29d3487e6723fad8132a465c701a09b125feb9f79b",
+      "source_version": "5762f54e",
+      "content_hash": "6c9c2fc10e971b8655862f129d54bdfd52f3a8621836ef6166d507df37e01bce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:41:17.218Z"
+      "persisted_at": "2026-12-05T01:08:19.387Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca56bad0b23c7bfb19400ff8ab297c9305c9cf583cf0ff10a94689d0c6b53954",
+      "content_hash": "f10476d7712a9285dc8c880d0202000547af21f6bf17366e1d96671d03329aa1",
       "domain_letter": "B",
-      "persisted_at": "2026-12-04T19:41:26.616Z"
+      "persisted_at": "2026-12-05T01:08:28.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "173a39f46f82bc1fb3fbf36acfb69237081a953ba388b339789ca2de0abda974",
+      "content_hash": "58fc525dc8f20f259422fe785ab0890a22f699d01069f0e43f29b3c7996c8a68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:41:26.869Z"
+      "persisted_at": "2026-12-05T01:08:28.484Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214787,8 +214787,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "ab12a30f",
-      "content_hash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
+      "source_version": "5762f54e",
+      "content_hash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215036,6 +215036,11 @@
           "number": 12279,
           "title": "Raise Go cache build timeout to 30 minutes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12334,
+          "title": "policy/compute: Retry GC in superseded policy leak test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215043,7 +215048,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:41:16.083Z",
+      "verified_at": "2026-12-05T01:08:17.824Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244122,8 +244127,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "2895f22b",
-      "content_hash": "1a0017b70d222f0220ff5604c872b7b515c167a19d5f8cfa9c2797158a37c73a",
+      "source_version": "0c4e78ad",
+      "content_hash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -244176,6 +244181,11 @@
           "number": 12049,
           "title": "update Node and Rust locks for supply-chain checks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12333,
+          "title": "worker namespace selection during reconnect replay",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244183,7 +244193,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:11:26.112Z",
+      "verified_at": "2026-12-05T01:08:06.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244225,10 +244235,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "2895f22b",
-      "content_hash": "d9bd929a68ac2029ba9ac78dc4773625fa696df6efa030cd0010b4e97886fb14",
+      "source_version": "0c4e78ad",
+      "content_hash": "7a756d986aad1976f04276bb8082193eb0a8e8e6917e61603123d71c28f3f528",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:11:26.982Z"
+      "persisted_at": "2026-12-05T01:08:08.018Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -244237,10 +244247,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/iii-hq-iii-agent-contract-iii-hq-iii-autonomous-specialist-persona.md",
       "title": "Agent Contract: iii-hq/iii Autonomous Specialist Persona",
       "repository": "iii-hq/iii",
-      "source_version": "2895f22b",
-      "content_hash": "fb1198617cad9988e9463f4f179996df0bbebcddd1a3f65684f7554ab2fe5668",
+      "source_version": "0c4e78ad",
+      "content_hash": "4553e509709ff93b05db0f388f688f24b99ced1e5831cde5e11d025a797552eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:11:27.220Z"
+      "persisted_at": "2026-12-05T01:08:08.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii",
@@ -244249,10 +244259,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "2895f22b",
-      "content_hash": "d206ca5a42f37b32030c8284829f85509176f9aedda6c5d16a31a0d99c9df612",
+      "source_version": "0c4e78ad",
+      "content_hash": "90d67db346d8dc82481b367a346c2d8d32f2ee3d9854af3d9c7b1614810b11b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:11:27.431Z"
+      "persisted_at": "2026-12-05T01:08:08.674Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -244462,9 +244472,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "8872069ab6d0e7054246a4d1c7c3587503ec279e748dd1a480b121a4c851a348",
+      "content_hash": "1082c497a1a86e2f05959f8335621b1dfef419b916bb9b6c856b88c691416a60",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:11:43.331Z"
+      "persisted_at": "2026-12-05T01:08:25.095Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -244474,9 +244484,9 @@
       "title": "Agent Contract: iii-hq-iii-learnings Autonomous Specialist Persona",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "f433761a8adb9199ea8239203f6fd60f4bf2b2b3d0c024c2eec7e440779b0bf6",
+      "content_hash": "8d421f6c664aa76b0b50034489ebbc00ca5e8eac0fc9a4e515b89d6f647df30e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:11:43.570Z"
+      "persisted_at": "2026-12-05T01:08:25.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings",
@@ -244486,9 +244496,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b3a406d0a1a3374eb2f8f206e7243136fedb79339a89b0a4714a9d6b72e6840",
+      "content_hash": "e3121ad1732d396111b7a97e934a3c8503f425de9be487b8d5eea89896941701",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:11:43.781Z"
+      "persisted_at": "2026-12-05T01:08:25.771Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -353079,7 +353089,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "646879a7fd3f6228d5fcd0f16d585b5539587bf9caac24eefd025e9992c77642",
+      "content_hash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
       "dossier_path": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "promoted_rules": [],
@@ -353088,7 +353098,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T15:05:55.188Z",
+      "verified_at": "2026-12-05T01:08:04.239Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -353105,9 +353115,9 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "repository": "MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "c8763221ef2feb65ca68d8e0e5c6dea6dc68c2e93d0772dac35e8a6db12e94d9",
+      "content_hash": "92fe1ab8d0a6c58f2b1d7b686e87e28818001a3d9618bb580a5258d4ce1325b2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T15:05:55.706Z"
+      "persisted_at": "2026-12-05T01:08:05.075Z"
     },
     "rule-10432": {
       "learning_id": "rule-10432",
@@ -353207,9 +353217,9 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "416cd17f68e67aedf198f0a208d76502c2dbcd4ddaf5472d6fcefb9cdc4c1e17",
+      "content_hash": "016a6eced190848ca61d6e977375eafd49485f0f99a1aa0405dcef2f68c60459",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T15:06:08.275Z"
+      "persisted_at": "2026-12-05T01:08:26.564Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -425055,6 +425065,70 @@
       "content_hash": "217fb42e8cde464fb58105719c0fe4754f9ec1f6d9e040acafd5f2e4033ea9d6",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T00:56:45.885Z"
+    },
+    "rule-12333": {
+      "learning_id": "rule-12333",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12333,
+      "title": "worker namespace selection during reconnect replay",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "0c4e78ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:08:06.788Z"
+    },
+    "candidate_directive-worker-namespace-selection-during-reconnect-replay": {
+      "item_id": "candidate_directive-worker-namespace-selection-during-reconnect-replay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ROKJ-worker-namespace-selection-during-reconnect-replay.md",
+      "title": "worker namespace selection during reconnect replay",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c59aa8473c98be7fb49e547c08d0ba1739cd45b014d226ce04411bce66ce73b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T01:08:24.748Z"
+    },
+    "rule-12334": {
+      "learning_id": "rule-12334",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12334,
+      "title": "policy/compute: Retry GC in superseded policy leak test",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "5762f54e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T01:08:17.824Z"
+    },
+    "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar": {
+      "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJVX-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "440232a3",
+      "content_hash": "a3cb4c05446414559ae2698abd8864d343c8cb856fc8d241f89b89c35f66445c",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-05T01:08:18.670Z"
+    },
+    "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test": {
+      "item_id": "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQWR-policy-compute-retry-gc-in-superseded-policy-leak-test.md",
+      "title": "policy/compute: Retry GC in superseded policy leak test",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f735cab2caf4290b00b81a23449d90a5de63c52affc64db0d3aca4a05ae7017f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T01:08:27.771Z"
     }
   },
   "ai-builder-brain": {

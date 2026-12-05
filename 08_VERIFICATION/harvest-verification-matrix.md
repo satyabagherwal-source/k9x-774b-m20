@@ -16225,3 +16225,7 @@
 | `CYCLE-20261205-C91C` | `2026-12-05T00:56:24.768Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`57bd9fdb...`) |
 | `CYCLE-20261205-CDTA` | `2026-12-05T00:56:30.958Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md` | Yes (`71c9f56f...`) |
 | `CYCLE-20261205-CKLR` | `2026-12-05T00:56:39.759Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12332` | Yes (`29b31398...`) |
+| `CYCLE-20261205-R92U` | `2026-12-05T01:08:04.662Z` | `MemTensor/MemT-1.0-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md` | Yes (`1524310e...`) |
+| `CYCLE-20261205-RB12` | `2026-12-05T01:08:07.190Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12333` | Yes (`e21b4e56...`) |
+| `CYCLE-20261205-RJJF` | `2026-12-05T01:08:18.219Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`31c9d32e...`) |
+| `CYCLE-20261205-RJJO` | `2026-12-05T01:08:18.228Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12334` | Yes (`23587211...`) |

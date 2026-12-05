@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:56:39.775Z",
+  "last_updated": "2026-12-05T01:08:18.248Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "1a0017b70d222f0220ff5604c872b7b515c167a19d5f8cfa9c2797158a37c73a",
-      "verified_at": "2026-12-03T17:11:26.427Z",
+      "content_hash": "e21b4e568ab93d84d6f5d2ecbf7fdb2adf1fdf64c00267554e4acb34f630e180",
+      "verified_at": "2026-12-05T01:08:07.210Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:11:26.427Z"
+      "last_updated": "2026-12-05T01:08:07.210Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "12801074baa227bde5a99de0815dd3dc95ba5f410b59aa332f419881b728805c",
-      "verified_at": "2026-12-04T19:41:16.398Z",
+      "content_hash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
+      "verified_at": "2026-12-05T01:08:18.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:41:16.398Z"
+      "last_updated": "2026-12-05T01:08:18.247Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -20256,14 +20256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-memtensor-memt-1-0-pro",
-      "content_hash": "646879a7fd3f6228d5fcd0f16d585b5539587bf9caac24eefd025e9992c77642",
-      "verified_at": "2026-11-28T15:05:55.484Z",
+      "content_hash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
+      "verified_at": "2026-12-05T01:08:04.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:05:55.484Z"
+      "last_updated": "2026-12-05T01:08:04.685Z"
     },
     "alejandrobujan/tendedero": {
       "repository": "alejandrobujan/tendedero",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
-      "verified_at": "2026-12-02T05:44:17.484Z",
+      "content_hash": "31c9d32eb0d11d6c72efe5c6843226abfbc8b202e14e37d3a76b23e7e4b2cab8",
+      "verified_at": "2026-12-05T01:08:18.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:44:17.484Z"
+      "last_updated": "2026-12-05T01:08:18.238Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",
