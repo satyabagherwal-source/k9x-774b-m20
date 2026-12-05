@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T21:18:21.384Z",
-  "total_cycles_completed": 15606,
-  "total_learnings_persisted": 15606,
-  "total_rules_promoted": 13519,
+  "last_updated": "2026-12-05T21:30:09.885Z",
+  "total_cycles_completed": 15608,
+  "total_learnings_persisted": 15608,
+  "total_rules_promoted": 13520,
   "history": [
-    {
-      "timestamp": "2026-12-05T04:07:24.629Z",
-      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-      "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T04:07:34.065Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T04:19:47.582Z",
       "repository": "ibm-granite/granite-docling-v2-2b",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T21:18:21.384Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T21:29:56.324Z",
+      "repository": "FermionResearch/Phonon-2",
+      "learningId": "learn-huggingface-fermionresearch-phonon-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T21:30:09.885Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

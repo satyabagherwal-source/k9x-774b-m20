@@ -16491,3 +16491,5 @@
 | `CYCLE-20261205-ZDMM` | `2026-12-05T21:18:07.294Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`83eea088...`) |
 | `CYCLE-20261205-ZOHO` | `2026-12-05T21:18:21.372Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12480` | Yes (`6dc2c586...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T21:18:52.023Z` | `hf-aleph-alpha-kolibri-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27420174` [Domain D] | Yes (`f34ebce8...`) |
+| `CYCLE-20261205-EKPK` | `2026-12-05T21:29:56.312Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`2f38778d...`) |
+| `CYCLE-20261205-EV6A` | `2026-12-05T21:30:09.874Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12481` | Yes (`87966005...`) |

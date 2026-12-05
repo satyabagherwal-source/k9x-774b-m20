@@ -1045,8 +1045,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceVersion": "hf-fermionresearch-phonon-2",
     "license": "Open-Source",
-    "contentHash": "d33c242b41cdd0657fcf12bc6ecdc9cfbbaa95003463d0b20633040028cc95e7",
-    "lastHarvestedAt": "2026-12-01T23:44:31.837Z",
+    "contentHash": "2f38778d7cc785359e5cc10061661bf1ad086ef7abec84acce655546043b2d41",
+    "lastHarvestedAt": "2026-12-05T21:29:56.318Z",
     "learningId": "learn-huggingface-fermionresearch-phonon-2"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "8f07d06f",
+    "sourceVersion": "f4311094",
     "license": "NOASSERTION",
-    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
-    "lastHarvestedAt": "2026-12-04T22:54:51.319Z",
+    "contentHash": "879660058811cb99f30ba28e9dc99512117a7ee753cdf8c326b9b8a55c2e9987",
+    "lastHarvestedAt": "2026-12-05T21:30:09.879Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {

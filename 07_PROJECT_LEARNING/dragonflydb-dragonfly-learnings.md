@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `8f07d06f`  
+> **Source Version**: `f4311094`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T22:54:49.981Z  
+> **Timestamp**: 2026-12-05T21:30:08.404Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:54:49.976Z  
+> **Harvest Timestamp**: 2026-12-05T21:30:08.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32019 stars
+- **Stars / Engagement**: 32025 stars
 
 ---
 
@@ -2321,216 +2321,27 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `755165e8` (2026-12-04)
-**Commit Message**: fix(acl): deny SORT BY/GET patterns without read access to all keys (#8934)
+### Incident Patch 1: `f4311094` (2026-12-05)
+**Commit Message**: fix: bump helio (#8946)
 
-* fix(acl): deny SORT BY/GET patterns without read access to all keys
-
-The ACL key check covered only the sorted key and the STORE destination of SORT and SORT_RO,
-while BY and GET patterns form further keys from the sorted elements and read them unchecked.
-Reject a BY pattern with '*' and any GET option unless the user may read every key.
-Connections cache that permission when their credentials change, since squashed commands check
-it on shard threads.
+fix: bump helio to fix flaky test
 
 Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
-* fix(acl): check SORT BY/GET patterns in the ACL validator
-
-Move the check next to the other key permissions, like RM. The validator runs on the connection
-thread before commands are squashed, so ConnectionContext no longer needs a cached flag. Denials
-now reply NOPERM, appear in ACL LOG and are reported by ACL DRYRUN.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-* fix(acl): walk SORT options by arity in the ACL check
-
-A STORE destination or BY pattern named GET was taken for a GET option, so such commands needed
-read access to every key. Skip option operands as DetermineKeys does.
-
-Sig
-
-**File**: `src/server/acl/acl_family_test.cc` (modified, +11/-0)
+**File**: `helio` (modified, +1/-1)
 ```diff
-@@ -931,6 +931,17 @@ TEST_F(AclFamilyTest, CommandsReturningDataRequireReadPermission) {
-       {"%RW~k", "MOVE k 1", true},
-       {"%W~k", "MOVE k 1", false},
-       {"~other", "MOVE k 1", false},
-+
-+      // SORT patterns form keys from the elements, so they need read access to all keys.
-+      {"~k", "SORT k BY nosort GET *", false},
-+      {"~k", "SORT_RO k by nosort get #", false},
-+      {"~k", "SORT k by w*", false},
-+      {"~k", "SORT k BY nosort", true},
-+      {"~k %W~*", "SORT_RO k GET *", false},
-+      {"~k %R~*", "SORT_RO k GET *", true},
-+      {"~*", "SORT k BY w* GET *", true},
-+      {"~k ~GET", "SORT k STORE GET ALPHA", true},
-+      {"~k", "SORT_RO k BY GET ALPHA", true},
-   };
- 
-   for (const auto& [keys, command, allowed] : cases) {
-```
-
-**File**: `src/server/acl/validator.cc` (modified, +28/-0)
-```diff
-@@ -165,10 +165,38 @@ bool CanWriteAllKeys(const AclKeys& keys) {
-   });
- }
- 
-+// SORT BY and GET patterns form keys from the elements, so they need read access to every key.
-+bool CanReadAllKeys(const AclKeys& keys) {
-+  return absl::c_any_of(keys.key_globs, [](const GlobType& glob) {
-+    return glob.first == "*" && glob.second != KeyOp::WRITE;
-+  });
-+}
-+
-+// Whether SORT has a GET or a BY pattern with '*'. Skips operands, which may be spelled "GET".
-+bool SortHasPatterns(const ParsedArgs& tail_args) {
-+  for (size_t i = 1; i + 1 < tail_args.size();) {
-+    string_view opt = tail_args[i];
-+    if (absl::EqualsIgnoreCase(opt, "GET") ||
-+        (absl::EqualsIgnoreCase(opt, "BY") && absl::StrContains(tail_args[i + 1], '*')))
-+      return true;
-+    if (absl::EqualsIgnoreCase(opt, "LIMIT"))
-+      i += 3;
-+    else if (absl::EqualsIgnoreCase(opt, "BY") || absl::EqualsIgnoreCase(opt, "STORE"))
-+      i += 2;
-+    else
-+      i += 1;
-+  }
-+  return false;
-+}
-+
- bool AreKeysAllowed(const AclKeys& keys, const CommandId& id, const ParsedArgs& tail_args) {
-   if (keys.all_keys)
-     return true;
- 
-+  if ((id.name() == "SORT" || id.name() == "SORT_RO") && SortHasPatterns(tail_args) &&
-+      !CanReadAllKeys(keys))
-+    return false;
-+
-   if (id.first_key_pos() != 0 && (id.IsReadOnly() || id.IsJournaled())) {
-     // Also covers MOVE, the only keyed global transaction: DetermineKeys returns its key.
-     auto key_index = DetermineKeys(&id, tail_args);
-```
-
----
-
-### Incident Patch 2: `f90b5035` (2026-12-04)
-**Commit Message**: fix(tests): pin pytest below 9.2 (#8926)
-
-* fix(tests): pin pytest below 9.2
-
-The CI image now ships pytest 9.2.0, and with it pytest-asyncio 0.20.1 fails to collect any test:
-it reads FixtureManager._arg2fixturedefs, which pytest 9.2 removed. Since pytest had only a lower
-bound, the install step kept the image's version. Cap it below 9.2, so pip installs 9.1.1, the
-version the image had before, until pytest-asyncio is upgraded.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-* fix(tests): cap pytest for uv as well
-
-The test group in pyproject.toml still allowed pytest 9.2, so uv lock --upgrade could pick it and
-break test collection the same way. Cap it there too, refresh uv.lock (pytest stays at 9.1.1) and
-note the reason next to both caps.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `pyproject.toml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ test = [
-   "psutil>=5.9.5",
-   "py>=1.11.0",
-   "pyparsing>=3.0.9",
--  "pytest>=7.1.2",
-+  "pytest>=7.1.2,<9.2.0",  # 9.2 breaks pytest-asyncio 0.20.1
-   "pytest-asyncio==0.20.1",
-   "pytest-emoji>=0.2.0",
-   "pytest-icdiff>=0.9",
-```
-
-**File**: `tests/dragonfly/requirements.txt` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ packaging>=26.4
- pluggy>=1.0.0
- py>=1.11.0
- pyparsing>=3.0.9
--pytest>=7.1.2
-+pytest>=7.1.2,<9.2.0  # 9.2 breaks pytest-asyncio 0.20.1
- redis>=5.2.1,<8.0.0
- tomli>=2.0.1
- wrapt>=1.14.1
-```
-
-**File**: `uv.lock` (modified, +1/-1)
-```diff
-@@ -812,7 +812,7 @@ test = [
-     { name = "py", specifier = ">=1.11.0" },
-     { name = "pymemcache", specifier = ">=4.0.0" },
-     { name = "pyparsing", specifier = ">=3.0.9" },
--    { name = "pytest", specifier = ">=7.1.2" },
-+    { name = "pytest", specifier = ">=7.1.2,<9.2.0" },
-     { name = "pytest-asyncio", specifier = "==0.20.1" },
-     { name = "pytest-emoji", specifier = ">=0.2.0" },
-     { name = "pytest-icdiff", specifier = ">=0.9" },
-```
-
----
-
-### Incident Patch 3: `8f07d06f` (2026-12-04)
-**Commit Message**: fix: widen the TTL-extension margin in test_replica_expires_key_on_own_clock (#8942)
-
-Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
-
-**File**: `tests/dragonfly/replication_test.py` (modified, +10/-8)
-```diff
-@@ -1788,9 +1788,9 @@ async def test_replica_expires_key_on_own_clock(df_factory: DflyInstanceFactory)
-     start = time.monotonic()
-     pipe = c_master.pipeline(transaction=False)
-     for k in keys:
--        pipe.execute_command(f"SET {k} v PX 1000")
-+        pipe.execute_command(f"SET {k} v PX 2000")
-     await pipe.execute()
--    stop_at = start + 2.0
-+    stop_at = start + 3.0
- 
-     # Large writes keep the replica behind the master.
-     async def fill(prefix):
-@@ -1803,13 +1803,15 @@ async def fill(prefix):
-                 i += 1
-             await pipe.execute()
- 
--    # Extends every key shortly before its 1s deadline.
-+    # Extends every key 0.5s before its 2s deadline. The pipeline is built up front: building it
-+    # while the load runs can take longer than the margin.
-+    extend_pipe = c_master.pipeline(transaction=False)
-+    for k in keys:
-+        extend_pipe.execute_command(f"PEXPIRE {k} 60000")
-+
-     async def extend():
--        await asyncio.sleep(start + 0.85 - time.monotonic())
--        pipe = c_master.pipeline(transaction=False)
--        for k in keys:
--            pipe.execute_command(f"PEXPIRE {k} 60000")
--        await pipe.execute()
-+        await asyncio.sleep(start + 1.5 - time.monotonic())
-+        await extend_pipe.execute()
- 
-     async def read():
-         while time.monotonic() < stop_at:
+@@ -1 +1 @@
+-Subproject commit 4a76e32aadc606344d37faa77f1b25bc0a593e0f
++Subproject commit e3bea160577ea07a627e4bcf8f972734c73fe329
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8946** (2026-12-05): fix: bump helio to fix a lost proactor wakeup (@vyavdoshenko)
 - **PR #8942** (2026-12-04): fix: widen the TTL-extension margin in test_replica_expires_key_on_own_clock (@kostasrim)
 - **PR #8939** (2026-12-04): fix(tests): read current memory usage in CoolQueueDoesNotBlockUpload (@vyavdoshenko)
 - **PR #8934** (2026-12-04): fix(acl): deny SORT BY/GET patterns without read access to all keys (@vyavdoshenko)
 - **PR #8930** (2026-12-04): fix(server): journal the outcome of XCLAIM and XAUTOCLAIM (@kostasrim)
 - **PR #8929** (2026-12-04): fix(server): do not let replicas delete expired keys by default (@kostasrim)
-- **PR #8926** (2026-12-04): fix(tests): pin pytest below 9.2 (@vyavdoshenko)
 
 ---
 
@@ -2550,38 +2361,28 @@ Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acl): deny SORT BY/GET patterns without read access to all keys
+## X. Empirical Invariant Guard in helio
 
 **RULE**:
-When implementing operations in `src/server/acl/acl_family_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `helio`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `755165e8`: acl): deny SORT BY/GET patterns without read access to all keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4311094`: bump helio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/acl/acl_family_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `helio`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-
-      // SORT patterns form keys from the elements, so they need read access to all keys.
-      {"~k", "SORT k BY nosort GET *", false},
-      {"~k", "SORT_RO k by nosort get #", false},
-      {"~k", "SORT k by w*", false},
-      {"~k", "SORT k BY nosort", true},
-      {"~k %W~*", "SORT_RO k GET *", false},
-      {"~k %R~*", "SORT_RO k GET *", true},
-      {"~*", "SORT k BY w* GET *", true},
-      {"~k ~GET", "SORT k STORE GET ALPHA", true},
-      {"~k", "SORT_RO k BY GET ALPHA", true},
+Subproject commit e3bea160577ea07a627e4bcf8f972734c73fe329
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Subproject commit 4a76e32aadc606344d37faa77f1b25bc0a593e0f
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `755165e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4311094` are properly handled with clean fallback behavior.

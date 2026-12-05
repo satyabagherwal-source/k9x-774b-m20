@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T21:18:54.838Z",
+  "last_updated": "2026-12-05T21:30:16.449Z",
   "total_records": 3451,
   "domains": {
     "A": {
@@ -9284,8 +9284,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "e1439ec1fbada41c5ca2f13e3a892775e905d274598f10f60326f7363245b52a",
-      "created_at": "2026-12-04T22:54:51.821Z"
+      "content_hash": "21da901c9d1d69339bdfb16236d3d77055908d2cbe35449e34cf33b9c6dd9c87",
+      "created_at": "2026-12-05T21:30:10.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9302,8 +9302,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "104b1d30d0cb32cedc350ed2c41c270b71a7156d355fcd347c12deea5c334a1a",
-      "created_at": "2026-12-03T21:32:55.757Z"
+      "content_hash": "c786ebc7777cfea1e2653454e99590cfb8daf8081a73b7b513a9b71114c76e42",
+      "created_at": "2026-12-05T21:30:15.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -15228,8 +15228,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "f7338cfc5876953f685fe59ffdb95dc5c3d69df905f576a00d9b9ed45b6ba0f2",
-      "created_at": "2026-12-01T23:44:32.095Z"
+      "content_hash": "786762127af94ead52ffcd30098d0c6548d2bd481a0ef5f487e3215922f623be",
+      "created_at": "2026-12-05T21:29:56.596Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -15297,8 +15297,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "629e4826a920e70ca541cb39f599a536be370af72e4a78cf3ff9c76bf7e31ef4",
-      "created_at": "2026-12-01T23:44:48.504Z"
+      "content_hash": "6a7330c7053bb48f36ac4dc26dd8803aa010e702930b3a74f8935f5bc5ad6949",
+      "created_at": "2026-12-05T21:30:13.940Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -16242,8 +16242,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7230fd405233215bcd621d0aec9cb4ad8e3840de53aef28e78acb944e9de7f8c",
-      "created_at": "2026-12-05T20:32:42.051Z"
+      "content_hash": "163af3fed03df81129237feb4036cd4998595ab6939947105ab585c069c03424",
+      "created_at": "2026-12-05T21:30:16.449Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

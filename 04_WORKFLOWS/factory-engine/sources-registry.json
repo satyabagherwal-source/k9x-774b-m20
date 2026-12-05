@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T21:18:24.878Z",
-    "lastVerified": "2026-12-05T21:18:24.878Z",
+    "lastChecked": "2026-12-05T21:30:13.424Z",
+    "lastVerified": "2026-12-05T21:30:13.424Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T20:42:47.880Z",
-    "lastVerified": "2026-12-05T20:42:47.880Z",
+    "lastChecked": "2026-12-05T21:30:07.961Z",
+    "lastVerified": "2026-12-05T21:30:07.961Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1120,8 +1120,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:04:06.005Z",
-    "lastVerified": "2026-12-05T16:04:06.005Z",
+    "lastChecked": "2026-12-05T21:30:02.962Z",
+    "lastVerified": "2026-12-05T21:30:02.962Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2299,9 +2299,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-05T00:26:00.898Z",
+    "lastChecked": "2026-12-05T21:30:00.466Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-05T00:26:00.898Z"
+    "lastVerified": "2026-12-05T21:30:00.466Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -5379,12 +5379,12 @@
     "officialUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T23:44:31.093Z",
-    "lastVerified": "2026-12-01T23:44:31.093Z",
+    "lastChecked": "2026-12-05T21:29:55.492Z",
+    "lastVerified": "2026-12-05T21:29:55.492Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "d33c242b41cdd0657fcf12bc6ecdc9cfbbaa95003463d0b20633040028cc95e7",
+    "contentHash": "2f38778d7cc785359e5cc10061661bf1ad086ef7abec84acce655546043b2d41",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6945,14 +6945,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T22:54:49.976Z",
-    "lastVerified": "2026-12-04T22:54:49.976Z",
+    "lastChecked": "2026-12-05T21:30:08.398Z",
+    "lastVerified": "2026-12-05T21:30:08.398Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
+    "contentHash": "879660058811cb99f30ba28e9dc99512117a7ee753cdf8c326b9b8a55c2e9987",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7596,12 +7596,12 @@
     "revisionIdentifier": "72d4da36"
   },
   "zvec-ai-zvec-grep": {
-    "name": "zvec-ai/zvec-grep",
+    "name": "zvec-grep",
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T14:50:44.531Z",
-    "lastVerified": "2026-12-04T14:50:44.531Z",
+    "lastChecked": "2026-12-05T21:29:52.932Z",
+    "lastVerified": "2026-12-05T21:29:52.932Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
@@ -7610,7 +7610,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ecd6fc9d"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -11224,9 +11225,9 @@
   "aheze-popovers": {
     "name": "Popovers",
     "officialUrl": "https://github.com/aheze/Popovers",
-    "lastChecked": "2026-12-03T06:55:25.475Z",
+    "lastChecked": "2026-12-05T21:29:58.077Z",
     "revisionIdentifier": "576b4d3e",
-    "lastVerified": "2026-12-03T06:55:25.475Z"
+    "lastVerified": "2026-12-05T21:29:58.077Z"
   },
   "mozilla-readability": {
     "name": "readability",

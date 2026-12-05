@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T21:18:55.308Z",
+  "last_updated": "2026-12-05T21:30:16.912Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T21:18:53.887Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-05T20:32:41.227Z",
+      "processed_at": "2026-12-05T21:30:15.601Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1903,7 +1903,7 @@
       "staged_for_review": 1
     },
     "dragonflydb-dragonfly-learnings.md": {
-      "processed_at": "2026-12-03T21:32:54.637Z",
+      "processed_at": "2026-12-05T21:30:14.246Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2433,7 +2433,7 @@
       "staged_for_review": 1
     },
     "hf-fermionresearch-phonon-2-learnings.md": {
-      "processed_at": "2026-12-01T23:44:48.229Z",
+      "processed_at": "2026-12-05T21:30:13.618Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8106,
+  "total_dossiers_evaluated": 8109,
   "total_canonical_promoted": 759,
-  "total_staged_for_review": 6052
+  "total_staged_for_review": 6054
 }

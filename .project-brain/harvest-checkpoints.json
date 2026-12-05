@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T21:18:21.387Z",
+  "last_updated": "2026-12-05T21:30:09.888Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "d33c242b41cdd0657fcf12bc6ecdc9cfbbaa95003463d0b20633040028cc95e7",
-      "verified_at": "2026-12-01T23:44:31.845Z",
+      "content_hash": "2f38778d7cc785359e5cc10061661bf1ad086ef7abec84acce655546043b2d41",
+      "verified_at": "2026-12-05T21:29:56.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:44:31.845Z"
+      "last_updated": "2026-12-05T21:29:56.327Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "6186df03f2519ed9b28e1a019cc8604398e1066edefee951fd1432645bb89b18",
-      "verified_at": "2026-12-04T22:54:51.327Z",
+      "content_hash": "879660058811cb99f30ba28e9dc99512117a7ee753cdf8c326b9b8a55c2e9987",
+      "verified_at": "2026-12-05T21:30:09.888Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:54:51.327Z"
+      "last_updated": "2026-12-05T21:30:09.888Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
