@@ -16288,3 +16288,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-05T02:55:16.518Z |
 | `learn-github-zacharee-bifrost` | `https://github.com/zacharee/Bifrost` | `78cbd052` | Multi-dimensional audit evidence | 2026-12-05T02:55:23.038Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `351fc327` | Multi-dimensional audit evidence | 2026-12-05T02:55:31.267Z |
+| `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-05T03:05:17.709Z |

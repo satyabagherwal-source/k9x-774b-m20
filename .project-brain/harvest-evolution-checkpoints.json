@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:55:37.973Z",
+  "last_updated": "2026-12-05T03:05:32.209Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-05T02:45:40.421Z",
+      "processed_at": "2026-12-05T03:05:29.849Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T21:41:02.251Z",
+      "processed_at": "2026-12-05T03:05:31.062Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4048,8 +4048,8 @@
       "staged_for_review": 0
     },
     "hf-openuncensored-inkling-2-mini-uncensored-learnings.md": {
-      "processed_at": "2026-11-27T20:20:43.119Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T03:05:29.232Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "gatenlp-ultimate-sitemap-parser-learnings.md": {
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7833,
+  "total_dossiers_evaluated": 7836,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5881
+  "total_staged_for_review": 5883
 }

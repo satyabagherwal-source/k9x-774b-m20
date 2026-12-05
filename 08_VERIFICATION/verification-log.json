@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-9NDG",
-    "timestamp": "2026-12-03T15:46:50.644Z",
-    "repository": "Kianuni/Erosion-CN",
-    "learningId": "learn-github-kianuni-erosion-cn",
-    "contentHash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-9RJ0",
     "timestamp": "2026-12-03T15:46:56.028Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7477,21 @@
     "contentHash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-XZT3",
+    "timestamp": "2026-12-05T03:05:17.703Z",
+    "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
+    "contentHash": "df3814a57f7047833624d887ed88a7a6a27ee709ac570169738b286793fc1d1d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
