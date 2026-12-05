@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T06:40:55.182Z",
+  "last_updated": "2026-12-05T06:52:35.519Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "f03a1f25b91371b28f36d1a740a8edf876eada88078f50929296fb9f6ff2b095",
-      "verified_at": "2026-12-01T12:33:17.032Z",
+      "content_hash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
+      "verified_at": "2026-12-05T06:52:22.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:33:17.032Z"
+      "last_updated": "2026-12-05T06:52:22.295Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
-      "verified_at": "2026-11-30T07:07:10.717Z",
+      "content_hash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
+      "verified_at": "2026-12-05T06:52:23.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T07:07:10.717Z"
+      "last_updated": "2026-12-05T06:52:23.280Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
-      "verified_at": "2026-12-01T15:58:29.265Z",
+      "content_hash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
+      "verified_at": "2026-12-05T06:52:35.518Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:58:29.265Z"
+      "last_updated": "2026-12-05T06:52:35.518Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

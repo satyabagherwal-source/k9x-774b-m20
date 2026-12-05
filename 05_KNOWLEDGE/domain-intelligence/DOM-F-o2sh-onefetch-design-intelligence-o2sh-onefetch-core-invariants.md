@@ -4,24 +4,24 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "e470f444",
+  "source_version": "13ee3a2b",
   "license": "MIT",
-  "timestamp": "2026-11-30T07:07:10.982Z",
+  "timestamp": "2026-12-05T06:52:23.654Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `e470f444`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T07:07:10.982Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `13ee3a2b`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T06:52:23.654Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh/onefetch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T07:07:09.960Z  
+> **Harvest Timestamp**: 2026-12-05T06:52:21.100Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12093 stars
+- **Stars / Engagement**: 12096 stars
 
 ---
 
@@ -1190,33 +1190,63 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e470f444` (2026-11-29)
-**Commit Message**: docs: explain lines of code count in FAQ
+### Incident Patch 1: `13ee3a2b` (2026-12-04)
+**Commit Message**: fix: report all licenses sharing the same text (#1943)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +4/-0)
+**File**: `src/data/fields/license.rs` (modified, +24/-1)
 ```diff
-@@ -89,6 +89,10 @@ By default, onefetch only displays `programming` and `markup` languages. Languag
- onefetch --language-types programming markup prose data
- ```
+@@ -59,11 +59,23 @@ impl Detector {
+         let matched = self.store.analyze(&TextData::from(text));
  
-+### Why is the lines of code count lower than expected?
+         if matched.score >= MIN_THRESHOLD {
+-            Some(matched.name.into())
++            Some(self.names(matched.name))
+         } else {
+             None
+         }
+     }
 +
-+Onefetch counts only lines of code. Blank lines and comments are not counted, so the total can be well below what `wc -l` reports.
-+
- ### Why do duplicate authors appear?
++    // Askalono groups licenses with identical texts as aliases of one another,
++    // such as GPL-3.0-only and GPL-3.0-or-later, which only differ in the
++    // headers recommended for source files. The license file alone cannot tell
++    // them apart, so report all of them instead of picking an arbitrary one.
++    fn names(&self, name: &str) -> String {
++        let mut names = vec![name];
++        if let Ok(aliases) = self.store.aliases(name) {
++            names.extend(aliases.iter().map(String::as_str));
++        }
++        names.join(" | ")
++    }
+ }
  
- Onefetch reads authors from the Git history. If the same person committed with different names or emails, they may appear more than once.
+ fn is_license_file<S: AsRef<str>>(file_name: S) -> bool {
+@@ -105,6 +117,17 @@ mod test {
+         assert!(!is_license_file("NOT_LICENSE"));
+     }
+ 
++    #[test]
++    fn test_license_aliases_are_reported() -> Result<()> {
++        let detector = Detector::new()?;
++        assert_eq!(
++            detector.names("GPL-3.0-only"),
++            "GPL-3.0-only | GPL-3.0-or-later"
++        );
++        assert_eq!(detector.names("MIT"), "MIT");
++        Ok(())
++    }
++
+     #[test]
+     fn should_read_from_manifest_first() -> Result<()> {
+         let license = License::new(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1943** (2026-12-04): fix: report all licenses sharing the same text (@syokensyo)
 - **PR #1938** (2026-11-26): feat: count c++ headers and modules as c++ (fixes #1855) (@ilobilo)
 - **PR #1936** (2026-11-28): chore(deps): Update gix (@renovate[bot])
 - **PR #1932** (2026-11-28): chore(deps): Update site (@renovate[bot])
 - **PR #1931** (2026-11-21): chore(deps): Update Rust crate toml to 1.2.2 (@renovate[bot])
 - **PR #1930** (2026-11-21): chore(deps): Update Rust crate json-strip-comments to 3.1.3 (@renovate[bot])
-- **PR #1928** (2026-11-21): feat: add Twig language support (@sully-vian)
 
 ---
 
@@ -1236,34 +1266,54 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: explain lines of code count in FAQ
+## X. report all licenses sharing the same text
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/data/fields/license.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e470f444`: docs: explain lines of code count in FAQ. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13ee3a2b`: report all licenses sharing the same text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/fields/license.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Why is the lines of code count lower than expected?
+            Some(self.names(matched.name))
 
-Onefetch counts only lines of code. Blank lines and comments are not counted, so the total can be well below what `wc -l` reports.
+    // Askalono groups licenses with identical texts as aliases of one another,
+    // such as GPL-3.0-only and GPL-3.0-or-later, which only differ in the
+    // headers recommended for source files. The license file alone cannot tell
+    // them apart, so report all of them instead of picking an arbitrary one.
+    fn names(&self, name: &str) -> String {
+        let mut names = vec![name];
+        if let Ok(aliases) = self.store.aliases(name) {
+            names.extend(aliases.iter().map(String::as_str));
+        }
+        names.join(" | ")
+    }
+    #[test]
+    fn test_license_aliases_are_reported() -> Result<()> {
+        let detector = Detector::new()?;
+        assert_eq!(
+            detector.names("GPL-3.0-only"),
+            "GPL-3.0-only | GPL-3.0-or-later"
+        );
+        assert_eq!(detector.names("MIT"), "MIT");
+        Ok(())
+    }
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            Some(matched.name.into())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e470f444` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13ee3a2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

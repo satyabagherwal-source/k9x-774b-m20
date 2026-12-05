@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T06:40:55.179Z",
-  "total_cycles_completed": 15441,
-  "total_learnings_persisted": 15441,
-  "total_rules_promoted": 13399,
+  "last_updated": "2026-12-05T06:52:35.515Z",
+  "total_cycles_completed": 15444,
+  "total_learnings_persisted": 15444,
+  "total_rules_promoted": 13401,
   "history": [
-    {
-      "timestamp": "2026-12-04T17:34:45.187Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:34:47.709Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:34:49.487Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T17:52:11.349Z",
       "repository": "briaai/RMBG-3.0",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T06:40:55.179Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:52:22.291Z",
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:52:23.277Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:52:35.515Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

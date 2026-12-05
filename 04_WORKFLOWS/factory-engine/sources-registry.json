@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T06:40:58.668Z",
-    "lastVerified": "2026-12-05T06:40:58.668Z",
+    "lastChecked": "2026-12-05T06:52:39.483Z",
+    "lastVerified": "2026-12-05T06:52:39.483Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T06:08:56.770Z",
-    "lastVerified": "2026-12-05T06:08:56.770Z",
+    "lastChecked": "2026-12-05T06:52:33.429Z",
+    "lastVerified": "2026-12-05T06:52:33.429Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -933,12 +933,12 @@
     "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T12:33:16.221Z",
-    "lastVerified": "2026-12-01T12:33:16.221Z",
+    "lastChecked": "2026-12-05T06:52:21.122Z",
+    "lastVerified": "2026-12-05T06:52:21.122Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "f03a1f25b91371b28f36d1a740a8edf876eada88078f50929296fb9f6ff2b095",
+    "contentHash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2230,8 +2230,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T01:51:41.449Z",
-    "lastVerified": "2026-12-05T01:51:41.449Z",
+    "lastChecked": "2026-12-05T06:52:28.434Z",
+    "lastVerified": "2026-12-05T06:52:28.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2534,22 +2534,21 @@
     "revisionIdentifier": "7319e8d0"
   },
   "caviraoss-longmemory": {
-    "name": "LongMemory",
+    "name": "CaviraOSS/LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T05:15:53.121Z",
-    "lastVerified": "2026-12-04T05:15:53.121Z",
+    "lastChecked": "2026-12-05T06:52:34.224Z",
+    "lastVerified": "2026-12-05T06:52:34.224Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
+    "contentHash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6fc4dc99"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
     "name": "zeron",
@@ -3187,11 +3186,21 @@
     "revisionIdentifier": "834ab0d2"
   },
   "o2sh-onefetch": {
-    "name": "onefetch",
+    "name": "o2sh/onefetch",
     "officialUrl": "https://github.com/o2sh/onefetch",
-    "lastChecked": "2026-12-03T23:07:55.452Z",
-    "revisionIdentifier": "e470f444",
-    "lastVerified": "2026-12-03T23:07:55.452Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-05T06:52:21.100Z",
+    "lastVerified": "2026-12-05T06:52:21.100Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -4543,9 +4552,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-04T06:45:57.472Z",
+    "lastChecked": "2026-12-05T06:52:26.108Z",
     "revisionIdentifier": "8b1be250",
-    "lastVerified": "2026-12-04T06:45:57.472Z"
+    "lastVerified": "2026-12-05T06:52:26.108Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -9725,9 +9734,9 @@
   "dimillian-redditos": {
     "name": "RedditOS",
     "officialUrl": "https://github.com/Dimillian/RedditOS",
-    "lastChecked": "2026-12-02T18:42:35.369Z",
+    "lastChecked": "2026-12-05T06:52:23.687Z",
     "revisionIdentifier": "525cd241",
-    "lastVerified": "2026-12-02T18:42:35.369Z"
+    "lastVerified": "2026-12-05T06:52:23.687Z"
   },
   "melbahja-seo": {
     "name": "seo",

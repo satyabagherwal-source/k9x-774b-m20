@@ -285,8 +285,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceVersion": "hf-stabilityai-stable-diffusion-xl-base-1.0",
     "license": "Open-Source",
-    "contentHash": "f03a1f25b91371b28f36d1a740a8edf876eada88078f50929296fb9f6ff2b095",
-    "lastHarvestedAt": "2026-12-01T12:33:17.023Z",
+    "contentHash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
+    "lastHarvestedAt": "2026-12-05T06:52:22.283Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "e470f444",
+    "sourceVersion": "13ee3a2b",
     "license": "MIT",
-    "contentHash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
-    "lastHarvestedAt": "2026-11-30T07:07:10.660Z",
+    "contentHash": "100cc93be41eed891f8b56c45c075e8a97cb1a7bb5300ff9093c8b5e1e9cb623",
+    "lastHarvestedAt": "2026-12-05T06:52:23.269Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "6fc4dc99",
+    "sourceVersion": "022886df",
     "license": "Apache-2.0",
-    "contentHash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
-    "lastHarvestedAt": "2026-12-01T15:58:29.254Z",
+    "contentHash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
+    "lastHarvestedAt": "2026-12-05T06:52:35.507Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

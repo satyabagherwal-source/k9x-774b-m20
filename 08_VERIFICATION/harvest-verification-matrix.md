@@ -16304,3 +16304,6 @@
 | `CYCLE-20261205-MZ2H` | `2026-12-05T06:40:40.457Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`d6f7e5fe...`) |
 | `CYCLE-20261205-N79Y` | `2026-12-05T06:40:51.094Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12370` | Yes (`51ec17c0...`) |
 | `CYCLE-20261205-NAF4` | `2026-12-05T06:40:55.168Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12371` | Yes (`04d0dbe1...`) |
+| `CYCLE-20261205-20LH` | `2026-12-05T06:52:22.277Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`19c6a978...`) |
+| `CYCLE-20261205-21CV` | `2026-12-05T06:52:23.263Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12372` | Yes (`100cc93b...`) |
+| `CYCLE-20261205-2AST` | `2026-12-05T06:52:35.501Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`08569ac5...`) |

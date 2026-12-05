@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T06:41:01.323Z",
+  "last_updated": "2026-12-05T06:52:43.015Z",
   "total_records": 3379,
   "domains": {
     "A": {
@@ -31563,8 +31563,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "8aea3b4067fef1c7ec5a675667712741b44e4a7718466cc5bc087845331fdc9d",
-      "created_at": "2026-11-30T07:07:11.209Z"
+      "content_hash": "70e271b0eae41362d138227a4b7d55de556fd4a610589590ac964c40a815fd33",
+      "created_at": "2026-12-05T06:52:24.024Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31614,8 +31614,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "3dd3a4e34ff6f9051ae23958056183ac20eb6802ebda45b0f2be97a1112dd156",
-      "created_at": "2026-11-30T07:07:22.749Z"
+      "content_hash": "a11c086d7cf62ed0a40a136aa4a43af51faf3f6c6b6d37c84ad4668da6a65508",
+      "created_at": "2026-12-05T06:52:40.698Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -32289,8 +32289,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "b1d48457fc5959c8d5b5f81896daf40fa8bc20afc3b0d3d21bdfc1875ff2bad4",
-      "created_at": "2026-12-01T12:33:17.290Z"
+      "content_hash": "a81d73a192904f8497da19da891f1f184c403eebb7aa023316750471ac590535",
+      "created_at": "2026-12-05T06:52:22.681Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -32316,8 +32316,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "d9c5549f9a2f9193780341b5790c27c50af1043c9a1abe357f7fedcabd2d8854",
-      "created_at": "2026-12-01T12:33:30.863Z"
+      "content_hash": "27ab0315d43a3bad4f571943835722a72637b876551bd5706d6754f01ae44feb",
+      "created_at": "2026-12-05T06:52:41.826Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -47413,8 +47413,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "bb8ae54ee5a143a7ad2bfab61b02ac096bbce7178f185e24b8cb7384c1842348",
-      "created_at": "2026-12-01T15:58:29.988Z"
+      "content_hash": "d8e2fc0aeff726886efc113f6fc78f2b9a642b36ce3a0b2a5793f761419fb31d",
+      "created_at": "2026-12-05T06:52:36.291Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -47422,8 +47422,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "a52ed4d6607a4b60465556b84e802334f7b7cc04227201adb2c3e93cc11cf755",
-      "created_at": "2026-11-26T20:14:14.225Z"
+      "content_hash": "f004e95ec6329a4df19e1274a8472c73048e03e08c32db91526614db583ecff6",
+      "created_at": "2026-12-05T06:52:43.015Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",

@@ -16337,3 +16337,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-05T06:40:40.462Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `aeb0f740` | Multi-dimensional audit evidence | 2026-12-05T06:40:51.099Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `252f8ddf` | Multi-dimensional audit evidence | 2026-12-05T06:40:55.173Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-05T06:52:22.283Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `13ee3a2b` | Multi-dimensional audit evidence | 2026-12-05T06:52:23.269Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `022886df` | Multi-dimensional audit evidence | 2026-12-05T06:52:35.507Z |
