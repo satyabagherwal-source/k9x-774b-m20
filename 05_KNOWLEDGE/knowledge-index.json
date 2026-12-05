@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T09:28:42.675Z",
+  "last_updated": "2026-12-05T09:41:12.415Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30874,
+  "total_items": 30890,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9599d61f816cbfabf30e555f6bf6515a2682442ba721913323602a8e135fdd60",
+      "content_hash": "d8c2dd5ff8ad8c67a00f284f0b0d641d94a68291d781b23211d43167c1d1cb23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T09:14:11.558Z"
+      "persisted_at": "2026-12-05T09:41:12.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "43271545ddc7c7f67b1aa4887de1bde128e8489bbc902f1a0adc7ea0164160f5",
+      "content_hash": "735e9741559b02cd47ea88ea6f4ddcc638182e084c5312540fd21129e8d27d3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:14:11.901Z"
+      "persisted_at": "2026-12-05T09:41:12.415Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -294895,16 +294895,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
+      "content_hash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12409,
+          "title": "Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12410,
+          "title": "Disentangled Span Marker Preservation Over Flattened Cross-Attention",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:35:38.713Z",
+      "verified_at": "2026-12-05T09:39:52.812Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314408,8 +314419,8 @@
       "slug": "simonschubert-kai",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/Kai",
-      "source_version": "ca2fee59",
-      "content_hash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
+      "source_version": "b071c20c",
+      "content_hash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "promoted_rules": [
@@ -314417,6 +314428,16 @@
           "number": 3545,
           "title": "Upgrade dependencies",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12407,
+          "title": "Zero-Allocation Model Capability Probing Before Native Engine Initialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12408,
+          "title": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314424,7 +314445,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:57:25.759Z",
+      "verified_at": "2026-12-05T09:39:38.212Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314464,10 +314485,10 @@
       "relative_path": "08_VERIFICATION/simonschubert-kai-verification-protocol-empirical-defect-shield-for-simonschuber.md",
       "title": "Verification Protocol: Empirical Defect Shield for SimonSchubert/Kai",
       "repository": "SimonSchubert/Kai",
-      "source_version": "ca2fee59",
-      "content_hash": "6a344225a1aeb1bb3ab60e465287257532e2b0d329cf55fc5cdea9dce2d17a30",
+      "source_version": "b071c20c",
+      "content_hash": "55ff4e9011dd5eef8b4b601b0231df534012d2626d709ccee155fe362889aee5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:57:26.701Z"
+      "persisted_at": "2026-12-05T09:39:39.795Z"
     },
     "rule-9527": {
       "learning_id": "rule-9527",
@@ -314515,9 +314536,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for simonschubert-kai-learnings",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7b90d78d840cb5196b0423d13cc4b2e421138a2629e23c7aac011790c34545a",
+      "content_hash": "8487da863d2408aa0a97c237fef1b70073e6f58fb9eb204c96f26a74dfee65a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:57:39.286Z"
+      "persisted_at": "2026-12-05T09:41:10.969Z"
     },
     "learn-github-tmolavi-siteprobe": {
       "learning_id": "learn-github-tmolavi-siteprobe",
@@ -368462,13 +368483,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4E4A-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-34LP-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdf21adecd2ba97207db8b8965bc07a398ecc0abace22486ffbd5540758e9dfa",
+      "content_hash": "c2811d8c0d41d9a2b338401a30d63a9e24a431cc3f6dc55c089000d75d0a2f5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T09:14:11.207Z"
+      "persisted_at": "2026-12-05T09:41:11.838Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -428256,6 +428277,206 @@
       "content_hash": "d203f5d88c21a50f37363c2d577c9d2ea7838bf008a66d19c4628120391e570f",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T09:28:39.490Z"
+    },
+    "rule-12407": {
+      "learning_id": "rule-12407",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12407,
+      "title": "Zero-Allocation Model Capability Probing Before Native Engine Initialization",
+      "source_url": "https://github.com/SimonSchubert/Kai",
+      "source_version": "b071c20c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T09:39:38.212Z"
+    },
+    "rule-12408": {
+      "learning_id": "rule-12408",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12408,
+      "title": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
+      "source_url": "https://github.com/SimonSchubert/Kai",
+      "source_version": "b071c20c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T09:39:38.212Z"
+    },
+    "candidate_directive-zero-allocation-model-capability-probing-before-native-engine-initialization": {
+      "item_id": "candidate_directive-zero-allocation-model-capability-probing-before-native-engine-initialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-331N-zero-allocation-model-capability-probing-before-native-engine-initialization.md",
+      "title": "Zero-Allocation Model Capability Probing Before Native Engine Initialization",
+      "repository": "simonschubert-kai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96eab398b84ad7caf132a799dece331956eb4c89815f00c26a497384a47a50ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:41:09.804Z"
+    },
+    "candidate_directive-multi-format-binary-payload-discrimination-degradation-invariant": {
+      "item_id": "candidate_directive-multi-format-binary-payload-discrimination-degradation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-331O-multi-format-binary-payload-discrimination-degradation-invariant.md",
+      "title": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
+      "repository": "simonschubert-kai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ceb7518c05b7816886ee3066ad9d572e540a20191e8727de46959896b25120aa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T09:41:10.108Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-simonschubert-kai-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-simonschubert-kai-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-kai-technical-construction-intelligence-simonschubert-kai-core-inv.md",
+      "title": "Technical Construction Intelligence: SimonSchubert/Kai Core Invariants",
+      "repository": "SimonSchubert/Kai",
+      "source_version": "b071c20c",
+      "content_hash": "97f825e844c14cd68a8ce5f249cc2822760d303a537c3058730f55dda6bb2699",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:39:39.324Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-simonschubert-kai": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-simonschubert-kai",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-simonschubert-kai-adr-subsystem-boundary-modular-decoupling-in-simonschubert-kai.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in SimonSchubert/Kai",
+      "repository": "SimonSchubert/Kai",
+      "source_version": "b071c20c",
+      "content_hash": "bfefe7867d89955991211daec154174a29907705a4e2a2ffb8069d8e7e5cc206",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:39:39.574Z"
+    },
+    "rule-12409": {
+      "learning_id": "rule-12409",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12409,
+      "title": "Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops",
+      "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+      "source_version": "hf-fastino-gliner2.5-decide",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T09:39:52.812Z"
+    },
+    "rule-12410": {
+      "learning_id": "rule-12410",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12410,
+      "title": "Disentangled Span Marker Preservation Over Flattened Cross-Attention",
+      "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+      "source_version": "hf-fastino-gliner2.5-decide",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T09:39:52.812Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastino-gliner2-5-decide-technical-construction-intelligence-fastino-gliner2-.md",
+      "title": "Technical Construction Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "source_version": "hf-fastino-gliner2.5-decide",
+      "content_hash": "30a01f9e47b78d445efe9ab0e8c1fb081901bb6e437fc1d315e52e61233fd1d3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:39:53.656Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fastino-gliner2-5-decide": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastino-gliner2-5-decide",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fastino-gliner2-5-decide-verification-protocol-empirical-defect-shield-for-fa.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fastino/GLiNER2.5-Decide",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "source_version": "hf-fastino-gliner2.5-decide",
+      "content_hash": "0943eccbc231a18601d6d315e9039de6fb436fbc908277fc758ee2819e818065",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T09:39:53.895Z"
+    },
+    "candidate_directive-zero-shot-discriminative-decision-routing-over-autoregressive-decode-loops": {
+      "item_id": "candidate_directive-zero-shot-discriminative-decision-routing-over-autoregressive-decode-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-27Y9-zero-shot-discriminative-decision-routing-over-autoregressive-decode-loops.md",
+      "title": "Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops",
+      "repository": "hf-fastino-gliner2.5-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06d0a088d88fbc0bdcb613c4952a914c1e7b2cb858bad9f914b38ed65dca88f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:40:29.507Z"
+    },
+    "candidate_directive-disentangled-span-marker-preservation-over-flattened-cross-attention": {
+      "item_id": "candidate_directive-disentangled-span-marker-preservation-over-flattened-cross-attention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-27YA-disentangled-span-marker-preservation-over-flattened-cross-attention.md",
+      "title": "Disentangled Span Marker Preservation Over Flattened Cross-Attention",
+      "repository": "hf-fastino-gliner2.5-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3a89cdc384bde9ae98cb402df09dcff17c81d6025fa62fc8325eba1ebe096e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:40:29.810Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastino-gliner2-5-decide-learnings-technical-construction-intelligence-hf-fas.md",
+      "title": "Technical Construction Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
+      "repository": "hf-fastino-gliner2.5-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "20c23d18d44f62332c75feb0dd38dd8dbc994c8312a54e9597563cd5ef8b279e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:40:30.102Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fastino-gliner2-5-decide-le": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fastino-gliner2-5-decide-le",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fastino-gliner2-5-decide-learnings-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-fastino-gliner2.5-decide-learnings",
+      "repository": "hf-fastino-gliner2.5-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bb124dffed19287ad7a569cacee7293177dcf5974189c657dbdfafeb33e8c27",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T09:40:30.383Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-kai-learnings-technical-construction-intelligence-simonschubert-ka.md",
+      "title": "Technical Construction Intelligence: simonschubert-kai-learnings Core Invariants",
+      "repository": "simonschubert-kai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1da2e3945c2f970a40a2ad3422d91621071e32a176fa5fb0b8b079325e838db6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:41:10.411Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-simonschubert-kai-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-simonschubert-kai-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-simonschubert-kai-learnings-adr-subsystem-boundary-modular-decoupling-in-simonsc.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in simonschubert-kai-learnings",
+      "repository": "simonschubert-kai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d02658a8d492395a12be62b6e4e5a087bd4479a60af94afb6c01ceb335c0e4c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T09:41:10.702Z"
     }
   },
   "ai-builder-brain": {

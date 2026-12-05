@@ -16345,3 +16345,7 @@
 | `CYCLE-20261205-L9HI` | `2026-12-05T09:27:18.342Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12403` | Yes (`e49d44a5...`) |
 | `CYCLE-20261205-LZB3` | `2026-12-05T09:27:51.807Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12404, Rule 12405, Rule 12406` | Yes (`d3b7ad28...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:28:35.469Z` | `hf-apple-lensvlm-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-9019B0B4` [Domain B] | Yes (`f1592e34...`) |
+| `CYCLE-20261205-14LU` | `2026-12-05T09:39:38.514Z` | `SimonSchubert/Kai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12407, Rule 12408` | Yes (`f15f8011...`) |
+| `CYCLE-20261205-1FV9` | `2026-12-05T09:39:53.109Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12409, Rule 12410` | Yes (`3e93c190...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:40:29.099Z` | `hf-fastino-gliner2.5-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-747113E6` [Domain H] | Yes (`0147fa5f...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:41:09.382Z` | `simonschubert-kai` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-380DECD7` [Domain K] | Yes (`1097feca...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T09:28:41.879Z",
+  "last_updated": "2026-12-05T09:41:11.838Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-4E4A",
+      "id": "CD-34LP",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4E4A-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-34LP-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -109453,6 +109453,59 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0D00B9-switch-openrouter-to-qwen4-on-venice.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-331N",
+      "directive_title": "Zero-Allocation Model Capability Probing Before Native Engine Initialization",
+      "source_repo": "simonschubert-kai-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-331N-zero-allocation-model-capability-probing-before-native-engine-initialization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-331O",
+      "directive_title": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
+      "source_repo": "simonschubert-kai-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-331O-multi-format-binary-payload-discrimination-degradation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-27Y9",
+      "directive_title": "Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops",
+      "source_repo": "hf-fastino-gliner2.5-decide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-27Y9-zero-shot-discriminative-decision-routing-over-autoregressive-decode-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-27YA",
+      "directive_title": "Disentangled Span Marker Preservation Over Flattened Cross-Attention",
+      "source_repo": "hf-fastino-gliner2.5-decide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-27YA-disentangled-span-marker-preservation-over-flattened-cross-attention.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C2C647",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C2C647-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
     }
   ]

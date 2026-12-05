@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T09:28:35.464Z",
+  "updated_at": "2026-12-05T09:41:09.378Z",
   "statistics": {
-    "total_nodes": 747,
+    "total_nodes": 749,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
-      "H": 154,
+      "H": 155,
       "J": 23,
-      "K": 54,
+      "K": 55,
       "L": 12,
       "G": 1,
       "F": 44,
@@ -16672,6 +16672,50 @@
       ],
       "created_at": "2026-12-05T09:28:35.464Z",
       "updated_at": "2026-12-05T09:28:35.464Z"
+    },
+    "DOM-H-747113E6": {
+      "id": "DOM-H-747113E6",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "SDPA Attention Matrix Dimension Mismatch with DeBERTa Disentangled Kernels (BUG-GLIN-02)",
+      "summary": "Incompatible dispatch between FlashAttention/SDPA fused kernels (which assume absolute position embeddings fused into $Q/K$) and DeBERTa's r -> Architectural flags declaring `\"attn_implementation\": \"sdpa\"` on non-standard attention models (like DeBERTa) require explicit validation th",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-fastino-gliner2.5-decide/hf-fastino-gliner2.5-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:39:57.067Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fastino-gliner2.5-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-05T09:40:29.095Z",
+      "updated_at": "2026-12-05T09:40:29.095Z"
+    },
+    "DOM-K-380DECD7": {
+      "id": "DOM-K-380DECD7",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "OpenAI Responses API Regression on Next-Gen GPT Models (BUG-OPENAI-01)",
+      "summary": "Brittle point-in-time string heuristics (`model.contains(\"5.6\")`) instead of semver token parsing or monotonic capability gating. -> Model-to-API routing invariants must evaluate version vectors monotonically or query capability manifests dynamically, rather than using rig",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://simonschubert-kai/simonschubert-kai-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:40:30.641Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (simonschubert-kai)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T09:41:09.378Z",
+      "updated_at": "2026-12-05T09:41:09.378Z"
     }
   },
   "edges": [

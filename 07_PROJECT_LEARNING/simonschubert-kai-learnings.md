@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source**: github ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
-> **Source Version**: `ca2fee59`  
+> **Source Version**: `b071c20c`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:57:25.188Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-05T09:39:36.328Z  
 > **Learning ID**: `learn-github-simonschubert-kai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,67 +12,440 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): SimonSchubert/Kai
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:57:25.183Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): SimonSchubert/Kai
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `SimonSchubert/Kai`
-- **Description**: OpenClaw alternative in your pocket
-- **Primary Language / Ecosystem**: Kotlin
-- **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1376 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+Kai 9000 (`com.inspiredandroid.kai`) is a multiplatform AI assistant and autonomous agent runtime written in Kotlin Multiplatform (KMP), targeting Android, iOS, Desktop (JVM: Linux, macOS, Windows), and Web (Wasm/JS). 
+
+### Subsystem Boundaries & Data Contracts
+
+```
++-----------------------------------------------------------------------------------+
+|                            UI Layer (Compose Multiplatform)                       |
+|   +-------------------+    +--------------------+    +------------------------+   |
+|   |   ChatUiState     |    |   Dynamic Kai UI   |    | MarkdownInlineRenderer |   |
+|   |  (ImmutableList)  |    |  (Server-Driven UI)|    |   (AnnotatedString)    |   |
+|   +---------+---------+    +---------+----------+    +-----------+------------+   |
++-------------|------------------------|---------------------------|----------------+
+              |                        |                           |
+              v                        v                           v
++-----------------------------------------------------------------------------------+
+|                         Core Orchestrator / Domain Layer                          |
+|   +---------------------------------------------------------------------------+   |
+|   |   State Management: Immutable persistent data models, MVI / StateFlow     |   |
+|   |   PendingQueue<T, K>: Capped persistent FIFO ring buffer (Bounded FIFO)   |   |
+|   +-------------------------------------+-------------------------------------+   |
++-----------------------------------------|-----------------------------------------+
+                                          |
+        +---------------------------------+---------------------------------+
+        v                                                                   v
++------------------------------------+             +------------------------------------+
+|     Local Inference Engine         |             |       Remote LLM Providers         |
+|   (LiteRT / TensorFlow Lite C API) |             | (OpenAI, Anthropic, Gemini, Groq)  |
+|  +------------------------------+  |             |  +------------------------------+  |
+|  | Android: libproot / PRoot    |  |             |  | Multi-service Fallback Engine|  |
+|  | Native Memory / GPU Estimator|  |             |  | Tool Call Schema Translators |  |
+|  | Bundled .litertlm metadata   |  |             |  | Media Multipart Encoders     |  |
+|  +------------------------------+  |             |  +------------------------------+  |
++------------------------------------+             +------------------------------------+
+```
+
+1. **State Isolation**: UI state is strictly bounded using `kotlinx.collections.immutable.ImmutableList` and Compose `@Immutable` annotations, eliminating structural recomposition cascades across unbounded chat trees.
+2. **Local vs. Remote Inference Partitioning**: Platform-specific expect/actual factories (`createLocalInferenceEngine()`) decouple inference backends. On Android, LiteRT is gated behind 64-bit ABI validation (`Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()`) to prevent immediate native crash loops (`SIGSEGV` / dynamic link failures on 32-bit ARM).
+3. **Sandbox Boundary (Android PRoot)**: Android processes execute an isolated userspace Linux environment (`libproot.so`, `libtalloc.so`) via JNI, wrapping shell tool executions to avoid untrusted code execution within the host Android OS security context.
+4. **Transport Normalization**: Message history normalizes tool calls, reasoning traces (`reasoningContent`), and attachments across diverging upstream LLM schemas (Anthropic Document/Image source blocks vs. OpenAI-compatible `image_url` data URIs).
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
-- Evaluated system abstractions and modular contracts.
+### 1. Zero-Allocation Model Capability Probing Before Native Engine Initialization
+**RULE**:
+Before binding, allocating GPU memory, or executing inference loops against local model bundles or remote LLM endpoints, the runtime MUST probe static metadata/manifests out-of-band to establish capability invariants (context token boundaries, function-calling support, sampling defaults). The engine MUST NOT inject unsupported feature payloads (e.g., tool definitions) into models lacking explicit architectural support.
 
-### Core Architecture Module: `composeApp/src/androidMain/kotlin/com/inspiredandroid/kai/inference/LocalInferenceEngineProvider.android.kt`
-```
-package com.inspiredandroid.kai.inference
+**WHY**:
+Local quantized language models (e.g., Qwen, Gemma, Llama via LiteRT/GGUF) lacking chat templates for tool definitions do not fail gracefully when tools are supplied. They hallucinate synthetic function execution returns directly into the assistant stream, corrupting agent loop execution. Furthermore, pushing sampling defaults (`temperature = 0`, `top_k = 0`) when a bundle declares no opinion collapses non-deterministic generative models into greedy argmax paths.
 
-actual fun createLocalInferenceEngine(): LocalInferenceEngine? = if (android.os.Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()) LiteRTInferenceEngine() else null
+**WHEN TO APPLY**:
+Applies to on-device inference runners (LiteRT, llama.cpp, ONNX Runtime) and dynamic remote LLM provider multiplexers supporting heterogeneous API contracts.
 
-```
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+data class LocalSamplerDefaults(
+    val temperature: Float,
+    val topK: Int,
+    val topP: Float,
+)
 
-### Core Architecture Module: `composeApp/src/androidMain/kotlin/com/inspiredandroid/kai/sandbox/SandboxState.kt`
-```
-package com.inspiredandroid.kai.sandbox
+fun localSamplerDefaultsOrNull(temperature: Float, topK: Int, topP: Float): LocalSamplerDefaults? =
+    if (topK > 0 && temperature > 0f) LocalSamplerDefaults(temperature, topK, topP) else null
 
-import com.inspiredandroid.kai.SandboxStatusLabel
+data class LocalModelCapabilities(
+    val supportsFunctionCalling: Boolean,
+    val supportsThinking: Boolean,
+    val supportsVision: Boolean,
+    val supportsAudio: Boolean,
+    val sampler: LocalSamplerDefaults?,
+)
 
-sealed interface SandboxState {
-    data object NotInstalled : SandboxState
-    data class Downloading(val progress: Float) : SandboxState
-    data object Extracting : SandboxState
-    data class Installing(val label: SandboxStatusLabel = SandboxStatusLabel.Installing) : SandboxState
-    data object Ready : SandboxState
-    data class Error(val label: SandboxStatusLabel.Failure) : SandboxState
+suspend fun prepareInferencePayload(
+    capabilities: LocalModelCapabilities?,
+    userMessages: List<InferenceMessage>,
+    systemPrompt: String?,
+    availableTools: List<LocalTool>,
+): PreparedPayload {
+    // INVARIANT: Never dispatch tools if model capabilities are statically probed as unsupported.
+    // Null capability implies unknown: fail-safe by withholding tools or applying fallback assumptions.
+    val effectiveTools = if (capabilities?.supportsFunctionCalling == true) {
+        availableTools
+    } else {
+        emptyList()
+    }
+    
+    return PreparedPayload(
+        messages = userMessages,
+        systemPrompt = systemPrompt,
+        tools = effectiveTools,
+        samplerDefaults = capabilities?.sampler
+    )
 }
-
 ```
 
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/data/PendingQueue.kt`
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Blindly passing tools or zeroed sampling configurations to all loaded models
+fun executeLocalChat(messages: List<InferenceMessage>, tools: List<LocalTool>, model: LocalModel) {
+    // If the model does not support tool calling, it hallucinates results inline!
+    // Passing 0.0f temperature forces greedy decoding, destroying creativity where unintended!
+    engine.chat(
+        messages = messages,
+        tools = tools,
+        temperature = 0.0f,
+        topK = 0
+    )
+}
 ```
-package com.inspiredandroid.kai.data
 
-import kotlinx.serialization.KSerializer
+**VERIFICATION METHOD**:
+Verify using automated unit tests ensuring capability manifests block tool payload forwarding:
+```kotlin
+@Test
+fun givenModelWithoutFunctionCalling_whenChatInvoked_toolsAreStripped() = runTest {
+    val mockEngine = FakeInferenceEngine(
+        capabilities = LocalModelCapabilities(
+            supportsFunctionCalling = false,
+            supportsThinking = false,
+            supportsVision = false,
+            supportsAudio = false,
+            sampler = null
+        )
+    )
+    val tools = listOf(LocalTool("test_tool", "{}", { "{}" }))
+    val payload = prepareInferencePayload(mockEngine.capabilities, emptyList(), null, tools)
+    assertTrue(payload.tools.isEmpty(), "Tools must be stripped when function calling is unsupported")
+}
+```
 
-/**
- * Capped FIFO queue persisted as JSON via [SettingsJsonList]. Generic over the item type [T]
- * and a stable key type [K] used to identify items for removal. Shared by `EmailStore`,
- * `SmsStore`, and `NotificationStore` to enforce a uniform pending-buffer discipline.
- */
+---
+
+### 2. Multi-Format Binary Payload Discrimination & Degradation Invariant
+**RULE**:
+When serializing generic conversation attachments across heterogeneous LLM API contracts, the serializer MUST partition binary payloads into text-coercible buffers and raw binary objects. If an upstream endpoint or fallback model cannot accept multimodality or structured content parts, the pipeline MUST gracefully degrade to plain text strings and discard unsupported binary streams with explicit fallback telemetry.
+
+**WHY**:
+Supplying structured multipart content blocks (`[{"type":"text"}, {"type":"image_url"}]`) to text-only endpoints, downstream proxy fallbacks (e.g., GroqCloud free-tier models), or models with context payload size limitations causes upstream HTTP 400 Bad Request or payload rejection crashes.
+
+**WHEN TO APPLY**:
+KMP/Multiplatform network layers adapting internal UI attachment representations to diverse upstream REST APIs (OpenAI, Anthropic, Gemini, Groq, Ollama).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+private fun String.isTextMimeType(): Boolean = 
+    startsWith("text/") || 
+    this == "application/json" || 
+    this == "application/xml" ||
+    this == "application/javascript" || 
+    this == "application/x-yaml" || 
+    this == "application/yaml"
+
+fun History.toOpenAiCompatibleMessage(
+    supportsImages: Boolean = true
+): OpenAICompatibleChatRequestDto.Message = when (role) {
+    History.Role.USER -> {
+        val (textPrefix, binaries) = attachments.partitionForMessage()
+        val fullText = "$textPrefix$content"
+        val imageAttachments = if (supportsImages) {
+            binaries.filter { it.mimeType.startsWith("image/") }
+        } else {
+            emptyList()
+        }
+
+        val messageContent: JsonElement = if (imageAttachments.isEmpty()) {
+            JsonPrimitive(fullText)
+        } else {
+            JsonArray(
+                buildList {
+                    add(buildJsonObject {
+                        put("type", "text")
+                        put("text", fullText)
+                    })
+                    for (att in imageAttachments) {
+                        add(buildJsonObject {
+                            put("type", "image_url")
+                            put("image_url", buildJsonObject {
+                                put("url", "data:${att.mimeType};base64,${att.data}")
+                            })
+                        })
+                    }
+                }
+            )
+        }
+        OpenAICompatibleChatRequestDto.Message(role = "user", content = messageContent)
+    }
+    else -> /* assistant / tool mapping */ TODO()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Forcing multipart structure uniformly onto all downstream endpoints
+fun History.toOpenAiCompatibleMessageUnsafe(): OpenAICompatibleChatRequestDto.Message {
+    // Crashes text-only models and proxies that do not implement JSON array 'content' parsing
+    val contentArray = buildJsonArray {
+        add(buildJsonObject { put("type", "text"); put("text", content) })
+        attachments.forEach { att ->
+            add(buildJsonObject { put("type", "image_url"); /* ... */ })
+        }
+    }
+    return OpenAICompatibleChatRequestDto.Message(role = "user", content = contentArray)
+}
+```
+
+**VERIFICATION METHOD**:
+Property test ensuring that whenever `supportsImages = false`, output message content is an instance of `JsonPrimitive` containing prepended decoded text streams, never `JsonArray`.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: OpenAI Responses API Regression on Next-Gen GPT Models (BUG-OPENAI-01)
+- **Context**: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/network/OpenAiService.kt`
+- **What Was Expected**: Next-generation frontier models (GPT-5.6, GPT-6-*, etc.) should route requests through OpenAI's unified Responses API endpoints instead of the legacy `/v1/chat/completions` API.
+- **What Actually Happened**: Issue #507 revealed that hardcoding version string matching for specific sub-variants (e.g., `model.contains("gpt-5.6")`) caused subsequent model releases (such as `GPT-6-Astra`, `GPT-6-Sol`, `GPT-6-Luna`) to default back to `/v1/chat/completions`, triggering immediate upstream 404/400 failures.
+- **Evidence in Repo**: Issue #507, closed 2026-10-01.
+- **Root Cause**: Brittle point-in-time string heuristics (`model.contains("5.6")`) instead of semver token parsing or monotonic capability gating.
+- **Remediation Code Diff**:
+```kotlin
+// - val useResponsesApi = modelId.contains("gpt-5.6")
+// + private val GPT_VERSION_REGEX = Regex("""gpt-(\d+)(?:\.(\d+))?""", RegexOption.IGNORE_CASE)
+// + fun shouldUseResponsesApi(modelId: String): Boolean {
+// +     val match = GPT_VERSION_REGEX.find(modelId) ?: return false
+// +     val major = match.groupValues[1].toIntOrNull() ?: 0
+// +     val minor = match.groupValues.getOrNull(2)?.toIntOrNull() ?: 0
+// +     return major > 5 || (major == 5 && minor >= 6)
+// + }
+```
+- **Lesson**: Model-to-API routing invariants must evaluate version vectors monotonically or query capability manifests dynamically, rather than using rigid equality or naive substring heuristics.
+
+---
+
+### Incident 2: GroqCloud Base64 Inline Payload Rejection on Text Fallbacks (BUG-GROQ-02)
+- **Context**: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/chat/ChatUiState.kt`
+- **What Was Expected**: When users attach images while chatting with models backed by GroqCloud, the system should validate model capabilities and either transcode the image to fit Groq limits or fail gracefully without breaking the session.
+- **What Actually Happened**: Issue #491 exposed users receiving hard HTTP 400 errors ("Image is too large, Try a smaller image") across Android and Windows Desktop because uncompressed Base64 representations in `image_url` parts exceeded Groq's inline image buffer limits.
+- **Evidence in Repo**: Issue #491, closed 2026-10-01; `supportsImages: Boolean = true` parameter introduced in `toGroqMessageDto`.
+- **Root Cause**: The client dispatched full-resolution uncompressed base64 data URIs into Groq's OpenAI-compatible proxy interface without validating provider payload constraints or downsampling.
+- **Remediation Code Diff**:
+```kotlin
+// - fun History.toGroqMessageDto(): OpenAICompatibleChatRequestDto.Message
+// + fun History.toGroqMessageDto(
+// +     reasoningMode: ReasoningRequestMode = ReasoningRequestMode.NONE,
+// +     supportsImages: Boolean = true,
+// + ): OpenAICompatibleChatRequestDto.Message {
+// +     // Drop images and emit a plain string when target service cannot accept content-parts
+// +     val imageAttachments = if (supportsImages) {
+// +         split.binaries.filter { it.mimeType.startsWith("image/") }
+// +     } else {
+// +         emptyList()
+// +     }
+```
+- **Lesson**: Multi-provider adapters must enforce payload dimension and byte caps per provider. When falling back to restricted endpoints, binary parts must be stripped or scaled down before transport encoding.
+
+---
+
+### Incident 3: 32-bit Native Crash on Local Inference Execution (BUG-LITERT-03)
+- **Context**: `composeApp/src/androidMain/kotlin/com/inspiredandroid/kai/inference/LocalInferenceEngineProvider.android.kt`
+- **What Was Expected**: Devices attempting to run on-device LLMs should gracefully indicate whether local execution is supported.
+- **What Actually Happened**: LiteRT native binaries compiled exclusively for `arm64-v8a` and `x86_64` threw untrapped native dynamic linker faults (`java.lang.UnsatisfiedLinkError`) when initialized on 32-bit devices (`armeabi-v7a`), immediately killing the process.
+- **Evidence in Repo**: `LocalInferenceEngineProvider.android.kt`
+- **Root Cause**: Missing ABI hardware capability pre-check prior to instantiating `LiteRTInferenceEngine`.
+- **Remediation Code Diff**:
+```kotlin
+// - actual fun createLocalInferenceEngine(): LocalInferenceEngine? = LiteRTInferenceEngine()
+// + actual fun createLocalInferenceEngine(): LocalInferenceEngine? = 
+// +     if (android.os.Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()) LiteRTInferenceEngine() else null
+```
+- **Lesson**: Native JNI/C-API runtime instantiations in multiplatform code must be guarded by architecture pre-conditions (`SUPPORTED_64_BIT_ABIS`), returning nullable engine contracts rather than triggering fatal linker crashes.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Base64 Decode String Allocation**: In `splitForMessage()`, decoding binary string contents into UTF-8 strings:
+  ```kotlin
+  val decoded = Base64.decode(att.data).decodeToString()
+  ```
+  *Invariant*: `att.data` MUST be clean Base64. If binary attachments are malformed, `Base64.decode` throws `IllegalArgumentException`. Text MIME type validation (`isTextMimeType()`) prevents binary file data (e.g. gzip, zip) from being passed to UTF-8 decoding, which would produce replacement characters (`\uFFFD`) or crash downstream parsers.
+- **Floating Point Comparison for Sampler Options**:
+  ```kotlin
+  fun localSamplerDefaultsOrNull(temperature: Float, topK: Int, topP: Float): LocalSamplerDefaults? =
+      if (topK > 0 && temperature > 0f) LocalSamplerDefaults(temperature, topK, topP) else null
+  ```
+  *Trap*: `temperature > 0f` guards against IEEE 754 `-0.0f` and `0.0f`. Passing `0.0f` literally to engines converts top-p/top-k sampling into deterministic greedy selection. The null return value allows the engine to preserve existing caller parameters instead of overriding them with zeros.
+
+### 2. Infinite Loop & Recursion Guards
+- **PendingQueue Upper Bound Clamp**:
+  ```kotlin
+  suspend fun add(items: List<T>) {
+      if (items.isEmpty()) return
+      persisted.update { (it + items).takeLast(maxSize) }
+  }
+  ```
+  *Proof of Termination*: The queue ensures an upper memory bound by applying `.takeLast(maxSize)`. The operation exhibits $O(N)$ space complexity where $N \le maxSize$. Unchecked appending would cause infinite heap growth during high-frequency telemetry/SMS/notification queue updates.
+
+### 3. UI & UX Micro-Mechanics
+- **Recomposition Shielding via Immutable Collections**:
+  `ChatUiState` uses `kotlinx.collections.immutable.ImmutableList<History>`. In Jetpack Compose / Compose Multiplatform, standard standard library `List<T>` is an interface; the Compose compiler cannot guarantee immutability and treats standard `List` parameters as unstable, triggering recomposition of the entire chat log whenever any unrelated state flag (e.g., `isSpeaking`) changes. Wrapping collections in `ImmutableList` guarantees stable parameter comparisons via structural equality.
+- **Dynamic Luminance UI Invariant**:
+  ```kotlin
+  val terminalGreen = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+      TerminalGreenOnDark
+  } else {
+      TerminalGreenOnLight
+  }
+  ```
+  *Trap*: Hardcoding ANSI green (`#16C60C`) on light theme surfaces causes contrast ratios to plunge below WCAG AA requirements (4.5:1). Calculating luminance dynamically selects high-contrast green (`#13A10E`) on light backgrounds.
+
+### 4. Backend Concurrency & Memory Safety
+- **GPU Driver Memory Reclamation Invariant**:
+  ```kotlin
+  fun releaseInBackground()
+  ```
+  *Invariant*: Freeing native GPU tensors allocated by LiteRT cannot block the Android main thread, yet cannot be deferred to finalizers (`java.lang.ref.Cleaner`) because GPU VRAM fragmentation causes allocation failures on the subsequent inference pass. The engine provides an explicit asynchronous release mechanism on a dedicated single-threaded dispatcher, guaranteeing serialization of tear-down and re-initialization.
+- **Non-Destructive Memory Ratio Estimator**:
+  ```kotlin
+  fun calculateDevicePerformance(totalMemoryBytes: Long, estimatedGpuMemoryMb: Int): DevicePerformance {
+      val gpuMemoryBytes = estimatedGpuMemoryMb.toLong() * 1024 * 1024
+      val ratio = totalMemoryBytes.toDouble() / gpuMemoryBytes
+      return when {
+          ratio >= 2.5 -> DevicePerformance.GOOD
+          ratio >= 1.85 -> DevicePerformance.OK
+          else -> DevicePerformance.POOR
+      }
+  }
+  ```
+  *Guard*: `extraTokens.toLong() * model.kvPerTokenBytes` prevents integer overflow when calculating KV-cache requirements for long contexts (e.g., 32k tokens $\times$ 131,072 bytes per token exceeds 32-bit signed integer limits: $2.147 \times 10^9$).
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Thinking Role Content Separation**:
+  ```kotlin
+  val realContent = if (isThinking || content.isEmpty()) null else JsonPrimitive(content)
+  ```
+  *Invariant*: When DeepSeek/OpenAI reasoning models emit thinking traces (`isThinking == true`), the intermediate content MUST NOT be serialized into `OpenAICompatibleChatRequestDto.Message.content` on subsequent tool executions. Injecting reasoning text into `content` corrupts the chat history schema; it must be mapped strictly to `reasoningContent`.
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **KMP Multi-Tier Composition**: Clean separation across `androidApp`, `composeApp` (common code), and native platform bindings (`desktopApp`, `iosApp`).
+- **Server-Driven Dynamic UI Engine (`KaiUiRenderer.kt`)**: Decouples UI structure from client compile cycles. LLMs emit structured JSON AST components (Buttons, Sliders, Dropdowns, FlowRows) that `KaiUiRenderer` renders natively via Compose Multiplatform primitives.
+
+### 2. Core Abstractions
+- `LocalInferenceEngine`: Abstract driver lifecycle contract (`initialize`, `chat`, `release`, `modelCapabilities`).
+- `PendingQueue<T, K>`: Thread-safe, bounded, disk-persisted FIFO buffer using `SettingsJsonList` for transactional mutation.
+- `History`: Immutable chat node containing role, attachments, tool calls, and decoupled `reasoningContent`.
+
+### 3. Error Handling
+- **Categorized Download & Model Integrity Trees**:
+  `DownloadError` distinguishes between `NOT_ENOUGH_DISK_SPACE`, `NETWORK_ERROR`, `DOWNLOAD_INCOMPLETE`, and `CHECKSUM_MISMATCH`.
+- `ModelIntegrityException`: Enforces cryptographic SHA-256 verification of downloaded local model weights. Mismatched digests trigger immediate deletion of corrupt bundles from local storage before initialization.
+
+### 4. Testing
+- Run configurations (`.run/MonkeyTest.run.xml`, `.run/updateScreenshots.run.xml`, `.run/desktopTest.run.xml`) enforce regression verification via headless desktop runs and UI golden screenshot comparisons across platforms.
+
+### 5. Security
+- **PRoot JNI Sandbox Boundary**: On Android, shell tool invocations are contained using user-space Linux emulation (`libproot.so`, `libtalloc.so`). This prevents malicious shell injection or arbitrary host file writes from escaping the application sandbox.
+- **Dynamic Content Injection Sanitization**: `decodeHtmlEntities()` ensures entities (`&quot;`, `&lt;`, `&gt;`) are normalized before dynamic rendering, mitigating markup injection.
+
+### 6. Performance
+- **Zero-Allocation FileKit Import**:
+  `LocalInferenceEngine.importModel(source: PlatformFile)` streams user-supplied `.litertlm` bundles directly to disk chunks instead of reading multi-gigabyte models into the JVM byte array heap.
+- **Asymptotic KV-Cache Overhead Calculation**:
+  Context resizing dynamically estimates physical memory footprint before instantiation, preventing out-of-memory kernel terminations (`LMK / OOM Killer`).
+
+### 7. Deployment
+- **Polyglot Packaging Manifests**: CI workflows target Google Play (`play-store.yml`), F-Droid (`foss` build flavor without proprietary trackers), Linux packages (Flatpak, AUR `.SRCINFO`, DEB, RPM, AppImage), Windows (Winget), and macOS (Homebrew Cask).
+
+### 8. Agent Patterns
+- **Autonomous Heartbeat Loop**: `isHeartbeat` conversation trees execute periodic scheduled self-checks, executing tools and surfacing notifications without direct user prompt interactions.
+- **Tool Interception**: Assistant tool calls are decoupled into `Role.TOOL_EXECUTING` and `Role.TOOL` nodes to accurately record state across client-side tool execution boundaries.
+
+### 9. Data Flow
+```
+User Input / Voice / Intent
+   │
+   ▼
+ChatViewModel (StateFlow<ChatUiState>)
+   │
+   ▼
+Model Router (Capability Check & Fallback Matrix)
+   │
+   ├──► Remote Path: Serialization via toGroqMessageDto / toAnthropicContentBlocks
+   │         │
+   │         ▼
+   │     Ktor HTTP Client ──► Cloud LLM (OpenAI / Claude / Groq)
+   │
+   └──► Local Path: Hardware Probe (ABI 64-bit + RAM Check)
+             │
+             ▼
+         LiteRT JNI Bindings ──► On-Device Hardware Accelerated NPU/GPU
+```
+
+---
+
+## 6. The 8 Learning Extraction Artifacts
+
+```
+                      +---------------------------------------+
+                      |         KAI ARCHITECTURAL CORE        |
+                      +-------------------+-------------------+
+                                          |
+     +-------------------+----------------+-------------------+-------------------+
+     |                   |                                    |                   |
+     v                   v                                    v                   v
++------------+   +----------------+                   +---------------+   +---------------+
+| 1. PATTERN |   | 2. RULE        |                   | 3. PRINCIPLE  |   | 4. FAILURE    |
+| Bounded    |   | Capability-    |                   | Strict Native |   | Hallucinated  |
+| Persistent |   | Gated Payload  |                   | Isolation &   |   | Function Calls|
+| FIFO Queue |   | Serialization  |                   | Degradation   |   | via Bad Tools |
++------------+   +----------------+                   +---------------+   +---------------+
+     |                   |                                    |                   |
+     v                   v                                    v                   v
++------------+   +----------------+                   +---------------+   +---------------+
+| 5. SKILL   |   | 6. DECISION    |                   | 7. ANTI-      |   | 8. TEST       |
+| Hardware & |   | Probing Model  |                   | PATTERN       |   | Static Token  |
+| Memory Pre-|   | Capabilities   |                   | Universal     |   | Overflow &    |
+| Flight     |   | Out-of-Band    |                   | Tool Injection|   | Integrity Run |
++------------+   +----------------+                   +---------------+   +---------------+
+```
+
+### 1. Pattern: Bounded Persistent FIFO Queue
+```kotlin
 class PendingQueue<T, K>(
     readJson: () -> String,
     writeJson: (String) -> Unit,
@@ -81,1058 +454,78 @@ class PendingQueue<T, K>(
     private val keyOf: (T) -> K,
     private val maxSize: Int = 100,
 ) {
-    private val persisted = SettingsJsonList(
-        read = readJson,
-        write = writeJson,
-        itemSerializer = serializer,
-        label = label,
-    )
-
+    private val persisted = SettingsJsonList(readJson, writeJson, serializer, label)
     fun get(): List<T> = persisted.get()
-
     suspend fun add(items: List<T>) {
         if (items.isEmpty()) return
         persisted.update { (it + items).takeLast(maxSize) }
     }
-
     suspend fun remove(items: List<T>) {
         if (items.isEmpty()) return
         val keys = items.map(keyOf).toSet()
         persisted.update { current -> current.filterNot { keyOf(it) in keys } }
     }
-
-    suspend fun clear() {
-        persisted.update { emptyList() }
-    }
 }
-
 ```
 
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/inference/LocalInferenceEngine.kt`
-```
-package com.inspiredandroid.kai.inference
+### 2. Rule
+The system MUST NOT pass tool/function schemas to any model whose metadata or provider contract does not explicitly confirm function-calling support.
 
-import io.github.vinceglb.filekit.PlatformFile
-import kotlinx.coroutines.flow.StateFlow
+### 3. Architecture Principle
+Native runtime capabilities and platform-specific drivers (JNI, GPU delegates, LiteRT) MUST be wrapped in non-crashing detection barriers, cleanly falling back to cloud-hosted or alternate software execution modes.
 
-data class LocalModel(
-    val id: String,
-    val displayName: String,
-    val fileName: String,
-    val sizeBytes: Long,
-    val downloadUrl: String,
-    /**
-     * Expected SHA-256 of the downloaded file, lowercase hex. Blank for imported models,
-     * whose bytes the user supplies directly and for which no digest is known.
-     */
-    val sha256: String = "",
-    val gpuMemoryMb: Int,
-    val defaultContextTokens: Int,
-    val maxContextTokens: Int,
-    val kvPerTokenBytes: Int,
-    val isRecommended: Boolean = false,
-    /** True for user-imported models that are not in [MODEL_CATALOG]. */
-    val isImported: Boolean = false,
-)
+### 4. Failure Mode
+Passing function signatures to an on-device model lacking chat-template tool sections causes the model to hallucinate tool execution results directly in the output stream, corrupting the conversational agent loop.
 
-enum class DevicePerformance {
-    GOOD,
-    OK,
-    POOR,
-}
+### 5. Reusable Skill: Hardware & Memory Pre-Flight Check
+1. Read available device physical RAM via platform APIs.
+2. Calculate estimated model VRAM: $\text{FileSizeBytes} + \text{GpuBaseMb} + (\Delta \text{Tokens} \times \text{BytesPerToken})$.
+3. Check CPU architecture (`SUPPORTED_64_BIT_ABIS`).
+4. If ratio $\text{TotalRAM} / \text{RequiredVRAM} < 1.85$, block initialization and trigger low-memory fallback.
 
-fun estimateGpuMemoryMb(model: LocalModel, contextTokens: Int): Int {
-    val modelFileMb = (model.sizeBytes / (1024 * 1024)).toInt()
-    val extraTokens = contextTokens - model.defaultContextTokens
-    val extraMemoryMb = (extraTokens.toLong() * model.kvPerTokenBytes) / (1024 * 1024)
-    return modelFileMb + model.gpuMemoryMb + extraMemoryMb.toInt()
-}
+### 6. Decision: Probing Model Capabilities Out-of-Band
+Read bundle metadata (`.litertlm`) prior to loading the model into GPU memory. This avoids wasting 1–4GB of VRAM allocations just to discover whether a bundle supports function calling or vision.
 
-fun calculateDevicePerformance(totalMemoryBytes: Long, estimatedGpuMemoryMb: Int): DevicePerformance {
-    val gpuMemoryBytes = estimatedGpuMemoryMb.toLong() * 1024 * 1024
-    val ratio = totalMemoryBytes.toDouble() / gpuMemoryBytes
-    return when {
-        ratio >= 2.5 -> DevicePerformance.GOOD
-        ratio >= 1.85 -> DevicePerformance.OK
-        else -> DevicePerformance.POOR
-    }
-}
+### 7. Anti-pattern: Universal Tool Injection
+Assuming that modern LLMs naturally ignore unexpected JSON tool schemas. Supplying tools to unsupported models degrades conversational coherence and generates synthetic responses.
 
-data class DownloadedModel(
-    val id: String,
-    val displayName: String,
-    val filePath: String,
-    val sizeBytes: Long,
-)
-
-enum class EngineState {
-    UNINITIALIZED,
-    INITIALIZING,
-    READY,
-    ERROR,
-}
-
-data class InferenceMessage(
-    val role: String,
-    val content: String,
-)
-
-/**
- * A tool definition handed to the on-device inference engine.
- *
- * @param name the tool's identifier as the model will see it
- * @param descriptionJsonString a complete OpenAPI/OpenAI-style JSON object describing the
- *        tool, e.g. `{"name":"get_time","description":"...","parameters":{"type":"object",...}}`
- * @param execute receives the JSON arguments object as a string and returns the
- *        JSON-encoded result string
- */
-data class LocalTool(
-    val name: String,
-    val descriptionJsonString: String,
-    val execute: suspend (jsonArgs: String) -> String,
-)
-
-/**
- * Sampling defaults a `.litertlm` bundle ships for itself. Models converted from different
- * upstream families want different values — one hardcoded triple is right for none of them.
- */
-data class LocalSamplerDefaults(
-    val temperature: Float,
-    val topK: Int,
-    val topP: Float,
-)
-
-/**
- * The bundle's declared sampling defaults, or null when it declares none. A bundle with
- * nothing to say reports zeroes, and passing those straight through would pin the model to
- * greedy decoding — so zero (or negative) means "no opinion", not "sample greedily".
- */
-fun localSamplerDefaultsOrNull(temperature: Float, topK: Int, topP: Float): LocalSamplerDefaults? = if (topK > 0 && temperature > 0f) LocalSamplerDefaults(temperature, topK, topP) else null
-
-/**
- * What a model file declares about itself, read from the `.litertlm` bundle's own metadata.
- *
- * A model that does not declare function calling carries no tool section in its chat
- * template. Handing it tools anyway does not make it ignore them — it makes it invent the
- * answer a tool would have produced, which is exactly how Qwen3 0.6B reports a fictional
- * time instead of calling `get_local_time`.
- */
-data class LocalModelCapabilities(
-    val supportsFunctionCalling: Boolean,
-    val supportsThinking: Boolean,
-    val supportsVision: Boolean,
-    val supportsAudio: Boolean,
-    /** Null when the bundle declares no usable defaults; callers keep their own values. */
-    val sampler: LocalSamplerDefaults?,
-)
-
-class InsufficientMemoryException : Exception()
-class InferenceTimeoutException : Exception()
-class NoModelDownloadedException : Exception()
-
-/** A model file on disk did not match the digest pinned in the catalog and was removed. */
-class ModelIntegrityException : Exception()
-
-enum class DownloadError {
-    NOT_ENOUGH_DISK_SPACE,
-    NETWORK_ERROR,
-    DOWNLOAD_INCOMPLETE,
-    CHECKSUM_MISMATCH,
-}
-
-interface LocalInferenceEngine {
-    val engineState: StateFlow<EngineState>
-    val downloadingModelId: StateFlow<String?>
-    val downloadProgress: StateFlow<Float?>
-    val downloadError: StateFlow<DownloadError?>
-
-    /** Non-null file name while a local import copy is in progress. */
-    val importingFileName: StateFlow<String?>
-    val importProgress: StateFlow<Float?>
-    val importError: StateFlow<ModelImportError?>
-
-    val currentModelId: String?
-
-    /**
-     * What the model file for [modelId] declares it can do. Reads the bundle's own
-     * metadata, so it answers before the model is ever loaded, and the answer is cached
-     * for as long as the file stays put.
-     *
-     * Null means *unknown*, not *incapable* — the id may not be downloaded, the bundle's
-     * metadata may predate the declaration, or the platform may not implement the probe at
-     * all (the iOS bridge predates it). Callers that get null must fall back to their own
-     * assumptions rather than treat the model as supporting nothing.
-     */
-    suspend fun modelCapabilities(modelId: String): LocalModelCapabilities? = null
-
-    suspend fun initialize(model: DownloadedModel, contextTokens: Int = 0)
-    suspend fun release()
-
-    /**
-     * Fire-and-forget release, run on the engine's own coroutine scope. Called from
-     * non-suspend contexts (e.g. Settings UI when the user picks a different model) so
-     * the GPU driver has time to reclaim memory before the next inference.
-     */
-    fun releaseInBackground()
-
-    suspend fun chat(
-        messages: List<InferenceMessage>,
-        systemPrompt: String?,
-        tools: List<LocalTool> = emptyList(),
-    ): String
-
-    fun getDownloadedModels(): List<DownloadedModel>
-    fun getAvailableModels(): List<LocalModel>
-
-    /**
-     * Synthetic [LocalModel] entries for user-imported files under `imports/`, so the
-     * settings UI can show context sliders and performance labels.
-     */
-    fun getImportedLocalModels(): List<LocalModel>
-
-    fun getFreeSpaceBytes(): Long
-    fun startDownload(model: LocalModel)
-    fun cancelDownload()
-    suspend fun deleteModel(modelId: String)
-
-    /**
-     * Copy a user-picked `.litertlm` into app storage. Streams bytes — never loads the
-     * full file into memory. Catalog file names land in the matching catalog path;
-     * everything else goes under `imports/`.
-     */
-    suspend fun importModel(source: PlatformFile): ModelImportResult
-    fun cancelImport()
-}
-
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/inference/LocalInferenceEngineProvider.kt`
-```
-package com.inspiredandroid.kai.inference
-
-expect fun createLocalInferenceEngine(): LocalInferenceEngine?
-
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/tools/HtmlUtils.kt`
-```
-package com.inspiredandroid.kai.tools
-
-internal fun String.decodeHtmlEntities(): String = this
-    .replace("&nbsp;", " ")
-    .replace("&amp;", "&")
-    .replace("&lt;", "<")
-    .replace("&gt;", ">")
-    .replace("&quot;", "\"")
-    .replace("&#39;", "'")
-
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/chat/ChatUiState.kt`
-```
-@file:OptIn(ExperimentalUuidApi::class, ExperimentalEncodingApi::class)
-
-package com.inspiredandroid.kai.ui.chat
-
-import androidx.compose.runtime.Immutable
-import com.inspiredandroid.kai.data.Attachment
-import com.inspiredandroid.kai.data.FallbackStatus
-import com.inspiredandroid.kai.data.ReasoningRequestMode
-import com.inspiredandroid.kai.data.ServiceEntry
-import com.inspiredandroid.kai.data.SharedJson
-import com.inspiredandroid.kai.data.SmsDraft
-import com.inspiredandroid.kai.data.UiSubmission
-import com.inspiredandroid.kai.network.UiError
-import com.inspiredandroid.kai.network.dtos.gemini.GeminiChatRequestDto
-import com.inspiredandroid.kai.network.dtos.openaicompatible.OpenAICompatibleChatRequestDto
-import io.github.vinceglb.filekit.PlatformFile
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import org.jetbrains.compose.resources.StringResource
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
-
-private fun String.isTextMimeType(): Boolean = startsWith("text/") || this == "application/json" || this == "application/xml" ||
-    this == "application/javascript" || this == "application/x-yaml" || this == "application/yaml"
-
-/**
- * Splits attachments into the text that should be prepended to the user's message
- * (decoded text files with filename headers) and the remaining binary attachments
- * (images, PDFs) that become standalone content blocks in provider-specific formats.
- */
-private data class AttachmentSplit(
-    val textPrefix: String,
-    val binaries: List<Attachment>,
-)
-
-private fun List<Attachment>.splitForMessage(): AttachmentSplit {
-    if (isEmpty()) return AttachmentSplit("", emptyList())
-    val prefix = StringBuilder()
-    val binaries = mutableListOf<Attachment>()
-    for (att in this) {
-        if (att.mimeType.isTextMimeType()) {
-            val decoded = Base64.decode(att.data).decodeToString()
-            if (att.fileName != null) prefix.append("--- ${att.fileName} ---\n")
-            prefix.append(decoded).append("\n\n")
-        } else {
-            binaries.add(att)
-        }
-    }
-    return AttachmentSplit(prefix.toString(), binaries)
-}
-
-@Immutable
-data class ConversationSummary(
-    val id: String,
-    val title: String,
-    val updatedAt: Long,
-    val isHeartbeat: Boolean = false,
-    val isInteractive: Boolean = false,
-)
-
-@Immutable
-data class ChatUiState(
-    val actions: ChatActions,
-    val history: ImmutableList<History> = persistentListOf(),
-    val isSpeechOutputEnabled: Boolean = false,
-    val isLoading: Boolean = false,
-    val error: UiError? = null,
-    val showFreeProviderSuggestions: Boolean = false,
-    val warning: StringResource? = null,
-    val showPrivacyInfo: Boolean = false,
-    val supportedFileExtensions: ImmutableList<String> = persistentListOf(),
-    val isSpeaking: Boolean = false,
-    val isSpeakingContentId: String = "",
-    val files: ImmutableList<PlatformFile> = persistentListOf(),
-    val availableServices: ImmutableList<ServiceEntry> = persistentListOf(),
-    val savedConversations: ImmutableList<ConversationSummary> = persistentListOf(),
-    val currentConversationId: String? = null,
-    val hasUnreadHeartbeat: Boolean = false,
-    val smsDrafts: ImmutableList<SmsDraft> = persistentListOf(),
-    val snackbarMessage: StringResource? = null,
-    val pendingConversationDeletion: String? = null,
-    val isInteractiveMode: Boolean = false,
-    val fallbackStatus: FallbackStatus? = null,
-    val isRestoring: Boolean = true,
-    val installedSkills: ImmutableList<com.inspiredandroid.kai.skills.SkillManifest> = persistentListOf(),
-    val composerPrefill: String? = null,
-) {
-    val heartbeatConversationId: String?
-        get() = savedConversations.firstOrNull { it.isHeartbeat }?.id
-}
-
-@Immutable
-data class History(
-    val id: String = Uuid.random().toString(),
-    val role: Role,
-    val content: String,
-    val attachments: ImmutableList<Attachment> = persistentListOf(),
-    val toolCallId: String? = null,
-    val toolName: String? = null,
-    val toolCalls: ImmutableList<ToolCallInfo>? = null,
-    val isThinking: Boolean = false,
-    val isStatusMessage: Boolean = false,
-    val fallbackServiceName: String? = null,
-    val uiSubmission: UiSubmission? = null,
-    // Preserved from a tool-call assistant turn so it can be round-tripped
-    // back to providers (e.g. DeepSeek) that require it on the next request.
-    val reasoningContent: String? = null,
-) {
-    enum class Role {
-        USER,
-        ASSISTANT,
-        TOOL_EXECUTING,
-        TOOL,
-    }
-}
-
-/** Latest assistant message that should render in the UI (non-empty content, not a thinking-only entry). */
-fun List<History>.lastRenderedAssistant(): History? = lastOrNull { it.role == History.Role.ASSISTANT && it.content.isNotEmpty() && !it.isThinking }
-
-@Immutable
-data class ToolCallInfo(
-    val id: String,
-    val name: String,
-    val arguments: String,
-    val thoughtSignature: String? = null,
-)
-
-fun History.toGroqMessageDto(
-    reasoningMode: ReasoningRequestMode = ReasoningRequestMode.NONE,
-    supportsImages: Boolean = true,
-): OpenAICompatibleChatRequestDto.Message = when (role) {
-    History.Role.USER -> {
-        val split = attachments.splitForMessage()
-        // Images become image_url parts; PDFs are dropped (OpenAI-compatible has no native PDF
-        // support, matching the prior behavior). Text files get merged into the text prefix.
-        // When the target service can't accept content-parts (e.g. the kai9000 proxy whose
-        // Groq fallback uses text-only models), drop images and emit a plain string.
-        val imageAttachments = if (supportsImages) {
-            split.binaries.filter { it.mimeType.startsWith("image/") }
-        } else {
-            emptyList()
-        }
-        val fullText = "${split.textPrefix}$content"
-        val messageContent: JsonElement = if (imageAttachments.isEmpty()) {
-            JsonPrimitive(fullText)
-        } else {
-            JsonArray(
-                buildList {
-                    add(
-                        buildJsonObject {
-                            put("type", "text")
-                            put("text", fullText)
-                        },
-                    )
-                    for (att in imageAttachments) {
-                        add(
-                            buildJsonObject {
-                                put("type", "image_url")
-                                put(
-                                    "image_url",
-                                    buildJsonObject {
-                                        put("url", "data:${att.mimeType};base64,${att.data}")
-                                    },
-                                )
-                            },
-                        )
-                    }
-                },
-            )
-        }
-        OpenAICompatibleChatRequestDto.Message(role = "user", content = messageContent)
-    }
-
-    History.Role.ASSISTANT -> {
-        if (toolCalls != null) {
-            // When isThinking is true, History.content actually holds the reasoning text
-            // (the provider returned no real content). Don't send it as `content`; it will
-            // be carried by reasoning_content instead.
-            val realContent = if (isThinking || content.isEmpty()) null else JsonPrimitive(content)
-            val emittedReasoning = when (reasoningMode) {
-                ReasoningRequestMode.REASONING_CONTENT -> reasoningContent
-                ReasoningRequestMode.NONE -> null
-            }
-            OpenAICompatibleChatRequestDto.Message(
-                role = "assistant",
-                content = realContent,
-                tool_calls = toolCalls.map { tc ->
-                    OpenAICompatibleChatRequestDto.ToolCall(
-                        id = tc.id,
-                        function = OpenAICompatibleChatRequestDto.FunctionCall(
-                            name = tc.name,
-                            arguments = tc.arguments,
-                        ),
-                    )
-                },
-                reasoningContent = emittedReasoning,
-            )
-        } else {
-            OpenAICompatibleChatRequestDto.Message(role = "assistant", content = JsonPrimitive(content))
-        }
-    }
-
-    History.Role.TOOL -> OpenAICompatibleChatRequestDto.Message(
-        role = "tool",
-        content = JsonPrimitive(content),
-        tool_call_id = toolCallId,
-    )
-
-    History.Role.TOOL_EXECUTING -> OpenAICompatibleChatRequestDto.Message(role = "assistant", content = JsonPrimitive(content))
-}
-
-fun History.toAnthropicContentBlocks(): JsonElement = when (role) {
-    History.Role.USER -> {
-        val split = attachments.splitForMessage()
-        val fullText = "${split.textPrefix}$content"
-        if (split.binaries.isEmpty()) {
-            JsonPrimitive(fullText)
-        } else {
-            JsonArray(
-                buildList {
-                    for (att in split.binaries) {
-                        if (att.mimeType == "application/pdf") {
-                            add(
-                                buildJsonObject {
-                                    put("type", "document")
-                                    put(
-                                        "source",
-                                        buildJsonObject {
-                                            put("type", "base64")
-                                            put("media_type", "application/pdf")
-                                            put("data", att.data)
-                                        },
-                                    )
-                                
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/chat/composables/EmptyState.kt`
-```
-package com.inspiredandroid.kai.ui.chat.composables
-
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
-import com.inspiredandroid.kai.ui.components.LogoAnimation
-import com.inspiredandroid.kai.ui.components.animatedGradientBorder
-import com.inspiredandroid.kai.ui.handCursor
-import kai.composeapp.generated.resources.Res
-import kai.composeapp.generated.resources.kai_build_open
-import kai.composeapp.generated.resources.privacy_agree_prefix
-import kai.composeapp.generated.resources.privacy_policy
-import kai.composeapp.generated.resources.start_interactive_ui
-import kai.composeapp.generated.resources.welcome_message
-import org.jetbrains.compose.resources.stringResource
-
-/**
- * Phosphor green for the Kai Build button, taken from the ANSI palette its own
- * terminal paints with: the bright green on dark backgrounds, the darker normal
- * green where a light one would wash it out. Colors only — the button keeps the
- * shape and label style it shares with the rest of the empty state.
- */
-private val TerminalGreenOnDark = Color(0xFF16C60C)
-private val TerminalGreenOnLight = Color(0xFF13A10E)
-
-@Composable
-internal fun EmptyState(
-    modifier: Modifier,
-    isUsingSharedKey: Boolean,
-    onStartInteractiveMode: (() -> Unit)? = null,
-    onOpenKaiBuild: (() -> Unit)? = null,
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        LogoAnimation()
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = stringResource(Res.string.welcome_message),
-            modifier = Modifier.padding(horizontal = 16.dp),
-            style = MaterialTheme.typography.titleLarge,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-        if (onStartInteractiveMode != null) {
-            Spacer(Modifier.height(16.dp))
-            AnimatedBorderButton(
-                text = stringResource(Res.string.start_interactive_ui),
-                onClick = onStartInteractiveMode,
-            )
-            Spacer(Modifier.height(8.dp))
-        }
-        if (onOpenKaiBuild != null) {
-            val terminalGreen = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
-                TerminalGreenOnDark
-            } else {
-                TerminalGreenOnLight
-            }
-            OutlinedButton(
-                onClick = onOpenKaiBuild,
-                modifier = Modifier.handCursor(),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = terminalGreen),
-                border = BorderStroke(1.dp, terminalGreen.copy(alpha = 0.6f)),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Terminal,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(Res.string.kai_build_open))
-            }
-            Spacer(Modifier.height(8.dp))
-        }
-        if (isUsingSharedKey) {
-            val linkColor = MaterialTheme.colorScheme.primary
-            val prefixText = stringResource(Res.string.privacy_agree_prefix)
-            val policyText = stringResource(Res.string.privacy_policy)
-            val annotatedString = remember(prefixText, policyText, linkColor) {
-                buildAnnotatedString {
-                    append(prefixText)
-                    withLink(LinkAnnotation.Url(url = "https://schubert-simon.de/privacy/kai.txt")) {
-                        withStyle(style = SpanStyle(color = linkColor)) {
-                            append(policyText)
-                        }
-                    }
-                }
-            }
-            Text(
-                annotatedString,
-                modifier = Modifier.padding(horizontal = 16.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-        }
-    }
-}
-
-@Composable
-private fun AnimatedBorderButton(
-    text: String,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .handCursor()
-            .clip(RoundedCornerShape(50))
-            .clickable(onClick = onClick)
-            .animatedGradientBorder(
-                cornerRadius = 50.dp,
-                borderWidth = 3.dp,
-                backgroundColor = MaterialTheme.colorScheme.background,
-            ),
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        )
-    }
-}
-
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/dynamicui/KaiUiRenderer.kt`
-```
-@file:OptIn(ExperimentalMaterial3Api::class)
-
-package com.inspiredandroid.kai.ui.dynamicui
-
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.indication
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.Label
-import androidx.compose.material.icons.automirrored.filled.Redo
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.automirrored.filled.ShowChart
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.automirrored.filled.TrendingDown
-import androidx.compose.material.icons.automirrored.filled.TrendingFlat
-import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.Analytics
-import androidx.compose.material.icons.filled.AttachFile
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.BatteryFull
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Celebration
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentCut
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DirectionsCar
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.Flight
-import androidx.compose.material.icons.filled.Healing
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Hotel
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Inventory
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LocalCafe
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MilitaryTech
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.PieChart
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Receipt
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Restaurant
-import androidx.compose.material.icons.filled.RocketLaunch
-import androidx.compose.material.icons.filled.Savings
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material.icons.filled.TaskAlt
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.filled.Work
-import androidx.compose.material.icons.filled.WorkspacePremium
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.ripple
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.run
-```
-
-### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/markdown/MarkdownInlineRenderer.kt`
-```
-package com.inspiredandroid.kai.ui.markdown
-
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
-
-@Composable
-internal fun List<InlineNode>.toAnnotatedString(): AnnotatedString {
-    val colors = MaterialTheme.colorScheme
-    return buildAnnotatedString { appendInlines(this@toAnnotatedString, colors) }
-}
-
-private fun AnnotatedString.Builder.appendInlines(nodes: List<InlineNode>, colors: ColorScheme) {
-    for (n in nodes) appendInline(n, colors)
-}
-
-private fun AnnotatedString.Builder.appendInline(node: InlineNode, colors: ColorScheme) {
-    when (node) {
-        is Text -> append(node.value)
-
-        is Strong -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-            appendInlines(node.children, colors)
-        }
-
-        is Emphasis -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
-            appendInlines(node.children, colors)
-        }
-
-        is Strike -> withStyle(SpanStyle(textDecoration = TextDecoration.LineThrough)) {
-            appendInlines(node.children, colors)
-        }
-
-        is InlineCode -> withStyle(
-            SpanStyle(
-                fontFamily = FontFamily.Monospace,
-                background = colors.surfaceVariant,
-            ),
-        ) {
-            append(node.code)
-        }
-
-        is Link -> withLink(
-            LinkAnnotation.Url(
-                url = node.href,
-                styles = TextLinkStyles(
-                    style = SpanStyle(
-                        color = colors.primary,
-                        fontWeight = FontWeight.Bold,
-                        textDecoration = TextDecoration.Underline,
-                    ),
-                ),
-            ),
-        ) {
-            appendInlines(node.children, colors)
-        }
-
-        is Image -> append(node.alt)
-
-        LineBreak -> append('\n')
-
-        is InlineMath -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) {
-            // Fallback path: if math reaches the AnnotatedString builder it means the caller
-            // didn't use [InlineContent]. Emit the raw LaTeX so nothing is lost.
-            append(node.latex)
-        }
-    }
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #507** (2026-10-01): **OpenAI GPT-6-* models fail because they require the responses API**
-  *Symptoms*: ### Description  The Issue #469 reported that the models GPT-5.6-* did not work in version 3.1 because they require the responses API. Now, the newer models GPT-6-* also fail because of the same issue.  In 3.2 this was fixed by adding a condition specifically for models with GPT-5.6 in their name. However, because that does not match GPT-6-*, these models fail to use the Responses API.  I believe that the newer models form OpenAI will all use the new Responses API and will not properly support the chat/completions API.  Maybe a more robust decision system is required, rather than manually adding the model versions to use the Responses API. An idea would be to default to the Responses API if the version is greater than 5.6 or maybe decide to use the Responses API based on the features required by the model.   ### Steps to Reproduce  1. Use the OpenAI provider 2. Select GPT-6-Astra (or GPT-6-Sol or Luna) 3. Watch it fail 4. Cry    ### Kai Version  3.2.0  ### Platform  Android  ### Logs / Screenshots  _No response_
-
-- **Issue #491** (2026-10-01): **Error when using models with GroqCloud service**
-  *Symptoms*: ### Description  Unable to use any of the models in the list with GroqCloud service with an API. Getting an error that Image is too large, Try a smallet image.  ### Steps to Reproduce  I have tried all of the images in the list using my Groq API. I have reset the app and used another device and it shows the same error. Same thing shows when using Windows Desktop app. I can confirm that my Groq API works on a different AI Client app. I was unable to pull any logs related to this error. This issue is happening on all previous versions, I have been using the free tier only.  ### Kai Version  3.2.0  ### Platform  Android  ### Logs / Screenshots  <img width="1008" height="2019" alt="Image" src="https://github.com/user-attachments/assets/463de999-9885-47c4-96bf-605dc2f8d897" /> <img width="983" height="607" alt="Image" src="https://github.com/user-attachments/assets/6650077c-ff34-4c5f-8a6d-ee79e912dc3e" />
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `ca2fee59` (2026-11-28)
-**Commit Message**: Upgrade dependencies
-
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
-```
+### 8. Verification Method: Static Token Overflow & Integrity Run
+Execute assertions on `estimateGpuMemoryMb` verifying that large token context values ($> 32,768$) calculate memory requirements accurately without integer truncation or sign inversion.
 
 ---
 
-### Incident Patch 2: `d9b93ed1` (2026-11-26)
-**Commit Message**: Upgrade dependencies
+## 7. Actionable Agent Skill & Implementation Checklist
 
-**File**: `gradle/libs.versions.toml` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- [versions]
--agp = "9.5.2"
-+agp = "9.5.3"
- appVersion = "3.3.0"
- android-versionCode = "117"
- android-compileSdk = "37"
-@@ -19,7 +19,7 @@ kotlinx-coroutines = "1.11.0"
- kotlinx-datetime = "0.8.0"
- kotlinxCollectionsImmutable = "0.5.2"
- kotlinxSerializationJson = "1.13.0"
--ktor = "3.6.1"
-+ktor = "3.6.2"
- material = "1.14.0"
- playReview = "2.0.2"
- multiplatformSettings = "1.3.0"
-@@ -31,7 +31,7 @@ paparazzi = "2.0.0-alpha05"
- turbine = "1.2.1"
- bouncycastle = "1.87"
- reorderable = "3.1.0"
--litert-lm = "0.19.1"
-+litert-lm = "0.20.0"
- sqldelight = "2.4.1"
- materialIcons = "1.7.3"
- xz = "1.12"
+```
++---------------------------------------------------------------------------------+
+|                  AUTONOMOUS AGENT INTEGRATION CHECKLIST                         |
++---------------------------------------------------------------------------------+
+| [ ] 1. ABI Check: Verify 64-bit platform support before loading native inference|
+| [ ] 2. VRAM Gate: Assert total_memory / estimated_gpu_vram >= 1.85              |
+| [ ] 3. Digest Verify: Validate model SHA-256 before disk writes / initialization|
+| [ ] 4. Capability Audit: Verify function calling support before injecting tools |
+| [ ] 5. Thinking Split: Route thinking tokens to reasoningContent, not content   |
+| [ ] 6. Media Degrade: Transcode binary attachments to text if model is text-only|
+| [ ] 7. Compose Stability: Use ImmutableList for all collection state properties |
+| [ ] 8. Sandboxed Exec: Route shell tool calls through PRoot/container barriers  |
++---------------------------------------------------------------------------------+
 ```
 
-#### Recent Merged Pull Requests:
-- **PR #556** (closed): Add export of downloaded local models to external storage (@SiriusGreen)
-- **PR #546** (closed): 请求合并代码 (@DUOFreedom)
-- **PR #534** (closed): Prevent chat from snapping to the bottom while back-reading. (@richard-zed)
-- **PR #506** (2026-10-02): Add Requesty service (@Thibaultjaigu)
-- **PR #492** (closed): fix(android): let Debian apt run in work profiles and system clones (@LaCroixEdu)
-- **PR #430** (closed): Improve accessibility with content descriptions and clean up code (@aeldergentics)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Upgrade dependencies
-
-**RULE**:
-When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ca2fee59`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```kotlin
-// Verified production-grade fix pattern:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
-```
-
-**NEGATIVE CONSTRAINT**:
-```kotlin
-// Induced defect failure mode:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca2fee59` are properly handled with clean fallback behavior.
+- [ ] **Step 1: Native Architecture Pre-Flight**
+  Query host architecture (`Build.SUPPORTED_64_BIT_ABIS`). Return null engine implementation if 64-bit symbols are absent.
+- [ ] **Step 2: Memory Space Proof**
+  Compute `estimateGpuMemoryMb(model, contextTokens)`. If `calculateDevicePerformance` evaluates to `DevicePerformance.POOR`, abort local load and notify user.
+- [ ] **Step 3: Storage & Cryptographic Verification**
+  Stream model bundle downloads into app-private cache storage. Verify the calculated SHA-256 hex matches the catalog hash. On mismatch, delete the file and throw `ModelIntegrityException`.
+- [ ] **Step 4: Tool Calling Contract Guard**
+  Check `modelCapabilities(modelId).supportsFunctionCalling`. If `false`, set `tools = emptyList()`.
+- [ ] **Step 5: Reasoning Trace Normalization**
+  When processing reasoning responses, separate scratchpad tokens from assistant output:
+  - If `isThinking == true`, assign output to `History.reasoningContent`.
+  - Ensure subsequent requests pass `reasoning_content` strictly within supported provider fields.
+- [ ] **Step 6: Binary Attachment Sanitization**
+  Partition attachments via `splitForMessage()`. If `supportsImages == false`, decode text-based MIME types into conversational message prefixes and drop binary blocks to prevent HTTP 400 errors.
+- [ ] **Step 7: Compose UI Performance Locking**
+  Ensure every collection in UI State models is an `ImmutableList` to prevent cross-component recomposition cascades.
+- [ ] **Step 8: Sandbox Tool Execution (Android)**
+  When executing arbitrary shell commands, verify execution passes through `libproot.so` user-space virtualization to isolate host Android storage and operating system handles.

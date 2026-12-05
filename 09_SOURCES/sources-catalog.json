@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
-    "lastHarvestedAt": "2026-12-01T14:35:39.149Z",
+    "contentHash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
+    "lastHarvestedAt": "2026-12-05T09:39:53.114Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -8643,10 +8643,10 @@
     "repository": "SimonSchubert/Kai",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/Kai",
-    "sourceVersion": "ca2fee59",
+    "sourceVersion": "b071c20c",
     "license": "Apache-2.0",
-    "contentHash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
-    "lastHarvestedAt": "2026-12-02T20:57:26.029Z",
+    "contentHash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
+    "lastHarvestedAt": "2026-12-05T09:39:38.520Z",
     "learningId": "learn-github-simonschubert-kai"
   },
   "a4csi-schema-org-validate": {

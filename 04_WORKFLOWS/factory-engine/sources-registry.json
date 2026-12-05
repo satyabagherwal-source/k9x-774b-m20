@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T08:43:41.866Z",
+    "lastChecked": "2026-12-05T09:38:47.265Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T08:43:41.866Z"
+    "lastVerified": "2026-12-05T09:38:47.265Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T09:27:56.760Z",
-    "lastVerified": "2026-12-05T09:27:56.760Z",
+    "lastChecked": "2026-12-05T09:39:56.910Z",
+    "lastVerified": "2026-12-05T09:39:56.910Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1044,9 +1044,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-05T04:07:30.892Z",
+    "lastChecked": "2026-12-05T09:38:42.258Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-05T04:07:30.892Z"
+    "lastVerified": "2026-12-05T09:38:42.258Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1949,13 +1949,13 @@
     "officialUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T14:35:38.112Z",
-    "lastVerified": "2026-12-01T14:35:38.112Z",
+    "lastChecked": "2026-12-05T09:38:34.778Z",
+    "lastVerified": "2026-12-05T09:38:34.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
-    "promotedRulesCount": 0,
+    "contentHash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3366,9 +3366,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-04T07:27:40.574Z",
+    "lastChecked": "2026-12-05T09:38:44.765Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-04T07:27:40.574Z"
+    "lastVerified": "2026-12-05T09:38:44.765Z"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {
     "name": "ibm-granite/granite-docling-v2-500m",
@@ -4002,8 +4002,8 @@
     "officialUrl": "https://github.com/svenstaro/miniserve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T01:28:10.587Z",
-    "lastVerified": "2026-12-04T01:28:10.587Z",
+    "lastChecked": "2026-12-05T09:38:32.264Z",
+    "lastVerified": "2026-12-05T09:38:32.264Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-svenstaro-miniserve",
@@ -5382,9 +5382,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-04T10:18:42.198Z",
+    "lastChecked": "2026-12-05T09:38:39.781Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-04T10:18:42.198Z"
+    "lastVerified": "2026-12-05T09:38:39.781Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -10013,14 +10013,14 @@
     "officialUrl": "https://github.com/SimonSchubert/Kai",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T20:57:25.183Z",
-    "lastVerified": "2026-12-02T20:57:25.183Z",
+    "lastChecked": "2026-12-05T09:38:40.842Z",
+    "lastVerified": "2026-12-05T09:38:40.842Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-simonschubert-kai",
-    "contentHash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

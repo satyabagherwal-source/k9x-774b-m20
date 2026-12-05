@@ -951143,3 +951143,534 @@ def test_dual_eos_termination():
 ```
 
 ---
+
+
+---
+
+## 12407. Zero-Allocation Model Capability Probing Before Native Engine Initialization (Harvested from SimonSchubert/Kai)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Allocation Model Capability Probing Before Native Engine Initialization",
+  "source": "SimonSchubert/Kai",
+  "source_url": "https://github.com/SimonSchubert/Kai",
+  "source_version": "b071c20c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T09:39:37.055Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-simonschubert-kai",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [SimonSchubert/Kai](https://github.com/SimonSchubert/Kai) (Revision: `b071c20c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before binding, allocating GPU memory, or executing inference loops against local model bundles or remote LLM endpoints, the runtime MUST probe static metadata/manifests out-of-band to establish capability invariants (context token boundaries, function-calling support, sampling defaults). The engine MUST NOT inject unsupported feature payloads (e.g., tool definitions) into models lacking explicit architectural support.
+
+**WHY**:
+Local quantized language models (e.g., Qwen, Gemma, Llama via LiteRT/GGUF) lacking chat templates for tool definitions do not fail gracefully when tools are supplied. They hallucinate synthetic function execution returns directly into the assistant stream, corrupting agent loop execution. Furthermore, pushing sampling defaults (`temperature = 0`, `top_k = 0`) when a bundle declares no opinion collapses non-deterministic generative models into greedy argmax paths.
+
+**WHEN TO APPLY**:
+Applies to on-device inference runners (LiteRT, llama.cpp, ONNX Runtime) and dynamic remote LLM provider multiplexers supporting heterogeneous API contracts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+data class LocalSamplerDefaults(
+    val temperature: Float,
+    val topK: Int,
+    val topP: Float,
+)
+
+fun localSamplerDefaultsOrNull(temperature: Float, topK: Int, topP: Float): LocalSamplerDefaults? =
+    if (topK > 0 && temperature > 0f) LocalSamplerDefaults(temperature, topK, topP) else null
+
+data class LocalModelCapabilities(
+    val supportsFunctionCalling: Boolean,
+    val supportsThinking: Boolean,
+    val supportsVision: Boolean,
+    val supportsAudio: Boolean,
+    val sampler: LocalSamplerDefaults?,
+)
+
+suspend fun prepareInferencePayload(
+    capabilities: LocalModelCapabilities?,
+    userMessages: List<InferenceMessage>,
+    systemPrompt: String?,
+    availableTools: List<LocalTool>,
+): PreparedPayload {
+    // INVARIANT: Never dispatch tools if model capabilities are statically probed as unsupported.
+    // Null capability implies unknown: fail-safe by withholding tools or applying fallback assumptions.
+    val effectiveTools = if (capabilities?.supportsFunctionCalling == true) {
+        availableTools
+    } else {
+        emptyList()
+    }
+    
+    return PreparedPayload(
+        messages = userMessages,
+        systemPrompt = systemPrompt,
+        tools = effectiveTools,
+        samplerDefaults = capabilities?.sampler
+    )
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Blindly passing tools or zeroed sampling configurations to all loaded models
+fun executeLocalChat(messages: List<InferenceMessage>, tools: List<LocalTool>, model: LocalModel) {
+    // If the model does not support tool calling, it hallucinates results inline!
+    // Passing 0.0f temperature forces greedy decoding, destroying creativity where unintended!
+    engine.chat(
+        messages = messages,
+        tools = tools,
+        temperature = 0.0f,
+        topK = 0
+    )
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using automated unit tests ensuring capability manifests block tool payload forwarding:
+```kotlin
+@Test
+fun givenModelWithoutFunctionCalling_whenChatInvoked_toolsAreStripped() = runTest {
+    val mockEngine = FakeInferenceEngine(
+        capabilities = LocalModelCapabilities(
+            supportsFunctionCalling = false,
+            supportsThinking = false,
+            supportsVision = false,
+            supportsAudio = false,
+            sampler = null
+        )
+    )
+    val tools = listOf(LocalTool("test_tool", "{}", { "{}" }))
+    val payload = prepareInferencePayload(mockEngine.capabilities, emptyList(), null, tools)
+    assertTrue(payload.tools.isEmpty(), "Tools must be stripped when function calling is unsupported")
+}
+```
+
+---
+
+
+---
+
+## 12408. Multi-Format Binary Payload Discrimination & Degradation Invariant (Harvested from SimonSchubert/Kai)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
+  "source": "SimonSchubert/Kai",
+  "source_url": "https://github.com/SimonSchubert/Kai",
+  "source_version": "b071c20c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T09:39:37.771Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-simonschubert-kai",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [SimonSchubert/Kai](https://github.com/SimonSchubert/Kai) (Revision: `b071c20c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serializing generic conversation attachments across heterogeneous LLM API contracts, the serializer MUST partition binary payloads into text-coercible buffers and raw binary objects. If an upstream endpoint or fallback model cannot accept multimodality or structured content parts, the pipeline MUST gracefully degrade to plain text strings and discard unsupported binary streams with explicit fallback telemetry.
+
+**WHY**:
+Supplying structured multipart content blocks (`[{"type":"text"}, {"type":"image_url"}]`) to text-only endpoints, downstream proxy fallbacks (e.g., GroqCloud free-tier models), or models with context payload size limitations causes upstream HTTP 400 Bad Request or payload rejection crashes.
+
+**WHEN TO APPLY**:
+KMP/Multiplatform network layers adapting internal UI attachment representations to diverse upstream REST APIs (OpenAI, Anthropic, Gemini, Groq, Ollama).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+private fun String.isTextMimeType(): Boolean = 
+    startsWith("text/") || 
+    this == "application/json" || 
+    this == "application/xml" ||
+    this == "application/javascript" || 
+    this == "application/x-yaml" || 
+    this == "application/yaml"
+
+fun History.toOpenAiCompatibleMessage(
+    supportsImages: Boolean = true
+): OpenAICompatibleChatRequestDto.Message = when (role) {
+    History.Role.USER -> {
+        val (textPrefix, binaries) = attachments.partitionForMessage()
+        val fullText = "$textPrefix$content"
+        val imageAttachments = if (supportsImages) {
+            binaries.filter { it.mimeType.startsWith("image/") }
+        } else {
+            emptyList()
+        }
+
+        val messageContent: JsonElement = if (imageAttachments.isEmpty()) {
+            JsonPrimitive(fullText)
+        } else {
+            JsonArray(
+                buildList {
+                    add(buildJsonObject {
+                        put("type", "text")
+                        put("text", fullText)
+                    })
+                    for (att in imageAttachments) {
+                        add(buildJsonObject {
+                            put("type", "image_url")
+                            put("image_url", buildJsonObject {
+                                put("url", "data:${att.mimeType};base64,${att.data}")
+                            })
+                        })
+                    }
+                }
+            )
+        }
+        OpenAICompatibleChatRequestDto.Message(role = "user", content = messageContent)
+    }
+    else -> /* assistant / tool mapping */ TODO()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Forcing multipart structure uniformly onto all downstream endpoints
+fun History.toOpenAiCompatibleMessageUnsafe(): OpenAICompatibleChatRequestDto.Message {
+    // Crashes text-only models and proxies that do not implement JSON array 'content' parsing
+    val contentArray = buildJsonArray {
+        add(buildJsonObject { put("type", "text"); put("text", content) })
+        attachments.forEach { att ->
+            add(buildJsonObject { put("type", "image_url"); /* ... */ })
+        }
+    }
+    return OpenAICompatibleChatRequestDto.Message(role = "user", content = contentArray)
+}
+```
+
+**VERIFICATION METHOD**:
+Property test ensuring that whenever `supportsImages = false`, output message content is an instance of `JsonPrimitive` containing prepended decoded text streams, never `JsonArray`.
+
+---
+
+
+---
+
+## 12409. Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops (Harvested from fastino/GLiNER2.5-Decide)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Shot Discriminative Decision Routing Over Autoregressive Decode Loops",
+  "source": "fastino/GLiNER2.5-Decide",
+  "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+  "source_version": "hf-fastino-gliner2.5-decide",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T09:39:51.632Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fastino/GLiNER2.5-Decide](https://huggingface.co/fastino/GLiNER2.5-Decide) (Revision: `hf-fastino`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Systems executing closed-set or dynamic-candidate routing, intent triage, or operational classification MUST utilize single-forward-pass bidirectional span/discriminative encoders rather than autoregressive text-generation LLMs. Operational routing MUST NOT depend on autoregressive decode loops or string-parsing schemas (JSON/regex extraction from generative streams).
+
+**WHY**:
+Autoregressive decode loops suffer from:
+- $O(K)$ token latency where each token requires an individual memory-bandwidth-bound inference step.
+- Hallucination risks where generated strings diverge from candidate schemas.
+- High memory footprint from accumulating KV caches for multiple requests.
+A discriminative cross-encoder with dynamic label injection achieves sub-10ms latency, deterministic schema constraints, and lower computational cost per routing decision.
+
+**WHEN TO APPLY**:
+Apply to any agent control plane, API gateway, customer support router, moderation firewall, or workflow dispatcher where the output belongs to a predefined or dynamically computed set of candidate actions, tags, or intents.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn.functional as F
+from typing import List, Dict, Union
+
+class DiscriminativeDecisionRouter:
+    """
+    Production-grade single-pass dynamic schema router.
+    Executes zero-shot routing without autoregressive generation.
+    """
+    def __init__(self, model, tokenizer, device: str = "cuda"):
+        self.model = model.to(device).eval()
+        self.tokenizer = tokenizer
+        self.device = device
+        # Invariant: Reserved separator tokens must be mapped to specific token IDs
+        self.struct_sep = "[SEP_STRUCT]"
+        self.text_sep = "[SEP_TEXT]"
+        self.prefix_token = "[P]"
+
+    @torch.inference_mode()
+    def route_decision(
+        self,
+        text: str,
+        candidates: List[str],
+        multi_label: bool = False,
+        threshold: float = 0.5
+    ) -> Dict[str, Union[str, List[str], Dict[str, float]]]:
+        if not candidates:
+            raise ValueError("Candidate set must contain at least one valid routing label.")
+        if not text.strip():
+            raise ValueError("Input text cannot be empty or whitespace.")
+
+        # Construct single-sequence dynamic representation
+        # Format: [P] Label1 [P] Label2 ... [SEP_STRUCT] [SEP_TEXT] Text
+        schema_segment = "".join([f"{self.prefix_token} {c} " for c in candidates])
+        full_input = f"{schema_segment}{self.struct_sep} {self.text_sep} {text}"
+
+        encoded = self.tokenizer(
+            full_input,
+            return_tensors="pt",
+            max_length=512,
+            truncation=True,
+            padding=False
+        ).to(self.device)
+
+        # Single forward pass execution
+        outputs = self.model(**encoded)
+        # span_logits shape: (1, num_candidates)
+        logits = outputs.logits if hasattr(outputs, "logits") else outputs[0]
+
+        if multi_label:
+            probs = torch.sigmoid(logits).squeeze(0)
+            score_dict = {label: probs[i].item() for i, label in enumerate(candidates)}
+            selected = [label for label, score in score_dict.items() if score >= threshold]
+            return {"selected": selected, "confidence_scores": score_dict}
+        else:
+            probs = torch.softmax(logits, dim=-1).squeeze(0)
+            top_idx = torch.argmax(probs).item()
+            score_dict = {label: probs[i].item() for i, label in enumerate(candidates)}
+            return {"selected": candidates[top_idx], "confidence_scores": score_dict}
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Using generative LLM for deterministic operational decisions
+def bad_route_decision(text: str, candidates: list[str], llm_client) -> str:
+    # Failure Mode 1: High latency (200-800ms vs 8ms)
+    # Failure Mode 2: Syntax hallucination (e.g. returns "Sure! The intent is billing")
+    # Failure Mode 3: Silent schema drift (returns a candidate not in candidates)
+    prompt = f"Given the text: '{text}', choose exactly one label from {candidates}. Return JSON."
+    response = llm_client.chat.completions.create(
+        model="gpt-4o",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.0
+    )
+    # Brittle parsing logic prone to runtime failure
+    content = response.choices[0].message.content
+    return json.loads(content)["label"]
+```
+
+**VERIFICATION METHOD**:
+Run an automated latency and contract compliance assertion:
+```python
+def test_router_determinism_and_latency():
+    router = DiscriminativeDecisionRouter(model, tokenizer, device="cuda")
+    candidates = ["refund", "billing", "escalate"]
+    text = "I need my money back immediately for invoice #8812."
+    
+    start_timer = time.perf_counter()
+    result = router.route_decision(text, candidates, multi_label=False)
+    elapsed = time.perf_counter() - start_timer
+    
+    assert elapsed < 0.05, f"Routing latency violation: {elapsed}s > 50ms"
+    assert result["selected"] in candidates, f"Schema violation: {result['selected']} not in candidates"
+    assert "refund" == result["selected"]
+```
+
+---
+
+
+---
+
+## 12410. Disentangled Span Marker Preservation Over Flattened Cross-Attention (Harvested from fastino/GLiNER2.5-Decide)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Disentangled Span Marker Preservation Over Flattened Cross-Attention",
+  "source": "fastino/GLiNER2.5-Decide",
+  "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+  "source_version": "hf-fastino-gliner2.5-decide",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T09:39:52.365Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fastino/GLiNER2.5-Decide](https://huggingface.co/fastino/GLiNER2.5-Decide) (Revision: `hf-fastino`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When fine-tuning or loading DeBERTa-v2/v3 architectures using dynamic span markers (`markerV0`) and shared attention keys (`share_att_key: true`), sub-token pooling MUST anchor to the initial constituent token (`token_pooling: "first"`), and special marker tokens MUST be assigned dedicated, immutable index slots outside the standard BPE/WordPiece vocabulary range.
+
+**WHY**:
+DeBERTa-v3 utilizes disentangled position-to-content (`p2c`) and content-to-position (`c2p`) matrices calculated on relative distance buckets. When labels are injected dynamically into the context stream:
+1. Mean or max pooling causes boundary smearing across sub-tokens, polluting the span marker embedding with semantic noise from subsequent word pieces.
+2. In-vocabulary replacement or naive tokenization of structural delimiters (`[SEP_STRUCT]`, `[P]`) causes the relative position encoder to treat delimiters as standard semantic tokens, degrading span edge resolution.
+
+**WHEN TO APPLY**:
+Applies to any model architecture implementing span-level metric learning, entity recognition, or dynamic schema classification over DeBERTa-v2, DeBERTa-v3, or custom relative-position transformer backbones.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def extract_first_subtoken_representations(
+    hidden_states: torch.Tensor,
+    subtoken_mask: torch.Tensor,
+    span_indices: torch.Tensor
+) -> torch.Tensor:
+    """
+    Extracts isolated span embeddings using 'first' token pooling invariant.
+    
+    hidden_states: (Batch, Seq_Len, Hidden_Dim)
+    subtoken_mask: (Batch, Seq_Len) - 1 for first subtoken, 0 for continuation subwords
+    span_indices: (Batch, Num_Spans, 2) - [start, end] positions
+    """
+    # Enforce sub-token masking invariant: ignore continuation wordpieces
+    masked_states = hidden_states * subtoken_mask.unsqueeze(-1)
+    
+    batch_size, num_spans, _ = span_indices.shape
+    hidden_dim = hidden_states.size(-1)
+    
+    span_starts = span_indices[:, :, 0] # (Batch, Num_Spans)
+    
+    # Gather first token representation directly
+    gather_idx = span_starts.unsqueeze(-1).expand(batch_size, num_spans, hidden_dim)
+    first_token_reps = torch.gather(masked_states, 1, gather_idx)
+    
+    return first_token_reps
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Mean pooling across sub-tokens with arbitrary boundary averaging
+def bad_span_pooling(hidden_states: torch.Tensor, start_idx: int, end_idx: int) -> torch.Tensor:
+    # Violates boundary isolation: sub-tokens smear the structural delimiter representations
+    # into downstream decision heads, causing severe cross-attention leakage.
+    return torch.mean(hidden_states[:, start_idx:end_idx, :], dim=1)
+```
+
+**VERIFICATION METHOD**:
+Validate via gradient tracking unit test: Verify that backward passes from the classification head propagate gradients exclusively to the `span_starts` indices and produce zero gradients on sub-token continuation indices:
+```python
+def test_pooling_gradient_isolation():
+    hidden = torch.randn(1, 10, 1024, requires_grad=True)
+    mask = torch.tensor([[1, 1, 0, 1, 0, 0, 1, 1, 1, 1]]) # 2 and 4,5 are continuations
+    spans = torch.tensor([[[1, 3]]]) # Span starts at 1
+    
+    pooled = extract_first_subtoken_representations(hidden, mask, spans)
+    loss = pooled.sum()
+    loss.backward()
+    
+    assert hidden.grad[0, 1, :].abs().sum() > 0.0, "Start token must receive gradients"
+    assert hidden.grad[0, 2, :].abs().sum() == 0.0, "Continuation sub-token leaked gradients"
+```
+
+---

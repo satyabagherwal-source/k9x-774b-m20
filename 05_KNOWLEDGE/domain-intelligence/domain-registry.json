@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T09:28:42.280Z",
-  "total_records": 3403,
+  "last_updated": "2026-12-05T09:41:12.123Z",
+  "total_records": 3409,
   "domains": {
     "A": {
       "total": 34,
@@ -2049,7 +2049,7 @@
       ]
     },
     "H": {
-      "total": 831,
+      "total": 836,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2881,7 +2881,12 @@
         "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learni",
         "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari",
-        "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c"
+        "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c",
+        "domain_intelligence-technical-construction-intelligence-simonschubert-kai-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants",
+        "DOM-H-747113E6",
+        "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i",
+        "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants"
       ]
     },
     "I": {
@@ -3162,7 +3167,7 @@
       ]
     },
     "K": {
-      "total": 255,
+      "total": 256,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3418,7 +3423,8 @@
         "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-core-invariants",
         "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
         "DOM-K-63073936",
-        "DOM-K-0FDB6FAB"
+        "DOM-K-0FDB6FAB",
+        "DOM-K-380DECD7"
       ]
     },
     "L": {
@@ -10136,8 +10142,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9599d61f816cbfabf30e555f6bf6515a2682442ba721913323602a8e135fdd60",
-      "created_at": "2026-12-05T09:14:11.558Z"
+      "content_hash": "d8c2dd5ff8ad8c67a00f284f0b0d641d94a68291d781b23211d43167c1d1cb23",
+      "created_at": "2026-12-05T09:41:12.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -58828,6 +58834,110 @@
       "repository": "hf-apple-lensvlm-9b-learnings",
       "content_hash": "9baf5bdf33e8c69bdecac233b01322ca8840e941d8629bc2945a96ff2ecd2b43",
       "created_at": "2026-12-05T09:28:37.155Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-simonschubert-kai-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-kai-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: SimonSchubert/Kai Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-kai-technical-construction-intelligence-simonschubert-kai-core-inv.md",
+      "repository": "SimonSchubert/Kai",
+      "content_hash": "97f825e844c14cd68a8ce5f249cc2822760d303a537c3058730f55dda6bb2699",
+      "created_at": "2026-12-05T09:39:39.324Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fastino-gliner2-5-decide-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastino-gliner2-5-decide-technical-construction-intelligence-fastino-gliner2-.md",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "content_hash": "30a01f9e47b78d445efe9ab0e8c1fb081901bb6e437fc1d315e52e61233fd1d3",
+      "created_at": "2026-12-05T09:39:53.656Z"
+    },
+    "DOM-H-747113E6": {
+      "record_id": "DOM-H-747113E6",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "SDPA Attention Matrix Dimension Mismatch with DeBERTa Disentangled Kernels (BUG-GLIN-02)",
+      "content": "Architectural flags declaring `\"attn_implementation\": \"sdpa\"` on non-standard attention models (like DeBERTa) require explicit validation that the backend can handle 4D relative position bias tensors without falling back to memory-intensive uncompiled PyTorch operations.",
+      "content_hash": "0147fa5f1a616813ae396c469b56b550431fbeecc6ed9a222550c7df42d5d132",
+      "summary": "Incompatible dispatch between FlashAttention/SDPA fused kernels (which assume absolute position embeddings fused into $Q/K$) and DeBERTa's r -> Architectural flags declaring `\"attn_implementation\": \"sdpa\"` on non-standard attention models (like DeBERTa) require explicit validation th",
+      "provenance": {
+        "source_uri": "project://hf-fastino-gliner2.5-decide/hf-fastino-gliner2.5-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:39:57.067Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fastino-gliner2.5-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` sets `\"attn_implementation\": \"sdpa\"`, `\"pos_att_type\": [\"p2c\", \"c2p\"]`, `\"share_att_key\": true`, and `\"position_buckets\": 256`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T09:40:29.056Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-fastino-gliner2-5-decide-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fastino-gliner2-5-decide-learnings-technical-construction-intelligence-hf-fas.md",
+      "repository": "hf-fastino-gliner2.5-decide-learnings",
+      "content_hash": "20c23d18d44f62332c75feb0dd38dd8dbc994c8312a54e9597563cd5ef8b279e",
+      "created_at": "2026-12-05T09:40:30.102Z"
+    },
+    "DOM-K-380DECD7": {
+      "record_id": "DOM-K-380DECD7",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "OpenAI Responses API Regression on Next-Gen GPT Models (BUG-OPENAI-01)",
+      "content": "Model-to-API routing invariants must evaluate version vectors monotonically or query capability manifests dynamically, rather than using rigid equality or naive substring heuristics.",
+      "content_hash": "1097fecad08430aec1671f50c19b70ee83462c0c79247c068048b096180b3d18",
+      "summary": "Brittle point-in-time string heuristics (`model.contains(\"5.6\")`) instead of semver token parsing or monotonic capability gating. -> Model-to-API routing invariants must evaluate version vectors monotonically or query capability manifests dynamically, rather than using rig",
+      "provenance": {
+        "source_uri": "project://simonschubert-kai/simonschubert-kai-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:40:30.641Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (simonschubert-kai)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #507, closed 2026-10-01."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T09:41:09.343Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-kai-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: simonschubert-kai-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-kai-learnings-technical-construction-intelligence-simonschubert-ka.md",
+      "repository": "simonschubert-kai-learnings",
+      "content_hash": "1da2e3945c2f970a40a2ad3422d91621071e32a176fa5fb0b8b079325e838db6",
+      "created_at": "2026-12-05T09:41:10.411Z"
     }
   }
 }

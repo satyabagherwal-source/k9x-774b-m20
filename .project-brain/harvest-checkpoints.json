@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T09:27:51.826Z",
+  "last_updated": "2026-12-05T09:39:53.123Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
-      "verified_at": "2026-12-01T14:35:39.160Z",
+      "content_hash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
+      "verified_at": "2026-12-05T09:39:53.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:35:39.160Z"
+      "last_updated": "2026-12-05T09:39:53.122Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -13011,14 +13011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-kai",
-      "content_hash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
-      "verified_at": "2026-12-02T20:57:26.037Z",
+      "content_hash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
+      "verified_at": "2026-12-05T09:39:38.528Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:57:26.037Z"
+      "last_updated": "2026-12-05T09:39:38.528Z"
     },
     "a4csi/schema-org-validate": {
       "repository": "a4csi/schema-org-validate",

@@ -16378,3 +16378,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cc0a1944` | Multi-dimensional audit evidence | 2026-12-05T09:27:18.348Z |
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-05T09:27:51.813Z |
 | `learn-dom-b-9019b0b4` | `project://hf-apple-lensvlm-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | 2026-12-05T09:28:35.469Z |
+| `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `b071c20c` | Multi-dimensional audit evidence | 2026-12-05T09:39:38.520Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-05T09:39:53.114Z |
+| `learn-dom-h-747113e6` | `project://hf-fastino-gliner2.5-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | 2026-12-05T09:40:29.099Z |
+| `learn-dom-k-380decd7` | `project://simonschubert-kai` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-kai-learnings.md` | 2026-12-05T09:41:09.382Z |

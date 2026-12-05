@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T09:27:51.821Z",
-  "total_cycles_completed": 15476,
-  "total_learnings_persisted": 15476,
-  "total_rules_promoted": 13439,
+  "last_updated": "2026-12-05T09:39:53.120Z",
+  "total_cycles_completed": 15478,
+  "total_learnings_persisted": 15478,
+  "total_rules_promoted": 13443,
   "history": [
-    {
-      "timestamp": "2026-12-04T19:41:19.573Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:55:05.713Z",
-      "repository": "google/medgemma-2-E4B-it",
-      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:55:08.062Z",
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "apple/LensVLM-9B",
       "learningId": "learn-huggingface-apple-lensvlm-9b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:39:38.526Z",
+      "repository": "SimonSchubert/Kai",
+      "learningId": "learn-github-simonschubert-kai",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:39:53.120Z",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "learningId": "learn-huggingface-fastino-gliner2-5-decide",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

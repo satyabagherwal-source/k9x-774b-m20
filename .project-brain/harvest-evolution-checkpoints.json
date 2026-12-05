@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T09:28:43.010Z",
+  "last_updated": "2026-12-05T09:41:12.682Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T07:56:16.664Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-05T09:14:10.582Z",
+      "processed_at": "2026-12-05T09:41:11.269Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1233,9 +1233,9 @@
       "staged_for_review": 0
     },
     "simonschubert-kai-learnings.md": {
-      "processed_at": "2026-12-02T20:57:38.470Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-05T09:41:09.383Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "domcyrus-rustnet-learnings.md": {
       "processed_at": "2026-12-03T06:43:58.918Z",
@@ -1933,8 +1933,8 @@
       "staged_for_review": 1
     },
     "hf-fastino-gliner2.5-decide-learnings.md": {
-      "processed_at": "2026-12-01T14:36:03.522Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-05T09:40:29.099Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "iliyami-macsai-learnings.md": {
@@ -4433,7 +4433,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7935,
-  "total_canonical_promoted": 743,
-  "total_staged_for_review": 5943
+  "total_dossiers_evaluated": 7938,
+  "total_canonical_promoted": 745,
+  "total_staged_for_review": 5944
 }
