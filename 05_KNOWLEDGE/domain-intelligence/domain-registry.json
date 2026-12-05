@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T22:43:05.168Z",
+  "last_updated": "2026-12-05T22:54:34.154Z",
   "total_records": 3454,
   "domains": {
     "A": {
@@ -10031,8 +10031,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "532131fc7556f2cd6617a0e905763af9f7478fa63d13477cdcedc146ebcd7267",
-      "created_at": "2026-12-05T00:14:49.693Z"
+      "content_hash": "562516e046d1c88ad63f549ead8a4c494bf636461876ab227698dc8f48cf5f4f",
+      "created_at": "2026-12-05T22:54:24.018Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -10100,8 +10100,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "1365d649de5ef430480c59489b667ee32fb94adad58663eeb4d358ec12a9be06",
-      "created_at": "2026-12-05T00:15:55.133Z"
+      "content_hash": "351b8229a78fb350a3b02f0f4280b009085d3a870282307da805f35de3c635e2",
+      "created_at": "2026-12-05T22:54:34.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -15907,8 +15907,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "6b9e3434363718a636f9585b03ebe50082e3092b7c183d369bfc7ea51478d00f",
-      "created_at": "2026-12-02T00:56:28.341Z"
+      "content_hash": "beeb3c606d0762ded10d43e115e86ff8ab2c9eeb04dc5bb34e46be2666dbb468",
+      "created_at": "2026-12-05T22:54:09.459Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -15967,8 +15967,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "63ab53590d9a233cf6d3932f8e19c9a829b9c0f53c0e4809cdd84ce7c2c2a7ad",
-      "created_at": "2026-12-02T00:57:15.459Z"
+      "content_hash": "d3f7666e46cb8d4a692168aeafde5943f9682507179d2f3e58ec588c490aea68",
+      "created_at": "2026-12-05T22:54:31.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -16785,8 +16785,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "2d45c22842cea87a5d6c5d9511822046141350a1379e333a1aa3339cbcb14393",
-      "created_at": "2026-12-04T16:47:37.800Z"
+      "content_hash": "76d85b9fc9ab763063550df1177215dcb4759d85f067d4f4d9a392678efe0e5f",
+      "created_at": "2026-12-05T22:54:11.773Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -16812,8 +16812,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "be518a4eb94c80364488bc72807e100506bcad0f107e274968766b9d50f19389",
-      "created_at": "2026-12-04T16:47:46.839Z"
+      "content_hash": "9cfb87098ba637c381e3f1c5dc2d4ddf56f91be4dd701de7b4bd4f362a0a986b",
+      "created_at": "2026-12-05T22:54:30.822Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",

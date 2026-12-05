@@ -16544,3 +16544,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-05T22:42:21.121Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `48f44ce9` | Multi-dimensional audit evidence | 2026-12-05T22:42:31.134Z |
 | `learn-dom-d-92a19e17` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-05T22:43:02.854Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T22:54:09.066Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `d0293b49` | Multi-dimensional audit evidence | 2026-12-05T22:54:11.045Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1ba89eaf` | Multi-dimensional audit evidence | 2026-12-05T22:54:23.293Z |

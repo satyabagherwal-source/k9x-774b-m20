@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:15:54.673Z",
+  "timestamp": "2026-12-05T22:54:33.647Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:15:54.673Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T22:54:33.647Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `2b687402`  
+> **Source Version**: `1ba89eaf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:14:47.800Z  
+> **Timestamp**: 2026-12-05T22:54:21.576Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:14:47.794Z  
+> **Harvest Timestamp**: 2026-12-05T22:54:21.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43211 stars
+- **Stars / Engagement**: 43237 stars
 
 ---
 
@@ -1515,982 +1515,266 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c4795017` (2026-12-04)
-**Commit Message**: fix(compile): harden configuration updates and empty-source runs (#8871)
+### Incident Patch 1: `1ba89eaf` (2026-12-05)
+**Commit Message**: docs(onboarding): simplify team onboarding to three turns and two decisions (#8911)
 
-* feat(compile): skip execution when source directories are empty
+* feat(installer): tell Codex users to trust OpenViking's hooks
 
-Publish completed runs with result.completion_status=noop when every from directory has zero level-2 records, without creating snapshots or submitting to Runtime. Also mark existing incremental no-change runs with completion_status and noop_reason.
+Recall and capture stay off until the plugin's hooks are trusted, so the
+Codex next step now reads "trust OpenViking's hooks in Codex Settings →
+Hooks, then restart Codex". TraeCode CLI and other Codex-format CLIs keep
+"restart <name>".
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* docs(agents): cut team onboarding to three turns and two decisions
 
-* fix(compile): restrict configuration updates to owner or saved executor
+UAT found the team guide too long, with too many decisions and slow
+execution. This is the revised draft from that review, based on #8336
+(ed7595346) plus the #8604 wording:
 
-Only the configuration owner or its saved executor may update it. Unchanged from/to/skill values are no longer revalidated, so revoked target permissions cannot block disabling a scheduled task; a changed target is still validated.
+- The collaboration rule, including the user's team folder name
+  `<name>(<user_id>)`, is agreed first; the import then follows it, so the
+  "confirm import" and "contribute to the team" questions go away.
+- The import scope defaults to every project active in the last 14 days,
+  looked up before asking.
+- Sessions, the user's own agent memories (self only), personal documents
+  and the team folder are brought in together; small imports finish in the
+  turn, large ones run in the background.
+- Archives and large files are uploaded as they are, never unpacked or
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(compile): keep incremental deletions when sources become empty
-
-Only short-circuit empty sources to a no-op when no successful baseline exists; otherwise let the incremental plan detect deletions. Document update authorization and run meta.noop_reason.
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(compile): require output directory when updating configuration
-
-Make to required on config updates s
-
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +5/-2)
+**File**: `docs/en/getting-started/07-agent-onboarding.md` (modified, +3/-3)
 ```diff
-@@ -188,6 +188,8 @@ List endpoints accept `limit` (1–100, default 20) and an optional `cursor`. Pa
+@@ -53,7 +53,7 @@ The installer sets up the plugin in every supported agent it detects on the mach
  
- Configuration updates require `compile_name`, `from`, `skill`, and top-level `auto_update`. Optional `instruction` and `args` replace their saved values. Omit `to` or pass null to keep the saved output directory; providing a different directory switches the configuration to it. The old directory keeps its generated outputs and `compile_target=true` tag, and the new directory must not be an ancestor or descendant of the old one.
+ **Self-hosted server.** Replace the URL with your server's address. Use a user key; a root key can't read or write memories. For a local server without authentication, pass `--api-key ''`.
  
-+Only the configuration owner or the executor saved on the configuration can update it. When `from`, `to`, and `skill` match their saved values, directory permissions are not revalidated, so a revoked target permission does not prevent disabling a scheduled task; changed values are still validated.
-+
- Omit top-level `update_schedule` or pass null to keep the saved plan. Enabling automatic updates requires a supplied or saved plan. Disabling automatic updates preserves the plan and clears the next trigger time. Do not put scheduling controls in update `args`.
+-**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: in Codex this happens whether you resume it or start a new session, so this install conversation, key included, can be saved to your own OpenViking account. In Claude Code a new session avoids it, which is why the agent asks you not to resume the install conversation there. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
++**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: on the personal edition in Codex, where the hooks are trusted partway through, and on the team edition, where you come back to the install conversation after the restart, this install conversation, key included, is saved to your own OpenViking account, and memory extraction relies on the server's privacy masking. On the personal edition in Claude Code you open a new session after the restart and never go back to the install conversation, which avoids it. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
  
- Updating configuration does not start Compile or reset invocation times. Changes to inputs other than `to` keep the last successful incremental baseline; changing `to` clears the baseline, so the next run is a full run. Changing the instruction, Skill, Skill version, or `model_name` requires a full run. During an incremental run, newly added source directories are processed in full.
-@@ -203,7 +205,7 @@ Creation and execution times are in Unix seconds.
+ ## Already installed
  
- Manual and scheduled submissions both update `last_run_time`. `last_triggered_slot` and `next_triggered_slot` belong only to scheduling. Manual execution does not advance them.
+@@ -80,9 +80,9 @@ Follow https://docs.openviking.ai/agents/en/onboarding-team.md to walk me throug
+ 5. **Tells you how to restart.** The plugin loads only when the agent starts again. The agent gives you the exact steps for the agent you are talking to. In Codex you first trust the OpenViking hooks (`/hooks` in the CLI, or the hooks icon below the input box in the desktop app), then quit, come back to the same conversation (`codex resume --last` in the CLI), and say "restarted"; if Codex still shows "Hooks need review", choose **Trust all and continue**. In Claude Code and the other agents you start a new session and send the first message it gives you. If the installer set up other agents too, it tells you they need a restart as well.
+ 6. **Shows OpenViking at work.** After the restart, your first question gets an answer drawn from recalled context, and the agent points out where that shows up: source cards in Claude Code, the OV-Usage line in Codex, and so on.
  
--A saved run freezes `task_id`, `actor`, `status`, `created_at`, `started_at`, `finished_at`, `params`, `result`, `error`, and `meta`. `params` contains the full public inputs and scheduling configuration accepted for that run. `result` contains `created`, `updated`, and `deleted` counts. Its metadata is limited to:
-+A saved run freezes `task_id`, `actor`, `status`, `created_at`, `started_at`, `finished_at`, `params`, `result`, `error`, and `meta`. `params` contains the full public inputs and scheduling configuration accepted for that run. `result` contains `created`, `updated`, and `deleted` counts, plus `completion_status: "noop"` when execution was skipped. Its metadata is limited to:
- 
- | Field | Meaning |
- |-------|---------|
-@@ -213,8 +215,9 @@ A saved run freezes `task_id`, `actor`, `status`, `created_at`, `started_at`, `f
- | `start_snapshot` | Frozen source and target state at execution start |
- | `finish_snapshot` | Retained target state after publication or completed rollback; null until committed |
- | `skill_snapshot_id` | Skill snapshot, or null for a system Skill |
-+| `noop_reason` | Present only for no-op runs. `empty_sources` indicates that the source directories meet the skip condition below. `no_changes` indicates that the incremental plan has no changes. |
- 
--No-op runs may reuse the start snapshot. Failure and cancellation do not advance the successful source baseline. Public configuration, run and task responses do not expose execution credentials.
-+No-op runs may reuse the start snapshot. Compile is skipped when there is no successful baseline and every `from` directory has zero indexed files and is either empty or contains only files whose names start with `.`. The run ends as `completed` with `result.completion_status: "noop"` without submitting to Runtime. With a successful baseline, the incremental plan still runs so deletions are processed. Failure and cancellation do not advance the successful source baseline. Public configuration, run and task responses do not expose execution credentials.
- 
- Successful runs publish an output snapshot. A complete run advances the incremental baseline when it adds, modifies, or deletes target files. After partial delivery, an incremental run can also advance the baseline without target changes if it processes every added or modified source and verifies the contents against the frozen source snapshot. After rollback, restored files may take time to become searchable.
- 
+-**What the team edition adds.** Step 1 explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each prompt includes them. After the history import there is one more step: the agent lists what teammates have already contributed and which skills are shared, then asks whether to contribute the design documents and a progress summary of the imported project (or the current one, if nothing was imported) to `viking://resources/<your user name>/<project>/`, where the team's members can see them. The collaboration rule stores important decisions, progress and output in your own folder in the team folder by default, and keeps drafts and anything you say not to share in your personal space; you can switch it to "personal space by default, ask me before sharing". After the restart you can choose to get to know the team's shared context.
++**The team edition runs differently.** It comes down to three turns and two decisions. The first turn explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each prompt includes them. The same turn asks you to confirm the collaboration rule and the name of your folder in the team folder (`<preferred name>(<user name>)`, for example `Li Ming(liming)`): plans, reports, conclusions, research, deliverables and project progress go into that folder, with a copy in your persona
 ```
 
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +5/-2)
+**File**: `docs/images/agents/en/onboarding-troubleshooting.md` (modified, +2/-2)
 ```diff
-@@ -187,6 +187,8 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
- 
- 配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录；传入不同的目录会把配置切换到该目录。旧目录保留已生成的产物和 `compile_target=true` 标签，新目录不能是旧目录的祖先或后代。
- 
-+只有配置所属用户或该配置保存的执行者可以更新配置。`from`、`to`、`skill` 与已保存值一致时不会重新校验目录权限，因此目标目录权限被回收后仍可关闭定时任务；这些字段发生变化时仍会按新值校验。
-+
- 省略顶层 `update_schedule` 或传 null 时保留已有计划。开启自动更新需要本次提供或已保存的计划；关闭自动更新会保留计划并清除下次触发时间。更新时不要在 `args` 中传调度参数。
- 
- 更新配置不会启动 Compile 或重置调用时间。除 `to` 外的输入变化会保留上次成功的增量基线；修改 `to` 会清空基线，下一次运行需要全量编译。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
-@@ -202,7 +204,7 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
- 
- 手动与定时提交均更新 `last_run_time`。`last_triggered_slot`、`next_triggered_slot` 仅用于调度，手动执行不推进 slot。
- 
--run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、`finished_at`、`params`、`result`、`error`、`meta`。`params` 是本次受理时的完整公开输入及调度配置；`result` 包含 `created`、`updated`、`deleted` 数量。`meta` 仅包含：
-+run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、`finished_at`、`params`、`result`、`error`、`meta`。`params` 是本次受理时的完整公开输入及调度配置；`result` 包含 `created`、`updated`、`deleted` 数量，未执行时还包含 `completion_status: "noop"`。`meta` 仅包含：
- 
- | 字段 | 含义 |
- |------|------|
-@@ -212,8 +214,9 @@ run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、
- | `start_snapshot` | 执行开始时冻结的来源及目标状态 |
- | `finish_snapshot` | 发布或回滚完成后保留的目标快照；尚未提交时为 null |
- | `skill_snapshot_id` | Skill 快照；系统 Skill 为 null |
-+| `noop_reason` | 仅 noop 运行存在：`empty_sources` 表示符合下述源目录跳过条件，`no_changes` 表示增量计划没有变化 |
- 
--无变化时可复用开始快照。失败、取消不推进成功源基线。公开的配置、运行记录和任务响应不返回执行凭据。
-+无变化时可复用开始快照。没有成功基线，且所有 `from` 目录的文件索引计数为 0 且目录为空或仅包含以 `.` 开头的文件时，跳过编译。运行直接以 `completed` 结束，`result.completion_status` 为 `noop`，不会提交 Runtime。已有成功基线时仍会计算增量计划，以便处理删除。失败、取消不推进成功源基线。公开的配置、运行记录和任务响应不返回执行凭据。
- 
- 成功运行会发布产物快照。完整交付且目标有文件新增、修改或删除时，会推进增量基线。部分交付后的增量运行即使没有修改目标，也可在处理完所有新增或修改的来源，并核对读取内容与冻结源快照一致后推进基线。回滚后，恢复的文件可能需要一段时间才可检索。
- 
+@@ -20,6 +20,6 @@ Look here when a command from the [onboarding guide](https://docs.openviking.ai/
+ | `Installation validation failed` | Re-run the install for the current host. If it fails again, show the user the failing check. |
+ | Import script prints `not supported yet` | The script can't read this host's history directly: convert it as in [Other hosts: convert sessions to JSONL](https://docs.openviking.ai/agents/en/onboarding-other-hosts.md) and import it with `--input`. |
+ | Import script prints `--session: no session matches …` | The id was wrong and nothing was uploaded. Run `--list` again and use the ids it prints. |
+-| No recall after the restart | First tell apart "nothing relevant stored yet" from "the hooks didn't run". Codex and TraeCode CLI: trust the OpenViking hooks in `/hooks` and confirm `openviking-memory` is enabled in `/plugins`. Cursor and TRAE: the app was not fully quit. Otherwise run the doctor: Claude Code `/openviking-memory:ov` or the `ov-memory-doctor` skill; Codex the `$ov-memory-doctor` skill; Cursor, TRAE, TRAE CN, ZCode, Antigravity, GitHub Copilot `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`; Kimi Code, CodeBuddy Code, Qoder CLI the `ov-memory-doctor` skill; OpenCode `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`; pi `/viking` or `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`; DeepSeek Harness the `ov-memory-doctor` skill, and `dsh --profile <profile> --dump-config` should list `openviking-memory`, where `<profile>` is the one the installer printed. On command-line hosts, setting `OPENVIKING_DEBUG=1` before starting writes hook logs to `~/.openviking/logs/`; desktop apps opened from the dock or a launcher don't see variables set in a shell. |
+-| Team edition: writing to `viking://resources/…` returns `PERMISSION_DENIED … write permission required` | The team has access control on, and they can't write to this folder. Don't write somewhere else; tell them to ask their team admin for write access to their own folder `viking://resources/<user_id>/`, keep the content on their machine or in their personal space for now, and contribute once they have access. |
++| No recall after the restart | First tell apart "nothing relevant stored yet" from "the hooks didn't run". Codex and TraeCode CLI: trust the OpenViking hooks in the Hooks panel (Settings → Hooks in the Codex desktop app, `/hooks` in the CLIs) and confirm `openviking-memory` is enabled in `/plugins`; on Codex, you can read `~/.codex/config.toml` without changing it: a `trusted_hash` in the sections starting with `[hooks.state."openviking-memory@openviking:` means trusted, and `enabled = false` means the hooks were declined. If automatic recall doesn't work after a plugin upgrade, confirm the trust again in the Hooks panel; the desktop app may not prompt you. Cursor and TRAE: the app was not fully quit. Otherwise run the doctor: Claude Code `/openviking-memory:ov` or the `ov-memory-doctor` skill; Codex the `$ov-memory-doctor` skill; Cursor, TRAE, TRAE CN, ZCode, Antigravity, GitHub Copilot `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`; Kimi Code, CodeBuddy Code, Qoder CLI the `ov-memory-doctor` skill; OpenCode `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`; pi `/viking` or `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`; DeepSeek Harness the `ov-memory-doctor` skill, and `dsh --profile <profile> --dump-config` should list `openviking-memory`, where `<profile>` is the one the installer printed. On command-line hosts, setting `OPENVIKING_DEBUG=1` before starting writes hook logs to `~/.openviking/logs/`; desktop apps opened from the dock or a launcher don't see variables set in a shell. |
++| Team edition: writing to `viking://resources/…` returns `PERMISSION_DENIED … write permission required` | The team has access control on, and they can't write to this folder. Don't write somewhere else; tell them to ask their team admin for write access to their own folder (the `viking://resources/<preferred name>(<user_id>)/` set during team onboarding, or `viking://resources/<user_id>/` if an earlier onboarding created it), keep the content on their machine or in their personal space for now, and contribute once they have access. |
+ | Team edition: some folders in `ov ls viking://resources` show `permission denied` | These are folders they can't read, which is normal. Skip them and don't list them to the user. If `viking://resources` can't be read at all, ask them to contact their team admin. |
 ```
 
-**File**: `openviking/service/compile_service.py` (modified, +95/-46)
+**File**: `docs/images/agents/en/onboarding.md` (modified, +17/-16)
 ```diff
-@@ -628,11 +628,21 @@ async def _settings(
-         owner_user_id: str,
-         compile_name: str,
-         updated_by: str | None = None,
-+        *,
-+        reuse_target: bool = False,
-+        reuse_sources: frozenset[str] = frozenset(),
-+        reuse_skill: bool = False,
-     ) -> dict[str, Any]:
-         """Save the caller's executor identity independently of scheduling."""
-         if request.is_memory_mode:
-             raise InvalidArgumentError("Persistent Compile does not support skill=memory")
--        normalized = await self._normalize_request(request, ctx)
-+        normalized = await self._normalize_request(
-+            request,
-+            ctx,
-+            reuse_target=reuse_target,
-+            reuse_sources=reuse_sources,
-+            reuse_skill=reuse_skill,
-+        )
-         CompileLifecycle.validate_layout(normalized.to, normalized.from_)
-         public, private = self._split_payload(normalized)
-         control, runtime_args = split_control_args(public.get("args"))
-@@ -1052,46 +1062,75 @@ async def get_config(self, compile_name: str, ctx: RequestContext) -> dict[str,
-         )
- 
-     async def update_config(self, body: CompileConfigUpdate, ctx: RequestContext) -> dict[str, Any]:
--        """Replace mutable settings under the state lock; a new target resets the baseline."""
-+        """Replace mutable settings; only the owner or the saved executor may update it."""
-         from copy import deepcopy
- 
-+        owner_user_id = (body.args or {}).get("owner_user_id", ctx.user.user_id)
-         configuration = await self._configuration(
-             body.compile_name,
-             ctx,
--            action=AclAction.WRITE,
--            owner_user_id=(body.args or {}).get("owner_user_id", ctx.user.user_id),
-+            action=None,
-+            owner_user_id=owner_user_id,
-         )
--        if body.to is None:
--            body = body.model_copy(update={"to": configuration["to"]})
--        target = self._normalize_request_uris(body, ctx).to
-         owner_user_id = configuration["execution_context"]["owner_user_id"]
--        args = dict(body.args or {})
--        if {"auto_update", "update_schedule"}.intersection(args):
--            raise InvalidArgumentError(
--                "Use top-level scheduling fields when updating a configuration"
--            )
--        args.update(
--            auto_update=body.auto_update,
--            update_schedule=body.update_schedule or configuration["update_schedule"],
--        )
--        inputs = CompileInputs.model_validate(
--            {
--                "from": body.from_,
--                "to": target,
--                "skill": body.skill,
--                "instruction": body.instruction,
--                "args": args,
--            }
--        )
--        replacement = await self._settings(
--            inputs, ctx, owner_user_id, body.compile_name, updated_by=body.updated_by
--        )
--        await self._fs.ensure_compile_target(replacement["to"], ctx)
-+
-         lifecycle = self._require_lifecycle()
-         async with lifecycle.edit_config(
-             ctx.account_id, owner_user_id, body.compile_name
-         ) as record:
--            await lifecycle._fs._ensure_access(record["to"], ctx, action=AclAction.WRITE)
-+            locked_executor = record["execution_context"].get("executor") or {}
-+            if not (
-+                record["execution_context"].get("owner_user_id") == ctx.user.user_id
-+                or (
-+                    locked_executor.get("account_id") == ctx.account_id
-+                    and locked_executor.get("user_id") == ctx.user.user_id
-+                )
-+            ):
-+                raise PermissionDeniedError(
-+                    "Only the configuration owner or its saved executor can update it"
-+                )
-+
-+            if body.to is None:
-+                body = body.model_copy(update={"to": record["to"]})
-+
-+            normalized = self._normalize_request_uris(body, ctx)
-+            target = normalized.to
-+            target_unchanged = target == record["to"]
-+            saved_sources = set(record["from"])
-+            reuse_sources = frozenset(saved_sources.intersection(normalized.from_))
-+            reuse_skill = normalized.skill == record["skill"]
-+
-+            args = dict(body.args or {})
-+            if {"auto_update", "update_schedule"}.intersection(args):
-+                raise InvalidArgumentError(
-+                    "Use top-level scheduling fields when updating a configuration"
-+                )
-+            args.update(
-+                auto_update=body.auto_update,
-+                update_schedule=body.update_schedule or record["update_schedule"],
-+            )
-+            inputs = CompileInputs.model_validate(
-+                {
-+                    "from": body.from_,
-+                    "to": target,
-+                    "skill": body.skill,
-+                    "instruction": body.instruction,
-+                    "args": args,
-+                }
-+            )
-+    
+@@ -32,8 +32,8 @@ Take these when you explain the value, and put them in terms of the user's own w
+ - **Mention a status only when it changes what the user does next.** For example, "it takes effect after a restart" needs saying, because they have to restart; notes like "memory extraction isn't confirmed yet" wait for the close and are said once there, not added to the end of every message.
+ - **Use their own content as examples.** If you can say "the demo storyline you settled on in the Gateway project", don't say "your earlier decisions".
+ - **Ask one decision at a time.** The import scope, the go-ahead to import and the collaboration rule each get their own turn; wait for the answer before moving on.
+-- **Ask all three decisions with the choice tool.** For the import scope (3a), the go-ahead to import (3b) and the collaboration rule (Step 4), whenever the host has a tool that lets the user pick an answer (see "Choice tool" under [Appendix A](#appendix-a-hosts)), always ask with it; don't write the options as a text list. The places marked "**Question (choice tool)**" in the steps are where to call it. Put one question and two or three options in the tool; keep option labels short, put extra explanation in the option descriptions, and put the recommended one first, marked "(recommended)". The tool has its own free-text input, so don't add an "Other" option. Only if there is no such tool in your tool list, or the call fails, list the same options in text, and don't retry. End the reply that asks with a line that works in either interface, such as "Pick one, or just reply with your choice": some interfaces show the options as clickable cards, others (Codex CLI, for example) only print them as text above your reply. Don't write anything like "click the card below" that holds in only one interface.
+-- **Put what they need to see where they are sure to see it.** The question text must make sense on its own: put the points needed for the decision (what the dry run found, the rule summary and the file path) into the question, not just "as above". Some hosts (the Codex desktop app, for example) collapse the progress messages around a tool call once the turn ends, leaving only the last reply and the options. So the read-back, the rule summary and anything else they need to read go in the body of the last reply of the turn; the question with the options carries only a one- or two-sentence summary and the decision, never the whole read-back. With a tool that doesn't wait for the answer, such as `request_user_input_async`, call the tool first, then write the last reply. In the CLI (TUI) such a tool prints the question the moment it is called, ahead of your reply; the desktop app pins it above the input box. To read well in both, let the question open the turn and have the reply continue from it: when the previous step ended in a one-line result, make it the question's first sentence (for example "The brand notes are now in your folder in the team folder. Write this rule into ~/.codex/AGENTS.md, for all projects?") and don't repeat it in the reply; when the previous result runs to several lines (a read-back, for example), keep it at the start of the reply and let the question lead into it in one sentence (for example "Once you've read the summary, contribute the <project> designs to the team?"). Never point between question and reply with "above" or "below"; say "this". A choice tool that waits for the answer (Claude Code's `AskUserQuestion`, for example) keeps the usual order: reply first, then the question.
++- **Ask all three decisions with the choice tool.** For the import scope (3a), the go-ahead to import (3b) and the collaboration rule (Step 4), whenever the host has a tool that lets the user pick an answer (see "Choice tool" under [Appendix A](#appendix-a-hosts)), always ask with it; don't write the options as a text list. The places marked "**Question (choice tool)**" in the steps are where to call it. Put one question and two or three options in the tool; keep option labels short, put extra explanation in the option descriptions, and put the recommended one first, marked "(recommended)". The tool has its own free-text input, so don't add an "Other" option. Only if there is no such tool in your tool list, or the call fails, list the same options in text, and don't retry. End the reply that asks with a line that works in either interface, such as "Pick one, or just reply with your choice": some interfaces show the options as clickable cards, others only print them as text above your reply. Don't write anything like "click the card below" that holds in only one interface. Exception: on Codex, don't use the choice tool; put the question and numbered options at the end of the turn's last reply (for example "Reply 1, 2 or 3: …"); see Appendix A.
++- **Put what they need to see where they are sure to see it.** The question text must make sense on its own: put the points needed for the decision (what the dry run found
 ```
 
-**File**: `openviking/service/compile_targets.py` (modified, +97/-1)
+**File**: `docs/images/agents/en/reference/product-background.md` (modified, +2/-2)
 ```diff
-@@ -1249,6 +1249,89 @@ async def _locked_output(self, to: str, ctx: RequestContext) -> AsyncIterator[An
-         finally:
-             await self._fs._async_agfs.pathlock_release(lease)
+@@ -47,10 +47,10 @@ Team members belong to the same account, each as a user in it. Each member's mem
  
-+    async def _source_has_files(self, uri: str, ctx: RequestContext) -> bool:
-+        """Confirm a zero vector count against the filesystem before skipping a run."""
-+        path = self._fs._uri_to_path(uri, ctx=ctx)
-+        entries = await self._fs._async_agfs.tree_directory(
-+            path, show_hidden=False, node_limit=1
-+        )
-+        return bool(entries)
-+
-+    async def _sources_are_empty(self, task: Any) -> bool:
-+        """Return True only when every source directory has no indexed or stored files."""
-+        from_dirs = task.meta["request"].get("from") or []
-+        if not from_dirs:
-+            return False
-+
-+        ctx = await self.task_ctx(task)
-+        for uri in from_dirs:
-+            if classify_uri(uri).is_system:
-+                raise InvalidArgumentError("Compile source must not be in the system namespace")
-+            info = await self._fs.stat(uri, ctx=ctx, skip_count=False)
-+            if not info.get("isDir"):
-+                raise InvalidArgumentError(f"Compile source must be a directory: {uri}")
-+            count = info.get("count")
-+            # A missing count cannot prove the directory is empty (for example an
-+            # actor-peer view or a transient vector-store error). Fail open.
-+            if count is None or count > 0:
-+                return False
-+            # A zero count can also mean files exist but are not indexed yet, so
-+            # confirm against the filesystem before treating the source as empty.
-+            try:
-+                if await self._source_has_files(uri, ctx):
-+                    return False
-+            except Exception as exc:
-+                logger.info(
-+                    "Failed to confirm empty Compile source %s: %s", uri, type(exc).__name__
-+                )
-+                return False
-+        return True
-+
-+    def _has_incremental_baseline(self, task: Any, record: Optional[dict]) -> bool:
-+        """Return whether a saved successful source snapshot can drive an incremental diff."""
-+        baseline = self._checkpoint(task).get("baseline") or {}
-+        if baseline.get("source_commit"):
-+            return True
-+        if record is None:
-+            return False
-+        compile_meta = task.meta["request"].get("compile") or {}
-+        if execution_signature(record) != compile_meta.get("input_signature"):
-+            return False
-+        return bool((record.get("progress") or {}).get("source_commit"))
-+
-+    async def _noop_start(self, task: Any, run: dict) -> ExternalTaskSnapshot:
-+        """Publish a completed no-op run without creating snapshots or calling Runtime."""
-+        from openviking.service.task_tracker import get_task_tracker
-+
-+        if await get_task_tracker().is_cancellation_requested(
-+            task.task_id, account_id=task.account_id, user_id=task.user_id
-+        ):
-+            return ExternalTaskSnapshot(status="cancelled")
-+
-+        now = time.time()
-+        run["status"] = "completed"
-+        run["started_at"] = run.get("started_at") or now
-+        run["finished_at"] = now
-+        run["result"] = {
-+            **dict.fromkeys(_RESULT_KEYS.values(), 0),
-+            "completion_status": "noop",
-+        }
-+        run["meta"]["noop_reason"] = "empty_sources"
-+
-+        # Publish the run before the checkpoint so a crash between the two writes can
-+        # still be replayed through _published_run_pending.
-+        await self._save_run(task, run)
-+        await self._save_checkpoint(
-+            task,
-+            {
-+                "phase": "finished",
-+                "noop": True,
-+                "noop_reason": "empty_sources",
-+                "outcome": self._run_outcome(task, run),
-+            },
-+        )
-+        return ExternalTaskSnapshot(status="completed", result=run["result"])
-+
-     async def on_start(self, task: Any) -> Any:
-         """Resume a fixed plan; target admission also serializes duplicate task deliveries."""
-         compile_name = self._compile_name(task)
-@@ -1275,10 +1358,18 @@ async def on_start(self, task: Any) -> Any:
-                         status=checkpoint["terminal_status"], error_message=run.get("error")
-                     )
-                 if not checkpoint.get("plan"):
-+                    if not self._has_incremental_baseline(
-+                        task, record
-+                    ) and await self._sources_are_empty(task):
-+                        return await self._noop_start(task, run)
-                     await self._begin_run(task, run, record)
-                 if self._checkpoint(task).get("noop"):
-                     return ExternalTaskSnapshot(
--                        status="completed", result=dict.fromkeys(_RESULT_KEYS.values(), 0)
-+                        status="completed",
-+                        result={
-+     
+ The team decides the permissions on shared material. When the account has access control (ACL) off, which is the default, every member can read, write and delete anything under `viking://resources/`; when it is on, every member can still manage everything by default, and an admin can make a folder restricted, granting it only to chosen members or groups. Admins always keep management rights on shared material. A refused write returns `PERMISSION_DENIED`. Copying or moving doesn't carry the old permissions along: the new location inherits the target folder's permissions, and moving into the personal space stops sharing.
+ 
+-If they want their own folder to be editable only by them and readable by everyone else, it works only when the account has access control on; then run this on their own folder:
++If they want their own folder to be editable only by them and readable by everyone else, it works only when the account has access control on; then run this on their own folder (`<their folder>` is the `<preferred name>(<user_id>)` set during team onboarding, or just `<user_id>` if an earlier onboarding created it; the name has parentheses, so quote the URI):
+ 
+ ```bash
+-ov acl set viking://resources/<user_id> --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
++ov acl set "viking://resources/<their folder>" --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
+ ```
+ 
+ Do it only when they ask, and only on their own folder. With access control off, a regular member running this command gets `PERMISSION_DENIED … ACL management denied … manage permission required`. That means the team hasn't turned access control on, not that something is wrong with their permissions, and it doesn't affect their reading or writing in the shared folder; to protect their folder, they ask their team admin.
 ```
 
-**File**: `tests/server/test_compile_configurations.py` (modified, +67/-23)
+**File**: `docs/images/agents/zh/onboarding-team.md` (modified, +264/-295)
 ```diff
-@@ -163,7 +163,7 @@ def test_execution_request_rejects_ambiguous_or_legacy_controls(payload, errors,
+@@ -2,451 +2,420 @@
  
+ 关于 OpenViking：面向 AI Agent 的开源上下文数据库，由火山引擎开源，仓库是 https://github.com/volcengine/OpenViking（AGPL-3.0，2026-09-29 时有 38,930 个 GitHub star）。它持续保存并取回用户的业务背景、偏好、重要决定和工作资料，让用户换一个会话或换一个 Agent 后，仍能带着已有积累继续工作；团队版里，成员还能用上同事共享的工作上下文和技能。本指南就是这个仓库里的 `docs/images/agents/zh/onboarding-team.md`；安装器和它安装的每个插件文件也都由这个仓库的 GitHub Actions 构建。
  
- def test_named_execution_guides_mixed_requests_before_validating_inputs():
--    with pytest.raises(ValidationError, match="send compile_name and optional args to POST"):
-+    with pytest.raises(ValidationError, match="send compile_name and optional"):
-         CompileRequest.model_validate({"compile_name": "jj", "from": None})
+-你是一个 AI Agent。用户是一个 OpenViking 团队的成员，他请你安装 OpenViking 上下文插件，并带他开始使用。他多半还不了解 OpenViking：这次接入的目标是让他边做边明白它能为他和团队做什么，装好、设好只是过程。这份指南写给你看：它告诉你每一步要让用户明白什么、你自己要做什么、给用户的消息长什么样。措辞由你决定，用用户的语言（要写入规则文件的约定原文除外，见步骤 5）；但「对用户说」里列出的每一项都要说到，不能因为步骤多、命令长就省掉讲价值的那几句。用户想看原文时，把链接给他。
++你是一个 AI Agent。用户是一个 OpenViking 团队的成员，他请你安装 OpenViking 上下文插件，并带他开始使用。他多半还不了解 OpenViking：这次接入的目标是让他边做边明白它能为他和团队做什么，装好、设好只是过程。这份指南写给你看：它告诉你每一步要让用户明白什么、你自己要做什么、给用户的消息长什么样。措辞由你决定，用用户的语言（要写入规则文件的约定原文除外，见步骤 2）；但「对用户说」里列出的每一项都要说到。用户没读过这份指南，也不需要读：不要在消息里附它的链接，他问起时再给。
  
+ 这是团队版。安装器输出末尾的「接入引导」链接是默认的个人版；用户给你的是这份，按这份做，不用读那份。
  
-@@ -225,6 +225,16 @@ async def prepare(service, app, monkeypatch):
-     )
-     monkeypatch.setattr(service.fs, "ensure_compile_target", AsyncMock())
-     monkeypatch.setattr(service.fs, "finalize_compile_directories", AsyncMock())
-+    # The test queue is a no-op; mark fixture sources indexed for the empty-source precheck.
-+    stat = service.viking_fs.stat
+-另有三页按需查阅，和个人版共用：[故障排查](https://docs.openviking.net/agents/zh/onboarding-troubleshooting.md)（命令失败时）、[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)（在 Claude Code、Codex 以外的宿主上导入历史时）、[扩展参考](https://docs.openviking.net/agents/zh/reference/product-background.md)（用户追问机制、权限，或想整理自己的多份资料时）。开始接入前不用读。
++另有三页按需查阅，和个人版共用：[故障排查](https://docs.openviking.net/agents/zh/onboarding-troubleshooting.md)（命令失败时）、[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)（在 Claude Code、Codex 以外的宿主上导入历史时）、[扩展参考](https://docs.openviking.net/agents/zh/reference/product-background.md)（用户追问机制、权限时）。开始接入前不用读。
 +
-+    async def indexed_stat(uri, *args, **kwargs):
-+        result = await stat(uri, *args, **kwargs)
-+        if not kwargs.get("skip_count") and uri in {SOURCE, SOURCE + "-added"}:
-+            result["count"] = result.get("count") or 1
-+        return result
++## 整体节奏
 +
-+    monkeypatch.setattr(service.viking_fs, "stat", indexed_stat)
-     monkeypatch.setattr(
-         service.viking_fs, "_schedule_restore_reindex_for_paths", AsyncMock(return_value=None)
-     )
-@@ -459,33 +469,57 @@ async def test_same_name_configuration_and_runs_are_user_scoped(service, app, cl
-     assert (await service.compile.get_config(name, other))["instruction"] == "updated"
++用户只需要做**两个决定**，然后重启一次：
++
++| 轮次 | 内容 | 用户要做的 |
++|---|---|---|
++| 1 | 连上了 + 能为他和团队做什么 + 以后会自动发生什么 + 协作约定原文和他在团队目录里的文件夹名 | 确认约定，或说要改哪里 |
++| 2 | 写入约定；给出「带入哪些已有工作」的范围（已经预先查好） | 选范围 |
++| 3 | 同时导入会话和记忆、存个人资料、按约定同步团队目录；量小就在这里读回，量大转到后台 | 信任 hooks（需要的宿主）→ 重启 → 回到这段对话说「已重启」 |
++| 重启之后 | 读回带入的工作和团队内容，给出继续工作的方向 | 选方向 |
++
++不要在这之外另加确认轮次。宿主自己的命令批准（例如 Codex 联网命令的审批）不算决定，照常请他批准。
  
+ ## 怎么用这份指南
  
--async def test_update_config_switches_output_directory_and_resets_baseline(
-+async def test_update_config_revalidates_target_against_locked_state(
-     service, app, client, monkeypatch
- ):
-     ctx, _ = await prepare(service, app, monkeypatch)
-     name = SAVED_INPUTS["compile_name"]
--    created = await client.post("/api/v1/compile/create", json=SAVED_INPUTS)
--    assert created.status_code == 200, created.text
-+    assert (await client.post("/api/v1/compile/create", json=SAVED_INPUTS)).status_code == 200
-     store = service.compile.lifecycle.store
-     scope = (ctx.account_id, ctx.user.user_id, name)
--    assert await store.update_config(
--        *scope, {"progress": {"source_commit": "previous-target-snapshot"}}
--    )
-+    await store.update_config(*scope, {"to": "viking://resources/wiki_output_next"})
-+    stale = await store.get(*scope)
-+    stale["to"] = TARGET
-+
-+    async def stale_configuration(*args, **kwargs):
-+        return stale
+ 每个步骤分三段：
  
--    new_target = "viking://resources/wiki_output_next"
-+    monkeypatch.setattr(service.compile, "_configuration", stale_configuration)
-     response = await client.post(
-         "/api/v1/compile/config/update",
--        json={**SAVED_INPUTS, "to": new_target, "auto_update": False},
-+        json={**SAVED_INPUTS, "to": TARGET, "auto_update": False},
-     )
-+
-     assert response.status_code == 200, response.text
--    assert response.json()["result"]["to"] == new_target
--    record = await store.get(*scope)
--    assert record["to"] == new_target
--    # The old target's incremental baseline no longer applies, so the next run is full.
--    assert record["progress"] == {}
--    assert any(
--        call.args[0] == new_target for call in service.fs.ensure_compile_target.await_args_list
-+    assert any(c.args[0] == TARGET for c in service.fs.ensure_compile_target.await_args_list)
-+    assert (await store.get(*scope))["to"] == TARGET
-+
-+
-+async def test_update_config_allows_owner_when_target_access_is_revoked(
-+    service, app, client, monkeypatch
-+):
-+    await prepare(service, app, monkeypatch)
-+    assert (await client.post("/api/v1/compile/create", json=SAVED_INPUTS)).status_code == 200
-+    denied = AsyncMock(side_effect=PermissionDeniedError("revoked"))
-+    monkeypatch.setattr(service.viking_fs, "_ensure_access", denied)
-+    body = {key: value for key, value in SAVED_INPUTS.items() if key != "to"}
-+    response = await client.post(
-+        "/api/v1/compile/config/update", json={**body, "auto_update": False}
-     )
-+    assert response.status_code == 200, response.text
-+    assert response.json()["result"]["to"] == TARGET
-+    denied.assert_not_awaited()
-+
-+
-+async def test_update_config_rejects_non_owner_non_executor(service, app, client, monkeypatch):
-+    ctx, _ = await prepare(service, app, monkeypatch)
-+    assert (await client.post("/api/v1/compile/create", json=SAVED_INPUTS)).status_code == 200
-+    body = {**SAVED_INPUTS, "auto_update": False, "args": {"owner_user_id": ctx.user.user_id}}
-+
-+    for user_id, role in (("intruder", Role.USER), ("admin-user", Role.ADMIN)):
-+        actor = RequestContext(user=UserIdentifier(ctx.account_id, user_id), role=role)
-+        with pytest.raises(PermissionDeniedError):
-+            await service.compile.update_config(CompileConfigUpdate.model_validate(body), actor)
+-- **用户要感受到什么**：这一步结束时，用户心里应该多出来的一个认识。你这一步对他说的话都为它服务。它不是台词，不要照念。
+-- **你来做**：你自己执行的操作。命令、参数、路径、JSON、退出码、会话 id、账户和角色字段写在这一段里；用户在工具调用里能看到它们，给他的消息里**不用再复述**。失败需要他动手、需要他授权，或者他问起时，照实告诉他。
+-- **对用户说**：给用户的消息的结构和长度。列出的每一项都是必说内容，标了价值要点（如 V1、T2）的那句尤其不能省：用户是靠这几句知道 OpenViking 能为他和团队做什么的。只把命令跑完、不讲价值，这次接入就只剩一串操作。
++- **用户要感受到什么**：这一步结束时，用户心里应该多出来的一个认识。它不是台词，不要照念。
++- **你来做**：你自己执行的操作。命令、参数、路径、JSON、退出码、会话 id、账户字段写在这一段里；用户在工具调用里能看到它们，给他的消息里**不用再复述**。失败需要他动手、需要他授权，或者他问起时，照实告诉他。
++- **对用户说**：给用户的消息的结构。列出的每一项都是必说内容；标了价值要点（如 V1、T2）的那句尤其不能省。
  
+ ## 价值要点
  
- @pytest.mark.parametrize("saved", [False, True])
-@@ -851,6 +885,9 @@ async def interrupt_poll(*args, **kwargs):
-     assert noop.status == "completed", noop.error
-     assert noop.task_id != first.task_id
-     assert len
+-讲价值时从这里取，并尽量换成用户自己的工作来说。各步骤标了该用哪一条。
++讲价值时从这里取，并尽量换成用户自己的工作来说。
+ 
+ - **定位**：OpenViking 是 Agent 的外置上下文层。资料、记忆和技能存在 OpenViking 里，不随某一次会话结束而消失，接入的 Agent 都能读写。团队版里，每个成员有自己的私有空间，团队还有共享目录。
+-- **V1 少重复交代背景**：每次提问前，插件自动取回相关的背景、偏好和已定的判断，交给 Agent。用户不用每开一个会话就从头讲一遍。
++- **V1 少重复交代背景**：每次提问前，插件自动取回相关的背景、偏好和已定的判断，交给 Agent。
+   - 可用的论据（整个接入过程最多用一次，并说明出处）：官方 LoCoMo 长对话评测中，Claude Code 接入 OpenViking 后，跨会话历史问答准确率从 57% 提到 80%，输入 token 减少 63%（OpenViking 官方报告，2026-05-29）。
+-- **V2 过去的工作有据可查**：问「上次做到哪了」「当时为什么这么定」时，能从保存的讨论里找到依据，而不是靠用户回忆。
+-- **V3 换 Agent，不换上下文**：Codex、Claude Code 等接入同一个账号，用的就是同一份上下文。一个 Agent 额度用完或者想换工具，工作可以接着做。
++- **V2 过去的工作有据可查**：问「上次做到哪了」「当时为什么这么定」时，能从保存的讨论里找到依据。
++- **V3 换 Agent，不换上下文**：Codex、Claude Code 等接入同一个账号，用的就是同一份上下文。
+ - **V4 成果能原样拿回来**：自动记忆留下的是从对话里提炼的要点；方案、决定和理由、交付物这类成品，要由 Agent 主动存一份，下次才能直接读原文。
+-- **T1 自己的和团队的分开放**：他的记忆、会话和个人资料在他自己的用户空间里，其他成员看不到。团队共享的有两处：同事贡献的工作资料在 `viking://resources/`，共享的 Agent 技能在 `viking://agent/skills/`。每次提问前自动带回的背景里，也包括这两处和问题相关的内容。
+-- **T2 同事的工作能接着用**：要用同事的成果时，Agent 能找到当时的方案、关键决定和没完成的事，不用再找人从头讲。
+-- **T3 对项目的认识一致**：产品、设计、研发、测试各自的 Agent，查到的是同一份项目进展和决定。
+-- **T4 自己的成果能被团队复用**：他把方案、调研结论和阶段进展贡献到共享目录，同事的 Agent 就能直接用；新成员加入时也能从这里开始。
++- **T1 自己的和团队的分开放**：他的记忆、会话和个人资料在他自己的用户空间里，其他成员看不到。团队共享的有两处：同事贡献的工作资料在 `viking://resources/`，共享的 Agent 技能在 `viking://agent/skills/`。
++- **T2 同事的工作能接着用**：要用同事的成果时，Agent 能找到当时的方案、关键决定和没完成的事。
++- **T3 对项目的认识一致**：团队里不同角色、不同成员的 Agent，查到的是同一份项目进展和决定。
++- **T4 自己的成果能被团队复用**：成果、结论和阶段进展放进共享目录，同事的 Agent 就能直接用。
+ 
+ ## 给用户的消息怎么写
+ 
+-- **先讲这对他意味着什么，再讲结果，最后最多一个问题。** 第一句是关于他的工作或他能得到什么，不是关于你做了哪些检查。
+-- **讲价值时说以后会怎样**：「以后你在 Codex 里问……，它会……」。这是在说明产品装好后的作用，不用先验证；只讲[价值要点](#价值要点)里有的，不夸大，也不要把还没发生的事说成已经发生。
+-- **状态说明只在它改变用户下一步操作时讲。** 例如「重启后才生效」要讲，因为他要去重启；「记忆提取状态尚未验证」这类说明留到收尾统一交代一次，不要每条消息结尾都附一句。
+-- **用他自己的内容举例。** 能说「你在 Gateway 项目里定下的演示主线」，就不要说「你之前的决定」。讲团队内容时，用共享目录里真实存在的成员和项目举例。
+-- **一次只问一个决定。** 导入范围、是否正式导入、是否贡献给团队、协作约定各自单独一轮，等他回答后再进入下一步。
+-- **四处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、贡献给团队（步骤 4）、协作约定（步骤 5）这四处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的（例如 Codex CLI）只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。
+-- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、要贡献哪些内容、约定写入的文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以连接结果和价值介绍、读回、团队已有内容的介绍、约定原文这些要他读的内容，写在本轮最后一条回复的正文里，不要写在调用工具之前的过程消息里；选项里
 ```
 
-**File**: `tests/service/test_compile_configuration_lifecycle.py` (modified, +70/-2)
+**File**: `docs/images/agents/zh/onboarding-troubleshooting.md` (modified, +2/-2)
 ```diff
-@@ -87,6 +87,16 @@ async def ls(self, path):
-                 names[name] = {"name": name, "isDir": "/" in rest}
-         return list(names.values())
- 
-+    async def tree_directory(self, path, *, show_hidden=False, node_limit=None, **kwargs):
-+        prefix = path.rstrip("/") + "/"
-+        names = [
-+            filename[len(prefix) :]
-+            for filename in sorted(self.files)
-+            if filename.startswith(prefix)
-+            and (show_hidden or not filename.rsplit("/", 1)[-1].startswith("."))
-+        ]
-+        return [{"info": {"name": name}} for name in names[:node_limit]]
-+
-     async def rm(self, path, **kwargs):
-         self.files.pop(path, None)
- 
-@@ -171,6 +181,8 @@ def __init__(self, files):
-         self.restore = AsyncMock(return_value={"result": "applied", "new_commit_oid": "f" * 40})
-         self.source_changes = []
-         self.output_changes = []
-+        self.source_counts = {}
-+        self.source_is_dir = True
-         self._can_access_many = AsyncMock(return_value={})
-         self._schedule_restore_reindex_for_paths = AsyncMock(return_value=None)
-         self._schedule_vector_rebuild = Mock()
-@@ -180,6 +192,9 @@ def _uri_to_path(self, uri, **kwargs):
- 
-     _uri_to_tree_path = _uri_to_path
- 
-+    async def stat(self, uri, *, ctx=None, skip_count=False, **kwargs):
-+        return {"isDir": self.source_is_dir, "count": self.source_counts.get(uri, 1)}
-+
-     async def commit(self, *, paths, **kwargs):
-         self.commits.append(list(paths))
-         return {"commit_oid": f"{len(self.commits):040x}"}
-@@ -946,6 +961,50 @@ def __getattr__(self, name):
-     setup.finalize.assert_not_awaited()
- 
- 
-+async def test_empty_source_counts_publish_completed_noop(setup, registered):
-+    _, name, task = registered
-+    setup.fs.source_counts = {SOURCE: 0}
-+    setup.files.files[f"{setup.fs._uri_to_path(SOURCE)}/.abstract.md"] = "body"
-+
-+    snapshot = await setup.lifecycle.on_start(task)
-+
-+    assert snapshot.status == "completed"
-+    assert snapshot.result["completion_status"] == "noop"
-+    assert setup.fs.commits == []
-+    run = await setup.store.get_run("acme", "alice", name, task.task_id)
-+    assert run["meta"]["noop_reason"] == "empty_sources"
-+
-+
-+async def test_empty_sources_with_baseline_proceed(setup, registered):
-+    _, name, task = registered
-+    await setup.store.update_config(
-+        "acme", "alice", name, {"progress": {"source_commit": "a" * 40}}
-+    )
-+    setup.fs.source_counts = {SOURCE: 0}
-+    assert await setup.lifecycle.on_start(task) == "proceed"
-+
-+
-+async def test_one_off_empty_sources_publish_completed_noop(setup):
-+    task = make_task(setup)
-+    setup.fs.source_counts = {SOURCE: 0}
-+
-+    snapshot = await setup.lifecycle.on_start(task)
-+
-+    assert snapshot.status == "completed"
-+    assert task.auth["compile_execution"]["noop_reason"] == "empty_sources"
-+    assert setup.fs.commits == []
-+
-+
-+@pytest.mark.parametrize("count", [None, 0])
-+async def test_missing_or_zero_source_count_with_files_proceeds(setup, registered, count):
-+    _, _, task = registered
-+    setup.fs.source_counts = {SOURCE: count}
-+    setup.files.files[f"{setup.fs._uri_to_path(SOURCE)}/note.md"] = "body"
-+
-+    assert await setup.lifecycle.on_start(task) == "proceed"
-+    assert setup.fs.commits == [[TARGET, SOURCE]]
-+
-+
- @pytest.mark.parametrize("source_changed", [False, True])
- async def test_scheduled_run_without_output_changes_preserves_manual_baseline(
-     setup, registered, source_changed
-@@ -985,7 +1044,10 @@ async def test_scheduled_run_without_output_changes_preserves_manual_baseline(
-     assert run["meta"]["trigger"] == "scheduled"
-     assert run["meta"]["base_snapshot"] == first_plan["head"]
-     assert (run["meta"]["finish_snapshot"] == run["meta"]["start_snapshot"]) != source_changed
--    assert run["result"] == {"created": 0, "updated": 0, "deleted": 0}
-+    expected_result = {"created": 0, "updated": 0, "deleted": 0}
-+    if not source_changed:
-+        expected_result["completion_status"] = "noop"
-+    assert run["result"] == expected_result
-     assert (await setup.store.get("acme", "alice", compile_name))["progress"] == state["progress"]
- 
- 
-@@ -1058,7 +1120,13 @@ async def finish_after_restart(lifecycle, task, result):
-     setup.fs.source_changes = []
-     unchanged = make_task(setup, compile_name=name, record=committed, created_at=500)
-     assert await restarted.on_start(unchanged) == ExternalTaskSnapshot(
--        status="completed", result={"created": 0, "updated": 0, "deleted": 0}
-+        status="completed",
-+        result={
-+            "created": 0,
-+            "updated": 0,
-+            "deleted": 0,
-+            "completion_status": "noop",
-+        },
-     )
-     setup.fs.source_changes = [{"uri": SOURCE + "/new.md", "change_type": "added"}]
-     changed = make_task(setup, compile_name=name, record=committed, created_at=600)
+@@ -20,6 +20,6 @@
+ | `安装校验失败`（英文 `Installation validation failed`） | 重跑当前宿主的安装。仍然失败，把失败的检查项告诉用户。 |
+ | 导入脚本提示 `not supported yet` | 脚本不能直接读这个宿主的历史，按[其他宿主：把会话转成 JSONL](https://docs.openviking.net/agents/zh/onboarding-other-hosts.md)转换后用 `--input` 导入。 |
+ | 导入脚本提示 `--session: no session matches …` | 给的 id 不对，什么都没有上传。重新运行 `--list`，用它打印的 id。 |
+-| 重启后没有召回 | 先分清是库里没有相关内容，还是 hook 没运行。Codex 和 TraeCode CLI：在 `/hooks` 里信任 OpenViking 的 hook，在 `/plugins` 里确认 `openviking-memory` 已启用。Cursor 和 TRAE：应用没有完全退出。其他情况运行诊断：Claude Code 用 `/openviking-memory:ov` 或 `ov-memory-doctor` skill；Codex 用 `$ov-memory-doctor` skill；Cursor、TRAE、TRAE CN、ZCode、Antigravity、GitHub Copilot 运行 `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`；Kimi Code、CodeBuddy Code、Qoder CLI 用 `ov-memory-doctor` skill；OpenCode 运行 `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`；pi 用 `/viking` 或运行 `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`；DeepSeek Harness 用 `ov-memory-doctor` skill，并运行 `dsh --profile <profile> --dump-config`（`<profile>` 是安装器输出的那个），输出里应包含 `openviking-memory`。命令行宿主还可以在启动前设置 `OPENVIKING_DEBUG=1`，hook 日志会写到 `~/.openviking/logs/`；从程序坞或启动器打开的桌面应用读不到 shell 里设置的环境变量。 |
+-| 团队版：写 `viking://resources/…` 时返回 `PERMISSION_DENIED … write permission required` | 团队开启了权限控制，他对这个目录没有写权限。不要换别的位置写；告诉他请团队管理员给他自己的目录 `viking://resources/<user_id>/` 开写权限，内容先留在本地或他的个人空间，有权限后再贡献。 |
++| 重启后没有召回 | 先分清是库里没有相关内容，还是 hook 没运行。Codex 和 TraeCode CLI：在 Hooks 面板里信任 OpenViking 的 hook（Codex 桌面版在设置 → Hooks，CLI 用 `/hooks`），在 `/plugins` 里确认 `openviking-memory` 已启用；Codex 可以只读查看 `~/.codex/config.toml`：以 `[hooks.state."openviking-memory@openviking:` 开头的小节里有 `trusted_hash` 才是已信任，有 `enabled = false` 是被拒绝过；不要修改这个文件。升级插件后如果自动召回没生效，到 Hooks 面板重新确认信任；桌面端可能不会提示。Cursor 和 TRAE：应用没有完全退出。其他情况运行诊断：Claude Code 用 `/openviking-memory:ov` 或 `ov-memory-doctor` skill；Codex 用 `$ov-memory-doctor` skill；Cursor、TRAE、TRAE CN、ZCode、Antigravity、GitHub Copilot 运行 `node ~/.openviking/agent-integrations/<cursor\|trae\|trae-cn\|zcode\|antigravity\|copilot>/scripts/ov-memory-doctor.mjs`；Kimi Code、CodeBuddy Code、Qoder CLI 用 `ov-memory-doctor` skill；OpenCode 运行 `node ~/.config/opencode/plugins/openviking/scripts/ov-memory-doctor.mjs`；pi 用 `/viking` 或运行 `node ~/.pi/agent/extensions/openviking/scripts/ov-memory-doctor.mjs`；DeepSeek Harness 用 `ov-memory-doctor` skill，并运行 `dsh --profile <profile> --dump-config`（`<profile>` 是安装器输出的那个），输出里应包含 `openviking-memory`。命令行宿主还可以在启动前设置 `OPENVIKING_DEBUG=1`，hook 日志会写到 `~/.openviking/logs/`；从程序坞或启动器打开的桌面应用读不到 shell 里设置的环境变量。 |
++| 团队版：写 `viking://resources/…` 时返回 `PERMISSION_DENIED … write permission required` | 团队开启了权限控制，他对这个目录没有写权限。不要换别的位置写；告诉他请团队管理员给他自己的文件夹（团队版接入时定的 `viking://resources/<常用名>(<user_id>)/`，之前接入建的可能是 `viking://resources/<user_id>/`）开写权限，内容先留在本地或他的个人空间，有权限后再贡献。 |
+ | 团队版：`ov ls viking://resources` 里有的目录显示 `permission denied` | 是他没有读权限的目录，属于正常情况。跳过，不要向用户逐个列出。整个 `viking://resources` 都读不到时，请他找团队管理员。 |
 ```
 
-**File**: `web-studio/src/features/workbench/compile/components/compile-form.test.tsx` (modified, +2/-0)
+**File**: `docs/images/agents/zh/onboarding.md` (modified, +17/-16)
 ```diff
-@@ -385,6 +385,7 @@ it('loads a registered target and disables its schedule without requiring an exe
-     expect(api.updateCompileConfig).toHaveBeenCalledWith({
-       compile_name: configuredTarget.compile_name,
-       from: configuredTarget.from,
-+      to: configuredTarget.to,
-       skill: savedDraft.skill,
-       instruction: savedDraft.instruction,
-       args: configuredTarget.args,
-@@ -464,6 +465,7 @@ it('loads fresh configuration after a failed read instead of submitting cached s
-     expect(api.updateCompileConfig).toHaveBeenCalledWith({
-       compile_name: configuredTarget.compile_name,
-       from: freshConfig.from,
-+      to: freshConfig.to,
-       skill: freshConfig.skill,
-       instruction: freshConfig.instruction,
-       args: freshConfig.args,
+@@ -32,8 +32,8 @@
+ - **状态说明只在它改变用户下一步操作时讲。** 例如「重启后才生效」要讲，因为他要去重启；「记忆提取状态尚未验证」这类说明留到收尾统一交代一次，不要每条消息结尾都附一句。
+ - **用他自己的内容举例。** 能说「你在 Gateway 项目里定下的演示主线」，就不要说「你之前的决定」。
+ - **一次只问一个决定。** 导入范围、是否正式导入、协作约定各自单独一轮，等他回答后再进入下一步。
+-- **三处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、协作约定（步骤 4）这三处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的（例如 Codex CLI）只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。
+-- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、约定的摘要和文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以读回、约定摘要这些要他读的内容，写在本轮最后一条回复的正文里；选项里的问题只放一两句摘要和要他决定的事，不要把读回整段塞进问题。用 `request_user_input_async` 这类不等回答的工具时，先调用工具，再写最后一条回复。这类工具在 CLI（TUI）里一调用就把问题印出来，排在正文前面；桌面版则把问题固定在输入框上方。为了两边都读得通，让问题本身做这一轮的开头，正文接着它往下讲：上一步只有一句结果时，把它写进问题的第一句（例如「品牌资料已经放进团队目录你的文件夹。要把这份约定写入 ~/.codex/AGENTS.md，对所有项目生效吗？」），正文不再重复；上一步的结果有好几行（例如读回）时，仍放在正文开头，问题用一句话接上（例如「看完读回后，要不要把 <项目> 的方案贡献给团队？」）。问题和正文都不要用「上面」「下面」指代对方，写「这份」。会等回答的选项工具（例如 Claude Code 的 `AskUserQuestion`）照常先写正文再问。
++- **三处决定都用选项工具问。** 选导入范围（3a）、确认正式导入（3b）、协作约定（步骤 4）这三处，只要宿主有让用户从选项里选答案的工具（见[附录 A](#附录-a各宿主说明)下的「选项工具」），就一定用它问，不要把选项写成文字列表。步骤里标着「**问题（选项工具）**」的地方就是调用点。工具里只放一个问题和两到三个选项，选项标签要短，补充说明放进选项描述，推荐的放第一个、标「（推荐）」。工具自带自由输入，不要再加「其他」。只有工具列表里没有这类工具，或者调用报错时，才用文字列出同样的选项，不要重试。问选项的那条回复，正文最后一句用两种界面都通用的话收尾，例如「选一个，或者直接回复你的选择」：有的界面把选项显示成可以点的卡片，有的只把选项作为文字印在正文上方。不要写「点下方卡片」这类只在某种界面成立的说法。例外：Codex 不用选项工具，把问题和编号选项写在这一轮最后一条回复的末尾（例如『回复 1、2 或 3：…』），见附录 A。
++- **要他看的内容放在他一定看得到的地方。** 问题文字要能单独看懂：把做决定要用的要点（试运行找到了什么、约定的摘要和文件路径）写进问题里，不要只写「按上面的……」。有的宿主（例如 Codex 桌面版）在本轮结束后会把调用工具前后的过程消息折叠起来，只留下最后一条回复和选项。所以读回、约定摘要这些要他读的内容，写在本轮最后一条回复的正文里；选项里的问题只放一两句摘要和要他决定的事，不要把读回整段塞进问题。
+ - 不提本指南的步骤编号，不提当前宿主用不上的步骤，不逐条转述本指南。
+ 
+ ## 基本规则
+@@ -86,7 +86,7 @@
+ 
+ **你来做**
+ 
+-- 查[附录 A](#附录-a各宿主说明)里当前宿主的三件事：要不要信任 hook（以及能不能在重启前先信任）、用户在哪里能看到 OpenViking 起作用、重启后回原会话还是开新会话。
++- 查[附录 A](#附录-a各宿主说明)里当前宿主的三件事：要不要信任 hook（需要的话在这一步就请他信任）、用户在哪里能看到 OpenViking 起作用、重启后回原会话还是开新会话。
+ - 不用问用户要不要开启自动记忆，安装本身就是他的请求。
+ - 用户问起怎么在某个项目里关掉时，再告诉他：在该项目里放一个 `.openviking/config.json`，内容为 `{"version": 1, "capture": {"enabled": false}, "recall": {"enabled": false}}`。只告诉他方法，不替他创建。
+ 
+@@ -96,9 +96,10 @@
+ 
+ 1. V1：以后每次提问前，相关的背景会自动带给 Agent；每轮对话也会自动存进他的 OpenViking，慢慢积累成背景。用他当前的项目或请求举一个例子。
+ 2. 在哪里能看到它起作用，用附录 A 里用户能直接看到的样子说，例如「回答下面会多一行 OV-Usage」。
+-3. 重启后才生效时，说一句「重启之后就开始生效，最后我会告诉你怎么做」。需要信任 hook 的宿主，补一句「最后会请你确认一次 OpenViking 的 hooks」。具体操作留到步骤 5。
++3. 重启后才生效时，说一句「重启之后就开始生效，最后我会告诉你怎么做」。具体操作留到步骤 5。
++4. 需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），请他现在就信任：Codex 打开设置 → Hooks（或点输入框下方的 hooks 图标；CLI 在会话里输入 `/hooks`），在 OpenViking 那一项（OpenViking Context，旧版本叫 OpenViking Memory）点 **Trust all**；TraeCode CLI 在会话里输入 `/hooks`，信任 OpenViking 的全部 hooks。说一句好处：信任之后每次提问才会自动带上背景、对话才会自动积累。附录 A 里写了信任后要告诉用户的事（Codex 会保存这段安装对话，包括 key），一并用一句话说清。
+ 
+-这条消息末尾接上 3a 的价值一句，然后用选项工具发出 3a 的问题。这条消息不讲 hook 的事件名、保存和提取的先后、怎么关闭。
++信任 hooks 的请求放在前面，这条消息末尾仍接上 3a 的价值一句，然后用选项工具发出 3a 的问题。这条消息不讲 hook 的事件名、保存和提取的先后、怎么关闭。
+ 
+ ## 步骤 3：带入已有工作
+ 
+@@ -302,8 +303,10 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
+ 
+ **你来做**
+ 
+-- 当前宿主已经生效、本次也没有新装插件时，跳过这一步，直接进入[重启之后](#重启之后)。
++- 当前宿主已经生效、本次也没有新装插件时，跳过这一步，直接进入[重启之后](#重启之后)。当前对话里 hooks 已经起作用也不能跳过：本次新装了插件，OpenViking 的工具（例如 `mcp__openviking_memory…`）要重启后才会加载。
+ - 查[附录 A](#附录-a各宿主说明)当前宿主的「重启或信任」和「重启后」两列，以及安装器输出里其他工具的 `下一步：`（英文 `Next:`）。
++- 写重启消息之前，重新读一遍这一节和附录 A 里当前宿主那一行，照着写。回原会话还是开新会话按那一行定；Codex 那一行已经写了要告诉用户的 key 的事，照着说就好。
++- Codex：只读查看 `~/.codex/config.toml`，以 `[hooks.state."openviking-memory@openviking:` 开头的小节里有 `trusted_hash`，说明 hooks 已信任。不要修改这个文件。
+ - 准备续接消息。网址用你实际打开成功的那个；本指南是本地文件时，用它的绝对路径。尖括号换成实际结果：
+ 
+ ```text
+@@ -313,7 +316,7 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
+ **对用户说**
+ 
+ 1. 现状，用肯定的说法：连上了、带进了哪项工作。协作约定写了的话，把那三条摘要再列一遍，带上规则文件的路径，告诉他以后想看或想改，打开这个文件或直接让你改；没写就说没写。
+-2. **需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），请他在退出前先信任**：Codex 桌面版点输入框下方的 hooks 图标，Codex CLI 和 TraeCode CLI 在会话里输入 `/hooks`，信任 OpenViking 的全部 hooks。说一句好处：这样重启后不会再停在审阅提示上，回来就能接着工作。附录 A 里写了信任后要告诉用户的事（Codex 会保存这段安装对话，包括 key），一并用一句话说清。重启后如果还是出现「Hooks need review」，照旧选 **Trust all and continue**。
++2. **需要信任 hook 的宿主（Codex、TraeCode CLI 2.0），hooks 还没信任时，请他在退出前再信任一次**：Codex 是 OpenViking 的 `[hooks.state]` 小节里没有 `trusted_hash`，TraeCode CLI 是步骤 2 里他还没确认信任过。做法和要说明的事同步骤 2，信任 OpenViking 的全部 hooks。说一句好处：这样重启后不会再停在审阅提示上，回来就能接着工作。TraeCode CLI 重启后如果还是出现「Hooks need review」，照旧选 **Trust all and continue**。
+ 3. 当前宿主怎么重启。
+ 4. 安装器还装进了其他 Agent 时，加一行点出名字：各自重启后生效，具体看安装器输出里的「下一步」。
+ 5. 回来之后做什么：
+@@ -329,7 +332,7 @@ ov add-resource ./docs/design.md --parent-auto-create viking://user/<user_id>/re
+ 
+ **你来做**
+ 
+-1. **确认插件在运行。** 当前对话里有 `<openviking-context>` 块，或者 OpenViking 工具可用。调用 `health` 工具（名字可能带前缀，例如 `mcp__openviking__health`、`openviking_health`）。都没有时，见故障排查的「重启后没有召回」。有注入块才说明自动召回在运行；没有相关记忆，可能只是库里还没有相关内容。
++1. **确认插件在运行。** 当前对话里有 `<openviking-context>` 块，或者 OpenViking 工具可用。调用 `health` 工具（
 ```
 
-**File**: `web-studio/src/features/workbench/compile/components/compile-form.tsx` (modified, +1/-0)
+**File**: `docs/images/agents/zh/reference/product-background.md` (modified, +2/-2)
 ```diff
-@@ -393,6 +393,7 @@ export function CompileForm({
-           await updateCompileConfig({
-             compile_name: compileName,
-             from: body.from,
-+            to: body.to,
-             skill: body.skill,
-             instruction: draft.instruction.trim() || null,
-             // Args are not editable here; updates replace them, so keep the saved ones.
-```
-
----
-
-### Incident Patch 2: `a2f7d3f0` (2026-12-04)
-**Commit Message**: fix(session): schedule auto-commit when installing a policy after capture (#8888)
-
-* fix(session): schedule auto-commit when installing a policy after captur
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-
-* docs(session): describe auto-commit after policy updates
-
-* docs(session): keep what a config update still does and name the policy-save check where plugins read it
-
-The rewrite dropped two statements that are still true: a config change takes
-effect on later writes, idle scans and commits, and the base session endpoint
-does not accept PATCH. Put them back and say the new check once.
-
-The capability reference and the plugin design note describe the flow from
-issue #8887 (policy set after the first write) and still said the threshold is
-checked only on writes.
-
-* docs(plugins): threshold commits need server 0.4.14, not 0.4.13
-
-The shared flow sets the policy with PATCH /api/v1/sessions/{id}/config, which
-first ships in v0.4.14. v0.4.13 accepts a policy only when a session is
-created, so against it the PATCH fails and no threshold commit happens.
-
----------
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-Co-authored-by: yufeng <[REDACTED_EMAIL]>
-Co-authored-by: Zhengxiao Wu <[REDACTED_E
-
-**File**: `docs/en/agent-integrations/16-capability-reference.md` (modified, +2/-2)
-```diff
-@@ -337,7 +337,7 @@ Injected context is wrapped in fixed tags such as `<openviking-context>`, and ca
- - **Sessions are created implicitly.** The server creates a session when it receives the first message for it, or on the first context-mode recall with that session ID.
- - **A commit has two phases.** `POST /api/v1/sessions/{id}/commit` returns after phase 1 archives the messages. Its response includes a `task_id` for phase 2, memory extraction, which runs in the background. A successful commit response does not mean extraction has finished.
- - **`keep_recent_count`** sets how many recent messages a commit leaves live in the session. The server default is 0, which archives everything. Every integration built on the shared plugin code and Hermes send 0, except pi in takeover mode, which sends the exact message count of its last 3 user turns; OpenClaw sends 10 on its threshold commit and 0 on reset, `memory_store`, and compaction.
--- **Auto-commit policies.** A session can carry an auto-commit policy: a pending-token threshold the server checks on every message write, and an idle timeout. A policy is set through `POST /api/v1/sessions`, `PATCH /api/v1/sessions/{id}/config`, the SDK, `ov session new --auto-commit-policy-json` and `ov session config set`, or for every new session through `server.user_config_defaults.auto_commit_policy`. Policies need OpenViking server 0.4.13 or later. The idle timeout also needs `memory.session_auto_commit.enabled=true` on the server, which defaults to `false`; while it is off the idle scanner does not start.
-+- **Auto-commit policies.** A session can carry an auto-commit policy: a pending-token threshold the server checks on every message write and when the policy is set, and an idle timeout. A policy is set through `POST /api/v1/sessions`, `PATCH /api/v1/sessions/{id}/config`, the SDK, `ov session new --auto-commit-policy-json` and `ov session config set`, or for every new session through `server.user_config_defaults.auto_commit_policy`. Policies need OpenViking server 0.4.13 or later, and setting one on an existing session needs 0.4.14. The idle timeout also needs `memory.session_auto_commit.enabled=true` on the server, which defaults to `false`; while it is off the idle scanner does not start.
- - **Writes are batched.** The shared plugins send up to 100 messages per `POST /messages/batch`, matching the server limit, and fall back to one message at a time when the batch endpoint returns 404 or 405.
- - **Large tool output is stored separately.** The server moves tool output above 20,000 characters into a separate record and leaves a `tool_output_ref`. Plugins raise their own limit (`captureToolMaxChars`) to 1,000,000 only as a safety net.
+@@ -47,10 +47,10 @@ OpenViking 通过目录和 URI 保留内容归属与来源。L0 摘要帮助识
  
-@@ -348,7 +348,7 @@ Injected context is wrapped in fixed tags such as `<openviking-context>`, and ca
- Every integration built on the shared plugin code follows the same rules:
+ 共享资料的权限由团队决定。账号没有开启权限控制（ACL，默认不开）时，所有成员都能读、写、删 `viking://resources/` 下的任何内容；开启后，默认仍是所有成员都能管理，管理员可以把某个目录设为受限（restricted），只授权给指定的成员或用户组。管理员对共享资料始终有管理权。写入被拒时返回 `PERMISSION_DENIED`。复制、移动不带走原来的权限：新位置继承目标目录的权限，移进个人空间就不再共享。
  
- - **Turn end** captures the turns the host's transcript holds past the session's cursor. The cursor moves only past messages the server accepted or the offline queue took.
--- **During a session** the server commits. After the session's first write, the plugin sets the session's auto-commit policy once: `commitTokenThreshold` pending tokens (default 100,000) and `commitIdleSeconds` idle seconds (default 1,800; 0 for none, and values under 300 count as 300). The plugin never checks a threshold itself. On a server older than 0.4.13 there is no threshold commit, and the session is committed only at a compaction or a session end. The idle commit needs `memory.session_auto_commit.enabled` on the server. The OpenViking managed service on Volcengine has it on by default.
-+- **During a session** the server commits. After the session's first write, the plugin sets the session's auto-commit policy once: `commitTokenThreshold` pending tokens (default 100,000) and `commitIdleSeconds` idle seconds (default 1,800; 0 for none, and values under 300 count as 300). The plugin never checks a threshold itself. On a server older than 0.4.14 there is no threshold commit, and the session is committed only at a compaction or a session end. The idle commit needs `memory.session_auto_commit.enabled` on the server. The OpenViking managed service on Volcengine has it on by default.
- - **Before a compaction** the plugin captures and commits, unless `autoCommitOnCompact` is `false`. When the host may still be writing the last assistant message, that message waits for the next capture.
- - **At session end** the plugin captures and commits.
- - **At session start** the plugin replays the offline queue, unless capture is off.
-```
-
-**File**: `docs/en/api/05-sessions.md` (modified, +4/-1)
-```diff
-@@ -407,7 +407,10 @@ ov session get a1b2c3d4
- #### 1. API Implementation Introduction
+-他想让自己的目录只有自己能改、别人只能看时，账号开启了权限控制才有效，这时可以对他自己的目录运行：
++他想让自己的目录只有自己能改、别人只能看时，账号开启了权限控制才有效，这时可以对他自己的目录运行（`<他的文件夹>` 是团队版接入时定的 `<常用名>(<user_id>)`，之前接入建的可能就是 `<user_id>`；名字带括号，URI 要加引号）：
  
- Partially update the mutable configuration of an existing session. Changes take
--effect on subsequent message writes, idle scans, and commits. Only the
-+effect on subsequent message writes, idle scans, and commits. Saving an
-+`auto_commit_policy` also checks the session's uncommitted messages against its
-+thresholds right away, so a backlog already over a threshold is committed in
-+the background without waiting for another write. Only the
- `/api/v1/sessions/{session_id}/config` subpath accepts `PATCH`; the base
- `/api/v1/sessions/{session_id}` endpoint does not.
+ ```bash
+-ov acl set viking://resources/<user_id> --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
++ov acl set "viking://resources/<他的文件夹>" --acl-mode restricted --entry user:<user_id>=manage --entry 'user:*=read'
+ ```
  
-```
-
-**File**: `docs/en/configuration/02-client.md` (modified, +1/-1)
-```diff
-@@ -164,7 +164,7 @@ The memory plugins built on the shared loader commit before a host compaction an
- | `commitIdleSeconds` | `OPENVIKING_COMMIT_IDLE_SECONDS` | `1800` | The server commits a session idle this long; `0` for none, and values under `300` count as `300`. Needs `memory.session_auto_commit.enabled` on the server |
- | `autoCommitOnCompact` | `OPENVIKING_AUTO_COMMIT_ON_COMPACT` | `true` | Commit before a host compaction |
- 
--Threshold and idle commits need OpenViking server 0.4.13 or later; on an older server the session is committed only at a compaction or a session end. `commitTurnThreshold` and `commitKeepRecentCount` are no longer read by these plugins (OpenClaw keeps its own `commitKeepRecentCount`). `recallCompress` defaults to `off` for every plugin, Claude Code and Codex included; set it to `auto` for a recall digest.
-+Threshold and idle commits need OpenViking server 0.4.14 or later; on an older server the session is committed only at a compaction or a session end. `commitTurnThreshold` and `commitKeepRecentCount` are no longer read by these plugins (OpenClaw keeps its own `commitKeepRecentCount`). `recallCompress` defaults to `off` for every plugin, Claude Code and Codex included; set it to `auto` for a recall digest.
- 
- ## Workspace Configuration
- 
-```
-
-**File**: `docs/en/guides/01-configuration.md` (modified, +1/-1)
-```diff
-@@ -2261,7 +2261,7 @@ Notes:
-   - Sessions without an explicit or deployment-default policy get the built-in policy below.
-   - With `idle_backend="local"`, `scheduler` nodes run `SessionAutoCommitScheduler`, which scans immediately and waits at least `check_interval_seconds` between rounds. Session `.meta.json` files are read serially at no more than `scan_rate_limit_files_per_second`.
-   - With `idle_backend="redis"`, top-level `expiry` settings control shared scheduling: `scheduler` nodes publish due events and `queue_worker` nodes execute callbacks.
--- Token- and message-count auto commit run inline after message writes, do not depend on the scheduler, but still require the session to carry an `auto_commit_policy`.
-+- Token- and message-count auto commits are checked after each message write and after a `PATCH` that saves the policy. They do not depend on the scheduler, but still require the session to carry an `auto_commit_policy`.
- 
- #### Distributed Expiry Configuration
- 
-```
-
-**File**: `docs/zh/agent-integrations/16-capability-reference.md` (modified, +2/-2)
-```diff
-@@ -337,7 +337,7 @@ OpenClaw 的 context search 默认 15 秒（`autoRecallTimeoutMs`），之前有
- - **会话隐式创建**。服务端收到某个会话的第一条消息时创建该会话；带该会话 ID 的第一次 context 模式召回也会创建。
- - **提交分两个阶段**。`POST /api/v1/sessions/{id}/commit` 在第一阶段归档消息后返回。响应中带有第二阶段（记忆抽取）的 `task_id`，抽取在后台运行。提交请求成功不代表抽取已经完成。
- - **`keep_recent_count`** 决定提交后会话中保留多少条最近的消息。服务端默认 0，即全部归档。基于共享插件代码的每个集成和 Hermes 都发送 0，只有 takeover 模式下的 pi 发送最近 3 个用户轮对应的确切消息数；OpenClaw 在阈值提交时发送 10，在 reset、`memory_store` 和压缩时发送 0。
--- **自动提交策略**。会话可以带一个自动提交策略：服务端在每次写入消息时检查的待提交 token 阈值，以及一个空闲超时。策略可以通过 `POST /api/v1/sessions`、`PATCH /api/v1/sessions/{id}/config`、SDK、`ov session new --auto-commit-policy-json` 与 `ov session config set` 设置，也可以通过 `server.user_config_defaults.auto_commit_policy` 为所有新会话设置。策略需要 OpenViking 服务端 0.4.13 或更高版本。空闲超时还需要服务端开启 `memory.session_auto_commit.enabled=true`，它默认 `false`；关闭时空闲扫描器不会启动。
-+- **自动提交策略**。会话可以带一个自动提交策略：服务端在每次写入消息时以及设置策略时检查的待提交 token 阈值，以及一个空闲超时。策略可以通过 `POST /api/v1/sessions`、`PATCH /api/v1/sessions/{id}/config`、SDK、`ov session new --auto-commit-policy-json` 与 `ov session config set` 设置，也可以通过 `server.user_config_defaults.auto_commit_policy` 为所有新会话设置。策略需要 OpenViking 服务端 0.4.13 或更高版本，为已有会话设置策略需要 0.4.14。空闲超时还需要服务端开启 `memory.session_auto_commit.enabled=true`，它默认 `false`；关闭时空闲扫描器不会启动。
- - **批量写入**。共享插件每次 `POST /messages/batch` 最多发送 100 条消息，与服务端上限一致；批量接口返回 404 或 405 时改为逐条发送。
- - **大块工具输出单独存放**。服务端把超过 20,000 字符的工具输出移到单独的记录中，留下 `tool_output_ref`。插件把自己的上限（`captureToolMaxChars`）提高到 1,000,000，只作为兜底。
- 
-@@ -348,7 +348,7 @@ OpenClaw 的 context search 默认 15 秒（`autoRecallTimeoutMs`），之前有
- 基于共享插件代码的每个集成遵循相同的规则：
- 
- - **轮次结束**时捕获宿主 transcript 中位于会话游标之后的轮次。游标只越过服务端已接受或离线队列已接收的消息。
--- **会话中**由服务端提交。会话第一次写入后，插件为会话设置一次自动提交策略：`commitTokenThreshold` 个待提交 token（默认 100,000）和 `commitIdleSeconds` 秒空闲（默认 1,800；0 表示不设，低于 300 的值按 300 计）。插件自己从不检查阈值。服务端早于 0.4.13 时没有阈值提交，会话只在压缩或会话结束时提交。空闲提交需要服务端开启 `memory.session_auto_commit.enabled`；火山引擎托管的 OpenViking 服务默认已开启。
-+- **会话中**由服务端提交。会话第一次写入后，插件为会话设置一次自动提交策略：`commitTokenThreshold` 个待提交 token（默认 100,000）和 `commitIdleSeconds` 秒空闲（默认 1,800；0 表示不设，低于 300 的值按 300 计）。插件自己从不检查阈值。服务端早于 0.4.14 时没有阈值提交，会话只在压缩或会话结束时提交。空闲提交需要服务端开启 `memory.session_auto_commit.enabled`；火山引擎托管的 OpenViking 服务默认已开启。
- - **压缩前**插件捕获并提交，除非 `autoCommitOnCompact` 为 `false`。宿主可能还在写最后一条助手消息时，这条消息留给下一次捕获。
- - **会话结束时**插件捕获并提交。
- - **会话开始时**插件重放离线队列，除非捕获已关闭。
-```
-
-**File**: `docs/zh/api/05-sessions.md` (modified, +3/-1)
-```diff
-@@ -406,7 +406,9 @@ ov session get a1b2c3d4
- #### 1. API 实现介绍
- 
- 部分更新已有 session 的可变配置。修改会在后续消息写入、idle 扫描和 commit
--中生效。只有 `/api/v1/sessions/{session_id}/config` 子路径接受 `PATCH`；基础
-+中生效。保存 `auto_commit_policy` 时，服务端还会立即按阈值检查已有的未提交消息，
-+已超过阈值的积压会在后台 commit，无需等待下一次消息写入。只有
-+`/api/v1/sessions/{session_id}/config` 子路径接受 `PATCH`；基础
- `/api/v1/sessions/{session_id}` 端点不支持该方法。
- 
- **代码入口**：
-```
-
-**File**: `docs/zh/configuration/02-client.md` (modified, +1/-1)
-```diff
-@@ -161,7 +161,7 @@ export OPENVIKING_CLI_CONFIG_FILE=/path/to/ovcli.conf
- | `commitIdleSeconds` | `OPENVIKING_COMMIT_IDLE_SECONDS` | `1800` | 会话空闲这么久后由服务端提交；`0` 表示不按空闲提交，小于 `300` 的值按 `300` 计。需要服务端开启 `memory.session_auto_commit.enabled` |
- | `autoCommitOnCompact` | `OPENVIKING_AUTO_COMMIT_ON_COMPACT` | `true` | 宿主压缩上下文前提交 |
- 
--按阈值和按空闲提交需要 OpenViking 服务端 0.4.13 或更高版本；服务端更旧时，会话只在压缩前和会话结束时提交。这些插件不再读取 `commitTurnThreshold` 和 `commitKeepRecentCount`（OpenClaw 保留自己的 `commitKeepRecentCount`）。所有插件的 `recallCompress` 默认都是 `off`，包括 Claude Code 和 Codex；需要召回摘要时设为 `auto`。
-+按阈值和按空闲提交需要 OpenViking 服务端 0.4.14 或更高版本；服务端更旧时，会话只在压缩前和会话结束时提交。这些插件不再读取 `commitTurnThreshold` 和 `commitKeepRecentCount`（OpenClaw 保留自己的 `commitKeepRecentCount`）。所有插件的 `recallCompress` 默认都是 `off`，包括 Claude Code 和 Codex；需要召回摘要时设为 `auto`。
- 
- ## 工作区配置
- 
-```
-
-**File**: `docs/zh/guides/01-configuration.md` (modified, +1/-1)
-```diff
-@@ -2212,7 +2212,7 @@ openviking-server --config /path/to/ov.conf
-   - 既无显式 policy、也无部署级默认 policy 的新 Session 会带上下方内置 policy。
-   - `idle_backend="local"` 时，`scheduler` 节点启动 `SessionAutoCommitScheduler` 并立即扫描；扫描过程以 `scan_rate_limit_files_per_second` 为上限串行读取 session `.meta.json`，每轮结束后至少等待 `check_interval_seconds`。
-   - `idle_backend="redis"` 时，顶层 `expiry` 配置控制共享调度：`scheduler` 节点发布到期事件，`queue_worker` 节点执行 callback。
--- token 和 message-count 自动触发在消息写入后内联执行，不依赖 scheduler，但同样以 session 是否带有 `auto_commit_policy` 为前提。
-+- token 和 message-count 自动触发在每次消息写入后、以及通过 `PATCH` 保存策略后检查，不依赖 scheduler，但同样以 session 是否带有 `auto_commit_policy` 为前提。
- 
- #### 分布式 Expiry 配置
- 
-```
-
----
-
-### Incident Patch 3: `104af1ba` (2026-12-04)
-**Commit Message**: fix(gateway): keep a compaction summary from ending in a tool call and show a failed compaction as degraded (#8907)
-
-* fix(gateway): keep a compaction summary from ending in a tool call
-
-Chat Completions and Responses summary requests set tool_choice none
-whenever they carry tools; their prompt cache does not depend on it.
-Anthropic summaries keep the client's tool choice so the cache holds.
-
-When a summary reply calls tools anyway, append the reply as it came
-with a short refusal as each call's result and ask once more. The
-retry extends the first request, so the cached history is reused. A
-second tool call still fails with summary_tool_call.
-
-* feat(gateway): show a failed compaction as a degraded request
-
-A failed compaction is now marked with the compaction_failed
-degradation, behind any earlier primary one, so the request list,
-issues filter, overview and X-OpenViking-Degraded header show it.
-A request that skips compaction during the 60-second backoff records
-compaction_failed "backoff" and carries the same degradation.
-
-The overview's cache-miss streak reads the degradations list, so a
-prefix reset is still recognized when another degradation holds the
-primary slot.
-
-**File**: `docs/en/api/25-gateway.md` (modified, +1/-1)
-```diff
-@@ -90,7 +90,7 @@ The log holds metadata only, never message content, keys or error messages. Ever
- | `capture_messages`, `openviking_session` | On a request that saved its turn: how many messages it wrote, and the OpenViking session it wrote them to |
- | `tool_skip_reason` | Why the request got no OpenViking tools; see [When tools are not offered](../gateway/04-openviking-tools.md#when-tools-are-not-offered) |
- | `tool_stop_reason` | `token_budget` when the tool token budget refused further calls; see [Limits](../gateway/04-openviking-tools.md#limits) |
--| `compaction_failed` | Why compaction failed (with `still_over_threshold` the summary was kept); see [Long conversations hit the context limit](../gateway/12-troubleshooting.md#long-conversations-hit-the-context-limit) |
-+| `compaction_failed` | Why compaction failed (with `still_over_threshold` the summary was kept; `backoff` means it was skipped after a failure less than 60 seconds ago); see [Long conversations hit the context limit](../gateway/12-troubleshooting.md#long-conversations-hit-the-context-limit) |
- | `context_tokens`, `context_window` | Estimated context size, and the window it was compared with |
- | `input_tokens`, `output_tokens`, `cached_tokens`, `cache_write_tokens` | Token usage summed over every provider call of the request, OpenViking tool rounds included. `input_tokens` includes cached and cache-write tokens. |
- | `upstream_calls` | Per-call metadata, including `kind` (`model`, `tool_continuation`, `summary`), `upstream_id`, `model`, `auth_mode`, original provider `usage`, status and error identifiers. Usage retains provider details, including cache counters; it never contains message text or credentials. |
-```
-
-**File**: `docs/en/gateway/05-long-conversations.md` (modified, +3/-2)
-```diff
-@@ -49,7 +49,7 @@ To set and check a model's window:
- 
- ## How the summary is written {#how-the-summary-is-written}
- 
--The gateway sends one extra, non-streaming request to the same upstream and model. The client's system prompt, tools and thinking settings stay the same, so most of the request hits the provider's [prompt cache](01-how-it-works.md#replay). Settings that a plain-text summary cannot follow are removed: a forced tool choice becomes "no tool call", and structured output formats and stop sequences are dropped.
-+The gateway sends one extra, non-streaming request to the same upstream and model. The client's system prompt, tools and thinking settings stay the same, so most of the request hits the provider's [prompt cache](01-how-it-works.md#replay). Settings that a plain-text summary cannot follow are removed: a forced tool choice becomes "no tool call", and structured output formats and stop sequences are dropped. With Chat Completions and Responses, any request with tools gets "no tool call", which does not affect their cache; with Anthropic it would, so the choice stays. If the model calls a tool anyway, the gateway answers each call with a note to write plain text and asks once more; a second tool call counts as a failed summary.
- 
- The request contains the conversation up to the cut, plus an instruction for the model to summarize it for itself. An earlier summary is folded into the new one. The summary covers:
- 
-@@ -105,11 +105,12 @@ Expand a request on the **Requests** tab (see [Requests](10-overview-and-request
- | Sent with the earlier history replaced | The request carried a summary in place of the history before the cut |
- | Summary of about *N* tokens written in *T* | This request triggered compaction, and the summary took *T* to write |
- | Compaction failed (*reason*), so the full history was sent | See [When compaction fails](#when-compaction-fails) |
-+| Compaction skipped after a recent failure, so no new summary was written | Compaction failed less than 60 seconds ago (`backoff`); see [When compaction fails](#when-compaction-fails) |
- | Summary kept, but usage is still at or above Compact at (`still_over_threshold`) | The summary was written and used, but the conversation still fills the window; see [When compaction fails](#when-compaction-fails) |
- 
- ## When compaction fails {#when-compaction-fails}
- 
--If the summary request fails, or the reply calls a tool, is empty or is cut off at the length limit, the gateway sends the full history instead. The request detail shows **Compaction failed** with the reason, and the gateway does not try to compact this conversation again for 60 seconds.
-+If the summary request fails, or the reply calls a tool, is empty or is cut off at the length limit, the gateway sends the full history instead. The request detail shows **Compaction failed** with the reason, and the gateway does not try to compact this conversation again for 60 seconds; requests in that time record the reason `backoff`. All of these requests show as degraded in the request list.
- 
- One case keeps the summary: if usage is still at or above **Compact at** after the summary is written (for example because the system prompt and tools alone fill most of the window), the gateway uses the summary, records the failure, and also waits 60 seconds before trying again.
- 
-```
-
-**File**: `docs/en/gateway/12-troubleshooting.md` (modified, +3/-1)
-```diff
-@@ -207,8 +207,9 @@ The **First-call cache hit rate** on the Overview tab is the share of input toke
- | `cut_not_found` | The client's latest messages did not line up with the stored history, so the gateway could not choose a cut point. Usually transient. |
- | `summary_failed` | An unexpected internal error. Check the gateway log for "OpenViking Gateway summary failed". |
- | `still_over_threshold` | The summary was written and kept, but usage is still at or above **Compact at**: the system prompt, tools and summary alone fill most of the window. Lower **Summary length**, or check the model's context window setting. |
-+| `backoff` | Compaction failed for this conversation less than 60 seconds ago, so this request skipped it. See the earlier request for the reason. |
- 
--For every reason except `still_over_threshold`, the request was sent with the full history. For every reason, the gateway waits 60 seconds before trying to compact that conversation again.
-+For every reason except `still_over_threshold`, the request was sent with the full history. For every reason, the gateway waits 60 seconds before trying to compact that conversation again. Each of these requests shows as degraded in the request list (`compaction_failed`).
- 
- ## File imports or downloads fail {#file-imports-or-downloads-fail}
- 
-@@ -239,6 +240,7 @@ A degraded request is one the gateway could not fully handle; the Requests and O
- | OpenViking tools failed (`hidden_tool_loop_failed`) | The model could not finish its answer while using OpenViking tools, and the client received an error. | See [Failure handling](04-openviking-tools.md#failure-handling). |
- | No usable model reply (`hidden_reply_without_anchor`) | The model used OpenViking tools during this request but returned no content to continue the conversation from. The client still got the reply, but the next request cannot reuse those tool results. | Retry the question or start a new conversation. |
- | Reply not saved (`capture_parse_failure`) | A streamed reply could not be parsed, so this request did not save its turn. The client was not affected. | Nothing to do. When the client sends the reply back in the next turn, it is saved with that turn. |
-+| Compaction failed (`compaction_failed`) | The conversation was due for compaction, but it failed or was skipped after a recent failure, so the full history was usually sent. | See [Long conversations hit the context limit](#long-conversations-hit-the-context-limit). |
- | Key not verified (`revocation_check_unavailable`) | OpenViking could not confirm the gateway key, so the request was served without checking whether the key was revoked. | Check that OpenViking is reachable and healthy. |
- 
- ## Redis unavailable {#redis-unavailable}
-```
-
-**File**: `docs/zh/api/25-gateway.md` (modified, +1/-1)
-```diff
-@@ -90,7 +90,7 @@ OpenViking 拒绝 API 密钥时，返回 401 `openviking_http_401`。
- | `capture_messages`、`openviking_session` | 这次请求保存了一轮时，写入 OpenViking 的消息数和 OpenViking 会话 ID |
- | `tool_skip_reason` | 请求没有拿到 OpenViking 工具的原因，见[什么时候不提供工具](../gateway/04-openviking-tools.md#when-tools-are-not-offered) |
- | `tool_stop_reason` | 工具 Token 预算用完、后续调用被拒绝时为 `token_budget`，见[上限](../gateway/04-openviking-tools.md#limits) |
--| `compaction_failed` | 压缩失败的原因（`still_over_threshold` 时摘要已保留），见[长对话超出上下文长度](../gateway/12-troubleshooting.md#long-conversations-hit-the-context-limit) |
-+| `compaction_failed` | 压缩失败的原因（`still_over_threshold` 时摘要已保留；`backoff` 表示上次失败不到 60 秒，这次跳过了压缩），见[长对话超出上下文长度](../gateway/12-troubleshooting.md#long-conversations-hit-the-context-limit) |
- | `context_tokens`、`context_window` | 估算的上下文大小，以及用来比较的上下文窗口 |
- | `input_tokens`、`output_tokens`、`cached_tokens`、`cache_write_tokens` | 本次请求所有服务商调用（含 OpenViking 工具轮次）的 token 用量合计。`input_tokens` 已包含缓存命中和缓存写入的 token。 |
- | `upstream_calls` | 逐次调用元数据，包括 `kind`（`model`、`tool_continuation`、`summary`）、`upstream_id`、`model`、`auth_mode`、服务商原始 `usage`、状态及错误标识。用量保留服务商细分字段，包括缓存计数，不含消息文本或凭证。 |
-```
-
-**File**: `docs/zh/gateway/05-long-conversations.md` (modified, +3/-2)
-```diff
-@@ -49,7 +49,7 @@ description: OpenViking 网关如何压缩长对话、要设置哪个上下文
- 
- ## 摘要怎么生成 {#how-the-summary-is-written}
- 
--网关向同一个上游、同一个模型额外发一次非流式请求。客户端的系统提示词、工具和思考设置保持不变，所以大部分内容能命中服务商的[提示词缓存](01-how-it-works.md#replay)。纯文本摘要做不到的设置会被去掉：强制的工具选择改为不调用工具，结构化输出格式和停止序列也不保留。
-+网关向同一个上游、同一个模型额外发一次非流式请求。客户端的系统提示词、工具和思考设置保持不变，所以大部分内容能命中服务商的[提示词缓存](01-how-it-works.md#replay)。纯文本摘要做不到的设置会被去掉：强制的工具选择改为不调用工具，结构化输出格式和停止序列也不保留。Chat Completions 和 Responses 下，只要请求带工具，工具选择就改为不调用工具，这不影响它们的缓存；Anthropic 下这会让缓存失效，所以保持原样。模型仍然调用工具时，网关给每个调用回一句“请写纯文本”，再请求一次；再次调用工具按摘要失败处理。
- 
- 这次请求包含截断点之前的对话，以及一条让模型为自己写摘要的指令。之前的摘要会并入新摘要。摘要要覆盖：
- 
-@@ -105,11 +105,12 @@ description: OpenViking 网关如何压缩长对话、要设置哪个上下文
- | 发送时较早的历史已被替换 | 这次请求用摘要替代了截断点之前的历史 |
- | 生成了约 *N* Token 的摘要，用时 *T* | 这次请求触发了压缩，写摘要用了 *T* |
- | 压缩失败（*原因*），已发送完整历史 | 见[压缩失败时](#when-compaction-fails) |
-+| 最近压缩失败，这次跳过压缩，没有生成新摘要 | 不到 60 秒前压缩失败过（`backoff`），见[压缩失败时](#when-compaction-fails) |
- | 摘要已保留，但用量仍达到压缩时机（`still_over_threshold`） | 摘要已写好并用上，但对话仍占满窗口，见[压缩失败时](#when-compaction-fails) |
- 
- ## 压缩失败时 {#when-compaction-fails}
- 
--摘要请求失败，或者回复里调用了工具、内容为空、因长度上限被截断时，网关改为发送完整历史。请求详情会显示**压缩失败**及原因，并且 60 秒内不再为这段对话尝试压缩。
-+摘要请求失败，或者回复里调用了工具、内容为空、因长度上限被截断时，网关改为发送完整历史。请求详情会显示**压缩失败**及原因，并且 60 秒内不再为这段对话尝试压缩，这期间的请求记录原因 `backoff`。这些请求在请求列表中都显示为降级。
- 
- 只有一种情况会保留摘要：摘要写完后用量仍达到**压缩时机**（例如系统提示词和工具本身就占了窗口的大部分）。这时网关照常使用这份摘要，同时记一次失败，同样等 60 秒再尝试。
- 
-```
-
-**File**: `docs/zh/gateway/12-troubleshooting.md` (modified, +3/-1)
-```diff
-@@ -207,8 +207,9 @@ OpenViking 异常期间，请求照常发给模型，只是不带记忆，结束
- | `cut_not_found` | 客户端最新的消息和网关存下的历史对不上，网关无法确定截断点。通常是暂时的。 |
- | `summary_failed` | 意外的内部错误。在网关日志里查找 "OpenViking Gateway summary failed"。 |
- | `still_over_threshold` | 摘要已经写好并保留，但用量仍达到**压缩时机**：系统提示词、工具和摘要本身就占满了大部分窗口。调小**摘要长度上限**，或者检查模型的上下文窗口设置。 |
-+| `backoff` | 这段对话不到 60 秒前压缩失败过，这次请求跳过了压缩。原因见之前那次请求。 |
- 
--除 `still_over_threshold` 外，其他原因下这次请求都发送了完整历史。无论哪种原因，网关都会等 60 秒再尝试压缩这段对话。
-+除 `still_over_threshold` 外，其他原因下这次请求都发送了完整历史。无论哪种原因，网关都会等 60 秒再尝试压缩这段对话。这些请求在请求列表中都显示为降级（`compaction_failed`）。
- 
- ## 文件导入或下载失败 {#file-imports-or-downloads-fail}
- 
-@@ -239,6 +240,7 @@ OpenViking 异常期间，请求照常发给模型，只是不带记忆，结束
- | OpenViking 工具调用失败（`hidden_tool_loop_failed`） | 模型使用 OpenViking 工具时未能完成回答，客户端收到错误。 | 见[失败处理](04-openviking-tools.md#failure-handling)。 |
- | 模型未返回回答（`hidden_reply_without_anchor`） | 模型在这次请求中使用了 OpenViking 工具，但没有返回可用于继续对话的内容。客户端仍收到了回复，但下一轮无法沿用这次工具调用的结果。 | 重试本次提问，或开始一段新对话。 |
- | 回复未保存（`capture_parse_failure`） | 流式回复无法解析，这次请求没有保存这一轮，客户端不受影响。 | 无需处理。客户端在下一轮发回这条回复时，它随下一轮一起保存。 |
-+| 压缩失败（`compaction_failed`） | 对话已到压缩时机，但压缩失败，或因最近一次失败而跳过，通常发送了完整历史。 | 见[长对话超出上下文长度](#long-conversations-hit-the-context-limit)。 |
- | 密钥未校验（`revocation_check_unavailable`） | OpenViking 无法确认这把网关密钥，请求在没有检查是否已吊销的情况下照常处理。 | 检查 OpenViking 是否可达、运行是否正常。 |
- 
- ## Redis 不可用 {#redis-unavailable}
-```
-
-**File**: `openviking_gateway/compaction.py` (modified, +2/-0)
-```diff
-@@ -41,6 +41,8 @@
-     "into this one. Leave out the gateway's opening notes; the gateway adds them again. Write "
-     "plain text, do not call tools, and stay under {tokens} tokens."
- )
-+# The result of each tool call a summary reply makes; the summary is then asked for once more.
-+TOOLS_UNAVAILABLE = "Tools are unavailable while summarizing. Write the summary as plain text."
- # With session_history the cut part stays searchable, but only by exact strings.
- LOOKUP_STRINGS = (
-     'End the summary with a short section "Strings to look up later": exact strings from the '
-```
-
-**File**: `openviking_gateway/kernel.py` (modified, +23/-8)
-```diff
-@@ -25,6 +25,7 @@
- from .client import VikingError, peer_argument
- from .compaction import (
-     BACKOFF_SECONDS,
-+    TOOLS_UNAVAILABLE,
-     active_cut,
-     apply_cut,
-     cut_hint,
-@@ -963,7 +964,12 @@ async def compact(self, request, credential, policy, summarize):
-         """
-         failed_at = request.observation.value.get("compaction", {}).get("failed_at", 0)
-         cut = cut_point(request)
--        if cut <= active_cut(request) or time.time() - failed_at < BACKOFF_SECONDS:
-+        if cut <= active_cut(request):
-+            return
-+        if time.time() - failed_at < BACKOFF_SECONDS:
-+            # The full history goes out again; the backoff runs from the failure itself.
-+            request.metrics["compaction_failed"] = "backoff"
-+            degrade(request.metrics, "compaction_failed", keep=True)
-             return
-         adapter = tool_protocol(request.protocol)
-         body, kept = self.assembled(request), request.body[adapter.field][cut + 1 :]
-@@ -981,18 +987,25 @@ async def compact(self, request, credential, policy, summarize):
-             )
-             instruction = summary_instruction(policy.summary_max_tokens, in_progress, lookup)
-             limit = policy.summary_max_tokens
-+            ask = adapter.summary_request(body, span, instruction, limit)
-             try:
--                response = await summarize(
--                    request, adapter.summary_request(body, span, instruction, limit)
--                )
-+                response = await summarize(request, ask)
-             except SummaryError as error:
-                 # Models with a small output limit reject the headroom; ask for the bare cap.
-                 if error.reason != "summary_http_400":
-                     raise
--                response = await summarize(
--                    request, adapter.summary_request(body, span, instruction, limit, headroom=0)
--                )
--            summary = adapter.summary_text(response).strip()
-+                ask = adapter.summary_request(body, span, instruction, limit, headroom=0)
-+                response = await summarize(request, ask)
-+            try:
-+                summary = adapter.summary_text(response)
-+            except SummaryError as error:
-+                # Anthropic summaries keep the tool choice for the cache, so a model may still
-+                # call a tool. Refusing its calls extends the request, which keeps the cache.
-+                if error.reason != "summary_tool_call":
-+                    raise
-+                ask = adapter.refuse_calls(ask, response, TOOLS_UNAVAILABLE)
-+                summary = adapter.summary_text(await summarize(request, ask))
-+            summary = summary.strip()
-             if not summary:
-                 raise SummaryError("summary_empty")
-         except SummaryError as error:
-@@ -1034,6 +1047,8 @@ async def compact(self, request, credential, policy, summarize):
- 
-     async def compaction_failed(self, request, reason):
-         request.metrics["compaction_failed"] = reason
-+        # Kept behind an earlier degradation, which may explain a cache miss.
-+        degrade(request.metrics, "compaction_failed", keep=True)
-         failure = {"failed_at": time.time(), "reason": reason}
-         await self.update_observation(request, lambda value: {**value, "compaction": failure})
- 
+ 只在他明确要求时做，只改他自己的目录。没开启权限控制时，普通成员运行这条命令会返回 `PERMISSION_DENIED … ACL management denied … manage permission required`。这说明团队没开权限控制，不是他的权限出了问题，也不影响他读写共享目录；想保护自己的目录，请他找团队管理员。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8919** (2026-12-04): fix(storage): serialize directory index commits with ACL updates (@CaucherWang)
-- **PR #8912** (2026-12-04): feat(frontend): sync December 3 follow-ups and prepare React 0.4.0 (@yufeng201)
-- **PR #8907** (2026-12-04): fix(gateway): keep a compaction summary from ending in a tool call and show a failed compaction as degraded (@t0saki)
-- **PR #8905** (2026-12-04): fix(gateway): read the whole model list in the upstream connection test (@t0saki)
-- **PR #8901** (2026-12-04): fix(ci): make Magpie npm releases opt-in (@yufeng201)
-- **PR #8897** (2026-12-04): fix(live-context): create live context mounts store when using it. (@vikinglbx)
+- **PR #8960** (2026-12-05): fix(superagent): accept v3 sticker keys (@ZaynJarvis)
+- **PR #8956** (2026-12-05): feat(superagent): show the OV logo on the /new card (@ZaynJarvis)
+- **PR #8955** (2026-12-05): fix(superagent): redesign the /new session card (@ZaynJarvis)
+- **PR #8954** (2026-12-05): feat(superagent): read and send Lark stickers (@ZaynJarvis)
+- **PR #8950** (2026-12-05): test(superagent): give the A2A round a calibration, a recited sequence and a closing line (@ZaynJarvis)
+- **PR #8940** (2026-12-05): test(superagent): U3 is blocked:capability on Copilot and OpenCode (@ZaynJarvis)
 
 ---
 
@@ -2510,36 +1794,33 @@ primary slot.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): harden configuration updates and empty-source runs
+## X. docs(onboarding): simplify team onboarding to three turns and two decisions
 
 **RULE**:
-When implementing operations in `docs/en/api/23-agent-runtime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/getting-started/07-agent-onboarding.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c4795017`: compile): harden configuration updates and empty-source runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ba89eaf`: docs(onboarding): simplify team onboarding to three turns and two decisions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/api/23-agent-runtime.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/getting-started/07-agent-onboarding.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Only the configuration owner or the executor saved on the configuration can update it. When `from`, `to`, and `skill` match their saved values, directory permissions are not revalidated, so a revoked target permission does not prevent disabling a scheduled task; changed values are still validated.
-
-A saved run freezes `task_id`, `actor`, `status`, `created_at`, `started_at`, `finished_at`, `params`, `result`, `error`, and `meta`. `params` contains the full public inputs and scheduling configuration accepted for that run. `result` contains `created`, `updated`, and `deleted` counts, plus `completion_status: "noop"` when execution was skipped. Its metadata is limited to:
-| `noop_reason` | Present only for no-op runs. `empty_sources` indicates that the source directories meet the skip condition below. `no_changes` indicates that the incremental plan has no changes. |
-No-op runs may reuse the start snapshot. Compile is skipped when there is no successful baseline and every `from` directory has zero indexed files and is either empty or contains only files whose names start with `.`. The run ends as `completed` with `result.completion_status: "noop"` without submitting to Runtime. With a
+**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: on the personal edition in Codex, where the hooks are trusted partway through, and on the team edition, where you come back to the install conversation after the restart, this install conversation, key included, is saved to your own OpenViking account, and memory extraction relies on the server's privacy masking. On the personal edition in Claude Code you open a new session after the restart and never go back to the install conversation, which avoids it. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
+**The team edition runs differently.** It comes down to three turns and two decisions. The first turn explains the difference between your own space and 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-A saved run freezes `task_id`, `actor`, `status`, `created_at`, `started_at`, `finished_at`, `params`, `result`, `error`, and `meta`. `params` contains the full public inputs and scheduling configuration accepted for that run. `result` contains `created`, `updated`, and `deleted` counts. Its metadata is limited to:
-No-op runs may reuse the start snapshot. Failure and cancellation do not advance the successful source baseline. Public configuration, run and task responses do not expose execution credentials.
+**About the key.** The installer accepts the key only as a command-line argument, so the key appears in this conversation and in your agent's local session history and logs. The guide tells the agent never to repeat it or write it anywhere. The plugins don't yet remove the key from the conversations they save, and the first save after the restart includes the install conversation: in Codex this happens whether you resume it or start a new session, so this install conversation, key included, can be saved to your own OpenViking account. In Claude Code a new session avoids it, which is why the agent asks you not to resume the install conversation there. If you'd rather not paste the key into a chat, run `curl -fsSL https://openviking.ai/install | bash` in a terminal yourself, then send your agent the prompt under [Already installed](#already-installed).
+**What the team edition adds.** Step 1 explains the difference between your own space and the team's shared folders: your memories, sessions and personal material are visible only to you; the team's shared material is in `viking://resources/` and shared agent skills are in `viking://agent/skills/`, and the context recalled before each 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c4795017` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ba89eaf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

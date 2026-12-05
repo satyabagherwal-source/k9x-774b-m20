@@ -16511,3 +16511,6 @@
 | `CYCLE-20261205-ZP6K` | `2026-12-05T22:42:21.116Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`8b744783...`) |
 | `CYCLE-20261205-ZWWP` | `2026-12-05T22:42:31.129Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | Yes (`b9611e08...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T22:43:02.854Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-92A19E17` [Domain D] | Yes (`31eac099...`) |
+| `CYCLE-20261205-EVFP` | `2026-12-05T22:54:09.061Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`3a58ed84...`) |
+| `CYCLE-20261205-EWYN` | `2026-12-05T22:54:11.039Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12489` | Yes (`9678210c...`) |
+| `CYCLE-20261205-F6EV` | `2026-12-05T22:54:23.287Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12490` | Yes (`06f67ed1...`) |

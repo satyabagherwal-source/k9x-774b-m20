@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T22:42:31.143Z",
+  "last_updated": "2026-12-05T22:54:23.304Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1460,14 +1460,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "7a545c7ddce5ffd6d94d6c572024cf2315c32cdd37807c467825b778171b9158",
-      "verified_at": "2026-12-02T00:56:28.101Z",
+      "content_hash": "3a58ed8464fbafc49c15e6ddc1806e3d77101a45627a39c56cc4194a6da5ec09",
+      "verified_at": "2026-12-05T22:54:09.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:56:28.101Z"
+      "last_updated": "2026-12-05T22:54:09.077Z"
     },
     "BAAI/bge-reranker-v2-m3": {
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "37f7effa5cb5366ebaeba28f1aea0656b1a70b0bab3ea847e1d8191eff5e8026",
-      "verified_at": "2026-12-05T00:14:49.102Z",
+      "content_hash": "06f67ed19ec92adf5ef98b39c78674a7eb3a67e199b1318efb71def3b762f189",
+      "verified_at": "2026-12-05T22:54:23.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:14:49.102Z"
+      "last_updated": "2026-12-05T22:54:23.303Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
-      "verified_at": "2026-12-04T16:47:37.281Z",
+      "content_hash": "9678210c12f3359a47718cb9c5073a1982f031a0a1efd0d803fd939896acef51",
+      "verified_at": "2026-12-05T22:54:11.056Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:47:37.281Z"
+      "last_updated": "2026-12-05T22:54:11.056Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
